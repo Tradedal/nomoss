@@ -3,60 +3,61 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  CreateProfileRequest as Schemas_CreateProfileRequest,
-  CreateProfileResponseContent as Schemas_CreateProfileResponseContent,
-  CreateTrustAnchorRequest as Schemas_CreateTrustAnchorRequest,
-  CreateTrustAnchorResponseContent as Schemas_CreateTrustAnchorResponseContent,
-  DeleteAttributeMappingRequest as Schemas_DeleteAttributeMappingRequest,
-  DeleteAttributeMappingResponseContent as Schemas_DeleteAttributeMappingResponseContent,
-  DeleteCrlResponseContent as Schemas_DeleteCrlResponseContent,
-  DeleteProfileResponseContent as Schemas_DeleteProfileResponseContent,
-  DeleteTrustAnchorResponseContent as Schemas_DeleteTrustAnchorResponseContent,
-  DisableCrlResponseContent as Schemas_DisableCrlResponseContent,
-  DisableProfileResponseContent as Schemas_DisableProfileResponseContent,
-  DisableTrustAnchorResponseContent as Schemas_DisableTrustAnchorResponseContent,
-  EnableCrlResponseContent as Schemas_EnableCrlResponseContent,
-  EnableProfileResponseContent as Schemas_EnableProfileResponseContent,
-  EnableTrustAnchorResponseContent as Schemas_EnableTrustAnchorResponseContent,
-  GetCrlResponseContent as Schemas_GetCrlResponseContent,
-  GetProfileResponseContent as Schemas_GetProfileResponseContent,
-  GetSubjectResponseContent as Schemas_GetSubjectResponseContent,
-  GetTrustAnchorResponseContent as Schemas_GetTrustAnchorResponseContent,
-  ImportCrlRequest as Schemas_ImportCrlRequest,
-  ImportCrlResponseContent as Schemas_ImportCrlResponseContent,
-  ListCrlsResponseContent as Schemas_ListCrlsResponseContent,
-  ListProfilesResponseContent as Schemas_ListProfilesResponseContent,
-  ListRequest as Schemas_ListRequest,
-  ListSubjectsResponseContent as Schemas_ListSubjectsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListTrustAnchorsResponseContent as Schemas_ListTrustAnchorsResponseContent,
-  PutAttributeMappingRequest as Schemas_PutAttributeMappingRequest,
-  PutAttributeMappingResponseContent as Schemas_PutAttributeMappingResponseContent,
-  PutNotificationSettingsRequest as Schemas_PutNotificationSettingsRequest,
-  PutNotificationSettingsResponseContent as Schemas_PutNotificationSettingsResponseContent,
-  ResetNotificationSettingsRequest as Schemas_ResetNotificationSettingsRequest,
-  ResetNotificationSettingsResponseContent as Schemas_ResetNotificationSettingsResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ScalarCrlRequest as Schemas_ScalarCrlRequest,
-  ScalarProfileRequest as Schemas_ScalarProfileRequest,
-  ScalarSubjectRequest as Schemas_ScalarSubjectRequest,
-  ScalarTrustAnchorRequest as Schemas_ScalarTrustAnchorRequest,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TooManyTagsException as Schemas_TooManyTagsException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateCrlRequest as Schemas_UpdateCrlRequest,
-  UpdateCrlResponseContent as Schemas_UpdateCrlResponseContent,
-  UpdateProfileRequest as Schemas_UpdateProfileRequest,
-  UpdateProfileResponseContent as Schemas_UpdateProfileResponseContent,
-  UpdateTrustAnchorRequest as Schemas_UpdateTrustAnchorRequest,
-  UpdateTrustAnchorResponseContent as Schemas_UpdateTrustAnchorResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  CreateProfileRequest,
+  CreateProfileResponseContent,
+  CreateTrustAnchorRequest,
+  CreateTrustAnchorResponseContent,
+  DeleteAttributeMappingRequest,
+  DeleteAttributeMappingResponseContent,
+  DeleteCrlResponseContent,
+  DeleteProfileResponseContent,
+  DeleteTrustAnchorResponseContent,
+  DisableCrlResponseContent,
+  DisableProfileResponseContent,
+  DisableTrustAnchorResponseContent,
+  EnableCrlResponseContent,
+  EnableProfileResponseContent,
+  EnableTrustAnchorResponseContent,
+  GetCrlResponseContent,
+  GetProfileResponseContent,
+  GetSubjectResponseContent,
+  GetTrustAnchorResponseContent,
+  ImportCrlRequest,
+  ImportCrlResponseContent,
+  ListCrlsResponseContent,
+  ListProfilesResponseContent,
+  ListRequest,
+  ListSubjectsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListTrustAnchorsResponseContent,
+  PutAttributeMappingRequest,
+  PutAttributeMappingResponseContent,
+  PutNotificationSettingsRequest,
+  PutNotificationSettingsResponseContent,
+  ResetNotificationSettingsRequest,
+  ResetNotificationSettingsResponseContent,
+  ResourceNotFoundException,
+  ScalarCrlRequest,
+  ScalarProfileRequest,
+  ScalarSubjectRequest,
+  ScalarTrustAnchorRequest,
+  ServiceUnavailableException,
+  TagResourceRequest,
+  TooManyTagsException,
+  UntagResourceRequest,
+  UpdateCrlRequest,
+  UpdateCrlResponseContent,
+  UpdateProfileRequest,
+  UpdateProfileResponseContent,
+  UpdateTrustAnchorRequest,
+  UpdateTrustAnchorResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const rolesAnywhereService: AwsServiceDefinition = {
@@ -189,25 +190,31 @@ export const rolesAnywhereService: AwsServiceDefinition = {
 const rolesAnywhereErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
+};
+
+const rolesAnywhereErrorServiceUnavailableException = {
+  name: "ServiceUnavailableException",
+  retryable: {},
+  schema: ServiceUnavailableException,
 };
 
 const rolesAnywhereErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const rolesAnywhereErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const rolesAnywhereErrorTooManyTagsException = {
   name: "TooManyTagsException",
   retryable: null,
-  schema: Schemas_TooManyTagsException,
+  schema: TooManyTagsException,
 };
 
 const createProfileOperation = () =>
@@ -219,13 +226,15 @@ const createProfileOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateProfileRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateProfileRequest.mapFields(
+        pick([
+          "aliasName",
           "managedPolicyArns",
           "durationSeconds",
           "acceptRoleSessionName",
           "name",
           "sessionPolicy",
+          "tipConfiguration",
           "requireInstanceProperties",
           "enabled",
           "roleArns",
@@ -233,10 +242,11 @@ const createProfileOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateProfileRequest,
-    output: Schemas_CreateProfileResponseContent,
+    input: CreateProfileRequest,
+    output: CreateProfileResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -250,9 +260,11 @@ const createTrustAnchorOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateTrustAnchorRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateTrustAnchorRequest.mapFields(
+        pick([
+          "aliasName",
           "name",
+          "crlDpRevocationEnabled",
           "source",
           "enabled",
           "tags",
@@ -260,10 +272,11 @@ const createTrustAnchorOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateTrustAnchorRequest,
-    output: Schemas_CreateTrustAnchorResponseContent,
+    input: CreateTrustAnchorRequest,
+    output: CreateTrustAnchorResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -277,18 +290,17 @@ const deleteAttributeMappingOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteAttributeMappingRequest.mapFields(
-        FxStruct_pick(["profileId"]),
-      ),
-      query: Schemas_DeleteAttributeMappingRequest.mapFields(
-        FxStruct_pick(["certificateField", "specifiers"]),
+      params: DeleteAttributeMappingRequest.mapFields(pick(["profileId"])),
+      query: DeleteAttributeMappingRequest.mapFields(
+        pick(["certificateField", "specifiers"]),
       ),
     },
-    input: Schemas_DeleteAttributeMappingRequest,
-    output: Schemas_DeleteAttributeMappingResponseContent,
+    input: DeleteAttributeMappingRequest,
+    output: DeleteAttributeMappingResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -302,13 +314,14 @@ const deleteCrlOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ScalarCrlRequest.mapFields(FxStruct_pick(["crlId"])),
+      params: ScalarCrlRequest.mapFields(pick(["crlId"])),
     },
-    input: Schemas_ScalarCrlRequest,
-    output: Schemas_DeleteCrlResponseContent,
+    input: ScalarCrlRequest,
+    output: DeleteCrlResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
     ],
   }) as const;
 
@@ -321,15 +334,14 @@ const deleteProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ScalarProfileRequest.mapFields(
-        FxStruct_pick(["profileId"]),
-      ),
+      params: ScalarProfileRequest.mapFields(pick(["profileId"])),
     },
-    input: Schemas_ScalarProfileRequest,
-    output: Schemas_DeleteProfileResponseContent,
+    input: ScalarProfileRequest,
+    output: DeleteProfileResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
     ],
   }) as const;
 
@@ -342,15 +354,14 @@ const deleteTrustAnchorOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ScalarTrustAnchorRequest.mapFields(
-        FxStruct_pick(["trustAnchorId"]),
-      ),
+      params: ScalarTrustAnchorRequest.mapFields(pick(["trustAnchorId"])),
     },
-    input: Schemas_ScalarTrustAnchorRequest,
-    output: Schemas_DeleteTrustAnchorResponseContent,
+    input: ScalarTrustAnchorRequest,
+    output: DeleteTrustAnchorResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
     ],
   }) as const;
 
@@ -363,13 +374,14 @@ const disableCrlOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ScalarCrlRequest.mapFields(FxStruct_pick(["crlId"])),
+      params: ScalarCrlRequest.mapFields(pick(["crlId"])),
     },
-    input: Schemas_ScalarCrlRequest,
-    output: Schemas_DisableCrlResponseContent,
+    input: ScalarCrlRequest,
+    output: DisableCrlResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
     ],
   }) as const;
 
@@ -382,15 +394,14 @@ const disableProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ScalarProfileRequest.mapFields(
-        FxStruct_pick(["profileId"]),
-      ),
+      params: ScalarProfileRequest.mapFields(pick(["profileId"])),
     },
-    input: Schemas_ScalarProfileRequest,
-    output: Schemas_DisableProfileResponseContent,
+    input: ScalarProfileRequest,
+    output: DisableProfileResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
     ],
   }) as const;
 
@@ -403,15 +414,14 @@ const disableTrustAnchorOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ScalarTrustAnchorRequest.mapFields(
-        FxStruct_pick(["trustAnchorId"]),
-      ),
+      params: ScalarTrustAnchorRequest.mapFields(pick(["trustAnchorId"])),
     },
-    input: Schemas_ScalarTrustAnchorRequest,
-    output: Schemas_DisableTrustAnchorResponseContent,
+    input: ScalarTrustAnchorRequest,
+    output: DisableTrustAnchorResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
     ],
   }) as const;
 
@@ -424,13 +434,14 @@ const enableCrlOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ScalarCrlRequest.mapFields(FxStruct_pick(["crlId"])),
+      params: ScalarCrlRequest.mapFields(pick(["crlId"])),
     },
-    input: Schemas_ScalarCrlRequest,
-    output: Schemas_EnableCrlResponseContent,
+    input: ScalarCrlRequest,
+    output: EnableCrlResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
     ],
   }) as const;
 
@@ -443,15 +454,14 @@ const enableProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ScalarProfileRequest.mapFields(
-        FxStruct_pick(["profileId"]),
-      ),
+      params: ScalarProfileRequest.mapFields(pick(["profileId"])),
     },
-    input: Schemas_ScalarProfileRequest,
-    output: Schemas_EnableProfileResponseContent,
+    input: ScalarProfileRequest,
+    output: EnableProfileResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
     ],
   }) as const;
 
@@ -464,15 +474,14 @@ const enableTrustAnchorOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ScalarTrustAnchorRequest.mapFields(
-        FxStruct_pick(["trustAnchorId"]),
-      ),
+      params: ScalarTrustAnchorRequest.mapFields(pick(["trustAnchorId"])),
     },
-    input: Schemas_ScalarTrustAnchorRequest,
-    output: Schemas_EnableTrustAnchorResponseContent,
+    input: ScalarTrustAnchorRequest,
+    output: EnableTrustAnchorResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
     ],
   }) as const;
 
@@ -485,11 +494,14 @@ const getCrlOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ScalarCrlRequest.mapFields(FxStruct_pick(["crlId"])),
+      params: ScalarCrlRequest.mapFields(pick(["crlId"])),
     },
-    input: Schemas_ScalarCrlRequest,
-    output: Schemas_GetCrlResponseContent,
-    errors: [rolesAnywhereErrorResourceNotFoundException],
+    input: ScalarCrlRequest,
+    output: GetCrlResponseContent,
+    errors: [
+      rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
+    ],
   }) as const;
 
 const getProfileOperation = () =>
@@ -501,15 +513,14 @@ const getProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ScalarProfileRequest.mapFields(
-        FxStruct_pick(["profileId"]),
-      ),
+      params: ScalarProfileRequest.mapFields(pick(["profileId"])),
     },
-    input: Schemas_ScalarProfileRequest,
-    output: Schemas_GetProfileResponseContent,
+    input: ScalarProfileRequest,
+    output: GetProfileResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
     ],
   }) as const;
 
@@ -522,15 +533,14 @@ const getSubjectOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ScalarSubjectRequest.mapFields(
-        FxStruct_pick(["subjectId"]),
-      ),
+      params: ScalarSubjectRequest.mapFields(pick(["subjectId"])),
     },
-    input: Schemas_ScalarSubjectRequest,
-    output: Schemas_GetSubjectResponseContent,
+    input: ScalarSubjectRequest,
+    output: GetSubjectResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
     ],
   }) as const;
 
@@ -543,15 +553,14 @@ const getTrustAnchorOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ScalarTrustAnchorRequest.mapFields(
-        FxStruct_pick(["trustAnchorId"]),
-      ),
+      params: ScalarTrustAnchorRequest.mapFields(pick(["trustAnchorId"])),
     },
-    input: Schemas_ScalarTrustAnchorRequest,
-    output: Schemas_GetTrustAnchorResponseContent,
+    input: ScalarTrustAnchorRequest,
+    output: GetTrustAnchorResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -565,14 +574,22 @@ const importCrlOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_ImportCrlRequest.mapFields(
-        FxStruct_pick(["crlData", "name", "enabled", "tags", "trustAnchorArn"]),
+      payload: ImportCrlRequest.mapFields(
+        pick([
+          "aliasName",
+          "crlData",
+          "name",
+          "enabled",
+          "tags",
+          "trustAnchorArn",
+        ]),
       ),
     },
-    input: Schemas_ImportCrlRequest,
-    output: Schemas_ImportCrlResponseContent,
+    input: ImportCrlRequest,
+    output: ImportCrlResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -590,14 +607,13 @@ const listCrlsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListRequest.mapFields(
-        FxStruct_pick(["nextToken", "pageSize"]),
-      ),
+      query: ListRequest.mapFields(pick(["nextToken", "pageSize"])),
     },
-    input: Schemas_ListRequest,
-    output: Schemas_ListCrlsResponseContent,
+    input: ListRequest,
+    output: ListCrlsResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -615,14 +631,13 @@ const listProfilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListRequest.mapFields(
-        FxStruct_pick(["nextToken", "pageSize"]),
-      ),
+      query: ListRequest.mapFields(pick(["nextToken", "pageSize"])),
     },
-    input: Schemas_ListRequest,
-    output: Schemas_ListProfilesResponseContent,
+    input: ListRequest,
+    output: ListProfilesResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -640,14 +655,13 @@ const listSubjectsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListRequest.mapFields(
-        FxStruct_pick(["nextToken", "pageSize"]),
-      ),
+      query: ListRequest.mapFields(pick(["nextToken", "pageSize"])),
     },
-    input: Schemas_ListRequest,
-    output: Schemas_ListSubjectsResponseContent,
+    input: ListRequest,
+    output: ListSubjectsResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -661,15 +675,14 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      query: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -687,14 +700,13 @@ const listTrustAnchorsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListRequest.mapFields(
-        FxStruct_pick(["nextToken", "pageSize"]),
-      ),
+      query: ListRequest.mapFields(pick(["nextToken", "pageSize"])),
     },
-    input: Schemas_ListRequest,
-    output: Schemas_ListTrustAnchorsResponseContent,
+    input: ListRequest,
+    output: ListTrustAnchorsResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -708,18 +720,17 @@ const putAttributeMappingOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutAttributeMappingRequest.mapFields(
-        FxStruct_pick(["profileId"]),
-      ),
-      payload: Schemas_PutAttributeMappingRequest.mapFields(
-        FxStruct_pick(["mappingRules", "certificateField"]),
+      params: PutAttributeMappingRequest.mapFields(pick(["profileId"])),
+      payload: PutAttributeMappingRequest.mapFields(
+        pick(["mappingRules", "certificateField"]),
       ),
     },
-    input: Schemas_PutAttributeMappingRequest,
-    output: Schemas_PutAttributeMappingResponseContent,
+    input: PutAttributeMappingRequest,
+    output: PutAttributeMappingResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -733,15 +744,16 @@ const putNotificationSettingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutNotificationSettingsRequest.mapFields(
-        FxStruct_pick(["trustAnchorId", "notificationSettings"]),
+      payload: PutNotificationSettingsRequest.mapFields(
+        pick(["trustAnchorId", "notificationSettings"]),
       ),
     },
-    input: Schemas_PutNotificationSettingsRequest,
-    output: Schemas_PutNotificationSettingsResponseContent,
+    input: PutNotificationSettingsRequest,
+    output: PutNotificationSettingsResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -755,15 +767,16 @@ const resetNotificationSettingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ResetNotificationSettingsRequest.mapFields(
-        FxStruct_pick(["notificationSettingKeys", "trustAnchorId"]),
+      payload: ResetNotificationSettingsRequest.mapFields(
+        pick(["notificationSettingKeys", "trustAnchorId"]),
       ),
     },
-    input: Schemas_ResetNotificationSettingsRequest,
-    output: Schemas_ResetNotificationSettingsResponseContent,
+    input: ResetNotificationSettingsRequest,
+    output: ResetNotificationSettingsResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -777,15 +790,14 @@ const tagResourceOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn", "tags"]),
-      ),
+      payload: TagResourceRequest.mapFields(pick(["resourceArn", "tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(201),
+    input: TagResourceRequest,
+    output: Empty(201),
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorTooManyTagsException,
       rolesAnywhereErrorValidationException,
     ],
@@ -800,15 +812,14 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["tagKeys", "resourceArn"]),
-      ),
+      payload: UntagResourceRequest.mapFields(pick(["tagKeys", "resourceArn"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -822,16 +833,17 @@ const updateCrlOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCrlRequest.mapFields(FxStruct_pick(["crlId"])),
-      payload: Schemas_UpdateCrlRequest.mapFields(
-        FxStruct_pick(["crlData", "name"]),
+      params: UpdateCrlRequest.mapFields(pick(["crlId"])),
+      payload: UpdateCrlRequest.mapFields(
+        pick(["aliasName", "crlData", "name"]),
       ),
     },
-    input: Schemas_UpdateCrlRequest,
-    output: Schemas_UpdateCrlResponseContent,
+    input: UpdateCrlRequest,
+    output: UpdateCrlResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -845,25 +857,26 @@ const updateProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateProfileRequest.mapFields(
-        FxStruct_pick(["profileId"]),
-      ),
-      payload: Schemas_UpdateProfileRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateProfileRequest.mapFields(pick(["profileId"])),
+      payload: UpdateProfileRequest.mapFields(
+        pick([
+          "aliasName",
           "managedPolicyArns",
           "durationSeconds",
           "acceptRoleSessionName",
           "name",
           "sessionPolicy",
+          "tipConfiguration",
           "roleArns",
         ]),
       ),
     },
-    input: Schemas_UpdateProfileRequest,
-    output: Schemas_UpdateProfileResponseContent,
+    input: UpdateProfileRequest,
+    output: UpdateProfileResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
@@ -877,169 +890,168 @@ const updateTrustAnchorOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateTrustAnchorRequest.mapFields(
-        FxStruct_pick(["trustAnchorId"]),
-      ),
-      payload: Schemas_UpdateTrustAnchorRequest.mapFields(
-        FxStruct_pick(["name", "source"]),
+      params: UpdateTrustAnchorRequest.mapFields(pick(["trustAnchorId"])),
+      payload: UpdateTrustAnchorRequest.mapFields(
+        pick(["aliasName", "name", "crlDpRevocationEnabled", "source"]),
       ),
     },
-    input: Schemas_UpdateTrustAnchorRequest,
-    output: Schemas_UpdateTrustAnchorResponseContent,
+    input: UpdateTrustAnchorRequest,
+    output: UpdateTrustAnchorResponseContent,
     errors: [
       rolesAnywhereErrorAccessDeniedException,
       rolesAnywhereErrorResourceNotFoundException,
+      rolesAnywhereErrorServiceUnavailableException,
       rolesAnywhereErrorValidationException,
     ],
   }) as const;
 
 /** Creates a profile, a list of the roles that Roles Anywhere service is trusted to assume. You use profiles to intersect permissions with IAM managed policies. */
 export const makeCreateProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(createProfileOperation()),
   );
 
 /** Creates a trust anchor to establish trust between IAM Roles Anywhere and your certificate authority (CA). You can define a trust anchor as a reference to an Private Certificate Authority (Private CA) or by uploading a CA certificate. Your Amazon Web Services workloads can authenticate with the trust anchor using certificates issued by the CA in exchange for temporary Amazon Web Services credentials. */
 export const makeCreateTrustAnchor = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(createTrustAnchorOperation()),
   );
 
 /** Delete an entry from the attribute mapping rules enforced by a given profile. */
 export const makeDeleteAttributeMapping = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(deleteAttributeMappingOperation()),
   );
 
 /** Deletes a certificate revocation list (CRL). */
 export const makeDeleteCrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(deleteCrlOperation()),
   );
 
 /** Deletes a profile. */
 export const makeDeleteProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(deleteProfileOperation()),
   );
 
 /** Deletes a trust anchor. */
 export const makeDeleteTrustAnchor = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(deleteTrustAnchorOperation()),
   );
 
 /** Disables a certificate revocation list (CRL). */
 export const makeDisableCrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(disableCrlOperation()),
   );
 
 /** Disables a profile. When disabled, temporary credential requests with this profile fail. */
 export const makeDisableProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(disableProfileOperation()),
   );
 
 /** Disables a trust anchor. When disabled, temporary credential requests specifying this trust anchor are unauthorized. */
 export const makeDisableTrustAnchor = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(disableTrustAnchorOperation()),
   );
 
 /** Enables a certificate revocation list (CRL). When enabled, certificates stored in the CRL are unauthorized to receive session credentials. */
 export const makeEnableCrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(enableCrlOperation()),
   );
 
 /** Enables temporary credential requests for a profile. */
 export const makeEnableProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(enableProfileOperation()),
   );
 
 /** Enables a trust anchor. When enabled, certificates in the trust anchor chain are authorized for trust validation. */
 export const makeEnableTrustAnchor = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(enableTrustAnchorOperation()),
   );
 
 /** Gets a certificate revocation list (CRL). */
 export const makeGetCrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(getCrlOperation()),
   );
 
 /** Gets a profile. */
 export const makeGetProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(getProfileOperation()),
   );
 
 /** Gets a subject, which associates a certificate identity with authentication attempts. The subject stores auditing information such as the status of the last authentication attempt, the certificate data used in the attempt, and the last time the associated identity attempted authentication. */
 export const makeGetSubject = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(getSubjectOperation()),
   );
 
 /** Gets a trust anchor. */
 export const makeGetTrustAnchor = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(getTrustAnchorOperation()),
   );
 
 /** Imports the certificate revocation list (CRL). A CRL is a list of certificates that have been revoked by the issuing certificate Authority (CA).In order to be properly imported, a CRL must be in PEM format. IAM Roles Anywhere validates against the CRL before issuing credentials. */
 export const makeImportCrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(importCrlOperation()),
   );
 
 /** Lists all certificate revocation lists (CRL) in the authenticated account and Amazon Web Services Region. This call returns one page. Use listCrlsPages to read subsequent pages. */
 export const makeListCrls = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(listCrlsOperation()),
   );
 
 /** Lists all profiles in the authenticated account and Amazon Web Services Region. This call returns one page. Use listProfilesPages to read subsequent pages. */
 export const makeListProfiles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(listProfilesOperation()),
   );
 
 /** Lists the subjects in the authenticated account and Amazon Web Services Region. This call returns one page. Use listSubjectsPages to read subsequent pages. */
 export const makeListSubjects = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(listSubjectsOperation()),
   );
 
 /** Lists the tags attached to the resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(listTagsForResourceOperation()),
   );
 
 /** Lists the trust anchors in the authenticated account and Amazon Web Services Region. This call returns one page. Use listTrustAnchorsPages to read subsequent pages. */
 export const makeListTrustAnchors = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(listTrustAnchorsOperation()),
   );
 
 /** Put an entry in the attribute mapping rules that will be enforced by a given profile. A mapping specifies a certificate field and one or more specifiers that have contextual meanings. */
 export const makePutAttributeMapping = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(putAttributeMappingOperation()),
   );
 
 /** Attaches a list of notification settings to a trust anchor. */
 export const makePutNotificationSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(putNotificationSettingsOperation()),
   );
 
 /** Resets the custom notification setting to IAM Roles Anywhere default setting. */
 export const makeResetNotificationSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(
       resetNotificationSettingsOperation(),
     ),
@@ -1047,119 +1059,114 @@ export const makeResetNotificationSettings = () =>
 
 /** Attaches tags to a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(tagResourceOperation()),
   );
 
 /** Removes tags from the resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(untagResourceOperation()),
   );
 
 /** Updates the certificate revocation list (CRL). A CRL is a list of certificates that have been revoked by the issuing certificate authority (CA). IAM Roles Anywhere validates against the CRL before issuing credentials. */
 export const makeUpdateCrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(updateCrlOperation()),
   );
 
 /** Updates a profile, a list of the roles that IAM Roles Anywhere service is trusted to assume. You use profiles to intersect permissions with IAM managed policies. */
 export const makeUpdateProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(updateProfileOperation()),
   );
 
 /** Updates a trust anchor. You establish trust between IAM Roles Anywhere and your certificate authority (CA) by configuring a trust anchor. You can define a trust anchor as a reference to an Private Certificate Authority (Private CA) or by uploading a CA certificate. Your Amazon Web Services workloads can authenticate with the trust anchor using certificates issued by the CA in exchange for temporary Amazon Web Services credentials. */
 export const makeUpdateTrustAnchor = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rolesAnywhereService)(updateTrustAnchorOperation()),
   );
 
 /** The makeRolesAnywhereClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeRolesAnywhereClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(rolesAnywhereService);
-    const bindOperationPages = aws.bindOperationPages(rolesAnywhereService);
-    const listCrlsOperationDefinition = listCrlsOperation();
-    const listProfilesOperationDefinition = listProfilesOperation();
-    const listSubjectsOperationDefinition = listSubjectsOperation();
-    const listTrustAnchorsOperationDefinition = listTrustAnchorsOperation();
-    return {
-      /** Creates a profile, a list of the roles that Roles Anywhere service is trusted to assume. You use profiles to intersect permissions with IAM managed policies. */
-      createProfile: bindOperation(createProfileOperation()),
-      /** Creates a trust anchor to establish trust between IAM Roles Anywhere and your certificate authority (CA). You can define a trust anchor as a reference to an Private Certificate Authority (Private CA) or by uploading a CA certificate. Your Amazon Web Services workloads can authenticate with the trust anchor using certificates issued by the CA in exchange for temporary Amazon Web Services credentials. */
-      createTrustAnchor: bindOperation(createTrustAnchorOperation()),
-      /** Delete an entry from the attribute mapping rules enforced by a given profile. */
-      deleteAttributeMapping: bindOperation(deleteAttributeMappingOperation()),
-      /** Deletes a certificate revocation list (CRL). */
-      deleteCrl: bindOperation(deleteCrlOperation()),
-      /** Deletes a profile. */
-      deleteProfile: bindOperation(deleteProfileOperation()),
-      /** Deletes a trust anchor. */
-      deleteTrustAnchor: bindOperation(deleteTrustAnchorOperation()),
-      /** Disables a certificate revocation list (CRL). */
-      disableCrl: bindOperation(disableCrlOperation()),
-      /** Disables a profile. When disabled, temporary credential requests with this profile fail. */
-      disableProfile: bindOperation(disableProfileOperation()),
-      /** Disables a trust anchor. When disabled, temporary credential requests specifying this trust anchor are unauthorized. */
-      disableTrustAnchor: bindOperation(disableTrustAnchorOperation()),
-      /** Enables a certificate revocation list (CRL). When enabled, certificates stored in the CRL are unauthorized to receive session credentials. */
-      enableCrl: bindOperation(enableCrlOperation()),
-      /** Enables temporary credential requests for a profile. */
-      enableProfile: bindOperation(enableProfileOperation()),
-      /** Enables a trust anchor. When enabled, certificates in the trust anchor chain are authorized for trust validation. */
-      enableTrustAnchor: bindOperation(enableTrustAnchorOperation()),
-      /** Gets a certificate revocation list (CRL). */
-      getCrl: bindOperation(getCrlOperation()),
-      /** Gets a profile. */
-      getProfile: bindOperation(getProfileOperation()),
-      /** Gets a subject, which associates a certificate identity with authentication attempts. The subject stores auditing information such as the status of the last authentication attempt, the certificate data used in the attempt, and the last time the associated identity attempted authentication. */
-      getSubject: bindOperation(getSubjectOperation()),
-      /** Gets a trust anchor. */
-      getTrustAnchor: bindOperation(getTrustAnchorOperation()),
-      /** Imports the certificate revocation list (CRL). A CRL is a list of certificates that have been revoked by the issuing certificate Authority (CA).In order to be properly imported, a CRL must be in PEM format. IAM Roles Anywhere validates against the CRL before issuing credentials. */
-      importCrl: bindOperation(importCrlOperation()),
-      /** Lists all certificate revocation lists (CRL) in the authenticated account and Amazon Web Services Region. This call returns one page. Use listCrlsPages to read subsequent pages. */
-      listCrls: bindOperation(listCrlsOperationDefinition),
-      /** Lists all profiles in the authenticated account and Amazon Web Services Region. This call returns one page. Use listProfilesPages to read subsequent pages. */
-      listProfiles: bindOperation(listProfilesOperationDefinition),
-      /** Lists the subjects in the authenticated account and Amazon Web Services Region. This call returns one page. Use listSubjectsPages to read subsequent pages. */
-      listSubjects: bindOperation(listSubjectsOperationDefinition),
-      /** Lists the tags attached to the resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Lists the trust anchors in the authenticated account and Amazon Web Services Region. This call returns one page. Use listTrustAnchorsPages to read subsequent pages. */
-      listTrustAnchors: bindOperation(listTrustAnchorsOperationDefinition),
-      /** Put an entry in the attribute mapping rules that will be enforced by a given profile. A mapping specifies a certificate field and one or more specifiers that have contextual meanings. */
-      putAttributeMapping: bindOperation(putAttributeMappingOperation()),
-      /** Attaches a list of notification settings to a trust anchor. */
-      putNotificationSettings: bindOperation(
-        putNotificationSettingsOperation(),
-      ),
-      /** Resets the custom notification setting to IAM Roles Anywhere default setting. */
-      resetNotificationSettings: bindOperation(
-        resetNotificationSettingsOperation(),
-      ),
-      /** Attaches tags to a resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes tags from the resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the certificate revocation list (CRL). A CRL is a list of certificates that have been revoked by the issuing certificate authority (CA). IAM Roles Anywhere validates against the CRL before issuing credentials. */
-      updateCrl: bindOperation(updateCrlOperation()),
-      /** Updates a profile, a list of the roles that IAM Roles Anywhere service is trusted to assume. You use profiles to intersect permissions with IAM managed policies. */
-      updateProfile: bindOperation(updateProfileOperation()),
-      /** Updates a trust anchor. You establish trust between IAM Roles Anywhere and your certificate authority (CA) by configuring a trust anchor. You can define a trust anchor as a reference to an Private Certificate Authority (Private CA) or by uploading a CA certificate. Your Amazon Web Services workloads can authenticate with the trust anchor using certificates issued by the CA in exchange for temporary Amazon Web Services credentials. */
-      updateTrustAnchor: bindOperation(updateTrustAnchorOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCrlsPages: bindOperationPages(listCrlsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listProfilesPages: bindOperationPages(listProfilesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSubjectsPages: bindOperationPages(listSubjectsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTrustAnchorsPages: bindOperationPages(
-        listTrustAnchorsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeRolesAnywhereClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(rolesAnywhereService);
+  const bindOperationPages = aws.bindOperationPages(rolesAnywhereService);
+  const listCrlsOperationDefinition = listCrlsOperation();
+  const listProfilesOperationDefinition = listProfilesOperation();
+  const listSubjectsOperationDefinition = listSubjectsOperation();
+  const listTrustAnchorsOperationDefinition = listTrustAnchorsOperation();
+  return {
+    /** Creates a profile, a list of the roles that Roles Anywhere service is trusted to assume. You use profiles to intersect permissions with IAM managed policies. */
+    createProfile: bindOperation(createProfileOperation()),
+    /** Creates a trust anchor to establish trust between IAM Roles Anywhere and your certificate authority (CA). You can define a trust anchor as a reference to an Private Certificate Authority (Private CA) or by uploading a CA certificate. Your Amazon Web Services workloads can authenticate with the trust anchor using certificates issued by the CA in exchange for temporary Amazon Web Services credentials. */
+    createTrustAnchor: bindOperation(createTrustAnchorOperation()),
+    /** Delete an entry from the attribute mapping rules enforced by a given profile. */
+    deleteAttributeMapping: bindOperation(deleteAttributeMappingOperation()),
+    /** Deletes a certificate revocation list (CRL). */
+    deleteCrl: bindOperation(deleteCrlOperation()),
+    /** Deletes a profile. */
+    deleteProfile: bindOperation(deleteProfileOperation()),
+    /** Deletes a trust anchor. */
+    deleteTrustAnchor: bindOperation(deleteTrustAnchorOperation()),
+    /** Disables a certificate revocation list (CRL). */
+    disableCrl: bindOperation(disableCrlOperation()),
+    /** Disables a profile. When disabled, temporary credential requests with this profile fail. */
+    disableProfile: bindOperation(disableProfileOperation()),
+    /** Disables a trust anchor. When disabled, temporary credential requests specifying this trust anchor are unauthorized. */
+    disableTrustAnchor: bindOperation(disableTrustAnchorOperation()),
+    /** Enables a certificate revocation list (CRL). When enabled, certificates stored in the CRL are unauthorized to receive session credentials. */
+    enableCrl: bindOperation(enableCrlOperation()),
+    /** Enables temporary credential requests for a profile. */
+    enableProfile: bindOperation(enableProfileOperation()),
+    /** Enables a trust anchor. When enabled, certificates in the trust anchor chain are authorized for trust validation. */
+    enableTrustAnchor: bindOperation(enableTrustAnchorOperation()),
+    /** Gets a certificate revocation list (CRL). */
+    getCrl: bindOperation(getCrlOperation()),
+    /** Gets a profile. */
+    getProfile: bindOperation(getProfileOperation()),
+    /** Gets a subject, which associates a certificate identity with authentication attempts. The subject stores auditing information such as the status of the last authentication attempt, the certificate data used in the attempt, and the last time the associated identity attempted authentication. */
+    getSubject: bindOperation(getSubjectOperation()),
+    /** Gets a trust anchor. */
+    getTrustAnchor: bindOperation(getTrustAnchorOperation()),
+    /** Imports the certificate revocation list (CRL). A CRL is a list of certificates that have been revoked by the issuing certificate Authority (CA).In order to be properly imported, a CRL must be in PEM format. IAM Roles Anywhere validates against the CRL before issuing credentials. */
+    importCrl: bindOperation(importCrlOperation()),
+    /** Lists all certificate revocation lists (CRL) in the authenticated account and Amazon Web Services Region. This call returns one page. Use listCrlsPages to read subsequent pages. */
+    listCrls: bindOperation(listCrlsOperationDefinition),
+    /** Lists all profiles in the authenticated account and Amazon Web Services Region. This call returns one page. Use listProfilesPages to read subsequent pages. */
+    listProfiles: bindOperation(listProfilesOperationDefinition),
+    /** Lists the subjects in the authenticated account and Amazon Web Services Region. This call returns one page. Use listSubjectsPages to read subsequent pages. */
+    listSubjects: bindOperation(listSubjectsOperationDefinition),
+    /** Lists the tags attached to the resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Lists the trust anchors in the authenticated account and Amazon Web Services Region. This call returns one page. Use listTrustAnchorsPages to read subsequent pages. */
+    listTrustAnchors: bindOperation(listTrustAnchorsOperationDefinition),
+    /** Put an entry in the attribute mapping rules that will be enforced by a given profile. A mapping specifies a certificate field and one or more specifiers that have contextual meanings. */
+    putAttributeMapping: bindOperation(putAttributeMappingOperation()),
+    /** Attaches a list of notification settings to a trust anchor. */
+    putNotificationSettings: bindOperation(putNotificationSettingsOperation()),
+    /** Resets the custom notification setting to IAM Roles Anywhere default setting. */
+    resetNotificationSettings: bindOperation(
+      resetNotificationSettingsOperation(),
+    ),
+    /** Attaches tags to a resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes tags from the resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the certificate revocation list (CRL). A CRL is a list of certificates that have been revoked by the issuing certificate authority (CA). IAM Roles Anywhere validates against the CRL before issuing credentials. */
+    updateCrl: bindOperation(updateCrlOperation()),
+    /** Updates a profile, a list of the roles that IAM Roles Anywhere service is trusted to assume. You use profiles to intersect permissions with IAM managed policies. */
+    updateProfile: bindOperation(updateProfileOperation()),
+    /** Updates a trust anchor. You establish trust between IAM Roles Anywhere and your certificate authority (CA) by configuring a trust anchor. You can define a trust anchor as a reference to an Private Certificate Authority (Private CA) or by uploading a CA certificate. Your Amazon Web Services workloads can authenticate with the trust anchor using certificates issued by the CA in exchange for temporary Amazon Web Services credentials. */
+    updateTrustAnchor: bindOperation(updateTrustAnchorOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCrlsPages: bindOperationPages(listCrlsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listProfilesPages: bindOperationPages(listProfilesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSubjectsPages: bindOperationPages(listSubjectsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTrustAnchorsPages: bindOperationPages(
+      listTrustAnchorsOperationDefinition,
+    ),
+  };
+});

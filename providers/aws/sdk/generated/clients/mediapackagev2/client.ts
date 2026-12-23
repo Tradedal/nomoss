@@ -3,68 +3,68 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  CancelHarvestJobRequest as Schemas_CancelHarvestJobRequest,
-  ConflictException as Schemas_ConflictException,
-  CreateChannelGroupRequest as Schemas_CreateChannelGroupRequest,
-  CreateChannelGroupResponseContent as Schemas_CreateChannelGroupResponseContent,
-  CreateChannelRequest as Schemas_CreateChannelRequest,
-  CreateChannelResponseContent as Schemas_CreateChannelResponseContent,
-  CreateHarvestJobRequest as Schemas_CreateHarvestJobRequest,
-  CreateHarvestJobResponseContent as Schemas_CreateHarvestJobResponseContent,
-  CreateOriginEndpointRequest as Schemas_CreateOriginEndpointRequest,
-  CreateOriginEndpointResponseContent as Schemas_CreateOriginEndpointResponseContent,
-  DeleteChannelGroupRequest as Schemas_DeleteChannelGroupRequest,
-  DeleteChannelPolicyRequest as Schemas_DeleteChannelPolicyRequest,
-  DeleteChannelRequest as Schemas_DeleteChannelRequest,
-  DeleteOriginEndpointPolicyRequest as Schemas_DeleteOriginEndpointPolicyRequest,
-  DeleteOriginEndpointRequest as Schemas_DeleteOriginEndpointRequest,
-  GetChannelGroupRequest as Schemas_GetChannelGroupRequest,
-  GetChannelGroupResponseContent as Schemas_GetChannelGroupResponseContent,
-  GetChannelPolicyRequest as Schemas_GetChannelPolicyRequest,
-  GetChannelPolicyResponseContent as Schemas_GetChannelPolicyResponseContent,
-  GetChannelRequest as Schemas_GetChannelRequest,
-  GetChannelResponseContent as Schemas_GetChannelResponseContent,
-  GetHarvestJobRequest as Schemas_GetHarvestJobRequest,
-  GetHarvestJobResponseContent as Schemas_GetHarvestJobResponseContent,
-  GetOriginEndpointPolicyRequest as Schemas_GetOriginEndpointPolicyRequest,
-  GetOriginEndpointPolicyResponseContent as Schemas_GetOriginEndpointPolicyResponseContent,
-  GetOriginEndpointRequest as Schemas_GetOriginEndpointRequest,
-  GetOriginEndpointResponseContent as Schemas_GetOriginEndpointResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListChannelGroupsRequest as Schemas_ListChannelGroupsRequest,
-  ListChannelGroupsResponseContent as Schemas_ListChannelGroupsResponseContent,
-  ListChannelsRequest as Schemas_ListChannelsRequest,
-  ListChannelsResponseContent as Schemas_ListChannelsResponseContent,
-  ListHarvestJobsRequest as Schemas_ListHarvestJobsRequest,
-  ListHarvestJobsResponseContent as Schemas_ListHarvestJobsResponseContent,
-  ListOriginEndpointsRequest as Schemas_ListOriginEndpointsRequest,
-  ListOriginEndpointsResponseContent as Schemas_ListOriginEndpointsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  PutChannelPolicyRequest as Schemas_PutChannelPolicyRequest,
-  PutOriginEndpointPolicyRequest as Schemas_PutOriginEndpointPolicyRequest,
-  ResetChannelStateRequest as Schemas_ResetChannelStateRequest,
-  ResetChannelStateResponseContent as Schemas_ResetChannelStateResponseContent,
-  ResetOriginEndpointStateRequest as Schemas_ResetOriginEndpointStateRequest,
-  ResetOriginEndpointStateResponseContent as Schemas_ResetOriginEndpointStateResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateChannelGroupRequest as Schemas_UpdateChannelGroupRequest,
-  UpdateChannelGroupResponseContent as Schemas_UpdateChannelGroupResponseContent,
-  UpdateChannelRequest as Schemas_UpdateChannelRequest,
-  UpdateChannelResponseContent as Schemas_UpdateChannelResponseContent,
-  UpdateOriginEndpointRequest as Schemas_UpdateOriginEndpointRequest,
-  UpdateOriginEndpointResponseContent as Schemas_UpdateOriginEndpointResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  CancelHarvestJobRequest,
+  ConflictException,
+  CreateChannelGroupRequest,
+  CreateChannelGroupResponseContent,
+  CreateChannelRequest,
+  CreateChannelResponseContent,
+  CreateHarvestJobRequest,
+  CreateHarvestJobResponseContent,
+  CreateOriginEndpointRequest,
+  CreateOriginEndpointResponseContent,
+  DeleteChannelGroupRequest,
+  DeleteChannelPolicyRequest,
+  DeleteChannelRequest,
+  DeleteOriginEndpointPolicyRequest,
+  DeleteOriginEndpointRequest,
+  GetChannelGroupRequest,
+  GetChannelGroupResponseContent,
+  GetChannelPolicyRequest,
+  GetChannelPolicyResponseContent,
+  GetChannelRequest,
+  GetChannelResponseContent,
+  GetHarvestJobRequest,
+  GetHarvestJobResponseContent,
+  GetOriginEndpointPolicyRequest,
+  GetOriginEndpointPolicyResponseContent,
+  GetOriginEndpointRequest,
+  GetOriginEndpointResponseContent,
+  InternalServerException,
+  ListChannelGroupsRequest,
+  ListChannelGroupsResponseContent,
+  ListChannelsRequest,
+  ListChannelsResponseContent,
+  ListHarvestJobsRequest,
+  ListHarvestJobsResponseContent,
+  ListOriginEndpointsRequest,
+  ListOriginEndpointsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  PutChannelPolicyRequest,
+  PutOriginEndpointPolicyRequest,
+  ResetChannelStateRequest,
+  ResetChannelStateResponseContent,
+  ResetOriginEndpointStateRequest,
+  ResetOriginEndpointStateResponseContent,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateChannelGroupRequest,
+  UpdateChannelGroupResponseContent,
+  UpdateChannelRequest,
+  UpdateChannelResponseContent,
+  UpdateOriginEndpointRequest,
+  UpdateOriginEndpointResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const mediaPackageV2Service: AwsServiceDefinition = {
@@ -197,43 +197,43 @@ export const mediaPackageV2Service: AwsServiceDefinition = {
 const mediaPackageV2ErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const mediaPackageV2ErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const mediaPackageV2ErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const mediaPackageV2ErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const mediaPackageV2ErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const mediaPackageV2ErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const mediaPackageV2ErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const cancelHarvestJobOperation = () =>
@@ -245,24 +245,22 @@ const cancelHarvestJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CancelHarvestJobRequest.mapFields(
-        FxStruct_pick([
+      params: CancelHarvestJobRequest.mapFields(
+        pick([
           "HarvestJobName",
           "ChannelName",
           "OriginEndpointName",
           "ChannelGroupName",
         ]),
       ),
-      headers: Schemas_CancelHarvestJobRequest.mapFields(
-        FxStruct_pick(["ETag"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      headers: CancelHarvestJobRequest.mapFields(pick(["ETag"])).pipe(
+        encodeKeys({
           ETag: "x-amzn-update-if-match",
         }),
       ),
     },
-    input: Schemas_CancelHarvestJobRequest,
-    output: HttpApiSchema_Empty(200),
+    input: CancelHarvestJobRequest,
+    output: Empty(200),
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -283,18 +281,14 @@ const createChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateChannelRequest.mapFields(
-        FxStruct_pick(["ChannelGroupName"]),
-      ),
-      headers: Schemas_CreateChannelRequest.mapFields(
-        FxStruct_pick(["ClientToken"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: CreateChannelRequest.mapFields(pick(["ChannelGroupName"])),
+      headers: CreateChannelRequest.mapFields(pick(["ClientToken"])).pipe(
+        encodeKeys({
           ClientToken: "x-amzn-client-token",
         }),
       ),
-      payload: Schemas_CreateChannelRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateChannelRequest.mapFields(
+        pick([
           "InputSwitchConfiguration",
           "ChannelName",
           "Description",
@@ -306,8 +300,8 @@ const createChannelOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateChannelRequest,
-    output: Schemas_CreateChannelResponseContent,
+    input: CreateChannelRequest,
+    output: CreateChannelResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -329,19 +323,17 @@ const createChannelGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      headers: Schemas_CreateChannelGroupRequest.mapFields(
-        FxStruct_pick(["ClientToken"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      headers: CreateChannelGroupRequest.mapFields(pick(["ClientToken"])).pipe(
+        encodeKeys({
           ClientToken: "x-amzn-client-token",
         }),
       ),
-      payload: Schemas_CreateChannelGroupRequest.mapFields(
-        FxStruct_pick(["Description", "ChannelGroupName", "tags"]),
+      payload: CreateChannelGroupRequest.mapFields(
+        pick(["Description", "ChannelGroupName", "tags"]),
       ),
     },
-    input: Schemas_CreateChannelGroupRequest,
-    output: Schemas_CreateChannelGroupResponseContent,
+    input: CreateChannelGroupRequest,
+    output: CreateChannelGroupResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -363,22 +355,16 @@ const createHarvestJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateHarvestJobRequest.mapFields(
-        FxStruct_pick([
-          "ChannelName",
-          "OriginEndpointName",
-          "ChannelGroupName",
-        ]),
+      params: CreateHarvestJobRequest.mapFields(
+        pick(["ChannelName", "OriginEndpointName", "ChannelGroupName"]),
       ),
-      headers: Schemas_CreateHarvestJobRequest.mapFields(
-        FxStruct_pick(["ClientToken"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      headers: CreateHarvestJobRequest.mapFields(pick(["ClientToken"])).pipe(
+        encodeKeys({
           ClientToken: "x-amzn-client-token",
         }),
       ),
-      payload: Schemas_CreateHarvestJobRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateHarvestJobRequest.mapFields(
+        pick([
           "Destination",
           "HarvestJobName",
           "Description",
@@ -388,8 +374,8 @@ const createHarvestJobOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateHarvestJobRequest,
-    output: Schemas_CreateHarvestJobResponseContent,
+    input: CreateHarvestJobRequest,
+    output: CreateHarvestJobResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -411,18 +397,18 @@ const createOriginEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateOriginEndpointRequest.mapFields(
-        FxStruct_pick(["ChannelName", "ChannelGroupName"]),
+      params: CreateOriginEndpointRequest.mapFields(
+        pick(["ChannelName", "ChannelGroupName"]),
       ),
-      headers: Schemas_CreateOriginEndpointRequest.mapFields(
-        FxStruct_pick(["ClientToken"]),
+      headers: CreateOriginEndpointRequest.mapFields(
+        pick(["ClientToken"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ClientToken: "x-amzn-client-token",
         }),
       ),
-      payload: Schemas_CreateOriginEndpointRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateOriginEndpointRequest.mapFields(
+        pick([
           "MssManifests",
           "Description",
           "LowLatencyHlsManifests",
@@ -439,8 +425,8 @@ const createOriginEndpointOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateOriginEndpointRequest,
-    output: Schemas_CreateOriginEndpointResponseContent,
+    input: CreateOriginEndpointRequest,
+    output: CreateOriginEndpointResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -461,12 +447,12 @@ const deleteChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteChannelRequest.mapFields(
-        FxStruct_pick(["ChannelName", "ChannelGroupName"]),
+      params: DeleteChannelRequest.mapFields(
+        pick(["ChannelName", "ChannelGroupName"]),
       ),
     },
-    input: Schemas_DeleteChannelRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteChannelRequest,
+    output: Empty(200),
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -485,12 +471,10 @@ const deleteChannelGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteChannelGroupRequest.mapFields(
-        FxStruct_pick(["ChannelGroupName"]),
-      ),
+      params: DeleteChannelGroupRequest.mapFields(pick(["ChannelGroupName"])),
     },
-    input: Schemas_DeleteChannelGroupRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteChannelGroupRequest,
+    output: Empty(200),
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -509,12 +493,12 @@ const deleteChannelPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteChannelPolicyRequest.mapFields(
-        FxStruct_pick(["ChannelName", "ChannelGroupName"]),
+      params: DeleteChannelPolicyRequest.mapFields(
+        pick(["ChannelName", "ChannelGroupName"]),
       ),
     },
-    input: Schemas_DeleteChannelPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteChannelPolicyRequest,
+    output: Empty(200),
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -533,16 +517,12 @@ const deleteOriginEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteOriginEndpointRequest.mapFields(
-        FxStruct_pick([
-          "ChannelName",
-          "OriginEndpointName",
-          "ChannelGroupName",
-        ]),
+      params: DeleteOriginEndpointRequest.mapFields(
+        pick(["ChannelName", "OriginEndpointName", "ChannelGroupName"]),
       ),
     },
-    input: Schemas_DeleteOriginEndpointRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteOriginEndpointRequest,
+    output: Empty(200),
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorInternalServerException,
@@ -560,16 +540,12 @@ const deleteOriginEndpointPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteOriginEndpointPolicyRequest.mapFields(
-        FxStruct_pick([
-          "ChannelName",
-          "OriginEndpointName",
-          "ChannelGroupName",
-        ]),
+      params: DeleteOriginEndpointPolicyRequest.mapFields(
+        pick(["ChannelName", "OriginEndpointName", "ChannelGroupName"]),
       ),
     },
-    input: Schemas_DeleteOriginEndpointPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteOriginEndpointPolicyRequest,
+    output: Empty(200),
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -588,12 +564,12 @@ const getChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetChannelRequest.mapFields(
-        FxStruct_pick(["ChannelName", "ChannelGroupName"]),
+      params: GetChannelRequest.mapFields(
+        pick(["ChannelName", "ChannelGroupName"]),
       ),
     },
-    input: Schemas_GetChannelRequest,
-    output: Schemas_GetChannelResponseContent,
+    input: GetChannelRequest,
+    output: GetChannelResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorInternalServerException,
@@ -612,12 +588,10 @@ const getChannelGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetChannelGroupRequest.mapFields(
-        FxStruct_pick(["ChannelGroupName"]),
-      ),
+      params: GetChannelGroupRequest.mapFields(pick(["ChannelGroupName"])),
     },
-    input: Schemas_GetChannelGroupRequest,
-    output: Schemas_GetChannelGroupResponseContent,
+    input: GetChannelGroupRequest,
+    output: GetChannelGroupResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorInternalServerException,
@@ -636,12 +610,12 @@ const getChannelPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetChannelPolicyRequest.mapFields(
-        FxStruct_pick(["ChannelName", "ChannelGroupName"]),
+      params: GetChannelPolicyRequest.mapFields(
+        pick(["ChannelName", "ChannelGroupName"]),
       ),
     },
-    input: Schemas_GetChannelPolicyRequest,
-    output: Schemas_GetChannelPolicyResponseContent,
+    input: GetChannelPolicyRequest,
+    output: GetChannelPolicyResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorInternalServerException,
@@ -660,8 +634,8 @@ const getHarvestJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetHarvestJobRequest.mapFields(
-        FxStruct_pick([
+      params: GetHarvestJobRequest.mapFields(
+        pick([
           "HarvestJobName",
           "ChannelName",
           "OriginEndpointName",
@@ -669,8 +643,8 @@ const getHarvestJobOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GetHarvestJobRequest,
-    output: Schemas_GetHarvestJobResponseContent,
+    input: GetHarvestJobRequest,
+    output: GetHarvestJobResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorInternalServerException,
@@ -689,16 +663,12 @@ const getOriginEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetOriginEndpointRequest.mapFields(
-        FxStruct_pick([
-          "ChannelName",
-          "OriginEndpointName",
-          "ChannelGroupName",
-        ]),
+      params: GetOriginEndpointRequest.mapFields(
+        pick(["ChannelName", "OriginEndpointName", "ChannelGroupName"]),
       ),
     },
-    input: Schemas_GetOriginEndpointRequest,
-    output: Schemas_GetOriginEndpointResponseContent,
+    input: GetOriginEndpointRequest,
+    output: GetOriginEndpointResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorInternalServerException,
@@ -717,16 +687,12 @@ const getOriginEndpointPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetOriginEndpointPolicyRequest.mapFields(
-        FxStruct_pick([
-          "ChannelName",
-          "OriginEndpointName",
-          "ChannelGroupName",
-        ]),
+      params: GetOriginEndpointPolicyRequest.mapFields(
+        pick(["ChannelName", "OriginEndpointName", "ChannelGroupName"]),
       ),
     },
-    input: Schemas_GetOriginEndpointPolicyRequest,
-    output: Schemas_GetOriginEndpointPolicyResponseContent,
+    input: GetOriginEndpointPolicyRequest,
+    output: GetOriginEndpointPolicyResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorInternalServerException,
@@ -749,17 +715,17 @@ const listChannelGroupsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListChannelGroupsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListChannelGroupsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListChannelGroupsRequest,
-    output: Schemas_ListChannelGroupsResponseContent,
+    input: ListChannelGroupsRequest,
+    output: ListChannelGroupsResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorInternalServerException,
@@ -781,20 +747,18 @@ const listChannelsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListChannelsRequest.mapFields(
-        FxStruct_pick(["ChannelGroupName"]),
-      ),
-      query: Schemas_ListChannelsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      params: ListChannelsRequest.mapFields(pick(["ChannelGroupName"])),
+      query: ListChannelsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListChannelsRequest,
-    output: Schemas_ListChannelsResponseContent,
+    input: ListChannelsRequest,
+    output: ListChannelsResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorInternalServerException,
@@ -817,11 +781,9 @@ const listHarvestJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListHarvestJobsRequest.mapFields(
-        FxStruct_pick(["ChannelGroupName"]),
-      ),
-      query: Schemas_ListHarvestJobsRequest.mapFields(
-        FxStruct_pick([
+      params: ListHarvestJobsRequest.mapFields(pick(["ChannelGroupName"])),
+      query: ListHarvestJobsRequest.mapFields(
+        pick([
           "Status",
           "ChannelName",
           "NextToken",
@@ -829,7 +791,7 @@ const listHarvestJobsOperation = () =>
           "OriginEndpointName",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           Status: "includeStatus",
           ChannelName: "channelName",
           NextToken: "nextToken",
@@ -838,8 +800,8 @@ const listHarvestJobsOperation = () =>
         }),
       ),
     },
-    input: Schemas_ListHarvestJobsRequest,
-    output: Schemas_ListHarvestJobsResponseContent,
+    input: ListHarvestJobsRequest,
+    output: ListHarvestJobsResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorInternalServerException,
@@ -862,20 +824,20 @@ const listOriginEndpointsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListOriginEndpointsRequest.mapFields(
-        FxStruct_pick(["ChannelName", "ChannelGroupName"]),
+      params: ListOriginEndpointsRequest.mapFields(
+        pick(["ChannelName", "ChannelGroupName"]),
       ),
-      query: Schemas_ListOriginEndpointsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListOriginEndpointsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListOriginEndpointsRequest,
-    output: Schemas_ListOriginEndpointsResponseContent,
+    input: ListOriginEndpointsRequest,
+    output: ListOriginEndpointsResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorInternalServerException,
@@ -894,12 +856,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [mediaPackageV2ErrorValidationException],
   }) as const;
 
@@ -912,15 +872,13 @@ const putChannelPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutChannelPolicyRequest.mapFields(
-        FxStruct_pick(["ChannelName", "ChannelGroupName"]),
+      params: PutChannelPolicyRequest.mapFields(
+        pick(["ChannelName", "ChannelGroupName"]),
       ),
-      payload: Schemas_PutChannelPolicyRequest.mapFields(
-        FxStruct_pick(["Policy"]),
-      ),
+      payload: PutChannelPolicyRequest.mapFields(pick(["Policy"])),
     },
-    input: Schemas_PutChannelPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutChannelPolicyRequest,
+    output: Empty(200),
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -940,19 +898,15 @@ const putOriginEndpointPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutOriginEndpointPolicyRequest.mapFields(
-        FxStruct_pick([
-          "ChannelName",
-          "OriginEndpointName",
-          "ChannelGroupName",
-        ]),
+      params: PutOriginEndpointPolicyRequest.mapFields(
+        pick(["ChannelName", "OriginEndpointName", "ChannelGroupName"]),
       ),
-      payload: Schemas_PutOriginEndpointPolicyRequest.mapFields(
-        FxStruct_pick(["Policy", "CdnAuthConfiguration"]),
+      payload: PutOriginEndpointPolicyRequest.mapFields(
+        pick(["Policy", "CdnAuthConfiguration"]),
       ),
     },
-    input: Schemas_PutOriginEndpointPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutOriginEndpointPolicyRequest,
+    output: Empty(200),
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -972,12 +926,12 @@ const resetChannelStateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ResetChannelStateRequest.mapFields(
-        FxStruct_pick(["ChannelName", "ChannelGroupName"]),
+      params: ResetChannelStateRequest.mapFields(
+        pick(["ChannelName", "ChannelGroupName"]),
       ),
     },
-    input: Schemas_ResetChannelStateRequest,
-    output: Schemas_ResetChannelStateResponseContent,
+    input: ResetChannelStateRequest,
+    output: ResetChannelStateResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -997,16 +951,12 @@ const resetOriginEndpointStateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ResetOriginEndpointStateRequest.mapFields(
-        FxStruct_pick([
-          "ChannelName",
-          "OriginEndpointName",
-          "ChannelGroupName",
-        ]),
+      params: ResetOriginEndpointStateRequest.mapFields(
+        pick(["ChannelName", "OriginEndpointName", "ChannelGroupName"]),
       ),
     },
-    input: Schemas_ResetOriginEndpointStateRequest,
-    output: Schemas_ResetOriginEndpointStateResponseContent,
+    input: ResetOriginEndpointStateRequest,
+    output: ResetOriginEndpointStateResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -1026,13 +976,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["ResourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [mediaPackageV2ErrorValidationException],
   }) as const;
 
@@ -1045,19 +993,15 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["TagKeys"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: UntagResourceRequest.mapFields(pick(["ResourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [mediaPackageV2ErrorValidationException],
   }) as const;
 
@@ -1070,18 +1014,16 @@ const updateChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateChannelRequest.mapFields(
-        FxStruct_pick(["ChannelName", "ChannelGroupName"]),
+      params: UpdateChannelRequest.mapFields(
+        pick(["ChannelName", "ChannelGroupName"]),
       ),
-      headers: Schemas_UpdateChannelRequest.mapFields(
-        FxStruct_pick(["ETag"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      headers: UpdateChannelRequest.mapFields(pick(["ETag"])).pipe(
+        encodeKeys({
           ETag: "x-amzn-update-if-match",
         }),
       ),
-      payload: Schemas_UpdateChannelRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateChannelRequest.mapFields(
+        pick([
           "InputSwitchConfiguration",
           "Description",
           "MultiviewConfiguration",
@@ -1089,8 +1031,8 @@ const updateChannelOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateChannelRequest,
-    output: Schemas_UpdateChannelResponseContent,
+    input: UpdateChannelRequest,
+    output: UpdateChannelResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -1110,22 +1052,16 @@ const updateChannelGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateChannelGroupRequest.mapFields(
-        FxStruct_pick(["ChannelGroupName"]),
-      ),
-      headers: Schemas_UpdateChannelGroupRequest.mapFields(
-        FxStruct_pick(["ETag"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: UpdateChannelGroupRequest.mapFields(pick(["ChannelGroupName"])),
+      headers: UpdateChannelGroupRequest.mapFields(pick(["ETag"])).pipe(
+        encodeKeys({
           ETag: "x-amzn-update-if-match",
         }),
       ),
-      payload: Schemas_UpdateChannelGroupRequest.mapFields(
-        FxStruct_pick(["Description"]),
-      ),
+      payload: UpdateChannelGroupRequest.mapFields(pick(["Description"])),
     },
-    input: Schemas_UpdateChannelGroupRequest,
-    output: Schemas_UpdateChannelGroupResponseContent,
+    input: UpdateChannelGroupRequest,
+    output: UpdateChannelGroupResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -1145,22 +1081,16 @@ const updateOriginEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateOriginEndpointRequest.mapFields(
-        FxStruct_pick([
-          "ChannelName",
-          "OriginEndpointName",
-          "ChannelGroupName",
-        ]),
+      params: UpdateOriginEndpointRequest.mapFields(
+        pick(["ChannelName", "OriginEndpointName", "ChannelGroupName"]),
       ),
-      headers: Schemas_UpdateOriginEndpointRequest.mapFields(
-        FxStruct_pick(["ETag"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      headers: UpdateOriginEndpointRequest.mapFields(pick(["ETag"])).pipe(
+        encodeKeys({
           ETag: "x-amzn-update-if-match",
         }),
       ),
-      payload: Schemas_UpdateOriginEndpointRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateOriginEndpointRequest.mapFields(
+        pick([
           "MssManifests",
           "Description",
           "LowLatencyHlsManifests",
@@ -1175,8 +1105,8 @@ const updateOriginEndpointOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateOriginEndpointRequest,
-    output: Schemas_UpdateOriginEndpointResponseContent,
+    input: UpdateOriginEndpointRequest,
+    output: UpdateOriginEndpointResponseContent,
     errors: [
       mediaPackageV2ErrorAccessDeniedException,
       mediaPackageV2ErrorConflictException,
@@ -1190,61 +1120,61 @@ const updateOriginEndpointOperation = () =>
 
 /** Cancels an in-progress harvest job. Success means AWS accepted the request. */
 export const makeCancelHarvestJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(cancelHarvestJobOperation()),
   );
 
 /** Create a channel to start receiving content streams. The channel represents the input to MediaPackage for incoming live content from an encoder such as AWS Elemental MediaLive. The channel receives content, and after packaging it, outputs it through an origin endpoint to downstream devices (such as video players or CDNs) that request the content. You can create only one channel with each request. We recommend that you spread out channels between channel groups, such as putting redundant channels in the same AWS Region in different channel groups. */
 export const makeCreateChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(createChannelOperation()),
   );
 
 /** Create a channel group to group your channels and origin endpoints. A channel group is the top-level resource that consists of channels and origin endpoints that are associated with it and that provides predictable URLs for stream delivery. All channels and origin endpoints within the channel group are guaranteed to share the DNS. You can create only one channel group with each request. */
 export const makeCreateChannelGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(createChannelGroupOperation()),
   );
 
 /** Creates a new harvest job to export content from a MediaPackage v2 channel to an S3 bucket. */
 export const makeCreateHarvestJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(createHarvestJobOperation()),
   );
 
 /** The endpoint is attached to a channel, and represents the output of the live content. You can associate multiple endpoints to a single channel. Each endpoint gives players and downstream CDNs (such as Amazon CloudFront) access to the content for playback. Content can't be served from a channel until it has an endpoint. You can create only one endpoint with each request. */
 export const makeCreateOriginEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(createOriginEndpointOperation()),
   );
 
 /** Delete a channel to stop AWS Elemental MediaPackage from receiving further content. You must delete the channel's origin endpoints before you can delete the channel. Success means AWS accepted the request. */
 export const makeDeleteChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(deleteChannelOperation()),
   );
 
 /** Delete a channel group. You must delete the channel group's channels and origin endpoints before you can delete the channel group. If you delete a channel group, you'll lose access to the egress domain and will have to create a new channel group to replace it. Success means AWS accepted the request. */
 export const makeDeleteChannelGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(deleteChannelGroupOperation()),
   );
 
 /** Delete a channel policy. Success means AWS accepted the request. */
 export const makeDeleteChannelPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(deleteChannelPolicyOperation()),
   );
 
 /** Origin endpoints can serve content until they're deleted. Delete the endpoint if it should no longer respond to playback requests. You must delete all endpoints from a channel before you can delete the channel. Success means AWS accepted the request. */
 export const makeDeleteOriginEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(deleteOriginEndpointOperation()),
   );
 
 /** Delete an origin endpoint policy. Success means AWS accepted the request. */
 export const makeDeleteOriginEndpointPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(
       deleteOriginEndpointPolicyOperation(),
     ),
@@ -1252,37 +1182,37 @@ export const makeDeleteOriginEndpointPolicy = () =>
 
 /** Retrieves the specified channel that's configured in AWS Elemental MediaPackage. */
 export const makeGetChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(getChannelOperation()),
   );
 
 /** Retrieves the specified channel group that's configured in AWS Elemental MediaPackage. */
 export const makeGetChannelGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(getChannelGroupOperation()),
   );
 
 /** Retrieves the specified channel policy that's configured in AWS Elemental MediaPackage. With policies, you can specify who has access to AWS resources and what actions they can perform on those resources. */
 export const makeGetChannelPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(getChannelPolicyOperation()),
   );
 
 /** Retrieves the details of a specific harvest job. */
 export const makeGetHarvestJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(getHarvestJobOperation()),
   );
 
 /** Retrieves the specified origin endpoint that's configured in AWS Elemental MediaPackage to obtain its playback URL and to view the packaging settings that it's currently using. */
 export const makeGetOriginEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(getOriginEndpointOperation()),
   );
 
 /** Retrieves the specified origin endpoint policy that's configured in AWS Elemental MediaPackage. */
 export const makeGetOriginEndpointPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(
       getOriginEndpointPolicyOperation(),
     ),
@@ -1290,43 +1220,43 @@ export const makeGetOriginEndpointPolicy = () =>
 
 /** Retrieves all channel groups that are configured in Elemental MediaPackage. This call returns one page. Use listChannelGroupsPages to read subsequent pages. */
 export const makeListChannelGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(listChannelGroupsOperation()),
   );
 
 /** Retrieves all channels in a specific channel group that are configured in AWS Elemental MediaPackage. This call returns one page. Use listChannelsPages to read subsequent pages. */
 export const makeListChannels = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(listChannelsOperation()),
   );
 
 /** Retrieves a list of harvest jobs that match the specified criteria. This call returns one page. Use listHarvestJobsPages to read subsequent pages. */
 export const makeListHarvestJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(listHarvestJobsOperation()),
   );
 
 /** Retrieves all origin endpoints in a specific channel that are configured in AWS Elemental MediaPackage. This call returns one page. Use listOriginEndpointsPages to read subsequent pages. */
 export const makeListOriginEndpoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(listOriginEndpointsOperation()),
   );
 
 /** Lists the tags assigned to a resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(listTagsForResourceOperation()),
   );
 
 /** Attaches an IAM policy to the specified channel. With policies, you can specify who has access to AWS resources and what actions they can perform on those resources. You can attach only one policy with each request. Success means AWS accepted the request. */
 export const makePutChannelPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(putChannelPolicyOperation()),
   );
 
 /** Attaches an IAM policy to the specified origin endpoint. You can attach only one policy with each request. Success means AWS accepted the request. */
 export const makePutOriginEndpointPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(
       putOriginEndpointPolicyOperation(),
     ),
@@ -1334,13 +1264,13 @@ export const makePutOriginEndpointPolicy = () =>
 
 /** Resetting the channel can help to clear errors from misconfigurations in the encoder. A reset refreshes the ingest stream and removes previous content. */
 export const makeResetChannelState = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(resetChannelStateOperation()),
   );
 
 /** Resetting the origin endpoint can help to resolve unexpected behavior and other content packaging issues. It also helps to preserve special events when you don't want the previous content to be available for viewing. A reset clears out all previous content from the origin endpoint. */
 export const makeResetOriginEndpointState = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(
       resetOriginEndpointStateOperation(),
     ),
@@ -1348,36 +1278,36 @@ export const makeResetOriginEndpointState = () =>
 
 /** Assigns one of more tags (key-value pairs) to the specified MediaPackage resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(tagResourceOperation()),
   );
 
 /** Removes one or more tags from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(untagResourceOperation()),
   );
 
 /** Update the specified channel. You can edit if MediaPackage sends ingest or egress access logs to the CloudWatch log group, if content will be encrypted, the description on a channel, and your channel's policy settings. You can't edit the name of the channel or CloudFront distribution details. */
 export const makeUpdateChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(updateChannelOperation()),
   );
 
 /** Update the specified channel group. You can edit the description on a channel group for easier identification later from the AWS Elemental MediaPackage console. You can't edit the name of the channel group. */
 export const makeUpdateChannelGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(updateChannelGroupOperation()),
   );
 
 /** Update the specified origin endpoint. Edit the packaging preferences on an endpoint to optimize the viewing experience. You can't edit the name of the endpoint. */
 export const makeUpdateOriginEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaPackageV2Service)(updateOriginEndpointOperation()),
   );
 
 /** The makeMediaPackageV2Client Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeMediaPackageV2Client = /* @__PURE__ */ FxEffect_map(
+export const makeMediaPackageV2Client = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(mediaPackageV2Service);

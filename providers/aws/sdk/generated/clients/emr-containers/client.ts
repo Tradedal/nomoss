@@ -3,63 +3,63 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  CancelJobRunRequest as Schemas_CancelJobRunRequest,
-  CancelJobRunResponseContent as Schemas_CancelJobRunResponseContent,
-  CreateJobTemplateRequest as Schemas_CreateJobTemplateRequest,
-  CreateJobTemplateResponseContent as Schemas_CreateJobTemplateResponseContent,
-  CreateManagedEndpointRequest as Schemas_CreateManagedEndpointRequest,
-  CreateManagedEndpointResponseContent as Schemas_CreateManagedEndpointResponseContent,
-  CreateSecurityConfigurationRequest as Schemas_CreateSecurityConfigurationRequest,
-  CreateSecurityConfigurationResponseContent as Schemas_CreateSecurityConfigurationResponseContent,
-  CreateVirtualClusterRequest as Schemas_CreateVirtualClusterRequest,
-  CreateVirtualClusterResponseContent as Schemas_CreateVirtualClusterResponseContent,
-  DeleteJobTemplateRequest as Schemas_DeleteJobTemplateRequest,
-  DeleteJobTemplateResponseContent as Schemas_DeleteJobTemplateResponseContent,
-  DeleteManagedEndpointRequest as Schemas_DeleteManagedEndpointRequest,
-  DeleteManagedEndpointResponseContent as Schemas_DeleteManagedEndpointResponseContent,
-  DeleteSecurityConfigurationRequest as Schemas_DeleteSecurityConfigurationRequest,
-  DeleteSecurityConfigurationResponseContent as Schemas_DeleteSecurityConfigurationResponseContent,
-  DeleteVirtualClusterRequest as Schemas_DeleteVirtualClusterRequest,
-  DeleteVirtualClusterResponseContent as Schemas_DeleteVirtualClusterResponseContent,
-  DescribeJobRunRequest as Schemas_DescribeJobRunRequest,
-  DescribeJobRunResponseContent as Schemas_DescribeJobRunResponseContent,
-  DescribeJobTemplateRequest as Schemas_DescribeJobTemplateRequest,
-  DescribeJobTemplateResponseContent as Schemas_DescribeJobTemplateResponseContent,
-  DescribeManagedEndpointRequest as Schemas_DescribeManagedEndpointRequest,
-  DescribeManagedEndpointResponseContent as Schemas_DescribeManagedEndpointResponseContent,
-  DescribeSecurityConfigurationRequest as Schemas_DescribeSecurityConfigurationRequest,
-  DescribeSecurityConfigurationResponseContent as Schemas_DescribeSecurityConfigurationResponseContent,
-  DescribeVirtualClusterRequest as Schemas_DescribeVirtualClusterRequest,
-  DescribeVirtualClusterResponseContent as Schemas_DescribeVirtualClusterResponseContent,
-  EKSRequestThrottledException as Schemas_EKSRequestThrottledException,
-  GetManagedEndpointSessionCredentialsRequest as Schemas_GetManagedEndpointSessionCredentialsRequest,
-  GetManagedEndpointSessionCredentialsResponseContent as Schemas_GetManagedEndpointSessionCredentialsResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListJobRunsRequest as Schemas_ListJobRunsRequest,
-  ListJobRunsResponseContent as Schemas_ListJobRunsResponseContent,
-  ListJobTemplatesRequest as Schemas_ListJobTemplatesRequest,
-  ListJobTemplatesResponseContent as Schemas_ListJobTemplatesResponseContent,
-  ListManagedEndpointsRequest as Schemas_ListManagedEndpointsRequest,
-  ListManagedEndpointsResponseContent as Schemas_ListManagedEndpointsResponseContent,
-  ListSecurityConfigurationsRequest as Schemas_ListSecurityConfigurationsRequest,
-  ListSecurityConfigurationsResponseContent as Schemas_ListSecurityConfigurationsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListVirtualClustersRequest as Schemas_ListVirtualClustersRequest,
-  ListVirtualClustersResponseContent as Schemas_ListVirtualClustersResponseContent,
-  RequestThrottledException as Schemas_RequestThrottledException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  StartJobRunRequest as Schemas_StartJobRunRequest,
-  StartJobRunResponseContent as Schemas_StartJobRunResponseContent,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateVirtualClusterRequest as Schemas_UpdateVirtualClusterRequest,
-  UpdateVirtualClusterResponseContent as Schemas_UpdateVirtualClusterResponseContent,
-  ValidationException as Schemas_ValidationException,
+  CancelJobRunRequest,
+  CancelJobRunResponseContent,
+  CreateJobTemplateRequest,
+  CreateJobTemplateResponseContent,
+  CreateManagedEndpointRequest,
+  CreateManagedEndpointResponseContent,
+  CreateSecurityConfigurationRequest,
+  CreateSecurityConfigurationResponseContent,
+  CreateVirtualClusterRequest,
+  CreateVirtualClusterResponseContent,
+  DeleteJobTemplateRequest,
+  DeleteJobTemplateResponseContent,
+  DeleteManagedEndpointRequest,
+  DeleteManagedEndpointResponseContent,
+  DeleteSecurityConfigurationRequest,
+  DeleteSecurityConfigurationResponseContent,
+  DeleteVirtualClusterRequest,
+  DeleteVirtualClusterResponseContent,
+  DescribeJobRunRequest,
+  DescribeJobRunResponseContent,
+  DescribeJobTemplateRequest,
+  DescribeJobTemplateResponseContent,
+  DescribeManagedEndpointRequest,
+  DescribeManagedEndpointResponseContent,
+  DescribeSecurityConfigurationRequest,
+  DescribeSecurityConfigurationResponseContent,
+  DescribeVirtualClusterRequest,
+  DescribeVirtualClusterResponseContent,
+  EKSRequestThrottledException,
+  GetManagedEndpointSessionCredentialsRequest,
+  GetManagedEndpointSessionCredentialsResponseContent,
+  InternalServerException,
+  ListJobRunsRequest,
+  ListJobRunsResponseContent,
+  ListJobTemplatesRequest,
+  ListJobTemplatesResponseContent,
+  ListManagedEndpointsRequest,
+  ListManagedEndpointsResponseContent,
+  ListSecurityConfigurationsRequest,
+  ListSecurityConfigurationsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListVirtualClustersRequest,
+  ListVirtualClustersResponseContent,
+  RequestThrottledException,
+  ResourceNotFoundException,
+  StartJobRunRequest,
+  StartJobRunResponseContent,
+  TagResourceRequest,
+  UntagResourceRequest,
+  UpdateVirtualClusterRequest,
+  UpdateVirtualClusterResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const emrContainersService: AwsServiceDefinition = {
@@ -196,31 +196,31 @@ export const emrContainersService: AwsServiceDefinition = {
 const emrContainersErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const emrContainersErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const emrContainersErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const emrContainersErrorEKSRequestThrottledException = {
   name: "EKSRequestThrottledException",
   retryable: null,
-  schema: Schemas_EKSRequestThrottledException,
+  schema: EKSRequestThrottledException,
 };
 
 const emrContainersErrorRequestThrottledException = {
   name: "RequestThrottledException",
   retryable: null,
-  schema: Schemas_RequestThrottledException,
+  schema: RequestThrottledException,
 };
 
 const cancelJobRunOperation = () =>
@@ -232,12 +232,10 @@ const cancelJobRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CancelJobRunRequest.mapFields(
-        FxStruct_pick(["virtualClusterId", "id"]),
-      ),
+      params: CancelJobRunRequest.mapFields(pick(["virtualClusterId", "id"])),
     },
-    input: Schemas_CancelJobRunRequest,
-    output: Schemas_CancelJobRunResponseContent,
+    input: CancelJobRunRequest,
+    output: CancelJobRunResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorValidationException,
@@ -254,18 +252,12 @@ const createJobTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateJobTemplateRequest.mapFields(
-        FxStruct_pick([
-          "jobTemplateData",
-          "clientToken",
-          "kmsKeyArn",
-          "name",
-          "tags",
-        ]),
+      payload: CreateJobTemplateRequest.mapFields(
+        pick(["jobTemplateData", "clientToken", "kmsKeyArn", "name", "tags"]),
       ),
     },
-    input: Schemas_CreateJobTemplateRequest,
-    output: Schemas_CreateJobTemplateResponseContent,
+    input: CreateJobTemplateRequest,
+    output: CreateJobTemplateResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorResourceNotFoundException,
@@ -283,11 +275,11 @@ const createManagedEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateManagedEndpointRequest.mapFields(
-        FxStruct_pick(["virtualClusterId"]),
+      params: CreateManagedEndpointRequest.mapFields(
+        pick(["virtualClusterId"]),
       ),
-      payload: Schemas_CreateManagedEndpointRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateManagedEndpointRequest.mapFields(
+        pick([
           "configurationOverrides",
           "certificateArn",
           "executionRoleArn",
@@ -300,8 +292,8 @@ const createManagedEndpointOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateManagedEndpointRequest,
-    output: Schemas_CreateManagedEndpointResponseContent,
+    input: CreateManagedEndpointRequest,
+    output: CreateManagedEndpointResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorResourceNotFoundException,
@@ -319,8 +311,8 @@ const createSecurityConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateSecurityConfigurationRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateSecurityConfigurationRequest.mapFields(
+        pick([
           "clientToken",
           "name",
           "securityConfigurationData",
@@ -329,8 +321,8 @@ const createSecurityConfigurationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateSecurityConfigurationRequest,
-    output: Schemas_CreateSecurityConfigurationResponseContent,
+    input: CreateSecurityConfigurationRequest,
+    output: CreateSecurityConfigurationResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorValidationException,
@@ -347,8 +339,8 @@ const createVirtualClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateVirtualClusterRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateVirtualClusterRequest.mapFields(
+        pick([
           "securityConfigurationId",
           "clientToken",
           "name",
@@ -359,8 +351,8 @@ const createVirtualClusterOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateVirtualClusterRequest,
-    output: Schemas_CreateVirtualClusterResponseContent,
+    input: CreateVirtualClusterRequest,
+    output: CreateVirtualClusterResponseContent,
     errors: [
       emrContainersErrorEKSRequestThrottledException,
       emrContainersErrorInternalServerException,
@@ -378,10 +370,10 @@ const deleteJobTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteJobTemplateRequest.mapFields(FxStruct_pick(["id"])),
+      params: DeleteJobTemplateRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_DeleteJobTemplateRequest,
-    output: Schemas_DeleteJobTemplateResponseContent,
+    input: DeleteJobTemplateRequest,
+    output: DeleteJobTemplateResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorValidationException,
@@ -397,12 +389,12 @@ const deleteManagedEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteManagedEndpointRequest.mapFields(
-        FxStruct_pick(["virtualClusterId", "id"]),
+      params: DeleteManagedEndpointRequest.mapFields(
+        pick(["virtualClusterId", "id"]),
       ),
     },
-    input: Schemas_DeleteManagedEndpointRequest,
-    output: Schemas_DeleteManagedEndpointResponseContent,
+    input: DeleteManagedEndpointRequest,
+    output: DeleteManagedEndpointResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorValidationException,
@@ -418,12 +410,10 @@ const deleteSecurityConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteSecurityConfigurationRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
+      params: DeleteSecurityConfigurationRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_DeleteSecurityConfigurationRequest,
-    output: Schemas_DeleteSecurityConfigurationResponseContent,
+    input: DeleteSecurityConfigurationRequest,
+    output: DeleteSecurityConfigurationResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorValidationException,
@@ -439,12 +429,10 @@ const deleteVirtualClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteVirtualClusterRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
+      params: DeleteVirtualClusterRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_DeleteVirtualClusterRequest,
-    output: Schemas_DeleteVirtualClusterResponseContent,
+    input: DeleteVirtualClusterRequest,
+    output: DeleteVirtualClusterResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorValidationException,
@@ -460,12 +448,10 @@ const describeJobRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeJobRunRequest.mapFields(
-        FxStruct_pick(["virtualClusterId", "id"]),
-      ),
+      params: DescribeJobRunRequest.mapFields(pick(["virtualClusterId", "id"])),
     },
-    input: Schemas_DescribeJobRunRequest,
-    output: Schemas_DescribeJobRunResponseContent,
+    input: DescribeJobRunRequest,
+    output: DescribeJobRunResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorResourceNotFoundException,
@@ -482,12 +468,10 @@ const describeJobTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeJobTemplateRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
+      params: DescribeJobTemplateRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_DescribeJobTemplateRequest,
-    output: Schemas_DescribeJobTemplateResponseContent,
+    input: DescribeJobTemplateRequest,
+    output: DescribeJobTemplateResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorResourceNotFoundException,
@@ -504,12 +488,12 @@ const describeManagedEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeManagedEndpointRequest.mapFields(
-        FxStruct_pick(["virtualClusterId", "id"]),
+      params: DescribeManagedEndpointRequest.mapFields(
+        pick(["virtualClusterId", "id"]),
       ),
     },
-    input: Schemas_DescribeManagedEndpointRequest,
-    output: Schemas_DescribeManagedEndpointResponseContent,
+    input: DescribeManagedEndpointRequest,
+    output: DescribeManagedEndpointResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorResourceNotFoundException,
@@ -526,12 +510,10 @@ const describeSecurityConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeSecurityConfigurationRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
+      params: DescribeSecurityConfigurationRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_DescribeSecurityConfigurationRequest,
-    output: Schemas_DescribeSecurityConfigurationResponseContent,
+    input: DescribeSecurityConfigurationRequest,
+    output: DescribeSecurityConfigurationResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorResourceNotFoundException,
@@ -548,12 +530,10 @@ const describeVirtualClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeVirtualClusterRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
+      params: DescribeVirtualClusterRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_DescribeVirtualClusterRequest,
-    output: Schemas_DescribeVirtualClusterResponseContent,
+    input: DescribeVirtualClusterRequest,
+    output: DescribeVirtualClusterResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorResourceNotFoundException,
@@ -571,11 +551,11 @@ const getManagedEndpointSessionCredentialsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetManagedEndpointSessionCredentialsRequest.mapFields(
-        FxStruct_pick(["endpointIdentifier", "virtualClusterIdentifier"]),
+      params: GetManagedEndpointSessionCredentialsRequest.mapFields(
+        pick(["endpointIdentifier", "virtualClusterIdentifier"]),
       ),
-      payload: Schemas_GetManagedEndpointSessionCredentialsRequest.mapFields(
-        FxStruct_pick([
+      payload: GetManagedEndpointSessionCredentialsRequest.mapFields(
+        pick([
           "credentialType",
           "durationInSeconds",
           "executionRoleArn",
@@ -584,8 +564,8 @@ const getManagedEndpointSessionCredentialsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GetManagedEndpointSessionCredentialsRequest,
-    output: Schemas_GetManagedEndpointSessionCredentialsResponseContent,
+    input: GetManagedEndpointSessionCredentialsRequest,
+    output: GetManagedEndpointSessionCredentialsResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorRequestThrottledException,
@@ -607,11 +587,9 @@ const listJobRunsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListJobRunsRequest.mapFields(
-        FxStruct_pick(["virtualClusterId"]),
-      ),
-      query: Schemas_ListJobRunsRequest.mapFields(
-        FxStruct_pick([
+      params: ListJobRunsRequest.mapFields(pick(["virtualClusterId"])),
+      query: ListJobRunsRequest.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "name",
@@ -621,8 +599,8 @@ const listJobRunsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListJobRunsRequest,
-    output: Schemas_ListJobRunsResponseContent,
+    input: ListJobRunsRequest,
+    output: ListJobRunsResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorValidationException,
@@ -642,17 +620,12 @@ const listJobTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListJobTemplatesRequest.mapFields(
-        FxStruct_pick([
-          "maxResults",
-          "nextToken",
-          "createdBefore",
-          "createdAfter",
-        ]),
+      query: ListJobTemplatesRequest.mapFields(
+        pick(["maxResults", "nextToken", "createdBefore", "createdAfter"]),
       ),
     },
-    input: Schemas_ListJobTemplatesRequest,
-    output: Schemas_ListJobTemplatesResponseContent,
+    input: ListJobTemplatesRequest,
+    output: ListJobTemplatesResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorValidationException,
@@ -672,11 +645,9 @@ const listManagedEndpointsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListManagedEndpointsRequest.mapFields(
-        FxStruct_pick(["virtualClusterId"]),
-      ),
-      query: Schemas_ListManagedEndpointsRequest.mapFields(
-        FxStruct_pick([
+      params: ListManagedEndpointsRequest.mapFields(pick(["virtualClusterId"])),
+      query: ListManagedEndpointsRequest.mapFields(
+        pick([
           "types",
           "maxResults",
           "nextToken",
@@ -686,8 +657,8 @@ const listManagedEndpointsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListManagedEndpointsRequest,
-    output: Schemas_ListManagedEndpointsResponseContent,
+    input: ListManagedEndpointsRequest,
+    output: ListManagedEndpointsResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorValidationException,
@@ -707,17 +678,12 @@ const listSecurityConfigurationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListSecurityConfigurationsRequest.mapFields(
-        FxStruct_pick([
-          "maxResults",
-          "nextToken",
-          "createdBefore",
-          "createdAfter",
-        ]),
+      query: ListSecurityConfigurationsRequest.mapFields(
+        pick(["maxResults", "nextToken", "createdBefore", "createdAfter"]),
       ),
     },
-    input: Schemas_ListSecurityConfigurationsRequest,
-    output: Schemas_ListSecurityConfigurationsResponseContent,
+    input: ListSecurityConfigurationsRequest,
+    output: ListSecurityConfigurationsResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorValidationException,
@@ -733,12 +699,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorResourceNotFoundException,
@@ -759,8 +723,8 @@ const listVirtualClustersOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListVirtualClustersRequest.mapFields(
-        FxStruct_pick([
+      query: ListVirtualClustersRequest.mapFields(
+        pick([
           "containerProviderId",
           "eksAccessEntryIntegrated",
           "maxResults",
@@ -772,8 +736,8 @@ const listVirtualClustersOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListVirtualClustersRequest,
-    output: Schemas_ListVirtualClustersResponseContent,
+    input: ListVirtualClustersRequest,
+    output: ListVirtualClustersResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorValidationException,
@@ -790,11 +754,9 @@ const startJobRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartJobRunRequest.mapFields(
-        FxStruct_pick(["virtualClusterId"]),
-      ),
-      payload: Schemas_StartJobRunRequest.mapFields(
-        FxStruct_pick([
+      params: StartJobRunRequest.mapFields(pick(["virtualClusterId"])),
+      payload: StartJobRunRequest.mapFields(
+        pick([
           "jobTemplateParameters",
           "configurationOverrides",
           "executionRoleArn",
@@ -808,8 +770,8 @@ const startJobRunOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartJobRunRequest,
-    output: Schemas_StartJobRunResponseContent,
+    input: StartJobRunRequest,
+    output: StartJobRunResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorResourceNotFoundException,
@@ -826,13 +788,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorResourceNotFoundException,
@@ -849,13 +809,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorResourceNotFoundException,
@@ -873,15 +831,13 @@ const updateVirtualClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateVirtualClusterRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      payload: Schemas_UpdateVirtualClusterRequest.mapFields(
-        FxStruct_pick(["clientToken", "schedulerConfiguration"]),
+      params: UpdateVirtualClusterRequest.mapFields(pick(["id"])),
+      payload: UpdateVirtualClusterRequest.mapFields(
+        pick(["clientToken", "schedulerConfiguration"]),
       ),
     },
-    input: Schemas_UpdateVirtualClusterRequest,
-    output: Schemas_UpdateVirtualClusterResponseContent,
+    input: UpdateVirtualClusterRequest,
+    output: UpdateVirtualClusterResponseContent,
     errors: [
       emrContainersErrorInternalServerException,
       emrContainersErrorResourceNotFoundException,
@@ -891,25 +847,25 @@ const updateVirtualClusterOperation = () =>
 
 /** Cancels a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS. */
 export const makeCancelJobRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(cancelJobRunOperation()),
   );
 
 /** Creates a job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request. */
 export const makeCreateJobTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(createJobTemplateOperation()),
   );
 
 /** Creates a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster. */
 export const makeCreateManagedEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(createManagedEndpointOperation()),
   );
 
 /** Creates a security configuration. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster. */
 export const makeCreateSecurityConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(
       createSecurityConfigurationOperation(),
     ),
@@ -917,25 +873,25 @@ export const makeCreateSecurityConfiguration = () =>
 
 /** Creates a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. */
 export const makeCreateVirtualCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(createVirtualClusterOperation()),
   );
 
 /** Deletes a job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request. */
 export const makeDeleteJobTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(deleteJobTemplateOperation()),
   );
 
 /** Deletes a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster. */
 export const makeDeleteManagedEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(deleteManagedEndpointOperation()),
   );
 
 /** Deletes a security configuration. */
 export const makeDeleteSecurityConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(
       deleteSecurityConfigurationOperation(),
     ),
@@ -943,31 +899,31 @@ export const makeDeleteSecurityConfiguration = () =>
 
 /** Deletes a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. */
 export const makeDeleteVirtualCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(deleteVirtualClusterOperation()),
   );
 
 /** Displays detailed information about a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS. */
 export const makeDescribeJobRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(describeJobRunOperation()),
   );
 
 /** Displays detailed information about a specified job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request. */
 export const makeDescribeJobTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(describeJobTemplateOperation()),
   );
 
 /** Displays detailed information about a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster. */
 export const makeDescribeManagedEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(describeManagedEndpointOperation()),
   );
 
 /** Displays detailed information about a specified security configuration. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster. */
 export const makeDescribeSecurityConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(
       describeSecurityConfigurationOperation(),
     ),
@@ -975,13 +931,13 @@ export const makeDescribeSecurityConfiguration = () =>
 
 /** Displays detailed information about a specified virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. */
 export const makeDescribeVirtualCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(describeVirtualClusterOperation()),
   );
 
 /** Generate a session token to connect to a managed endpoint. */
 export const makeGetManagedEndpointSessionCredentials = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(
       getManagedEndpointSessionCredentialsOperation(),
     ),
@@ -989,25 +945,25 @@ export const makeGetManagedEndpointSessionCredentials = () =>
 
 /** Lists job runs based on a set of parameters. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS. This call returns one page. Use listJobRunsPages to read subsequent pages. */
 export const makeListJobRuns = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(listJobRunsOperation()),
   );
 
 /** Lists job templates based on a set of parameters. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request. This call returns one page. Use listJobTemplatesPages to read subsequent pages. */
 export const makeListJobTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(listJobTemplatesOperation()),
   );
 
 /** Lists managed endpoints based on a set of parameters. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster. This call returns one page. Use listManagedEndpointsPages to read subsequent pages. */
 export const makeListManagedEndpoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(listManagedEndpointsOperation()),
   );
 
 /** Lists security configurations based on a set of parameters. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster. This call returns one page. Use listSecurityConfigurationsPages to read subsequent pages. */
 export const makeListSecurityConfigurations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(
       listSecurityConfigurationsOperation(),
     ),
@@ -1015,139 +971,131 @@ export const makeListSecurityConfigurations = () =>
 
 /** Lists the tags assigned to the resources. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(listTagsForResourceOperation()),
   );
 
 /** Lists information about the specified virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. This call returns one page. Use listVirtualClustersPages to read subsequent pages. */
 export const makeListVirtualClusters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(listVirtualClustersOperation()),
   );
 
 /** Starts a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS. */
 export const makeStartJobRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(startJobRunOperation()),
   );
 
 /** Assigns tags to resources. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value, both of which you define. Tags enable you to categorize your Amazon Web Services resources by attributes such as purpose, owner, or environment. When you have many resources of the same type, you can quickly identify a specific resource based on the tags you've assigned to it. For example, you can define a set of tags for your Amazon EMR on EKS clusters to help you track each cluster's owner and stack level. We recommend that you devise a consistent set of tag keys for each resource type. You can then search and filter the resources based on the tags that you add. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(tagResourceOperation()),
   );
 
 /** Removes tags from resources. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(untagResourceOperation()),
   );
 
 /** Updates a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. */
 export const makeUpdateVirtualCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrContainersService)(updateVirtualClusterOperation()),
   );
 
 /** The makeEMRContainersClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeEMRContainersClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(emrContainersService);
-    const bindOperationPages = aws.bindOperationPages(emrContainersService);
-    const listJobRunsOperationDefinition = listJobRunsOperation();
-    const listJobTemplatesOperationDefinition = listJobTemplatesOperation();
-    const listManagedEndpointsOperationDefinition =
-      listManagedEndpointsOperation();
-    const listSecurityConfigurationsOperationDefinition =
-      listSecurityConfigurationsOperation();
-    const listVirtualClustersOperationDefinition =
-      listVirtualClustersOperation();
-    return {
-      /** Cancels a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS. */
-      cancelJobRun: bindOperation(cancelJobRunOperation()),
-      /** Creates a job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request. */
-      createJobTemplate: bindOperation(createJobTemplateOperation()),
-      /** Creates a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster. */
-      createManagedEndpoint: bindOperation(createManagedEndpointOperation()),
-      /** Creates a security configuration. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster. */
-      createSecurityConfiguration: bindOperation(
-        createSecurityConfigurationOperation(),
-      ),
-      /** Creates a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. */
-      createVirtualCluster: bindOperation(createVirtualClusterOperation()),
-      /** Deletes a job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request. */
-      deleteJobTemplate: bindOperation(deleteJobTemplateOperation()),
-      /** Deletes a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster. */
-      deleteManagedEndpoint: bindOperation(deleteManagedEndpointOperation()),
-      /** Deletes a security configuration. */
-      deleteSecurityConfiguration: bindOperation(
-        deleteSecurityConfigurationOperation(),
-      ),
-      /** Deletes a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. */
-      deleteVirtualCluster: bindOperation(deleteVirtualClusterOperation()),
-      /** Displays detailed information about a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS. */
-      describeJobRun: bindOperation(describeJobRunOperation()),
-      /** Displays detailed information about a specified job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request. */
-      describeJobTemplate: bindOperation(describeJobTemplateOperation()),
-      /** Displays detailed information about a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster. */
-      describeManagedEndpoint: bindOperation(
-        describeManagedEndpointOperation(),
-      ),
-      /** Displays detailed information about a specified security configuration. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster. */
-      describeSecurityConfiguration: bindOperation(
-        describeSecurityConfigurationOperation(),
-      ),
-      /** Displays detailed information about a specified virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. */
-      describeVirtualCluster: bindOperation(describeVirtualClusterOperation()),
-      /** Generate a session token to connect to a managed endpoint. */
-      getManagedEndpointSessionCredentials: bindOperation(
-        getManagedEndpointSessionCredentialsOperation(),
-      ),
-      /** Lists job runs based on a set of parameters. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS. This call returns one page. Use listJobRunsPages to read subsequent pages. */
-      listJobRuns: bindOperation(listJobRunsOperationDefinition),
-      /** Lists job templates based on a set of parameters. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request. This call returns one page. Use listJobTemplatesPages to read subsequent pages. */
-      listJobTemplates: bindOperation(listJobTemplatesOperationDefinition),
-      /** Lists managed endpoints based on a set of parameters. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster. This call returns one page. Use listManagedEndpointsPages to read subsequent pages. */
-      listManagedEndpoints: bindOperation(
-        listManagedEndpointsOperationDefinition,
-      ),
-      /** Lists security configurations based on a set of parameters. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster. This call returns one page. Use listSecurityConfigurationsPages to read subsequent pages. */
-      listSecurityConfigurations: bindOperation(
-        listSecurityConfigurationsOperationDefinition,
-      ),
-      /** Lists the tags assigned to the resources. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Lists information about the specified virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. This call returns one page. Use listVirtualClustersPages to read subsequent pages. */
-      listVirtualClusters: bindOperation(
-        listVirtualClustersOperationDefinition,
-      ),
-      /** Starts a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS. */
-      startJobRun: bindOperation(startJobRunOperation()),
-      /** Assigns tags to resources. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value, both of which you define. Tags enable you to categorize your Amazon Web Services resources by attributes such as purpose, owner, or environment. When you have many resources of the same type, you can quickly identify a specific resource based on the tags you've assigned to it. For example, you can define a set of tags for your Amazon EMR on EKS clusters to help you track each cluster's owner and stack level. We recommend that you devise a consistent set of tag keys for each resource type. You can then search and filter the resources based on the tags that you add. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes tags from resources. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. */
-      updateVirtualCluster: bindOperation(updateVirtualClusterOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listJobRunsPages: bindOperationPages(listJobRunsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listJobTemplatesPages: bindOperationPages(
-        listJobTemplatesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listManagedEndpointsPages: bindOperationPages(
-        listManagedEndpointsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSecurityConfigurationsPages: bindOperationPages(
-        listSecurityConfigurationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listVirtualClustersPages: bindOperationPages(
-        listVirtualClustersOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeEMRContainersClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(emrContainersService);
+  const bindOperationPages = aws.bindOperationPages(emrContainersService);
+  const listJobRunsOperationDefinition = listJobRunsOperation();
+  const listJobTemplatesOperationDefinition = listJobTemplatesOperation();
+  const listManagedEndpointsOperationDefinition =
+    listManagedEndpointsOperation();
+  const listSecurityConfigurationsOperationDefinition =
+    listSecurityConfigurationsOperation();
+  const listVirtualClustersOperationDefinition = listVirtualClustersOperation();
+  return {
+    /** Cancels a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS. */
+    cancelJobRun: bindOperation(cancelJobRunOperation()),
+    /** Creates a job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request. */
+    createJobTemplate: bindOperation(createJobTemplateOperation()),
+    /** Creates a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster. */
+    createManagedEndpoint: bindOperation(createManagedEndpointOperation()),
+    /** Creates a security configuration. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster. */
+    createSecurityConfiguration: bindOperation(
+      createSecurityConfigurationOperation(),
+    ),
+    /** Creates a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. */
+    createVirtualCluster: bindOperation(createVirtualClusterOperation()),
+    /** Deletes a job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request. */
+    deleteJobTemplate: bindOperation(deleteJobTemplateOperation()),
+    /** Deletes a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster. */
+    deleteManagedEndpoint: bindOperation(deleteManagedEndpointOperation()),
+    /** Deletes a security configuration. */
+    deleteSecurityConfiguration: bindOperation(
+      deleteSecurityConfigurationOperation(),
+    ),
+    /** Deletes a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. */
+    deleteVirtualCluster: bindOperation(deleteVirtualClusterOperation()),
+    /** Displays detailed information about a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS. */
+    describeJobRun: bindOperation(describeJobRunOperation()),
+    /** Displays detailed information about a specified job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request. */
+    describeJobTemplate: bindOperation(describeJobTemplateOperation()),
+    /** Displays detailed information about a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster. */
+    describeManagedEndpoint: bindOperation(describeManagedEndpointOperation()),
+    /** Displays detailed information about a specified security configuration. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster. */
+    describeSecurityConfiguration: bindOperation(
+      describeSecurityConfigurationOperation(),
+    ),
+    /** Displays detailed information about a specified virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. */
+    describeVirtualCluster: bindOperation(describeVirtualClusterOperation()),
+    /** Generate a session token to connect to a managed endpoint. */
+    getManagedEndpointSessionCredentials: bindOperation(
+      getManagedEndpointSessionCredentialsOperation(),
+    ),
+    /** Lists job runs based on a set of parameters. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS. This call returns one page. Use listJobRunsPages to read subsequent pages. */
+    listJobRuns: bindOperation(listJobRunsOperationDefinition),
+    /** Lists job templates based on a set of parameters. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request. This call returns one page. Use listJobTemplatesPages to read subsequent pages. */
+    listJobTemplates: bindOperation(listJobTemplatesOperationDefinition),
+    /** Lists managed endpoints based on a set of parameters. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster. This call returns one page. Use listManagedEndpointsPages to read subsequent pages. */
+    listManagedEndpoints: bindOperation(
+      listManagedEndpointsOperationDefinition,
+    ),
+    /** Lists security configurations based on a set of parameters. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster. This call returns one page. Use listSecurityConfigurationsPages to read subsequent pages. */
+    listSecurityConfigurations: bindOperation(
+      listSecurityConfigurationsOperationDefinition,
+    ),
+    /** Lists the tags assigned to the resources. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Lists information about the specified virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. This call returns one page. Use listVirtualClustersPages to read subsequent pages. */
+    listVirtualClusters: bindOperation(listVirtualClustersOperationDefinition),
+    /** Starts a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS. */
+    startJobRun: bindOperation(startJobRunOperation()),
+    /** Assigns tags to resources. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value, both of which you define. Tags enable you to categorize your Amazon Web Services resources by attributes such as purpose, owner, or environment. When you have many resources of the same type, you can quickly identify a specific resource based on the tags you've assigned to it. For example, you can define a set of tags for your Amazon EMR on EKS clusters to help you track each cluster's owner and stack level. We recommend that you devise a consistent set of tag keys for each resource type. You can then search and filter the resources based on the tags that you add. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes tags from resources. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements. */
+    updateVirtualCluster: bindOperation(updateVirtualClusterOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listJobRunsPages: bindOperationPages(listJobRunsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listJobTemplatesPages: bindOperationPages(
+      listJobTemplatesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listManagedEndpointsPages: bindOperationPages(
+      listManagedEndpointsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSecurityConfigurationsPages: bindOperationPages(
+      listSecurityConfigurationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listVirtualClustersPages: bindOperationPages(
+      listVirtualClustersOperationDefinition,
+    ),
+  };
+});

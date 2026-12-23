@@ -25,6 +25,7 @@
     "providers/aws/sdk/tsconfig.sdk-types.4.json",
     "providers/aws/sdk/tsconfig.sdk-types.5.json",
     "providers/aws/sdk/tsconfig.sdk-types.6.json",
+    "providers/aws/sdk/tsconfig.sdk-types.7.json",
     "providers/aws/sdk/tsconfig.sdk-types.json",
     "providers/aws/tsconfig.build.json",
     "release-please-config.dev.json",

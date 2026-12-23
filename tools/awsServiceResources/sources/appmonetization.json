@@ -1,0 +1,9 @@
+{
+  "serviceName": "AppMonetization",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/appmonetization/service/2022-07-26/appmonetization-2022-07-26.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "6be079ad3b688652760fd40acbe42c66cfb8b47feca0a1c123bdbe18af0047a6",
+    "serviceId": "com.amazonaws.appmonetization#AWSMonetizationAIFrontEnd"
+  }
+}

@@ -4,73 +4,97 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AnalyzeDocumentRequest as Schemas_AnalyzeDocumentRequest,
-  AnalyzeDocumentResponse as Schemas_AnalyzeDocumentResponse,
-  AnalyzeExpenseRequest as Schemas_AnalyzeExpenseRequest,
-  AnalyzeExpenseResponse as Schemas_AnalyzeExpenseResponse,
-  AnalyzeIDRequest as Schemas_AnalyzeIDRequest,
-  AnalyzeIDResponse as Schemas_AnalyzeIDResponse,
-  BadDocumentException as Schemas_BadDocumentException,
-  ConflictException as Schemas_ConflictException,
-  CreateAdapterRequest as Schemas_CreateAdapterRequest,
-  CreateAdapterResponse as Schemas_CreateAdapterResponse,
-  CreateAdapterVersionRequest as Schemas_CreateAdapterVersionRequest,
-  CreateAdapterVersionResponse as Schemas_CreateAdapterVersionResponse,
-  DeleteAdapterRequest as Schemas_DeleteAdapterRequest,
-  DeleteAdapterVersionRequest as Schemas_DeleteAdapterVersionRequest,
-  DetectDocumentTextRequest as Schemas_DetectDocumentTextRequest,
-  DetectDocumentTextResponse as Schemas_DetectDocumentTextResponse,
-  DocumentTooLargeException as Schemas_DocumentTooLargeException,
-  GetAdapterRequest as Schemas_GetAdapterRequest,
-  GetAdapterResponse as Schemas_GetAdapterResponse,
-  GetAdapterVersionRequest as Schemas_GetAdapterVersionRequest,
-  GetAdapterVersionResponse as Schemas_GetAdapterVersionResponse,
-  GetDocumentAnalysisRequest as Schemas_GetDocumentAnalysisRequest,
-  GetDocumentAnalysisResponse as Schemas_GetDocumentAnalysisResponse,
-  GetDocumentTextDetectionRequest as Schemas_GetDocumentTextDetectionRequest,
-  GetDocumentTextDetectionResponse as Schemas_GetDocumentTextDetectionResponse,
-  GetExpenseAnalysisRequest as Schemas_GetExpenseAnalysisRequest,
-  GetExpenseAnalysisResponse as Schemas_GetExpenseAnalysisResponse,
-  GetLendingAnalysisRequest as Schemas_GetLendingAnalysisRequest,
-  GetLendingAnalysisResponse as Schemas_GetLendingAnalysisResponse,
-  GetLendingAnalysisSummaryRequest as Schemas_GetLendingAnalysisSummaryRequest,
-  GetLendingAnalysisSummaryResponse as Schemas_GetLendingAnalysisSummaryResponse,
-  HumanLoopQuotaExceededException as Schemas_HumanLoopQuotaExceededException,
-  IdempotentParameterMismatchException as Schemas_IdempotentParameterMismatchException,
-  InternalServerError as Schemas_InternalServerError,
-  InvalidJobIdException as Schemas_InvalidJobIdException,
-  InvalidKMSKeyException as Schemas_InvalidKMSKeyException,
-  InvalidParameterException as Schemas_InvalidParameterException,
-  InvalidS3ObjectException as Schemas_InvalidS3ObjectException,
-  LimitExceededException as Schemas_LimitExceededException,
-  ListAdaptersRequest as Schemas_ListAdaptersRequest,
-  ListAdaptersResponse as Schemas_ListAdaptersResponse,
-  ListAdapterVersionsRequest as Schemas_ListAdapterVersionsRequest,
-  ListAdapterVersionsResponse as Schemas_ListAdapterVersionsResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  ProvisionedThroughputExceededException as Schemas_ProvisionedThroughputExceededException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartDocumentAnalysisRequest as Schemas_StartDocumentAnalysisRequest,
-  StartDocumentAnalysisResponse as Schemas_StartDocumentAnalysisResponse,
-  StartDocumentTextDetectionRequest as Schemas_StartDocumentTextDetectionRequest,
-  StartDocumentTextDetectionResponse as Schemas_StartDocumentTextDetectionResponse,
-  StartExpenseAnalysisRequest as Schemas_StartExpenseAnalysisRequest,
-  StartExpenseAnalysisResponse as Schemas_StartExpenseAnalysisResponse,
-  StartLendingAnalysisRequest as Schemas_StartLendingAnalysisRequest,
-  StartLendingAnalysisResponse as Schemas_StartLendingAnalysisResponse,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UnsupportedDocumentException as Schemas_UnsupportedDocumentException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateAdapterRequest as Schemas_UpdateAdapterRequest,
-  UpdateAdapterResponse as Schemas_UpdateAdapterResponse,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  AnalyzeDocumentRequest,
+  AnalyzeDocumentResponse,
+  AnalyzeExpenseRequest,
+  AnalyzeExpenseResponse,
+  AnalyzeIDRequest,
+  AnalyzeIDResponse,
+  BadDocumentException,
+  ConflictException,
+  CreateAdapterRequest,
+  CreateAdapterResponse,
+  CreateAdapterVersionRequest,
+  CreateAdapterVersionResponse,
+  CreateBlueprintRequest,
+  CreateBlueprintResponse,
+  CreateBlueprintVersionRequest,
+  CreateBlueprintVersionResponse,
+  CreateProjectRequest,
+  CreateProjectResponse,
+  DeleteAdapterRequest,
+  DeleteAdapterVersionRequest,
+  DeleteBlueprintRequest,
+  DeleteProjectRequest,
+  DetectDocumentTextRequest,
+  DetectDocumentTextResponse,
+  DocumentTooLargeException,
+  GetAdapterRequest,
+  GetAdapterResponse,
+  GetAdapterVersionRequest,
+  GetAdapterVersionResponse,
+  GetBlueprintRequest,
+  GetBlueprintResponse,
+  GetDocumentAnalysisRequest,
+  GetDocumentAnalysisResponse,
+  GetDocumentInsightsRequest,
+  GetDocumentInsightsResponse,
+  GetDocumentTextDetectionRequest,
+  GetDocumentTextDetectionResponse,
+  GetExpenseAnalysisRequest,
+  GetExpenseAnalysisResponse,
+  GetLendingAnalysisRequest,
+  GetLendingAnalysisResponse,
+  GetLendingAnalysisSummaryRequest,
+  GetLendingAnalysisSummaryResponse,
+  GetProjectRequest,
+  GetProjectResponse,
+  HumanLoopQuotaExceededException,
+  IdempotentParameterMismatchException,
+  InternalServerError,
+  InvalidJobIdException,
+  InvalidKMSKeyException,
+  InvalidParameterException,
+  InvalidS3ObjectException,
+  LimitExceededException,
+  ListAdaptersRequest,
+  ListAdaptersResponse,
+  ListAdapterVersionsRequest,
+  ListAdapterVersionsResponse,
+  ListBlueprintsRequest,
+  ListBlueprintsResponse,
+  ListProjectsRequest,
+  ListProjectsResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ProvisionedThroughputExceededException,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  StartDocumentAnalysisRequest,
+  StartDocumentAnalysisResponse,
+  StartDocumentInsightsRequest,
+  StartDocumentInsightsResponse,
+  StartDocumentTextDetectionRequest,
+  StartDocumentTextDetectionResponse,
+  StartExpenseAnalysisRequest,
+  StartExpenseAnalysisResponse,
+  StartLendingAnalysisRequest,
+  StartLendingAnalysisResponse,
+  TagResourceRequest,
+  ThrottlingException,
+  UnsupportedDocumentException,
+  UntagResourceRequest,
+  UpdateAdapterRequest,
+  UpdateAdapterResponse,
+  UpdateBlueprintRequest,
+  UpdateBlueprintResponse,
+  UpdateProjectRequest,
+  UpdateProjectResponse,
+  ValidationException,
 } from "./schemas.js";
 
 export const textractService: AwsServiceDefinition = {
@@ -203,109 +227,109 @@ export const textractService: AwsServiceDefinition = {
 const textractErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const textractErrorBadDocumentException = {
   name: "BadDocumentException",
   retryable: null,
-  schema: Schemas_BadDocumentException,
+  schema: BadDocumentException,
 };
 
 const textractErrorDocumentTooLargeException = {
   name: "DocumentTooLargeException",
   retryable: null,
-  schema: Schemas_DocumentTooLargeException,
+  schema: DocumentTooLargeException,
 };
 
 const textractErrorInvalidParameterException = {
   name: "InvalidParameterException",
   retryable: null,
-  schema: Schemas_InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const textractErrorInvalidS3ObjectException = {
   name: "InvalidS3ObjectException",
   retryable: null,
-  schema: Schemas_InvalidS3ObjectException,
+  schema: InvalidS3ObjectException,
 };
 
 const textractErrorProvisionedThroughputExceededException = {
   name: "ProvisionedThroughputExceededException",
   retryable: null,
-  schema: Schemas_ProvisionedThroughputExceededException,
+  schema: ProvisionedThroughputExceededException,
 };
 
 const textractErrorUnsupportedDocumentException = {
   name: "UnsupportedDocumentException",
   retryable: null,
-  schema: Schemas_UnsupportedDocumentException,
+  schema: UnsupportedDocumentException,
 };
 
 const textractErrorHumanLoopQuotaExceededException = {
   name: "HumanLoopQuotaExceededException",
   retryable: null,
-  schema: Schemas_HumanLoopQuotaExceededException,
+  schema: HumanLoopQuotaExceededException,
 };
 
 const textractErrorInternalServerError = {
   name: "InternalServerError",
   retryable: null,
-  schema: Schemas_InternalServerError,
+  schema: InternalServerError,
 };
 
 const textractErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const textractErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const textractErrorIdempotentParameterMismatchException = {
   name: "IdempotentParameterMismatchException",
   retryable: null,
-  schema: Schemas_IdempotentParameterMismatchException,
+  schema: IdempotentParameterMismatchException,
 };
 
 const textractErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas_LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const textractErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const textractErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const textractErrorInvalidKMSKeyException = {
   name: "InvalidKMSKeyException",
   retryable: null,
-  schema: Schemas_InvalidKMSKeyException,
+  schema: InvalidKMSKeyException,
 };
 
 const textractErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const textractErrorInvalidJobIdException = {
   name: "InvalidJobIdException",
   retryable: null,
-  schema: Schemas_InvalidJobIdException,
+  schema: InvalidJobIdException,
 };
 
 const analyzeDocumentOperation = () =>
@@ -318,14 +342,14 @@ const analyzeDocumentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AnalyzeDocumentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AnalyzeDocumentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AnalyzeDocumentRequest,
-    output: Schemas_AnalyzeDocumentResponse,
+    input: AnalyzeDocumentRequest,
+    output: AnalyzeDocumentResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorBadDocumentException,
@@ -350,14 +374,14 @@ const analyzeExpenseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AnalyzeExpenseRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AnalyzeExpenseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AnalyzeExpenseRequest,
-    output: Schemas_AnalyzeExpenseResponse,
+    input: AnalyzeExpenseRequest,
+    output: AnalyzeExpenseResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorBadDocumentException,
@@ -381,14 +405,14 @@ const analyzeIDOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AnalyzeIDRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AnalyzeIDRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AnalyzeIDRequest,
-    output: Schemas_AnalyzeIDResponse,
+    input: AnalyzeIDRequest,
+    output: AnalyzeIDResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorBadDocumentException,
@@ -413,14 +437,14 @@ const createAdapterOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_CreateAdapterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAdapterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateAdapterRequest,
-    output: Schemas_CreateAdapterResponse,
+    input: CreateAdapterRequest,
+    output: CreateAdapterResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorConflictException,
@@ -446,14 +470,14 @@ const createAdapterVersionOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_CreateAdapterVersionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAdapterVersionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateAdapterVersionRequest,
-    output: Schemas_CreateAdapterVersionResponse,
+    input: CreateAdapterVersionRequest,
+    output: CreateAdapterVersionResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorConflictException,
@@ -471,6 +495,98 @@ const createAdapterVersionOperation = () =>
     ],
   }) as const;
 
+const createBlueprintOperation = () =>
+  ({
+    name: "CreateBlueprint",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Textract.CreateBlueprint",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientRequestToken"],
+    requestFields: {
+      payload: CreateBlueprintRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CreateBlueprintRequest,
+    output: CreateBlueprintResponse,
+    errors: [
+      textractErrorAccessDeniedException,
+      textractErrorConflictException,
+      textractErrorInvalidParameterException,
+      textractErrorLimitExceededException,
+      textractErrorProvisionedThroughputExceededException,
+      textractErrorValidationException,
+      textractErrorInternalServerError,
+    ],
+  }) as const;
+
+const createBlueprintVersionOperation = () =>
+  ({
+    name: "CreateBlueprintVersion",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Textract.CreateBlueprintVersion",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientRequestToken"],
+    requestFields: {
+      payload: CreateBlueprintVersionRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CreateBlueprintVersionRequest,
+    output: CreateBlueprintVersionResponse,
+    errors: [
+      textractErrorAccessDeniedException,
+      textractErrorConflictException,
+      textractErrorInvalidParameterException,
+      textractErrorLimitExceededException,
+      textractErrorProvisionedThroughputExceededException,
+      textractErrorResourceNotFoundException,
+      textractErrorValidationException,
+      textractErrorInternalServerError,
+    ],
+  }) as const;
+
+const createProjectOperation = () =>
+  ({
+    name: "CreateProject",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Textract.CreateProject",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientRequestToken"],
+    requestFields: {
+      payload: CreateProjectRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CreateProjectRequest,
+    output: CreateProjectResponse,
+    errors: [
+      textractErrorAccessDeniedException,
+      textractErrorConflictException,
+      textractErrorInvalidParameterException,
+      textractErrorLimitExceededException,
+      textractErrorProvisionedThroughputExceededException,
+      textractErrorResourceNotFoundException,
+      textractErrorValidationException,
+      textractErrorInternalServerError,
+    ],
+  }) as const;
+
 const deleteAdapterOperation = () =>
   ({
     name: "DeleteAdapter",
@@ -481,13 +597,13 @@ const deleteAdapterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteAdapterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAdapterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteAdapterRequest,
+    input: DeleteAdapterRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       textractErrorAccessDeniedException,
@@ -511,13 +627,13 @@ const deleteAdapterVersionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteAdapterVersionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAdapterVersionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteAdapterVersionRequest,
+    input: DeleteAdapterVersionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       textractErrorAccessDeniedException,
@@ -531,6 +647,63 @@ const deleteAdapterVersionOperation = () =>
     ],
   }) as const;
 
+const deleteBlueprintOperation = () =>
+  ({
+    name: "DeleteBlueprint",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Textract.DeleteBlueprint",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DeleteBlueprintRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DeleteBlueprintRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      textractErrorAccessDeniedException,
+      textractErrorConflictException,
+      textractErrorInvalidParameterException,
+      textractErrorProvisionedThroughputExceededException,
+      textractErrorResourceNotFoundException,
+      textractErrorValidationException,
+      textractErrorInternalServerError,
+    ],
+  }) as const;
+
+const deleteProjectOperation = () =>
+  ({
+    name: "DeleteProject",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Textract.DeleteProject",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DeleteProjectRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DeleteProjectRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      textractErrorAccessDeniedException,
+      textractErrorInvalidParameterException,
+      textractErrorProvisionedThroughputExceededException,
+      textractErrorResourceNotFoundException,
+      textractErrorValidationException,
+      textractErrorInternalServerError,
+    ],
+  }) as const;
+
 const detectDocumentTextOperation = () =>
   ({
     name: "DetectDocumentText",
@@ -541,14 +714,14 @@ const detectDocumentTextOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DetectDocumentTextRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DetectDocumentTextRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DetectDocumentTextRequest,
-    output: Schemas_DetectDocumentTextResponse,
+    input: DetectDocumentTextRequest,
+    output: DetectDocumentTextResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorBadDocumentException,
@@ -572,14 +745,14 @@ const getAdapterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetAdapterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAdapterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetAdapterRequest,
-    output: Schemas_GetAdapterResponse,
+    input: GetAdapterRequest,
+    output: GetAdapterResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorInvalidParameterException,
@@ -601,14 +774,14 @@ const getAdapterVersionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetAdapterVersionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAdapterVersionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetAdapterVersionRequest,
-    output: Schemas_GetAdapterVersionResponse,
+    input: GetAdapterVersionRequest,
+    output: GetAdapterVersionResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorInvalidParameterException,
@@ -617,6 +790,34 @@ const getAdapterVersionOperation = () =>
       textractErrorValidationException,
       textractErrorInternalServerError,
       textractErrorThrottlingException,
+    ],
+  }) as const;
+
+const getBlueprintOperation = () =>
+  ({
+    name: "GetBlueprint",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Textract.GetBlueprint",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: GetBlueprintRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: GetBlueprintRequest,
+    output: GetBlueprintResponse,
+    errors: [
+      textractErrorAccessDeniedException,
+      textractErrorInvalidParameterException,
+      textractErrorProvisionedThroughputExceededException,
+      textractErrorResourceNotFoundException,
+      textractErrorValidationException,
+      textractErrorInternalServerError,
     ],
   }) as const;
 
@@ -630,14 +831,14 @@ const getDocumentAnalysisOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetDocumentAnalysisRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDocumentAnalysisRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetDocumentAnalysisRequest,
-    output: Schemas_GetDocumentAnalysisResponse,
+    input: GetDocumentAnalysisRequest,
+    output: GetDocumentAnalysisResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorInvalidJobIdException,
@@ -647,6 +848,34 @@ const getDocumentAnalysisOperation = () =>
       textractErrorProvisionedThroughputExceededException,
       textractErrorInternalServerError,
       textractErrorThrottlingException,
+    ],
+  }) as const;
+
+const getDocumentInsightsOperation = () =>
+  ({
+    name: "GetDocumentInsights",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Textract.GetDocumentInsights",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: GetDocumentInsightsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: GetDocumentInsightsRequest,
+    output: GetDocumentInsightsResponse,
+    errors: [
+      textractErrorAccessDeniedException,
+      textractErrorInvalidJobIdException,
+      textractErrorInvalidParameterException,
+      textractErrorProvisionedThroughputExceededException,
+      textractErrorValidationException,
+      textractErrorInternalServerError,
     ],
   }) as const;
 
@@ -660,14 +889,14 @@ const getDocumentTextDetectionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetDocumentTextDetectionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDocumentTextDetectionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetDocumentTextDetectionRequest,
-    output: Schemas_GetDocumentTextDetectionResponse,
+    input: GetDocumentTextDetectionRequest,
+    output: GetDocumentTextDetectionResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorInvalidJobIdException,
@@ -690,14 +919,14 @@ const getExpenseAnalysisOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetExpenseAnalysisRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetExpenseAnalysisRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetExpenseAnalysisRequest,
-    output: Schemas_GetExpenseAnalysisResponse,
+    input: GetExpenseAnalysisRequest,
+    output: GetExpenseAnalysisResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorInvalidJobIdException,
@@ -720,14 +949,14 @@ const getLendingAnalysisOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetLendingAnalysisRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLendingAnalysisRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetLendingAnalysisRequest,
-    output: Schemas_GetLendingAnalysisResponse,
+    input: GetLendingAnalysisRequest,
+    output: GetLendingAnalysisResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorInvalidJobIdException,
@@ -750,14 +979,14 @@ const getLendingAnalysisSummaryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetLendingAnalysisSummaryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLendingAnalysisSummaryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetLendingAnalysisSummaryRequest,
-    output: Schemas_GetLendingAnalysisSummaryResponse,
+    input: GetLendingAnalysisSummaryRequest,
+    output: GetLendingAnalysisSummaryResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorInvalidJobIdException,
@@ -767,6 +996,34 @@ const getLendingAnalysisSummaryOperation = () =>
       textractErrorProvisionedThroughputExceededException,
       textractErrorInternalServerError,
       textractErrorThrottlingException,
+    ],
+  }) as const;
+
+const getProjectOperation = () =>
+  ({
+    name: "GetProject",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Textract.GetProject",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: GetProjectRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: GetProjectRequest,
+    output: GetProjectResponse,
+    errors: [
+      textractErrorAccessDeniedException,
+      textractErrorInvalidParameterException,
+      textractErrorProvisionedThroughputExceededException,
+      textractErrorResourceNotFoundException,
+      textractErrorValidationException,
+      textractErrorInternalServerError,
     ],
   }) as const;
 
@@ -784,14 +1041,14 @@ const listAdapterVersionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListAdapterVersionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAdapterVersionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListAdapterVersionsRequest,
-    output: Schemas_ListAdapterVersionsResponse,
+    input: ListAdapterVersionsRequest,
+    output: ListAdapterVersionsResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorInvalidParameterException,
@@ -817,14 +1074,14 @@ const listAdaptersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListAdaptersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAdaptersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListAdaptersRequest,
-    output: Schemas_ListAdaptersResponse,
+    input: ListAdaptersRequest,
+    output: ListAdaptersResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorInvalidParameterException,
@@ -832,6 +1089,70 @@ const listAdaptersOperation = () =>
       textractErrorValidationException,
       textractErrorInternalServerError,
       textractErrorThrottlingException,
+    ],
+  }) as const;
+
+const listBlueprintsOperation = () =>
+  ({
+    name: "ListBlueprints",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Textract.ListBlueprints",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListBlueprintsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListBlueprintsRequest,
+    output: ListBlueprintsResponse,
+    errors: [
+      textractErrorAccessDeniedException,
+      textractErrorInvalidParameterException,
+      textractErrorProvisionedThroughputExceededException,
+      textractErrorResourceNotFoundException,
+      textractErrorValidationException,
+      textractErrorInternalServerError,
+    ],
+  }) as const;
+
+const listProjectsOperation = () =>
+  ({
+    name: "ListProjects",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Textract.ListProjects",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListProjectsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListProjectsRequest,
+    output: ListProjectsResponse,
+    errors: [
+      textractErrorAccessDeniedException,
+      textractErrorInvalidParameterException,
+      textractErrorProvisionedThroughputExceededException,
+      textractErrorResourceNotFoundException,
+      textractErrorValidationException,
+      textractErrorInternalServerError,
     ],
   }) as const;
 
@@ -845,14 +1166,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorInvalidParameterException,
@@ -874,14 +1195,14 @@ const startDocumentAnalysisOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartDocumentAnalysisRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartDocumentAnalysisRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartDocumentAnalysisRequest,
-    output: Schemas_StartDocumentAnalysisResponse,
+    input: StartDocumentAnalysisRequest,
+    output: StartDocumentAnalysisResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorBadDocumentException,
@@ -898,6 +1219,35 @@ const startDocumentAnalysisOperation = () =>
     ],
   }) as const;
 
+const startDocumentInsightsOperation = () =>
+  ({
+    name: "StartDocumentInsights",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Textract.StartDocumentInsights",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: StartDocumentInsightsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: StartDocumentInsightsRequest,
+    output: StartDocumentInsightsResponse,
+    errors: [
+      textractErrorAccessDeniedException,
+      textractErrorInvalidParameterException,
+      textractErrorLimitExceededException,
+      textractErrorProvisionedThroughputExceededException,
+      textractErrorResourceNotFoundException,
+      textractErrorValidationException,
+      textractErrorInternalServerError,
+    ],
+  }) as const;
+
 const startDocumentTextDetectionOperation = () =>
   ({
     name: "StartDocumentTextDetection",
@@ -908,14 +1258,14 @@ const startDocumentTextDetectionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartDocumentTextDetectionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartDocumentTextDetectionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartDocumentTextDetectionRequest,
-    output: Schemas_StartDocumentTextDetectionResponse,
+    input: StartDocumentTextDetectionRequest,
+    output: StartDocumentTextDetectionResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorBadDocumentException,
@@ -942,14 +1292,14 @@ const startExpenseAnalysisOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartExpenseAnalysisRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartExpenseAnalysisRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartExpenseAnalysisRequest,
-    output: Schemas_StartExpenseAnalysisResponse,
+    input: StartExpenseAnalysisRequest,
+    output: StartExpenseAnalysisResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorBadDocumentException,
@@ -976,14 +1326,14 @@ const startLendingAnalysisOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartLendingAnalysisRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartLendingAnalysisRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartLendingAnalysisRequest,
-    output: Schemas_StartLendingAnalysisResponse,
+    input: StartLendingAnalysisRequest,
+    output: StartLendingAnalysisResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorBadDocumentException,
@@ -1010,13 +1360,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       textractErrorAccessDeniedException,
@@ -1040,13 +1390,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       textractErrorAccessDeniedException,
@@ -1069,14 +1419,14 @@ const updateAdapterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateAdapterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateAdapterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateAdapterRequest,
-    output: Schemas_UpdateAdapterResponse,
+    input: UpdateAdapterRequest,
+    output: UpdateAdapterResponse,
     errors: [
       textractErrorAccessDeniedException,
       textractErrorConflictException,
@@ -1089,230 +1439,393 @@ const updateAdapterOperation = () =>
     ],
   }) as const;
 
+const updateBlueprintOperation = () =>
+  ({
+    name: "UpdateBlueprint",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Textract.UpdateBlueprint",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: UpdateBlueprintRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: UpdateBlueprintRequest,
+    output: UpdateBlueprintResponse,
+    errors: [
+      textractErrorAccessDeniedException,
+      textractErrorConflictException,
+      textractErrorInvalidParameterException,
+      textractErrorProvisionedThroughputExceededException,
+      textractErrorResourceNotFoundException,
+      textractErrorValidationException,
+      textractErrorInternalServerError,
+    ],
+  }) as const;
+
+const updateProjectOperation = () =>
+  ({
+    name: "UpdateProject",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Textract.UpdateProject",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: UpdateProjectRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: UpdateProjectRequest,
+    output: UpdateProjectResponse,
+    errors: [
+      textractErrorAccessDeniedException,
+      textractErrorConflictException,
+      textractErrorInvalidParameterException,
+      textractErrorLimitExceededException,
+      textractErrorProvisionedThroughputExceededException,
+      textractErrorResourceNotFoundException,
+      textractErrorValidationException,
+      textractErrorInternalServerError,
+    ],
+  }) as const;
+
 /** Analyzes an input document for relationships between detected items. */
 export const makeAnalyzeDocument = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(analyzeDocumentOperation()),
   );
 
 /** AnalyzeExpense synchronously analyzes an input document for financially related relationships between text. */
 export const makeAnalyzeExpense = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(analyzeExpenseOperation()),
   );
 
 /** Analyzes identity documents for relevant information. This information is extracted and returned as IdentityDocumentFields, which records both the normalized field and value of the extracted text. Unlike other Amazon Textract operations, AnalyzeID doesn't return any Geometry data. */
 export const makeAnalyzeID = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(analyzeIDOperation()),
   );
 
 /** Creates an adapter, which can be fine-tuned for enhanced performance on user provided documents. Takes an AdapterName and FeatureType. Currently the only supported feature type is QUERIES. You can also provide a Description, Tags, and a ClientRequestToken. You can choose whether or not the adapter should be AutoUpdated with the AutoUpdate argument. By default, AutoUpdate is set to DISABLED. */
 export const makeCreateAdapter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(createAdapterOperation()),
   );
 
 /** Creates a new version of an adapter. Operates on a provided AdapterId and a specified dataset provided via the DatasetConfig argument. Requires that you specify an Amazon S3 bucket with the OutputConfig argument. You can provide an optional KMSKeyId, an optional ClientRequestToken, and optional tags. */
 export const makeCreateAdapterVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(createAdapterVersionOperation()),
+  );
+
+/** Creates a blueprint that defines the schema Amazon Textract uses to extract structured data from a document during a document insights job. A blueprint describes the fields to extract and how to normalize them. */
+export const makeCreateBlueprint = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(textractService)(createBlueprintOperation()),
+  );
+
+/** Creates a new, immutable version of an existing blueprint so that projects can pin to a specific version. */
+export const makeCreateBlueprintVersion = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(textractService)(createBlueprintVersionOperation()),
+  );
+
+/** Creates a project that groups the configuration used to run document insights jobs. */
+export const makeCreateProject = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(textractService)(createProjectOperation()),
   );
 
 /** Deletes an Amazon Textract adapter. Takes an AdapterId and deletes the adapter specified by the ID. Success means AWS accepted the request. */
 export const makeDeleteAdapter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(deleteAdapterOperation()),
   );
 
 /** Deletes an Amazon Textract adapter version. Requires that you specify both an AdapterId and a AdapterVersion. Deletes the adapter version specified by the AdapterId and the AdapterVersion. Success means AWS accepted the request. */
 export const makeDeleteAdapterVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(deleteAdapterVersionOperation()),
+  );
+
+/** Deletes a blueprint, or a specific version of a blueprint. Success means AWS accepted the request. */
+export const makeDeleteBlueprint = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(textractService)(deleteBlueprintOperation()),
+  );
+
+/** Deletes a project. Success means AWS accepted the request. */
+export const makeDeleteProject = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(textractService)(deleteProjectOperation()),
   );
 
 /** Detects text in the input document. Amazon Textract can detect lines of text and the words that make up a line of text. The input document must be in one of the following image formats: JPEG, PNG, PDF, or TIFF. DetectDocumentText returns the detected text in an array of Block objects. */
 export const makeDetectDocumentText = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(detectDocumentTextOperation()),
   );
 
 /** Gets configuration information for an adapter specified by an AdapterId, returning information on AdapterName, Description, CreationTime, AutoUpdate status, and FeatureTypes. */
 export const makeGetAdapter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(getAdapterOperation()),
   );
 
 /** Gets configuration information for the specified adapter version, including: AdapterId, AdapterVersion, FeatureTypes, Status, StatusMessage, DatasetConfig, KMSKeyId, OutputConfig, Tags and EvaluationMetrics. */
 export const makeGetAdapterVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(getAdapterVersionOperation()),
+  );
+
+/** Gets the details of a blueprint, including its schema, encryption settings, and timestamps. */
+export const makeGetBlueprint = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(textractService)(getBlueprintOperation()),
   );
 
 /** Gets the results for an Amazon Textract asynchronous operation that analyzes text in a document. */
 export const makeGetDocumentAnalysis = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(getDocumentAnalysisOperation()),
+  );
+
+/** Gets the status and results of a document insights job that was started by StartDocumentInsights. */
+export const makeGetDocumentInsights = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(textractService)(getDocumentInsightsOperation()),
   );
 
 /** Gets the results for an Amazon Textract asynchronous operation that detects text in a document. Amazon Textract can detect lines of text and the words that make up a line of text. */
 export const makeGetDocumentTextDetection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(getDocumentTextDetectionOperation()),
   );
 
 /** Gets the results for an Amazon Textract asynchronous operation that analyzes invoices and receipts. Amazon Textract finds contact information, items purchased, and vendor name, from input invoices and receipts. */
 export const makeGetExpenseAnalysis = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(getExpenseAnalysisOperation()),
   );
 
 /** Gets the results for an Amazon Textract asynchronous operation that analyzes text in a lending document. */
 export const makeGetLendingAnalysis = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(getLendingAnalysisOperation()),
   );
 
 /** Gets summarized results for the StartLendingAnalysis operation, which analyzes text in a lending document. The returned summary consists of information about documents grouped together by a common document type. Information like detected signatures, page numbers, and split documents is returned with respect to the type of grouped document. */
 export const makeGetLendingAnalysisSummary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(getLendingAnalysisSummaryOperation()),
+  );
+
+/** Gets the details of a project, including its configuration, status, and timestamps. */
+export const makeGetProject = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(textractService)(getProjectOperation()),
   );
 
 /** List all version of an adapter that meet the specified filtration criteria. This call returns one page. Use listAdapterVersionsPages to read subsequent pages. */
 export const makeListAdapterVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(listAdapterVersionsOperation()),
   );
 
 /** Lists all adapters that match the specified filtration criteria. This call returns one page. Use listAdaptersPages to read subsequent pages. */
 export const makeListAdapters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(listAdaptersOperation()),
+  );
+
+/** Lists the blueprints that are available to the caller, with optional filtering by project and resource owner. The results are paginated. If the response includes a NextToken value, pass it in a subsequent call to retrieve the next page of results. This call returns one page. Use listBlueprintsPages to read subsequent pages. */
+export const makeListBlueprints = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(textractService)(listBlueprintsOperation()),
+  );
+
+/** Lists the projects that are available to the caller, with optional filtering by blueprint. The results are paginated. If the response includes a NextToken value, pass it in a subsequent call to retrieve the next page of results. This call returns one page. Use listProjectsPages to read subsequent pages. */
+export const makeListProjects = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(textractService)(listProjectsOperation()),
   );
 
 /** Lists all tags for an Amazon Textract resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(listTagsForResourceOperation()),
   );
 
 /** Starts the asynchronous analysis of an input document for relationships between detected items such as key-value pairs, tables, and selection elements. */
 export const makeStartDocumentAnalysis = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(startDocumentAnalysisOperation()),
+  );
+
+/** Starts an asynchronous job that analyzes a document using the configuration defined by a project or a set of blueprints. Use GetDocumentInsights to retrieve the results of the job. */
+export const makeStartDocumentInsights = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(textractService)(startDocumentInsightsOperation()),
   );
 
 /** Starts the asynchronous detection of text in a document. Amazon Textract can detect lines of text and the words that make up a line of text. */
 export const makeStartDocumentTextDetection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(startDocumentTextDetectionOperation()),
   );
 
 /** Starts the asynchronous analysis of invoices or receipts for data like contact information, items purchased, and vendor names. */
 export const makeStartExpenseAnalysis = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(startExpenseAnalysisOperation()),
   );
 
 /** Starts the classification and analysis of an input document. StartLendingAnalysis initiates the classification and analysis of a packet of lending documents. StartLendingAnalysis operates on a document file located in an Amazon S3 bucket. */
 export const makeStartLendingAnalysis = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(startLendingAnalysisOperation()),
   );
 
 /** Adds one or more tags to the specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(tagResourceOperation()),
   );
 
 /** Removes any tags with the specified keys from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(untagResourceOperation()),
   );
 
 /** Update the configuration for an adapter. FeatureTypes configurations cannot be updated. At least one new parameter must be specified as an argument. */
 export const makeUpdateAdapter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(textractService)(updateAdapterOperation()),
   );
 
+/** Updates an existing blueprint, replacing its schema and, optionally, its encryption configuration. */
+export const makeUpdateBlueprint = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(textractService)(updateBlueprintOperation()),
+  );
+
+/** Updates the configuration of an existing project. If you omit a configuration, UpdateProject leaves it unchanged. A configuration that you supply replaces the stored one, so include every setting that you want to keep. */
+export const makeUpdateProject = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(textractService)(updateProjectOperation()),
+  );
+
 /** The makeTextractClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeTextractClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(textractService);
-    const bindOperationPages = aws.bindOperationPages(textractService);
-    const listAdapterVersionsOperationDefinition =
-      listAdapterVersionsOperation();
-    const listAdaptersOperationDefinition = listAdaptersOperation();
-    return {
-      /** Analyzes an input document for relationships between detected items. */
-      analyzeDocument: bindOperation(analyzeDocumentOperation()),
-      /** AnalyzeExpense synchronously analyzes an input document for financially related relationships between text. */
-      analyzeExpense: bindOperation(analyzeExpenseOperation()),
-      /** Analyzes identity documents for relevant information. This information is extracted and returned as IdentityDocumentFields, which records both the normalized field and value of the extracted text. Unlike other Amazon Textract operations, AnalyzeID doesn't return any Geometry data. */
-      analyzeID: bindOperation(analyzeIDOperation()),
-      /** Creates an adapter, which can be fine-tuned for enhanced performance on user provided documents. Takes an AdapterName and FeatureType. Currently the only supported feature type is QUERIES. You can also provide a Description, Tags, and a ClientRequestToken. You can choose whether or not the adapter should be AutoUpdated with the AutoUpdate argument. By default, AutoUpdate is set to DISABLED. */
-      createAdapter: bindOperation(createAdapterOperation()),
-      /** Creates a new version of an adapter. Operates on a provided AdapterId and a specified dataset provided via the DatasetConfig argument. Requires that you specify an Amazon S3 bucket with the OutputConfig argument. You can provide an optional KMSKeyId, an optional ClientRequestToken, and optional tags. */
-      createAdapterVersion: bindOperation(createAdapterVersionOperation()),
-      /** Deletes an Amazon Textract adapter. Takes an AdapterId and deletes the adapter specified by the ID. Success means AWS accepted the request. */
-      deleteAdapter: bindOperation(deleteAdapterOperation()),
-      /** Deletes an Amazon Textract adapter version. Requires that you specify both an AdapterId and a AdapterVersion. Deletes the adapter version specified by the AdapterId and the AdapterVersion. Success means AWS accepted the request. */
-      deleteAdapterVersion: bindOperation(deleteAdapterVersionOperation()),
-      /** Detects text in the input document. Amazon Textract can detect lines of text and the words that make up a line of text. The input document must be in one of the following image formats: JPEG, PNG, PDF, or TIFF. DetectDocumentText returns the detected text in an array of Block objects. */
-      detectDocumentText: bindOperation(detectDocumentTextOperation()),
-      /** Gets configuration information for an adapter specified by an AdapterId, returning information on AdapterName, Description, CreationTime, AutoUpdate status, and FeatureTypes. */
-      getAdapter: bindOperation(getAdapterOperation()),
-      /** Gets configuration information for the specified adapter version, including: AdapterId, AdapterVersion, FeatureTypes, Status, StatusMessage, DatasetConfig, KMSKeyId, OutputConfig, Tags and EvaluationMetrics. */
-      getAdapterVersion: bindOperation(getAdapterVersionOperation()),
-      /** Gets the results for an Amazon Textract asynchronous operation that analyzes text in a document. */
-      getDocumentAnalysis: bindOperation(getDocumentAnalysisOperation()),
-      /** Gets the results for an Amazon Textract asynchronous operation that detects text in a document. Amazon Textract can detect lines of text and the words that make up a line of text. */
-      getDocumentTextDetection: bindOperation(
-        getDocumentTextDetectionOperation(),
-      ),
-      /** Gets the results for an Amazon Textract asynchronous operation that analyzes invoices and receipts. Amazon Textract finds contact information, items purchased, and vendor name, from input invoices and receipts. */
-      getExpenseAnalysis: bindOperation(getExpenseAnalysisOperation()),
-      /** Gets the results for an Amazon Textract asynchronous operation that analyzes text in a lending document. */
-      getLendingAnalysis: bindOperation(getLendingAnalysisOperation()),
-      /** Gets summarized results for the StartLendingAnalysis operation, which analyzes text in a lending document. The returned summary consists of information about documents grouped together by a common document type. Information like detected signatures, page numbers, and split documents is returned with respect to the type of grouped document. */
-      getLendingAnalysisSummary: bindOperation(
-        getLendingAnalysisSummaryOperation(),
-      ),
-      /** List all version of an adapter that meet the specified filtration criteria. This call returns one page. Use listAdapterVersionsPages to read subsequent pages. */
-      listAdapterVersions: bindOperation(
-        listAdapterVersionsOperationDefinition,
-      ),
-      /** Lists all adapters that match the specified filtration criteria. This call returns one page. Use listAdaptersPages to read subsequent pages. */
-      listAdapters: bindOperation(listAdaptersOperationDefinition),
-      /** Lists all tags for an Amazon Textract resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Starts the asynchronous analysis of an input document for relationships between detected items such as key-value pairs, tables, and selection elements. */
-      startDocumentAnalysis: bindOperation(startDocumentAnalysisOperation()),
-      /** Starts the asynchronous detection of text in a document. Amazon Textract can detect lines of text and the words that make up a line of text. */
-      startDocumentTextDetection: bindOperation(
-        startDocumentTextDetectionOperation(),
-      ),
-      /** Starts the asynchronous analysis of invoices or receipts for data like contact information, items purchased, and vendor names. */
-      startExpenseAnalysis: bindOperation(startExpenseAnalysisOperation()),
-      /** Starts the classification and analysis of an input document. StartLendingAnalysis initiates the classification and analysis of a packet of lending documents. StartLendingAnalysis operates on a document file located in an Amazon S3 bucket. */
-      startLendingAnalysis: bindOperation(startLendingAnalysisOperation()),
-      /** Adds one or more tags to the specified resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes any tags with the specified keys from the specified resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Update the configuration for an adapter. FeatureTypes configurations cannot be updated. At least one new parameter must be specified as an argument. */
-      updateAdapter: bindOperation(updateAdapterOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAdapterVersionsPages: bindOperationPages(
-        listAdapterVersionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAdaptersPages: bindOperationPages(listAdaptersOperationDefinition),
-    };
-  },
-);
+export const makeTextractClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(textractService);
+  const bindOperationPages = aws.bindOperationPages(textractService);
+  const listAdapterVersionsOperationDefinition = listAdapterVersionsOperation();
+  const listAdaptersOperationDefinition = listAdaptersOperation();
+  const listBlueprintsOperationDefinition = listBlueprintsOperation();
+  const listProjectsOperationDefinition = listProjectsOperation();
+  return {
+    /** Analyzes an input document for relationships between detected items. */
+    analyzeDocument: bindOperation(analyzeDocumentOperation()),
+    /** AnalyzeExpense synchronously analyzes an input document for financially related relationships between text. */
+    analyzeExpense: bindOperation(analyzeExpenseOperation()),
+    /** Analyzes identity documents for relevant information. This information is extracted and returned as IdentityDocumentFields, which records both the normalized field and value of the extracted text. Unlike other Amazon Textract operations, AnalyzeID doesn't return any Geometry data. */
+    analyzeID: bindOperation(analyzeIDOperation()),
+    /** Creates an adapter, which can be fine-tuned for enhanced performance on user provided documents. Takes an AdapterName and FeatureType. Currently the only supported feature type is QUERIES. You can also provide a Description, Tags, and a ClientRequestToken. You can choose whether or not the adapter should be AutoUpdated with the AutoUpdate argument. By default, AutoUpdate is set to DISABLED. */
+    createAdapter: bindOperation(createAdapterOperation()),
+    /** Creates a new version of an adapter. Operates on a provided AdapterId and a specified dataset provided via the DatasetConfig argument. Requires that you specify an Amazon S3 bucket with the OutputConfig argument. You can provide an optional KMSKeyId, an optional ClientRequestToken, and optional tags. */
+    createAdapterVersion: bindOperation(createAdapterVersionOperation()),
+    /** Creates a blueprint that defines the schema Amazon Textract uses to extract structured data from a document during a document insights job. A blueprint describes the fields to extract and how to normalize them. */
+    createBlueprint: bindOperation(createBlueprintOperation()),
+    /** Creates a new, immutable version of an existing blueprint so that projects can pin to a specific version. */
+    createBlueprintVersion: bindOperation(createBlueprintVersionOperation()),
+    /** Creates a project that groups the configuration used to run document insights jobs. */
+    createProject: bindOperation(createProjectOperation()),
+    /** Deletes an Amazon Textract adapter. Takes an AdapterId and deletes the adapter specified by the ID. Success means AWS accepted the request. */
+    deleteAdapter: bindOperation(deleteAdapterOperation()),
+    /** Deletes an Amazon Textract adapter version. Requires that you specify both an AdapterId and a AdapterVersion. Deletes the adapter version specified by the AdapterId and the AdapterVersion. Success means AWS accepted the request. */
+    deleteAdapterVersion: bindOperation(deleteAdapterVersionOperation()),
+    /** Deletes a blueprint, or a specific version of a blueprint. Success means AWS accepted the request. */
+    deleteBlueprint: bindOperation(deleteBlueprintOperation()),
+    /** Deletes a project. Success means AWS accepted the request. */
+    deleteProject: bindOperation(deleteProjectOperation()),
+    /** Detects text in the input document. Amazon Textract can detect lines of text and the words that make up a line of text. The input document must be in one of the following image formats: JPEG, PNG, PDF, or TIFF. DetectDocumentText returns the detected text in an array of Block objects. */
+    detectDocumentText: bindOperation(detectDocumentTextOperation()),
+    /** Gets configuration information for an adapter specified by an AdapterId, returning information on AdapterName, Description, CreationTime, AutoUpdate status, and FeatureTypes. */
+    getAdapter: bindOperation(getAdapterOperation()),
+    /** Gets configuration information for the specified adapter version, including: AdapterId, AdapterVersion, FeatureTypes, Status, StatusMessage, DatasetConfig, KMSKeyId, OutputConfig, Tags and EvaluationMetrics. */
+    getAdapterVersion: bindOperation(getAdapterVersionOperation()),
+    /** Gets the details of a blueprint, including its schema, encryption settings, and timestamps. */
+    getBlueprint: bindOperation(getBlueprintOperation()),
+    /** Gets the results for an Amazon Textract asynchronous operation that analyzes text in a document. */
+    getDocumentAnalysis: bindOperation(getDocumentAnalysisOperation()),
+    /** Gets the status and results of a document insights job that was started by StartDocumentInsights. */
+    getDocumentInsights: bindOperation(getDocumentInsightsOperation()),
+    /** Gets the results for an Amazon Textract asynchronous operation that detects text in a document. Amazon Textract can detect lines of text and the words that make up a line of text. */
+    getDocumentTextDetection: bindOperation(
+      getDocumentTextDetectionOperation(),
+    ),
+    /** Gets the results for an Amazon Textract asynchronous operation that analyzes invoices and receipts. Amazon Textract finds contact information, items purchased, and vendor name, from input invoices and receipts. */
+    getExpenseAnalysis: bindOperation(getExpenseAnalysisOperation()),
+    /** Gets the results for an Amazon Textract asynchronous operation that analyzes text in a lending document. */
+    getLendingAnalysis: bindOperation(getLendingAnalysisOperation()),
+    /** Gets summarized results for the StartLendingAnalysis operation, which analyzes text in a lending document. The returned summary consists of information about documents grouped together by a common document type. Information like detected signatures, page numbers, and split documents is returned with respect to the type of grouped document. */
+    getLendingAnalysisSummary: bindOperation(
+      getLendingAnalysisSummaryOperation(),
+    ),
+    /** Gets the details of a project, including its configuration, status, and timestamps. */
+    getProject: bindOperation(getProjectOperation()),
+    /** List all version of an adapter that meet the specified filtration criteria. This call returns one page. Use listAdapterVersionsPages to read subsequent pages. */
+    listAdapterVersions: bindOperation(listAdapterVersionsOperationDefinition),
+    /** Lists all adapters that match the specified filtration criteria. This call returns one page. Use listAdaptersPages to read subsequent pages. */
+    listAdapters: bindOperation(listAdaptersOperationDefinition),
+    /** Lists the blueprints that are available to the caller, with optional filtering by project and resource owner. The results are paginated. If the response includes a NextToken value, pass it in a subsequent call to retrieve the next page of results. This call returns one page. Use listBlueprintsPages to read subsequent pages. */
+    listBlueprints: bindOperation(listBlueprintsOperationDefinition),
+    /** Lists the projects that are available to the caller, with optional filtering by blueprint. The results are paginated. If the response includes a NextToken value, pass it in a subsequent call to retrieve the next page of results. This call returns one page. Use listProjectsPages to read subsequent pages. */
+    listProjects: bindOperation(listProjectsOperationDefinition),
+    /** Lists all tags for an Amazon Textract resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Starts the asynchronous analysis of an input document for relationships between detected items such as key-value pairs, tables, and selection elements. */
+    startDocumentAnalysis: bindOperation(startDocumentAnalysisOperation()),
+    /** Starts an asynchronous job that analyzes a document using the configuration defined by a project or a set of blueprints. Use GetDocumentInsights to retrieve the results of the job. */
+    startDocumentInsights: bindOperation(startDocumentInsightsOperation()),
+    /** Starts the asynchronous detection of text in a document. Amazon Textract can detect lines of text and the words that make up a line of text. */
+    startDocumentTextDetection: bindOperation(
+      startDocumentTextDetectionOperation(),
+    ),
+    /** Starts the asynchronous analysis of invoices or receipts for data like contact information, items purchased, and vendor names. */
+    startExpenseAnalysis: bindOperation(startExpenseAnalysisOperation()),
+    /** Starts the classification and analysis of an input document. StartLendingAnalysis initiates the classification and analysis of a packet of lending documents. StartLendingAnalysis operates on a document file located in an Amazon S3 bucket. */
+    startLendingAnalysis: bindOperation(startLendingAnalysisOperation()),
+    /** Adds one or more tags to the specified resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes any tags with the specified keys from the specified resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Update the configuration for an adapter. FeatureTypes configurations cannot be updated. At least one new parameter must be specified as an argument. */
+    updateAdapter: bindOperation(updateAdapterOperation()),
+    /** Updates an existing blueprint, replacing its schema and, optionally, its encryption configuration. */
+    updateBlueprint: bindOperation(updateBlueprintOperation()),
+    /** Updates the configuration of an existing project. If you omit a configuration, UpdateProject leaves it unchanged. A configuration that you supply replaces the stored one, so include every setting that you want to keep. */
+    updateProject: bindOperation(updateProjectOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAdapterVersionsPages: bindOperationPages(
+      listAdapterVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAdaptersPages: bindOperationPages(listAdaptersOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBlueprintsPages: bindOperationPages(listBlueprintsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listProjectsPages: bindOperationPages(listProjectsOperationDefinition),
+  };
+});

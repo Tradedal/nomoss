@@ -2,7 +2,7 @@
   "serviceName": "IoT",
   "smithy": {
     "specification": "refs/aws-api-models/models/iot/service/2015-05-28/iot-2015-05-28.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "3f2ccf37ec937f30f8cc1def1f7c5bcb27497a85cf9ef1c0399ba418861fee38",
     "serviceId": "com.amazonaws.iot#AWSIotService",
     "corrections": [

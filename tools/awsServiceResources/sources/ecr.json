@@ -2,8 +2,8 @@
   "serviceName": "ECR",
   "smithy": {
     "specification": "refs/aws-api-models/models/ecr/service/2015-09-21/ecr-2015-09-21.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "b92c19ab149a91971550fb3a8ec0ac73c800b9e29c8b0a49dc4352e9515a2aad",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "f432a7216d92876ebfdca6617b16fcab55ec428970e66f3fe3d4a5bdc2cf121c",
     "serviceId": "com.amazonaws.ecr#AmazonEC2ContainerRegistry_V20150921",
     "corrections": [
       {

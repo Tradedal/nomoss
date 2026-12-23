@@ -3,64 +3,64 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  BatchGetMemberAccountDetailsRequest as Schemas_BatchGetMemberAccountDetailsRequest,
-  BatchGetMemberAccountDetailsResponseContent as Schemas_BatchGetMemberAccountDetailsResponseContent,
-  CancelMembershipRequest as Schemas_CancelMembershipRequest,
-  CancelMembershipResponseContent as Schemas_CancelMembershipResponseContent,
-  CloseCaseRequest as Schemas_CloseCaseRequest,
-  CloseCaseResponseContent as Schemas_CloseCaseResponseContent,
-  ConflictException as Schemas_ConflictException,
-  CreateCaseCommentRequest as Schemas_CreateCaseCommentRequest,
-  CreateCaseCommentResponseContent as Schemas_CreateCaseCommentResponseContent,
-  CreateCaseRequest as Schemas_CreateCaseRequest,
-  CreateCaseResponseContent as Schemas_CreateCaseResponseContent,
-  CreateMembershipRequest as Schemas_CreateMembershipRequest,
-  CreateMembershipResponseContent as Schemas_CreateMembershipResponseContent,
-  GetCaseAttachmentDownloadUrlRequest as Schemas_GetCaseAttachmentDownloadUrlRequest,
-  GetCaseAttachmentDownloadUrlResponseContent as Schemas_GetCaseAttachmentDownloadUrlResponseContent,
-  GetCaseAttachmentUploadUrlRequest as Schemas_GetCaseAttachmentUploadUrlRequest,
-  GetCaseAttachmentUploadUrlResponseContent as Schemas_GetCaseAttachmentUploadUrlResponseContent,
-  GetCaseRequest as Schemas_GetCaseRequest,
-  GetCaseResponseContent as Schemas_GetCaseResponseContent,
-  GetFindingMetricsRequest as Schemas_GetFindingMetricsRequest,
-  GetFindingMetricsResponseContent as Schemas_GetFindingMetricsResponseContent,
-  GetMembershipRequest as Schemas_GetMembershipRequest,
-  GetMembershipResponseContent as Schemas_GetMembershipResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  InvalidTokenException as Schemas_InvalidTokenException,
-  ListCaseEditsRequest as Schemas_ListCaseEditsRequest,
-  ListCaseEditsResponseContent as Schemas_ListCaseEditsResponseContent,
-  ListCasesRequest as Schemas_ListCasesRequest,
-  ListCasesResponseContent as Schemas_ListCasesResponseContent,
-  ListCommentsRequest as Schemas_ListCommentsRequest,
-  ListCommentsResponseContent as Schemas_ListCommentsResponseContent,
-  ListInvestigationsRequest as Schemas_ListInvestigationsRequest,
-  ListInvestigationsResponseContent as Schemas_ListInvestigationsResponseContent,
-  ListMembershipsRequest as Schemas_ListMembershipsRequest,
-  ListMembershipsResponseContent as Schemas_ListMembershipsResponseContent,
-  ListTagsForResourceInput as Schemas_ListTagsForResourceInput,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  SecurityIncidentResponseNotActiveException as Schemas_SecurityIncidentResponseNotActiveException,
-  SendFeedbackRequest as Schemas_SendFeedbackRequest,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceInput as Schemas_TagResourceInput,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceInput as Schemas_UntagResourceInput,
-  UpdateCaseCommentRequest as Schemas_UpdateCaseCommentRequest,
-  UpdateCaseCommentResponseContent as Schemas_UpdateCaseCommentResponseContent,
-  UpdateCaseRequest as Schemas_UpdateCaseRequest,
-  UpdateCaseStatusRequest as Schemas_UpdateCaseStatusRequest,
-  UpdateCaseStatusResponseContent as Schemas_UpdateCaseStatusResponseContent,
-  UpdateMembershipRequest as Schemas_UpdateMembershipRequest,
-  UpdateResolverTypeRequest as Schemas_UpdateResolverTypeRequest,
-  UpdateResolverTypeResponseContent as Schemas_UpdateResolverTypeResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  BatchGetMemberAccountDetailsRequest,
+  BatchGetMemberAccountDetailsResponseContent,
+  CancelMembershipRequest,
+  CancelMembershipResponseContent,
+  CloseCaseRequest,
+  CloseCaseResponseContent,
+  ConflictException,
+  CreateCaseCommentRequest,
+  CreateCaseCommentResponseContent,
+  CreateCaseRequest,
+  CreateCaseResponseContent,
+  CreateMembershipRequest,
+  CreateMembershipResponseContent,
+  GetCaseAttachmentDownloadUrlRequest,
+  GetCaseAttachmentDownloadUrlResponseContent,
+  GetCaseAttachmentUploadUrlRequest,
+  GetCaseAttachmentUploadUrlResponseContent,
+  GetCaseRequest,
+  GetCaseResponseContent,
+  GetFindingMetricsRequest,
+  GetFindingMetricsResponseContent,
+  GetMembershipRequest,
+  GetMembershipResponseContent,
+  InternalServerException,
+  InvalidTokenException,
+  ListCaseEditsRequest,
+  ListCaseEditsResponseContent,
+  ListCasesRequest,
+  ListCasesResponseContent,
+  ListCommentsRequest,
+  ListCommentsResponseContent,
+  ListInvestigationsRequest,
+  ListInvestigationsResponseContent,
+  ListMembershipsRequest,
+  ListMembershipsResponseContent,
+  ListTagsForResourceInput,
+  ListTagsForResourceResponseContent,
+  ResourceNotFoundException,
+  SecurityIncidentResponseNotActiveException,
+  SendFeedbackRequest,
+  ServiceQuotaExceededException,
+  TagResourceInput,
+  ThrottlingException,
+  UntagResourceInput,
+  UpdateCaseCommentRequest,
+  UpdateCaseCommentResponseContent,
+  UpdateCaseRequest,
+  UpdateCaseStatusRequest,
+  UpdateCaseStatusResponseContent,
+  UpdateMembershipRequest,
+  UpdateResolverTypeRequest,
+  UpdateResolverTypeResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const securityIrService: AwsServiceDefinition = {
@@ -143,43 +143,43 @@ export const securityIrService: AwsServiceDefinition = {
 const securityIrErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const securityIrErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const securityIrErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const securityIrErrorInvalidTokenException = {
   name: "InvalidTokenException",
   retryable: {},
-  schema: Schemas_InvalidTokenException,
+  schema: InvalidTokenException,
 };
 
 const securityIrErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const securityIrErrorSecurityIncidentResponseNotActiveException = {
   name: "SecurityIncidentResponseNotActiveException",
   retryable: null,
-  schema: Schemas_SecurityIncidentResponseNotActiveException,
+  schema: SecurityIncidentResponseNotActiveException,
 };
 
 const securityIrErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const securityIrErrorThrottlingException = {
@@ -187,13 +187,13 @@ const securityIrErrorThrottlingException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const securityIrErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const batchGetMemberAccountDetailsOperation = () =>
@@ -205,15 +205,15 @@ const batchGetMemberAccountDetailsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_BatchGetMemberAccountDetailsRequest.mapFields(
-        FxStruct_pick(["membershipId"]),
+      params: BatchGetMemberAccountDetailsRequest.mapFields(
+        pick(["membershipId"]),
       ),
-      payload: Schemas_BatchGetMemberAccountDetailsRequest.mapFields(
-        FxStruct_pick(["accountIds"]),
+      payload: BatchGetMemberAccountDetailsRequest.mapFields(
+        pick(["accountIds"]),
       ),
     },
-    input: Schemas_BatchGetMemberAccountDetailsRequest,
-    output: Schemas_BatchGetMemberAccountDetailsResponseContent,
+    input: BatchGetMemberAccountDetailsRequest,
+    output: BatchGetMemberAccountDetailsResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -236,12 +236,10 @@ const cancelMembershipOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CancelMembershipRequest.mapFields(
-        FxStruct_pick(["membershipId"]),
-      ),
+      params: CancelMembershipRequest.mapFields(pick(["membershipId"])),
     },
-    input: Schemas_CancelMembershipRequest,
-    output: Schemas_CancelMembershipResponseContent,
+    input: CancelMembershipRequest,
+    output: CancelMembershipResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -264,10 +262,10 @@ const closeCaseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CloseCaseRequest.mapFields(FxStruct_pick(["caseId"])),
+      params: CloseCaseRequest.mapFields(pick(["caseId"])),
     },
-    input: Schemas_CloseCaseRequest,
-    output: Schemas_CloseCaseResponseContent,
+    input: CloseCaseRequest,
+    output: CloseCaseResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -291,8 +289,8 @@ const createCaseOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateCaseRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateCaseRequest.mapFields(
+        pick([
           "impactedAccounts",
           "impactedServices",
           "clientToken",
@@ -308,8 +306,8 @@ const createCaseOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateCaseRequest,
-    output: Schemas_CreateCaseResponseContent,
+    input: CreateCaseRequest,
+    output: CreateCaseResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -333,15 +331,13 @@ const createCaseCommentOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateCaseCommentRequest.mapFields(
-        FxStruct_pick(["caseId"]),
-      ),
-      payload: Schemas_CreateCaseCommentRequest.mapFields(
-        FxStruct_pick(["clientToken", "body"]),
+      params: CreateCaseCommentRequest.mapFields(pick(["caseId"])),
+      payload: CreateCaseCommentRequest.mapFields(
+        pick(["clientToken", "body"]),
       ),
     },
-    input: Schemas_CreateCaseCommentRequest,
-    output: Schemas_CreateCaseCommentResponseContent,
+    input: CreateCaseCommentRequest,
+    output: CreateCaseCommentResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -365,8 +361,8 @@ const createMembershipOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateMembershipRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateMembershipRequest.mapFields(
+        pick([
           "clientToken",
           "incidentResponseTeam",
           "coverEntireOrganization",
@@ -376,8 +372,8 @@ const createMembershipOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateMembershipRequest,
-    output: Schemas_CreateMembershipResponseContent,
+    input: CreateMembershipRequest,
+    output: CreateMembershipResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -400,10 +396,10 @@ const getCaseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCaseRequest.mapFields(FxStruct_pick(["caseId"])),
+      params: GetCaseRequest.mapFields(pick(["caseId"])),
     },
-    input: Schemas_GetCaseRequest,
-    output: Schemas_GetCaseResponseContent,
+    input: GetCaseRequest,
+    output: GetCaseResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -426,12 +422,12 @@ const getCaseAttachmentDownloadUrlOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_GetCaseAttachmentDownloadUrlRequest.mapFields(
-        FxStruct_pick(["caseId", "attachmentId"]),
+      params: GetCaseAttachmentDownloadUrlRequest.mapFields(
+        pick(["caseId", "attachmentId"]),
       ),
     },
-    input: Schemas_GetCaseAttachmentDownloadUrlRequest,
-    output: Schemas_GetCaseAttachmentDownloadUrlResponseContent,
+    input: GetCaseAttachmentDownloadUrlRequest,
+    output: GetCaseAttachmentDownloadUrlResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -455,15 +451,13 @@ const getCaseAttachmentUploadUrlOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_GetCaseAttachmentUploadUrlRequest.mapFields(
-        FxStruct_pick(["caseId"]),
-      ),
-      payload: Schemas_GetCaseAttachmentUploadUrlRequest.mapFields(
-        FxStruct_pick(["fileName", "clientToken", "contentLength"]),
+      params: GetCaseAttachmentUploadUrlRequest.mapFields(pick(["caseId"])),
+      payload: GetCaseAttachmentUploadUrlRequest.mapFields(
+        pick(["fileName", "clientToken", "contentLength"]),
       ),
     },
-    input: Schemas_GetCaseAttachmentUploadUrlRequest,
-    output: Schemas_GetCaseAttachmentUploadUrlResponseContent,
+    input: GetCaseAttachmentUploadUrlRequest,
+    output: GetCaseAttachmentUploadUrlResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -486,15 +480,11 @@ const getFindingMetricsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetFindingMetricsRequest.mapFields(
-        FxStruct_pick(["membershipId"]),
-      ),
-      query: Schemas_GetFindingMetricsRequest.mapFields(
-        FxStruct_pick(["endDate", "startDate"]),
-      ),
+      params: GetFindingMetricsRequest.mapFields(pick(["membershipId"])),
+      query: GetFindingMetricsRequest.mapFields(pick(["endDate", "startDate"])),
     },
-    input: Schemas_GetFindingMetricsRequest,
-    output: Schemas_GetFindingMetricsResponseContent,
+    input: GetFindingMetricsRequest,
+    output: GetFindingMetricsResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -517,12 +507,10 @@ const getMembershipOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetMembershipRequest.mapFields(
-        FxStruct_pick(["membershipId"]),
-      ),
+      params: GetMembershipRequest.mapFields(pick(["membershipId"])),
     },
-    input: Schemas_GetMembershipRequest,
-    output: Schemas_GetMembershipResponseContent,
+    input: GetMembershipRequest,
+    output: GetMembershipResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -549,13 +537,13 @@ const listCaseEditsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListCaseEditsRequest.mapFields(FxStruct_pick(["caseId"])),
-      payload: Schemas_ListCaseEditsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      params: ListCaseEditsRequest.mapFields(pick(["caseId"])),
+      payload: ListCaseEditsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListCaseEditsRequest,
-    output: Schemas_ListCaseEditsResponseContent,
+    input: ListCaseEditsRequest,
+    output: ListCaseEditsResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -582,12 +570,10 @@ const listCasesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListCasesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
-      ),
+      payload: ListCasesRequest.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas_ListCasesRequest,
-    output: Schemas_ListCasesResponseContent,
+    input: ListCasesRequest,
+    output: ListCasesResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -614,13 +600,11 @@ const listCommentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListCommentsRequest.mapFields(FxStruct_pick(["caseId"])),
-      payload: Schemas_ListCommentsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
-      ),
+      params: ListCommentsRequest.mapFields(pick(["caseId"])),
+      payload: ListCommentsRequest.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas_ListCommentsRequest,
-    output: Schemas_ListCommentsResponseContent,
+    input: ListCommentsRequest,
+    output: ListCommentsResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -647,15 +631,13 @@ const listInvestigationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListInvestigationsRequest.mapFields(
-        FxStruct_pick(["caseId"]),
-      ),
-      query: Schemas_ListInvestigationsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      params: ListInvestigationsRequest.mapFields(pick(["caseId"])),
+      query: ListInvestigationsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListInvestigationsRequest,
-    output: Schemas_ListInvestigationsResponseContent,
+    input: ListInvestigationsRequest,
+    output: ListInvestigationsResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -682,12 +664,12 @@ const listMembershipsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListMembershipsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      payload: ListMembershipsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListMembershipsRequest,
-    output: Schemas_ListMembershipsResponseContent,
+    input: ListMembershipsRequest,
+    output: ListMembershipsResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -710,12 +692,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceInput.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceInput,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorResourceNotFoundException,
@@ -738,15 +718,11 @@ const sendFeedbackOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SendFeedbackRequest.mapFields(
-        FxStruct_pick(["resultId", "caseId"]),
-      ),
-      payload: Schemas_SendFeedbackRequest.mapFields(
-        FxStruct_pick(["usefulness", "comment"]),
-      ),
+      params: SendFeedbackRequest.mapFields(pick(["resultId", "caseId"])),
+      payload: SendFeedbackRequest.mapFields(pick(["usefulness", "comment"])),
     },
-    input: Schemas_SendFeedbackRequest,
-    output: HttpApiSchema_Empty(200),
+    input: SendFeedbackRequest,
+    output: Empty(200),
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -769,13 +745,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceInput.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceInput.mapFields(pick(["resourceArn"])),
+      payload: TagResourceInput.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceInput,
-    output: HttpApiSchema_Empty(204),
+    input: TagResourceInput,
+    output: Empty(204),
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorResourceNotFoundException,
@@ -798,13 +772,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceInput.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceInput.mapFields(pick(["resourceArn"])),
+      query: UntagResourceInput.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceInput,
+    output: Empty(200),
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorResourceNotFoundException,
@@ -827,9 +799,9 @@ const updateCaseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCaseRequest.mapFields(FxStruct_pick(["caseId"])),
-      payload: Schemas_UpdateCaseRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateCaseRequest.mapFields(pick(["caseId"])),
+      payload: UpdateCaseRequest.mapFields(
+        pick([
           "impactedServicesToAdd",
           "threatActorIpAddressesToAdd",
           "impactedAccountsToAdd",
@@ -849,8 +821,8 @@ const updateCaseOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateCaseRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateCaseRequest,
+    output: Empty(200),
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -873,15 +845,11 @@ const updateCaseCommentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCaseCommentRequest.mapFields(
-        FxStruct_pick(["caseId", "commentId"]),
-      ),
-      payload: Schemas_UpdateCaseCommentRequest.mapFields(
-        FxStruct_pick(["body"]),
-      ),
+      params: UpdateCaseCommentRequest.mapFields(pick(["caseId", "commentId"])),
+      payload: UpdateCaseCommentRequest.mapFields(pick(["body"])),
     },
-    input: Schemas_UpdateCaseCommentRequest,
-    output: Schemas_UpdateCaseCommentResponseContent,
+    input: UpdateCaseCommentRequest,
+    output: UpdateCaseCommentResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -904,15 +872,11 @@ const updateCaseStatusOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_UpdateCaseStatusRequest.mapFields(
-        FxStruct_pick(["caseId"]),
-      ),
-      payload: Schemas_UpdateCaseStatusRequest.mapFields(
-        FxStruct_pick(["caseStatus"]),
-      ),
+      params: UpdateCaseStatusRequest.mapFields(pick(["caseId"])),
+      payload: UpdateCaseStatusRequest.mapFields(pick(["caseStatus"])),
     },
-    input: Schemas_UpdateCaseStatusRequest,
-    output: Schemas_UpdateCaseStatusResponseContent,
+    input: UpdateCaseStatusRequest,
+    output: UpdateCaseStatusResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -935,11 +899,9 @@ const updateMembershipOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateMembershipRequest.mapFields(
-        FxStruct_pick(["membershipId"]),
-      ),
-      payload: Schemas_UpdateMembershipRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateMembershipRequest.mapFields(pick(["membershipId"])),
+      payload: UpdateMembershipRequest.mapFields(
+        pick([
           "undoMembershipCancellation",
           "incidentResponseTeam",
           "optInFeatures",
@@ -948,8 +910,8 @@ const updateMembershipOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateMembershipRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateMembershipRequest,
+    output: Empty(200),
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -972,15 +934,11 @@ const updateResolverTypeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateResolverTypeRequest.mapFields(
-        FxStruct_pick(["caseId"]),
-      ),
-      payload: Schemas_UpdateResolverTypeRequest.mapFields(
-        FxStruct_pick(["resolverType"]),
-      ),
+      params: UpdateResolverTypeRequest.mapFields(pick(["caseId"])),
+      payload: UpdateResolverTypeRequest.mapFields(pick(["resolverType"])),
     },
-    input: Schemas_UpdateResolverTypeRequest,
-    output: Schemas_UpdateResolverTypeResponseContent,
+    input: UpdateResolverTypeRequest,
+    output: UpdateResolverTypeResponseContent,
     errors: [
       securityIrErrorAccessDeniedException,
       securityIrErrorConflictException,
@@ -996,7 +954,7 @@ const updateResolverTypeOperation = () =>
 
 /** Provides information on whether the supplied account IDs are associated with a membership. */
 export const makeBatchGetMemberAccountDetails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(
       batchGetMemberAccountDetailsOperation(),
     ),
@@ -1004,43 +962,43 @@ export const makeBatchGetMemberAccountDetails = () =>
 
 /** Cancels an existing membership. */
 export const makeCancelMembership = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(cancelMembershipOperation()),
   );
 
 /** Closes an existing case. */
 export const makeCloseCase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(closeCaseOperation()),
   );
 
 /** Creates a new case. */
 export const makeCreateCase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(createCaseOperation()),
   );
 
 /** Adds a comment to an existing case. */
 export const makeCreateCaseComment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(createCaseCommentOperation()),
   );
 
 /** Creates a new membership. */
 export const makeCreateMembership = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(createMembershipOperation()),
   );
 
 /** Returns the attributes of a case. */
 export const makeGetCase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(getCaseOperation()),
   );
 
 /** Returns a Pre-Signed URL for uploading attachments into a case. */
 export const makeGetCaseAttachmentDownloadUrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(
       getCaseAttachmentDownloadUrlOperation(),
     ),
@@ -1048,188 +1006,185 @@ export const makeGetCaseAttachmentDownloadUrl = () =>
 
 /** Uploads an attachment to a case. */
 export const makeGetCaseAttachmentUploadUrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(getCaseAttachmentUploadUrlOperation()),
   );
 
-/** Returns finding-lifecycle metrics for a membership over a date range. */
+/** Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range. */
 export const makeGetFindingMetrics = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(getFindingMetricsOperation()),
   );
 
 /** Returns the attributes of a membership. */
 export const makeGetMembership = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(getMembershipOperation()),
   );
 
 /** Views the case history for edits made to a designated case. This call returns one page. Use listCaseEditsPages to read subsequent pages. */
 export const makeListCaseEdits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(listCaseEditsOperation()),
   );
 
 /** Lists all cases the requester has access to. This call returns one page. Use listCasesPages to read subsequent pages. */
 export const makeListCases = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(listCasesOperation()),
   );
 
 /** Returns comments for a designated case. This call returns one page. Use listCommentsPages to read subsequent pages. */
 export const makeListComments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(listCommentsOperation()),
   );
 
-/** Investigation performed by an agent for a security incident... This call returns one page. Use listInvestigationsPages to read subsequent pages. */
+/** Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents. This call returns one page. Use listInvestigationsPages to read subsequent pages. */
 export const makeListInvestigations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(listInvestigationsOperation()),
   );
 
 /** Returns the memberships that the calling principal can access. This call returns one page. Use listMembershipsPages to read subsequent pages. */
 export const makeListMemberships = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(listMembershipsOperation()),
   );
 
 /** Returns currently configured tags on a resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(listTagsForResourceOperation()),
   );
 
-/** Send feedback based on response investigation action Success means AWS accepted the request. */
+/** Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions. Success means AWS accepted the request. */
 export const makeSendFeedback = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(sendFeedbackOperation()),
   );
 
 /** Adds a tag(s) to a designated resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(tagResourceOperation()),
   );
 
 /** Removes a tag(s) from a designate resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(untagResourceOperation()),
   );
 
 /** Updates an existing case. Success means AWS accepted the request. */
 export const makeUpdateCase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(updateCaseOperation()),
   );
 
 /** Updates an existing case comment. */
 export const makeUpdateCaseComment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(updateCaseCommentOperation()),
   );
 
 /** Updates the state transitions for a designated cases. */
 export const makeUpdateCaseStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(updateCaseStatusOperation()),
   );
 
 /** Updates membership configuration. Success means AWS accepted the request. */
 export const makeUpdateMembership = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(updateMembershipOperation()),
   );
 
 /** Updates the resolver type for a case. */
 export const makeUpdateResolverType = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(securityIrService)(updateResolverTypeOperation()),
   );
 
 /** The makeSecurityIRClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeSecurityIRClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(securityIrService);
-    const bindOperationPages = aws.bindOperationPages(securityIrService);
-    const listCaseEditsOperationDefinition = listCaseEditsOperation();
-    const listCasesOperationDefinition = listCasesOperation();
-    const listCommentsOperationDefinition = listCommentsOperation();
-    const listInvestigationsOperationDefinition = listInvestigationsOperation();
-    const listMembershipsOperationDefinition = listMembershipsOperation();
-    return {
-      /** Provides information on whether the supplied account IDs are associated with a membership. */
-      batchGetMemberAccountDetails: bindOperation(
-        batchGetMemberAccountDetailsOperation(),
-      ),
-      /** Cancels an existing membership. */
-      cancelMembership: bindOperation(cancelMembershipOperation()),
-      /** Closes an existing case. */
-      closeCase: bindOperation(closeCaseOperation()),
-      /** Creates a new case. */
-      createCase: bindOperation(createCaseOperation()),
-      /** Adds a comment to an existing case. */
-      createCaseComment: bindOperation(createCaseCommentOperation()),
-      /** Creates a new membership. */
-      createMembership: bindOperation(createMembershipOperation()),
-      /** Returns the attributes of a case. */
-      getCase: bindOperation(getCaseOperation()),
-      /** Returns a Pre-Signed URL for uploading attachments into a case. */
-      getCaseAttachmentDownloadUrl: bindOperation(
-        getCaseAttachmentDownloadUrlOperation(),
-      ),
-      /** Uploads an attachment to a case. */
-      getCaseAttachmentUploadUrl: bindOperation(
-        getCaseAttachmentUploadUrlOperation(),
-      ),
-      /** Returns finding-lifecycle metrics for a membership over a date range. */
-      getFindingMetrics: bindOperation(getFindingMetricsOperation()),
-      /** Returns the attributes of a membership. */
-      getMembership: bindOperation(getMembershipOperation()),
-      /** Views the case history for edits made to a designated case. This call returns one page. Use listCaseEditsPages to read subsequent pages. */
-      listCaseEdits: bindOperation(listCaseEditsOperationDefinition),
-      /** Lists all cases the requester has access to. This call returns one page. Use listCasesPages to read subsequent pages. */
-      listCases: bindOperation(listCasesOperationDefinition),
-      /** Returns comments for a designated case. This call returns one page. Use listCommentsPages to read subsequent pages. */
-      listComments: bindOperation(listCommentsOperationDefinition),
-      /** Investigation performed by an agent for a security incident... This call returns one page. Use listInvestigationsPages to read subsequent pages. */
-      listInvestigations: bindOperation(listInvestigationsOperationDefinition),
-      /** Returns the memberships that the calling principal can access. This call returns one page. Use listMembershipsPages to read subsequent pages. */
-      listMemberships: bindOperation(listMembershipsOperationDefinition),
-      /** Returns currently configured tags on a resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Send feedback based on response investigation action Success means AWS accepted the request. */
-      sendFeedback: bindOperation(sendFeedbackOperation()),
-      /** Adds a tag(s) to a designated resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes a tag(s) from a designate resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates an existing case. Success means AWS accepted the request. */
-      updateCase: bindOperation(updateCaseOperation()),
-      /** Updates an existing case comment. */
-      updateCaseComment: bindOperation(updateCaseCommentOperation()),
-      /** Updates the state transitions for a designated cases. */
-      updateCaseStatus: bindOperation(updateCaseStatusOperation()),
-      /** Updates membership configuration. Success means AWS accepted the request. */
-      updateMembership: bindOperation(updateMembershipOperation()),
-      /** Updates the resolver type for a case. */
-      updateResolverType: bindOperation(updateResolverTypeOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCaseEditsPages: bindOperationPages(listCaseEditsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCasesPages: bindOperationPages(listCasesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCommentsPages: bindOperationPages(listCommentsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listInvestigationsPages: bindOperationPages(
-        listInvestigationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMembershipsPages: bindOperationPages(
-        listMembershipsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeSecurityIRClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(securityIrService);
+  const bindOperationPages = aws.bindOperationPages(securityIrService);
+  const listCaseEditsOperationDefinition = listCaseEditsOperation();
+  const listCasesOperationDefinition = listCasesOperation();
+  const listCommentsOperationDefinition = listCommentsOperation();
+  const listInvestigationsOperationDefinition = listInvestigationsOperation();
+  const listMembershipsOperationDefinition = listMembershipsOperation();
+  return {
+    /** Provides information on whether the supplied account IDs are associated with a membership. */
+    batchGetMemberAccountDetails: bindOperation(
+      batchGetMemberAccountDetailsOperation(),
+    ),
+    /** Cancels an existing membership. */
+    cancelMembership: bindOperation(cancelMembershipOperation()),
+    /** Closes an existing case. */
+    closeCase: bindOperation(closeCaseOperation()),
+    /** Creates a new case. */
+    createCase: bindOperation(createCaseOperation()),
+    /** Adds a comment to an existing case. */
+    createCaseComment: bindOperation(createCaseCommentOperation()),
+    /** Creates a new membership. */
+    createMembership: bindOperation(createMembershipOperation()),
+    /** Returns the attributes of a case. */
+    getCase: bindOperation(getCaseOperation()),
+    /** Returns a Pre-Signed URL for uploading attachments into a case. */
+    getCaseAttachmentDownloadUrl: bindOperation(
+      getCaseAttachmentDownloadUrlOperation(),
+    ),
+    /** Uploads an attachment to a case. */
+    getCaseAttachmentUploadUrl: bindOperation(
+      getCaseAttachmentUploadUrlOperation(),
+    ),
+    /** Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range. */
+    getFindingMetrics: bindOperation(getFindingMetricsOperation()),
+    /** Returns the attributes of a membership. */
+    getMembership: bindOperation(getMembershipOperation()),
+    /** Views the case history for edits made to a designated case. This call returns one page. Use listCaseEditsPages to read subsequent pages. */
+    listCaseEdits: bindOperation(listCaseEditsOperationDefinition),
+    /** Lists all cases the requester has access to. This call returns one page. Use listCasesPages to read subsequent pages. */
+    listCases: bindOperation(listCasesOperationDefinition),
+    /** Returns comments for a designated case. This call returns one page. Use listCommentsPages to read subsequent pages. */
+    listComments: bindOperation(listCommentsOperationDefinition),
+    /** Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents. This call returns one page. Use listInvestigationsPages to read subsequent pages. */
+    listInvestigations: bindOperation(listInvestigationsOperationDefinition),
+    /** Returns the memberships that the calling principal can access. This call returns one page. Use listMembershipsPages to read subsequent pages. */
+    listMemberships: bindOperation(listMembershipsOperationDefinition),
+    /** Returns currently configured tags on a resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions. Success means AWS accepted the request. */
+    sendFeedback: bindOperation(sendFeedbackOperation()),
+    /** Adds a tag(s) to a designated resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes a tag(s) from a designate resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates an existing case. Success means AWS accepted the request. */
+    updateCase: bindOperation(updateCaseOperation()),
+    /** Updates an existing case comment. */
+    updateCaseComment: bindOperation(updateCaseCommentOperation()),
+    /** Updates the state transitions for a designated cases. */
+    updateCaseStatus: bindOperation(updateCaseStatusOperation()),
+    /** Updates membership configuration. Success means AWS accepted the request. */
+    updateMembership: bindOperation(updateMembershipOperation()),
+    /** Updates the resolver type for a case. */
+    updateResolverType: bindOperation(updateResolverTypeOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCaseEditsPages: bindOperationPages(listCaseEditsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCasesPages: bindOperationPages(listCasesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCommentsPages: bindOperationPages(listCommentsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listInvestigationsPages: bindOperationPages(
+      listInvestigationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMembershipsPages: bindOperationPages(
+      listMembershipsOperationDefinition,
+    ),
+  };
+});

@@ -1,9 +1,185 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  BatchCheckLayerAvailabilityRequest,
+  BatchCheckLayerAvailabilityResponse,
+  BatchDeleteImageRequest,
+  BatchDeleteImageResponse,
+  BatchGetImageRequest,
+  BatchGetImageResponse,
+  BatchGetRepositoryScanningConfigurationRequest,
+  BatchGetRepositoryScanningConfigurationResponse,
+  BlockedByOrganizationPolicyException,
+  CompleteLayerUploadRequest,
+  CompleteLayerUploadResponse,
+  CreatePullThroughCacheRuleRequest,
+  CreatePullThroughCacheRuleResponse,
+  CreateRepositoryCreationTemplateRequest,
+  CreateRepositoryCreationTemplateResponse,
+  CreateRepositoryRequest,
+  CreateRepositoryResponse,
+  DeleteLifecyclePolicyRequest,
+  DeleteLifecyclePolicyResponse,
+  DeletePullThroughCacheRuleRequest,
+  DeletePullThroughCacheRuleResponse,
+  DeleteRegistryPolicyRequest,
+  DeleteRegistryPolicyResponse,
+  DeleteRepositoryCreationTemplateRequest,
+  DeleteRepositoryCreationTemplateResponse,
+  DeleteRepositoryPolicyRequest,
+  DeleteRepositoryPolicyResponse,
+  DeleteRepositoryRequest,
+  DeleteRepositoryResponse,
+  DeleteSigningConfigurationRequest,
+  DeleteSigningConfigurationResponse,
+  DeregisterPullTimeUpdateExclusionRequest,
+  DeregisterPullTimeUpdateExclusionResponse,
+  DescribeImageReplicationStatusRequest,
+  DescribeImageReplicationStatusResponse,
+  DescribeImageScanFindingsRequest,
+  DescribeImageScanFindingsResponse,
+  DescribeImageSigningStatusRequest,
+  DescribeImageSigningStatusResponse,
+  DescribeImagesRequest,
+  DescribeImagesResponse,
+  DescribePullThroughCacheRulesRequest,
+  DescribePullThroughCacheRulesResponse,
+  DescribeRegistryRequest,
+  DescribeRegistryResponse,
+  DescribeReplicationBackfillResultsRequest,
+  DescribeReplicationBackfillResultsResponse,
+  DescribeRepositoriesRequest,
+  DescribeRepositoriesResponse,
+  DescribeRepositoryCreationTemplatesRequest,
+  DescribeRepositoryCreationTemplatesResponse,
+  EmptyUploadException,
+  ExclusionAlreadyExistsException,
+  ExclusionNotFoundException,
+  GetAccountSettingRequest,
+  GetAccountSettingResponse,
+  GetAuthorizationTokenRequest,
+  GetAuthorizationTokenResponse,
+  GetDownloadUrlForLayerRequest,
+  GetDownloadUrlForLayerResponse,
+  GetLifecyclePolicyPreviewRequest,
+  GetLifecyclePolicyPreviewResponse,
+  GetLifecyclePolicyRequest,
+  GetLifecyclePolicyResponse,
+  GetRegistryPolicyRequest,
+  GetRegistryPolicyResponse,
+  GetRegistryScanningConfigurationRequest,
+  GetRegistryScanningConfigurationResponse,
+  GetRepositoryPolicyRequest,
+  GetRepositoryPolicyResponse,
+  GetSigningConfigurationRequest,
+  GetSigningConfigurationResponse,
+  ImageAlreadyExistsException,
+  ImageArchivedException,
+  ImageDigestDoesNotMatchException,
+  ImageNotFoundException,
+  ImageStorageClassUpdateNotSupportedException,
+  ImageTagAlreadyExistsException,
+  InitiateLayerUploadRequest,
+  InitiateLayerUploadResponse,
+  InvalidLayerException,
+  InvalidLayerPartException,
+  InvalidParameterException,
+  InvalidTagParameterException,
+  KmsException,
+  LayerAlreadyExistsException,
+  LayerInaccessibleException,
+  LayerPartTooSmallException,
+  LayersNotFoundException,
+  LifecyclePolicyNotFoundException,
+  LifecyclePolicyPreviewInProgressException,
+  LifecyclePolicyPreviewNotFoundException,
+  LimitExceededException,
+  ListImageReferrersRequest,
+  ListImageReferrersResponse,
+  ListImagesRequest,
+  ListImagesResponse,
+  ListPullTimeUpdateExclusionsRequest,
+  ListPullTimeUpdateExclusionsResponse,
+  ListReplicationBackfillsRequest,
+  ListReplicationBackfillsResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  PullThroughCacheRuleAlreadyExistsException,
+  PullThroughCacheRuleNotFoundException,
+  PutAccountSettingRequest,
+  PutAccountSettingResponse,
+  PutImageRequest,
+  PutImageResponse,
+  PutImageScanningConfigurationRequest,
+  PutImageScanningConfigurationResponse,
+  PutImageTagMutabilityRequest,
+  PutImageTagMutabilityResponse,
+  PutLifecyclePolicyRequest,
+  PutLifecyclePolicyResponse,
+  PutRegistryPolicyRequest,
+  PutRegistryPolicyResponse,
+  PutRegistryScanningConfigurationRequest,
+  PutRegistryScanningConfigurationResponse,
+  PutReplicationConfigurationRequest,
+  PutReplicationConfigurationResponse,
+  PutSigningConfigurationRequest,
+  PutSigningConfigurationResponse,
+  ReferencedImagesNotFoundException,
+  RegisterPullTimeUpdateExclusionRequest,
+  RegisterPullTimeUpdateExclusionResponse,
+  RegistryPolicyNotFoundException,
+  ReplicationBackfillInProgressException,
+  ReplicationBackfillInvalidStatusException,
+  ReplicationBackfillNotFoundException,
+  RepositoryAlreadyExistsException,
+  RepositoryNotEmptyException,
+  RepositoryNotFoundException,
+  RepositoryPolicyNotFoundException,
+  ScanNotFoundException,
+  SecretNotFoundException,
+  ServerException,
+  SetRepositoryPolicyRequest,
+  SetRepositoryPolicyResponse,
+  SigningConfigurationNotFoundException,
+  StartImageScanRequest,
+  StartImageScanResponse,
+  StartLifecyclePolicyPreviewRequest,
+  StartLifecyclePolicyPreviewResponse,
+  StartReplicationBackfillRequest,
+  StartReplicationBackfillResponse,
+  StopReplicationBackfillRequest,
+  StopReplicationBackfillResponse,
+  TagResourceRequest,
+  TemplateAlreadyExistsException,
+  TemplateNotFoundException,
+  TooManyTagsException,
+  UnableToAccessSecretException,
+  UnableToDecryptSecretValueException,
+  UnableToGetUpstreamImageException,
+  UnableToGetUpstreamLayerException,
+  UnableToListUpstreamImageReferrersException,
+  UnsupportedImageTypeException,
+  UnsupportedUpstreamRegistryException,
+  UntagResourceRequest,
+  UpdateImageStorageClassRequest,
+  UpdateImageStorageClassResponse,
+  UpdatePullThroughCacheRuleRequest,
+  UpdatePullThroughCacheRuleResponse,
+  UpdateRepositoryCreationTemplateRequest,
+  UpdateRepositoryCreationTemplateResponse,
+  UploadLayerPartRequest,
+  UploadLayerPartResponse,
+  UploadNotFoundException,
+  ValidatePullThroughCacheRuleRequest,
+  ValidatePullThroughCacheRuleResponse,
+  ValidationException,
+} from "./schemas.js";
 
 export const ecrService: AwsServiceDefinition = {
   service: "com.amazonaws.ecr#AmazonEC2ContainerRegistry_V20150921",
@@ -135,301 +311,301 @@ export const ecrService: AwsServiceDefinition = {
 const ecrErrorInvalidParameterException = {
   name: "InvalidParameterException",
   retryable: null,
-  schema: Schemas.InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const ecrErrorRepositoryNotFoundException = {
   name: "RepositoryNotFoundException",
   retryable: null,
-  schema: Schemas.RepositoryNotFoundException,
+  schema: RepositoryNotFoundException,
 };
 
 const ecrErrorServerException = {
   name: "ServerException",
   retryable: null,
-  schema: Schemas.ServerException,
+  schema: ServerException,
 };
 
 const ecrErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas.LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const ecrErrorUnableToGetUpstreamImageException = {
   name: "UnableToGetUpstreamImageException",
   retryable: null,
-  schema: Schemas.UnableToGetUpstreamImageException,
+  schema: UnableToGetUpstreamImageException,
 };
 
 const ecrErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas.ValidationException,
+  schema: ValidationException,
 };
 
 const ecrErrorEmptyUploadException = {
   name: "EmptyUploadException",
   retryable: null,
-  schema: Schemas.EmptyUploadException,
+  schema: EmptyUploadException,
 };
 
 const ecrErrorInvalidLayerException = {
   name: "InvalidLayerException",
   retryable: null,
-  schema: Schemas.InvalidLayerException,
+  schema: InvalidLayerException,
 };
 
 const ecrErrorKmsException = {
   name: "KmsException",
   retryable: null,
-  schema: Schemas.KmsException,
+  schema: KmsException,
 };
 
 const ecrErrorLayerAlreadyExistsException = {
   name: "LayerAlreadyExistsException",
   retryable: null,
-  schema: Schemas.LayerAlreadyExistsException,
+  schema: LayerAlreadyExistsException,
 };
 
 const ecrErrorLayerPartTooSmallException = {
   name: "LayerPartTooSmallException",
   retryable: null,
-  schema: Schemas.LayerPartTooSmallException,
+  schema: LayerPartTooSmallException,
 };
 
 const ecrErrorUploadNotFoundException = {
   name: "UploadNotFoundException",
   retryable: null,
-  schema: Schemas.UploadNotFoundException,
+  schema: UploadNotFoundException,
 };
 
 const ecrErrorPullThroughCacheRuleAlreadyExistsException = {
   name: "PullThroughCacheRuleAlreadyExistsException",
   retryable: null,
-  schema: Schemas.PullThroughCacheRuleAlreadyExistsException,
+  schema: PullThroughCacheRuleAlreadyExistsException,
 };
 
 const ecrErrorSecretNotFoundException = {
   name: "SecretNotFoundException",
   retryable: null,
-  schema: Schemas.SecretNotFoundException,
+  schema: SecretNotFoundException,
 };
 
 const ecrErrorUnableToAccessSecretException = {
   name: "UnableToAccessSecretException",
   retryable: null,
-  schema: Schemas.UnableToAccessSecretException,
+  schema: UnableToAccessSecretException,
 };
 
 const ecrErrorUnableToDecryptSecretValueException = {
   name: "UnableToDecryptSecretValueException",
   retryable: null,
-  schema: Schemas.UnableToDecryptSecretValueException,
+  schema: UnableToDecryptSecretValueException,
 };
 
 const ecrErrorUnsupportedUpstreamRegistryException = {
   name: "UnsupportedUpstreamRegistryException",
   retryable: null,
-  schema: Schemas.UnsupportedUpstreamRegistryException,
+  schema: UnsupportedUpstreamRegistryException,
 };
 
 const ecrErrorInvalidTagParameterException = {
   name: "InvalidTagParameterException",
   retryable: null,
-  schema: Schemas.InvalidTagParameterException,
+  schema: InvalidTagParameterException,
 };
 
 const ecrErrorRepositoryAlreadyExistsException = {
   name: "RepositoryAlreadyExistsException",
   retryable: null,
-  schema: Schemas.RepositoryAlreadyExistsException,
+  schema: RepositoryAlreadyExistsException,
 };
 
 const ecrErrorTooManyTagsException = {
   name: "TooManyTagsException",
   retryable: null,
-  schema: Schemas.TooManyTagsException,
+  schema: TooManyTagsException,
 };
 
 const ecrErrorTemplateAlreadyExistsException = {
   name: "TemplateAlreadyExistsException",
   retryable: null,
-  schema: Schemas.TemplateAlreadyExistsException,
+  schema: TemplateAlreadyExistsException,
 };
 
 const ecrErrorLifecyclePolicyNotFoundException = {
   name: "LifecyclePolicyNotFoundException",
   retryable: null,
-  schema: Schemas.LifecyclePolicyNotFoundException,
+  schema: LifecyclePolicyNotFoundException,
 };
 
 const ecrErrorPullThroughCacheRuleNotFoundException = {
   name: "PullThroughCacheRuleNotFoundException",
   retryable: null,
-  schema: Schemas.PullThroughCacheRuleNotFoundException,
+  schema: PullThroughCacheRuleNotFoundException,
 };
 
 const ecrErrorRegistryPolicyNotFoundException = {
   name: "RegistryPolicyNotFoundException",
   retryable: null,
-  schema: Schemas.RegistryPolicyNotFoundException,
+  schema: RegistryPolicyNotFoundException,
 };
 
 const ecrErrorRepositoryNotEmptyException = {
   name: "RepositoryNotEmptyException",
   retryable: null,
-  schema: Schemas.RepositoryNotEmptyException,
+  schema: RepositoryNotEmptyException,
 };
 
 const ecrErrorTemplateNotFoundException = {
   name: "TemplateNotFoundException",
   retryable: null,
-  schema: Schemas.TemplateNotFoundException,
+  schema: TemplateNotFoundException,
 };
 
 const ecrErrorRepositoryPolicyNotFoundException = {
   name: "RepositoryPolicyNotFoundException",
   retryable: null,
-  schema: Schemas.RepositoryPolicyNotFoundException,
+  schema: RepositoryPolicyNotFoundException,
 };
 
 const ecrErrorSigningConfigurationNotFoundException = {
   name: "SigningConfigurationNotFoundException",
   retryable: null,
-  schema: Schemas.SigningConfigurationNotFoundException,
+  schema: SigningConfigurationNotFoundException,
 };
 
 const ecrErrorExclusionNotFoundException = {
   name: "ExclusionNotFoundException",
   retryable: null,
-  schema: Schemas.ExclusionNotFoundException,
+  schema: ExclusionNotFoundException,
 };
 
 const ecrErrorImageNotFoundException = {
   name: "ImageNotFoundException",
   retryable: null,
-  schema: Schemas.ImageNotFoundException,
+  schema: ImageNotFoundException,
 };
 
 const ecrErrorScanNotFoundException = {
   name: "ScanNotFoundException",
   retryable: null,
-  schema: Schemas.ScanNotFoundException,
+  schema: ScanNotFoundException,
 };
 
 const ecrErrorReplicationBackfillNotFoundException = {
   name: "ReplicationBackfillNotFoundException",
   retryable: null,
-  schema: Schemas.ReplicationBackfillNotFoundException,
+  schema: ReplicationBackfillNotFoundException,
 };
 
 const ecrErrorLayerInaccessibleException = {
   name: "LayerInaccessibleException",
   retryable: null,
-  schema: Schemas.LayerInaccessibleException,
+  schema: LayerInaccessibleException,
 };
 
 const ecrErrorLayersNotFoundException = {
   name: "LayersNotFoundException",
   retryable: null,
-  schema: Schemas.LayersNotFoundException,
+  schema: LayersNotFoundException,
 };
 
 const ecrErrorUnableToGetUpstreamLayerException = {
   name: "UnableToGetUpstreamLayerException",
   retryable: null,
-  schema: Schemas.UnableToGetUpstreamLayerException,
+  schema: UnableToGetUpstreamLayerException,
 };
 
 const ecrErrorLifecyclePolicyPreviewNotFoundException = {
   name: "LifecyclePolicyPreviewNotFoundException",
   retryable: null,
-  schema: Schemas.LifecyclePolicyPreviewNotFoundException,
+  schema: LifecyclePolicyPreviewNotFoundException,
 };
 
 const ecrErrorUnableToListUpstreamImageReferrersException = {
   name: "UnableToListUpstreamImageReferrersException",
   retryable: null,
-  schema: Schemas.UnableToListUpstreamImageReferrersException,
+  schema: UnableToListUpstreamImageReferrersException,
 };
 
 const ecrErrorImageAlreadyExistsException = {
   name: "ImageAlreadyExistsException",
   retryable: null,
-  schema: Schemas.ImageAlreadyExistsException,
+  schema: ImageAlreadyExistsException,
 };
 
 const ecrErrorImageDigestDoesNotMatchException = {
   name: "ImageDigestDoesNotMatchException",
   retryable: null,
-  schema: Schemas.ImageDigestDoesNotMatchException,
+  schema: ImageDigestDoesNotMatchException,
 };
 
 const ecrErrorImageTagAlreadyExistsException = {
   name: "ImageTagAlreadyExistsException",
   retryable: null,
-  schema: Schemas.ImageTagAlreadyExistsException,
+  schema: ImageTagAlreadyExistsException,
 };
 
 const ecrErrorReferencedImagesNotFoundException = {
   name: "ReferencedImagesNotFoundException",
   retryable: null,
-  schema: Schemas.ReferencedImagesNotFoundException,
+  schema: ReferencedImagesNotFoundException,
 };
 
 const ecrErrorBlockedByOrganizationPolicyException = {
   name: "BlockedByOrganizationPolicyException",
   retryable: null,
-  schema: Schemas.BlockedByOrganizationPolicyException,
+  schema: BlockedByOrganizationPolicyException,
 };
 
 const ecrErrorExclusionAlreadyExistsException = {
   name: "ExclusionAlreadyExistsException",
   retryable: null,
-  schema: Schemas.ExclusionAlreadyExistsException,
+  schema: ExclusionAlreadyExistsException,
 };
 
 const ecrErrorImageArchivedException = {
   name: "ImageArchivedException",
   retryable: null,
-  schema: Schemas.ImageArchivedException,
+  schema: ImageArchivedException,
 };
 
 const ecrErrorUnsupportedImageTypeException = {
   name: "UnsupportedImageTypeException",
   retryable: null,
-  schema: Schemas.UnsupportedImageTypeException,
+  schema: UnsupportedImageTypeException,
 };
 
 const ecrErrorLifecyclePolicyPreviewInProgressException = {
   name: "LifecyclePolicyPreviewInProgressException",
   retryable: null,
-  schema: Schemas.LifecyclePolicyPreviewInProgressException,
+  schema: LifecyclePolicyPreviewInProgressException,
 };
 
 const ecrErrorReplicationBackfillInProgressException = {
   name: "ReplicationBackfillInProgressException",
   retryable: null,
-  schema: Schemas.ReplicationBackfillInProgressException,
+  schema: ReplicationBackfillInProgressException,
 };
 
 const ecrErrorReplicationBackfillInvalidStatusException = {
   name: "ReplicationBackfillInvalidStatusException",
   retryable: null,
-  schema: Schemas.ReplicationBackfillInvalidStatusException,
+  schema: ReplicationBackfillInvalidStatusException,
 };
 
 const ecrErrorImageStorageClassUpdateNotSupportedException = {
   name: "ImageStorageClassUpdateNotSupportedException",
   retryable: null,
-  schema: Schemas.ImageStorageClassUpdateNotSupportedException,
+  schema: ImageStorageClassUpdateNotSupportedException,
 };
 
 const ecrErrorInvalidLayerPartException = {
   name: "InvalidLayerPartException",
   retryable: null,
-  schema: Schemas.InvalidLayerPartException,
+  schema: InvalidLayerPartException,
 };
 
 const batchCheckLayerAvailabilityOperation = () =>
@@ -443,14 +619,14 @@ const batchCheckLayerAvailabilityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchCheckLayerAvailabilityRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchCheckLayerAvailabilityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchCheckLayerAvailabilityRequest,
-    output: Schemas.BatchCheckLayerAvailabilityResponse,
+    input: BatchCheckLayerAvailabilityRequest,
+    output: BatchCheckLayerAvailabilityResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRepositoryNotFoundException,
@@ -468,14 +644,14 @@ const batchDeleteImageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchDeleteImageRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchDeleteImageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchDeleteImageRequest,
-    output: Schemas.BatchDeleteImageResponse,
+    input: BatchDeleteImageRequest,
+    output: BatchDeleteImageResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRepositoryNotFoundException,
@@ -493,14 +669,14 @@ const batchGetImageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetImageRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetImageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetImageRequest,
-    output: Schemas.BatchGetImageResponse,
+    input: BatchGetImageRequest,
+    output: BatchGetImageResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorLimitExceededException,
@@ -521,14 +697,14 @@ const batchGetRepositoryScanningConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetRepositoryScanningConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetRepositoryScanningConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetRepositoryScanningConfigurationRequest,
-    output: Schemas.BatchGetRepositoryScanningConfigurationResponse,
+    input: BatchGetRepositoryScanningConfigurationRequest,
+    output: BatchGetRepositoryScanningConfigurationResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRepositoryNotFoundException,
@@ -548,14 +724,14 @@ const completeLayerUploadOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CompleteLayerUploadRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CompleteLayerUploadRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CompleteLayerUploadRequest,
-    output: Schemas.CompleteLayerUploadResponse,
+    input: CompleteLayerUploadRequest,
+    output: CompleteLayerUploadResponse,
     errors: [
       ecrErrorEmptyUploadException,
       ecrErrorInvalidLayerException,
@@ -580,14 +756,14 @@ const createPullThroughCacheRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreatePullThroughCacheRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreatePullThroughCacheRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreatePullThroughCacheRuleRequest,
-    output: Schemas.CreatePullThroughCacheRuleResponse,
+    input: CreatePullThroughCacheRuleRequest,
+    output: CreatePullThroughCacheRuleResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorLimitExceededException,
@@ -611,14 +787,14 @@ const createRepositoryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateRepositoryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateRepositoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateRepositoryRequest,
-    output: Schemas.CreateRepositoryResponse,
+    input: CreateRepositoryRequest,
+    output: CreateRepositoryResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorInvalidTagParameterException,
@@ -641,14 +817,14 @@ const createRepositoryCreationTemplateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateRepositoryCreationTemplateRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateRepositoryCreationTemplateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateRepositoryCreationTemplateRequest,
-    output: Schemas.CreateRepositoryCreationTemplateResponse,
+    input: CreateRepositoryCreationTemplateRequest,
+    output: CreateRepositoryCreationTemplateResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorLimitExceededException,
@@ -669,14 +845,14 @@ const deleteLifecyclePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteLifecyclePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteLifecyclePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteLifecyclePolicyRequest,
-    output: Schemas.DeleteLifecyclePolicyResponse,
+    input: DeleteLifecyclePolicyRequest,
+    output: DeleteLifecyclePolicyResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorLifecyclePolicyNotFoundException,
@@ -697,14 +873,14 @@ const deletePullThroughCacheRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeletePullThroughCacheRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeletePullThroughCacheRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeletePullThroughCacheRuleRequest,
-    output: Schemas.DeletePullThroughCacheRuleResponse,
+    input: DeletePullThroughCacheRuleRequest,
+    output: DeletePullThroughCacheRuleResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorPullThroughCacheRuleNotFoundException,
@@ -724,14 +900,14 @@ const deleteRegistryPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteRegistryPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteRegistryPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteRegistryPolicyRequest,
-    output: Schemas.DeleteRegistryPolicyResponse,
+    input: DeleteRegistryPolicyRequest,
+    output: DeleteRegistryPolicyResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRegistryPolicyNotFoundException,
@@ -750,14 +926,14 @@ const deleteRepositoryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteRepositoryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteRepositoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteRepositoryRequest,
-    output: Schemas.DeleteRepositoryResponse,
+    input: DeleteRepositoryRequest,
+    output: DeleteRepositoryResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorKmsException,
@@ -778,14 +954,14 @@ const deleteRepositoryCreationTemplateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteRepositoryCreationTemplateRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteRepositoryCreationTemplateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteRepositoryCreationTemplateRequest,
-    output: Schemas.DeleteRepositoryCreationTemplateResponse,
+    input: DeleteRepositoryCreationTemplateRequest,
+    output: DeleteRepositoryCreationTemplateResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorTemplateNotFoundException,
@@ -805,14 +981,14 @@ const deleteRepositoryPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteRepositoryPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteRepositoryPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteRepositoryPolicyRequest,
-    output: Schemas.DeleteRepositoryPolicyResponse,
+    input: DeleteRepositoryPolicyRequest,
+    output: DeleteRepositoryPolicyResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRepositoryNotFoundException,
@@ -832,14 +1008,14 @@ const deleteSigningConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteSigningConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteSigningConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteSigningConfigurationRequest,
-    output: Schemas.DeleteSigningConfigurationResponse,
+    input: DeleteSigningConfigurationRequest,
+    output: DeleteSigningConfigurationResponse,
     errors: [
       ecrErrorSigningConfigurationNotFoundException,
       ecrErrorValidationException,
@@ -858,14 +1034,14 @@ const deregisterPullTimeUpdateExclusionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeregisterPullTimeUpdateExclusionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeregisterPullTimeUpdateExclusionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeregisterPullTimeUpdateExclusionRequest,
-    output: Schemas.DeregisterPullTimeUpdateExclusionResponse,
+    input: DeregisterPullTimeUpdateExclusionRequest,
+    output: DeregisterPullTimeUpdateExclusionResponse,
     errors: [
       ecrErrorExclusionNotFoundException,
       ecrErrorInvalidParameterException,
@@ -886,14 +1062,14 @@ const describeImageReplicationStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeImageReplicationStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeImageReplicationStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeImageReplicationStatusRequest,
-    output: Schemas.DescribeImageReplicationStatusResponse,
+    input: DescribeImageReplicationStatusRequest,
+    output: DescribeImageReplicationStatusResponse,
     errors: [
       ecrErrorImageNotFoundException,
       ecrErrorInvalidParameterException,
@@ -918,14 +1094,14 @@ const describeImageScanFindingsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeImageScanFindingsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeImageScanFindingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeImageScanFindingsRequest,
-    output: Schemas.DescribeImageScanFindingsResponse,
+    input: DescribeImageScanFindingsRequest,
+    output: DescribeImageScanFindingsResponse,
     errors: [
       ecrErrorImageNotFoundException,
       ecrErrorInvalidParameterException,
@@ -947,14 +1123,14 @@ const describeImageSigningStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeImageSigningStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeImageSigningStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeImageSigningStatusRequest,
-    output: Schemas.DescribeImageSigningStatusResponse,
+    input: DescribeImageSigningStatusRequest,
+    output: DescribeImageSigningStatusResponse,
     errors: [
       ecrErrorImageNotFoundException,
       ecrErrorInvalidParameterException,
@@ -978,14 +1154,14 @@ const describeImagesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeImagesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeImagesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeImagesRequest,
-    output: Schemas.DescribeImagesResponse,
+    input: DescribeImagesRequest,
+    output: DescribeImagesResponse,
     errors: [
       ecrErrorImageNotFoundException,
       ecrErrorInvalidParameterException,
@@ -1009,14 +1185,14 @@ const describePullThroughCacheRulesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribePullThroughCacheRulesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribePullThroughCacheRulesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribePullThroughCacheRulesRequest,
-    output: Schemas.DescribePullThroughCacheRulesResponse,
+    input: DescribePullThroughCacheRulesRequest,
+    output: DescribePullThroughCacheRulesResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorPullThroughCacheRuleNotFoundException,
@@ -1035,14 +1211,14 @@ const describeRegistryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeRegistryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeRegistryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeRegistryRequest,
-    output: Schemas.DescribeRegistryResponse,
+    input: DescribeRegistryRequest,
+    output: DescribeRegistryResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorValidationException,
@@ -1065,14 +1241,14 @@ const describeReplicationBackfillResultsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeReplicationBackfillResultsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeReplicationBackfillResultsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeReplicationBackfillResultsRequest,
-    output: Schemas.DescribeReplicationBackfillResultsResponse,
+    input: DescribeReplicationBackfillResultsRequest,
+    output: DescribeReplicationBackfillResultsResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorReplicationBackfillNotFoundException,
@@ -1096,14 +1272,14 @@ const describeRepositoriesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeRepositoriesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeRepositoriesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeRepositoriesRequest,
-    output: Schemas.DescribeRepositoriesResponse,
+    input: DescribeRepositoriesRequest,
+    output: DescribeRepositoriesResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRepositoryNotFoundException,
@@ -1126,14 +1302,14 @@ const describeRepositoryCreationTemplatesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeRepositoryCreationTemplatesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeRepositoryCreationTemplatesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeRepositoryCreationTemplatesRequest,
-    output: Schemas.DescribeRepositoryCreationTemplatesResponse,
+    input: DescribeRepositoryCreationTemplatesRequest,
+    output: DescribeRepositoryCreationTemplatesResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorValidationException,
@@ -1151,14 +1327,14 @@ const getAccountSettingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetAccountSettingRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetAccountSettingRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetAccountSettingRequest,
-    output: Schemas.GetAccountSettingResponse,
+    input: GetAccountSettingRequest,
+    output: GetAccountSettingResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorValidationException,
@@ -1177,14 +1353,14 @@ const getAuthorizationTokenOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetAuthorizationTokenRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetAuthorizationTokenRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetAuthorizationTokenRequest,
-    output: Schemas.GetAuthorizationTokenResponse,
+    input: GetAuthorizationTokenRequest,
+    output: GetAuthorizationTokenResponse,
     errors: [ecrErrorInvalidParameterException, ecrErrorServerException],
   }) as const;
 
@@ -1199,14 +1375,14 @@ const getDownloadUrlForLayerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDownloadUrlForLayerRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDownloadUrlForLayerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDownloadUrlForLayerRequest,
-    output: Schemas.GetDownloadUrlForLayerResponse,
+    input: GetDownloadUrlForLayerRequest,
+    output: GetDownloadUrlForLayerResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorLayerInaccessibleException,
@@ -1227,14 +1403,14 @@ const getLifecyclePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetLifecyclePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetLifecyclePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetLifecyclePolicyRequest,
-    output: Schemas.GetLifecyclePolicyResponse,
+    input: GetLifecyclePolicyRequest,
+    output: GetLifecyclePolicyResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorLifecyclePolicyNotFoundException,
@@ -1259,14 +1435,14 @@ const getLifecyclePolicyPreviewOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.GetLifecyclePolicyPreviewRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetLifecyclePolicyPreviewRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetLifecyclePolicyPreviewRequest,
-    output: Schemas.GetLifecyclePolicyPreviewResponse,
+    input: GetLifecyclePolicyPreviewRequest,
+    output: GetLifecyclePolicyPreviewResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorLifecyclePolicyPreviewNotFoundException,
@@ -1286,14 +1462,14 @@ const getRegistryPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetRegistryPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetRegistryPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetRegistryPolicyRequest,
-    output: Schemas.GetRegistryPolicyResponse,
+    input: GetRegistryPolicyRequest,
+    output: GetRegistryPolicyResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRegistryPolicyNotFoundException,
@@ -1313,14 +1489,14 @@ const getRegistryScanningConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetRegistryScanningConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetRegistryScanningConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetRegistryScanningConfigurationRequest,
-    output: Schemas.GetRegistryScanningConfigurationResponse,
+    input: GetRegistryScanningConfigurationRequest,
+    output: GetRegistryScanningConfigurationResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorValidationException,
@@ -1339,14 +1515,14 @@ const getRepositoryPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetRepositoryPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetRepositoryPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetRepositoryPolicyRequest,
-    output: Schemas.GetRepositoryPolicyResponse,
+    input: GetRepositoryPolicyRequest,
+    output: GetRepositoryPolicyResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRepositoryNotFoundException,
@@ -1366,14 +1542,14 @@ const getSigningConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetSigningConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetSigningConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetSigningConfigurationRequest,
-    output: Schemas.GetSigningConfigurationResponse,
+    input: GetSigningConfigurationRequest,
+    output: GetSigningConfigurationResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorSigningConfigurationNotFoundException,
@@ -1393,14 +1569,14 @@ const initiateLayerUploadOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.InitiateLayerUploadRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: InitiateLayerUploadRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.InitiateLayerUploadRequest,
-    output: Schemas.InitiateLayerUploadResponse,
+    input: InitiateLayerUploadRequest,
+    output: InitiateLayerUploadResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorKmsException,
@@ -1419,14 +1595,14 @@ const listImageReferrersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListImageReferrersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListImageReferrersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListImageReferrersRequest,
-    output: Schemas.ListImageReferrersResponse,
+    input: ListImageReferrersRequest,
+    output: ListImageReferrersResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRepositoryNotFoundException,
@@ -1450,14 +1626,14 @@ const listImagesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListImagesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListImagesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListImagesRequest,
-    output: Schemas.ListImagesResponse,
+    input: ListImagesRequest,
+    output: ListImagesResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRepositoryNotFoundException,
@@ -1476,14 +1652,14 @@ const listPullTimeUpdateExclusionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListPullTimeUpdateExclusionsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListPullTimeUpdateExclusionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListPullTimeUpdateExclusionsRequest,
-    output: Schemas.ListPullTimeUpdateExclusionsResponse,
+    input: ListPullTimeUpdateExclusionsRequest,
+    output: ListPullTimeUpdateExclusionsResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorLimitExceededException,
@@ -1507,14 +1683,14 @@ const listReplicationBackfillsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListReplicationBackfillsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListReplicationBackfillsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListReplicationBackfillsRequest,
-    output: Schemas.ListReplicationBackfillsResponse,
+    input: ListReplicationBackfillsRequest,
+    output: ListReplicationBackfillsResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorValidationException,
@@ -1533,14 +1709,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListTagsForResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTagsForResourceRequest,
-    output: Schemas.ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRepositoryNotFoundException,
@@ -1558,14 +1734,14 @@ const putAccountSettingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutAccountSettingRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutAccountSettingRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutAccountSettingRequest,
-    output: Schemas.PutAccountSettingResponse,
+    input: PutAccountSettingRequest,
+    output: PutAccountSettingResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorLimitExceededException,
@@ -1584,14 +1760,14 @@ const putImageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutImageRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutImageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutImageRequest,
-    output: Schemas.PutImageResponse,
+    input: PutImageRequest,
+    output: PutImageResponse,
     errors: [
       ecrErrorImageAlreadyExistsException,
       ecrErrorImageDigestDoesNotMatchException,
@@ -1617,14 +1793,14 @@ const putImageScanningConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutImageScanningConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutImageScanningConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutImageScanningConfigurationRequest,
-    output: Schemas.PutImageScanningConfigurationResponse,
+    input: PutImageScanningConfigurationRequest,
+    output: PutImageScanningConfigurationResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRepositoryNotFoundException,
@@ -1644,14 +1820,14 @@ const putImageTagMutabilityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutImageTagMutabilityRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutImageTagMutabilityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutImageTagMutabilityRequest,
-    output: Schemas.PutImageTagMutabilityResponse,
+    input: PutImageTagMutabilityRequest,
+    output: PutImageTagMutabilityResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRepositoryNotFoundException,
@@ -1669,14 +1845,14 @@ const putLifecyclePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutLifecyclePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutLifecyclePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutLifecyclePolicyRequest,
-    output: Schemas.PutLifecyclePolicyResponse,
+    input: PutLifecyclePolicyRequest,
+    output: PutLifecyclePolicyResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRepositoryNotFoundException,
@@ -1695,14 +1871,14 @@ const putRegistryPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutRegistryPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutRegistryPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutRegistryPolicyRequest,
-    output: Schemas.PutRegistryPolicyResponse,
+    input: PutRegistryPolicyRequest,
+    output: PutRegistryPolicyResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorValidationException,
@@ -1721,14 +1897,14 @@ const putRegistryScanningConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutRegistryScanningConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutRegistryScanningConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutRegistryScanningConfigurationRequest,
-    output: Schemas.PutRegistryScanningConfigurationResponse,
+    input: PutRegistryScanningConfigurationRequest,
+    output: PutRegistryScanningConfigurationResponse,
     errors: [
       ecrErrorBlockedByOrganizationPolicyException,
       ecrErrorInvalidParameterException,
@@ -1748,14 +1924,14 @@ const putReplicationConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutReplicationConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutReplicationConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutReplicationConfigurationRequest,
-    output: Schemas.PutReplicationConfigurationResponse,
+    input: PutReplicationConfigurationRequest,
+    output: PutReplicationConfigurationResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorValidationException,
@@ -1774,14 +1950,14 @@ const putSigningConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutSigningConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutSigningConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutSigningConfigurationRequest,
-    output: Schemas.PutSigningConfigurationResponse,
+    input: PutSigningConfigurationRequest,
+    output: PutSigningConfigurationResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorValidationException,
@@ -1800,14 +1976,14 @@ const registerPullTimeUpdateExclusionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RegisterPullTimeUpdateExclusionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RegisterPullTimeUpdateExclusionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RegisterPullTimeUpdateExclusionRequest,
-    output: Schemas.RegisterPullTimeUpdateExclusionResponse,
+    input: RegisterPullTimeUpdateExclusionRequest,
+    output: RegisterPullTimeUpdateExclusionResponse,
     errors: [
       ecrErrorExclusionAlreadyExistsException,
       ecrErrorInvalidParameterException,
@@ -1828,14 +2004,14 @@ const setRepositoryPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SetRepositoryPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: SetRepositoryPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SetRepositoryPolicyRequest,
-    output: Schemas.SetRepositoryPolicyResponse,
+    input: SetRepositoryPolicyRequest,
+    output: SetRepositoryPolicyResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorRepositoryNotFoundException,
@@ -1853,14 +2029,14 @@ const startImageScanOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartImageScanRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StartImageScanRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartImageScanRequest,
-    output: Schemas.StartImageScanResponse,
+    input: StartImageScanRequest,
+    output: StartImageScanResponse,
     errors: [
       ecrErrorImageArchivedException,
       ecrErrorImageNotFoundException,
@@ -1884,14 +2060,14 @@ const startLifecyclePolicyPreviewOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartLifecyclePolicyPreviewRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StartLifecyclePolicyPreviewRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartLifecyclePolicyPreviewRequest,
-    output: Schemas.StartLifecyclePolicyPreviewResponse,
+    input: StartLifecyclePolicyPreviewRequest,
+    output: StartLifecyclePolicyPreviewResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorLifecyclePolicyNotFoundException,
@@ -1913,14 +2089,14 @@ const startReplicationBackfillOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartReplicationBackfillRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StartReplicationBackfillRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartReplicationBackfillRequest,
-    output: Schemas.StartReplicationBackfillResponse,
+    input: StartReplicationBackfillRequest,
+    output: StartReplicationBackfillResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorLimitExceededException,
@@ -1941,14 +2117,14 @@ const stopReplicationBackfillOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StopReplicationBackfillRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StopReplicationBackfillRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StopReplicationBackfillRequest,
-    output: Schemas.StopReplicationBackfillResponse,
+    input: StopReplicationBackfillRequest,
+    output: StopReplicationBackfillResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorReplicationBackfillInvalidStatusException,
@@ -1968,13 +2144,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       ecrErrorInvalidParameterException,
@@ -1995,13 +2171,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UntagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       ecrErrorInvalidParameterException,
@@ -2023,14 +2199,14 @@ const updateImageStorageClassOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateImageStorageClassRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateImageStorageClassRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateImageStorageClassRequest,
-    output: Schemas.UpdateImageStorageClassResponse,
+    input: UpdateImageStorageClassRequest,
+    output: UpdateImageStorageClassResponse,
     errors: [
       ecrErrorImageNotFoundException,
       ecrErrorImageStorageClassUpdateNotSupportedException,
@@ -2052,14 +2228,14 @@ const updatePullThroughCacheRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdatePullThroughCacheRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdatePullThroughCacheRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdatePullThroughCacheRuleRequest,
-    output: Schemas.UpdatePullThroughCacheRuleResponse,
+    input: UpdatePullThroughCacheRuleRequest,
+    output: UpdatePullThroughCacheRuleResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorPullThroughCacheRuleNotFoundException,
@@ -2082,14 +2258,14 @@ const updateRepositoryCreationTemplateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateRepositoryCreationTemplateRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateRepositoryCreationTemplateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateRepositoryCreationTemplateRequest,
-    output: Schemas.UpdateRepositoryCreationTemplateResponse,
+    input: UpdateRepositoryCreationTemplateRequest,
+    output: UpdateRepositoryCreationTemplateResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorTemplateNotFoundException,
@@ -2108,14 +2284,14 @@ const uploadLayerPartOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UploadLayerPartRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UploadLayerPartRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UploadLayerPartRequest,
-    output: Schemas.UploadLayerPartResponse,
+    input: UploadLayerPartRequest,
+    output: UploadLayerPartResponse,
     errors: [
       ecrErrorInvalidLayerPartException,
       ecrErrorInvalidParameterException,
@@ -2138,14 +2314,14 @@ const validatePullThroughCacheRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ValidatePullThroughCacheRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ValidatePullThroughCacheRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ValidatePullThroughCacheRuleRequest,
-    output: Schemas.ValidatePullThroughCacheRuleResponse,
+    input: ValidatePullThroughCacheRuleRequest,
+    output: ValidatePullThroughCacheRuleResponse,
     errors: [
       ecrErrorInvalidParameterException,
       ecrErrorPullThroughCacheRuleNotFoundException,
@@ -2156,25 +2332,25 @@ const validatePullThroughCacheRuleOperation = () =>
 
 /** Checks the availability of one or more image layers in a repository. */
 export const makeBatchCheckLayerAvailability = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(batchCheckLayerAvailabilityOperation()),
   );
 
 /** Deletes a list of specified images within a repository. Images are specified with either an imageTag or imageDigest. */
 export const makeBatchDeleteImage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(batchDeleteImageOperation()),
   );
 
 /** Gets detailed information for an image. Images are specified with either an imageTag or imageDigest. */
 export const makeBatchGetImage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(batchGetImageOperation()),
   );
 
 /** Gets the scanning configuration for one or more repositories. */
 export const makeBatchGetRepositoryScanningConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(
       batchGetRepositoryScanningConfigurationOperation(),
     ),
@@ -2182,115 +2358,115 @@ export const makeBatchGetRepositoryScanningConfiguration = () =>
 
 /** Informs Amazon ECR that the image layer upload has completed for a specified registry, repository name, and upload ID. You can optionally provide a sha256 digest of the image layer for data validation purposes. */
 export const makeCompleteLayerUpload = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(completeLayerUploadOperation()),
   );
 
 /** Creates a pull through cache rule. A pull through cache rule provides a way to cache images from an upstream registry source in your Amazon ECR private registry. For more information, see Using pull through cache rules in the Amazon Elastic Container Registry User Guide. */
 export const makeCreatePullThroughCacheRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(createPullThroughCacheRuleOperation()),
   );
 
 /** Creates a repository. For more information, see Amazon ECR repositories in the Amazon Elastic Container Registry User Guide. */
 export const makeCreateRepository = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(createRepositoryOperation()),
   );
 
 /** Creates a repository creation template. This template is used to define the settings for repositories created by Amazon ECR on your behalf. For example, repositories created through pull through cache actions. For more information, see Private repository creation templates in the Amazon Elastic Container Registry User Guide. */
 export const makeCreateRepositoryCreationTemplate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(createRepositoryCreationTemplateOperation()),
   );
 
 /** Deletes the lifecycle policy associated with the specified repository. */
 export const makeDeleteLifecyclePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(deleteLifecyclePolicyOperation()),
   );
 
 /** Deletes a pull through cache rule. */
 export const makeDeletePullThroughCacheRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(deletePullThroughCacheRuleOperation()),
   );
 
 /** Deletes the registry permissions policy. */
 export const makeDeleteRegistryPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(deleteRegistryPolicyOperation()),
   );
 
 /** Deletes a repository. If the repository isn't empty, you must either delete the contents of the repository or use the force option to delete the repository and have Amazon ECR delete all of its contents on your behalf. */
 export const makeDeleteRepository = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(deleteRepositoryOperation()),
   );
 
 /** Deletes a repository creation template. */
 export const makeDeleteRepositoryCreationTemplate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(deleteRepositoryCreationTemplateOperation()),
   );
 
 /** Deletes the repository policy associated with the specified repository. */
 export const makeDeleteRepositoryPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(deleteRepositoryPolicyOperation()),
   );
 
 /** Deletes the registry's signing configuration. Images pushed after deletion of the signing configuration will no longer be automatically signed. */
 export const makeDeleteSigningConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(deleteSigningConfigurationOperation()),
   );
 
 /** Removes a principal from the pull time update exclusion list for a registry. Once removed, Amazon ECR will resume updating the pull time if the specified principal pulls an image. */
 export const makeDeregisterPullTimeUpdateExclusion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(deregisterPullTimeUpdateExclusionOperation()),
   );
 
 /** Returns the replication status for a specified image. */
 export const makeDescribeImageReplicationStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(describeImageReplicationStatusOperation()),
   );
 
 /** Returns the scan findings for the specified image. This call returns one page. Use describeImageScanFindingsPages to read subsequent pages. */
 export const makeDescribeImageScanFindings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(describeImageScanFindingsOperation()),
   );
 
 /** Returns the signing status for a specified image. If the image matched signing rules that reference different signing profiles, a status is returned for each profile. */
 export const makeDescribeImageSigningStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(describeImageSigningStatusOperation()),
   );
 
 /** Returns metadata about the images in a repository. This call returns one page. Use describeImagesPages to read subsequent pages. */
 export const makeDescribeImages = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(describeImagesOperation()),
   );
 
 /** Returns the pull through cache rules for a registry. This call returns one page. Use describePullThroughCacheRulesPages to read subsequent pages. */
 export const makeDescribePullThroughCacheRules = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(describePullThroughCacheRulesOperation()),
   );
 
 /** Describes the settings for a registry. The replication configuration for a repository can be created or updated with the PutReplicationConfiguration API action. */
 export const makeDescribeRegistry = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(describeRegistryOperation()),
   );
 
 /** Returns the status, progress, and per-image results for a replication backfill. The backfill to describe is identified by the replicationBackfillId returned by the StartReplicationBackfill operation. This call returns one page. Use describeReplicationBackfillResultsPages to read subsequent pages. */
 export const makeDescribeReplicationBackfillResults = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(
       describeReplicationBackfillResultsOperation(),
     ),
@@ -2298,13 +2474,13 @@ export const makeDescribeReplicationBackfillResults = () =>
 
 /** Describes image repositories in a registry. This call returns one page. Use describeRepositoriesPages to read subsequent pages. */
 export const makeDescribeRepositories = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(describeRepositoriesOperation()),
   );
 
 /** Returns details about the repository creation templates in a registry. The prefixes request parameter can be used to return the details for a specific repository creation template. This call returns one page. Use describeRepositoryCreationTemplatesPages to read subsequent pages. */
 export const makeDescribeRepositoryCreationTemplates = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(
       describeRepositoryCreationTemplatesOperation(),
     ),
@@ -2312,228 +2488,228 @@ export const makeDescribeRepositoryCreationTemplates = () =>
 
 /** Retrieves the account setting value for the specified setting name. */
 export const makeGetAccountSetting = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(getAccountSettingOperation()),
   );
 
 /** Retrieves an authorization token. An authorization token represents your IAM authentication credentials and can be used to access any Amazon ECR registry that your IAM principal has access to. The authorization token is valid for 12 hours. */
 export const makeGetAuthorizationToken = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(getAuthorizationTokenOperation()),
   );
 
 /** Retrieves the pre-signed Amazon S3 download URL corresponding to an image layer. You can only get URLs for image layers that are referenced in an image. */
 export const makeGetDownloadUrlForLayer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(getDownloadUrlForLayerOperation()),
   );
 
 /** Retrieves the lifecycle policy for the specified repository. */
 export const makeGetLifecyclePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(getLifecyclePolicyOperation()),
   );
 
 /** Retrieves the results of the lifecycle policy preview request for the specified repository. This call returns one page. Use getLifecyclePolicyPreviewPages to read subsequent pages. */
 export const makeGetLifecyclePolicyPreview = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(getLifecyclePolicyPreviewOperation()),
   );
 
 /** Retrieves the permissions policy for a registry. */
 export const makeGetRegistryPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(getRegistryPolicyOperation()),
   );
 
 /** Retrieves the scanning configuration for a registry. */
 export const makeGetRegistryScanningConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(getRegistryScanningConfigurationOperation()),
   );
 
 /** Retrieves the repository policy for the specified repository. */
 export const makeGetRepositoryPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(getRepositoryPolicyOperation()),
   );
 
 /** Retrieves the registry's signing configuration, which defines rules for automatically signing images using Amazon Web Services Signer. */
 export const makeGetSigningConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(getSigningConfigurationOperation()),
   );
 
 /** Notifies Amazon ECR that you intend to upload an image layer. */
 export const makeInitiateLayerUpload = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(initiateLayerUploadOperation()),
   );
 
 /** Lists the artifacts associated with a specified subject image. */
 export const makeListImageReferrers = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(listImageReferrersOperation()),
   );
 
 /** Lists all the image IDs for the specified repository. This call returns one page. Use listImagesPages to read subsequent pages. */
 export const makeListImages = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(listImagesOperation()),
   );
 
 /** Lists the IAM principals that are excluded from having their image pull times recorded. */
 export const makeListPullTimeUpdateExclusions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(listPullTimeUpdateExclusionsOperation()),
   );
 
 /** Lists the replication backfills for a registry, including their status and progress. This call returns one page. Use listReplicationBackfillsPages to read subsequent pages. */
 export const makeListReplicationBackfills = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(listReplicationBackfillsOperation()),
   );
 
 /** List the tags for an Amazon ECR resource. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(listTagsForResourceOperation()),
   );
 
 /** Allows you to change the basic scan type version or registry policy scope. */
 export const makePutAccountSetting = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(putAccountSettingOperation()),
   );
 
 /** Creates or updates the image manifest and tags associated with an image. */
 export const makePutImage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(putImageOperation()),
   );
 
 /** The PutImageScanningConfiguration API is being deprecated, in favor of specifying the image scanning configuration at the registry level. For more information, see PutRegistryScanningConfiguration. */
 export const makePutImageScanningConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(putImageScanningConfigurationOperation()),
   );
 
 /** Updates the image tag mutability settings for the specified repository. For more information, see Image tag mutability in the Amazon Elastic Container Registry User Guide. */
 export const makePutImageTagMutability = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(putImageTagMutabilityOperation()),
   );
 
 /** Creates or updates the lifecycle policy for the specified repository. For more information, see Lifecycle policy template. */
 export const makePutLifecyclePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(putLifecyclePolicyOperation()),
   );
 
 /** Creates or updates the permissions policy for your registry. */
 export const makePutRegistryPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(putRegistryPolicyOperation()),
   );
 
 /** Creates or updates the scanning configuration for your private registry. */
 export const makePutRegistryScanningConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(putRegistryScanningConfigurationOperation()),
   );
 
 /** Creates or updates the replication configuration for a registry. The existing replication configuration for a repository can be retrieved with the DescribeRegistry API action. The first time the PutReplicationConfiguration API is called, a service-linked IAM role is created in your account for the replication process. For more information, see Using service-linked roles for Amazon ECR in the Amazon Elastic Container Registry User Guide. For more information on the custom role for replication, see Creating an IAM role for replication. */
 export const makePutReplicationConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(putReplicationConfigurationOperation()),
   );
 
 /** Creates or updates the registry's signing configuration, which defines rules for automatically signing images with Amazon Web Services Signer. */
 export const makePutSigningConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(putSigningConfigurationOperation()),
   );
 
 /** Adds an IAM principal to the pull time update exclusion list for a registry. Amazon ECR will not record the pull time if an excluded principal pulls an image. */
 export const makeRegisterPullTimeUpdateExclusion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(registerPullTimeUpdateExclusionOperation()),
   );
 
 /** Applies a repository policy to the specified repository to control access permissions. For more information, see Amazon ECR Repository policies in the Amazon Elastic Container Registry User Guide. */
 export const makeSetRepositoryPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(setRepositoryPolicyOperation()),
   );
 
 /** Starts a basic image vulnerability scan. */
 export const makeStartImageScan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(startImageScanOperation()),
   );
 
 /** Starts a preview of a lifecycle policy for the specified repository. This allows you to see the results before associating the lifecycle policy with the repository. */
 export const makeStartLifecyclePolicyPreview = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(startLifecyclePolicyPreviewOperation()),
   );
 
 /** Starts a replication backfill for a registry. A replication backfill replicates a registry's existing images that match its replication configuration to the specified destination. Use the DescribeReplicationBackfillResults operation to monitor the progress of a replication backfill, and to retrieve its per-image results after it reaches a terminal status. */
 export const makeStartReplicationBackfill = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(startReplicationBackfillOperation()),
   );
 
 /** Stops an in progress replication backfill for a registry. The backfill to stop is identified by the replicationBackfillId returned by the StartReplicationBackfill operation. */
 export const makeStopReplicationBackfill = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(stopReplicationBackfillOperation()),
   );
 
 /** Adds specified tags to a resource with the specified ARN. Existing tags on a resource are not changed if they are not specified in the request parameters. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(tagResourceOperation()),
   );
 
 /** Deletes specified tags from a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(untagResourceOperation()),
   );
 
 /** Transitions an image between storage classes. You can transition images from Amazon ECR standard storage class to Amazon ECR archival storage class for long-term storage, or restore archived images back to Amazon ECR standard. */
 export const makeUpdateImageStorageClass = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(updateImageStorageClassOperation()),
   );
 
 /** Updates an existing pull through cache rule. */
 export const makeUpdatePullThroughCacheRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(updatePullThroughCacheRuleOperation()),
   );
 
 /** Updates an existing repository creation template. */
 export const makeUpdateRepositoryCreationTemplate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(updateRepositoryCreationTemplateOperation()),
   );
 
 /** Uploads an image layer part to Amazon ECR. */
 export const makeUploadLayerPart = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(uploadLayerPartOperation()),
   );
 
 /** Validates an existing pull through cache rule for an upstream registry that requires authentication. This will retrieve the contents of the Amazon Web Services Secrets Manager secret, verify the syntax, and then validate that authentication to the upstream registry is successful. */
 export const makeValidatePullThroughCacheRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecrService)(validatePullThroughCacheRuleOperation()),
   );
 
 /** The makeECRClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeECRClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
+export const makeECRClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(ecrService);
   const bindOperationPages = aws.bindOperationPages(ecrService);
   const describeImageScanFindingsOperationDefinition =

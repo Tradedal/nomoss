@@ -2,8 +2,8 @@
   "serviceName": "Textract",
   "smithy": {
     "specification": "refs/aws-api-models/models/textract/service/2018-06-27/textract-2018-06-27.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "488a6fa5f085107729e02fe3893d95ec9a18fd2552d971b7a5d94aec11e62a4f",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "49de1fb8917e23864b6cfdcf9f97d025e5fcab27c7bc9d16de8f3c499e196a5f",
     "serviceId": "com.amazonaws.textract#Textract",
     "corrections": [
       {
@@ -44,6 +44,32 @@
         ],
         "expected": "^[a-zA-Z0-9\\s!\"\\#\\$%'&\\(\\)\\*\\+\\,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><]+$",
         "value": "^[a-zA-Z0-9\\s!\"#\\$%'&\\(\\)\\*\\+,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><]+$"
+      },
+      {
+        "id": "blueprintschema-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.textract#BlueprintSchema",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\s!\"\\#\\$%'&\\(\\)\\*\\+\\,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺\\u4E00-\\u9FFF\\u3040-\\u309F\\u30A0-\\u30FF\\uAC00-\\uD7AF\\u3400-\\u4DBF]+$",
+        "value": "^[a-zA-Z0-9\\s!\"#\\$%'&\\(\\)\\*\\+,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺\\u4E00-\\u9FFF\\u3040-\\u309F\\u30A0-\\u30FF\\uAC00-\\uD7AF\\u3400-\\u4DBF]+$"
+      },
+      {
+        "id": "projectdescription-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.textract#ProjectDescription",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\s!\"\\#\\$%'&\\(\\)\\*\\+\\,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]*$",
+        "value": "^[a-zA-Z0-9\\s!\"#\\$%'&\\(\\)\\*\\+,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]*$"
       }
     ]
   }

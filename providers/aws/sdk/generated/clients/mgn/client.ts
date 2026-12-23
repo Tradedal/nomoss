@@ -3,190 +3,211 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ArchiveApplicationRequest as Schemas_ArchiveApplicationRequest,
-  ArchiveApplicationResponseContent as Schemas_ArchiveApplicationResponseContent,
-  ArchiveWaveRequest as Schemas_ArchiveWaveRequest,
-  ArchiveWaveResponseContent as Schemas_ArchiveWaveResponseContent,
-  AssociateApplicationsRequest as Schemas_AssociateApplicationsRequest,
-  AssociateSourceServersRequest as Schemas_AssociateSourceServersRequest,
-  ChangeServerLifeCycleStateRequest as Schemas_ChangeServerLifeCycleStateRequest,
-  ChangeServerLifeCycleStateResponseContent as Schemas_ChangeServerLifeCycleStateResponseContent,
-  ConflictException as Schemas_ConflictException,
-  CreateApplicationRequest as Schemas_CreateApplicationRequest,
-  CreateApplicationResponseContent as Schemas_CreateApplicationResponseContent,
-  CreateConnectorRequest as Schemas_CreateConnectorRequest,
-  CreateConnectorResponseContent as Schemas_CreateConnectorResponseContent,
-  CreateLaunchConfigurationTemplateRequest as Schemas_CreateLaunchConfigurationTemplateRequest,
-  CreateLaunchConfigurationTemplateResponseContent as Schemas_CreateLaunchConfigurationTemplateResponseContent,
-  CreateNetworkMigrationDefinitionRequest as Schemas_CreateNetworkMigrationDefinitionRequest,
-  CreateNetworkMigrationDefinitionResponseContent as Schemas_CreateNetworkMigrationDefinitionResponseContent,
-  CreateReplicationConfigurationTemplateRequest as Schemas_CreateReplicationConfigurationTemplateRequest,
-  CreateReplicationConfigurationTemplateResponseContent as Schemas_CreateReplicationConfigurationTemplateResponseContent,
-  CreateWaveRequest as Schemas_CreateWaveRequest,
-  CreateWaveResponseContent as Schemas_CreateWaveResponseContent,
-  DeleteApplicationRequest as Schemas_DeleteApplicationRequest,
-  DeleteConnectorRequest as Schemas_DeleteConnectorRequest,
-  DeleteJobRequest as Schemas_DeleteJobRequest,
-  DeleteLaunchConfigurationTemplateRequest as Schemas_DeleteLaunchConfigurationTemplateRequest,
-  DeleteNetworkMigrationDefinitionRequest as Schemas_DeleteNetworkMigrationDefinitionRequest,
-  DeleteReplicationConfigurationTemplateRequest as Schemas_DeleteReplicationConfigurationTemplateRequest,
-  DeleteSourceServerRequest as Schemas_DeleteSourceServerRequest,
-  DeleteVcenterClientRequest as Schemas_DeleteVcenterClientRequest,
-  DeleteWaveRequest as Schemas_DeleteWaveRequest,
-  DescribeJobLogItemsRequest as Schemas_DescribeJobLogItemsRequest,
-  DescribeJobLogItemsResponseContent as Schemas_DescribeJobLogItemsResponseContent,
-  DescribeJobsRequest as Schemas_DescribeJobsRequest,
-  DescribeJobsResponseContent as Schemas_DescribeJobsResponseContent,
-  DescribeLaunchConfigurationTemplatesRequest as Schemas_DescribeLaunchConfigurationTemplatesRequest,
-  DescribeLaunchConfigurationTemplatesResponseContent as Schemas_DescribeLaunchConfigurationTemplatesResponseContent,
-  DescribeReplicationConfigurationTemplatesRequest as Schemas_DescribeReplicationConfigurationTemplatesRequest,
-  DescribeReplicationConfigurationTemplatesResponseContent as Schemas_DescribeReplicationConfigurationTemplatesResponseContent,
-  DescribeSourceServersRequest as Schemas_DescribeSourceServersRequest,
-  DescribeSourceServersResponseContent as Schemas_DescribeSourceServersResponseContent,
-  DescribeVcenterClientsRequest as Schemas_DescribeVcenterClientsRequest,
-  DescribeVcenterClientsResponseContent as Schemas_DescribeVcenterClientsResponseContent,
-  DisassociateApplicationsRequest as Schemas_DisassociateApplicationsRequest,
-  DisassociateSourceServersRequest as Schemas_DisassociateSourceServersRequest,
-  DisconnectFromServiceRequest as Schemas_DisconnectFromServiceRequest,
-  DisconnectFromServiceResponseContent as Schemas_DisconnectFromServiceResponseContent,
-  FinalizeCutoverRequest as Schemas_FinalizeCutoverRequest,
-  FinalizeCutoverResponseContent as Schemas_FinalizeCutoverResponseContent,
-  GetLaunchConfigurationRequest as Schemas_GetLaunchConfigurationRequest,
-  GetLaunchConfigurationResponseContent as Schemas_GetLaunchConfigurationResponseContent,
-  GetNetworkMigrationDefinitionRequest as Schemas_GetNetworkMigrationDefinitionRequest,
-  GetNetworkMigrationDefinitionResponseContent as Schemas_GetNetworkMigrationDefinitionResponseContent,
-  GetNetworkMigrationMapperSegmentConstructRequest as Schemas_GetNetworkMigrationMapperSegmentConstructRequest,
-  GetNetworkMigrationMapperSegmentConstructResponseContent as Schemas_GetNetworkMigrationMapperSegmentConstructResponseContent,
-  GetReplicationConfigurationRequest as Schemas_GetReplicationConfigurationRequest,
-  GetReplicationConfigurationResponseContent as Schemas_GetReplicationConfigurationResponseContent,
-  InitializeServiceRequest as Schemas_InitializeServiceRequest,
-  InternalServerException as Schemas_InternalServerException,
-  ListApplicationsRequest as Schemas_ListApplicationsRequest,
-  ListApplicationsResponseContent as Schemas_ListApplicationsResponseContent,
-  ListConnectorsRequest as Schemas_ListConnectorsRequest,
-  ListConnectorsResponseContent as Schemas_ListConnectorsResponseContent,
-  ListExportErrorsRequest as Schemas_ListExportErrorsRequest,
-  ListExportErrorsResponseContent as Schemas_ListExportErrorsResponseContent,
-  ListExportsRequest as Schemas_ListExportsRequest,
-  ListExportsResponseContent as Schemas_ListExportsResponseContent,
-  ListImportErrorsRequest as Schemas_ListImportErrorsRequest,
-  ListImportErrorsResponseContent as Schemas_ListImportErrorsResponseContent,
-  ListImportFileEnrichmentsRequest as Schemas_ListImportFileEnrichmentsRequest,
-  ListImportFileEnrichmentsResponseContent as Schemas_ListImportFileEnrichmentsResponseContent,
-  ListImportsRequest as Schemas_ListImportsRequest,
-  ListImportsResponseContent as Schemas_ListImportsResponseContent,
-  ListManagedAccountsRequest as Schemas_ListManagedAccountsRequest,
-  ListManagedAccountsResponseContent as Schemas_ListManagedAccountsResponseContent,
-  ListNetworkMigrationAnalysesRequest as Schemas_ListNetworkMigrationAnalysesRequest,
-  ListNetworkMigrationAnalysesResponseContent as Schemas_ListNetworkMigrationAnalysesResponseContent,
-  ListNetworkMigrationAnalysisResultsRequest as Schemas_ListNetworkMigrationAnalysisResultsRequest,
-  ListNetworkMigrationAnalysisResultsResponseContent as Schemas_ListNetworkMigrationAnalysisResultsResponseContent,
-  ListNetworkMigrationCodeGenerationSegmentsRequest as Schemas_ListNetworkMigrationCodeGenerationSegmentsRequest,
-  ListNetworkMigrationCodeGenerationSegmentsResponseContent as Schemas_ListNetworkMigrationCodeGenerationSegmentsResponseContent,
-  ListNetworkMigrationCodeGenerationsRequest as Schemas_ListNetworkMigrationCodeGenerationsRequest,
-  ListNetworkMigrationCodeGenerationsResponseContent as Schemas_ListNetworkMigrationCodeGenerationsResponseContent,
-  ListNetworkMigrationDefinitionsRequest as Schemas_ListNetworkMigrationDefinitionsRequest,
-  ListNetworkMigrationDefinitionsResponseContent as Schemas_ListNetworkMigrationDefinitionsResponseContent,
-  ListNetworkMigrationDeployedStacksRequest as Schemas_ListNetworkMigrationDeployedStacksRequest,
-  ListNetworkMigrationDeployedStacksResponseContent as Schemas_ListNetworkMigrationDeployedStacksResponseContent,
-  ListNetworkMigrationDeploymentsRequest as Schemas_ListNetworkMigrationDeploymentsRequest,
-  ListNetworkMigrationDeploymentsResponseContent as Schemas_ListNetworkMigrationDeploymentsResponseContent,
-  ListNetworkMigrationExecutionsRequest as Schemas_ListNetworkMigrationExecutionsRequest,
-  ListNetworkMigrationExecutionsResponseContent as Schemas_ListNetworkMigrationExecutionsResponseContent,
-  ListNetworkMigrationMapperSegmentConstructsRequest as Schemas_ListNetworkMigrationMapperSegmentConstructsRequest,
-  ListNetworkMigrationMapperSegmentConstructsResponseContent as Schemas_ListNetworkMigrationMapperSegmentConstructsResponseContent,
-  ListNetworkMigrationMapperSegmentsRequest as Schemas_ListNetworkMigrationMapperSegmentsRequest,
-  ListNetworkMigrationMapperSegmentsResponseContent as Schemas_ListNetworkMigrationMapperSegmentsResponseContent,
-  ListNetworkMigrationMappingsRequest as Schemas_ListNetworkMigrationMappingsRequest,
-  ListNetworkMigrationMappingsResponseContent as Schemas_ListNetworkMigrationMappingsResponseContent,
-  ListNetworkMigrationMappingUpdatesRequest as Schemas_ListNetworkMigrationMappingUpdatesRequest,
-  ListNetworkMigrationMappingUpdatesResponseContent as Schemas_ListNetworkMigrationMappingUpdatesResponseContent,
-  ListSourceServerActionsRequest as Schemas_ListSourceServerActionsRequest,
-  ListSourceServerActionsResponseContent as Schemas_ListSourceServerActionsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListTemplateActionsRequest as Schemas_ListTemplateActionsRequest,
-  ListTemplateActionsResponseContent as Schemas_ListTemplateActionsResponseContent,
-  ListWavesRequest as Schemas_ListWavesRequest,
-  ListWavesResponseContent as Schemas_ListWavesResponseContent,
-  MarkAsArchivedRequest as Schemas_MarkAsArchivedRequest,
-  MarkAsArchivedResponseContent as Schemas_MarkAsArchivedResponseContent,
-  PauseReplicationRequest as Schemas_PauseReplicationRequest,
-  PauseReplicationResponseContent as Schemas_PauseReplicationResponseContent,
-  PutSourceServerActionRequest as Schemas_PutSourceServerActionRequest,
-  PutSourceServerActionResponseContent as Schemas_PutSourceServerActionResponseContent,
-  PutTemplateActionRequest as Schemas_PutTemplateActionRequest,
-  PutTemplateActionResponseContent as Schemas_PutTemplateActionResponseContent,
-  RemoveSourceServerActionRequest as Schemas_RemoveSourceServerActionRequest,
-  RemoveTemplateActionRequest as Schemas_RemoveTemplateActionRequest,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ResumeReplicationRequest as Schemas_ResumeReplicationRequest,
-  ResumeReplicationResponseContent as Schemas_ResumeReplicationResponseContent,
-  RetryDataReplicationRequest as Schemas_RetryDataReplicationRequest,
-  RetryDataReplicationResponseContent as Schemas_RetryDataReplicationResponseContent,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartCutoverRequest as Schemas_StartCutoverRequest,
-  StartCutoverResponseContent as Schemas_StartCutoverResponseContent,
-  StartExportRequest as Schemas_StartExportRequest,
-  StartExportResponseContent as Schemas_StartExportResponseContent,
-  StartImportFileEnrichmentRequest as Schemas_StartImportFileEnrichmentRequest,
-  StartImportFileEnrichmentResponseContent as Schemas_StartImportFileEnrichmentResponseContent,
-  StartImportRequest as Schemas_StartImportRequest,
-  StartImportResponseContent as Schemas_StartImportResponseContent,
-  StartNetworkMigrationAnalysisRequest as Schemas_StartNetworkMigrationAnalysisRequest,
-  StartNetworkMigrationAnalysisResponseContent as Schemas_StartNetworkMigrationAnalysisResponseContent,
-  StartNetworkMigrationCodeGenerationRequest as Schemas_StartNetworkMigrationCodeGenerationRequest,
-  StartNetworkMigrationCodeGenerationResponseContent as Schemas_StartNetworkMigrationCodeGenerationResponseContent,
-  StartNetworkMigrationDeploymentRequest as Schemas_StartNetworkMigrationDeploymentRequest,
-  StartNetworkMigrationDeploymentResponseContent as Schemas_StartNetworkMigrationDeploymentResponseContent,
-  StartNetworkMigrationMappingRequest as Schemas_StartNetworkMigrationMappingRequest,
-  StartNetworkMigrationMappingResponseContent as Schemas_StartNetworkMigrationMappingResponseContent,
-  StartNetworkMigrationMappingUpdateRequest as Schemas_StartNetworkMigrationMappingUpdateRequest,
-  StartNetworkMigrationMappingUpdateResponseContent as Schemas_StartNetworkMigrationMappingUpdateResponseContent,
-  StartReplicationRequest as Schemas_StartReplicationRequest,
-  StartReplicationResponseContent as Schemas_StartReplicationResponseContent,
-  StartTestRequest as Schemas_StartTestRequest,
-  StartTestResponseContent as Schemas_StartTestResponseContent,
-  StopReplicationRequest as Schemas_StopReplicationRequest,
-  StopReplicationResponseContent as Schemas_StopReplicationResponseContent,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TerminateTargetInstancesRequest as Schemas_TerminateTargetInstancesRequest,
-  TerminateTargetInstancesResponseContent as Schemas_TerminateTargetInstancesResponseContent,
-  ThrottlingException as Schemas_ThrottlingException,
-  UnarchiveApplicationRequest as Schemas_UnarchiveApplicationRequest,
-  UnarchiveApplicationResponseContent as Schemas_UnarchiveApplicationResponseContent,
-  UnarchiveWaveRequest as Schemas_UnarchiveWaveRequest,
-  UnarchiveWaveResponseContent as Schemas_UnarchiveWaveResponseContent,
-  UninitializedAccountException as Schemas_UninitializedAccountException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateApplicationRequest as Schemas_UpdateApplicationRequest,
-  UpdateApplicationResponseContent as Schemas_UpdateApplicationResponseContent,
-  UpdateConnectorRequest as Schemas_UpdateConnectorRequest,
-  UpdateConnectorResponseContent as Schemas_UpdateConnectorResponseContent,
-  UpdateLaunchConfigurationRequest as Schemas_UpdateLaunchConfigurationRequest,
-  UpdateLaunchConfigurationResponseContent as Schemas_UpdateLaunchConfigurationResponseContent,
-  UpdateLaunchConfigurationTemplateRequest as Schemas_UpdateLaunchConfigurationTemplateRequest,
-  UpdateLaunchConfigurationTemplateResponseContent as Schemas_UpdateLaunchConfigurationTemplateResponseContent,
-  UpdateNetworkMigrationDefinitionRequest as Schemas_UpdateNetworkMigrationDefinitionRequest,
-  UpdateNetworkMigrationDefinitionResponseContent as Schemas_UpdateNetworkMigrationDefinitionResponseContent,
-  UpdateNetworkMigrationMapperSegmentRequest as Schemas_UpdateNetworkMigrationMapperSegmentRequest,
-  UpdateNetworkMigrationMapperSegmentResponseContent as Schemas_UpdateNetworkMigrationMapperSegmentResponseContent,
-  UpdateReplicationConfigurationRequest as Schemas_UpdateReplicationConfigurationRequest,
-  UpdateReplicationConfigurationResponseContent as Schemas_UpdateReplicationConfigurationResponseContent,
-  UpdateReplicationConfigurationTemplateRequest as Schemas_UpdateReplicationConfigurationTemplateRequest,
-  UpdateReplicationConfigurationTemplateResponseContent as Schemas_UpdateReplicationConfigurationTemplateResponseContent,
-  UpdateSourceServerReplicationTypeRequest as Schemas_UpdateSourceServerReplicationTypeRequest,
-  UpdateSourceServerReplicationTypeResponseContent as Schemas_UpdateSourceServerReplicationTypeResponseContent,
-  UpdateSourceServerRequest as Schemas_UpdateSourceServerRequest,
-  UpdateSourceServerResponseContent as Schemas_UpdateSourceServerResponseContent,
-  UpdateWaveRequest as Schemas_UpdateWaveRequest,
-  UpdateWaveResponseContent as Schemas_UpdateWaveResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ArchiveApplicationRequest,
+  ArchiveApplicationResponseContent,
+  ArchiveWaveRequest,
+  ArchiveWaveResponseContent,
+  AssociateApplicationsRequest,
+  AssociateSourceServersRequest,
+  ChangeServerLifeCycleStateRequest,
+  ChangeServerLifeCycleStateResponseContent,
+  ConflictException,
+  CreateApplicationRequest,
+  CreateApplicationResponseContent,
+  CreateConnectorRequest,
+  CreateConnectorResponseContent,
+  CreateLaunchConfigurationTemplateRequest,
+  CreateLaunchConfigurationTemplateResponseContent,
+  CreateNetworkMigrationDefinitionRequest,
+  CreateNetworkMigrationDefinitionResponseContent,
+  CreateRemoteSourceActionRequest,
+  CreateRemoteSourceActionResponseContent,
+  CreateReplicationConfigurationTemplateRequest,
+  CreateReplicationConfigurationTemplateResponseContent,
+  CreateWaveRequest,
+  CreateWaveResponseContent,
+  DeleteApplicationRequest,
+  DeleteConnectorRequest,
+  DeleteJobRequest,
+  DeleteLaunchConfigurationTemplateRequest,
+  DeleteNetworkMigrationDefinitionRequest,
+  DeleteRemoteSourceActionRequest,
+  DeleteReplicationConfigurationTemplateRequest,
+  DeleteSourceServerRequest,
+  DeleteVcenterClientRequest,
+  DeleteWaveRequest,
+  DescribeJobLogItemsRequest,
+  DescribeJobLogItemsResponseContent,
+  DescribeJobsRequest,
+  DescribeJobsResponseContent,
+  DescribeLaunchConfigurationTemplatesRequest,
+  DescribeLaunchConfigurationTemplatesResponseContent,
+  DescribeReplicationConfigurationTemplatesRequest,
+  DescribeReplicationConfigurationTemplatesResponseContent,
+  DescribeSourceServersRequest,
+  DescribeSourceServersResponseContent,
+  DescribeVcenterClientsRequest,
+  DescribeVcenterClientsResponseContent,
+  DisassociateApplicationsRequest,
+  DisassociateSourceServersRequest,
+  DisconnectFromServiceRequest,
+  DisconnectFromServiceResponseContent,
+  FinalizeCutoverRequest,
+  FinalizeCutoverResponseContent,
+  GetLaunchConfigurationDefaultsRequest,
+  GetLaunchConfigurationDefaultsResponseContent,
+  GetLaunchConfigurationRequest,
+  GetLaunchConfigurationResponseContent,
+  GetNetworkMigrationDefinitionRequest,
+  GetNetworkMigrationDefinitionResponseContent,
+  GetNetworkMigrationMapperSegmentConstructRequest,
+  GetNetworkMigrationMapperSegmentConstructResponseContent,
+  GetReplicationConfigurationRequest,
+  GetReplicationConfigurationResponseContent,
+  InitializeServiceRequest,
+  InternalServerException,
+  ListApplicationsRequest,
+  ListApplicationsResponseContent,
+  ListConnectorsRequest,
+  ListConnectorsResponseContent,
+  ListExportErrorsRequest,
+  ListExportErrorsResponseContent,
+  ListExportsRequest,
+  ListExportsResponseContent,
+  ListImportErrorsRequest,
+  ListImportErrorsResponseContent,
+  ListImportFileEnrichmentsRequest,
+  ListImportFileEnrichmentsResponseContent,
+  ListImportsRequest,
+  ListImportsResponseContent,
+  ListManagedAccountsRequest,
+  ListManagedAccountsResponseContent,
+  ListNetworkMigrationAnalysesRequest,
+  ListNetworkMigrationAnalysesResponseContent,
+  ListNetworkMigrationAnalysisResultsRequest,
+  ListNetworkMigrationAnalysisResultsResponseContent,
+  ListNetworkMigrationCodeGenerationSegmentsRequest,
+  ListNetworkMigrationCodeGenerationSegmentsResponseContent,
+  ListNetworkMigrationCodeGenerationsRequest,
+  ListNetworkMigrationCodeGenerationsResponseContent,
+  ListNetworkMigrationDefinitionsRequest,
+  ListNetworkMigrationDefinitionsResponseContent,
+  ListNetworkMigrationDeployedStacksRequest,
+  ListNetworkMigrationDeployedStacksResponseContent,
+  ListNetworkMigrationDeploymentsRequest,
+  ListNetworkMigrationDeploymentsResponseContent,
+  ListNetworkMigrationExecutionsRequest,
+  ListNetworkMigrationExecutionsResponseContent,
+  ListNetworkMigrationInsightsRequest,
+  ListNetworkMigrationInsightsResponseContent,
+  ListNetworkMigrationMapperSegmentConstructsRequest,
+  ListNetworkMigrationMapperSegmentConstructsResponseContent,
+  ListNetworkMigrationMapperSegmentsRequest,
+  ListNetworkMigrationMapperSegmentsResponseContent,
+  ListNetworkMigrationMappingsRequest,
+  ListNetworkMigrationMappingsResponseContent,
+  ListNetworkMigrationMappingUpdatesRequest,
+  ListNetworkMigrationMappingUpdatesResponseContent,
+  ListRemoteSourceActionInvocationResultsRequest,
+  ListRemoteSourceActionInvocationResultsResponseContent,
+  ListRemoteSourceActionInvocationsRequest,
+  ListRemoteSourceActionInvocationsResponseContent,
+  ListRemoteSourceActionJobsRequest,
+  ListRemoteSourceActionJobsResponseContent,
+  ListRemoteSourceActionsRequest,
+  ListRemoteSourceActionsResponseContent,
+  ListSourceServerActionsRequest,
+  ListSourceServerActionsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListTemplateActionsRequest,
+  ListTemplateActionsResponseContent,
+  ListWavesRequest,
+  ListWavesResponseContent,
+  MarkAsArchivedRequest,
+  MarkAsArchivedResponseContent,
+  PauseReplicationRequest,
+  PauseReplicationResponseContent,
+  PutSourceServerActionRequest,
+  PutSourceServerActionResponseContent,
+  PutTemplateActionRequest,
+  PutTemplateActionResponseContent,
+  RemoveSourceServerActionRequest,
+  RemoveTemplateActionRequest,
+  ResourceNotFoundException,
+  ResumeReplicationRequest,
+  ResumeReplicationResponseContent,
+  RetryDataReplicationRequest,
+  RetryDataReplicationResponseContent,
+  ServiceQuotaExceededException,
+  StartCutoverRequest,
+  StartCutoverResponseContent,
+  StartExportRequest,
+  StartExportResponseContent,
+  StartImportFileEnrichmentRequest,
+  StartImportFileEnrichmentResponseContent,
+  StartImportRequest,
+  StartImportResponseContent,
+  StartNetworkMigrationAnalysisRequest,
+  StartNetworkMigrationAnalysisResponseContent,
+  StartNetworkMigrationCodeGenerationRequest,
+  StartNetworkMigrationCodeGenerationResponseContent,
+  StartNetworkMigrationDeploymentRequest,
+  StartNetworkMigrationDeploymentResponseContent,
+  StartNetworkMigrationMappingRequest,
+  StartNetworkMigrationMappingResponseContent,
+  StartNetworkMigrationMappingUpdateRequest,
+  StartNetworkMigrationMappingUpdateResponseContent,
+  StartRemoteSourceActionJobRequest,
+  StartRemoteSourceActionJobResponseContent,
+  StartReplicationRequest,
+  StartReplicationResponseContent,
+  StartTestRequest,
+  StartTestResponseContent,
+  StopReplicationRequest,
+  StopReplicationResponseContent,
+  TagResourceRequest,
+  TerminateTargetInstancesRequest,
+  TerminateTargetInstancesResponseContent,
+  ThrottlingException,
+  UnarchiveApplicationRequest,
+  UnarchiveApplicationResponseContent,
+  UnarchiveWaveRequest,
+  UnarchiveWaveResponseContent,
+  UninitializedAccountException,
+  UntagResourceRequest,
+  UpdateApplicationRequest,
+  UpdateApplicationResponseContent,
+  UpdateConnectorRequest,
+  UpdateConnectorResponseContent,
+  UpdateLaunchConfigurationDefaultsRequest,
+  UpdateLaunchConfigurationDefaultsResponseContent,
+  UpdateLaunchConfigurationRequest,
+  UpdateLaunchConfigurationResponseContent,
+  UpdateLaunchConfigurationTemplateRequest,
+  UpdateLaunchConfigurationTemplateResponseContent,
+  UpdateNetworkMigrationDefinitionRequest,
+  UpdateNetworkMigrationDefinitionResponseContent,
+  UpdateNetworkMigrationMapperSegmentRequest,
+  UpdateNetworkMigrationMapperSegmentResponseContent,
+  UpdateRemoteSourceActionRequest,
+  UpdateRemoteSourceActionResponseContent,
+  UpdateReplicationConfigurationRequest,
+  UpdateReplicationConfigurationResponseContent,
+  UpdateReplicationConfigurationTemplateRequest,
+  UpdateReplicationConfigurationTemplateResponseContent,
+  UpdateSourceServerReplicationTypeRequest,
+  UpdateSourceServerReplicationTypeResponseContent,
+  UpdateSourceServerRequest,
+  UpdateSourceServerResponseContent,
+  UpdateWaveRequest,
+  UpdateWaveResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const mgnService: AwsServiceDefinition = {
@@ -319,49 +340,49 @@ export const mgnService: AwsServiceDefinition = {
 const mgnErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const mgnErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const mgnErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const mgnErrorUninitializedAccountException = {
   name: "UninitializedAccountException",
   retryable: null,
-  schema: Schemas_UninitializedAccountException,
+  schema: UninitializedAccountException,
 };
 
 const mgnErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const mgnErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const mgnErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const mgnErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const archiveApplicationOperation = () =>
@@ -373,12 +394,12 @@ const archiveApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ArchiveApplicationRequest.mapFields(
-        FxStruct_pick(["accountID", "applicationID"]),
+      payload: ArchiveApplicationRequest.mapFields(
+        pick(["accountID", "applicationID"]),
       ),
     },
-    input: Schemas_ArchiveApplicationRequest,
-    output: Schemas_ArchiveApplicationResponseContent,
+    input: ArchiveApplicationRequest,
+    output: ArchiveApplicationResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -396,12 +417,10 @@ const archiveWaveOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ArchiveWaveRequest.mapFields(
-        FxStruct_pick(["accountID", "waveID"]),
-      ),
+      payload: ArchiveWaveRequest.mapFields(pick(["accountID", "waveID"])),
     },
-    input: Schemas_ArchiveWaveRequest,
-    output: Schemas_ArchiveWaveResponseContent,
+    input: ArchiveWaveRequest,
+    output: ArchiveWaveResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -419,12 +438,12 @@ const associateApplicationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_AssociateApplicationsRequest.mapFields(
-        FxStruct_pick(["accountID", "waveID", "applicationIDs"]),
+      payload: AssociateApplicationsRequest.mapFields(
+        pick(["accountID", "waveID", "applicationIDs"]),
       ),
     },
-    input: Schemas_AssociateApplicationsRequest,
-    output: HttpApiSchema_Empty(200),
+    input: AssociateApplicationsRequest,
+    output: Empty(200),
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -442,12 +461,12 @@ const associateSourceServersOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_AssociateSourceServersRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerIDs", "applicationID"]),
+      payload: AssociateSourceServersRequest.mapFields(
+        pick(["accountID", "sourceServerIDs", "applicationID"]),
       ),
     },
-    input: Schemas_AssociateSourceServersRequest,
-    output: HttpApiSchema_Empty(200),
+    input: AssociateSourceServersRequest,
+    output: Empty(200),
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -465,12 +484,12 @@ const changeServerLifeCycleStateOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ChangeServerLifeCycleStateRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerID", "lifeCycle"]),
+      payload: ChangeServerLifeCycleStateRequest.mapFields(
+        pick(["accountID", "sourceServerID", "lifeCycle"]),
       ),
     },
-    input: Schemas_ChangeServerLifeCycleStateRequest,
-    output: Schemas_ChangeServerLifeCycleStateResponseContent,
+    input: ChangeServerLifeCycleStateRequest,
+    output: ChangeServerLifeCycleStateResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -488,12 +507,12 @@ const createApplicationOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateApplicationRequest.mapFields(
-        FxStruct_pick(["accountID", "name", "description", "tags"]),
+      payload: CreateApplicationRequest.mapFields(
+        pick(["accountID", "name", "description", "tags"]),
       ),
     },
-    input: Schemas_CreateApplicationRequest,
-    output: Schemas_CreateApplicationResponseContent,
+    input: CreateApplicationRequest,
+    output: CreateApplicationResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorServiceQuotaExceededException,
@@ -510,12 +529,12 @@ const createConnectorOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateConnectorRequest.mapFields(
-        FxStruct_pick(["ssmInstanceID", "name", "tags", "ssmCommandConfig"]),
+      payload: CreateConnectorRequest.mapFields(
+        pick(["ssmInstanceID", "name", "tags", "ssmCommandConfig"]),
       ),
     },
-    input: Schemas_CreateConnectorRequest,
-    output: Schemas_CreateConnectorResponseContent,
+    input: CreateConnectorRequest,
+    output: CreateConnectorResponseContent,
     errors: [
       mgnErrorUninitializedAccountException,
       mgnErrorValidationException,
@@ -531,10 +550,11 @@ const createLaunchConfigurationTemplateOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateLaunchConfigurationTemplateRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateLaunchConfigurationTemplateRequest.mapFields(
+        pick([
           "copyPrivateIp",
           "parametersEncryptionKey",
+          "mapAutoTaggingKey",
           "launchDisposition",
           "bootMode",
           "tags",
@@ -552,8 +572,8 @@ const createLaunchConfigurationTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateLaunchConfigurationTemplateRequest,
-    output: Schemas_CreateLaunchConfigurationTemplateResponseContent,
+    input: CreateLaunchConfigurationTemplateRequest,
+    output: CreateLaunchConfigurationTemplateResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorUninitializedAccountException,
@@ -566,29 +586,63 @@ const createNetworkMigrationDefinitionOperation = () =>
     name: "CreateNetworkMigrationDefinition",
     method: "POST",
     path: "/network-migration/CreateNetworkMigrationDefinition",
+    idempotencyTokens: ["clientToken"],
     rest: {
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateNetworkMigrationDefinitionRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateNetworkMigrationDefinitionRequest.mapFields(
+        pick([
           "targetS3Configuration",
           "cidrMappings",
+          "clientToken",
           "scopeTags",
           "name",
           "sourceConfigurations",
           "description",
           "targetNetwork",
           "vpcProvisioningStrategy",
+          "definitionType",
           "targetDeployment",
           "tags",
         ]),
       ),
     },
-    input: Schemas_CreateNetworkMigrationDefinitionRequest,
-    output: Schemas_CreateNetworkMigrationDefinitionResponseContent,
+    input: CreateNetworkMigrationDefinitionRequest,
+    output: CreateNetworkMigrationDefinitionResponseContent,
     errors: [
       mgnErrorServiceQuotaExceededException,
+      mgnErrorValidationException,
+    ],
+  }) as const;
+
+const createRemoteSourceActionOperation = () =>
+  ({
+    name: "CreateRemoteSourceAction",
+    method: "POST",
+    path: "/CreateRemoteSourceAction",
+    rest: {
+      status: 201,
+    },
+    requestFields: {
+      payload: CreateRemoteSourceActionRequest.mapFields(
+        pick([
+          "accountID",
+          "ssmParameterName",
+          "name",
+          "description",
+          "timeoutSeconds",
+          "operatingSystem",
+          "tags",
+        ]),
+      ),
+    },
+    input: CreateRemoteSourceActionRequest,
+    output: CreateRemoteSourceActionResponseContent,
+    errors: [
+      mgnErrorConflictException,
+      mgnErrorServiceQuotaExceededException,
+      mgnErrorUninitializedAccountException,
       mgnErrorValidationException,
     ],
   }) as const;
@@ -602,8 +656,9 @@ const createReplicationConfigurationTemplateOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateReplicationConfigurationTemplateRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateReplicationConfigurationTemplateRequest.mapFields(
+        pick([
+          "outpostSnapshotLocation",
           "ebsEncryption",
           "stagingAreaSubnetId",
           "useDedicatedReplicationServer",
@@ -624,8 +679,8 @@ const createReplicationConfigurationTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateReplicationConfigurationTemplateRequest,
-    output: Schemas_CreateReplicationConfigurationTemplateResponseContent,
+    input: CreateReplicationConfigurationTemplateRequest,
+    output: CreateReplicationConfigurationTemplateResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorUninitializedAccountException,
@@ -642,12 +697,12 @@ const createWaveOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateWaveRequest.mapFields(
-        FxStruct_pick(["accountID", "name", "description", "tags"]),
+      payload: CreateWaveRequest.mapFields(
+        pick(["accountID", "name", "description", "tags"]),
       ),
     },
-    input: Schemas_CreateWaveRequest,
-    output: Schemas_CreateWaveResponseContent,
+    input: CreateWaveRequest,
+    output: CreateWaveResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorServiceQuotaExceededException,
@@ -664,12 +719,12 @@ const deleteApplicationOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteApplicationRequest.mapFields(
-        FxStruct_pick(["accountID", "applicationID"]),
+      payload: DeleteApplicationRequest.mapFields(
+        pick(["accountID", "applicationID"]),
       ),
     },
-    input: Schemas_DeleteApplicationRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteApplicationRequest,
+    output: Empty(204),
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -686,12 +741,10 @@ const deleteConnectorOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteConnectorRequest.mapFields(
-        FxStruct_pick(["connectorID"]),
-      ),
+      payload: DeleteConnectorRequest.mapFields(pick(["connectorID"])),
     },
-    input: Schemas_DeleteConnectorRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteConnectorRequest,
+    output: Empty(204),
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorUninitializedAccountException,
@@ -708,12 +761,10 @@ const deleteJobOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteJobRequest.mapFields(
-        FxStruct_pick(["jobID", "accountID"]),
-      ),
+      payload: DeleteJobRequest.mapFields(pick(["jobID", "accountID"])),
     },
-    input: Schemas_DeleteJobRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteJobRequest,
+    output: Empty(204),
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -730,12 +781,12 @@ const deleteLaunchConfigurationTemplateOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteLaunchConfigurationTemplateRequest.mapFields(
-        FxStruct_pick(["launchConfigurationTemplateID"]),
+      payload: DeleteLaunchConfigurationTemplateRequest.mapFields(
+        pick(["launchConfigurationTemplateID"]),
       ),
     },
-    input: Schemas_DeleteLaunchConfigurationTemplateRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteLaunchConfigurationTemplateRequest,
+    output: Empty(204),
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -752,16 +803,39 @@ const deleteNetworkMigrationDefinitionOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteNetworkMigrationDefinitionRequest.mapFields(
-        FxStruct_pick(["networkMigrationDefinitionID"]),
+      payload: DeleteNetworkMigrationDefinitionRequest.mapFields(
+        pick(["networkMigrationDefinitionID"]),
       ),
     },
-    input: Schemas_DeleteNetworkMigrationDefinitionRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteNetworkMigrationDefinitionRequest,
+    output: Empty(204),
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const deleteRemoteSourceActionOperation = () =>
+  ({
+    name: "DeleteRemoteSourceAction",
+    method: "POST",
+    path: "/DeleteRemoteSourceAction",
+    rest: {
+      status: 204,
+    },
+    requestFields: {
+      payload: DeleteRemoteSourceActionRequest.mapFields(
+        pick(["remoteSourceActionID", "accountID"]),
+      ),
+    },
+    input: DeleteRemoteSourceActionRequest,
+    output: Empty(204),
+    errors: [
+      mgnErrorConflictException,
+      mgnErrorResourceNotFoundException,
+      mgnErrorUninitializedAccountException,
+      mgnErrorValidationException,
     ],
   }) as const;
 
@@ -774,12 +848,12 @@ const deleteReplicationConfigurationTemplateOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteReplicationConfigurationTemplateRequest.mapFields(
-        FxStruct_pick(["replicationConfigurationTemplateID"]),
+      payload: DeleteReplicationConfigurationTemplateRequest.mapFields(
+        pick(["replicationConfigurationTemplateID"]),
       ),
     },
-    input: Schemas_DeleteReplicationConfigurationTemplateRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteReplicationConfigurationTemplateRequest,
+    output: Empty(204),
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -796,12 +870,12 @@ const deleteSourceServerOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteSourceServerRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerID"]),
+      payload: DeleteSourceServerRequest.mapFields(
+        pick(["accountID", "sourceServerID"]),
       ),
     },
-    input: Schemas_DeleteSourceServerRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteSourceServerRequest,
+    output: Empty(204),
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -818,12 +892,10 @@ const deleteVcenterClientOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteVcenterClientRequest.mapFields(
-        FxStruct_pick(["vcenterClientID"]),
-      ),
+      payload: DeleteVcenterClientRequest.mapFields(pick(["vcenterClientID"])),
     },
-    input: Schemas_DeleteVcenterClientRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteVcenterClientRequest,
+    output: Empty(204),
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorUninitializedAccountException,
@@ -840,12 +912,10 @@ const deleteWaveOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteWaveRequest.mapFields(
-        FxStruct_pick(["accountID", "waveID"]),
-      ),
+      payload: DeleteWaveRequest.mapFields(pick(["accountID", "waveID"])),
     },
-    input: Schemas_DeleteWaveRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteWaveRequest,
+    output: Empty(204),
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -866,12 +936,12 @@ const describeJobLogItemsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeJobLogItemsRequest.mapFields(
-        FxStruct_pick(["jobID", "accountID", "maxResults", "nextToken"]),
+      payload: DescribeJobLogItemsRequest.mapFields(
+        pick(["jobID", "accountID", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_DescribeJobLogItemsRequest,
-    output: Schemas_DescribeJobLogItemsResponseContent,
+    input: DescribeJobLogItemsRequest,
+    output: DescribeJobLogItemsResponseContent,
     errors: [
       mgnErrorUninitializedAccountException,
       mgnErrorValidationException,
@@ -891,12 +961,12 @@ const describeJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeJobsRequest.mapFields(
-        FxStruct_pick(["accountID", "maxResults", "nextToken", "filters"]),
+      payload: DescribeJobsRequest.mapFields(
+        pick(["accountID", "maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_DescribeJobsRequest,
-    output: Schemas_DescribeJobsResponseContent,
+    input: DescribeJobsRequest,
+    output: DescribeJobsResponseContent,
     errors: [
       mgnErrorUninitializedAccountException,
       mgnErrorValidationException,
@@ -916,16 +986,12 @@ const describeLaunchConfigurationTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeLaunchConfigurationTemplatesRequest.mapFields(
-        FxStruct_pick([
-          "launchConfigurationTemplateIDs",
-          "maxResults",
-          "nextToken",
-        ]),
+      payload: DescribeLaunchConfigurationTemplatesRequest.mapFields(
+        pick(["launchConfigurationTemplateIDs", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_DescribeLaunchConfigurationTemplatesRequest,
-    output: Schemas_DescribeLaunchConfigurationTemplatesResponseContent,
+    input: DescribeLaunchConfigurationTemplatesRequest,
+    output: DescribeLaunchConfigurationTemplatesResponseContent,
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorUninitializedAccountException,
@@ -946,17 +1012,16 @@ const describeReplicationConfigurationTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload:
-        Schemas_DescribeReplicationConfigurationTemplatesRequest.mapFields(
-          FxStruct_pick([
-            "replicationConfigurationTemplateIDs",
-            "maxResults",
-            "nextToken",
-          ]),
-        ),
+      payload: DescribeReplicationConfigurationTemplatesRequest.mapFields(
+        pick([
+          "replicationConfigurationTemplateIDs",
+          "maxResults",
+          "nextToken",
+        ]),
+      ),
     },
-    input: Schemas_DescribeReplicationConfigurationTemplatesRequest,
-    output: Schemas_DescribeReplicationConfigurationTemplatesResponseContent,
+    input: DescribeReplicationConfigurationTemplatesRequest,
+    output: DescribeReplicationConfigurationTemplatesResponseContent,
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorUninitializedAccountException,
@@ -977,12 +1042,12 @@ const describeSourceServersOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeSourceServersRequest.mapFields(
-        FxStruct_pick(["accountID", "maxResults", "nextToken", "filters"]),
+      payload: DescribeSourceServersRequest.mapFields(
+        pick(["accountID", "maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_DescribeSourceServersRequest,
-    output: Schemas_DescribeSourceServersResponseContent,
+    input: DescribeSourceServersRequest,
+    output: DescribeSourceServersResponseContent,
     errors: [
       mgnErrorUninitializedAccountException,
       mgnErrorValidationException,
@@ -1002,12 +1067,12 @@ const describeVcenterClientsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_DescribeVcenterClientsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: DescribeVcenterClientsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_DescribeVcenterClientsRequest,
-    output: Schemas_DescribeVcenterClientsResponseContent,
+    input: DescribeVcenterClientsRequest,
+    output: DescribeVcenterClientsResponseContent,
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorUninitializedAccountException,
@@ -1024,12 +1089,12 @@ const disassociateApplicationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DisassociateApplicationsRequest.mapFields(
-        FxStruct_pick(["accountID", "waveID", "applicationIDs"]),
+      payload: DisassociateApplicationsRequest.mapFields(
+        pick(["accountID", "waveID", "applicationIDs"]),
       ),
     },
-    input: Schemas_DisassociateApplicationsRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DisassociateApplicationsRequest,
+    output: Empty(200),
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -1046,12 +1111,12 @@ const disassociateSourceServersOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DisassociateSourceServersRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerIDs", "applicationID"]),
+      payload: DisassociateSourceServersRequest.mapFields(
+        pick(["accountID", "sourceServerIDs", "applicationID"]),
       ),
     },
-    input: Schemas_DisassociateSourceServersRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DisassociateSourceServersRequest,
+    output: Empty(200),
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -1068,12 +1133,12 @@ const disconnectFromServiceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DisconnectFromServiceRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerID"]),
+      payload: DisconnectFromServiceRequest.mapFields(
+        pick(["accountID", "sourceServerID"]),
       ),
     },
-    input: Schemas_DisconnectFromServiceRequest,
-    output: Schemas_DisconnectFromServiceResponseContent,
+    input: DisconnectFromServiceRequest,
+    output: DisconnectFromServiceResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -1090,12 +1155,12 @@ const finalizeCutoverOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_FinalizeCutoverRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerID"]),
+      payload: FinalizeCutoverRequest.mapFields(
+        pick(["accountID", "sourceServerID"]),
       ),
     },
-    input: Schemas_FinalizeCutoverRequest,
-    output: Schemas_FinalizeCutoverResponseContent,
+    input: FinalizeCutoverRequest,
+    output: FinalizeCutoverResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -1113,15 +1178,37 @@ const getLaunchConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetLaunchConfigurationRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerID"]),
+      payload: GetLaunchConfigurationRequest.mapFields(
+        pick(["accountID", "sourceServerID"]),
       ),
     },
-    input: Schemas_GetLaunchConfigurationRequest,
-    output: Schemas_GetLaunchConfigurationResponseContent,
+    input: GetLaunchConfigurationRequest,
+    output: GetLaunchConfigurationResponseContent,
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorUninitializedAccountException,
+    ],
+  }) as const;
+
+const getLaunchConfigurationDefaultsOperation = () =>
+  ({
+    name: "GetLaunchConfigurationDefaults",
+    method: "POST",
+    path: "/GetLaunchConfigurationDefaults",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: GetLaunchConfigurationDefaultsRequest.mapFields(
+        pick(["accountID", "sourceServerID"]),
+      ),
+    },
+    input: GetLaunchConfigurationDefaultsRequest,
+    output: GetLaunchConfigurationDefaultsResponseContent,
+    errors: [
+      mgnErrorResourceNotFoundException,
+      mgnErrorUninitializedAccountException,
+      mgnErrorValidationException,
     ],
   }) as const;
 
@@ -1134,12 +1221,12 @@ const getNetworkMigrationDefinitionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetNetworkMigrationDefinitionRequest.mapFields(
-        FxStruct_pick(["networkMigrationDefinitionID"]),
+      payload: GetNetworkMigrationDefinitionRequest.mapFields(
+        pick(["networkMigrationDefinitionID"]),
       ),
     },
-    input: Schemas_GetNetworkMigrationDefinitionRequest,
-    output: Schemas_GetNetworkMigrationDefinitionResponseContent,
+    input: GetNetworkMigrationDefinitionRequest,
+    output: GetNetworkMigrationDefinitionResponseContent,
     errors: [mgnErrorAccessDeniedException, mgnErrorResourceNotFoundException],
   }) as const;
 
@@ -1152,18 +1239,17 @@ const getNetworkMigrationMapperSegmentConstructOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload:
-        Schemas_GetNetworkMigrationMapperSegmentConstructRequest.mapFields(
-          FxStruct_pick([
-            "constructID",
-            "segmentID",
-            "networkMigrationExecutionID",
-            "networkMigrationDefinitionID",
-          ]),
-        ),
+      payload: GetNetworkMigrationMapperSegmentConstructRequest.mapFields(
+        pick([
+          "constructID",
+          "segmentID",
+          "networkMigrationExecutionID",
+          "networkMigrationDefinitionID",
+        ]),
+      ),
     },
-    input: Schemas_GetNetworkMigrationMapperSegmentConstructRequest,
-    output: Schemas_GetNetworkMigrationMapperSegmentConstructResponseContent,
+    input: GetNetworkMigrationMapperSegmentConstructRequest,
+    output: GetNetworkMigrationMapperSegmentConstructResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
@@ -1180,12 +1266,12 @@ const getReplicationConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetReplicationConfigurationRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerID"]),
+      payload: GetReplicationConfigurationRequest.mapFields(
+        pick(["accountID", "sourceServerID"]),
       ),
     },
-    input: Schemas_GetReplicationConfigurationRequest,
-    output: Schemas_GetReplicationConfigurationResponseContent,
+    input: GetReplicationConfigurationRequest,
+    output: GetReplicationConfigurationResponseContent,
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorUninitializedAccountException,
@@ -1201,8 +1287,8 @@ const initializeServiceOperation = () =>
       status: 204,
     },
     requestFields: {},
-    input: Schemas_InitializeServiceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: InitializeServiceRequest,
+    output: Empty(204),
     errors: [mgnErrorAccessDeniedException, mgnErrorValidationException],
   }) as const;
 
@@ -1219,12 +1305,12 @@ const listApplicationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListApplicationsRequest.mapFields(
-        FxStruct_pick(["accountID", "maxResults", "nextToken", "filters"]),
+      payload: ListApplicationsRequest.mapFields(
+        pick(["accountID", "maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_ListApplicationsRequest,
-    output: Schemas_ListApplicationsResponseContent,
+    input: ListApplicationsRequest,
+    output: ListApplicationsResponseContent,
     errors: [mgnErrorUninitializedAccountException],
   }) as const;
 
@@ -1241,12 +1327,12 @@ const listConnectorsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListConnectorsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "filters"]),
+      payload: ListConnectorsRequest.mapFields(
+        pick(["maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_ListConnectorsRequest,
-    output: Schemas_ListConnectorsResponseContent,
+    input: ListConnectorsRequest,
+    output: ListConnectorsResponseContent,
     errors: [
       mgnErrorUninitializedAccountException,
       mgnErrorValidationException,
@@ -1266,12 +1352,12 @@ const listExportErrorsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListExportErrorsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "exportID"]),
+      payload: ListExportErrorsRequest.mapFields(
+        pick(["maxResults", "nextToken", "exportID"]),
       ),
     },
-    input: Schemas_ListExportErrorsRequest,
-    output: Schemas_ListExportErrorsResponseContent,
+    input: ListExportErrorsRequest,
+    output: ListExportErrorsResponseContent,
     errors: [
       mgnErrorUninitializedAccountException,
       mgnErrorValidationException,
@@ -1291,12 +1377,12 @@ const listExportsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListExportsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "filters"]),
+      payload: ListExportsRequest.mapFields(
+        pick(["maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_ListExportsRequest,
-    output: Schemas_ListExportsResponseContent,
+    input: ListExportsRequest,
+    output: ListExportsResponseContent,
     errors: [mgnErrorUninitializedAccountException],
   }) as const;
 
@@ -1313,12 +1399,12 @@ const listImportErrorsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListImportErrorsRequest.mapFields(
-        FxStruct_pick(["importID", "maxResults", "nextToken"]),
+      payload: ListImportErrorsRequest.mapFields(
+        pick(["importID", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListImportErrorsRequest,
-    output: Schemas_ListImportErrorsResponseContent,
+    input: ListImportErrorsRequest,
+    output: ListImportErrorsResponseContent,
     errors: [
       mgnErrorUninitializedAccountException,
       mgnErrorValidationException,
@@ -1338,12 +1424,12 @@ const listImportFileEnrichmentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListImportFileEnrichmentsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "filters"]),
+      payload: ListImportFileEnrichmentsRequest.mapFields(
+        pick(["maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_ListImportFileEnrichmentsRequest,
-    output: Schemas_ListImportFileEnrichmentsResponseContent,
+    input: ListImportFileEnrichmentsRequest,
+    output: ListImportFileEnrichmentsResponseContent,
     errors: [mgnErrorValidationException],
   }) as const;
 
@@ -1360,12 +1446,12 @@ const listImportsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListImportsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "filters"]),
+      payload: ListImportsRequest.mapFields(
+        pick(["maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_ListImportsRequest,
-    output: Schemas_ListImportsResponseContent,
+    input: ListImportsRequest,
+    output: ListImportsResponseContent,
     errors: [
       mgnErrorUninitializedAccountException,
       mgnErrorValidationException,
@@ -1385,12 +1471,12 @@ const listManagedAccountsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListManagedAccountsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      payload: ListManagedAccountsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListManagedAccountsRequest,
-    output: Schemas_ListManagedAccountsResponseContent,
+    input: ListManagedAccountsRequest,
+    output: ListManagedAccountsResponseContent,
     errors: [
       mgnErrorUninitializedAccountException,
       mgnErrorValidationException,
@@ -1410,8 +1496,8 @@ const listNetworkMigrationAnalysesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListNetworkMigrationAnalysesRequest.mapFields(
-        FxStruct_pick([
+      payload: ListNetworkMigrationAnalysesRequest.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "filters",
@@ -1420,8 +1506,8 @@ const listNetworkMigrationAnalysesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListNetworkMigrationAnalysesRequest,
-    output: Schemas_ListNetworkMigrationAnalysesResponseContent,
+    input: ListNetworkMigrationAnalysesRequest,
+    output: ListNetworkMigrationAnalysesResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
@@ -1443,8 +1529,8 @@ const listNetworkMigrationAnalysisResultsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListNetworkMigrationAnalysisResultsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListNetworkMigrationAnalysisResultsRequest.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "filters",
@@ -1453,8 +1539,8 @@ const listNetworkMigrationAnalysisResultsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListNetworkMigrationAnalysisResultsRequest,
-    output: Schemas_ListNetworkMigrationAnalysisResultsResponseContent,
+    input: ListNetworkMigrationAnalysisResultsRequest,
+    output: ListNetworkMigrationAnalysisResultsResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
@@ -1476,19 +1562,18 @@ const listNetworkMigrationCodeGenerationSegmentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload:
-        Schemas_ListNetworkMigrationCodeGenerationSegmentsRequest.mapFields(
-          FxStruct_pick([
-            "maxResults",
-            "nextToken",
-            "filters",
-            "networkMigrationExecutionID",
-            "networkMigrationDefinitionID",
-          ]),
-        ),
+      payload: ListNetworkMigrationCodeGenerationSegmentsRequest.mapFields(
+        pick([
+          "maxResults",
+          "nextToken",
+          "filters",
+          "networkMigrationExecutionID",
+          "networkMigrationDefinitionID",
+        ]),
+      ),
     },
-    input: Schemas_ListNetworkMigrationCodeGenerationSegmentsRequest,
-    output: Schemas_ListNetworkMigrationCodeGenerationSegmentsResponseContent,
+    input: ListNetworkMigrationCodeGenerationSegmentsRequest,
+    output: ListNetworkMigrationCodeGenerationSegmentsResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
@@ -1510,8 +1595,8 @@ const listNetworkMigrationCodeGenerationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListNetworkMigrationCodeGenerationsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListNetworkMigrationCodeGenerationsRequest.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "filters",
@@ -1520,8 +1605,8 @@ const listNetworkMigrationCodeGenerationsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListNetworkMigrationCodeGenerationsRequest,
-    output: Schemas_ListNetworkMigrationCodeGenerationsResponseContent,
+    input: ListNetworkMigrationCodeGenerationsRequest,
+    output: ListNetworkMigrationCodeGenerationsResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
@@ -1543,12 +1628,12 @@ const listNetworkMigrationDefinitionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListNetworkMigrationDefinitionsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "filters"]),
+      payload: ListNetworkMigrationDefinitionsRequest.mapFields(
+        pick(["nextToken", "maxResults", "filters"]),
       ),
     },
-    input: Schemas_ListNetworkMigrationDefinitionsRequest,
-    output: Schemas_ListNetworkMigrationDefinitionsResponseContent,
+    input: ListNetworkMigrationDefinitionsRequest,
+    output: ListNetworkMigrationDefinitionsResponseContent,
     errors: [mgnErrorAccessDeniedException],
   }) as const;
 
@@ -1565,8 +1650,8 @@ const listNetworkMigrationDeployedStacksOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListNetworkMigrationDeployedStacksRequest.mapFields(
-        FxStruct_pick([
+      payload: ListNetworkMigrationDeployedStacksRequest.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "networkMigrationExecutionID",
@@ -1574,8 +1659,8 @@ const listNetworkMigrationDeployedStacksOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListNetworkMigrationDeployedStacksRequest,
-    output: Schemas_ListNetworkMigrationDeployedStacksResponseContent,
+    input: ListNetworkMigrationDeployedStacksRequest,
+    output: ListNetworkMigrationDeployedStacksResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
@@ -1597,8 +1682,8 @@ const listNetworkMigrationDeploymentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListNetworkMigrationDeploymentsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListNetworkMigrationDeploymentsRequest.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "filters",
@@ -1607,8 +1692,8 @@ const listNetworkMigrationDeploymentsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListNetworkMigrationDeploymentsRequest,
-    output: Schemas_ListNetworkMigrationDeploymentsResponseContent,
+    input: ListNetworkMigrationDeploymentsRequest,
+    output: ListNetworkMigrationDeploymentsResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
@@ -1630,8 +1715,8 @@ const listNetworkMigrationExecutionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListNetworkMigrationExecutionsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListNetworkMigrationExecutionsRequest.mapFields(
+        pick([
           "nextToken",
           "maxResults",
           "filters",
@@ -1639,9 +1724,45 @@ const listNetworkMigrationExecutionsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListNetworkMigrationExecutionsRequest,
-    output: Schemas_ListNetworkMigrationExecutionsResponseContent,
+    input: ListNetworkMigrationExecutionsRequest,
+    output: ListNetworkMigrationExecutionsResponseContent,
     errors: [mgnErrorAccessDeniedException, mgnErrorResourceNotFoundException],
+  }) as const;
+
+const listNetworkMigrationInsightsOperation = () =>
+  ({
+    name: "ListNetworkMigrationInsights",
+    method: "POST",
+    path: "/network-migration/ListNetworkMigrationInsights",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: ListNetworkMigrationInsightsRequest.mapFields(
+        pick([
+          "constructID",
+          "maxResults",
+          "nextToken",
+          "segmentID",
+          "producerID",
+          "filters",
+          "networkMigrationExecutionID",
+          "networkMigrationDefinitionID",
+        ]),
+      ),
+    },
+    input: ListNetworkMigrationInsightsRequest,
+    output: ListNetworkMigrationInsightsResponseContent,
+    errors: [
+      mgnErrorAccessDeniedException,
+      mgnErrorResourceNotFoundException,
+      mgnErrorThrottlingException,
+      mgnErrorValidationException,
+    ],
   }) as const;
 
 const listNetworkMigrationMapperSegmentConstructsOperation = () =>
@@ -1657,20 +1778,21 @@ const listNetworkMigrationMapperSegmentConstructsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload:
-        Schemas_ListNetworkMigrationMapperSegmentConstructsRequest.mapFields(
-          FxStruct_pick([
-            "maxResults",
-            "nextToken",
-            "segmentID",
-            "filters",
-            "networkMigrationExecutionID",
-            "networkMigrationDefinitionID",
-          ]),
-        ),
+      payload: ListNetworkMigrationMapperSegmentConstructsRequest.mapFields(
+        pick([
+          "includeConfiguration",
+          "includeEnrichedProperties",
+          "maxResults",
+          "nextToken",
+          "segmentID",
+          "filters",
+          "networkMigrationExecutionID",
+          "networkMigrationDefinitionID",
+        ]),
+      ),
     },
-    input: Schemas_ListNetworkMigrationMapperSegmentConstructsRequest,
-    output: Schemas_ListNetworkMigrationMapperSegmentConstructsResponseContent,
+    input: ListNetworkMigrationMapperSegmentConstructsRequest,
+    output: ListNetworkMigrationMapperSegmentConstructsResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
@@ -1692,8 +1814,8 @@ const listNetworkMigrationMapperSegmentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListNetworkMigrationMapperSegmentsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListNetworkMigrationMapperSegmentsRequest.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "filters",
@@ -1702,8 +1824,8 @@ const listNetworkMigrationMapperSegmentsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListNetworkMigrationMapperSegmentsRequest,
-    output: Schemas_ListNetworkMigrationMapperSegmentsResponseContent,
+    input: ListNetworkMigrationMapperSegmentsRequest,
+    output: ListNetworkMigrationMapperSegmentsResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
@@ -1725,8 +1847,8 @@ const listNetworkMigrationMappingUpdatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListNetworkMigrationMappingUpdatesRequest.mapFields(
-        FxStruct_pick([
+      payload: ListNetworkMigrationMappingUpdatesRequest.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "filters",
@@ -1735,8 +1857,8 @@ const listNetworkMigrationMappingUpdatesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListNetworkMigrationMappingUpdatesRequest,
-    output: Schemas_ListNetworkMigrationMappingUpdatesResponseContent,
+    input: ListNetworkMigrationMappingUpdatesRequest,
+    output: ListNetworkMigrationMappingUpdatesResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
@@ -1758,8 +1880,8 @@ const listNetworkMigrationMappingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListNetworkMigrationMappingsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListNetworkMigrationMappingsRequest.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "filters",
@@ -1768,12 +1890,120 @@ const listNetworkMigrationMappingsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListNetworkMigrationMappingsRequest,
-    output: Schemas_ListNetworkMigrationMappingsResponseContent,
+    input: ListNetworkMigrationMappingsRequest,
+    output: ListNetworkMigrationMappingsResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
       mgnErrorThrottlingException,
+      mgnErrorValidationException,
+    ],
+  }) as const;
+
+const listRemoteSourceActionInvocationResultsOperation = () =>
+  ({
+    name: "ListRemoteSourceActionInvocationResults",
+    method: "POST",
+    path: "/ListRemoteSourceActionInvocationResults",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: ListRemoteSourceActionInvocationResultsRequest.mapFields(
+        pick(["accountID", "sourceServerID", "maxResults", "nextToken"]),
+      ),
+    },
+    input: ListRemoteSourceActionInvocationResultsRequest,
+    output: ListRemoteSourceActionInvocationResultsResponseContent,
+    errors: [
+      mgnErrorResourceNotFoundException,
+      mgnErrorUninitializedAccountException,
+      mgnErrorValidationException,
+    ],
+  }) as const;
+
+const listRemoteSourceActionInvocationsOperation = () =>
+  ({
+    name: "ListRemoteSourceActionInvocations",
+    method: "POST",
+    path: "/ListRemoteSourceActionInvocations",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: ListRemoteSourceActionInvocationsRequest.mapFields(
+        pick([
+          "accountID",
+          "maxResults",
+          "nextToken",
+          "filters",
+          "remoteSourceActionJobID",
+        ]),
+      ),
+    },
+    input: ListRemoteSourceActionInvocationsRequest,
+    output: ListRemoteSourceActionInvocationsResponseContent,
+    errors: [
+      mgnErrorResourceNotFoundException,
+      mgnErrorUninitializedAccountException,
+      mgnErrorValidationException,
+    ],
+  }) as const;
+
+const listRemoteSourceActionJobsOperation = () =>
+  ({
+    name: "ListRemoteSourceActionJobs",
+    method: "POST",
+    path: "/ListRemoteSourceActionJobs",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: ListRemoteSourceActionJobsRequest.mapFields(
+        pick(["accountID", "maxResults", "nextToken", "filters"]),
+      ),
+    },
+    input: ListRemoteSourceActionJobsRequest,
+    output: ListRemoteSourceActionJobsResponseContent,
+    errors: [
+      mgnErrorUninitializedAccountException,
+      mgnErrorValidationException,
+    ],
+  }) as const;
+
+const listRemoteSourceActionsOperation = () =>
+  ({
+    name: "ListRemoteSourceActions",
+    method: "POST",
+    path: "/ListRemoteSourceActions",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: ListRemoteSourceActionsRequest.mapFields(
+        pick(["accountID", "maxResults", "nextToken", "filters"]),
+      ),
+    },
+    input: ListRemoteSourceActionsRequest,
+    output: ListRemoteSourceActionsResponseContent,
+    errors: [
+      mgnErrorUninitializedAccountException,
       mgnErrorValidationException,
     ],
   }) as const;
@@ -1791,8 +2021,8 @@ const listSourceServerActionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListSourceServerActionsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListSourceServerActionsRequest.mapFields(
+        pick([
           "accountID",
           "sourceServerID",
           "maxResults",
@@ -1801,8 +2031,8 @@ const listSourceServerActionsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListSourceServerActionsRequest,
-    output: Schemas_ListSourceServerActionsResponseContent,
+    input: ListSourceServerActionsRequest,
+    output: ListSourceServerActionsResponseContent,
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorUninitializedAccountException,
@@ -1818,12 +2048,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorInternalServerException,
@@ -1846,8 +2074,8 @@ const listTemplateActionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListTemplateActionsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListTemplateActionsRequest.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "filters",
@@ -1855,8 +2083,8 @@ const listTemplateActionsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListTemplateActionsRequest,
-    output: Schemas_ListTemplateActionsResponseContent,
+    input: ListTemplateActionsRequest,
+    output: ListTemplateActionsResponseContent,
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorUninitializedAccountException,
@@ -1876,12 +2104,12 @@ const listWavesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListWavesRequest.mapFields(
-        FxStruct_pick(["accountID", "maxResults", "nextToken", "filters"]),
+      payload: ListWavesRequest.mapFields(
+        pick(["accountID", "maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_ListWavesRequest,
-    output: Schemas_ListWavesResponseContent,
+    input: ListWavesRequest,
+    output: ListWavesResponseContent,
     errors: [mgnErrorUninitializedAccountException],
   }) as const;
 
@@ -1894,12 +2122,12 @@ const markAsArchivedOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_MarkAsArchivedRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerID"]),
+      payload: MarkAsArchivedRequest.mapFields(
+        pick(["accountID", "sourceServerID"]),
       ),
     },
-    input: Schemas_MarkAsArchivedRequest,
-    output: Schemas_MarkAsArchivedResponseContent,
+    input: MarkAsArchivedRequest,
+    output: MarkAsArchivedResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -1916,12 +2144,12 @@ const pauseReplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PauseReplicationRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerID"]),
+      payload: PauseReplicationRequest.mapFields(
+        pick(["accountID", "sourceServerID"]),
       ),
     },
-    input: Schemas_PauseReplicationRequest,
-    output: Schemas_PauseReplicationResponseContent,
+    input: PauseReplicationRequest,
+    output: PauseReplicationResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -1940,8 +2168,8 @@ const putSourceServerActionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutSourceServerActionRequest.mapFields(
-        FxStruct_pick([
+      payload: PutSourceServerActionRequest.mapFields(
+        pick([
           "documentIdentifier",
           "externalParameters",
           "active",
@@ -1959,8 +2187,8 @@ const putSourceServerActionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_PutSourceServerActionRequest,
-    output: Schemas_PutSourceServerActionResponseContent,
+    input: PutSourceServerActionRequest,
+    output: PutSourceServerActionResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -1978,8 +2206,8 @@ const putTemplateActionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutTemplateActionRequest.mapFields(
-        FxStruct_pick([
+      payload: PutTemplateActionRequest.mapFields(
+        pick([
           "documentIdentifier",
           "externalParameters",
           "active",
@@ -1997,8 +2225,8 @@ const putTemplateActionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_PutTemplateActionRequest,
-    output: Schemas_PutTemplateActionResponseContent,
+    input: PutTemplateActionRequest,
+    output: PutTemplateActionResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -2016,12 +2244,12 @@ const removeSourceServerActionOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_RemoveSourceServerActionRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerID", "actionID"]),
+      payload: RemoveSourceServerActionRequest.mapFields(
+        pick(["accountID", "sourceServerID", "actionID"]),
       ),
     },
-    input: Schemas_RemoveSourceServerActionRequest,
-    output: HttpApiSchema_Empty(204),
+    input: RemoveSourceServerActionRequest,
+    output: Empty(204),
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorUninitializedAccountException,
@@ -2038,12 +2266,12 @@ const removeTemplateActionOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_RemoveTemplateActionRequest.mapFields(
-        FxStruct_pick(["actionID", "launchConfigurationTemplateID"]),
+      payload: RemoveTemplateActionRequest.mapFields(
+        pick(["actionID", "launchConfigurationTemplateID"]),
       ),
     },
-    input: Schemas_RemoveTemplateActionRequest,
-    output: HttpApiSchema_Empty(204),
+    input: RemoveTemplateActionRequest,
+    output: Empty(204),
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorUninitializedAccountException,
@@ -2060,12 +2288,12 @@ const resumeReplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ResumeReplicationRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerID"]),
+      payload: ResumeReplicationRequest.mapFields(
+        pick(["accountID", "sourceServerID"]),
       ),
     },
-    input: Schemas_ResumeReplicationRequest,
-    output: Schemas_ResumeReplicationResponseContent,
+    input: ResumeReplicationRequest,
+    output: ResumeReplicationResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -2084,12 +2312,12 @@ const retryDataReplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_RetryDataReplicationRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerID"]),
+      payload: RetryDataReplicationRequest.mapFields(
+        pick(["accountID", "sourceServerID"]),
       ),
     },
-    input: Schemas_RetryDataReplicationRequest,
-    output: Schemas_RetryDataReplicationResponseContent,
+    input: RetryDataReplicationRequest,
+    output: RetryDataReplicationResponseContent,
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorUninitializedAccountException,
@@ -2106,12 +2334,12 @@ const startCutoverOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_StartCutoverRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerIDs", "tags"]),
+      payload: StartCutoverRequest.mapFields(
+        pick(["accountID", "sourceServerIDs", "tags"]),
       ),
     },
-    input: Schemas_StartCutoverRequest,
-    output: Schemas_StartCutoverResponseContent,
+    input: StartCutoverRequest,
+    output: StartCutoverResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorUninitializedAccountException,
@@ -2128,12 +2356,12 @@ const startExportOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_StartExportRequest.mapFields(
-        FxStruct_pick(["s3Key", "s3BucketOwner", "s3Bucket", "tags"]),
+      payload: StartExportRequest.mapFields(
+        pick(["s3Key", "s3BucketOwner", "s3Bucket", "tags"]),
       ),
     },
-    input: Schemas_StartExportRequest,
-    output: Schemas_StartExportResponseContent,
+    input: StartExportRequest,
+    output: StartExportResponseContent,
     errors: [
       mgnErrorServiceQuotaExceededException,
       mgnErrorUninitializedAccountException,
@@ -2151,12 +2379,12 @@ const startImportOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_StartImportRequest.mapFields(
-        FxStruct_pick(["clientToken", "s3BucketSource", "tags"]),
+      payload: StartImportRequest.mapFields(
+        pick(["clientToken", "s3BucketSource", "tags"]),
       ),
     },
-    input: Schemas_StartImportRequest,
-    output: Schemas_StartImportResponseContent,
+    input: StartImportRequest,
+    output: StartImportResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -2176,8 +2404,8 @@ const startImportFileEnrichmentOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_StartImportFileEnrichmentRequest.mapFields(
-        FxStruct_pick([
+      payload: StartImportFileEnrichmentRequest.mapFields(
+        pick([
           "clientToken",
           "s3BucketTarget",
           "s3BucketSource",
@@ -2185,8 +2413,8 @@ const startImportFileEnrichmentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartImportFileEnrichmentRequest,
-    output: Schemas_StartImportFileEnrichmentResponseContent,
+    input: StartImportFileEnrichmentRequest,
+    output: StartImportFileEnrichmentResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorConflictException,
@@ -2205,15 +2433,12 @@ const startNetworkMigrationAnalysisOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_StartNetworkMigrationAnalysisRequest.mapFields(
-        FxStruct_pick([
-          "networkMigrationExecutionID",
-          "networkMigrationDefinitionID",
-        ]),
+      payload: StartNetworkMigrationAnalysisRequest.mapFields(
+        pick(["networkMigrationExecutionID", "networkMigrationDefinitionID"]),
       ),
     },
-    input: Schemas_StartNetworkMigrationAnalysisRequest,
-    output: Schemas_StartNetworkMigrationAnalysisResponseContent,
+    input: StartNetworkMigrationAnalysisRequest,
+    output: StartNetworkMigrationAnalysisResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorConflictException,
@@ -2233,16 +2458,16 @@ const startNetworkMigrationCodeGenerationOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_StartNetworkMigrationCodeGenerationRequest.mapFields(
-        FxStruct_pick([
+      payload: StartNetworkMigrationCodeGenerationRequest.mapFields(
+        pick([
           "codeGenerationOutputFormatTypes",
           "networkMigrationExecutionID",
           "networkMigrationDefinitionID",
         ]),
       ),
     },
-    input: Schemas_StartNetworkMigrationCodeGenerationRequest,
-    output: Schemas_StartNetworkMigrationCodeGenerationResponseContent,
+    input: StartNetworkMigrationCodeGenerationRequest,
+    output: StartNetworkMigrationCodeGenerationResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorConflictException,
@@ -2262,15 +2487,12 @@ const startNetworkMigrationDeploymentOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_StartNetworkMigrationDeploymentRequest.mapFields(
-        FxStruct_pick([
-          "networkMigrationExecutionID",
-          "networkMigrationDefinitionID",
-        ]),
+      payload: StartNetworkMigrationDeploymentRequest.mapFields(
+        pick(["networkMigrationExecutionID", "networkMigrationDefinitionID"]),
       ),
     },
-    input: Schemas_StartNetworkMigrationDeploymentRequest,
-    output: Schemas_StartNetworkMigrationDeploymentResponseContent,
+    input: StartNetworkMigrationDeploymentRequest,
+    output: StartNetworkMigrationDeploymentResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorConflictException,
@@ -2290,16 +2512,16 @@ const startNetworkMigrationMappingOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_StartNetworkMigrationMappingRequest.mapFields(
-        FxStruct_pick([
+      payload: StartNetworkMigrationMappingRequest.mapFields(
+        pick([
           "securityGroupMappingStrategy",
           "networkMigrationExecutionID",
           "networkMigrationDefinitionID",
         ]),
       ),
     },
-    input: Schemas_StartNetworkMigrationMappingRequest,
-    output: Schemas_StartNetworkMigrationMappingResponseContent,
+    input: StartNetworkMigrationMappingRequest,
+    output: StartNetworkMigrationMappingResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorConflictException,
@@ -2319,8 +2541,8 @@ const startNetworkMigrationMappingUpdateOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_StartNetworkMigrationMappingUpdateRequest.mapFields(
-        FxStruct_pick([
+      payload: StartNetworkMigrationMappingUpdateRequest.mapFields(
+        pick([
           "constructs",
           "networkMigrationExecutionID",
           "networkMigrationDefinitionID",
@@ -2328,14 +2550,46 @@ const startNetworkMigrationMappingUpdateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartNetworkMigrationMappingUpdateRequest,
-    output: Schemas_StartNetworkMigrationMappingUpdateResponseContent,
+    input: StartNetworkMigrationMappingUpdateRequest,
+    output: StartNetworkMigrationMappingUpdateResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
       mgnErrorServiceQuotaExceededException,
       mgnErrorThrottlingException,
+      mgnErrorValidationException,
+    ],
+  }) as const;
+
+const startRemoteSourceActionJobOperation = () =>
+  ({
+    name: "StartRemoteSourceActionJob",
+    method: "POST",
+    path: "/StartRemoteSourceActionJob",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      payload: StartRemoteSourceActionJobRequest.mapFields(
+        pick([
+          "accountID",
+          "remoteSourceActionArns",
+          "connectorArn",
+          "sourceServerArns",
+          "clientToken",
+          "tags",
+        ]),
+      ),
+    },
+    input: StartRemoteSourceActionJobRequest,
+    output: StartRemoteSourceActionJobResponseContent,
+    errors: [
+      mgnErrorConflictException,
+      mgnErrorResourceNotFoundException,
+      mgnErrorServiceQuotaExceededException,
+      mgnErrorUninitializedAccountException,
       mgnErrorValidationException,
     ],
   }) as const;
@@ -2349,12 +2603,12 @@ const startReplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartReplicationRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerID"]),
+      payload: StartReplicationRequest.mapFields(
+        pick(["accountID", "sourceServerID"]),
       ),
     },
-    input: Schemas_StartReplicationRequest,
-    output: Schemas_StartReplicationResponseContent,
+    input: StartReplicationRequest,
+    output: StartReplicationResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -2373,12 +2627,12 @@ const startTestOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_StartTestRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerIDs", "tags"]),
+      payload: StartTestRequest.mapFields(
+        pick(["accountID", "sourceServerIDs", "tags"]),
       ),
     },
-    input: Schemas_StartTestRequest,
-    output: Schemas_StartTestResponseContent,
+    input: StartTestRequest,
+    output: StartTestResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorUninitializedAccountException,
@@ -2395,12 +2649,12 @@ const stopReplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StopReplicationRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerID"]),
+      payload: StopReplicationRequest.mapFields(
+        pick(["accountID", "sourceServerID"]),
       ),
     },
-    input: Schemas_StopReplicationRequest,
-    output: Schemas_StopReplicationResponseContent,
+    input: StopReplicationRequest,
+    output: StopReplicationResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -2419,13 +2673,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorInternalServerException,
@@ -2444,12 +2696,12 @@ const terminateTargetInstancesOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_TerminateTargetInstancesRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerIDs", "tags"]),
+      payload: TerminateTargetInstancesRequest.mapFields(
+        pick(["accountID", "sourceServerIDs", "tags"]),
       ),
     },
-    input: Schemas_TerminateTargetInstancesRequest,
-    output: Schemas_TerminateTargetInstancesResponseContent,
+    input: TerminateTargetInstancesRequest,
+    output: TerminateTargetInstancesResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorUninitializedAccountException,
@@ -2466,12 +2718,12 @@ const unarchiveApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UnarchiveApplicationRequest.mapFields(
-        FxStruct_pick(["accountID", "applicationID"]),
+      payload: UnarchiveApplicationRequest.mapFields(
+        pick(["accountID", "applicationID"]),
       ),
     },
-    input: Schemas_UnarchiveApplicationRequest,
-    output: Schemas_UnarchiveApplicationResponseContent,
+    input: UnarchiveApplicationRequest,
+    output: UnarchiveApplicationResponseContent,
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorServiceQuotaExceededException,
@@ -2488,12 +2740,10 @@ const unarchiveWaveOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UnarchiveWaveRequest.mapFields(
-        FxStruct_pick(["accountID", "waveID"]),
-      ),
+      payload: UnarchiveWaveRequest.mapFields(pick(["accountID", "waveID"])),
     },
-    input: Schemas_UnarchiveWaveRequest,
-    output: Schemas_UnarchiveWaveResponseContent,
+    input: UnarchiveWaveRequest,
+    output: UnarchiveWaveResponseContent,
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorServiceQuotaExceededException,
@@ -2510,13 +2760,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorInternalServerException,
@@ -2535,12 +2783,12 @@ const updateApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateApplicationRequest.mapFields(
-        FxStruct_pick(["accountID", "name", "description", "applicationID"]),
+      payload: UpdateApplicationRequest.mapFields(
+        pick(["accountID", "name", "description", "applicationID"]),
       ),
     },
-    input: Schemas_UpdateApplicationRequest,
-    output: Schemas_UpdateApplicationResponseContent,
+    input: UpdateApplicationRequest,
+    output: UpdateApplicationResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -2557,12 +2805,12 @@ const updateConnectorOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateConnectorRequest.mapFields(
-        FxStruct_pick(["connectorID", "name", "ssmCommandConfig"]),
+      payload: UpdateConnectorRequest.mapFields(
+        pick(["connectorID", "name", "ssmCommandConfig"]),
       ),
     },
-    input: Schemas_UpdateConnectorRequest,
-    output: Schemas_UpdateConnectorResponseContent,
+    input: UpdateConnectorRequest,
+    output: UpdateConnectorResponseContent,
     errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorUninitializedAccountException,
@@ -2579,27 +2827,56 @@ const updateLaunchConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateLaunchConfigurationRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateLaunchConfigurationRequest.mapFields(
+        pick([
+          "copyPrivateIp",
+          "mapAutoTaggingKey",
+          "launchDisposition",
+          "bootMode",
           "accountID",
           "enableMapAutoTagging",
-          "copyPrivateIp",
           "sourceServerID",
           "name",
           "targetInstanceTypeRightSizingMethod",
           "copyTags",
           "mapAutoTaggingMpeID",
-          "launchDisposition",
-          "bootMode",
           "licensing",
           "postLaunchActions",
         ]),
       ),
     },
-    input: Schemas_UpdateLaunchConfigurationRequest,
-    output: Schemas_UpdateLaunchConfigurationResponseContent,
+    input: UpdateLaunchConfigurationRequest,
+    output: UpdateLaunchConfigurationResponseContent,
     errors: [
       mgnErrorConflictException,
+      mgnErrorResourceNotFoundException,
+      mgnErrorUninitializedAccountException,
+      mgnErrorValidationException,
+    ],
+  }) as const;
+
+const updateLaunchConfigurationDefaultsOperation = () =>
+  ({
+    name: "UpdateLaunchConfigurationDefaults",
+    method: "POST",
+    path: "/UpdateLaunchConfigurationDefaults",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: UpdateLaunchConfigurationDefaultsRequest.mapFields(
+        pick([
+          "accountID",
+          "sourceServerID",
+          "largeVolumeConfiguration",
+          "smallVolumeMaxSize",
+          "smallVolumeConfiguration",
+        ]),
+      ),
+    },
+    input: UpdateLaunchConfigurationDefaultsRequest,
+    output: UpdateLaunchConfigurationDefaultsResponseContent,
+    errors: [
       mgnErrorResourceNotFoundException,
       mgnErrorUninitializedAccountException,
       mgnErrorValidationException,
@@ -2615,10 +2892,11 @@ const updateLaunchConfigurationTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateLaunchConfigurationTemplateRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateLaunchConfigurationTemplateRequest.mapFields(
+        pick([
           "copyPrivateIp",
           "parametersEncryptionKey",
+          "mapAutoTaggingKey",
           "launchConfigurationTemplateID",
           "launchDisposition",
           "bootMode",
@@ -2636,8 +2914,8 @@ const updateLaunchConfigurationTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateLaunchConfigurationTemplateRequest,
-    output: Schemas_UpdateLaunchConfigurationTemplateResponseContent,
+    input: UpdateLaunchConfigurationTemplateRequest,
+    output: UpdateLaunchConfigurationTemplateResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
@@ -2655,8 +2933,8 @@ const updateNetworkMigrationDefinitionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateNetworkMigrationDefinitionRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateNetworkMigrationDefinitionRequest.mapFields(
+        pick([
           "targetS3Configuration",
           "cidrMappings",
           "scopeTags",
@@ -2666,12 +2944,13 @@ const updateNetworkMigrationDefinitionOperation = () =>
           "targetNetwork",
           "vpcProvisioningStrategy",
           "targetDeployment",
+          "definitionType",
           "networkMigrationDefinitionID",
         ]),
       ),
     },
-    input: Schemas_UpdateNetworkMigrationDefinitionRequest,
-    output: Schemas_UpdateNetworkMigrationDefinitionResponseContent,
+    input: UpdateNetworkMigrationDefinitionRequest,
+    output: UpdateNetworkMigrationDefinitionResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
@@ -2688,8 +2967,8 @@ const updateNetworkMigrationMapperSegmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateNetworkMigrationMapperSegmentRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateNetworkMigrationMapperSegmentRequest.mapFields(
+        pick([
           "scopeTags",
           "segmentID",
           "networkMigrationExecutionID",
@@ -2697,11 +2976,42 @@ const updateNetworkMigrationMapperSegmentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateNetworkMigrationMapperSegmentRequest,
-    output: Schemas_UpdateNetworkMigrationMapperSegmentResponseContent,
+    input: UpdateNetworkMigrationMapperSegmentRequest,
+    output: UpdateNetworkMigrationMapperSegmentResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
+      mgnErrorValidationException,
+    ],
+  }) as const;
+
+const updateRemoteSourceActionOperation = () =>
+  ({
+    name: "UpdateRemoteSourceAction",
+    method: "POST",
+    path: "/UpdateRemoteSourceAction",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: UpdateRemoteSourceActionRequest.mapFields(
+        pick([
+          "remoteSourceActionID",
+          "accountID",
+          "ssmParameterName",
+          "name",
+          "description",
+          "timeoutSeconds",
+          "operatingSystem",
+        ]),
+      ),
+    },
+    input: UpdateRemoteSourceActionRequest,
+    output: UpdateRemoteSourceActionResponseContent,
+    errors: [
+      mgnErrorConflictException,
+      mgnErrorResourceNotFoundException,
+      mgnErrorUninitializedAccountException,
       mgnErrorValidationException,
     ],
   }) as const;
@@ -2715,8 +3025,9 @@ const updateReplicationConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateReplicationConfigurationRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateReplicationConfigurationRequest.mapFields(
+        pick([
+          "outpostSnapshotLocation",
           "ebsEncryption",
           "stagingAreaSubnetId",
           "useDedicatedReplicationServer",
@@ -2740,8 +3051,8 @@ const updateReplicationConfigurationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateReplicationConfigurationRequest,
-    output: Schemas_UpdateReplicationConfigurationResponseContent,
+    input: UpdateReplicationConfigurationRequest,
+    output: UpdateReplicationConfigurationResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorConflictException,
@@ -2760,8 +3071,9 @@ const updateReplicationConfigurationTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateReplicationConfigurationTemplateRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateReplicationConfigurationTemplateRequest.mapFields(
+        pick([
+          "outpostSnapshotLocation",
           "ebsEncryption",
           "stagingAreaSubnetId",
           "useDedicatedReplicationServer",
@@ -2783,8 +3095,8 @@ const updateReplicationConfigurationTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateReplicationConfigurationTemplateRequest,
-    output: Schemas_UpdateReplicationConfigurationTemplateResponseContent,
+    input: UpdateReplicationConfigurationTemplateRequest,
+    output: UpdateReplicationConfigurationTemplateResponseContent,
     errors: [
       mgnErrorAccessDeniedException,
       mgnErrorResourceNotFoundException,
@@ -2802,8 +3114,8 @@ const updateSourceServerOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateSourceServerRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateSourceServerRequest.mapFields(
+        pick([
           "accountID",
           "sourceServerID",
           "connectorAction",
@@ -2813,8 +3125,8 @@ const updateSourceServerOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateSourceServerRequest,
-    output: Schemas_UpdateSourceServerResponseContent,
+    input: UpdateSourceServerRequest,
+    output: UpdateSourceServerResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -2831,12 +3143,12 @@ const updateSourceServerReplicationTypeOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateSourceServerReplicationTypeRequest.mapFields(
-        FxStruct_pick(["accountID", "sourceServerID", "replicationType"]),
+      payload: UpdateSourceServerReplicationTypeRequest.mapFields(
+        pick(["accountID", "sourceServerID", "replicationType"]),
       ),
     },
-    input: Schemas_UpdateSourceServerReplicationTypeRequest,
-    output: Schemas_UpdateSourceServerReplicationTypeResponseContent,
+    input: UpdateSourceServerReplicationTypeRequest,
+    output: UpdateSourceServerReplicationTypeResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -2854,12 +3166,12 @@ const updateWaveOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateWaveRequest.mapFields(
-        FxStruct_pick(["accountID", "name", "description", "waveID"]),
+      payload: UpdateWaveRequest.mapFields(
+        pick(["accountID", "name", "description", "waveID"]),
       ),
     },
-    input: Schemas_UpdateWaveRequest,
-    output: Schemas_UpdateWaveResponseContent,
+    input: UpdateWaveRequest,
+    output: UpdateWaveResponseContent,
     errors: [
       mgnErrorConflictException,
       mgnErrorResourceNotFoundException,
@@ -2869,61 +3181,67 @@ const updateWaveOperation = () =>
 
 /** Archive application. */
 export const makeArchiveApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(archiveApplicationOperation()),
   );
 
 /** Archive wave. */
 export const makeArchiveWave = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(archiveWaveOperation()),
   );
 
 /** Associate applications to wave. Success means AWS accepted the request. */
 export const makeAssociateApplications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(associateApplicationsOperation()),
   );
 
 /** Associate source servers to application. Success means AWS accepted the request. */
 export const makeAssociateSourceServers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(associateSourceServersOperation()),
   );
 
 /** Allows the user to set the SourceServer.LifeCycle.state property for specific Source Server IDs to one of the following: READY_FOR_TEST or READY_FOR_CUTOVER. This command only works if the Source Server is already launchable (dataReplicationInfo.lagDuration is not null.) */
 export const makeChangeServerLifeCycleState = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(changeServerLifeCycleStateOperation()),
   );
 
 /** Create application. */
 export const makeCreateApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(createApplicationOperation()),
   );
 
 /** Create Connector. */
 export const makeCreateConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(createConnectorOperation()),
   );
 
 /** Creates a new Launch Configuration Template. */
 export const makeCreateLaunchConfigurationTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(createLaunchConfigurationTemplateOperation()),
   );
 
 /** Creates a new network migration definition that specifies the source and target network configuration for a migration. */
 export const makeCreateNetworkMigrationDefinition = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(createNetworkMigrationDefinitionOperation()),
+  );
+
+/** Creates a source action, which references a script in AWS Systems Manager Parameter Store that Application Migration Service runs on source environment. */
+export const makeCreateRemoteSourceAction = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(mgnService)(createRemoteSourceActionOperation()),
   );
 
 /** Creates a new ReplicationConfigurationTemplate. */
 export const makeCreateReplicationConfigurationTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       createReplicationConfigurationTemplateOperation(),
     ),
@@ -2931,43 +3249,49 @@ export const makeCreateReplicationConfigurationTemplate = () =>
 
 /** Create wave. */
 export const makeCreateWave = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(createWaveOperation()),
   );
 
 /** Delete application. Success means AWS accepted the request. */
 export const makeDeleteApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(deleteApplicationOperation()),
   );
 
 /** Delete Connector. Success means AWS accepted the request. */
 export const makeDeleteConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(deleteConnectorOperation()),
   );
 
 /** Deletes a single Job by ID. Success means AWS accepted the request. */
 export const makeDeleteJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(deleteJobOperation()),
   );
 
 /** Deletes a single Launch Configuration Template by ID. Success means AWS accepted the request. */
 export const makeDeleteLaunchConfigurationTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(deleteLaunchConfigurationTemplateOperation()),
   );
 
 /** Deletes a network migration definition. This operation removes the migration definition and all associated metadata. Success means AWS accepted the request. */
 export const makeDeleteNetworkMigrationDefinition = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(deleteNetworkMigrationDefinitionOperation()),
+  );
+
+/** Deletes a source action. This operation also deletes the invocation results of the source action. Success means AWS accepted the request. */
+export const makeDeleteRemoteSourceAction = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(mgnService)(deleteRemoteSourceActionOperation()),
   );
 
 /** Deletes a single Replication Configuration Template by ID Success means AWS accepted the request. */
 export const makeDeleteReplicationConfigurationTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       deleteReplicationConfigurationTemplateOperation(),
     ),
@@ -2975,37 +3299,37 @@ export const makeDeleteReplicationConfigurationTemplate = () =>
 
 /** Deletes a single source server by ID. Success means AWS accepted the request. */
 export const makeDeleteSourceServer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(deleteSourceServerOperation()),
   );
 
 /** Deletes a given vCenter client by ID. Success means AWS accepted the request. */
 export const makeDeleteVcenterClient = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(deleteVcenterClientOperation()),
   );
 
 /** Delete wave. Success means AWS accepted the request. */
 export const makeDeleteWave = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(deleteWaveOperation()),
   );
 
 /** Retrieves detailed job log items with paging. This call returns one page. Use describeJobLogItemsPages to read subsequent pages. */
 export const makeDescribeJobLogItems = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(describeJobLogItemsOperation()),
   );
 
 /** Returns a list of Jobs. Use the jobIDs and fromDate and toDate filters to limit which jobs are returned. The response is sorted by creationDateTime - latest date first. Jobs are normally created by the StartTest, StartCutover, and TerminateTargetInstances APIs. Jobs are also created by DiagnosticLaunch and TerminateDiagnosticInstances, which are APIs available only to *Support* and only used in response to relevant support tickets. This call returns one page. Use describeJobsPages to read subsequent pages. */
 export const makeDescribeJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(describeJobsOperation()),
   );
 
 /** Lists all Launch Configuration Templates, filtered by Launch Configuration Template IDs This call returns one page. Use describeLaunchConfigurationTemplatesPages to read subsequent pages. */
 export const makeDescribeLaunchConfigurationTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       describeLaunchConfigurationTemplatesOperation(),
     ),
@@ -3013,7 +3337,7 @@ export const makeDescribeLaunchConfigurationTemplates = () =>
 
 /** Lists all ReplicationConfigurationTemplates, filtered by replication configuration template IDs. This call returns one page. Use describeReplicationConfigurationTemplatesPages to read subsequent pages. */
 export const makeDescribeReplicationConfigurationTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       describeReplicationConfigurationTemplatesOperation(),
     ),
@@ -3021,55 +3345,61 @@ export const makeDescribeReplicationConfigurationTemplates = () =>
 
 /** Retrieves all SourceServers or multiple SourceServers by ID. This call returns one page. Use describeSourceServersPages to read subsequent pages. */
 export const makeDescribeSourceServers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(describeSourceServersOperation()),
   );
 
 /** Returns a list of the installed vCenter clients. This call returns one page. Use describeVcenterClientsPages to read subsequent pages. */
 export const makeDescribeVcenterClients = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(describeVcenterClientsOperation()),
   );
 
 /** Disassociate applications from wave. Success means AWS accepted the request. */
 export const makeDisassociateApplications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(disassociateApplicationsOperation()),
   );
 
 /** Disassociate source servers from application. Success means AWS accepted the request. */
 export const makeDisassociateSourceServers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(disassociateSourceServersOperation()),
   );
 
-/** Disconnects specific Source Servers from Application Migration Service. Data replication is stopped immediately. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. If the agent on the source server has not been prevented from communicating with Application Migration Service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified. */
+/** Disconnects specific Source Servers from Application Migration Service. Data replication is stopped immediately. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. If the agent on the source server has not been prevented from communicating with Application Migration Service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.etaDateTime will be nullified. */
 export const makeDisconnectFromService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(disconnectFromServiceOperation()),
   );
 
-/** Finalizes the cutover immediately for specific Source Servers. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. The AWS Replication Agent will receive a command to uninstall itself (within 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be changed to DISCONNECTED; The SourceServer.lifeCycle.state will be changed to CUTOVER; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified. */
+/** Finalizes the cutover immediately for specific Source Servers. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. The AWS Replication Agent will receive a command to uninstall itself (within 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be changed to DISCONNECTED; The SourceServer.lifeCycle.state will be changed to CUTOVER; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.etaDateTime will be nullified. */
 export const makeFinalizeCutover = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(finalizeCutoverOperation()),
   );
 
 /** Lists all LaunchConfigurations available, filtered by Source Server IDs. */
 export const makeGetLaunchConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(getLaunchConfigurationOperation()),
+  );
+
+/** Gets the launch configuration defaults of a source server: the Amazon Elastic Block Store (Amazon EBS) volume configuration used for the disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template. */
+export const makeGetLaunchConfigurationDefaults = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(mgnService)(getLaunchConfigurationDefaultsOperation()),
   );
 
 /** Retrieves the details of a network migration definition including source and target configurations. */
 export const makeGetNetworkMigrationDefinition = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(getNetworkMigrationDefinitionOperation()),
   );
 
 /** Retrieves detailed information about a specific construct within a mapper segment, including its properties and configuration data. */
 export const makeGetNetworkMigrationMapperSegmentConstruct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       getNetworkMigrationMapperSegmentConstructOperation(),
     ),
@@ -3077,73 +3407,73 @@ export const makeGetNetworkMigrationMapperSegmentConstruct = () =>
 
 /** Lists all ReplicationConfigurations, filtered by Source Server ID. */
 export const makeGetReplicationConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(getReplicationConfigurationOperation()),
   );
 
 /** Initialize Application Migration Service. Success means AWS accepted the request. */
 export const makeInitializeService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(initializeServiceOperation()),
   );
 
 /** Retrieves all applications or multiple applications by ID. This call returns one page. Use listApplicationsPages to read subsequent pages. */
 export const makeListApplications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listApplicationsOperation()),
   );
 
 /** List Connectors. This call returns one page. Use listConnectorsPages to read subsequent pages. */
 export const makeListConnectors = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listConnectorsOperation()),
   );
 
 /** List export errors. This call returns one page. Use listExportErrorsPages to read subsequent pages. */
 export const makeListExportErrors = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listExportErrorsOperation()),
   );
 
 /** List exports. This call returns one page. Use listExportsPages to read subsequent pages. */
 export const makeListExports = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listExportsOperation()),
   );
 
 /** List import errors. This call returns one page. Use listImportErrorsPages to read subsequent pages. */
 export const makeListImportErrors = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listImportErrorsOperation()),
   );
 
 /** Lists import file enrichment jobs with optional filtering by job IDs. This call returns one page. Use listImportFileEnrichmentsPages to read subsequent pages. */
 export const makeListImportFileEnrichments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listImportFileEnrichmentsOperation()),
   );
 
 /** List imports. This call returns one page. Use listImportsPages to read subsequent pages. */
 export const makeListImports = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listImportsOperation()),
   );
 
 /** List Managed Accounts. This call returns one page. Use listManagedAccountsPages to read subsequent pages. */
 export const makeListManagedAccounts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listManagedAccountsOperation()),
   );
 
 /** Lists network migration analysis jobs for a specified execution. Returns information about analysis job status and results. This call returns one page. Use listNetworkMigrationAnalysesPages to read subsequent pages. */
 export const makeListNetworkMigrationAnalyses = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listNetworkMigrationAnalysesOperation()),
   );
 
 /** Lists the results of network migration analyses, showing connectivity and compatibility findings for migrated resources. This call returns one page. Use listNetworkMigrationAnalysisResultsPages to read subsequent pages. */
 export const makeListNetworkMigrationAnalysisResults = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       listNetworkMigrationAnalysisResultsOperation(),
     ),
@@ -3151,7 +3481,7 @@ export const makeListNetworkMigrationAnalysisResults = () =>
 
 /** Lists code generation segments, which represent individual infrastructure components generated as code templates. This call returns one page. Use listNetworkMigrationCodeGenerationSegmentsPages to read subsequent pages. */
 export const makeListNetworkMigrationCodeGenerationSegments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       listNetworkMigrationCodeGenerationSegmentsOperation(),
     ),
@@ -3159,7 +3489,7 @@ export const makeListNetworkMigrationCodeGenerationSegments = () =>
 
 /** Lists network migration code generation jobs, which convert network mappings into infrastructure-as-code templates. This call returns one page. Use listNetworkMigrationCodeGenerationsPages to read subsequent pages. */
 export const makeListNetworkMigrationCodeGenerations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       listNetworkMigrationCodeGenerationsOperation(),
     ),
@@ -3167,13 +3497,13 @@ export const makeListNetworkMigrationCodeGenerations = () =>
 
 /** Lists all network migration definitions in the account, with optional filtering. This call returns one page. Use listNetworkMigrationDefinitionsPages to read subsequent pages. */
 export const makeListNetworkMigrationDefinitions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listNetworkMigrationDefinitionsOperation()),
   );
 
 /** Lists CloudFormation stacks that have been deployed as part of the network migration. This call returns one page. Use listNetworkMigrationDeployedStacksPages to read subsequent pages. */
 export const makeListNetworkMigrationDeployedStacks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       listNetworkMigrationDeployedStacksOperation(),
     ),
@@ -3181,19 +3511,25 @@ export const makeListNetworkMigrationDeployedStacks = () =>
 
 /** Lists network migration deployment jobs and their current status. This call returns one page. Use listNetworkMigrationDeploymentsPages to read subsequent pages. */
 export const makeListNetworkMigrationDeployments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listNetworkMigrationDeploymentsOperation()),
   );
 
 /** Lists network migration execution instances for a given definition, showing the status and progress of each execution. This call returns one page. Use listNetworkMigrationExecutionsPages to read subsequent pages. */
 export const makeListNetworkMigrationExecutions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listNetworkMigrationExecutionsOperation()),
+  );
+
+/** Lists network migration insights for a network migration definition. This call returns one page. Use listNetworkMigrationInsightsPages to read subsequent pages. */
+export const makeListNetworkMigrationInsights = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(mgnService)(listNetworkMigrationInsightsOperation()),
   );
 
 /** Lists constructs within a mapper segment, representing individual infrastructure components like VPCs, subnets, or security groups. This call returns one page. Use listNetworkMigrationMapperSegmentConstructsPages to read subsequent pages. */
 export const makeListNetworkMigrationMapperSegmentConstructs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       listNetworkMigrationMapperSegmentConstructsOperation(),
     ),
@@ -3201,7 +3537,7 @@ export const makeListNetworkMigrationMapperSegmentConstructs = () =>
 
 /** Lists mapper segments, which represent logical groupings of network resources to be migrated together. This call returns one page. Use listNetworkMigrationMapperSegmentsPages to read subsequent pages. */
 export const makeListNetworkMigrationMapperSegments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       listNetworkMigrationMapperSegmentsOperation(),
     ),
@@ -3209,7 +3545,7 @@ export const makeListNetworkMigrationMapperSegments = () =>
 
 /** Lists mapping update jobs, which apply customer modifications to the generated network mappings. This call returns one page. Use listNetworkMigrationMappingUpdatesPages to read subsequent pages. */
 export const makeListNetworkMigrationMappingUpdates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       listNetworkMigrationMappingUpdatesOperation(),
     ),
@@ -3217,115 +3553,141 @@ export const makeListNetworkMigrationMappingUpdates = () =>
 
 /** Lists network migration mapping jobs, which analyze and create relationships between source and target network resources. This call returns one page. Use listNetworkMigrationMappingsPages to read subsequent pages. */
 export const makeListNetworkMigrationMappings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listNetworkMigrationMappingsOperation()),
+  );
+
+/** Lists the latest invocation result of each source action that ran on a source server. This call returns one page. Use listRemoteSourceActionInvocationResultsPages to read subsequent pages. */
+export const makeListRemoteSourceActionInvocationResults = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(mgnService)(
+      listRemoteSourceActionInvocationResultsOperation(),
+    ),
+  );
+
+/** Lists the invocations of a source action job, one for each source server and source action, with optional filtering. This call returns one page. Use listRemoteSourceActionInvocationsPages to read subsequent pages. */
+export const makeListRemoteSourceActionInvocations = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(mgnService)(listRemoteSourceActionInvocationsOperation()),
+  );
+
+/** Lists the source action jobs in the account, with optional filtering. This call returns one page. Use listRemoteSourceActionJobsPages to read subsequent pages. */
+export const makeListRemoteSourceActionJobs = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(mgnService)(listRemoteSourceActionJobsOperation()),
+  );
+
+/** Lists the source actions in the account, with optional filtering. This call returns one page. Use listRemoteSourceActionsPages to read subsequent pages. */
+export const makeListRemoteSourceActions = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(mgnService)(listRemoteSourceActionsOperation()),
   );
 
 /** List source server post migration custom actions. This call returns one page. Use listSourceServerActionsPages to read subsequent pages. */
 export const makeListSourceServerActions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listSourceServerActionsOperation()),
   );
 
 /** List all tags for your Application Migration Service resources. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listTagsForResourceOperation()),
   );
 
 /** List template post migration custom actions. This call returns one page. Use listTemplateActionsPages to read subsequent pages. */
 export const makeListTemplateActions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listTemplateActionsOperation()),
   );
 
 /** Retrieves all waves or multiple waves by ID. This call returns one page. Use listWavesPages to read subsequent pages. */
 export const makeListWaves = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(listWavesOperation()),
   );
 
 /** Archives specific Source Servers by setting the SourceServer.isArchived property to true for specified SourceServers by ID. This command only works for SourceServers with a lifecycle state that equals DISCONNECTED or CUTOVER. */
 export const makeMarkAsArchived = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(markAsArchivedOperation()),
   );
 
 /** Pause Replication. */
 export const makePauseReplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(pauseReplicationOperation()),
   );
 
 /** Put source server post migration custom action. */
 export const makePutSourceServerAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(putSourceServerActionOperation()),
   );
 
 /** Put template post migration custom action. */
 export const makePutTemplateAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(putTemplateActionOperation()),
   );
 
 /** Remove source server post migration custom action. Success means AWS accepted the request. */
 export const makeRemoveSourceServerAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(removeSourceServerActionOperation()),
   );
 
 /** Remove template post migration custom action. Success means AWS accepted the request. */
 export const makeRemoveTemplateAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(removeTemplateActionOperation()),
   );
 
 /** Resume Replication. */
 export const makeResumeReplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(resumeReplicationOperation()),
   );
 
 /** Causes the data replication initiation sequence to begin immediately upon next Handshake for specified SourceServer IDs, regardless of when the previous initiation started. This command will not work if the SourceServer is not stalled or is in a DISCONNECTED or STOPPED state. */
 export const makeRetryDataReplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(retryDataReplicationOperation()),
   );
 
 /** Launches a Cutover Instance for specific Source Servers. This command starts a LAUNCH job whose initiatedBy property is StartCutover and changes the SourceServer.lifeCycle.state property to CUTTING_OVER. */
 export const makeStartCutover = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(startCutoverOperation()),
   );
 
 /** Start export. */
 export const makeStartExport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(startExportOperation()),
   );
 
 /** Start import. */
 export const makeStartImport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(startImportOperation()),
   );
 
 /** Starts an import file enrichment job to process and enrich network migration import files with additional metadata and IP assignment strategies. */
 export const makeStartImportFileEnrichment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(startImportFileEnrichmentOperation()),
   );
 
 /** Starts a network migration analysis job to evaluate connectivity and compatibility of the migration mappings. */
 export const makeStartNetworkMigrationAnalysis = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(startNetworkMigrationAnalysisOperation()),
   );
 
 /** Starts a code generation job to convert network migration mappings into infrastructure-as-code templates. */
 export const makeStartNetworkMigrationCodeGeneration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       startNetworkMigrationCodeGenerationOperation(),
     ),
@@ -3333,119 +3695,137 @@ export const makeStartNetworkMigrationCodeGeneration = () =>
 
 /** Starts a deployment job to create the target network infrastructure based on the generated code templates. */
 export const makeStartNetworkMigrationDeployment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(startNetworkMigrationDeploymentOperation()),
   );
 
 /** Starts the network migration mapping process for a given network migration execution. */
 export const makeStartNetworkMigrationMapping = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(startNetworkMigrationMappingOperation()),
   );
 
 /** Starts a job to apply customer modifications to network migration mappings, such as changing properties. */
 export const makeStartNetworkMigrationMappingUpdate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       startNetworkMigrationMappingUpdateOperation(),
     ),
   );
 
+/** Starts a job that runs a source action on source servers through a connector. */
+export const makeStartRemoteSourceActionJob = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(mgnService)(startRemoteSourceActionJobOperation()),
+  );
+
 /** Start replication for source server irrespective of its replication type. */
 export const makeStartReplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(startReplicationOperation()),
   );
 
 /** Launches a Test Instance for specific Source Servers. This command starts a LAUNCH job whose initiatedBy property is StartTest and changes the SourceServer.lifeCycle.state property to TESTING. */
 export const makeStartTest = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(startTestOperation()),
   );
 
 /** Stop Replication. */
 export const makeStopReplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(stopReplicationOperation()),
   );
 
 /** Adds or overwrites only the specified tags for the specified Application Migration Service resource or resources. When you specify an existing tag key, the value is overwritten with the new value. Each resource can have a maximum of 50 tags. Each tag consists of a key and optional value. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(tagResourceOperation()),
   );
 
 /** Starts a job that terminates specific launched EC2 Test and Cutover instances. This command will not work for any Source Server with a lifecycle.state of TESTING, CUTTING_OVER, or CUTOVER. */
 export const makeTerminateTargetInstances = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(terminateTargetInstancesOperation()),
   );
 
 /** Unarchive application. */
 export const makeUnarchiveApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(unarchiveApplicationOperation()),
   );
 
 /** Unarchive wave. */
 export const makeUnarchiveWave = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(unarchiveWaveOperation()),
   );
 
 /** Deletes the specified set of tags from the specified set of Application Migration Service resources. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(untagResourceOperation()),
   );
 
 /** Update application. */
 export const makeUpdateApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(updateApplicationOperation()),
   );
 
 /** Update Connector. */
 export const makeUpdateConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(updateConnectorOperation()),
   );
 
 /** Updates multiple LaunchConfigurations by Source Server ID. */
 export const makeUpdateLaunchConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(updateLaunchConfigurationOperation()),
+  );
+
+/** Updates the launch configuration defaults of a source server. They apply only to disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template, and members you omit keep their current values. */
+export const makeUpdateLaunchConfigurationDefaults = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(mgnService)(updateLaunchConfigurationDefaultsOperation()),
   );
 
 /** Updates an existing Launch Configuration Template by ID. */
 export const makeUpdateLaunchConfigurationTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(updateLaunchConfigurationTemplateOperation()),
   );
 
 /** Updates an existing network migration definition with new source or target configurations. */
 export const makeUpdateNetworkMigrationDefinition = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(updateNetworkMigrationDefinitionOperation()),
   );
 
 /** Updates a mapper segment's configuration, such as changing its scope tags. */
 export const makeUpdateNetworkMigrationMapperSegment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       updateNetworkMigrationMapperSegmentOperation(),
     ),
   );
 
+/** Updates a source action. */
+export const makeUpdateRemoteSourceAction = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(mgnService)(updateRemoteSourceActionOperation()),
+  );
+
 /** Allows you to update multiple ReplicationConfigurations by Source Server ID. */
 export const makeUpdateReplicationConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(updateReplicationConfigurationOperation()),
   );
 
 /** Updates a ReplicationConfigurationTemplate by ID. */
 export const makeUpdateReplicationConfigurationTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(
       updateReplicationConfigurationTemplateOperation(),
     ),
@@ -3453,24 +3833,24 @@ export const makeUpdateReplicationConfigurationTemplate = () =>
 
 /** Update Source Server. */
 export const makeUpdateSourceServer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(updateSourceServerOperation()),
   );
 
 /** Allows you to change between the AGENT_BASED replication type and the SNAPSHOT_SHIPPING replication type. */
 export const makeUpdateSourceServerReplicationType = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(updateSourceServerReplicationTypeOperation()),
   );
 
 /** Update wave. */
 export const makeUpdateWave = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mgnService)(updateWaveOperation()),
   );
 
 /** The makeMgnClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeMgnClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
+export const makeMgnClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(mgnService);
   const bindOperationPages = aws.bindOperationPages(mgnService);
   const describeJobLogItemsOperationDefinition = describeJobLogItemsOperation();
@@ -3508,6 +3888,8 @@ export const makeMgnClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     listNetworkMigrationDeploymentsOperation();
   const listNetworkMigrationExecutionsOperationDefinition =
     listNetworkMigrationExecutionsOperation();
+  const listNetworkMigrationInsightsOperationDefinition =
+    listNetworkMigrationInsightsOperation();
   const listNetworkMigrationMapperSegmentConstructsOperationDefinition =
     listNetworkMigrationMapperSegmentConstructsOperation();
   const listNetworkMigrationMapperSegmentsOperationDefinition =
@@ -3516,6 +3898,14 @@ export const makeMgnClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     listNetworkMigrationMappingUpdatesOperation();
   const listNetworkMigrationMappingsOperationDefinition =
     listNetworkMigrationMappingsOperation();
+  const listRemoteSourceActionInvocationResultsOperationDefinition =
+    listRemoteSourceActionInvocationResultsOperation();
+  const listRemoteSourceActionInvocationsOperationDefinition =
+    listRemoteSourceActionInvocationsOperation();
+  const listRemoteSourceActionJobsOperationDefinition =
+    listRemoteSourceActionJobsOperation();
+  const listRemoteSourceActionsOperationDefinition =
+    listRemoteSourceActionsOperation();
   const listSourceServerActionsOperationDefinition =
     listSourceServerActionsOperation();
   const listTemplateActionsOperationDefinition = listTemplateActionsOperation();
@@ -3545,6 +3935,10 @@ export const makeMgnClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     createNetworkMigrationDefinition: bindOperation(
       createNetworkMigrationDefinitionOperation(),
     ),
+    /** Creates a source action, which references a script in AWS Systems Manager Parameter Store that Application Migration Service runs on source environment. */
+    createRemoteSourceAction: bindOperation(
+      createRemoteSourceActionOperation(),
+    ),
     /** Creates a new ReplicationConfigurationTemplate. */
     createReplicationConfigurationTemplate: bindOperation(
       createReplicationConfigurationTemplateOperation(),
@@ -3564,6 +3958,10 @@ export const makeMgnClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     /** Deletes a network migration definition. This operation removes the migration definition and all associated metadata. Success means AWS accepted the request. */
     deleteNetworkMigrationDefinition: bindOperation(
       deleteNetworkMigrationDefinitionOperation(),
+    ),
+    /** Deletes a source action. This operation also deletes the invocation results of the source action. Success means AWS accepted the request. */
+    deleteRemoteSourceAction: bindOperation(
+      deleteRemoteSourceActionOperation(),
     ),
     /** Deletes a single Replication Configuration Template by ID Success means AWS accepted the request. */
     deleteReplicationConfigurationTemplate: bindOperation(
@@ -3603,12 +4001,16 @@ export const makeMgnClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     disassociateSourceServers: bindOperation(
       disassociateSourceServersOperation(),
     ),
-    /** Disconnects specific Source Servers from Application Migration Service. Data replication is stopped immediately. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. If the agent on the source server has not been prevented from communicating with Application Migration Service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified. */
+    /** Disconnects specific Source Servers from Application Migration Service. Data replication is stopped immediately. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. If the agent on the source server has not been prevented from communicating with Application Migration Service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.etaDateTime will be nullified. */
     disconnectFromService: bindOperation(disconnectFromServiceOperation()),
-    /** Finalizes the cutover immediately for specific Source Servers. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. The AWS Replication Agent will receive a command to uninstall itself (within 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be changed to DISCONNECTED; The SourceServer.lifeCycle.state will be changed to CUTOVER; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified. */
+    /** Finalizes the cutover immediately for specific Source Servers. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. The AWS Replication Agent will receive a command to uninstall itself (within 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be changed to DISCONNECTED; The SourceServer.lifeCycle.state will be changed to CUTOVER; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.etaDateTime will be nullified. */
     finalizeCutover: bindOperation(finalizeCutoverOperation()),
     /** Lists all LaunchConfigurations available, filtered by Source Server IDs. */
     getLaunchConfiguration: bindOperation(getLaunchConfigurationOperation()),
+    /** Gets the launch configuration defaults of a source server: the Amazon Elastic Block Store (Amazon EBS) volume configuration used for the disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template. */
+    getLaunchConfigurationDefaults: bindOperation(
+      getLaunchConfigurationDefaultsOperation(),
+    ),
     /** Retrieves the details of a network migration definition including source and target configurations. */
     getNetworkMigrationDefinition: bindOperation(
       getNetworkMigrationDefinitionOperation(),
@@ -3673,6 +4075,10 @@ export const makeMgnClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     listNetworkMigrationExecutions: bindOperation(
       listNetworkMigrationExecutionsOperationDefinition,
     ),
+    /** Lists network migration insights for a network migration definition. This call returns one page. Use listNetworkMigrationInsightsPages to read subsequent pages. */
+    listNetworkMigrationInsights: bindOperation(
+      listNetworkMigrationInsightsOperationDefinition,
+    ),
     /** Lists constructs within a mapper segment, representing individual infrastructure components like VPCs, subnets, or security groups. This call returns one page. Use listNetworkMigrationMapperSegmentConstructsPages to read subsequent pages. */
     listNetworkMigrationMapperSegmentConstructs: bindOperation(
       listNetworkMigrationMapperSegmentConstructsOperationDefinition,
@@ -3688,6 +4094,22 @@ export const makeMgnClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     /** Lists network migration mapping jobs, which analyze and create relationships between source and target network resources. This call returns one page. Use listNetworkMigrationMappingsPages to read subsequent pages. */
     listNetworkMigrationMappings: bindOperation(
       listNetworkMigrationMappingsOperationDefinition,
+    ),
+    /** Lists the latest invocation result of each source action that ran on a source server. This call returns one page. Use listRemoteSourceActionInvocationResultsPages to read subsequent pages. */
+    listRemoteSourceActionInvocationResults: bindOperation(
+      listRemoteSourceActionInvocationResultsOperationDefinition,
+    ),
+    /** Lists the invocations of a source action job, one for each source server and source action, with optional filtering. This call returns one page. Use listRemoteSourceActionInvocationsPages to read subsequent pages. */
+    listRemoteSourceActionInvocations: bindOperation(
+      listRemoteSourceActionInvocationsOperationDefinition,
+    ),
+    /** Lists the source action jobs in the account, with optional filtering. This call returns one page. Use listRemoteSourceActionJobsPages to read subsequent pages. */
+    listRemoteSourceActionJobs: bindOperation(
+      listRemoteSourceActionJobsOperationDefinition,
+    ),
+    /** Lists the source actions in the account, with optional filtering. This call returns one page. Use listRemoteSourceActionsPages to read subsequent pages. */
+    listRemoteSourceActions: bindOperation(
+      listRemoteSourceActionsOperationDefinition,
     ),
     /** List source server post migration custom actions. This call returns one page. Use listSourceServerActionsPages to read subsequent pages. */
     listSourceServerActions: bindOperation(
@@ -3747,6 +4169,10 @@ export const makeMgnClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     startNetworkMigrationMappingUpdate: bindOperation(
       startNetworkMigrationMappingUpdateOperation(),
     ),
+    /** Starts a job that runs a source action on source servers through a connector. */
+    startRemoteSourceActionJob: bindOperation(
+      startRemoteSourceActionJobOperation(),
+    ),
     /** Start replication for source server irrespective of its replication type. */
     startReplication: bindOperation(startReplicationOperation()),
     /** Launches a Test Instance for specific Source Servers. This command starts a LAUNCH job whose initiatedBy property is StartTest and changes the SourceServer.lifeCycle.state property to TESTING. */
@@ -3773,6 +4199,10 @@ export const makeMgnClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     updateLaunchConfiguration: bindOperation(
       updateLaunchConfigurationOperation(),
     ),
+    /** Updates the launch configuration defaults of a source server. They apply only to disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template, and members you omit keep their current values. */
+    updateLaunchConfigurationDefaults: bindOperation(
+      updateLaunchConfigurationDefaultsOperation(),
+    ),
     /** Updates an existing Launch Configuration Template by ID. */
     updateLaunchConfigurationTemplate: bindOperation(
       updateLaunchConfigurationTemplateOperation(),
@@ -3784,6 +4214,10 @@ export const makeMgnClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     /** Updates a mapper segment's configuration, such as changing its scope tags. */
     updateNetworkMigrationMapperSegment: bindOperation(
       updateNetworkMigrationMapperSegmentOperation(),
+    ),
+    /** Updates a source action. */
+    updateRemoteSourceAction: bindOperation(
+      updateRemoteSourceActionOperation(),
     ),
     /** Allows you to update multiple ReplicationConfigurations by Source Server ID. */
     updateReplicationConfiguration: bindOperation(
@@ -3882,6 +4316,10 @@ export const makeMgnClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
       listNetworkMigrationExecutionsOperationDefinition,
     ),
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listNetworkMigrationInsightsPages: bindOperationPages(
+      listNetworkMigrationInsightsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     listNetworkMigrationMapperSegmentConstructsPages: bindOperationPages(
       listNetworkMigrationMapperSegmentConstructsOperationDefinition,
     ),
@@ -3896,6 +4334,22 @@ export const makeMgnClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     listNetworkMigrationMappingsPages: bindOperationPages(
       listNetworkMigrationMappingsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRemoteSourceActionInvocationResultsPages: bindOperationPages(
+      listRemoteSourceActionInvocationResultsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRemoteSourceActionInvocationsPages: bindOperationPages(
+      listRemoteSourceActionInvocationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRemoteSourceActionJobsPages: bindOperationPages(
+      listRemoteSourceActionJobsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRemoteSourceActionsPages: bindOperationPages(
+      listRemoteSourceActionsOperationDefinition,
     ),
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     listSourceServerActionsPages: bindOperationPages(

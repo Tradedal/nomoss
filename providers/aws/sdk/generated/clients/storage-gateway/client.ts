@@ -1,8 +1,209 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  ActivateGatewayInput,
+  ActivateGatewayOutput,
+  AddCacheInput,
+  AddCacheOutput,
+  AddTagsToResourceInput,
+  AddTagsToResourceOutput,
+  AddUploadBufferInput,
+  AddUploadBufferOutput,
+  AddWorkingStorageInput,
+  AddWorkingStorageOutput,
+  AssignTapePoolInput,
+  AssignTapePoolOutput,
+  AssociateFileSystemInput,
+  AssociateFileSystemOutput,
+  AttachVolumeInput,
+  AttachVolumeOutput,
+  CancelArchivalInput,
+  CancelArchivalOutput,
+  CancelCacheReportInput,
+  CancelCacheReportOutput,
+  CancelRetrievalInput,
+  CancelRetrievalOutput,
+  CreateCachediSCSIVolumeInput,
+  CreateCachediSCSIVolumeOutput,
+  CreateNFSFileShareInput,
+  CreateNFSFileShareOutput,
+  CreateSMBFileShareInput,
+  CreateSMBFileShareOutput,
+  CreateSnapshotFromVolumeRecoveryPointInput,
+  CreateSnapshotFromVolumeRecoveryPointOutput,
+  CreateSnapshotInput,
+  CreateSnapshotOutput,
+  CreateStorediSCSIVolumeInput,
+  CreateStorediSCSIVolumeOutput,
+  CreateTapePoolInput,
+  CreateTapePoolOutput,
+  CreateTapesInput,
+  CreateTapesOutput,
+  CreateTapeWithBarcodeInput,
+  CreateTapeWithBarcodeOutput,
+  DeleteAutomaticTapeCreationPolicyInput,
+  DeleteAutomaticTapeCreationPolicyOutput,
+  DeleteBandwidthRateLimitInput,
+  DeleteBandwidthRateLimitOutput,
+  DeleteCacheReportInput,
+  DeleteCacheReportOutput,
+  DeleteChapCredentialsInput,
+  DeleteChapCredentialsOutput,
+  DeleteFileShareInput,
+  DeleteFileShareOutput,
+  DeleteGatewayInput,
+  DeleteGatewayOutput,
+  DeleteSnapshotScheduleInput,
+  DeleteSnapshotScheduleOutput,
+  DeleteTapeArchiveInput,
+  DeleteTapeArchiveOutput,
+  DeleteTapeInput,
+  DeleteTapeOutput,
+  DeleteTapePoolInput,
+  DeleteTapePoolOutput,
+  DeleteVolumeInput,
+  DeleteVolumeOutput,
+  DescribeAvailabilityMonitorTestInput,
+  DescribeAvailabilityMonitorTestOutput,
+  DescribeBandwidthRateLimitInput,
+  DescribeBandwidthRateLimitOutput,
+  DescribeBandwidthRateLimitScheduleInput,
+  DescribeBandwidthRateLimitScheduleOutput,
+  DescribeCachediSCSIVolumesInput,
+  DescribeCachediSCSIVolumesOutput,
+  DescribeCacheInput,
+  DescribeCacheOutput,
+  DescribeCacheReportInput,
+  DescribeCacheReportOutput,
+  DescribeChapCredentialsInput,
+  DescribeChapCredentialsOutput,
+  DescribeFileSystemAssociationsInput,
+  DescribeFileSystemAssociationsOutput,
+  DescribeGatewayInformationInput,
+  DescribeGatewayInformationOutput,
+  DescribeMaintenanceStartTimeInput,
+  DescribeMaintenanceStartTimeOutput,
+  DescribeNFSFileSharesInput,
+  DescribeNFSFileSharesOutput,
+  DescribeSMBFileSharesInput,
+  DescribeSMBFileSharesOutput,
+  DescribeSMBSettingsInput,
+  DescribeSMBSettingsOutput,
+  DescribeSnapshotScheduleInput,
+  DescribeSnapshotScheduleOutput,
+  DescribeStorediSCSIVolumesInput,
+  DescribeStorediSCSIVolumesOutput,
+  DescribeTapeArchivesInput,
+  DescribeTapeArchivesOutput,
+  DescribeTapeRecoveryPointsInput,
+  DescribeTapeRecoveryPointsOutput,
+  DescribeTapesInput,
+  DescribeTapesOutput,
+  DescribeUploadBufferInput,
+  DescribeUploadBufferOutput,
+  DescribeVTLDevicesInput,
+  DescribeVTLDevicesOutput,
+  DescribeWorkingStorageInput,
+  DescribeWorkingStorageOutput,
+  DetachVolumeInput,
+  DetachVolumeOutput,
+  DisableGatewayInput,
+  DisableGatewayOutput,
+  DisassociateFileSystemInput,
+  DisassociateFileSystemOutput,
+  EvictFilesFailingUploadInput,
+  EvictFilesFailingUploadOutput,
+  InternalServerError,
+  InvalidGatewayRequestException,
+  JoinDomainInput,
+  JoinDomainOutput,
+  ListAutomaticTapeCreationPoliciesInput,
+  ListAutomaticTapeCreationPoliciesOutput,
+  ListCacheReportsInput,
+  ListCacheReportsOutput,
+  ListFileSharesInput,
+  ListFileSharesOutput,
+  ListFileSystemAssociationsInput,
+  ListFileSystemAssociationsOutput,
+  ListGatewaysInput,
+  ListGatewaysOutput,
+  ListLocalDisksInput,
+  ListLocalDisksOutput,
+  ListTagsForResourceInput,
+  ListTagsForResourceOutput,
+  ListTapePoolsInput,
+  ListTapePoolsOutput,
+  ListTapesInput,
+  ListTapesOutput,
+  ListVolumeInitiatorsInput,
+  ListVolumeInitiatorsOutput,
+  ListVolumeRecoveryPointsInput,
+  ListVolumeRecoveryPointsOutput,
+  ListVolumesInput,
+  ListVolumesOutput,
+  NotifyWhenUploadedInput,
+  NotifyWhenUploadedOutput,
+  RefreshCacheInput,
+  RefreshCacheOutput,
+  RemoveTagsFromResourceInput,
+  RemoveTagsFromResourceOutput,
+  ResetCacheInput,
+  ResetCacheOutput,
+  RetrieveTapeArchiveInput,
+  RetrieveTapeArchiveOutput,
+  RetrieveTapeRecoveryPointInput,
+  RetrieveTapeRecoveryPointOutput,
+  ServiceUnavailableError,
+  SetLocalConsolePasswordInput,
+  SetLocalConsolePasswordOutput,
+  SetSMBGuestPasswordInput,
+  SetSMBGuestPasswordOutput,
+  ShutdownGatewayInput,
+  ShutdownGatewayOutput,
+  StartAvailabilityMonitorTestInput,
+  StartAvailabilityMonitorTestOutput,
+  StartCacheReportInput,
+  StartCacheReportOutput,
+  StartGatewayInput,
+  StartGatewayOutput,
+  UpdateAutomaticTapeCreationPolicyInput,
+  UpdateAutomaticTapeCreationPolicyOutput,
+  UpdateBandwidthRateLimitInput,
+  UpdateBandwidthRateLimitOutput,
+  UpdateBandwidthRateLimitScheduleInput,
+  UpdateBandwidthRateLimitScheduleOutput,
+  UpdateChapCredentialsInput,
+  UpdateChapCredentialsOutput,
+  UpdateFileSystemAssociationInput,
+  UpdateFileSystemAssociationOutput,
+  UpdateGatewayInformationInput,
+  UpdateGatewayInformationOutput,
+  UpdateGatewaySoftwareNowInput,
+  UpdateGatewaySoftwareNowOutput,
+  UpdateMaintenanceStartTimeInput,
+  UpdateMaintenanceStartTimeOutput,
+  UpdateNFSFileShareInput,
+  UpdateNFSFileShareOutput,
+  UpdateSMBFileShareInput,
+  UpdateSMBFileShareOutput,
+  UpdateSMBFileShareVisibilityInput,
+  UpdateSMBFileShareVisibilityOutput,
+  UpdateSMBLdapsSettingsInput,
+  UpdateSMBLdapsSettingsOutput,
+  UpdateSMBLocalGroupsInput,
+  UpdateSMBLocalGroupsOutput,
+  UpdateSMBSecurityStrategyInput,
+  UpdateSMBSecurityStrategyOutput,
+  UpdateSnapshotScheduleInput,
+  UpdateSnapshotScheduleOutput,
+  UpdateVTLDeviceTypeInput,
+  UpdateVTLDeviceTypeOutput,
+} from "./schemas.js";
 
 export const storageGatewayService: AwsServiceDefinition = {
   service: "com.amazonaws.storagegateway#StorageGateway_20130630",
@@ -134,19 +335,19 @@ export const storageGatewayService: AwsServiceDefinition = {
 const storageGatewayErrorInvalidGatewayRequestException = {
   name: "InvalidGatewayRequestException",
   retryable: null,
-  schema: Schemas.InvalidGatewayRequestException,
+  schema: InvalidGatewayRequestException,
 };
 
 const storageGatewayErrorInternalServerError = {
   name: "InternalServerError",
   retryable: null,
-  schema: Schemas.InternalServerError,
+  schema: InternalServerError,
 };
 
 const storageGatewayErrorServiceUnavailableError = {
   name: "ServiceUnavailableError",
   retryable: null,
-  schema: Schemas.ServiceUnavailableError,
+  schema: ServiceUnavailableError,
 };
 
 const activateGatewayOperation = () =>
@@ -159,14 +360,14 @@ const activateGatewayOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ActivateGatewayInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ActivateGatewayInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ActivateGatewayInput,
-    output: Schemas.ActivateGatewayOutput,
+    input: ActivateGatewayInput,
+    output: ActivateGatewayOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -183,14 +384,14 @@ const addCacheOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AddCacheInput.pipe(
-        HttpApiSchema.asJson({
+      payload: AddCacheInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AddCacheInput,
-    output: Schemas.AddCacheOutput,
+    input: AddCacheInput,
+    output: AddCacheOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -207,14 +408,14 @@ const addTagsToResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AddTagsToResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: AddTagsToResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AddTagsToResourceInput,
-    output: Schemas.AddTagsToResourceOutput,
+    input: AddTagsToResourceInput,
+    output: AddTagsToResourceOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -231,14 +432,14 @@ const addUploadBufferOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AddUploadBufferInput.pipe(
-        HttpApiSchema.asJson({
+      payload: AddUploadBufferInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AddUploadBufferInput,
-    output: Schemas.AddUploadBufferOutput,
+    input: AddUploadBufferInput,
+    output: AddUploadBufferOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -255,14 +456,14 @@ const addWorkingStorageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AddWorkingStorageInput.pipe(
-        HttpApiSchema.asJson({
+      payload: AddWorkingStorageInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AddWorkingStorageInput,
-    output: Schemas.AddWorkingStorageOutput,
+    input: AddWorkingStorageInput,
+    output: AddWorkingStorageOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -279,14 +480,14 @@ const assignTapePoolOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AssignTapePoolInput.pipe(
-        HttpApiSchema.asJson({
+      payload: AssignTapePoolInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AssignTapePoolInput,
-    output: Schemas.AssignTapePoolOutput,
+    input: AssignTapePoolInput,
+    output: AssignTapePoolOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -303,14 +504,14 @@ const associateFileSystemOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AssociateFileSystemInput.pipe(
-        HttpApiSchema.asJson({
+      payload: AssociateFileSystemInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AssociateFileSystemInput,
-    output: Schemas.AssociateFileSystemOutput,
+    input: AssociateFileSystemInput,
+    output: AssociateFileSystemOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -327,14 +528,14 @@ const attachVolumeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AttachVolumeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: AttachVolumeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AttachVolumeInput,
-    output: Schemas.AttachVolumeOutput,
+    input: AttachVolumeInput,
+    output: AttachVolumeOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -351,14 +552,14 @@ const cancelArchivalOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CancelArchivalInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CancelArchivalInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CancelArchivalInput,
-    output: Schemas.CancelArchivalOutput,
+    input: CancelArchivalInput,
+    output: CancelArchivalOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -375,14 +576,14 @@ const cancelCacheReportOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CancelCacheReportInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CancelCacheReportInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CancelCacheReportInput,
-    output: Schemas.CancelCacheReportOutput,
+    input: CancelCacheReportInput,
+    output: CancelCacheReportOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -399,14 +600,14 @@ const cancelRetrievalOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CancelRetrievalInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CancelRetrievalInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CancelRetrievalInput,
-    output: Schemas.CancelRetrievalOutput,
+    input: CancelRetrievalInput,
+    output: CancelRetrievalOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -423,14 +624,14 @@ const createCachediSCSIVolumeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateCachediSCSIVolumeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateCachediSCSIVolumeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateCachediSCSIVolumeInput,
-    output: Schemas.CreateCachediSCSIVolumeOutput,
+    input: CreateCachediSCSIVolumeInput,
+    output: CreateCachediSCSIVolumeOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -447,14 +648,14 @@ const createNFSFileShareOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateNFSFileShareInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateNFSFileShareInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateNFSFileShareInput,
-    output: Schemas.CreateNFSFileShareOutput,
+    input: CreateNFSFileShareInput,
+    output: CreateNFSFileShareOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -471,14 +672,14 @@ const createSMBFileShareOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateSMBFileShareInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateSMBFileShareInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateSMBFileShareInput,
-    output: Schemas.CreateSMBFileShareOutput,
+    input: CreateSMBFileShareInput,
+    output: CreateSMBFileShareOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -495,14 +696,14 @@ const createSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateSnapshotInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateSnapshotInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateSnapshotInput,
-    output: Schemas.CreateSnapshotOutput,
+    input: CreateSnapshotInput,
+    output: CreateSnapshotOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -521,14 +722,14 @@ const createSnapshotFromVolumeRecoveryPointOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateSnapshotFromVolumeRecoveryPointInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateSnapshotFromVolumeRecoveryPointInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateSnapshotFromVolumeRecoveryPointInput,
-    output: Schemas.CreateSnapshotFromVolumeRecoveryPointOutput,
+    input: CreateSnapshotFromVolumeRecoveryPointInput,
+    output: CreateSnapshotFromVolumeRecoveryPointOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -546,14 +747,14 @@ const createStorediSCSIVolumeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateStorediSCSIVolumeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateStorediSCSIVolumeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateStorediSCSIVolumeInput,
-    output: Schemas.CreateStorediSCSIVolumeOutput,
+    input: CreateStorediSCSIVolumeInput,
+    output: CreateStorediSCSIVolumeOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -570,14 +771,14 @@ const createTapePoolOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateTapePoolInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateTapePoolInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateTapePoolInput,
-    output: Schemas.CreateTapePoolOutput,
+    input: CreateTapePoolInput,
+    output: CreateTapePoolOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -594,14 +795,14 @@ const createTapeWithBarcodeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateTapeWithBarcodeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateTapeWithBarcodeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateTapeWithBarcodeInput,
-    output: Schemas.CreateTapeWithBarcodeOutput,
+    input: CreateTapeWithBarcodeInput,
+    output: CreateTapeWithBarcodeOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -618,14 +819,14 @@ const createTapesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateTapesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateTapesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateTapesInput,
-    output: Schemas.CreateTapesOutput,
+    input: CreateTapesInput,
+    output: CreateTapesOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -643,14 +844,14 @@ const deleteAutomaticTapeCreationPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteAutomaticTapeCreationPolicyInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteAutomaticTapeCreationPolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteAutomaticTapeCreationPolicyInput,
-    output: Schemas.DeleteAutomaticTapeCreationPolicyOutput,
+    input: DeleteAutomaticTapeCreationPolicyInput,
+    output: DeleteAutomaticTapeCreationPolicyOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -667,14 +868,14 @@ const deleteBandwidthRateLimitOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteBandwidthRateLimitInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteBandwidthRateLimitInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteBandwidthRateLimitInput,
-    output: Schemas.DeleteBandwidthRateLimitOutput,
+    input: DeleteBandwidthRateLimitInput,
+    output: DeleteBandwidthRateLimitOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -691,14 +892,14 @@ const deleteCacheReportOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteCacheReportInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteCacheReportInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteCacheReportInput,
-    output: Schemas.DeleteCacheReportOutput,
+    input: DeleteCacheReportInput,
+    output: DeleteCacheReportOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -715,14 +916,14 @@ const deleteChapCredentialsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteChapCredentialsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteChapCredentialsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteChapCredentialsInput,
-    output: Schemas.DeleteChapCredentialsOutput,
+    input: DeleteChapCredentialsInput,
+    output: DeleteChapCredentialsOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -739,14 +940,14 @@ const deleteFileShareOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteFileShareInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteFileShareInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteFileShareInput,
-    output: Schemas.DeleteFileShareOutput,
+    input: DeleteFileShareInput,
+    output: DeleteFileShareOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -763,14 +964,14 @@ const deleteGatewayOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteGatewayInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteGatewayInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteGatewayInput,
-    output: Schemas.DeleteGatewayOutput,
+    input: DeleteGatewayInput,
+    output: DeleteGatewayOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -787,14 +988,14 @@ const deleteSnapshotScheduleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteSnapshotScheduleInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteSnapshotScheduleInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteSnapshotScheduleInput,
-    output: Schemas.DeleteSnapshotScheduleOutput,
+    input: DeleteSnapshotScheduleInput,
+    output: DeleteSnapshotScheduleOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -811,14 +1012,14 @@ const deleteTapeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteTapeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteTapeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteTapeInput,
-    output: Schemas.DeleteTapeOutput,
+    input: DeleteTapeInput,
+    output: DeleteTapeOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -835,14 +1036,14 @@ const deleteTapeArchiveOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteTapeArchiveInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteTapeArchiveInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteTapeArchiveInput,
-    output: Schemas.DeleteTapeArchiveOutput,
+    input: DeleteTapeArchiveInput,
+    output: DeleteTapeArchiveOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -859,14 +1060,14 @@ const deleteTapePoolOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteTapePoolInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteTapePoolInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteTapePoolInput,
-    output: Schemas.DeleteTapePoolOutput,
+    input: DeleteTapePoolInput,
+    output: DeleteTapePoolOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -883,14 +1084,14 @@ const deleteVolumeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteVolumeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteVolumeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteVolumeInput,
-    output: Schemas.DeleteVolumeOutput,
+    input: DeleteVolumeInput,
+    output: DeleteVolumeOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -907,14 +1108,14 @@ const describeAvailabilityMonitorTestOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeAvailabilityMonitorTestInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeAvailabilityMonitorTestInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeAvailabilityMonitorTestInput,
-    output: Schemas.DescribeAvailabilityMonitorTestOutput,
+    input: DescribeAvailabilityMonitorTestInput,
+    output: DescribeAvailabilityMonitorTestOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -931,14 +1132,14 @@ const describeBandwidthRateLimitOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeBandwidthRateLimitInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeBandwidthRateLimitInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeBandwidthRateLimitInput,
-    output: Schemas.DescribeBandwidthRateLimitOutput,
+    input: DescribeBandwidthRateLimitInput,
+    output: DescribeBandwidthRateLimitOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -956,14 +1157,14 @@ const describeBandwidthRateLimitScheduleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeBandwidthRateLimitScheduleInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeBandwidthRateLimitScheduleInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeBandwidthRateLimitScheduleInput,
-    output: Schemas.DescribeBandwidthRateLimitScheduleOutput,
+    input: DescribeBandwidthRateLimitScheduleInput,
+    output: DescribeBandwidthRateLimitScheduleOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -980,14 +1181,14 @@ const describeCacheOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeCacheInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeCacheInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeCacheInput,
-    output: Schemas.DescribeCacheOutput,
+    input: DescribeCacheInput,
+    output: DescribeCacheOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1004,14 +1205,14 @@ const describeCacheReportOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeCacheReportInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeCacheReportInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeCacheReportInput,
-    output: Schemas.DescribeCacheReportOutput,
+    input: DescribeCacheReportInput,
+    output: DescribeCacheReportOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1028,14 +1229,14 @@ const describeCachediSCSIVolumesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeCachediSCSIVolumesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeCachediSCSIVolumesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeCachediSCSIVolumesInput,
-    output: Schemas.DescribeCachediSCSIVolumesOutput,
+    input: DescribeCachediSCSIVolumesInput,
+    output: DescribeCachediSCSIVolumesOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1052,14 +1253,14 @@ const describeChapCredentialsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeChapCredentialsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeChapCredentialsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeChapCredentialsInput,
-    output: Schemas.DescribeChapCredentialsOutput,
+    input: DescribeChapCredentialsInput,
+    output: DescribeChapCredentialsOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1076,14 +1277,14 @@ const describeFileSystemAssociationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeFileSystemAssociationsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeFileSystemAssociationsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeFileSystemAssociationsInput,
-    output: Schemas.DescribeFileSystemAssociationsOutput,
+    input: DescribeFileSystemAssociationsInput,
+    output: DescribeFileSystemAssociationsOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1100,14 +1301,14 @@ const describeGatewayInformationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeGatewayInformationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeGatewayInformationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeGatewayInformationInput,
-    output: Schemas.DescribeGatewayInformationOutput,
+    input: DescribeGatewayInformationInput,
+    output: DescribeGatewayInformationOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1124,14 +1325,14 @@ const describeMaintenanceStartTimeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeMaintenanceStartTimeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeMaintenanceStartTimeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeMaintenanceStartTimeInput,
-    output: Schemas.DescribeMaintenanceStartTimeOutput,
+    input: DescribeMaintenanceStartTimeInput,
+    output: DescribeMaintenanceStartTimeOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1148,14 +1349,14 @@ const describeNFSFileSharesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeNFSFileSharesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeNFSFileSharesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeNFSFileSharesInput,
-    output: Schemas.DescribeNFSFileSharesOutput,
+    input: DescribeNFSFileSharesInput,
+    output: DescribeNFSFileSharesOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1172,14 +1373,14 @@ const describeSMBFileSharesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeSMBFileSharesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeSMBFileSharesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeSMBFileSharesInput,
-    output: Schemas.DescribeSMBFileSharesOutput,
+    input: DescribeSMBFileSharesInput,
+    output: DescribeSMBFileSharesOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1196,14 +1397,14 @@ const describeSMBSettingsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeSMBSettingsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeSMBSettingsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeSMBSettingsInput,
-    output: Schemas.DescribeSMBSettingsOutput,
+    input: DescribeSMBSettingsInput,
+    output: DescribeSMBSettingsOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1220,14 +1421,14 @@ const describeSnapshotScheduleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeSnapshotScheduleInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeSnapshotScheduleInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeSnapshotScheduleInput,
-    output: Schemas.DescribeSnapshotScheduleOutput,
+    input: DescribeSnapshotScheduleInput,
+    output: DescribeSnapshotScheduleOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1244,14 +1445,14 @@ const describeStorediSCSIVolumesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeStorediSCSIVolumesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeStorediSCSIVolumesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeStorediSCSIVolumesInput,
-    output: Schemas.DescribeStorediSCSIVolumesOutput,
+    input: DescribeStorediSCSIVolumesInput,
+    output: DescribeStorediSCSIVolumesOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1272,14 +1473,14 @@ const describeTapeArchivesOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas.DescribeTapeArchivesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeTapeArchivesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeTapeArchivesInput,
-    output: Schemas.DescribeTapeArchivesOutput,
+    input: DescribeTapeArchivesInput,
+    output: DescribeTapeArchivesOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1300,14 +1501,14 @@ const describeTapeRecoveryPointsOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas.DescribeTapeRecoveryPointsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeTapeRecoveryPointsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeTapeRecoveryPointsInput,
-    output: Schemas.DescribeTapeRecoveryPointsOutput,
+    input: DescribeTapeRecoveryPointsInput,
+    output: DescribeTapeRecoveryPointsOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1328,14 +1529,14 @@ const describeTapesOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas.DescribeTapesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeTapesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeTapesInput,
-    output: Schemas.DescribeTapesOutput,
+    input: DescribeTapesInput,
+    output: DescribeTapesOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1352,14 +1553,14 @@ const describeUploadBufferOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeUploadBufferInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeUploadBufferInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeUploadBufferInput,
-    output: Schemas.DescribeUploadBufferOutput,
+    input: DescribeUploadBufferInput,
+    output: DescribeUploadBufferOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1380,14 +1581,14 @@ const describeVTLDevicesOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas.DescribeVTLDevicesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeVTLDevicesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeVTLDevicesInput,
-    output: Schemas.DescribeVTLDevicesOutput,
+    input: DescribeVTLDevicesInput,
+    output: DescribeVTLDevicesOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1404,14 +1605,14 @@ const describeWorkingStorageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeWorkingStorageInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeWorkingStorageInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeWorkingStorageInput,
-    output: Schemas.DescribeWorkingStorageOutput,
+    input: DescribeWorkingStorageInput,
+    output: DescribeWorkingStorageOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1428,14 +1629,14 @@ const detachVolumeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DetachVolumeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DetachVolumeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DetachVolumeInput,
-    output: Schemas.DetachVolumeOutput,
+    input: DetachVolumeInput,
+    output: DetachVolumeOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1452,14 +1653,14 @@ const disableGatewayOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisableGatewayInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DisableGatewayInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisableGatewayInput,
-    output: Schemas.DisableGatewayOutput,
+    input: DisableGatewayInput,
+    output: DisableGatewayOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1476,14 +1677,14 @@ const disassociateFileSystemOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisassociateFileSystemInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DisassociateFileSystemInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisassociateFileSystemInput,
-    output: Schemas.DisassociateFileSystemOutput,
+    input: DisassociateFileSystemInput,
+    output: DisassociateFileSystemOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1500,14 +1701,14 @@ const evictFilesFailingUploadOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.EvictFilesFailingUploadInput.pipe(
-        HttpApiSchema.asJson({
+      payload: EvictFilesFailingUploadInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.EvictFilesFailingUploadInput,
-    output: Schemas.EvictFilesFailingUploadOutput,
+    input: EvictFilesFailingUploadInput,
+    output: EvictFilesFailingUploadOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1524,14 +1725,14 @@ const joinDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.JoinDomainInput.pipe(
-        HttpApiSchema.asJson({
+      payload: JoinDomainInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.JoinDomainInput,
-    output: Schemas.JoinDomainOutput,
+    input: JoinDomainInput,
+    output: JoinDomainOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1549,14 +1750,14 @@ const listAutomaticTapeCreationPoliciesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListAutomaticTapeCreationPoliciesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAutomaticTapeCreationPoliciesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListAutomaticTapeCreationPoliciesInput,
-    output: Schemas.ListAutomaticTapeCreationPoliciesOutput,
+    input: ListAutomaticTapeCreationPoliciesInput,
+    output: ListAutomaticTapeCreationPoliciesOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1577,14 +1778,14 @@ const listCacheReportsOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas.ListCacheReportsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListCacheReportsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListCacheReportsInput,
-    output: Schemas.ListCacheReportsOutput,
+    input: ListCacheReportsInput,
+    output: ListCacheReportsOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1605,14 +1806,14 @@ const listFileSharesOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: Schemas.ListFileSharesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListFileSharesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListFileSharesInput,
-    output: Schemas.ListFileSharesOutput,
+    input: ListFileSharesInput,
+    output: ListFileSharesOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1633,14 +1834,14 @@ const listFileSystemAssociationsOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: Schemas.ListFileSystemAssociationsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListFileSystemAssociationsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListFileSystemAssociationsInput,
-    output: Schemas.ListFileSystemAssociationsOutput,
+    input: ListFileSystemAssociationsInput,
+    output: ListFileSystemAssociationsOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1661,14 +1862,14 @@ const listGatewaysOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas.ListGatewaysInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListGatewaysInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListGatewaysInput,
-    output: Schemas.ListGatewaysOutput,
+    input: ListGatewaysInput,
+    output: ListGatewaysOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1685,14 +1886,14 @@ const listLocalDisksOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListLocalDisksInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListLocalDisksInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListLocalDisksInput,
-    output: Schemas.ListLocalDisksOutput,
+    input: ListLocalDisksInput,
+    output: ListLocalDisksOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1713,14 +1914,14 @@ const listTagsForResourceOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas.ListTagsForResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsForResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTagsForResourceInput,
-    output: Schemas.ListTagsForResourceOutput,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1741,14 +1942,14 @@ const listTapePoolsOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas.ListTapePoolsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTapePoolsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTapePoolsInput,
-    output: Schemas.ListTapePoolsOutput,
+    input: ListTapePoolsInput,
+    output: ListTapePoolsOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1769,14 +1970,14 @@ const listTapesOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas.ListTapesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTapesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTapesInput,
-    output: Schemas.ListTapesOutput,
+    input: ListTapesInput,
+    output: ListTapesOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1793,14 +1994,14 @@ const listVolumeInitiatorsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListVolumeInitiatorsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListVolumeInitiatorsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListVolumeInitiatorsInput,
-    output: Schemas.ListVolumeInitiatorsOutput,
+    input: ListVolumeInitiatorsInput,
+    output: ListVolumeInitiatorsOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1817,14 +2018,14 @@ const listVolumeRecoveryPointsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListVolumeRecoveryPointsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListVolumeRecoveryPointsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListVolumeRecoveryPointsInput,
-    output: Schemas.ListVolumeRecoveryPointsOutput,
+    input: ListVolumeRecoveryPointsInput,
+    output: ListVolumeRecoveryPointsOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1845,14 +2046,14 @@ const listVolumesOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas.ListVolumesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListVolumesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListVolumesInput,
-    output: Schemas.ListVolumesOutput,
+    input: ListVolumesInput,
+    output: ListVolumesOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1869,14 +2070,14 @@ const notifyWhenUploadedOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.NotifyWhenUploadedInput.pipe(
-        HttpApiSchema.asJson({
+      payload: NotifyWhenUploadedInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.NotifyWhenUploadedInput,
-    output: Schemas.NotifyWhenUploadedOutput,
+    input: NotifyWhenUploadedInput,
+    output: NotifyWhenUploadedOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1893,14 +2094,14 @@ const refreshCacheOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RefreshCacheInput.pipe(
-        HttpApiSchema.asJson({
+      payload: RefreshCacheInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RefreshCacheInput,
-    output: Schemas.RefreshCacheOutput,
+    input: RefreshCacheInput,
+    output: RefreshCacheOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1917,14 +2118,14 @@ const removeTagsFromResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RemoveTagsFromResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: RemoveTagsFromResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RemoveTagsFromResourceInput,
-    output: Schemas.RemoveTagsFromResourceOutput,
+    input: RemoveTagsFromResourceInput,
+    output: RemoveTagsFromResourceOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1941,14 +2142,14 @@ const resetCacheOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ResetCacheInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ResetCacheInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ResetCacheInput,
-    output: Schemas.ResetCacheOutput,
+    input: ResetCacheInput,
+    output: ResetCacheOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1965,14 +2166,14 @@ const retrieveTapeArchiveOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RetrieveTapeArchiveInput.pipe(
-        HttpApiSchema.asJson({
+      payload: RetrieveTapeArchiveInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RetrieveTapeArchiveInput,
-    output: Schemas.RetrieveTapeArchiveOutput,
+    input: RetrieveTapeArchiveInput,
+    output: RetrieveTapeArchiveOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -1989,14 +2190,14 @@ const retrieveTapeRecoveryPointOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RetrieveTapeRecoveryPointInput.pipe(
-        HttpApiSchema.asJson({
+      payload: RetrieveTapeRecoveryPointInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RetrieveTapeRecoveryPointInput,
-    output: Schemas.RetrieveTapeRecoveryPointOutput,
+    input: RetrieveTapeRecoveryPointInput,
+    output: RetrieveTapeRecoveryPointOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2013,14 +2214,14 @@ const setLocalConsolePasswordOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SetLocalConsolePasswordInput.pipe(
-        HttpApiSchema.asJson({
+      payload: SetLocalConsolePasswordInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SetLocalConsolePasswordInput,
-    output: Schemas.SetLocalConsolePasswordOutput,
+    input: SetLocalConsolePasswordInput,
+    output: SetLocalConsolePasswordOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2037,14 +2238,14 @@ const setSMBGuestPasswordOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SetSMBGuestPasswordInput.pipe(
-        HttpApiSchema.asJson({
+      payload: SetSMBGuestPasswordInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SetSMBGuestPasswordInput,
-    output: Schemas.SetSMBGuestPasswordOutput,
+    input: SetSMBGuestPasswordInput,
+    output: SetSMBGuestPasswordOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2061,14 +2262,14 @@ const shutdownGatewayOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ShutdownGatewayInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ShutdownGatewayInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ShutdownGatewayInput,
-    output: Schemas.ShutdownGatewayOutput,
+    input: ShutdownGatewayInput,
+    output: ShutdownGatewayOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2085,14 +2286,14 @@ const startAvailabilityMonitorTestOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartAvailabilityMonitorTestInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StartAvailabilityMonitorTestInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartAvailabilityMonitorTestInput,
-    output: Schemas.StartAvailabilityMonitorTestOutput,
+    input: StartAvailabilityMonitorTestInput,
+    output: StartAvailabilityMonitorTestOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2109,14 +2310,14 @@ const startCacheReportOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartCacheReportInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StartCacheReportInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartCacheReportInput,
-    output: Schemas.StartCacheReportOutput,
+    input: StartCacheReportInput,
+    output: StartCacheReportOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2133,14 +2334,14 @@ const startGatewayOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartGatewayInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StartGatewayInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartGatewayInput,
-    output: Schemas.StartGatewayOutput,
+    input: StartGatewayInput,
+    output: StartGatewayOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2158,14 +2359,14 @@ const updateAutomaticTapeCreationPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateAutomaticTapeCreationPolicyInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateAutomaticTapeCreationPolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateAutomaticTapeCreationPolicyInput,
-    output: Schemas.UpdateAutomaticTapeCreationPolicyOutput,
+    input: UpdateAutomaticTapeCreationPolicyInput,
+    output: UpdateAutomaticTapeCreationPolicyOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2182,14 +2383,14 @@ const updateBandwidthRateLimitOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateBandwidthRateLimitInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateBandwidthRateLimitInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateBandwidthRateLimitInput,
-    output: Schemas.UpdateBandwidthRateLimitOutput,
+    input: UpdateBandwidthRateLimitInput,
+    output: UpdateBandwidthRateLimitOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2207,14 +2408,14 @@ const updateBandwidthRateLimitScheduleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateBandwidthRateLimitScheduleInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateBandwidthRateLimitScheduleInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateBandwidthRateLimitScheduleInput,
-    output: Schemas.UpdateBandwidthRateLimitScheduleOutput,
+    input: UpdateBandwidthRateLimitScheduleInput,
+    output: UpdateBandwidthRateLimitScheduleOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2231,14 +2432,14 @@ const updateChapCredentialsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateChapCredentialsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateChapCredentialsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateChapCredentialsInput,
-    output: Schemas.UpdateChapCredentialsOutput,
+    input: UpdateChapCredentialsInput,
+    output: UpdateChapCredentialsOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2255,14 +2456,14 @@ const updateFileSystemAssociationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateFileSystemAssociationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateFileSystemAssociationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateFileSystemAssociationInput,
-    output: Schemas.UpdateFileSystemAssociationOutput,
+    input: UpdateFileSystemAssociationInput,
+    output: UpdateFileSystemAssociationOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2279,14 +2480,14 @@ const updateGatewayInformationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateGatewayInformationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateGatewayInformationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateGatewayInformationInput,
-    output: Schemas.UpdateGatewayInformationOutput,
+    input: UpdateGatewayInformationInput,
+    output: UpdateGatewayInformationOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2303,14 +2504,14 @@ const updateGatewaySoftwareNowOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateGatewaySoftwareNowInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateGatewaySoftwareNowInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateGatewaySoftwareNowInput,
-    output: Schemas.UpdateGatewaySoftwareNowOutput,
+    input: UpdateGatewaySoftwareNowInput,
+    output: UpdateGatewaySoftwareNowOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2327,14 +2528,14 @@ const updateMaintenanceStartTimeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateMaintenanceStartTimeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateMaintenanceStartTimeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateMaintenanceStartTimeInput,
-    output: Schemas.UpdateMaintenanceStartTimeOutput,
+    input: UpdateMaintenanceStartTimeInput,
+    output: UpdateMaintenanceStartTimeOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2351,14 +2552,14 @@ const updateNFSFileShareOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateNFSFileShareInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateNFSFileShareInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateNFSFileShareInput,
-    output: Schemas.UpdateNFSFileShareOutput,
+    input: UpdateNFSFileShareInput,
+    output: UpdateNFSFileShareOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2375,14 +2576,14 @@ const updateSMBFileShareOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateSMBFileShareInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateSMBFileShareInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateSMBFileShareInput,
-    output: Schemas.UpdateSMBFileShareOutput,
+    input: UpdateSMBFileShareInput,
+    output: UpdateSMBFileShareOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2399,14 +2600,38 @@ const updateSMBFileShareVisibilityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateSMBFileShareVisibilityInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateSMBFileShareVisibilityInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateSMBFileShareVisibilityInput,
-    output: Schemas.UpdateSMBFileShareVisibilityOutput,
+    input: UpdateSMBFileShareVisibilityInput,
+    output: UpdateSMBFileShareVisibilityOutput,
+    errors: [
+      storageGatewayErrorInvalidGatewayRequestException,
+      storageGatewayErrorInternalServerError,
+    ],
+  }) as const;
+
+const updateSMBLdapsSettingsOperation = () =>
+  ({
+    name: "UpdateSMBLdapsSettings",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "StorageGateway_20130630.UpdateSMBLdapsSettings",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: UpdateSMBLdapsSettingsInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: UpdateSMBLdapsSettingsInput,
+    output: UpdateSMBLdapsSettingsOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2423,14 +2648,14 @@ const updateSMBLocalGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateSMBLocalGroupsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateSMBLocalGroupsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateSMBLocalGroupsInput,
-    output: Schemas.UpdateSMBLocalGroupsOutput,
+    input: UpdateSMBLocalGroupsInput,
+    output: UpdateSMBLocalGroupsOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2447,14 +2672,14 @@ const updateSMBSecurityStrategyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateSMBSecurityStrategyInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateSMBSecurityStrategyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateSMBSecurityStrategyInput,
-    output: Schemas.UpdateSMBSecurityStrategyOutput,
+    input: UpdateSMBSecurityStrategyInput,
+    output: UpdateSMBSecurityStrategyOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2471,14 +2696,14 @@ const updateSnapshotScheduleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateSnapshotScheduleInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateSnapshotScheduleInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateSnapshotScheduleInput,
-    output: Schemas.UpdateSnapshotScheduleOutput,
+    input: UpdateSnapshotScheduleInput,
+    output: UpdateSnapshotScheduleOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2495,14 +2720,14 @@ const updateVTLDeviceTypeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateVTLDeviceTypeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateVTLDeviceTypeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateVTLDeviceTypeInput,
-    output: Schemas.UpdateVTLDeviceTypeOutput,
+    input: UpdateVTLDeviceTypeInput,
+    output: UpdateVTLDeviceTypeOutput,
     errors: [
       storageGatewayErrorInvalidGatewayRequestException,
       storageGatewayErrorInternalServerError,
@@ -2511,73 +2736,73 @@ const updateVTLDeviceTypeOperation = () =>
 
 /** Activates the gateway you previously deployed on your host. In the activation process, you specify information such as the Amazon Web Services Region that you want to use for storing snapshots or tapes, the time zone for scheduled snapshots the gateway snapshot schedule window, an activation key, and a name for your gateway. The activation process also associates your gateway with your account. For more information, see UpdateGatewayInformation. */
 export const makeActivateGateway = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(activateGatewayOperation()),
   );
 
 /** Configures one or more gateway local disks as cache for a gateway. This operation is only supported in the cached volume, tape, and file gateway type (see How Storage Gateway works (architecture). */
 export const makeAddCache = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(addCacheOperation()),
   );
 
 /** Adds one or more tags to the specified resource. You use tags to add metadata to resources, which you can use to categorize these resources. For example, you can categorize resources by purpose, owner, environment, or team. Each tag consists of a key and a value, which you define. You can add tags to the following Storage Gateway resources: */
 export const makeAddTagsToResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(addTagsToResourceOperation()),
   );
 
 /** Configures one or more gateway local disks as upload buffer for a specified gateway. This operation is supported for the stored volume, cached volume, and tape gateway types. */
 export const makeAddUploadBuffer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(addUploadBufferOperation()),
   );
 
 /** Configures one or more gateway local disks as working storage for a gateway. This operation is only supported in the stored volume gateway type. This operation is deprecated in cached volume API version 20120630. Use AddUploadBuffer instead. */
 export const makeAddWorkingStorage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(addWorkingStorageOperation()),
   );
 
 /** Assigns a tape to a tape pool for archiving. The tape assigned to a pool is archived in the S3 storage class that is associated with the pool. When you use your backup application to eject the tape, the tape is archived directly into the S3 storage class (S3 Glacier or S3 Glacier Deep Archive) that corresponds to the pool. */
 export const makeAssignTapePool = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(assignTapePoolOperation()),
   );
 
 /** Associate an Amazon FSx file system with the FSx File Gateway. After the association process is complete, the file shares on the Amazon FSx file system are available for access through the gateway. This operation only supports the FSx File Gateway type. */
 export const makeAssociateFileSystem = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(associateFileSystemOperation()),
   );
 
 /** Connects a volume to an iSCSI connection and then attaches the volume to the specified gateway. Detaching and attaching a volume enables you to recover your data from one gateway to a different gateway without creating a snapshot. It also makes it easier to move your volumes from an on-premises gateway to a gateway hosted on an Amazon EC2 instance. */
 export const makeAttachVolume = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(attachVolumeOperation()),
   );
 
 /** Cancels archiving of a virtual tape to the virtual tape shelf (VTS) after the archiving process is initiated. This operation is only supported in the tape gateway type. */
 export const makeCancelArchival = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(cancelArchivalOperation()),
   );
 
 /** Cancels generation of a specified cache report. You can use this operation to manually cancel an IN-PROGRESS report for any reason. This action changes the report status from IN-PROGRESS to CANCELLED. You can only cancel in-progress reports. If the the report you attempt to cancel is in FAILED, ERROR, or COMPLETED state, the cancel operation returns an error. */
 export const makeCancelCacheReport = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(cancelCacheReportOperation()),
   );
 
 /** Cancels retrieval of a virtual tape from the virtual tape shelf (VTS) to a gateway after the retrieval process is initiated. The virtual tape is returned to the VTS. This operation is only supported in the tape gateway type. */
 export const makeCancelRetrieval = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(cancelRetrievalOperation()),
   );
 
 /** Creates a cached volume on a specified cached volume gateway. This operation is only supported in the cached volume gateway type. */
 export const makeCreateCachediSCSIVolume = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       createCachediSCSIVolumeOperation(),
     ),
@@ -2585,25 +2810,25 @@ export const makeCreateCachediSCSIVolume = () =>
 
 /** Creates a Network File System (NFS) file share on an existing S3 File Gateway. In Storage Gateway, a file share is a file system mount point backed by Amazon S3 cloud storage. Storage Gateway exposes file shares using an NFS interface. This operation is only supported for S3 File Gateways. */
 export const makeCreateNFSFileShare = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(createNFSFileShareOperation()),
   );
 
 /** Creates a Server Message Block (SMB) file share on an existing S3 File Gateway. In Storage Gateway, a file share is a file system mount point backed by Amazon S3 cloud storage. Storage Gateway exposes file shares using an SMB interface. This operation is only supported for S3 File Gateways. */
 export const makeCreateSMBFileShare = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(createSMBFileShareOperation()),
   );
 
 /** Initiates a snapshot of a volume. */
 export const makeCreateSnapshot = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(createSnapshotOperation()),
   );
 
 /** Initiates a snapshot of a gateway from a volume recovery point. This operation is only supported in the cached volume gateway type. */
 export const makeCreateSnapshotFromVolumeRecoveryPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       createSnapshotFromVolumeRecoveryPointOperation(),
     ),
@@ -2611,7 +2836,7 @@ export const makeCreateSnapshotFromVolumeRecoveryPoint = () =>
 
 /** Creates a volume on a specified gateway. This operation is only supported in the stored volume gateway type. */
 export const makeCreateStorediSCSIVolume = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       createStorediSCSIVolumeOperation(),
     ),
@@ -2619,25 +2844,25 @@ export const makeCreateStorediSCSIVolume = () =>
 
 /** Creates a new custom tape pool. You can use custom tape pool to enable tape retention lock on tapes that are archived in the custom pool. */
 export const makeCreateTapePool = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(createTapePoolOperation()),
   );
 
 /** Creates a virtual tape by using your own barcode. You write data to the virtual tape and then archive the tape. A barcode is unique and cannot be reused if it has already been used on a tape. This applies to barcodes used on deleted tapes. This operation is only supported in the tape gateway type. */
 export const makeCreateTapeWithBarcode = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(createTapeWithBarcodeOperation()),
   );
 
 /** Creates one or more virtual tapes. You write data to the virtual tapes and then archive the tapes. This operation is only supported in the tape gateway type. */
 export const makeCreateTapes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(createTapesOperation()),
   );
 
 /** Deletes the automatic tape creation policy of a gateway. If you delete this policy, new virtual tapes must be created manually. Use the Amazon Resource Name (ARN) of the gateway in your request to remove the policy. */
 export const makeDeleteAutomaticTapeCreationPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       deleteAutomaticTapeCreationPolicyOperation(),
     ),
@@ -2645,7 +2870,7 @@ export const makeDeleteAutomaticTapeCreationPolicy = () =>
 
 /** Deletes the bandwidth rate limits of a gateway. You can delete either the upload and download bandwidth rate limit, or you can delete both. If you delete only one of the limits, the other limit remains unchanged. To specify which gateway to work with, use the Amazon Resource Name (ARN) of the gateway in your request. This operation is supported only for the stored volume, cached volume, and tape gateway types. */
 export const makeDeleteBandwidthRateLimit = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       deleteBandwidthRateLimitOperation(),
     ),
@@ -2653,61 +2878,61 @@ export const makeDeleteBandwidthRateLimit = () =>
 
 /** Deletes the specified cache report and any associated tags from the Storage Gateway database. You can only delete completed reports. If the status of the report you attempt to delete still IN-PROGRESS, the delete operation returns an error. You can use CancelCacheReport to cancel an IN-PROGRESS report. */
 export const makeDeleteCacheReport = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(deleteCacheReportOperation()),
   );
 
 /** Deletes Challenge-Handshake Authentication Protocol (CHAP) credentials for a specified iSCSI target and initiator pair. This operation is supported in volume and tape gateway types. */
 export const makeDeleteChapCredentials = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(deleteChapCredentialsOperation()),
   );
 
 /** Deletes a file share from an S3 File Gateway. This operation is only supported for S3 File Gateways. */
 export const makeDeleteFileShare = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(deleteFileShareOperation()),
   );
 
 /** Deletes a gateway. To specify which gateway to delete, use the Amazon Resource Name (ARN) of the gateway in your request. The operation deletes the gateway; however, it does not delete the gateway virtual machine (VM) from your host computer. */
 export const makeDeleteGateway = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(deleteGatewayOperation()),
   );
 
 /** Deletes a snapshot of a volume. */
 export const makeDeleteSnapshotSchedule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(deleteSnapshotScheduleOperation()),
   );
 
 /** Deletes the specified virtual tape. This operation is only supported in the tape gateway type. */
 export const makeDeleteTape = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(deleteTapeOperation()),
   );
 
 /** Deletes the specified virtual tape from the virtual tape shelf (VTS). This operation is only supported in the tape gateway type. */
 export const makeDeleteTapeArchive = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(deleteTapeArchiveOperation()),
   );
 
 /** Delete a custom tape pool. A custom tape pool can only be deleted if there are no tapes in the pool and if there are no automatic tape creation policies that reference the custom tape pool. */
 export const makeDeleteTapePool = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(deleteTapePoolOperation()),
   );
 
 /** Deletes the specified storage volume that you previously created using the CreateCachediSCSIVolume or CreateStorediSCSIVolume API. This operation is only supported in the cached volume and stored volume types. For stored volume gateways, the local disk that was configured as the storage volume is not deleted. You can reuse the local disk to create another storage volume. */
 export const makeDeleteVolume = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(deleteVolumeOperation()),
   );
 
 /** Returns information about the most recent high availability monitoring test that was performed on the host in a cluster. If a test isn't performed, the status and start time in the response would be null. */
 export const makeDescribeAvailabilityMonitorTest = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       describeAvailabilityMonitorTestOperation(),
     ),
@@ -2715,7 +2940,7 @@ export const makeDescribeAvailabilityMonitorTest = () =>
 
 /** Returns the bandwidth rate limits of a gateway. By default, these limits are not set, which means no bandwidth rate limiting is in effect. This operation is supported only for the stored volume, cached volume, and tape gateway types. To describe bandwidth rate limits for S3 file gateways, use DescribeBandwidthRateLimitSchedule. */
 export const makeDescribeBandwidthRateLimit = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       describeBandwidthRateLimitOperation(),
     ),
@@ -2723,7 +2948,7 @@ export const makeDescribeBandwidthRateLimit = () =>
 
 /** Returns information about the bandwidth rate limit schedule of a gateway. By default, gateways do not have bandwidth rate limit schedules, which means no bandwidth rate limiting is in effect. This operation is supported only for volume, tape and S3 file gateways. FSx file gateways do not support bandwidth rate limits. */
 export const makeDescribeBandwidthRateLimitSchedule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       describeBandwidthRateLimitScheduleOperation(),
     ),
@@ -2731,19 +2956,19 @@ export const makeDescribeBandwidthRateLimitSchedule = () =>
 
 /** Returns information about the cache of a gateway. This operation is only supported in the cached volume, tape, and file gateway types. */
 export const makeDescribeCache = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(describeCacheOperation()),
   );
 
 /** Returns information about the specified cache report, including completion status and generation progress. */
 export const makeDescribeCacheReport = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(describeCacheReportOperation()),
   );
 
 /** Returns a description of the gateway volumes specified in the request. This operation is only supported in the cached volume gateway types. */
 export const makeDescribeCachediSCSIVolumes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       describeCachediSCSIVolumesOperation(),
     ),
@@ -2751,7 +2976,7 @@ export const makeDescribeCachediSCSIVolumes = () =>
 
 /** Returns an array of Challenge-Handshake Authentication Protocol (CHAP) credentials information for a specified iSCSI target, one for each target-initiator pair. This operation is supported in the volume and tape gateway types. */
 export const makeDescribeChapCredentials = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       describeChapCredentialsOperation(),
     ),
@@ -2759,7 +2984,7 @@ export const makeDescribeChapCredentials = () =>
 
 /** Gets the file system association information. This operation is only supported for FSx File Gateways. */
 export const makeDescribeFileSystemAssociations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       describeFileSystemAssociationsOperation(),
     ),
@@ -2767,7 +2992,7 @@ export const makeDescribeFileSystemAssociations = () =>
 
 /** Returns metadata about a gateway such as its name, network interfaces, time zone, status, and software version. To specify which gateway to describe, use the Amazon Resource Name (ARN) of the gateway in your request. */
 export const makeDescribeGatewayInformation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       describeGatewayInformationOperation(),
     ),
@@ -2775,7 +3000,7 @@ export const makeDescribeGatewayInformation = () =>
 
 /** Returns your gateway's maintenance window schedule information, with values for monthly or weekly cadence, specific day and time to begin maintenance, and which types of updates to apply. Time values returned are for the gateway's time zone. */
 export const makeDescribeMaintenanceStartTime = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       describeMaintenanceStartTimeOperation(),
     ),
@@ -2783,25 +3008,25 @@ export const makeDescribeMaintenanceStartTime = () =>
 
 /** Gets a description for one or more Network File System (NFS) file shares from an S3 File Gateway. This operation is only supported for S3 File Gateways. */
 export const makeDescribeNFSFileShares = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(describeNFSFileSharesOperation()),
   );
 
 /** Gets a description for one or more Server Message Block (SMB) file shares from a S3 File Gateway. This operation is only supported for S3 File Gateways. */
 export const makeDescribeSMBFileShares = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(describeSMBFileSharesOperation()),
   );
 
 /** Gets a description of a Server Message Block (SMB) file share settings from a file gateway. This operation is only supported for file gateways. */
 export const makeDescribeSMBSettings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(describeSMBSettingsOperation()),
   );
 
 /** Describes the snapshot schedule for the specified gateway volume. The snapshot schedule information includes intervals at which snapshots are automatically initiated on the volume. This operation is only supported in the cached volume and stored volume types. */
 export const makeDescribeSnapshotSchedule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       describeSnapshotScheduleOperation(),
     ),
@@ -2809,7 +3034,7 @@ export const makeDescribeSnapshotSchedule = () =>
 
 /** Returns the description of the gateway volumes specified in the request. The list of gateway volumes in the request must be from one gateway. In the response, Storage Gateway returns volume information sorted by volume ARNs. This operation is only supported in stored volume gateway type. */
 export const makeDescribeStorediSCSIVolumes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       describeStorediSCSIVolumesOperation(),
     ),
@@ -2817,13 +3042,13 @@ export const makeDescribeStorediSCSIVolumes = () =>
 
 /** Returns a description of specified virtual tapes in the virtual tape shelf (VTS). This operation is only supported in the tape gateway type. This call returns one page. Use describeTapeArchivesPages to read subsequent pages. */
 export const makeDescribeTapeArchives = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(describeTapeArchivesOperation()),
   );
 
 /** Returns a list of virtual tape recovery points that are available for the specified tape gateway. This call returns one page. Use describeTapeRecoveryPointsPages to read subsequent pages. */
 export const makeDescribeTapeRecoveryPoints = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       describeTapeRecoveryPointsOperation(),
     ),
@@ -2831,49 +3056,49 @@ export const makeDescribeTapeRecoveryPoints = () =>
 
 /** Returns a description of virtual tapes that correspond to the specified Amazon Resource Names (ARNs). If TapeARN is not specified, returns a description of the virtual tapes associated with the specified gateway. This operation is only supported for the tape gateway type. This call returns one page. Use describeTapesPages to read subsequent pages. */
 export const makeDescribeTapes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(describeTapesOperation()),
   );
 
 /** Returns information about the upload buffer of a gateway. This operation is supported for the stored volume, cached volume, and tape gateway types. */
 export const makeDescribeUploadBuffer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(describeUploadBufferOperation()),
   );
 
 /** Returns a description of virtual tape library (VTL) devices for the specified tape gateway. In the response, Storage Gateway returns VTL device information. This call returns one page. Use describeVTLDevicesPages to read subsequent pages. */
 export const makeDescribeVTLDevices = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(describeVTLDevicesOperation()),
   );
 
 /** Returns information about the working storage of a gateway. This operation is only supported in the stored volumes gateway type. This operation is deprecated in cached volumes API version (20120630). Use DescribeUploadBuffer instead. */
 export const makeDescribeWorkingStorage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(describeWorkingStorageOperation()),
   );
 
 /** Disconnects a volume from an iSCSI connection and then detaches the volume from the specified gateway. Detaching and attaching a volume enables you to recover your data from one gateway to a different gateway without creating a snapshot. It also makes it easier to move your volumes from an on-premises gateway to a gateway hosted on an Amazon EC2 instance. This operation is only supported in the volume gateway type. */
 export const makeDetachVolume = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(detachVolumeOperation()),
   );
 
 /** Disables a tape gateway when the gateway is no longer functioning. For example, if your gateway VM is damaged, you can disable the gateway so you can recover virtual tapes. */
 export const makeDisableGateway = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(disableGatewayOperation()),
   );
 
 /** Disassociates an Amazon FSx file system from the specified gateway. After the disassociation process finishes, the gateway can no longer access the Amazon FSx file system. This operation is only supported in the FSx File Gateway type. */
 export const makeDisassociateFileSystem = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(disassociateFileSystemOperation()),
   );
 
 /** Starts a process that cleans the specified file share's cache of file entries that are failing upload to Amazon S3. This API operation reports success if the request is received with valid arguments, and there are no other cache clean operations currently in-progress for the specified file share. After a successful request, the cache clean operation occurs asynchronously and reports progress using CloudWatch logs and notifications. */
 export const makeEvictFilesFailingUpload = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       evictFilesFailingUploadOperation(),
     ),
@@ -2881,13 +3106,13 @@ export const makeEvictFilesFailingUpload = () =>
 
 /** Adds a file gateway to an Active Directory domain. This operation is only supported for file gateways that support the SMB file protocol. */
 export const makeJoinDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(joinDomainOperation()),
   );
 
 /** Lists the automatic tape creation policies for a gateway. If there are no automatic tape creation policies for the gateway, it returns an empty list. */
 export const makeListAutomaticTapeCreationPolicies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       listAutomaticTapeCreationPoliciesOperation(),
     ),
@@ -2895,19 +3120,19 @@ export const makeListAutomaticTapeCreationPolicies = () =>
 
 /** Returns a list of existing cache reports for all file shares associated with your Amazon Web Services account. This list includes all information provided by the DescribeCacheReport action, such as report name, status, completion progress, start time, end time, filters, and tags. This call returns one page. Use listCacheReportsPages to read subsequent pages. */
 export const makeListCacheReports = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(listCacheReportsOperation()),
   );
 
 /** Gets a list of the file shares for a specific S3 File Gateway, or the list of file shares that belong to the calling Amazon Web Services account. This operation is only supported for S3 File Gateways. This call returns one page. Use listFileSharesPages to read subsequent pages. */
 export const makeListFileShares = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(listFileSharesOperation()),
   );
 
 /** Gets a list of FileSystemAssociationSummary objects. Each object contains a summary of a file system association. This operation is only supported for FSx File Gateways. This call returns one page. Use listFileSystemAssociationsPages to read subsequent pages. */
 export const makeListFileSystemAssociations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       listFileSystemAssociationsOperation(),
     ),
@@ -2915,43 +3140,43 @@ export const makeListFileSystemAssociations = () =>
 
 /** Lists gateways owned by an Amazon Web Services account in an Amazon Web Services Region specified in the request. The returned list is ordered by gateway Amazon Resource Name (ARN). This call returns one page. Use listGatewaysPages to read subsequent pages. */
 export const makeListGateways = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(listGatewaysOperation()),
   );
 
 /** Returns a list of the gateway's local disks. To specify which gateway to describe, you use the Amazon Resource Name (ARN) of the gateway in the body of the request. */
 export const makeListLocalDisks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(listLocalDisksOperation()),
   );
 
 /** Lists the tags that have been added to the specified resource. This operation is supported in storage gateways of all types. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(listTagsForResourceOperation()),
   );
 
 /** Lists custom tape pools. You specify custom tape pools to list by specifying one or more custom tape pool Amazon Resource Names (ARNs). If you don't specify a custom tape pool ARN, the operation lists all custom tape pools. This call returns one page. Use listTapePoolsPages to read subsequent pages. */
 export const makeListTapePools = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(listTapePoolsOperation()),
   );
 
 /** Lists virtual tapes in your virtual tape library (VTL) and your virtual tape shelf (VTS). You specify the tapes to list by specifying one or more tape Amazon Resource Names (ARNs). If you don't specify a tape ARN, the operation lists all virtual tapes in both your VTL and VTS. This call returns one page. Use listTapesPages to read subsequent pages. */
 export const makeListTapes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(listTapesOperation()),
   );
 
 /** Lists iSCSI initiators that are connected to a volume. You can use this operation to determine whether a volume is being used or not. This operation is only supported in the cached volume and stored volume gateway types. */
 export const makeListVolumeInitiators = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(listVolumeInitiatorsOperation()),
   );
 
 /** Lists the recovery points for a specified gateway. This operation is only supported in the cached volume gateway type. */
 export const makeListVolumeRecoveryPoints = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       listVolumeRecoveryPointsOperation(),
     ),
@@ -2959,43 +3184,43 @@ export const makeListVolumeRecoveryPoints = () =>
 
 /** Lists the iSCSI stored volumes of a gateway. Results are sorted by volume ARN. The response includes only the volume ARNs. If you want additional volume information, use the DescribeStorediSCSIVolumes or the DescribeCachediSCSIVolumes API. This call returns one page. Use listVolumesPages to read subsequent pages. */
 export const makeListVolumes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(listVolumesOperation()),
   );
 
 /** Sends you notification through Amazon EventBridge when all files written to your file share have been uploaded to Amazon S3. */
 export const makeNotifyWhenUploaded = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(notifyWhenUploadedOperation()),
   );
 
 /** Refreshes the cached inventory of objects for the specified file share. This operation finds objects in the Amazon S3 bucket that were added, removed, or replaced since the gateway last listed the bucket's contents and cached the results. This operation does not import files into the S3 File Gateway cache storage. It only updates the cached inventory to reflect changes in the inventory of the objects in the S3 bucket. This operation is only supported in the S3 File Gateway types. */
 export const makeRefreshCache = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(refreshCacheOperation()),
   );
 
 /** Removes one or more tags from the specified resource. This operation is supported in storage gateways of all types. */
 export const makeRemoveTagsFromResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(removeTagsFromResourceOperation()),
   );
 
 /** Resets all cache disks that have encountered an error and makes the disks available for reconfiguration as cache storage. If your cache disk encounters an error, the gateway prevents read and write operations on virtual tapes in the gateway. For example, an error can occur when a disk is corrupted or removed from the gateway. When a cache is reset, the gateway loses its cache storage. At this point, you can reconfigure the disks as cache disks. This operation is only supported in the cached volume and tape types. */
 export const makeResetCache = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(resetCacheOperation()),
   );
 
 /** Retrieves an archived virtual tape from the virtual tape shelf (VTS) to a tape gateway. Virtual tapes archived in the VTS are not associated with any gateway. However after a tape is retrieved, it is associated with a gateway, even though it is also listed in the VTS, that is, archive. This operation is only supported in the tape gateway type. */
 export const makeRetrieveTapeArchive = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(retrieveTapeArchiveOperation()),
   );
 
 /** Retrieves the recovery point for the specified virtual tape. This operation is only supported in the tape gateway type. */
 export const makeRetrieveTapeRecoveryPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       retrieveTapeRecoveryPointOperation(),
     ),
@@ -3003,7 +3228,7 @@ export const makeRetrieveTapeRecoveryPoint = () =>
 
 /** Sets the password for your VM local console. When you log in to the local console for the first time, you log in to the VM with the default credentials. We recommend that you set a new password. You don't need to know the default password to set a new password. */
 export const makeSetLocalConsolePassword = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       setLocalConsolePasswordOperation(),
     ),
@@ -3011,19 +3236,19 @@ export const makeSetLocalConsolePassword = () =>
 
 /** Sets the password for the guest user smbguest. The smbguest user is the user when the authentication method for the file share is set to GuestAccess. This operation only supported for S3 File Gateways */
 export const makeSetSMBGuestPassword = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(setSMBGuestPasswordOperation()),
   );
 
 /** Shuts down a Tape Gateway or Volume Gateway. To specify which gateway to shut down, use the Amazon Resource Name (ARN) of the gateway in the body of your request. */
 export const makeShutdownGateway = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(shutdownGatewayOperation()),
   );
 
 /** Start a test that verifies that the specified gateway is configured for High Availability monitoring in your host environment. This request only initiates the test and that a successful response only indicates that the test was started. It doesn't indicate that the test passed. For the status of the test, invoke the DescribeAvailabilityMonitorTest API. */
 export const makeStartAvailabilityMonitorTest = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       startAvailabilityMonitorTestOperation(),
     ),
@@ -3031,19 +3256,19 @@ export const makeStartAvailabilityMonitorTest = () =>
 
 /** Starts generating a report of the file metadata currently cached by an S3 File Gateway for a specific file share. You can use this report to identify and resolve issues if you have files failing upload from your gateway to Amazon S3. The report is a CSV file containing a list of files which match the set of filter parameters you specify in the request. */
 export const makeStartCacheReport = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(startCacheReportOperation()),
   );
 
 /** Starts a gateway that you previously shut down (see ShutdownGateway). After the gateway starts, you can then make other API calls, your applications can read from or write to the gateway's storage volumes and you will be able to take snapshot backups. */
 export const makeStartGateway = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(startGatewayOperation()),
   );
 
 /** Updates the automatic tape creation policy of a gateway. Use this to update the policy with a new set of automatic tape creation rules. This is only supported for tape gateways. */
 export const makeUpdateAutomaticTapeCreationPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       updateAutomaticTapeCreationPolicyOperation(),
     ),
@@ -3051,7 +3276,7 @@ export const makeUpdateAutomaticTapeCreationPolicy = () =>
 
 /** Updates the bandwidth rate limits of a gateway. You can update both the upload and download bandwidth rate limit or specify only one of the two. If you don't set a bandwidth rate limit, the existing rate limit remains. This operation is supported only for the stored volume, cached volume, and tape gateway types. To update bandwidth rate limits for S3 file gateways, use UpdateBandwidthRateLimitSchedule. */
 export const makeUpdateBandwidthRateLimit = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       updateBandwidthRateLimitOperation(),
     ),
@@ -3059,7 +3284,7 @@ export const makeUpdateBandwidthRateLimit = () =>
 
 /** Updates the bandwidth rate limit schedule for a specified gateway. By default, gateways do not have bandwidth rate limit schedules, which means no bandwidth rate limiting is in effect. Use this to initiate or update a gateway's bandwidth rate limit schedule. This operation is supported for volume, tape, and S3 file gateways. S3 file gateways support bandwidth rate limits for upload only. FSx file gateways do not support bandwidth rate limits. */
 export const makeUpdateBandwidthRateLimitSchedule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       updateBandwidthRateLimitScheduleOperation(),
     ),
@@ -3067,13 +3292,13 @@ export const makeUpdateBandwidthRateLimitSchedule = () =>
 
 /** Updates the Challenge-Handshake Authentication Protocol (CHAP) credentials for a specified iSCSI target. By default, a gateway does not have CHAP enabled; however, for added security, you might use it. This operation is supported in the volume and tape gateway types. */
 export const makeUpdateChapCredentials = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(updateChapCredentialsOperation()),
   );
 
 /** Updates a file system association. This operation is only supported in the FSx File Gateways. */
 export const makeUpdateFileSystemAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       updateFileSystemAssociationOperation(),
     ),
@@ -3081,15 +3306,15 @@ export const makeUpdateFileSystemAssociation = () =>
 
 /** Updates a gateway's metadata, which includes the gateway's name, time zone, and metadata cache size. To specify which gateway to update, use the Amazon Resource Name (ARN) of the gateway in your request. */
 export const makeUpdateGatewayInformation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       updateGatewayInformationOperation(),
     ),
   );
 
-/** Updates the gateway virtual machine (VM) software. The request immediately triggers the software update. */
+/** Updates the gateway virtual machine (VM) software. The request immediately triggers the software update. By default, the gateway updates to the latest software version that is available to it. To update the gateway to a specific software version that was already made available to it instead, specify TargetSoftwareVersion. You can't specify TargetSoftwareVersion for Amazon FSx File Gateway. */
 export const makeUpdateGatewaySoftwareNow = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       updateGatewaySoftwareNowOperation(),
     ),
@@ -3097,7 +3322,7 @@ export const makeUpdateGatewaySoftwareNow = () =>
 
 /** Updates a gateway's maintenance window schedule, with settings for monthly or weekly cadence, specific day and time to begin maintenance, and which types of updates to apply. Time configuration uses the gateway's time zone. You can pass values for a complete maintenance schedule, or update policy, or both. Previous values will persist for whichever setting you choose not to modify. If an incomplete or invalid maintenance schedule is passed, the entire request will be rejected with an error and no changes will occur. */
 export const makeUpdateMaintenanceStartTime = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       updateMaintenanceStartTimeOperation(),
     ),
@@ -3105,33 +3330,39 @@ export const makeUpdateMaintenanceStartTime = () =>
 
 /** Updates a Network File System (NFS) file share. This operation is only supported in S3 File Gateways. */
 export const makeUpdateNFSFileShare = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(updateNFSFileShareOperation()),
   );
 
 /** Updates a Server Message Block (SMB) file share. This operation is only supported for S3 File Gateways. */
 export const makeUpdateSMBFileShare = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(updateSMBFileShareOperation()),
   );
 
 /** Controls whether the shares on an S3 File Gateway are visible in a net view or browse list. The operation is only supported for S3 File Gateways. */
 export const makeUpdateSMBFileShareVisibility = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       updateSMBFileShareVisibilityOperation(),
     ),
   );
 
+/** Sets the transport that an Amazon S3 file gateway uses to communicate with your Active Directory domain controllers, and optionally sets the certificate authority (CA) certificates that the gateway trusts for LDAPS. With LDAPS, the gateway sends LDAP traffic to the domain controller over TCP port 636 and no longer needs port 389. It checks that each domain controller's certificate chains to a CA certificate in the bundle and contains the domain controller's fully qualified domain name (FQDN). It doesn't check whether a certificate has been revoked. To stop trusting a CA, replace the bundle with one that doesn't contain it. This action is only supported for Amazon S3 file gateways. */
+export const makeUpdateSMBLdapsSettings = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(storageGatewayService)(updateSMBLdapsSettingsOperation()),
+  );
+
 /** Updates the list of Active Directory users and groups that have special permissions for SMB file shares on the gateway. */
 export const makeUpdateSMBLocalGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(updateSMBLocalGroupsOperation()),
   );
 
 /** Updates the SMB security strategy level for an Amazon S3 file gateway. This action is only supported for Amazon S3 file gateways. */
 export const makeUpdateSMBSecurityStrategy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(
       updateSMBSecurityStrategyOperation(),
     ),
@@ -3139,18 +3370,18 @@ export const makeUpdateSMBSecurityStrategy = () =>
 
 /** Updates a snapshot schedule configured for a gateway volume. This operation is only supported in the cached volume and stored volume gateway types. */
 export const makeUpdateSnapshotSchedule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(updateSnapshotScheduleOperation()),
   );
 
 /** Updates the type of medium changer in a tape gateway. When you activate a tape gateway, you select a medium changer type for the tape gateway. This operation enables you to select a different type of medium changer after a tape gateway is activated. This operation is only supported in the tape gateway type. */
 export const makeUpdateVTLDeviceType = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(storageGatewayService)(updateVTLDeviceTypeOperation()),
   );
 
 /** The makeStorageGatewayClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeStorageGatewayClient = /* @__PURE__ */ FxEffect.map(
+export const makeStorageGatewayClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(storageGatewayService);
@@ -3406,7 +3637,7 @@ export const makeStorageGatewayClient = /* @__PURE__ */ FxEffect.map(
       updateGatewayInformation: bindOperation(
         updateGatewayInformationOperation(),
       ),
-      /** Updates the gateway virtual machine (VM) software. The request immediately triggers the software update. */
+      /** Updates the gateway virtual machine (VM) software. The request immediately triggers the software update. By default, the gateway updates to the latest software version that is available to it. To update the gateway to a specific software version that was already made available to it instead, specify TargetSoftwareVersion. You can't specify TargetSoftwareVersion for Amazon FSx File Gateway. */
       updateGatewaySoftwareNow: bindOperation(
         updateGatewaySoftwareNowOperation(),
       ),
@@ -3422,6 +3653,8 @@ export const makeStorageGatewayClient = /* @__PURE__ */ FxEffect.map(
       updateSMBFileShareVisibility: bindOperation(
         updateSMBFileShareVisibilityOperation(),
       ),
+      /** Sets the transport that an Amazon S3 file gateway uses to communicate with your Active Directory domain controllers, and optionally sets the certificate authority (CA) certificates that the gateway trusts for LDAPS. With LDAPS, the gateway sends LDAP traffic to the domain controller over TCP port 636 and no longer needs port 389. It checks that each domain controller's certificate chains to a CA certificate in the bundle and contains the domain controller's fully qualified domain name (FQDN). It doesn't check whether a certificate has been revoked. To stop trusting a CA, replace the bundle with one that doesn't contain it. This action is only supported for Amazon S3 file gateways. */
+      updateSMBLdapsSettings: bindOperation(updateSMBLdapsSettingsOperation()),
       /** Updates the list of Active Directory users and groups that have special permissions for SMB file shares on the gateway. */
       updateSMBLocalGroups: bindOperation(updateSMBLocalGroupsOperation()),
       /** Updates the SMB security strategy level for an Amazon S3 file gateway. This action is only supported for Amazon S3 file gateways. */

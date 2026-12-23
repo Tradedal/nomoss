@@ -3,191 +3,195 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ActivateMessageTemplateRequest as Schemas_ActivateMessageTemplateRequest,
-  ActivateMessageTemplateResponseContent as Schemas_ActivateMessageTemplateResponseContent,
-  ConflictException as Schemas_ConflictException,
-  CreateAIAgentRequest as Schemas_CreateAIAgentRequest,
-  CreateAIAgentResponseContent as Schemas_CreateAIAgentResponseContent,
-  CreateAIAgentVersionRequest as Schemas_CreateAIAgentVersionRequest,
-  CreateAIAgentVersionResponseContent as Schemas_CreateAIAgentVersionResponseContent,
-  CreateAIGuardrailRequest as Schemas_CreateAIGuardrailRequest,
-  CreateAIGuardrailResponseContent as Schemas_CreateAIGuardrailResponseContent,
-  CreateAIGuardrailVersionRequest as Schemas_CreateAIGuardrailVersionRequest,
-  CreateAIGuardrailVersionResponseContent as Schemas_CreateAIGuardrailVersionResponseContent,
-  CreateAIPromptRequest as Schemas_CreateAIPromptRequest,
-  CreateAIPromptResponseContent as Schemas_CreateAIPromptResponseContent,
-  CreateAIPromptVersionRequest as Schemas_CreateAIPromptVersionRequest,
-  CreateAIPromptVersionResponseContent as Schemas_CreateAIPromptVersionResponseContent,
-  CreateAssistantAssociationRequest as Schemas_CreateAssistantAssociationRequest,
-  CreateAssistantAssociationResponseContent as Schemas_CreateAssistantAssociationResponseContent,
-  CreateAssistantRequest as Schemas_CreateAssistantRequest,
-  CreateAssistantResponseContent as Schemas_CreateAssistantResponseContent,
-  CreateContentAssociationRequest as Schemas_CreateContentAssociationRequest,
-  CreateContentAssociationResponseContent as Schemas_CreateContentAssociationResponseContent,
-  CreateContentRequest as Schemas_CreateContentRequest,
-  CreateContentResponseContent as Schemas_CreateContentResponseContent,
-  CreateKnowledgeBaseRequest as Schemas_CreateKnowledgeBaseRequest,
-  CreateKnowledgeBaseResponseContent as Schemas_CreateKnowledgeBaseResponseContent,
-  CreateMessageTemplateAttachmentRequest as Schemas_CreateMessageTemplateAttachmentRequest,
-  CreateMessageTemplateAttachmentResponseContent as Schemas_CreateMessageTemplateAttachmentResponseContent,
-  CreateMessageTemplateRequest as Schemas_CreateMessageTemplateRequest,
-  CreateMessageTemplateResponseContent as Schemas_CreateMessageTemplateResponseContent,
-  CreateMessageTemplateVersionRequest as Schemas_CreateMessageTemplateVersionRequest,
-  CreateMessageTemplateVersionResponseContent as Schemas_CreateMessageTemplateVersionResponseContent,
-  CreateQuickResponseRequest as Schemas_CreateQuickResponseRequest,
-  CreateQuickResponseResponseContent as Schemas_CreateQuickResponseResponseContent,
-  CreateSessionRequest as Schemas_CreateSessionRequest,
-  CreateSessionResponseContent as Schemas_CreateSessionResponseContent,
-  DeactivateMessageTemplateRequest as Schemas_DeactivateMessageTemplateRequest,
-  DeactivateMessageTemplateResponseContent as Schemas_DeactivateMessageTemplateResponseContent,
-  DeleteAIAgentRequest as Schemas_DeleteAIAgentRequest,
-  DeleteAIAgentVersionRequest as Schemas_DeleteAIAgentVersionRequest,
-  DeleteAIGuardrailRequest as Schemas_DeleteAIGuardrailRequest,
-  DeleteAIGuardrailVersionRequest as Schemas_DeleteAIGuardrailVersionRequest,
-  DeleteAIPromptRequest as Schemas_DeleteAIPromptRequest,
-  DeleteAIPromptVersionRequest as Schemas_DeleteAIPromptVersionRequest,
-  DeleteAssistantAssociationRequest as Schemas_DeleteAssistantAssociationRequest,
-  DeleteAssistantRequest as Schemas_DeleteAssistantRequest,
-  DeleteContentAssociationRequest as Schemas_DeleteContentAssociationRequest,
-  DeleteContentRequest as Schemas_DeleteContentRequest,
-  DeleteImportJobRequest as Schemas_DeleteImportJobRequest,
-  DeleteKnowledgeBaseRequest as Schemas_DeleteKnowledgeBaseRequest,
-  DeleteMessageTemplateAttachmentRequest as Schemas_DeleteMessageTemplateAttachmentRequest,
-  DeleteMessageTemplateRequest as Schemas_DeleteMessageTemplateRequest,
-  DeleteQuickResponseRequest as Schemas_DeleteQuickResponseRequest,
-  DependencyFailedException as Schemas_DependencyFailedException,
-  GetAIAgentRequest as Schemas_GetAIAgentRequest,
-  GetAIAgentResponseContent as Schemas_GetAIAgentResponseContent,
-  GetAIGuardrailRequest as Schemas_GetAIGuardrailRequest,
-  GetAIGuardrailResponseContent as Schemas_GetAIGuardrailResponseContent,
-  GetAIPromptRequest as Schemas_GetAIPromptRequest,
-  GetAIPromptResponseContent as Schemas_GetAIPromptResponseContent,
-  GetAssistantAssociationRequest as Schemas_GetAssistantAssociationRequest,
-  GetAssistantAssociationResponseContent as Schemas_GetAssistantAssociationResponseContent,
-  GetAssistantRequest as Schemas_GetAssistantRequest,
-  GetAssistantResponseContent as Schemas_GetAssistantResponseContent,
-  GetContentAssociationRequest as Schemas_GetContentAssociationRequest,
-  GetContentAssociationResponseContent as Schemas_GetContentAssociationResponseContent,
-  GetContentRequest as Schemas_GetContentRequest,
-  GetContentResponseContent as Schemas_GetContentResponseContent,
-  GetContentSummaryRequest as Schemas_GetContentSummaryRequest,
-  GetContentSummaryResponseContent as Schemas_GetContentSummaryResponseContent,
-  GetImportJobRequest as Schemas_GetImportJobRequest,
-  GetImportJobResponseContent as Schemas_GetImportJobResponseContent,
-  GetKnowledgeBaseRequest as Schemas_GetKnowledgeBaseRequest,
-  GetKnowledgeBaseResponseContent as Schemas_GetKnowledgeBaseResponseContent,
-  GetMessageTemplateRequest as Schemas_GetMessageTemplateRequest,
-  GetMessageTemplateResponseContent as Schemas_GetMessageTemplateResponseContent,
-  GetNextMessageRequest as Schemas_GetNextMessageRequest,
-  GetNextMessageResponseContent as Schemas_GetNextMessageResponseContent,
-  GetQuickResponseRequest as Schemas_GetQuickResponseRequest,
-  GetQuickResponseResponseContent as Schemas_GetQuickResponseResponseContent,
-  GetRecommendationsRequest as Schemas_GetRecommendationsRequest,
-  GetRecommendationsResponseContent as Schemas_GetRecommendationsResponseContent,
-  GetSessionRequest as Schemas_GetSessionRequest,
-  GetSessionResponseContent as Schemas_GetSessionResponseContent,
-  ListAIAgentsRequest as Schemas_ListAIAgentsRequest,
-  ListAIAgentsResponseContent as Schemas_ListAIAgentsResponseContent,
-  ListAIAgentVersionsRequest as Schemas_ListAIAgentVersionsRequest,
-  ListAIAgentVersionsResponseContent as Schemas_ListAIAgentVersionsResponseContent,
-  ListAIGuardrailsRequest as Schemas_ListAIGuardrailsRequest,
-  ListAIGuardrailsResponseContent as Schemas_ListAIGuardrailsResponseContent,
-  ListAIGuardrailVersionsRequest as Schemas_ListAIGuardrailVersionsRequest,
-  ListAIGuardrailVersionsResponseContent as Schemas_ListAIGuardrailVersionsResponseContent,
-  ListAIPromptsRequest as Schemas_ListAIPromptsRequest,
-  ListAIPromptsResponseContent as Schemas_ListAIPromptsResponseContent,
-  ListAIPromptVersionsRequest as Schemas_ListAIPromptVersionsRequest,
-  ListAIPromptVersionsResponseContent as Schemas_ListAIPromptVersionsResponseContent,
-  ListAssistantAssociationsRequest as Schemas_ListAssistantAssociationsRequest,
-  ListAssistantAssociationsResponseContent as Schemas_ListAssistantAssociationsResponseContent,
-  ListAssistantsRequest as Schemas_ListAssistantsRequest,
-  ListAssistantsResponseContent as Schemas_ListAssistantsResponseContent,
-  ListContentAssociationsRequest as Schemas_ListContentAssociationsRequest,
-  ListContentAssociationsResponseContent as Schemas_ListContentAssociationsResponseContent,
-  ListContentsRequest as Schemas_ListContentsRequest,
-  ListContentsResponseContent as Schemas_ListContentsResponseContent,
-  ListImportJobsRequest as Schemas_ListImportJobsRequest,
-  ListImportJobsResponseContent as Schemas_ListImportJobsResponseContent,
-  ListKnowledgeBasesRequest as Schemas_ListKnowledgeBasesRequest,
-  ListKnowledgeBasesResponseContent as Schemas_ListKnowledgeBasesResponseContent,
-  ListMessagesRequest as Schemas_ListMessagesRequest,
-  ListMessagesResponseContent as Schemas_ListMessagesResponseContent,
-  ListMessageTemplatesRequest as Schemas_ListMessageTemplatesRequest,
-  ListMessageTemplatesResponseContent as Schemas_ListMessageTemplatesResponseContent,
-  ListMessageTemplateVersionsRequest as Schemas_ListMessageTemplateVersionsRequest,
-  ListMessageTemplateVersionsResponseContent as Schemas_ListMessageTemplateVersionsResponseContent,
-  ListModelsRequest as Schemas_ListModelsRequest,
-  ListModelsResponseContent as Schemas_ListModelsResponseContent,
-  ListQuickResponsesRequest as Schemas_ListQuickResponsesRequest,
-  ListQuickResponsesResponseContent as Schemas_ListQuickResponsesResponseContent,
-  ListSpansRequest as Schemas_ListSpansRequest,
-  ListSpansResponseContent as Schemas_ListSpansResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  NotifyRecommendationsReceivedRequest as Schemas_NotifyRecommendationsReceivedRequest,
-  NotifyRecommendationsReceivedResponseContent as Schemas_NotifyRecommendationsReceivedResponseContent,
-  PreconditionFailedException as Schemas_PreconditionFailedException,
-  PutFeedbackRequest as Schemas_PutFeedbackRequest,
-  PutFeedbackResponseContent as Schemas_PutFeedbackResponseContent,
-  QueryAssistantRequest as Schemas_QueryAssistantRequest,
-  QueryAssistantResponseContent as Schemas_QueryAssistantResponseContent,
-  RemoveAssistantAIAgentRequest as Schemas_RemoveAssistantAIAgentRequest,
-  RemoveKnowledgeBaseTemplateUriRequest as Schemas_RemoveKnowledgeBaseTemplateUriRequest,
-  RenderMessageTemplateRequest as Schemas_RenderMessageTemplateRequest,
-  RenderMessageTemplateResponseContent as Schemas_RenderMessageTemplateResponseContent,
-  RequestTimeoutException as Schemas_RequestTimeoutException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  RetrieveRequest as Schemas_RetrieveRequest,
-  RetrieveResponseContent as Schemas_RetrieveResponseContent,
-  SearchContentRequest as Schemas_SearchContentRequest,
-  SearchContentResponseContent as Schemas_SearchContentResponseContent,
-  SearchMessageTemplatesRequest as Schemas_SearchMessageTemplatesRequest,
-  SearchMessageTemplatesResponseContent as Schemas_SearchMessageTemplatesResponseContent,
-  SearchQuickResponsesRequest as Schemas_SearchQuickResponsesRequest,
-  SearchQuickResponsesResponseContent as Schemas_SearchQuickResponsesResponseContent,
-  SearchSessionsRequest as Schemas_SearchSessionsRequest,
-  SearchSessionsResponseContent as Schemas_SearchSessionsResponseContent,
-  SendMessageRequest as Schemas_SendMessageRequest,
-  SendMessageResponseContent as Schemas_SendMessageResponseContent,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartContentUploadRequest as Schemas_StartContentUploadRequest,
-  StartContentUploadResponseContent as Schemas_StartContentUploadResponseContent,
-  StartImportJobRequest as Schemas_StartImportJobRequest,
-  StartImportJobResponseContent as Schemas_StartImportJobResponseContent,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  TooManyTagsException as Schemas_TooManyTagsException,
-  UnauthorizedException as Schemas_UnauthorizedException,
-  UnprocessableContentException as Schemas_UnprocessableContentException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateAIAgentRequest as Schemas_UpdateAIAgentRequest,
-  UpdateAIAgentResponseContent as Schemas_UpdateAIAgentResponseContent,
-  UpdateAIGuardrailRequest as Schemas_UpdateAIGuardrailRequest,
-  UpdateAIGuardrailResponseContent as Schemas_UpdateAIGuardrailResponseContent,
-  UpdateAIPromptRequest as Schemas_UpdateAIPromptRequest,
-  UpdateAIPromptResponseContent as Schemas_UpdateAIPromptResponseContent,
-  UpdateAssistantAIAgentRequest as Schemas_UpdateAssistantAIAgentRequest,
-  UpdateAssistantAIAgentResponseContent as Schemas_UpdateAssistantAIAgentResponseContent,
-  UpdateContentRequest as Schemas_UpdateContentRequest,
-  UpdateContentResponseContent as Schemas_UpdateContentResponseContent,
-  UpdateKnowledgeBaseTemplateUriRequest as Schemas_UpdateKnowledgeBaseTemplateUriRequest,
-  UpdateKnowledgeBaseTemplateUriResponseContent as Schemas_UpdateKnowledgeBaseTemplateUriResponseContent,
-  UpdateMessageTemplateMetadataRequest as Schemas_UpdateMessageTemplateMetadataRequest,
-  UpdateMessageTemplateMetadataResponseContent as Schemas_UpdateMessageTemplateMetadataResponseContent,
-  UpdateMessageTemplateRequest as Schemas_UpdateMessageTemplateRequest,
-  UpdateMessageTemplateResponseContent as Schemas_UpdateMessageTemplateResponseContent,
-  UpdateQuickResponseRequest as Schemas_UpdateQuickResponseRequest,
-  UpdateQuickResponseResponseContent as Schemas_UpdateQuickResponseResponseContent,
-  UpdateSessionDataRequest as Schemas_UpdateSessionDataRequest,
-  UpdateSessionDataResponseContent as Schemas_UpdateSessionDataResponseContent,
-  UpdateSessionRequest as Schemas_UpdateSessionRequest,
-  UpdateSessionResponseContent as Schemas_UpdateSessionResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ActivateMessageTemplateRequest,
+  ActivateMessageTemplateResponseContent,
+  ConflictException,
+  CreateAIAgentRequest,
+  CreateAIAgentResponseContent,
+  CreateAIAgentVersionRequest,
+  CreateAIAgentVersionResponseContent,
+  CreateAIGuardrailRequest,
+  CreateAIGuardrailResponseContent,
+  CreateAIGuardrailVersionRequest,
+  CreateAIGuardrailVersionResponseContent,
+  CreateAIPromptRequest,
+  CreateAIPromptResponseContent,
+  CreateAIPromptVersionRequest,
+  CreateAIPromptVersionResponseContent,
+  CreateAssistantAssociationRequest,
+  CreateAssistantAssociationResponseContent,
+  CreateAssistantRequest,
+  CreateAssistantResponseContent,
+  CreateContentAssociationRequest,
+  CreateContentAssociationResponseContent,
+  CreateContentRequest,
+  CreateContentResponseContent,
+  CreateKnowledgeBaseRequest,
+  CreateKnowledgeBaseResponseContent,
+  CreateMessageTemplateAttachmentRequest,
+  CreateMessageTemplateAttachmentResponseContent,
+  CreateMessageTemplateRequest,
+  CreateMessageTemplateResponseContent,
+  CreateMessageTemplateVersionRequest,
+  CreateMessageTemplateVersionResponseContent,
+  CreateQuickResponseRequest,
+  CreateQuickResponseResponseContent,
+  CreateSessionRequest,
+  CreateSessionResponseContent,
+  DeactivateMessageTemplateRequest,
+  DeactivateMessageTemplateResponseContent,
+  DeleteAIAgentRequest,
+  DeleteAIAgentVersionRequest,
+  DeleteAIGuardrailRequest,
+  DeleteAIGuardrailVersionRequest,
+  DeleteAIPromptRequest,
+  DeleteAIPromptVersionRequest,
+  DeleteAssistantAssociationRequest,
+  DeleteAssistantRequest,
+  DeleteContentAssociationRequest,
+  DeleteContentRequest,
+  DeleteImportJobRequest,
+  DeleteKnowledgeBaseRequest,
+  DeleteMessageTemplateAttachmentRequest,
+  DeleteMessageTemplateRequest,
+  DeleteQuickResponseRequest,
+  DependencyFailedException,
+  GetAIAgentRequest,
+  GetAIAgentResponseContent,
+  GetAIGuardrailRequest,
+  GetAIGuardrailResponseContent,
+  GetAIPromptRequest,
+  GetAIPromptResponseContent,
+  GetAssistantAssociationRequest,
+  GetAssistantAssociationResponseContent,
+  GetAssistantRequest,
+  GetAssistantResponseContent,
+  GetContentAssociationRequest,
+  GetContentAssociationResponseContent,
+  GetContentRequest,
+  GetContentResponseContent,
+  GetContentSummaryRequest,
+  GetContentSummaryResponseContent,
+  GetImportJobRequest,
+  GetImportJobResponseContent,
+  GetKnowledgeBaseRequest,
+  GetKnowledgeBaseResponseContent,
+  GetMessageTemplateRequest,
+  GetMessageTemplateResponseContent,
+  GetNextMessageRequest,
+  GetNextMessageResponseContent,
+  GetQuickResponseRequest,
+  GetQuickResponseResponseContent,
+  GetRecommendationsRequest,
+  GetRecommendationsResponseContent,
+  GetSessionRequest,
+  GetSessionResponseContent,
+  ListAIAgentsRequest,
+  ListAIAgentsResponseContent,
+  ListAIAgentVersionsRequest,
+  ListAIAgentVersionsResponseContent,
+  ListAIGuardrailsRequest,
+  ListAIGuardrailsResponseContent,
+  ListAIGuardrailVersionsRequest,
+  ListAIGuardrailVersionsResponseContent,
+  ListAIPromptsRequest,
+  ListAIPromptsResponseContent,
+  ListAIPromptVersionsRequest,
+  ListAIPromptVersionsResponseContent,
+  ListAssistantAssociationsRequest,
+  ListAssistantAssociationsResponseContent,
+  ListAssistantsRequest,
+  ListAssistantsResponseContent,
+  ListContentAssociationsRequest,
+  ListContentAssociationsResponseContent,
+  ListContentsRequest,
+  ListContentsResponseContent,
+  ListImportJobsRequest,
+  ListImportJobsResponseContent,
+  ListKnowledgeBasesRequest,
+  ListKnowledgeBasesResponseContent,
+  ListMessagesRequest,
+  ListMessagesResponseContent,
+  ListMessageTemplatesRequest,
+  ListMessageTemplatesResponseContent,
+  ListMessageTemplateVersionsRequest,
+  ListMessageTemplateVersionsResponseContent,
+  ListModelsRequest,
+  ListModelsResponseContent,
+  ListQuickResponsesRequest,
+  ListQuickResponsesResponseContent,
+  ListSpansRequest,
+  ListSpansResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  NotifyRecommendationsReceivedRequest,
+  NotifyRecommendationsReceivedResponseContent,
+  PreconditionFailedException,
+  PutFeedbackRequest,
+  PutFeedbackResponseContent,
+  QueryAssistantRequest,
+  QueryAssistantResponseContent,
+  RegisterAssistantReplicaKeyRequest,
+  RegisterAssistantReplicaKeyResponseContent,
+  RegisterKnowledgeBaseReplicaKeyRequest,
+  RegisterKnowledgeBaseReplicaKeyResponseContent,
+  RemoveAssistantAIAgentRequest,
+  RemoveKnowledgeBaseTemplateUriRequest,
+  RenderMessageTemplateRequest,
+  RenderMessageTemplateResponseContent,
+  RequestTimeoutException,
+  ResourceNotFoundException,
+  RetrieveRequest,
+  RetrieveResponseContent,
+  SearchContentRequest,
+  SearchContentResponseContent,
+  SearchMessageTemplatesRequest,
+  SearchMessageTemplatesResponseContent,
+  SearchQuickResponsesRequest,
+  SearchQuickResponsesResponseContent,
+  SearchSessionsRequest,
+  SearchSessionsResponseContent,
+  SendMessageRequest,
+  SendMessageResponseContent,
+  ServiceQuotaExceededException,
+  StartContentUploadRequest,
+  StartContentUploadResponseContent,
+  StartImportJobRequest,
+  StartImportJobResponseContent,
+  TagResourceRequest,
+  ThrottlingException,
+  TooManyTagsException,
+  UnauthorizedException,
+  UnprocessableContentException,
+  UntagResourceRequest,
+  UpdateAIAgentRequest,
+  UpdateAIAgentResponseContent,
+  UpdateAIGuardrailRequest,
+  UpdateAIGuardrailResponseContent,
+  UpdateAIPromptRequest,
+  UpdateAIPromptResponseContent,
+  UpdateAssistantAIAgentRequest,
+  UpdateAssistantAIAgentResponseContent,
+  UpdateContentRequest,
+  UpdateContentResponseContent,
+  UpdateKnowledgeBaseTemplateUriRequest,
+  UpdateKnowledgeBaseTemplateUriResponseContent,
+  UpdateMessageTemplateMetadataRequest,
+  UpdateMessageTemplateMetadataResponseContent,
+  UpdateMessageTemplateRequest,
+  UpdateMessageTemplateResponseContent,
+  UpdateQuickResponseRequest,
+  UpdateQuickResponseResponseContent,
+  UpdateSessionDataRequest,
+  UpdateSessionDataResponseContent,
+  UpdateSessionRequest,
+  UpdateSessionResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const qConnectService: AwsServiceDefinition = {
@@ -320,73 +324,73 @@ export const qConnectService: AwsServiceDefinition = {
 const qConnectErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const qConnectErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const qConnectErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const qConnectErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: {},
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const qConnectErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const qConnectErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const qConnectErrorUnauthorizedException = {
   name: "UnauthorizedException",
   retryable: null,
-  schema: Schemas_UnauthorizedException,
+  schema: UnauthorizedException,
 };
 
 const qConnectErrorDependencyFailedException = {
   name: "DependencyFailedException",
   retryable: null,
-  schema: Schemas_DependencyFailedException,
+  schema: DependencyFailedException,
 };
 
 const qConnectErrorUnprocessableContentException = {
   name: "UnprocessableContentException",
   retryable: null,
-  schema: Schemas_UnprocessableContentException,
+  schema: UnprocessableContentException,
 };
 
 const qConnectErrorRequestTimeoutException = {
   name: "RequestTimeoutException",
   retryable: {},
-  schema: Schemas_RequestTimeoutException,
+  schema: RequestTimeoutException,
 };
 
 const qConnectErrorTooManyTagsException = {
   name: "TooManyTagsException",
   retryable: null,
-  schema: Schemas_TooManyTagsException,
+  schema: TooManyTagsException,
 };
 
 const qConnectErrorPreconditionFailedException = {
   name: "PreconditionFailedException",
   retryable: null,
-  schema: Schemas_PreconditionFailedException,
+  schema: PreconditionFailedException,
 };
 
 const activateMessageTemplateOperation = () =>
@@ -398,15 +402,15 @@ const activateMessageTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ActivateMessageTemplateRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId", "messageTemplateId"]),
+      params: ActivateMessageTemplateRequest.mapFields(
+        pick(["knowledgeBaseId", "messageTemplateId"]),
       ),
-      payload: Schemas_ActivateMessageTemplateRequest.mapFields(
-        FxStruct_pick(["versionNumber"]),
+      payload: ActivateMessageTemplateRequest.mapFields(
+        pick(["versionNumber"]),
       ),
     },
-    input: Schemas_ActivateMessageTemplateRequest,
-    output: Schemas_ActivateMessageTemplateResponseContent,
+    input: ActivateMessageTemplateRequest,
+    output: ActivateMessageTemplateResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -426,11 +430,9 @@ const createAIAgentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateAIAgentRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
-      payload: Schemas_CreateAIAgentRequest.mapFields(
-        FxStruct_pick([
+      params: CreateAIAgentRequest.mapFields(pick(["assistantId"])),
+      payload: CreateAIAgentRequest.mapFields(
+        pick([
           "configuration",
           "clientToken",
           "visibilityStatus",
@@ -441,8 +443,8 @@ const createAIAgentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateAIAgentRequest,
-    output: Schemas_CreateAIAgentResponseContent,
+    input: CreateAIAgentRequest,
+    output: CreateAIAgentResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -464,15 +466,15 @@ const createAIAgentVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateAIAgentVersionRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiAgentId"]),
+      params: CreateAIAgentVersionRequest.mapFields(
+        pick(["assistantId", "aiAgentId"]),
       ),
-      payload: Schemas_CreateAIAgentVersionRequest.mapFields(
-        FxStruct_pick(["modifiedTime", "clientToken"]),
+      payload: CreateAIAgentVersionRequest.mapFields(
+        pick(["modifiedTime", "clientToken"]),
       ),
     },
-    input: Schemas_CreateAIAgentVersionRequest,
-    output: Schemas_CreateAIAgentVersionResponseContent,
+    input: CreateAIAgentVersionRequest,
+    output: CreateAIAgentVersionResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -494,11 +496,9 @@ const createAIGuardrailOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateAIGuardrailRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
-      payload: Schemas_CreateAIGuardrailRequest.mapFields(
-        FxStruct_pick([
+      params: CreateAIGuardrailRequest.mapFields(pick(["assistantId"])),
+      payload: CreateAIGuardrailRequest.mapFields(
+        pick([
           "clientToken",
           "blockedOutputsMessaging",
           "visibilityStatus",
@@ -514,8 +514,8 @@ const createAIGuardrailOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateAIGuardrailRequest,
-    output: Schemas_CreateAIGuardrailResponseContent,
+    input: CreateAIGuardrailRequest,
+    output: CreateAIGuardrailResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -537,15 +537,15 @@ const createAIGuardrailVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateAIGuardrailVersionRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiGuardrailId"]),
+      params: CreateAIGuardrailVersionRequest.mapFields(
+        pick(["assistantId", "aiGuardrailId"]),
       ),
-      payload: Schemas_CreateAIGuardrailVersionRequest.mapFields(
-        FxStruct_pick(["modifiedTime", "clientToken"]),
+      payload: CreateAIGuardrailVersionRequest.mapFields(
+        pick(["modifiedTime", "clientToken"]),
       ),
     },
-    input: Schemas_CreateAIGuardrailVersionRequest,
-    output: Schemas_CreateAIGuardrailVersionResponseContent,
+    input: CreateAIGuardrailVersionRequest,
+    output: CreateAIGuardrailVersionResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -567,11 +567,9 @@ const createAIPromptOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateAIPromptRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
-      payload: Schemas_CreateAIPromptRequest.mapFields(
-        FxStruct_pick([
+      params: CreateAIPromptRequest.mapFields(pick(["assistantId"])),
+      payload: CreateAIPromptRequest.mapFields(
+        pick([
           "templateType",
           "inferenceConfiguration",
           "modelId",
@@ -586,8 +584,8 @@ const createAIPromptOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateAIPromptRequest,
-    output: Schemas_CreateAIPromptResponseContent,
+    input: CreateAIPromptRequest,
+    output: CreateAIPromptResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -609,15 +607,15 @@ const createAIPromptVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateAIPromptVersionRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiPromptId"]),
+      params: CreateAIPromptVersionRequest.mapFields(
+        pick(["assistantId", "aiPromptId"]),
       ),
-      payload: Schemas_CreateAIPromptVersionRequest.mapFields(
-        FxStruct_pick(["modifiedTime", "clientToken"]),
+      payload: CreateAIPromptVersionRequest.mapFields(
+        pick(["modifiedTime", "clientToken"]),
       ),
     },
-    input: Schemas_CreateAIPromptVersionRequest,
-    output: Schemas_CreateAIPromptVersionResponseContent,
+    input: CreateAIPromptVersionRequest,
+    output: CreateAIPromptVersionResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -639,8 +637,8 @@ const createAssistantOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateAssistantRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateAssistantRequest.mapFields(
+        pick([
           "serverSideEncryptionConfiguration",
           "clientToken",
           "name",
@@ -650,8 +648,8 @@ const createAssistantOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateAssistantRequest,
-    output: Schemas_CreateAssistantResponseContent,
+    input: CreateAssistantRequest,
+    output: CreateAssistantResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -671,20 +669,15 @@ const createAssistantAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateAssistantAssociationRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
+      params: CreateAssistantAssociationRequest.mapFields(
+        pick(["assistantId"]),
       ),
-      payload: Schemas_CreateAssistantAssociationRequest.mapFields(
-        FxStruct_pick([
-          "clientToken",
-          "associationType",
-          "association",
-          "tags",
-        ]),
+      payload: CreateAssistantAssociationRequest.mapFields(
+        pick(["clientToken", "associationType", "association", "tags"]),
       ),
     },
-    input: Schemas_CreateAssistantAssociationRequest,
-    output: Schemas_CreateAssistantAssociationResponseContent,
+    input: CreateAssistantAssociationRequest,
+    output: CreateAssistantAssociationResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -704,11 +697,9 @@ const createContentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateContentRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
-      ),
-      payload: Schemas_CreateContentRequest.mapFields(
-        FxStruct_pick([
+      params: CreateContentRequest.mapFields(pick(["knowledgeBaseId"])),
+      payload: CreateContentRequest.mapFields(
+        pick([
           "metadata",
           "overrideLinkOutUri",
           "uploadId",
@@ -719,8 +710,8 @@ const createContentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateContentRequest,
-    output: Schemas_CreateContentResponseContent,
+    input: CreateContentRequest,
+    output: CreateContentResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -741,20 +732,15 @@ const createContentAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateContentAssociationRequest.mapFields(
-        FxStruct_pick(["contentId", "knowledgeBaseId"]),
+      params: CreateContentAssociationRequest.mapFields(
+        pick(["contentId", "knowledgeBaseId"]),
       ),
-      payload: Schemas_CreateContentAssociationRequest.mapFields(
-        FxStruct_pick([
-          "clientToken",
-          "associationType",
-          "association",
-          "tags",
-        ]),
+      payload: CreateContentAssociationRequest.mapFields(
+        pick(["clientToken", "associationType", "association", "tags"]),
       ),
     },
-    input: Schemas_CreateContentAssociationRequest,
-    output: Schemas_CreateContentAssociationResponseContent,
+    input: CreateContentAssociationRequest,
+    output: CreateContentAssociationResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -776,8 +762,8 @@ const createKnowledgeBaseOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateKnowledgeBaseRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateKnowledgeBaseRequest.mapFields(
+        pick([
           "renderingConfiguration",
           "serverSideEncryptionConfiguration",
           "sourceConfiguration",
@@ -790,8 +776,8 @@ const createKnowledgeBaseOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateKnowledgeBaseRequest,
-    output: Schemas_CreateKnowledgeBaseResponseContent,
+    input: CreateKnowledgeBaseRequest,
+    output: CreateKnowledgeBaseResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -811,11 +797,9 @@ const createMessageTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateMessageTemplateRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
-      ),
-      payload: Schemas_CreateMessageTemplateRequest.mapFields(
-        FxStruct_pick([
+      params: CreateMessageTemplateRequest.mapFields(pick(["knowledgeBaseId"])),
+      payload: CreateMessageTemplateRequest.mapFields(
+        pick([
           "sourceConfiguration",
           "clientToken",
           "groupingConfiguration",
@@ -829,8 +813,8 @@ const createMessageTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateMessageTemplateRequest,
-    output: Schemas_CreateMessageTemplateResponseContent,
+    input: CreateMessageTemplateRequest,
+    output: CreateMessageTemplateResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -850,15 +834,15 @@ const createMessageTemplateAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateMessageTemplateAttachmentRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId", "messageTemplateId"]),
+      params: CreateMessageTemplateAttachmentRequest.mapFields(
+        pick(["knowledgeBaseId", "messageTemplateId"]),
       ),
-      payload: Schemas_CreateMessageTemplateAttachmentRequest.mapFields(
-        FxStruct_pick(["clientToken", "contentDisposition", "name", "body"]),
+      payload: CreateMessageTemplateAttachmentRequest.mapFields(
+        pick(["clientToken", "contentDisposition", "name", "body"]),
       ),
     },
-    input: Schemas_CreateMessageTemplateAttachmentRequest,
-    output: Schemas_CreateMessageTemplateAttachmentResponseContent,
+    input: CreateMessageTemplateAttachmentRequest,
+    output: CreateMessageTemplateAttachmentResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -879,15 +863,15 @@ const createMessageTemplateVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateMessageTemplateVersionRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId", "messageTemplateId"]),
+      params: CreateMessageTemplateVersionRequest.mapFields(
+        pick(["knowledgeBaseId", "messageTemplateId"]),
       ),
-      payload: Schemas_CreateMessageTemplateVersionRequest.mapFields(
-        FxStruct_pick(["messageTemplateContentSha256"]),
+      payload: CreateMessageTemplateVersionRequest.mapFields(
+        pick(["messageTemplateContentSha256"]),
       ),
     },
-    input: Schemas_CreateMessageTemplateVersionRequest,
-    output: Schemas_CreateMessageTemplateVersionResponseContent,
+    input: CreateMessageTemplateVersionRequest,
+    output: CreateMessageTemplateVersionResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -908,11 +892,9 @@ const createQuickResponseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateQuickResponseRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
-      ),
-      payload: Schemas_CreateQuickResponseRequest.mapFields(
-        FxStruct_pick([
+      params: CreateQuickResponseRequest.mapFields(pick(["knowledgeBaseId"])),
+      payload: CreateQuickResponseRequest.mapFields(
+        pick([
           "shortcutKey",
           "channels",
           "clientToken",
@@ -927,8 +909,8 @@ const createQuickResponseOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateQuickResponseRequest,
-    output: Schemas_CreateQuickResponseResponseContent,
+    input: CreateQuickResponseRequest,
+    output: CreateQuickResponseResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -949,11 +931,9 @@ const createSessionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateSessionRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
-      payload: Schemas_CreateSessionRequest.mapFields(
-        FxStruct_pick([
+      params: CreateSessionRequest.mapFields(pick(["assistantId"])),
+      payload: CreateSessionRequest.mapFields(
+        pick([
           "removeOrchestratorConfigurationList",
           "tagFilter",
           "aiAgentConfiguration",
@@ -966,8 +946,8 @@ const createSessionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateSessionRequest,
-    output: Schemas_CreateSessionResponseContent,
+    input: CreateSessionRequest,
+    output: CreateSessionResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -987,15 +967,15 @@ const deactivateMessageTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeactivateMessageTemplateRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId", "messageTemplateId"]),
+      params: DeactivateMessageTemplateRequest.mapFields(
+        pick(["knowledgeBaseId", "messageTemplateId"]),
       ),
-      payload: Schemas_DeactivateMessageTemplateRequest.mapFields(
-        FxStruct_pick(["versionNumber"]),
+      payload: DeactivateMessageTemplateRequest.mapFields(
+        pick(["versionNumber"]),
       ),
     },
-    input: Schemas_DeactivateMessageTemplateRequest,
-    output: Schemas_DeactivateMessageTemplateResponseContent,
+    input: DeactivateMessageTemplateRequest,
+    output: DeactivateMessageTemplateResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -1014,12 +994,12 @@ const deleteAIAgentOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteAIAgentRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiAgentId"]),
+      params: DeleteAIAgentRequest.mapFields(
+        pick(["assistantId", "aiAgentId"]),
       ),
     },
-    input: Schemas_DeleteAIAgentRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteAIAgentRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1038,12 +1018,12 @@ const deleteAIAgentVersionOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteAIAgentVersionRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiAgentId", "versionNumber"]),
+      params: DeleteAIAgentVersionRequest.mapFields(
+        pick(["assistantId", "aiAgentId", "versionNumber"]),
       ),
     },
-    input: Schemas_DeleteAIAgentVersionRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteAIAgentVersionRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -1063,12 +1043,12 @@ const deleteAIGuardrailOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteAIGuardrailRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiGuardrailId"]),
+      params: DeleteAIGuardrailRequest.mapFields(
+        pick(["assistantId", "aiGuardrailId"]),
       ),
     },
-    input: Schemas_DeleteAIGuardrailRequest,
-    output: HttpApiSchema_Empty(202),
+    input: DeleteAIGuardrailRequest,
+    output: Empty(202),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -1088,12 +1068,12 @@ const deleteAIGuardrailVersionOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteAIGuardrailVersionRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiGuardrailId", "versionNumber"]),
+      params: DeleteAIGuardrailVersionRequest.mapFields(
+        pick(["assistantId", "aiGuardrailId", "versionNumber"]),
       ),
     },
-    input: Schemas_DeleteAIGuardrailVersionRequest,
-    output: HttpApiSchema_Empty(202),
+    input: DeleteAIGuardrailVersionRequest,
+    output: Empty(202),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -1113,12 +1093,12 @@ const deleteAIPromptOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteAIPromptRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiPromptId"]),
+      params: DeleteAIPromptRequest.mapFields(
+        pick(["assistantId", "aiPromptId"]),
       ),
     },
-    input: Schemas_DeleteAIPromptRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteAIPromptRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1137,12 +1117,12 @@ const deleteAIPromptVersionOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteAIPromptVersionRequest.mapFields(
-        FxStruct_pick(["assistantId", "versionNumber", "aiPromptId"]),
+      params: DeleteAIPromptVersionRequest.mapFields(
+        pick(["assistantId", "versionNumber", "aiPromptId"]),
       ),
     },
-    input: Schemas_DeleteAIPromptVersionRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteAIPromptVersionRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -1162,12 +1142,10 @@ const deleteAssistantOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteAssistantRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
+      params: DeleteAssistantRequest.mapFields(pick(["assistantId"])),
     },
-    input: Schemas_DeleteAssistantRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteAssistantRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1185,12 +1163,12 @@ const deleteAssistantAssociationOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteAssistantAssociationRequest.mapFields(
-        FxStruct_pick(["assistantId", "assistantAssociationId"]),
+      params: DeleteAssistantAssociationRequest.mapFields(
+        pick(["assistantId", "assistantAssociationId"]),
       ),
     },
-    input: Schemas_DeleteAssistantAssociationRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteAssistantAssociationRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1208,12 +1186,12 @@ const deleteContentOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteContentRequest.mapFields(
-        FxStruct_pick(["contentId", "knowledgeBaseId"]),
+      params: DeleteContentRequest.mapFields(
+        pick(["contentId", "knowledgeBaseId"]),
       ),
     },
-    input: Schemas_DeleteContentRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteContentRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -1232,12 +1210,12 @@ const deleteContentAssociationOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteContentAssociationRequest.mapFields(
-        FxStruct_pick(["contentAssociationId", "contentId", "knowledgeBaseId"]),
+      params: DeleteContentAssociationRequest.mapFields(
+        pick(["contentAssociationId", "contentId", "knowledgeBaseId"]),
       ),
     },
-    input: Schemas_DeleteContentAssociationRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteContentAssociationRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1255,12 +1233,12 @@ const deleteImportJobOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteImportJobRequest.mapFields(
-        FxStruct_pick(["importJobId", "knowledgeBaseId"]),
+      params: DeleteImportJobRequest.mapFields(
+        pick(["importJobId", "knowledgeBaseId"]),
       ),
     },
-    input: Schemas_DeleteImportJobRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteImportJobRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -1279,12 +1257,10 @@ const deleteKnowledgeBaseOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteKnowledgeBaseRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
-      ),
+      params: DeleteKnowledgeBaseRequest.mapFields(pick(["knowledgeBaseId"])),
     },
-    input: Schemas_DeleteKnowledgeBaseRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteKnowledgeBaseRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -1303,12 +1279,12 @@ const deleteMessageTemplateOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteMessageTemplateRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId", "messageTemplateId"]),
+      params: DeleteMessageTemplateRequest.mapFields(
+        pick(["knowledgeBaseId", "messageTemplateId"]),
       ),
     },
-    input: Schemas_DeleteMessageTemplateRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteMessageTemplateRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -1327,12 +1303,12 @@ const deleteMessageTemplateAttachmentOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteMessageTemplateAttachmentRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId", "messageTemplateId", "attachmentId"]),
+      params: DeleteMessageTemplateAttachmentRequest.mapFields(
+        pick(["knowledgeBaseId", "messageTemplateId", "attachmentId"]),
       ),
     },
-    input: Schemas_DeleteMessageTemplateAttachmentRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteMessageTemplateAttachmentRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -1351,12 +1327,12 @@ const deleteQuickResponseOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteQuickResponseRequest.mapFields(
-        FxStruct_pick(["quickResponseId", "knowledgeBaseId"]),
+      params: DeleteQuickResponseRequest.mapFields(
+        pick(["quickResponseId", "knowledgeBaseId"]),
       ),
     },
-    input: Schemas_DeleteQuickResponseRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteQuickResponseRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1374,12 +1350,10 @@ const getAIAgentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAIAgentRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiAgentId"]),
-      ),
+      params: GetAIAgentRequest.mapFields(pick(["assistantId", "aiAgentId"])),
     },
-    input: Schemas_GetAIAgentRequest,
-    output: Schemas_GetAIAgentResponseContent,
+    input: GetAIAgentRequest,
+    output: GetAIAgentResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1398,12 +1372,12 @@ const getAIGuardrailOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAIGuardrailRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiGuardrailId"]),
+      params: GetAIGuardrailRequest.mapFields(
+        pick(["assistantId", "aiGuardrailId"]),
       ),
     },
-    input: Schemas_GetAIGuardrailRequest,
-    output: Schemas_GetAIGuardrailResponseContent,
+    input: GetAIGuardrailRequest,
+    output: GetAIGuardrailResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1422,12 +1396,10 @@ const getAIPromptOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAIPromptRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiPromptId"]),
-      ),
+      params: GetAIPromptRequest.mapFields(pick(["assistantId", "aiPromptId"])),
     },
-    input: Schemas_GetAIPromptRequest,
-    output: Schemas_GetAIPromptResponseContent,
+    input: GetAIPromptRequest,
+    output: GetAIPromptResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1446,12 +1418,10 @@ const getAssistantOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAssistantRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
+      params: GetAssistantRequest.mapFields(pick(["assistantId"])),
     },
-    input: Schemas_GetAssistantRequest,
-    output: Schemas_GetAssistantResponseContent,
+    input: GetAssistantRequest,
+    output: GetAssistantResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1469,12 +1439,12 @@ const getAssistantAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAssistantAssociationRequest.mapFields(
-        FxStruct_pick(["assistantId", "assistantAssociationId"]),
+      params: GetAssistantAssociationRequest.mapFields(
+        pick(["assistantId", "assistantAssociationId"]),
       ),
     },
-    input: Schemas_GetAssistantAssociationRequest,
-    output: Schemas_GetAssistantAssociationResponseContent,
+    input: GetAssistantAssociationRequest,
+    output: GetAssistantAssociationResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1492,12 +1462,12 @@ const getContentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetContentRequest.mapFields(
-        FxStruct_pick(["contentId", "knowledgeBaseId"]),
+      params: GetContentRequest.mapFields(
+        pick(["contentId", "knowledgeBaseId"]),
       ),
     },
-    input: Schemas_GetContentRequest,
-    output: Schemas_GetContentResponseContent,
+    input: GetContentRequest,
+    output: GetContentResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1515,12 +1485,12 @@ const getContentAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetContentAssociationRequest.mapFields(
-        FxStruct_pick(["contentAssociationId", "contentId", "knowledgeBaseId"]),
+      params: GetContentAssociationRequest.mapFields(
+        pick(["contentAssociationId", "contentId", "knowledgeBaseId"]),
       ),
     },
-    input: Schemas_GetContentAssociationRequest,
-    output: Schemas_GetContentAssociationResponseContent,
+    input: GetContentAssociationRequest,
+    output: GetContentAssociationResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1538,12 +1508,12 @@ const getContentSummaryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetContentSummaryRequest.mapFields(
-        FxStruct_pick(["contentId", "knowledgeBaseId"]),
+      params: GetContentSummaryRequest.mapFields(
+        pick(["contentId", "knowledgeBaseId"]),
       ),
     },
-    input: Schemas_GetContentSummaryRequest,
-    output: Schemas_GetContentSummaryResponseContent,
+    input: GetContentSummaryRequest,
+    output: GetContentSummaryResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1561,12 +1531,12 @@ const getImportJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetImportJobRequest.mapFields(
-        FxStruct_pick(["importJobId", "knowledgeBaseId"]),
+      params: GetImportJobRequest.mapFields(
+        pick(["importJobId", "knowledgeBaseId"]),
       ),
     },
-    input: Schemas_GetImportJobRequest,
-    output: Schemas_GetImportJobResponseContent,
+    input: GetImportJobRequest,
+    output: GetImportJobResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1583,12 +1553,10 @@ const getKnowledgeBaseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetKnowledgeBaseRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
-      ),
+      params: GetKnowledgeBaseRequest.mapFields(pick(["knowledgeBaseId"])),
     },
-    input: Schemas_GetKnowledgeBaseRequest,
-    output: Schemas_GetKnowledgeBaseResponseContent,
+    input: GetKnowledgeBaseRequest,
+    output: GetKnowledgeBaseResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1606,12 +1574,12 @@ const getMessageTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetMessageTemplateRequest.mapFields(
-        FxStruct_pick(["messageTemplateId", "knowledgeBaseId"]),
+      params: GetMessageTemplateRequest.mapFields(
+        pick(["messageTemplateId", "knowledgeBaseId"]),
       ),
     },
-    input: Schemas_GetMessageTemplateRequest,
-    output: Schemas_GetMessageTemplateResponseContent,
+    input: GetMessageTemplateRequest,
+    output: GetMessageTemplateResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1630,15 +1598,13 @@ const getNextMessageOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetNextMessageRequest.mapFields(
-        FxStruct_pick(["assistantId", "sessionId"]),
+      params: GetNextMessageRequest.mapFields(
+        pick(["assistantId", "sessionId"]),
       ),
-      query: Schemas_GetNextMessageRequest.mapFields(
-        FxStruct_pick(["nextMessageToken"]),
-      ),
+      query: GetNextMessageRequest.mapFields(pick(["nextMessageToken"])),
     },
-    input: Schemas_GetNextMessageRequest,
-    output: Schemas_GetNextMessageResponseContent,
+    input: GetNextMessageRequest,
+    output: GetNextMessageResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1656,12 +1622,12 @@ const getQuickResponseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetQuickResponseRequest.mapFields(
-        FxStruct_pick(["quickResponseId", "knowledgeBaseId"]),
+      params: GetQuickResponseRequest.mapFields(
+        pick(["quickResponseId", "knowledgeBaseId"]),
       ),
     },
-    input: Schemas_GetQuickResponseRequest,
-    output: Schemas_GetQuickResponseResponseContent,
+    input: GetQuickResponseRequest,
+    output: GetQuickResponseResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1679,11 +1645,11 @@ const getRecommendationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRecommendationsRequest.mapFields(
-        FxStruct_pick(["assistantId", "sessionId"]),
+      params: GetRecommendationsRequest.mapFields(
+        pick(["assistantId", "sessionId"]),
       ),
-      query: Schemas_GetRecommendationsRequest.mapFields(
-        FxStruct_pick([
+      query: GetRecommendationsRequest.mapFields(
+        pick([
           "waitTimeSeconds",
           "nextChunkToken",
           "maxResults",
@@ -1691,8 +1657,8 @@ const getRecommendationsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GetRecommendationsRequest,
-    output: Schemas_GetRecommendationsResponseContent,
+    input: GetRecommendationsRequest,
+    output: GetRecommendationsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1709,12 +1675,10 @@ const getSessionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSessionRequest.mapFields(
-        FxStruct_pick(["assistantId", "sessionId"]),
-      ),
+      params: GetSessionRequest.mapFields(pick(["assistantId", "sessionId"])),
     },
-    input: Schemas_GetSessionRequest,
-    output: Schemas_GetSessionResponseContent,
+    input: GetSessionRequest,
+    output: GetSessionResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1736,15 +1700,15 @@ const listAIAgentVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAIAgentVersionsRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiAgentId"]),
+      params: ListAIAgentVersionsRequest.mapFields(
+        pick(["assistantId", "aiAgentId"]),
       ),
-      query: Schemas_ListAIAgentVersionsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "origin"]),
+      query: ListAIAgentVersionsRequest.mapFields(
+        pick(["nextToken", "maxResults", "origin"]),
       ),
     },
-    input: Schemas_ListAIAgentVersionsRequest,
-    output: Schemas_ListAIAgentVersionsResponseContent,
+    input: ListAIAgentVersionsRequest,
+    output: ListAIAgentVersionsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1767,15 +1731,13 @@ const listAIAgentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAIAgentsRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
-      query: Schemas_ListAIAgentsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "origin"]),
+      params: ListAIAgentsRequest.mapFields(pick(["assistantId"])),
+      query: ListAIAgentsRequest.mapFields(
+        pick(["nextToken", "maxResults", "origin"]),
       ),
     },
-    input: Schemas_ListAIAgentsRequest,
-    output: Schemas_ListAIAgentsResponseContent,
+    input: ListAIAgentsRequest,
+    output: ListAIAgentsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1798,15 +1760,15 @@ const listAIGuardrailVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAIGuardrailVersionsRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiGuardrailId"]),
+      params: ListAIGuardrailVersionsRequest.mapFields(
+        pick(["assistantId", "aiGuardrailId"]),
       ),
-      query: Schemas_ListAIGuardrailVersionsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListAIGuardrailVersionsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListAIGuardrailVersionsRequest,
-    output: Schemas_ListAIGuardrailVersionsResponseContent,
+    input: ListAIGuardrailVersionsRequest,
+    output: ListAIGuardrailVersionsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1829,15 +1791,13 @@ const listAIGuardrailsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAIGuardrailsRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
-      query: Schemas_ListAIGuardrailsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      params: ListAIGuardrailsRequest.mapFields(pick(["assistantId"])),
+      query: ListAIGuardrailsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListAIGuardrailsRequest,
-    output: Schemas_ListAIGuardrailsResponseContent,
+    input: ListAIGuardrailsRequest,
+    output: ListAIGuardrailsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1860,15 +1820,15 @@ const listAIPromptVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAIPromptVersionsRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiPromptId"]),
+      params: ListAIPromptVersionsRequest.mapFields(
+        pick(["assistantId", "aiPromptId"]),
       ),
-      query: Schemas_ListAIPromptVersionsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "origin"]),
+      query: ListAIPromptVersionsRequest.mapFields(
+        pick(["nextToken", "maxResults", "origin"]),
       ),
     },
-    input: Schemas_ListAIPromptVersionsRequest,
-    output: Schemas_ListAIPromptVersionsResponseContent,
+    input: ListAIPromptVersionsRequest,
+    output: ListAIPromptVersionsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1891,15 +1851,13 @@ const listAIPromptsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAIPromptsRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
-      query: Schemas_ListAIPromptsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "origin"]),
+      params: ListAIPromptsRequest.mapFields(pick(["assistantId"])),
+      query: ListAIPromptsRequest.mapFields(
+        pick(["nextToken", "maxResults", "origin"]),
       ),
     },
-    input: Schemas_ListAIPromptsRequest,
-    output: Schemas_ListAIPromptsResponseContent,
+    input: ListAIPromptsRequest,
+    output: ListAIPromptsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1922,15 +1880,13 @@ const listAssistantAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAssistantAssociationsRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
-      query: Schemas_ListAssistantAssociationsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      params: ListAssistantAssociationsRequest.mapFields(pick(["assistantId"])),
+      query: ListAssistantAssociationsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListAssistantAssociationsRequest,
-    output: Schemas_ListAssistantAssociationsResponseContent,
+    input: ListAssistantAssociationsRequest,
+    output: ListAssistantAssociationsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -1951,12 +1907,10 @@ const listAssistantsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListAssistantsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
-      ),
+      query: ListAssistantsRequest.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas_ListAssistantsRequest,
-    output: Schemas_ListAssistantsResponseContent,
+    input: ListAssistantsRequest,
+    output: ListAssistantsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorUnauthorizedException,
@@ -1977,15 +1931,15 @@ const listContentAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListContentAssociationsRequest.mapFields(
-        FxStruct_pick(["contentId", "knowledgeBaseId"]),
+      params: ListContentAssociationsRequest.mapFields(
+        pick(["contentId", "knowledgeBaseId"]),
       ),
-      query: Schemas_ListContentAssociationsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListContentAssociationsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListContentAssociationsRequest,
-    output: Schemas_ListContentAssociationsResponseContent,
+    input: ListContentAssociationsRequest,
+    output: ListContentAssociationsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2007,15 +1961,11 @@ const listContentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListContentsRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
-      ),
-      query: Schemas_ListContentsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
-      ),
+      params: ListContentsRequest.mapFields(pick(["knowledgeBaseId"])),
+      query: ListContentsRequest.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas_ListContentsRequest,
-    output: Schemas_ListContentsResponseContent,
+    input: ListContentsRequest,
+    output: ListContentsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2036,15 +1986,11 @@ const listImportJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListImportJobsRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
-      ),
-      query: Schemas_ListImportJobsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
-      ),
+      params: ListImportJobsRequest.mapFields(pick(["knowledgeBaseId"])),
+      query: ListImportJobsRequest.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas_ListImportJobsRequest,
-    output: Schemas_ListImportJobsResponseContent,
+    input: ListImportJobsRequest,
+    output: ListImportJobsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorValidationException,
@@ -2064,12 +2010,12 @@ const listKnowledgeBasesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListKnowledgeBasesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListKnowledgeBasesRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListKnowledgeBasesRequest,
-    output: Schemas_ListKnowledgeBasesResponseContent,
+    input: ListKnowledgeBasesRequest,
+    output: ListKnowledgeBasesResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorValidationException,
@@ -2089,15 +2035,15 @@ const listMessageTemplateVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListMessageTemplateVersionsRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId", "messageTemplateId"]),
+      params: ListMessageTemplateVersionsRequest.mapFields(
+        pick(["knowledgeBaseId", "messageTemplateId"]),
       ),
-      query: Schemas_ListMessageTemplateVersionsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListMessageTemplateVersionsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListMessageTemplateVersionsRequest,
-    output: Schemas_ListMessageTemplateVersionsResponseContent,
+    input: ListMessageTemplateVersionsRequest,
+    output: ListMessageTemplateVersionsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2119,15 +2065,13 @@ const listMessageTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListMessageTemplatesRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
-      ),
-      query: Schemas_ListMessageTemplatesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      params: ListMessageTemplatesRequest.mapFields(pick(["knowledgeBaseId"])),
+      query: ListMessageTemplatesRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListMessageTemplatesRequest,
-    output: Schemas_ListMessageTemplatesResponseContent,
+    input: ListMessageTemplatesRequest,
+    output: ListMessageTemplatesResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2149,15 +2093,13 @@ const listMessagesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListMessagesRequest.mapFields(
-        FxStruct_pick(["assistantId", "sessionId"]),
-      ),
-      query: Schemas_ListMessagesRequest.mapFields(
-        FxStruct_pick(["filter", "nextToken", "maxResults"]),
+      params: ListMessagesRequest.mapFields(pick(["assistantId", "sessionId"])),
+      query: ListMessagesRequest.mapFields(
+        pick(["filter", "nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListMessagesRequest,
-    output: Schemas_ListMessagesResponseContent,
+    input: ListMessagesRequest,
+    output: ListMessagesResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2178,20 +2120,13 @@ const listModelsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListModelsRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
-      query: Schemas_ListModelsRequest.mapFields(
-        FxStruct_pick([
-          "nextToken",
-          "maxResults",
-          "modelLifecycle",
-          "aiPromptType",
-        ]),
+      params: ListModelsRequest.mapFields(pick(["assistantId"])),
+      query: ListModelsRequest.mapFields(
+        pick(["nextToken", "maxResults", "modelLifecycle", "aiPromptType"]),
       ),
     },
-    input: Schemas_ListModelsRequest,
-    output: Schemas_ListModelsResponseContent,
+    input: ListModelsRequest,
+    output: ListModelsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -2215,15 +2150,13 @@ const listQuickResponsesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListQuickResponsesRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
-      ),
-      query: Schemas_ListQuickResponsesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      params: ListQuickResponsesRequest.mapFields(pick(["knowledgeBaseId"])),
+      query: ListQuickResponsesRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListQuickResponsesRequest,
-    output: Schemas_ListQuickResponsesResponseContent,
+    input: ListQuickResponsesRequest,
+    output: ListQuickResponsesResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2244,15 +2177,11 @@ const listSpansOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListSpansRequest.mapFields(
-        FxStruct_pick(["assistantId", "sessionId"]),
-      ),
-      query: Schemas_ListSpansRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
-      ),
+      params: ListSpansRequest.mapFields(pick(["assistantId", "sessionId"])),
+      query: ListSpansRequest.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas_ListSpansRequest,
-    output: Schemas_ListSpansResponseContent,
+    input: ListSpansRequest,
+    output: ListSpansResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2269,12 +2198,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [qConnectErrorResourceNotFoundException],
   }) as const;
 
@@ -2287,15 +2214,15 @@ const notifyRecommendationsReceivedOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_NotifyRecommendationsReceivedRequest.mapFields(
-        FxStruct_pick(["assistantId", "sessionId"]),
+      params: NotifyRecommendationsReceivedRequest.mapFields(
+        pick(["assistantId", "sessionId"]),
       ),
-      payload: Schemas_NotifyRecommendationsReceivedRequest.mapFields(
-        FxStruct_pick(["recommendationIds"]),
+      payload: NotifyRecommendationsReceivedRequest.mapFields(
+        pick(["recommendationIds"]),
       ),
     },
-    input: Schemas_NotifyRecommendationsReceivedRequest,
-    output: Schemas_NotifyRecommendationsReceivedResponseContent,
+    input: NotifyRecommendationsReceivedRequest,
+    output: NotifyRecommendationsReceivedResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2312,15 +2239,13 @@ const putFeedbackOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutFeedbackRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
-      payload: Schemas_PutFeedbackRequest.mapFields(
-        FxStruct_pick(["targetId", "contentFeedback", "targetType"]),
+      params: PutFeedbackRequest.mapFields(pick(["assistantId"])),
+      payload: PutFeedbackRequest.mapFields(
+        pick(["targetId", "contentFeedback", "targetType"]),
       ),
     },
-    input: Schemas_PutFeedbackRequest,
-    output: Schemas_PutFeedbackResponseContent,
+    input: PutFeedbackRequest,
+    output: PutFeedbackResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2341,11 +2266,9 @@ const queryAssistantOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_QueryAssistantRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
-      payload: Schemas_QueryAssistantRequest.mapFields(
-        FxStruct_pick([
+      params: QueryAssistantRequest.mapFields(pick(["assistantId"])),
+      payload: QueryAssistantRequest.mapFields(
+        pick([
           "queryCondition",
           "nextToken",
           "maxResults",
@@ -2356,12 +2279,70 @@ const queryAssistantOperation = () =>
         ]),
       ),
     },
-    input: Schemas_QueryAssistantRequest,
-    output: Schemas_QueryAssistantResponseContent,
+    input: QueryAssistantRequest,
+    output: QueryAssistantResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorRequestTimeoutException,
       qConnectErrorResourceNotFoundException,
+      qConnectErrorValidationException,
+    ],
+  }) as const;
+
+const registerAssistantReplicaKeyOperation = () =>
+  ({
+    name: "RegisterAssistantReplicaKey",
+    method: "PUT",
+    path: "/assistants/:assistantId/replicaKey",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: RegisterAssistantReplicaKeyRequest.mapFields(
+        pick(["assistantId"]),
+      ),
+      payload: RegisterAssistantReplicaKeyRequest.mapFields(
+        pick(["clientToken", "replicaKmsKey"]),
+      ),
+    },
+    input: RegisterAssistantReplicaKeyRequest,
+    output: RegisterAssistantReplicaKeyResponseContent,
+    errors: [
+      qConnectErrorAccessDeniedException,
+      qConnectErrorConflictException,
+      qConnectErrorResourceNotFoundException,
+      qConnectErrorThrottlingException,
+      qConnectErrorUnauthorizedException,
+      qConnectErrorValidationException,
+    ],
+  }) as const;
+
+const registerKnowledgeBaseReplicaKeyOperation = () =>
+  ({
+    name: "RegisterKnowledgeBaseReplicaKey",
+    method: "PUT",
+    path: "/knowledgeBases/:knowledgeBaseId/replicaKey",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: RegisterKnowledgeBaseReplicaKeyRequest.mapFields(
+        pick(["knowledgeBaseId"]),
+      ),
+      payload: RegisterKnowledgeBaseReplicaKeyRequest.mapFields(
+        pick(["clientToken", "replicaKmsKey"]),
+      ),
+    },
+    input: RegisterKnowledgeBaseReplicaKeyRequest,
+    output: RegisterKnowledgeBaseReplicaKeyResponseContent,
+    errors: [
+      qConnectErrorAccessDeniedException,
+      qConnectErrorConflictException,
+      qConnectErrorResourceNotFoundException,
+      qConnectErrorThrottlingException,
+      qConnectErrorUnauthorizedException,
       qConnectErrorValidationException,
     ],
   }) as const;
@@ -2375,17 +2356,16 @@ const removeAssistantAIAgentOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_RemoveAssistantAIAgentRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
-      query: Schemas_RemoveAssistantAIAgentRequest.mapFields(
-        FxStruct_pick(["aiAgentType", "orchestratorUseCase"]),
+      params: RemoveAssistantAIAgentRequest.mapFields(pick(["assistantId"])),
+      query: RemoveAssistantAIAgentRequest.mapFields(
+        pick(["aiAgentType", "orchestratorUseCase"]),
       ),
     },
-    input: Schemas_RemoveAssistantAIAgentRequest,
-    output: HttpApiSchema_Empty(204),
+    input: RemoveAssistantAIAgentRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
+      qConnectErrorConflictException,
       qConnectErrorResourceNotFoundException,
       qConnectErrorThrottlingException,
       qConnectErrorValidationException,
@@ -2401,12 +2381,12 @@ const removeKnowledgeBaseTemplateUriOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_RemoveKnowledgeBaseTemplateUriRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
+      params: RemoveKnowledgeBaseTemplateUriRequest.mapFields(
+        pick(["knowledgeBaseId"]),
       ),
     },
-    input: Schemas_RemoveKnowledgeBaseTemplateUriRequest,
-    output: HttpApiSchema_Empty(204),
+    input: RemoveKnowledgeBaseTemplateUriRequest,
+    output: Empty(204),
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2423,15 +2403,13 @@ const renderMessageTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RenderMessageTemplateRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId", "messageTemplateId"]),
+      params: RenderMessageTemplateRequest.mapFields(
+        pick(["knowledgeBaseId", "messageTemplateId"]),
       ),
-      payload: Schemas_RenderMessageTemplateRequest.mapFields(
-        FxStruct_pick(["attributes"]),
-      ),
+      payload: RenderMessageTemplateRequest.mapFields(pick(["attributes"])),
     },
-    input: Schemas_RenderMessageTemplateRequest,
-    output: Schemas_RenderMessageTemplateResponseContent,
+    input: RenderMessageTemplateRequest,
+    output: RenderMessageTemplateResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2449,13 +2427,13 @@ const retrieveOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RetrieveRequest.mapFields(FxStruct_pick(["assistantId"])),
-      payload: Schemas_RetrieveRequest.mapFields(
-        FxStruct_pick(["retrievalConfiguration", "retrievalQuery"]),
+      params: RetrieveRequest.mapFields(pick(["assistantId"])),
+      payload: RetrieveRequest.mapFields(
+        pick(["retrievalConfiguration", "retrievalQuery"]),
       ),
     },
-    input: Schemas_RetrieveRequest,
-    output: Schemas_RetrieveResponseContent,
+    input: RetrieveRequest,
+    output: RetrieveResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -2481,18 +2459,12 @@ const searchContentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SearchContentRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
-      ),
-      query: Schemas_SearchContentRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
-      ),
-      payload: Schemas_SearchContentRequest.mapFields(
-        FxStruct_pick(["searchExpression"]),
-      ),
+      params: SearchContentRequest.mapFields(pick(["knowledgeBaseId"])),
+      query: SearchContentRequest.mapFields(pick(["nextToken", "maxResults"])),
+      payload: SearchContentRequest.mapFields(pick(["searchExpression"])),
     },
-    input: Schemas_SearchContentRequest,
-    output: Schemas_SearchContentResponseContent,
+    input: SearchContentRequest,
+    output: SearchContentResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2514,18 +2486,18 @@ const searchMessageTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SearchMessageTemplatesRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
+      params: SearchMessageTemplatesRequest.mapFields(
+        pick(["knowledgeBaseId"]),
       ),
-      query: Schemas_SearchMessageTemplatesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: SearchMessageTemplatesRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
-      payload: Schemas_SearchMessageTemplatesRequest.mapFields(
-        FxStruct_pick(["searchExpression"]),
+      payload: SearchMessageTemplatesRequest.mapFields(
+        pick(["searchExpression"]),
       ),
     },
-    input: Schemas_SearchMessageTemplatesRequest,
-    output: Schemas_SearchMessageTemplatesResponseContent,
+    input: SearchMessageTemplatesRequest,
+    output: SearchMessageTemplatesResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2548,18 +2520,16 @@ const searchQuickResponsesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SearchQuickResponsesRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
+      params: SearchQuickResponsesRequest.mapFields(pick(["knowledgeBaseId"])),
+      query: SearchQuickResponsesRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
-      query: Schemas_SearchQuickResponsesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
-      ),
-      payload: Schemas_SearchQuickResponsesRequest.mapFields(
-        FxStruct_pick(["searchExpression", "attributes"]),
+      payload: SearchQuickResponsesRequest.mapFields(
+        pick(["searchExpression", "attributes"]),
       ),
     },
-    input: Schemas_SearchQuickResponsesRequest,
-    output: Schemas_SearchQuickResponsesResponseContent,
+    input: SearchQuickResponsesRequest,
+    output: SearchQuickResponsesResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorRequestTimeoutException,
@@ -2582,18 +2552,12 @@ const searchSessionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SearchSessionsRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
-      query: Schemas_SearchSessionsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
-      ),
-      payload: Schemas_SearchSessionsRequest.mapFields(
-        FxStruct_pick(["searchExpression"]),
-      ),
+      params: SearchSessionsRequest.mapFields(pick(["assistantId"])),
+      query: SearchSessionsRequest.mapFields(pick(["nextToken", "maxResults"])),
+      payload: SearchSessionsRequest.mapFields(pick(["searchExpression"])),
     },
-    input: Schemas_SearchSessionsRequest,
-    output: Schemas_SearchSessionsResponseContent,
+    input: SearchSessionsRequest,
+    output: SearchSessionsResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2612,11 +2576,9 @@ const sendMessageOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SendMessageRequest.mapFields(
-        FxStruct_pick(["assistantId", "sessionId"]),
-      ),
-      payload: Schemas_SendMessageRequest.mapFields(
-        FxStruct_pick([
+      params: SendMessageRequest.mapFields(pick(["assistantId", "sessionId"])),
+      payload: SendMessageRequest.mapFields(
+        pick([
           "conversationContext",
           "metadata",
           "configuration",
@@ -2629,8 +2591,8 @@ const sendMessageOperation = () =>
         ]),
       ),
     },
-    input: Schemas_SendMessageRequest,
-    output: Schemas_SendMessageResponseContent,
+    input: SendMessageRequest,
+    output: SendMessageResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -2652,15 +2614,13 @@ const startContentUploadOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartContentUploadRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
-      ),
-      payload: Schemas_StartContentUploadRequest.mapFields(
-        FxStruct_pick(["presignedUrlTimeToLive", "contentType"]),
+      params: StartContentUploadRequest.mapFields(pick(["knowledgeBaseId"])),
+      payload: StartContentUploadRequest.mapFields(
+        pick(["presignedUrlTimeToLive", "contentType"]),
       ),
     },
-    input: Schemas_StartContentUploadRequest,
-    output: Schemas_StartContentUploadResponseContent,
+    input: StartContentUploadRequest,
+    output: StartContentUploadResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2679,11 +2639,9 @@ const startImportJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartImportJobRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
-      ),
-      payload: Schemas_StartImportJobRequest.mapFields(
-        FxStruct_pick([
+      params: StartImportJobRequest.mapFields(pick(["knowledgeBaseId"])),
+      payload: StartImportJobRequest.mapFields(
+        pick([
           "metadata",
           "uploadId",
           "clientToken",
@@ -2692,8 +2650,8 @@ const startImportJobOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartImportJobRequest,
-    output: Schemas_StartImportJobResponseContent,
+    input: StartImportJobRequest,
+    output: StartImportJobResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -2713,13 +2671,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       qConnectErrorResourceNotFoundException,
       qConnectErrorTooManyTagsException,
@@ -2735,13 +2691,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [qConnectErrorResourceNotFoundException],
   }) as const;
 
@@ -2755,11 +2709,11 @@ const updateAIAgentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAIAgentRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiAgentId"]),
+      params: UpdateAIAgentRequest.mapFields(
+        pick(["assistantId", "aiAgentId"]),
       ),
-      payload: Schemas_UpdateAIAgentRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateAIAgentRequest.mapFields(
+        pick([
           "configuration",
           "clientToken",
           "visibilityStatus",
@@ -2767,8 +2721,8 @@ const updateAIAgentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateAIAgentRequest,
-    output: Schemas_UpdateAIAgentResponseContent,
+    input: UpdateAIAgentRequest,
+    output: UpdateAIAgentResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -2789,11 +2743,11 @@ const updateAIGuardrailOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAIGuardrailRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiGuardrailId"]),
+      params: UpdateAIGuardrailRequest.mapFields(
+        pick(["assistantId", "aiGuardrailId"]),
       ),
-      payload: Schemas_UpdateAIGuardrailRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateAIGuardrailRequest.mapFields(
+        pick([
           "sensitiveInformationPolicyConfig",
           "contentPolicyConfig",
           "clientToken",
@@ -2807,8 +2761,8 @@ const updateAIGuardrailOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateAIGuardrailRequest,
-    output: Schemas_UpdateAIGuardrailResponseContent,
+    input: UpdateAIGuardrailRequest,
+    output: UpdateAIGuardrailResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -2829,11 +2783,11 @@ const updateAIPromptOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAIPromptRequest.mapFields(
-        FxStruct_pick(["assistantId", "aiPromptId"]),
+      params: UpdateAIPromptRequest.mapFields(
+        pick(["assistantId", "aiPromptId"]),
       ),
-      payload: Schemas_UpdateAIPromptRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateAIPromptRequest.mapFields(
+        pick([
           "inferenceConfiguration",
           "modelId",
           "clientToken",
@@ -2843,8 +2797,8 @@ const updateAIPromptOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateAIPromptRequest,
-    output: Schemas_UpdateAIPromptResponseContent,
+    input: UpdateAIPromptRequest,
+    output: UpdateAIPromptResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -2864,17 +2818,16 @@ const updateAssistantAIAgentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAssistantAIAgentRequest.mapFields(
-        FxStruct_pick(["assistantId"]),
-      ),
-      payload: Schemas_UpdateAssistantAIAgentRequest.mapFields(
-        FxStruct_pick(["aiAgentType", "configuration", "orchestratorUseCase"]),
+      params: UpdateAssistantAIAgentRequest.mapFields(pick(["assistantId"])),
+      payload: UpdateAssistantAIAgentRequest.mapFields(
+        pick(["aiAgentType", "configuration", "orchestratorUseCase"]),
       ),
     },
-    input: Schemas_UpdateAssistantAIAgentRequest,
-    output: Schemas_UpdateAssistantAIAgentResponseContent,
+    input: UpdateAssistantAIAgentRequest,
+    output: UpdateAssistantAIAgentResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
+      qConnectErrorConflictException,
       qConnectErrorResourceNotFoundException,
       qConnectErrorThrottlingException,
       qConnectErrorValidationException,
@@ -2890,11 +2843,11 @@ const updateContentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateContentRequest.mapFields(
-        FxStruct_pick(["contentId", "knowledgeBaseId"]),
+      params: UpdateContentRequest.mapFields(
+        pick(["contentId", "knowledgeBaseId"]),
       ),
-      payload: Schemas_UpdateContentRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateContentRequest.mapFields(
+        pick([
           "revisionId",
           "metadata",
           "removeOverrideLinkOutUri",
@@ -2904,8 +2857,8 @@ const updateContentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateContentRequest,
-    output: Schemas_UpdateContentResponseContent,
+    input: UpdateContentRequest,
+    output: UpdateContentResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorPreconditionFailedException,
@@ -2924,15 +2877,15 @@ const updateKnowledgeBaseTemplateUriOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateKnowledgeBaseTemplateUriRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId"]),
+      params: UpdateKnowledgeBaseTemplateUriRequest.mapFields(
+        pick(["knowledgeBaseId"]),
       ),
-      payload: Schemas_UpdateKnowledgeBaseTemplateUriRequest.mapFields(
-        FxStruct_pick(["templateUri"]),
+      payload: UpdateKnowledgeBaseTemplateUriRequest.mapFields(
+        pick(["templateUri"]),
       ),
     },
-    input: Schemas_UpdateKnowledgeBaseTemplateUriRequest,
-    output: Schemas_UpdateKnowledgeBaseTemplateUriResponseContent,
+    input: UpdateKnowledgeBaseTemplateUriRequest,
+    output: UpdateKnowledgeBaseTemplateUriResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -2949,11 +2902,11 @@ const updateMessageTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateMessageTemplateRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId", "messageTemplateId"]),
+      params: UpdateMessageTemplateRequest.mapFields(
+        pick(["knowledgeBaseId", "messageTemplateId"]),
       ),
-      payload: Schemas_UpdateMessageTemplateRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateMessageTemplateRequest.mapFields(
+        pick([
           "sourceConfiguration",
           "defaultAttributes",
           "language",
@@ -2961,8 +2914,8 @@ const updateMessageTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateMessageTemplateRequest,
-    output: Schemas_UpdateMessageTemplateResponseContent,
+    input: UpdateMessageTemplateRequest,
+    output: UpdateMessageTemplateResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -2981,15 +2934,15 @@ const updateMessageTemplateMetadataOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateMessageTemplateMetadataRequest.mapFields(
-        FxStruct_pick(["knowledgeBaseId", "messageTemplateId"]),
+      params: UpdateMessageTemplateMetadataRequest.mapFields(
+        pick(["knowledgeBaseId", "messageTemplateId"]),
       ),
-      payload: Schemas_UpdateMessageTemplateMetadataRequest.mapFields(
-        FxStruct_pick(["groupingConfiguration", "name", "description"]),
+      payload: UpdateMessageTemplateMetadataRequest.mapFields(
+        pick(["groupingConfiguration", "name", "description"]),
       ),
     },
-    input: Schemas_UpdateMessageTemplateMetadataRequest,
-    output: Schemas_UpdateMessageTemplateMetadataResponseContent,
+    input: UpdateMessageTemplateMetadataRequest,
+    output: UpdateMessageTemplateMetadataResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -3008,11 +2961,11 @@ const updateQuickResponseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateQuickResponseRequest.mapFields(
-        FxStruct_pick(["quickResponseId", "knowledgeBaseId"]),
+      params: UpdateQuickResponseRequest.mapFields(
+        pick(["quickResponseId", "knowledgeBaseId"]),
       ),
-      payload: Schemas_UpdateQuickResponseRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateQuickResponseRequest.mapFields(
+        pick([
           "description",
           "language",
           "isActive",
@@ -3028,8 +2981,8 @@ const updateQuickResponseOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateQuickResponseRequest,
-    output: Schemas_UpdateQuickResponseResponseContent,
+    input: UpdateQuickResponseRequest,
+    output: UpdateQuickResponseResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorConflictException,
@@ -3049,11 +3002,11 @@ const updateSessionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateSessionRequest.mapFields(
-        FxStruct_pick(["assistantId", "sessionId"]),
+      params: UpdateSessionRequest.mapFields(
+        pick(["assistantId", "sessionId"]),
       ),
-      payload: Schemas_UpdateSessionRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateSessionRequest.mapFields(
+        pick([
           "removeOrchestratorConfigurationList",
           "tagFilter",
           "aiAgentConfiguration",
@@ -3062,8 +3015,8 @@ const updateSessionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateSessionRequest,
-    output: Schemas_UpdateSessionResponseContent,
+    input: UpdateSessionRequest,
+    output: UpdateSessionResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -3081,15 +3034,13 @@ const updateSessionDataOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateSessionDataRequest.mapFields(
-        FxStruct_pick(["assistantId", "sessionId"]),
+      params: UpdateSessionDataRequest.mapFields(
+        pick(["assistantId", "sessionId"]),
       ),
-      payload: Schemas_UpdateSessionDataRequest.mapFields(
-        FxStruct_pick(["data", "namespace"]),
-      ),
+      payload: UpdateSessionDataRequest.mapFields(pick(["data", "namespace"])),
     },
-    input: Schemas_UpdateSessionDataRequest,
-    output: Schemas_UpdateSessionDataResponseContent,
+    input: UpdateSessionDataRequest,
+    output: UpdateSessionDataResponseContent,
     errors: [
       qConnectErrorAccessDeniedException,
       qConnectErrorResourceNotFoundException,
@@ -3100,85 +3051,85 @@ const updateSessionDataOperation = () =>
 
 /** Activates a specific version of the Amazon Q in Connect message template. After the version is activated, the previous active version will be deactivated automatically. You can use the $ACTIVE_VERSION qualifier later to reference the version that is in active status. */
 export const makeActivateMessageTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(activateMessageTemplateOperation()),
   );
 
 /** Creates an Amazon Q in Connect AI Agent. */
 export const makeCreateAIAgent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createAIAgentOperation()),
   );
 
 /** Creates and Amazon Q in Connect AI Agent version. */
 export const makeCreateAIAgentVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createAIAgentVersionOperation()),
   );
 
 /** Creates an Amazon Q in Connect AI Guardrail. */
 export const makeCreateAIGuardrail = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createAIGuardrailOperation()),
   );
 
 /** Creates an Amazon Q in Connect AI Guardrail version. */
 export const makeCreateAIGuardrailVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createAIGuardrailVersionOperation()),
   );
 
 /** Creates an Amazon Q in Connect AI Prompt. */
 export const makeCreateAIPrompt = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createAIPromptOperation()),
   );
 
 /** Creates an Amazon Q in Connect AI Prompt version. */
 export const makeCreateAIPromptVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createAIPromptVersionOperation()),
   );
 
 /** Creates an Amazon Q in Connect assistant. */
 export const makeCreateAssistant = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createAssistantOperation()),
   );
 
 /** Creates an association between an Amazon Q in Connect assistant and another resource. Currently, the only supported association is with a knowledge base. An assistant can have only a single association. */
 export const makeCreateAssistantAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createAssistantAssociationOperation()),
   );
 
 /** Creates Amazon Q in Connect content. Before to calling this API, use StartContentUpload to upload an asset. */
 export const makeCreateContent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createContentOperation()),
   );
 
 /** Creates an association between a content resource in a knowledge base and step-by-step guides. Step-by-step guides offer instructions to agents for resolving common customer issues. You create a content association to integrate Amazon Q in Connect and step-by-step guides. */
 export const makeCreateContentAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createContentAssociationOperation()),
   );
 
 /** Creates a knowledge base. */
 export const makeCreateKnowledgeBase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createKnowledgeBaseOperation()),
   );
 
 /** Creates an Amazon Q in Connect message template. The name of the message template has to be unique for each knowledge base. The channel subtype of the message template is immutable and cannot be modified after creation. After the message template is created, you can use the $LATEST qualifier to reference the created message template. */
 export const makeCreateMessageTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createMessageTemplateOperation()),
   );
 
 /** Uploads an attachment file to the specified Amazon Q in Connect message template. The name of the message template attachment has to be unique for each message template referenced by the $LATEST qualifier. The body of the attachment file should be encoded using base64 encoding. After the file is uploaded, you can use the pre-signed Amazon S3 URL returned in response to download the uploaded file. */
 export const makeCreateMessageTemplateAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(
       createMessageTemplateAttachmentOperation(),
     ),
@@ -3186,109 +3137,109 @@ export const makeCreateMessageTemplateAttachment = () =>
 
 /** Creates a new Amazon Q in Connect message template version from the current content and configuration of a message template. Versions are immutable and monotonically increasing. Once a version is created, you can reference a specific version of the message template by passing in &lt;message-template-id&gt;:&lt;versionNumber&gt; as the message template identifier. An error is displayed if the supplied messageTemplateContentSha256 is different from the messageTemplateContentSha256 of the message template with $LATEST qualifier. If multiple CreateMessageTemplateVersion requests are made while the message template remains the same, only the first invocation creates a new version and the succeeding requests will return the same response as the first invocation. */
 export const makeCreateMessageTemplateVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createMessageTemplateVersionOperation()),
   );
 
 /** Creates an Amazon Q in Connect quick response. */
 export const makeCreateQuickResponse = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createQuickResponseOperation()),
   );
 
 /** Creates a session. A session is a contextual container used for generating recommendations. Connect Customer creates a new Amazon Q in Connect session for each contact on which Amazon Q in Connect is enabled. */
 export const makeCreateSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(createSessionOperation()),
   );
 
 /** Deactivates a specific version of the Amazon Q in Connect message template . After the version is deactivated, you can no longer use the $ACTIVE_VERSION qualifier to reference the version in active status. */
 export const makeDeactivateMessageTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deactivateMessageTemplateOperation()),
   );
 
 /** Deletes an Amazon Q in Connect AI Agent. Success means AWS accepted the request. */
 export const makeDeleteAIAgent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deleteAIAgentOperation()),
   );
 
 /** Deletes an Amazon Q in Connect AI Agent Version. Success means AWS accepted the request. */
 export const makeDeleteAIAgentVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deleteAIAgentVersionOperation()),
   );
 
 /** Deletes an Amazon Q in Connect AI Guardrail. Success means AWS accepted the request. */
 export const makeDeleteAIGuardrail = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deleteAIGuardrailOperation()),
   );
 
 /** Delete and Amazon Q in Connect AI Guardrail version. Success means AWS accepted the request. */
 export const makeDeleteAIGuardrailVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deleteAIGuardrailVersionOperation()),
   );
 
 /** Deletes an Amazon Q in Connect AI Prompt. Success means AWS accepted the request. */
 export const makeDeleteAIPrompt = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deleteAIPromptOperation()),
   );
 
 /** Delete and Amazon Q in Connect AI Prompt version. Success means AWS accepted the request. */
 export const makeDeleteAIPromptVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deleteAIPromptVersionOperation()),
   );
 
 /** Deletes an assistant. Success means AWS accepted the request. */
 export const makeDeleteAssistant = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deleteAssistantOperation()),
   );
 
 /** Deletes an assistant association. Success means AWS accepted the request. */
 export const makeDeleteAssistantAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deleteAssistantAssociationOperation()),
   );
 
 /** Deletes the content. Success means AWS accepted the request. */
 export const makeDeleteContent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deleteContentOperation()),
   );
 
 /** Deletes the content association. Success means AWS accepted the request. */
 export const makeDeleteContentAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deleteContentAssociationOperation()),
   );
 
 /** Deletes the quick response import job. Success means AWS accepted the request. */
 export const makeDeleteImportJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deleteImportJobOperation()),
   );
 
 /** Deletes the knowledge base. Success means AWS accepted the request. */
 export const makeDeleteKnowledgeBase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deleteKnowledgeBaseOperation()),
   );
 
 /** Deletes an Amazon Q in Connect message template entirely or a specific version of the message template if version is supplied in the request. You can provide the message template identifier as &lt;message-template-id&gt;:&lt;versionNumber&gt; to delete a specific version of the message template. If it is not supplied, the message template and all available versions will be deleted. Success means AWS accepted the request. */
 export const makeDeleteMessageTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deleteMessageTemplateOperation()),
   );
 
 /** Deletes the attachment file from the Amazon Q in Connect message template that is referenced by $LATEST qualifier. Attachments on available message template versions will remain unchanged. Success means AWS accepted the request. */
 export const makeDeleteMessageTemplateAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(
       deleteMessageTemplateAttachmentOperation(),
     ),
@@ -3296,217 +3247,217 @@ export const makeDeleteMessageTemplateAttachment = () =>
 
 /** Deletes a quick response. Success means AWS accepted the request. */
 export const makeDeleteQuickResponse = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(deleteQuickResponseOperation()),
   );
 
 /** Gets an Amazon Q in Connect AI Agent. */
 export const makeGetAIAgent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getAIAgentOperation()),
   );
 
 /** Gets the Amazon Q in Connect AI Guardrail. */
 export const makeGetAIGuardrail = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getAIGuardrailOperation()),
   );
 
 /** Gets and Amazon Q in Connect AI Prompt. */
 export const makeGetAIPrompt = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getAIPromptOperation()),
   );
 
 /** Retrieves information about an assistant. */
 export const makeGetAssistant = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getAssistantOperation()),
   );
 
 /** Retrieves information about an assistant association. */
 export const makeGetAssistantAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getAssistantAssociationOperation()),
   );
 
 /** Retrieves content, including a pre-signed URL to download the content. */
 export const makeGetContent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getContentOperation()),
   );
 
 /** Returns the content association. */
 export const makeGetContentAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getContentAssociationOperation()),
   );
 
 /** Retrieves summary information about the content. */
 export const makeGetContentSummary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getContentSummaryOperation()),
   );
 
 /** Retrieves the started import job. */
 export const makeGetImportJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getImportJobOperation()),
   );
 
 /** Retrieves information about the knowledge base. */
 export const makeGetKnowledgeBase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getKnowledgeBaseOperation()),
   );
 
 /** Retrieves the Amazon Q in Connect message template. The message template identifier can contain an optional qualifier, for example, &lt;message-template-id&gt;:&lt;qualifier&gt;, which is either an actual version number or an Amazon Q Connect managed qualifier $ACTIVE_VERSION | $LATEST. If it is not supplied, then $LATEST is assumed implicitly. */
 export const makeGetMessageTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getMessageTemplateOperation()),
   );
 
 /** Retrieves next message on an Amazon Q in Connect session. */
 export const makeGetNextMessage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getNextMessageOperation()),
   );
 
 /** Retrieves the quick response. */
 export const makeGetQuickResponse = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getQuickResponseOperation()),
   );
 
 /** This API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024, you will need to create a new Assistant in the Connect Customer console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications. */
 export const makeGetRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getRecommendationsOperation()),
   );
 
 /** Retrieves information for a specified session. */
 export const makeGetSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(getSessionOperation()),
   );
 
 /** List AI Agent versions. This call returns one page. Use listAIAgentVersionsPages to read subsequent pages. */
 export const makeListAIAgentVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listAIAgentVersionsOperation()),
   );
 
 /** Lists AI Agents. This call returns one page. Use listAIAgentsPages to read subsequent pages. */
 export const makeListAIAgents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listAIAgentsOperation()),
   );
 
 /** Lists AI Guardrail versions. This call returns one page. Use listAIGuardrailVersionsPages to read subsequent pages. */
 export const makeListAIGuardrailVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listAIGuardrailVersionsOperation()),
   );
 
 /** Lists the AI Guardrails available on the Amazon Q in Connect assistant. This call returns one page. Use listAIGuardrailsPages to read subsequent pages. */
 export const makeListAIGuardrails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listAIGuardrailsOperation()),
   );
 
 /** Lists AI Prompt versions. This call returns one page. Use listAIPromptVersionsPages to read subsequent pages. */
 export const makeListAIPromptVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listAIPromptVersionsOperation()),
   );
 
 /** Lists the AI Prompts available on the Amazon Q in Connect assistant. This call returns one page. Use listAIPromptsPages to read subsequent pages. */
 export const makeListAIPrompts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listAIPromptsOperation()),
   );
 
 /** Lists information about assistant associations. This call returns one page. Use listAssistantAssociationsPages to read subsequent pages. */
 export const makeListAssistantAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listAssistantAssociationsOperation()),
   );
 
 /** Lists information about assistants. This call returns one page. Use listAssistantsPages to read subsequent pages. */
 export const makeListAssistants = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listAssistantsOperation()),
   );
 
 /** Lists the content associations. This call returns one page. Use listContentAssociationsPages to read subsequent pages. */
 export const makeListContentAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listContentAssociationsOperation()),
   );
 
 /** Lists the content. This call returns one page. Use listContentsPages to read subsequent pages. */
 export const makeListContents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listContentsOperation()),
   );
 
 /** Lists information about import jobs. This call returns one page. Use listImportJobsPages to read subsequent pages. */
 export const makeListImportJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listImportJobsOperation()),
   );
 
 /** Lists the knowledge bases. This call returns one page. Use listKnowledgeBasesPages to read subsequent pages. */
 export const makeListKnowledgeBases = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listKnowledgeBasesOperation()),
   );
 
 /** Lists all the available versions for the specified Amazon Q in Connect message template. This call returns one page. Use listMessageTemplateVersionsPages to read subsequent pages. */
 export const makeListMessageTemplateVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listMessageTemplateVersionsOperation()),
   );
 
 /** Lists all the available Amazon Q in Connect message templates for the specified knowledge base. This call returns one page. Use listMessageTemplatesPages to read subsequent pages. */
 export const makeListMessageTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listMessageTemplatesOperation()),
   );
 
 /** Lists messages on an Amazon Q in Connect session. This call returns one page. Use listMessagesPages to read subsequent pages. */
 export const makeListMessages = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listMessagesOperation()),
   );
 
 /** Lists the models available to an Amazon Q in Connect assistant in the assistant's Amazon Web Services Region. The available models are determined by the region of the specified assistant. This call returns one page. Use listModelsPages to read subsequent pages. */
 export const makeListModels = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listModelsOperation()),
   );
 
 /** Lists information about quick response. This call returns one page. Use listQuickResponsesPages to read subsequent pages. */
 export const makeListQuickResponses = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listQuickResponsesOperation()),
   );
 
 /** Retrieves AI agent execution traces for a session, providing granular visibility into agent orchestration flows, LLM interactions, and tool invocations. This call returns one page. Use listSpansPages to read subsequent pages. */
 export const makeListSpans = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listSpansOperation()),
   );
 
 /** Lists the tags for the specified resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(listTagsForResourceOperation()),
   );
 
 /** Removes the specified recommendations from the specified assistant's queue of newly available recommendations. You can use this API in conjunction with GetRecommendations and a waitTimeSeconds input for long-polling behavior and avoiding duplicate recommendations. */
 export const makeNotifyRecommendationsReceived = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(
       notifyRecommendationsReceivedOperation(),
     ),
@@ -3514,25 +3465,39 @@ export const makeNotifyRecommendationsReceived = () =>
 
 /** Provides feedback against the specified assistant for the specified target. This API only supports generative targets. */
 export const makePutFeedback = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(putFeedbackOperation()),
   );
 
 /** This API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024, you will need to create a new Assistant in the Connect Customer console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications. This call returns one page. Use queryAssistantPages to read subsequent pages. */
 export const makeQueryAssistant = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(queryAssistantOperation()),
+  );
+
+/** Registers a replica Region KMS key for an Amazon Q in Connect assistant. To use this operation, you must have kms:GenerateDataKey permission on the replica key. */
+export const makeRegisterAssistantReplicaKey = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(qConnectService)(registerAssistantReplicaKeyOperation()),
+  );
+
+/** Registers a replica Region KMS key for an Amazon Q in Connect knowledge base. To use this operation, you must have kms:GenerateDataKey permission on the replica key. You must also have kms:CreateGrant permission on the primary key. */
+export const makeRegisterKnowledgeBaseReplicaKey = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(qConnectService)(
+      registerKnowledgeBaseReplicaKeyOperation(),
+    ),
   );
 
 /** Removes the AI Agent that is set for use by default on an Amazon Q in Connect Assistant. Success means AWS accepted the request. */
 export const makeRemoveAssistantAIAgent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(removeAssistantAIAgentOperation()),
   );
 
 /** Removes a URI template from a knowledge base. Success means AWS accepted the request. */
 export const makeRemoveKnowledgeBaseTemplateUri = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(
       removeKnowledgeBaseTemplateUriOperation(),
     ),
@@ -3540,103 +3505,103 @@ export const makeRemoveKnowledgeBaseTemplateUri = () =>
 
 /** Renders the Amazon Q in Connect message template based on the attribute values provided and generates the message content. For any variable present in the message template, if the attribute value is neither provided in the attribute request parameter nor the default attribute of the message template, the rendered message content will keep the variable placeholder as it is and return the attribute keys that are missing. */
 export const makeRenderMessageTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(renderMessageTemplateOperation()),
   );
 
 /** Retrieves content from knowledge sources based on a query. */
 export const makeRetrieve = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(retrieveOperation()),
   );
 
 /** Searches for content in a specified knowledge base. Can be used to get a specific content resource by its name. This call returns one page. Use searchContentPages to read subsequent pages. */
 export const makeSearchContent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(searchContentOperation()),
   );
 
 /** Searches for Amazon Q in Connect message templates in the specified knowledge base. This call returns one page. Use searchMessageTemplatesPages to read subsequent pages. */
 export const makeSearchMessageTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(searchMessageTemplatesOperation()),
   );
 
 /** Searches existing Amazon Q in Connect quick responses in an Amazon Q in Connect knowledge base. This call returns one page. Use searchQuickResponsesPages to read subsequent pages. */
 export const makeSearchQuickResponses = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(searchQuickResponsesOperation()),
   );
 
 /** Searches for sessions. This call returns one page. Use searchSessionsPages to read subsequent pages. */
 export const makeSearchSessions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(searchSessionsOperation()),
   );
 
 /** Submits a message to the Amazon Q in Connect session. */
 export const makeSendMessage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(sendMessageOperation()),
   );
 
 /** Get a URL to upload content to a knowledge base. To upload content, first make a PUT request to the returned URL with your file, making sure to include the required headers. Then use CreateContent to finalize the content creation process or UpdateContent to modify an existing resource. You can only upload content to a knowledge base of type CUSTOM. */
 export const makeStartContentUpload = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(startContentUploadOperation()),
   );
 
 /** Start an asynchronous job to import Amazon Q in Connect resources from an uploaded source file. Before calling this API, use StartContentUpload to upload an asset that contains the resource data. */
 export const makeStartImportJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(startImportJobOperation()),
   );
 
 /** Adds the specified tags to the specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(tagResourceOperation()),
   );
 
 /** Removes the specified tags from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(untagResourceOperation()),
   );
 
 /** Updates an AI Agent. */
 export const makeUpdateAIAgent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(updateAIAgentOperation()),
   );
 
 /** Updates an AI Guardrail. */
 export const makeUpdateAIGuardrail = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(updateAIGuardrailOperation()),
   );
 
 /** Updates an AI Prompt. */
 export const makeUpdateAIPrompt = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(updateAIPromptOperation()),
   );
 
 /** Updates the AI Agent that is set for use by default on an Amazon Q in Connect Assistant. */
 export const makeUpdateAssistantAIAgent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(updateAssistantAIAgentOperation()),
   );
 
 /** Updates information about the content. */
 export const makeUpdateContent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(updateContentOperation()),
   );
 
 /** Updates the template URI of a knowledge base. This is only supported for knowledge bases of type EXTERNAL. Include a single variable in ${variable} format; this interpolated by Amazon Q in Connect using ingested content. For example, if you ingest a Salesforce article, it has an Id value, and you can set the template URI to https://myInstanceName.lightning.force.com/lightning/r/Knowledge__kav/*${Id}* /view. */
 export const makeUpdateKnowledgeBaseTemplateUri = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(
       updateKnowledgeBaseTemplateUriOperation(),
     ),
@@ -3644,13 +3609,13 @@ export const makeUpdateKnowledgeBaseTemplateUri = () =>
 
 /** Updates the Amazon Q in Connect message template. Partial update is supported. If any field is not supplied, it will remain unchanged for the message template that is referenced by the $LATEST qualifier. Any modification will only apply to the message template that is referenced by the $LATEST qualifier. The fields for all available versions will remain unchanged. */
 export const makeUpdateMessageTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(updateMessageTemplateOperation()),
   );
 
 /** Updates the Amazon Q in Connect message template metadata. Note that any modification to the message template’s name, description and grouping configuration will applied to the message template pointed by the $LATEST qualifier and all available versions. Partial update is supported. If any field is not supplied, it will remain unchanged for the message template. */
 export const makeUpdateMessageTemplateMetadata = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(
       updateMessageTemplateMetadataOperation(),
     ),
@@ -3658,377 +3623,367 @@ export const makeUpdateMessageTemplateMetadata = () =>
 
 /** Updates an existing Amazon Q in Connect quick response. */
 export const makeUpdateQuickResponse = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(updateQuickResponseOperation()),
   );
 
 /** Updates a session. A session is a contextual container used for generating recommendations. Connect Customer updates the existing Amazon Q in Connect session for each contact on which Amazon Q in Connect is enabled. */
 export const makeUpdateSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(updateSessionOperation()),
   );
 
 /** Updates the data stored on an Amazon Q in Connect Session. */
 export const makeUpdateSessionData = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(qConnectService)(updateSessionDataOperation()),
   );
 
 /** The makeQConnectClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeQConnectClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(qConnectService);
-    const bindOperationPages = aws.bindOperationPages(qConnectService);
-    const listAIAgentVersionsOperationDefinition =
-      listAIAgentVersionsOperation();
-    const listAIAgentsOperationDefinition = listAIAgentsOperation();
-    const listAIGuardrailVersionsOperationDefinition =
-      listAIGuardrailVersionsOperation();
-    const listAIGuardrailsOperationDefinition = listAIGuardrailsOperation();
-    const listAIPromptVersionsOperationDefinition =
-      listAIPromptVersionsOperation();
-    const listAIPromptsOperationDefinition = listAIPromptsOperation();
-    const listAssistantAssociationsOperationDefinition =
-      listAssistantAssociationsOperation();
-    const listAssistantsOperationDefinition = listAssistantsOperation();
-    const listContentAssociationsOperationDefinition =
-      listContentAssociationsOperation();
-    const listContentsOperationDefinition = listContentsOperation();
-    const listImportJobsOperationDefinition = listImportJobsOperation();
-    const listKnowledgeBasesOperationDefinition = listKnowledgeBasesOperation();
-    const listMessageTemplateVersionsOperationDefinition =
-      listMessageTemplateVersionsOperation();
-    const listMessageTemplatesOperationDefinition =
-      listMessageTemplatesOperation();
-    const listMessagesOperationDefinition = listMessagesOperation();
-    const listModelsOperationDefinition = listModelsOperation();
-    const listQuickResponsesOperationDefinition = listQuickResponsesOperation();
-    const listSpansOperationDefinition = listSpansOperation();
-    const queryAssistantOperationDefinition = queryAssistantOperation();
-    const searchContentOperationDefinition = searchContentOperation();
-    const searchMessageTemplatesOperationDefinition =
-      searchMessageTemplatesOperation();
-    const searchQuickResponsesOperationDefinition =
-      searchQuickResponsesOperation();
-    const searchSessionsOperationDefinition = searchSessionsOperation();
-    return {
-      /** Activates a specific version of the Amazon Q in Connect message template. After the version is activated, the previous active version will be deactivated automatically. You can use the $ACTIVE_VERSION qualifier later to reference the version that is in active status. */
-      activateMessageTemplate: bindOperation(
-        activateMessageTemplateOperation(),
-      ),
-      /** Creates an Amazon Q in Connect AI Agent. */
-      createAIAgent: bindOperation(createAIAgentOperation()),
-      /** Creates and Amazon Q in Connect AI Agent version. */
-      createAIAgentVersion: bindOperation(createAIAgentVersionOperation()),
-      /** Creates an Amazon Q in Connect AI Guardrail. */
-      createAIGuardrail: bindOperation(createAIGuardrailOperation()),
-      /** Creates an Amazon Q in Connect AI Guardrail version. */
-      createAIGuardrailVersion: bindOperation(
-        createAIGuardrailVersionOperation(),
-      ),
-      /** Creates an Amazon Q in Connect AI Prompt. */
-      createAIPrompt: bindOperation(createAIPromptOperation()),
-      /** Creates an Amazon Q in Connect AI Prompt version. */
-      createAIPromptVersion: bindOperation(createAIPromptVersionOperation()),
-      /** Creates an Amazon Q in Connect assistant. */
-      createAssistant: bindOperation(createAssistantOperation()),
-      /** Creates an association between an Amazon Q in Connect assistant and another resource. Currently, the only supported association is with a knowledge base. An assistant can have only a single association. */
-      createAssistantAssociation: bindOperation(
-        createAssistantAssociationOperation(),
-      ),
-      /** Creates Amazon Q in Connect content. Before to calling this API, use StartContentUpload to upload an asset. */
-      createContent: bindOperation(createContentOperation()),
-      /** Creates an association between a content resource in a knowledge base and step-by-step guides. Step-by-step guides offer instructions to agents for resolving common customer issues. You create a content association to integrate Amazon Q in Connect and step-by-step guides. */
-      createContentAssociation: bindOperation(
-        createContentAssociationOperation(),
-      ),
-      /** Creates a knowledge base. */
-      createKnowledgeBase: bindOperation(createKnowledgeBaseOperation()),
-      /** Creates an Amazon Q in Connect message template. The name of the message template has to be unique for each knowledge base. The channel subtype of the message template is immutable and cannot be modified after creation. After the message template is created, you can use the $LATEST qualifier to reference the created message template. */
-      createMessageTemplate: bindOperation(createMessageTemplateOperation()),
-      /** Uploads an attachment file to the specified Amazon Q in Connect message template. The name of the message template attachment has to be unique for each message template referenced by the $LATEST qualifier. The body of the attachment file should be encoded using base64 encoding. After the file is uploaded, you can use the pre-signed Amazon S3 URL returned in response to download the uploaded file. */
-      createMessageTemplateAttachment: bindOperation(
-        createMessageTemplateAttachmentOperation(),
-      ),
-      /** Creates a new Amazon Q in Connect message template version from the current content and configuration of a message template. Versions are immutable and monotonically increasing. Once a version is created, you can reference a specific version of the message template by passing in &lt;message-template-id&gt;:&lt;versionNumber&gt; as the message template identifier. An error is displayed if the supplied messageTemplateContentSha256 is different from the messageTemplateContentSha256 of the message template with $LATEST qualifier. If multiple CreateMessageTemplateVersion requests are made while the message template remains the same, only the first invocation creates a new version and the succeeding requests will return the same response as the first invocation. */
-      createMessageTemplateVersion: bindOperation(
-        createMessageTemplateVersionOperation(),
-      ),
-      /** Creates an Amazon Q in Connect quick response. */
-      createQuickResponse: bindOperation(createQuickResponseOperation()),
-      /** Creates a session. A session is a contextual container used for generating recommendations. Connect Customer creates a new Amazon Q in Connect session for each contact on which Amazon Q in Connect is enabled. */
-      createSession: bindOperation(createSessionOperation()),
-      /** Deactivates a specific version of the Amazon Q in Connect message template . After the version is deactivated, you can no longer use the $ACTIVE_VERSION qualifier to reference the version in active status. */
-      deactivateMessageTemplate: bindOperation(
-        deactivateMessageTemplateOperation(),
-      ),
-      /** Deletes an Amazon Q in Connect AI Agent. Success means AWS accepted the request. */
-      deleteAIAgent: bindOperation(deleteAIAgentOperation()),
-      /** Deletes an Amazon Q in Connect AI Agent Version. Success means AWS accepted the request. */
-      deleteAIAgentVersion: bindOperation(deleteAIAgentVersionOperation()),
-      /** Deletes an Amazon Q in Connect AI Guardrail. Success means AWS accepted the request. */
-      deleteAIGuardrail: bindOperation(deleteAIGuardrailOperation()),
-      /** Delete and Amazon Q in Connect AI Guardrail version. Success means AWS accepted the request. */
-      deleteAIGuardrailVersion: bindOperation(
-        deleteAIGuardrailVersionOperation(),
-      ),
-      /** Deletes an Amazon Q in Connect AI Prompt. Success means AWS accepted the request. */
-      deleteAIPrompt: bindOperation(deleteAIPromptOperation()),
-      /** Delete and Amazon Q in Connect AI Prompt version. Success means AWS accepted the request. */
-      deleteAIPromptVersion: bindOperation(deleteAIPromptVersionOperation()),
-      /** Deletes an assistant. Success means AWS accepted the request. */
-      deleteAssistant: bindOperation(deleteAssistantOperation()),
-      /** Deletes an assistant association. Success means AWS accepted the request. */
-      deleteAssistantAssociation: bindOperation(
-        deleteAssistantAssociationOperation(),
-      ),
-      /** Deletes the content. Success means AWS accepted the request. */
-      deleteContent: bindOperation(deleteContentOperation()),
-      /** Deletes the content association. Success means AWS accepted the request. */
-      deleteContentAssociation: bindOperation(
-        deleteContentAssociationOperation(),
-      ),
-      /** Deletes the quick response import job. Success means AWS accepted the request. */
-      deleteImportJob: bindOperation(deleteImportJobOperation()),
-      /** Deletes the knowledge base. Success means AWS accepted the request. */
-      deleteKnowledgeBase: bindOperation(deleteKnowledgeBaseOperation()),
-      /** Deletes an Amazon Q in Connect message template entirely or a specific version of the message template if version is supplied in the request. You can provide the message template identifier as &lt;message-template-id&gt;:&lt;versionNumber&gt; to delete a specific version of the message template. If it is not supplied, the message template and all available versions will be deleted. Success means AWS accepted the request. */
-      deleteMessageTemplate: bindOperation(deleteMessageTemplateOperation()),
-      /** Deletes the attachment file from the Amazon Q in Connect message template that is referenced by $LATEST qualifier. Attachments on available message template versions will remain unchanged. Success means AWS accepted the request. */
-      deleteMessageTemplateAttachment: bindOperation(
-        deleteMessageTemplateAttachmentOperation(),
-      ),
-      /** Deletes a quick response. Success means AWS accepted the request. */
-      deleteQuickResponse: bindOperation(deleteQuickResponseOperation()),
-      /** Gets an Amazon Q in Connect AI Agent. */
-      getAIAgent: bindOperation(getAIAgentOperation()),
-      /** Gets the Amazon Q in Connect AI Guardrail. */
-      getAIGuardrail: bindOperation(getAIGuardrailOperation()),
-      /** Gets and Amazon Q in Connect AI Prompt. */
-      getAIPrompt: bindOperation(getAIPromptOperation()),
-      /** Retrieves information about an assistant. */
-      getAssistant: bindOperation(getAssistantOperation()),
-      /** Retrieves information about an assistant association. */
-      getAssistantAssociation: bindOperation(
-        getAssistantAssociationOperation(),
-      ),
-      /** Retrieves content, including a pre-signed URL to download the content. */
-      getContent: bindOperation(getContentOperation()),
-      /** Returns the content association. */
-      getContentAssociation: bindOperation(getContentAssociationOperation()),
-      /** Retrieves summary information about the content. */
-      getContentSummary: bindOperation(getContentSummaryOperation()),
-      /** Retrieves the started import job. */
-      getImportJob: bindOperation(getImportJobOperation()),
-      /** Retrieves information about the knowledge base. */
-      getKnowledgeBase: bindOperation(getKnowledgeBaseOperation()),
-      /** Retrieves the Amazon Q in Connect message template. The message template identifier can contain an optional qualifier, for example, &lt;message-template-id&gt;:&lt;qualifier&gt;, which is either an actual version number or an Amazon Q Connect managed qualifier $ACTIVE_VERSION | $LATEST. If it is not supplied, then $LATEST is assumed implicitly. */
-      getMessageTemplate: bindOperation(getMessageTemplateOperation()),
-      /** Retrieves next message on an Amazon Q in Connect session. */
-      getNextMessage: bindOperation(getNextMessageOperation()),
-      /** Retrieves the quick response. */
-      getQuickResponse: bindOperation(getQuickResponseOperation()),
-      /** This API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024, you will need to create a new Assistant in the Connect Customer console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications. */
-      getRecommendations: bindOperation(getRecommendationsOperation()),
-      /** Retrieves information for a specified session. */
-      getSession: bindOperation(getSessionOperation()),
-      /** List AI Agent versions. This call returns one page. Use listAIAgentVersionsPages to read subsequent pages. */
-      listAIAgentVersions: bindOperation(
-        listAIAgentVersionsOperationDefinition,
-      ),
-      /** Lists AI Agents. This call returns one page. Use listAIAgentsPages to read subsequent pages. */
-      listAIAgents: bindOperation(listAIAgentsOperationDefinition),
-      /** Lists AI Guardrail versions. This call returns one page. Use listAIGuardrailVersionsPages to read subsequent pages. */
-      listAIGuardrailVersions: bindOperation(
-        listAIGuardrailVersionsOperationDefinition,
-      ),
-      /** Lists the AI Guardrails available on the Amazon Q in Connect assistant. This call returns one page. Use listAIGuardrailsPages to read subsequent pages. */
-      listAIGuardrails: bindOperation(listAIGuardrailsOperationDefinition),
-      /** Lists AI Prompt versions. This call returns one page. Use listAIPromptVersionsPages to read subsequent pages. */
-      listAIPromptVersions: bindOperation(
-        listAIPromptVersionsOperationDefinition,
-      ),
-      /** Lists the AI Prompts available on the Amazon Q in Connect assistant. This call returns one page. Use listAIPromptsPages to read subsequent pages. */
-      listAIPrompts: bindOperation(listAIPromptsOperationDefinition),
-      /** Lists information about assistant associations. This call returns one page. Use listAssistantAssociationsPages to read subsequent pages. */
-      listAssistantAssociations: bindOperation(
-        listAssistantAssociationsOperationDefinition,
-      ),
-      /** Lists information about assistants. This call returns one page. Use listAssistantsPages to read subsequent pages. */
-      listAssistants: bindOperation(listAssistantsOperationDefinition),
-      /** Lists the content associations. This call returns one page. Use listContentAssociationsPages to read subsequent pages. */
-      listContentAssociations: bindOperation(
-        listContentAssociationsOperationDefinition,
-      ),
-      /** Lists the content. This call returns one page. Use listContentsPages to read subsequent pages. */
-      listContents: bindOperation(listContentsOperationDefinition),
-      /** Lists information about import jobs. This call returns one page. Use listImportJobsPages to read subsequent pages. */
-      listImportJobs: bindOperation(listImportJobsOperationDefinition),
-      /** Lists the knowledge bases. This call returns one page. Use listKnowledgeBasesPages to read subsequent pages. */
-      listKnowledgeBases: bindOperation(listKnowledgeBasesOperationDefinition),
-      /** Lists all the available versions for the specified Amazon Q in Connect message template. This call returns one page. Use listMessageTemplateVersionsPages to read subsequent pages. */
-      listMessageTemplateVersions: bindOperation(
-        listMessageTemplateVersionsOperationDefinition,
-      ),
-      /** Lists all the available Amazon Q in Connect message templates for the specified knowledge base. This call returns one page. Use listMessageTemplatesPages to read subsequent pages. */
-      listMessageTemplates: bindOperation(
-        listMessageTemplatesOperationDefinition,
-      ),
-      /** Lists messages on an Amazon Q in Connect session. This call returns one page. Use listMessagesPages to read subsequent pages. */
-      listMessages: bindOperation(listMessagesOperationDefinition),
-      /** Lists the models available to an Amazon Q in Connect assistant in the assistant's Amazon Web Services Region. The available models are determined by the region of the specified assistant. This call returns one page. Use listModelsPages to read subsequent pages. */
-      listModels: bindOperation(listModelsOperationDefinition),
-      /** Lists information about quick response. This call returns one page. Use listQuickResponsesPages to read subsequent pages. */
-      listQuickResponses: bindOperation(listQuickResponsesOperationDefinition),
-      /** Retrieves AI agent execution traces for a session, providing granular visibility into agent orchestration flows, LLM interactions, and tool invocations. This call returns one page. Use listSpansPages to read subsequent pages. */
-      listSpans: bindOperation(listSpansOperationDefinition),
-      /** Lists the tags for the specified resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Removes the specified recommendations from the specified assistant's queue of newly available recommendations. You can use this API in conjunction with GetRecommendations and a waitTimeSeconds input for long-polling behavior and avoiding duplicate recommendations. */
-      notifyRecommendationsReceived: bindOperation(
-        notifyRecommendationsReceivedOperation(),
-      ),
-      /** Provides feedback against the specified assistant for the specified target. This API only supports generative targets. */
-      putFeedback: bindOperation(putFeedbackOperation()),
-      /** This API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024, you will need to create a new Assistant in the Connect Customer console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications. This call returns one page. Use queryAssistantPages to read subsequent pages. */
-      queryAssistant: bindOperation(queryAssistantOperationDefinition),
-      /** Removes the AI Agent that is set for use by default on an Amazon Q in Connect Assistant. Success means AWS accepted the request. */
-      removeAssistantAIAgent: bindOperation(removeAssistantAIAgentOperation()),
-      /** Removes a URI template from a knowledge base. Success means AWS accepted the request. */
-      removeKnowledgeBaseTemplateUri: bindOperation(
-        removeKnowledgeBaseTemplateUriOperation(),
-      ),
-      /** Renders the Amazon Q in Connect message template based on the attribute values provided and generates the message content. For any variable present in the message template, if the attribute value is neither provided in the attribute request parameter nor the default attribute of the message template, the rendered message content will keep the variable placeholder as it is and return the attribute keys that are missing. */
-      renderMessageTemplate: bindOperation(renderMessageTemplateOperation()),
-      /** Retrieves content from knowledge sources based on a query. */
-      retrieve: bindOperation(retrieveOperation()),
-      /** Searches for content in a specified knowledge base. Can be used to get a specific content resource by its name. This call returns one page. Use searchContentPages to read subsequent pages. */
-      searchContent: bindOperation(searchContentOperationDefinition),
-      /** Searches for Amazon Q in Connect message templates in the specified knowledge base. This call returns one page. Use searchMessageTemplatesPages to read subsequent pages. */
-      searchMessageTemplates: bindOperation(
-        searchMessageTemplatesOperationDefinition,
-      ),
-      /** Searches existing Amazon Q in Connect quick responses in an Amazon Q in Connect knowledge base. This call returns one page. Use searchQuickResponsesPages to read subsequent pages. */
-      searchQuickResponses: bindOperation(
-        searchQuickResponsesOperationDefinition,
-      ),
-      /** Searches for sessions. This call returns one page. Use searchSessionsPages to read subsequent pages. */
-      searchSessions: bindOperation(searchSessionsOperationDefinition),
-      /** Submits a message to the Amazon Q in Connect session. */
-      sendMessage: bindOperation(sendMessageOperation()),
-      /** Get a URL to upload content to a knowledge base. To upload content, first make a PUT request to the returned URL with your file, making sure to include the required headers. Then use CreateContent to finalize the content creation process or UpdateContent to modify an existing resource. You can only upload content to a knowledge base of type CUSTOM. */
-      startContentUpload: bindOperation(startContentUploadOperation()),
-      /** Start an asynchronous job to import Amazon Q in Connect resources from an uploaded source file. Before calling this API, use StartContentUpload to upload an asset that contains the resource data. */
-      startImportJob: bindOperation(startImportJobOperation()),
-      /** Adds the specified tags to the specified resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes the specified tags from the specified resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates an AI Agent. */
-      updateAIAgent: bindOperation(updateAIAgentOperation()),
-      /** Updates an AI Guardrail. */
-      updateAIGuardrail: bindOperation(updateAIGuardrailOperation()),
-      /** Updates an AI Prompt. */
-      updateAIPrompt: bindOperation(updateAIPromptOperation()),
-      /** Updates the AI Agent that is set for use by default on an Amazon Q in Connect Assistant. */
-      updateAssistantAIAgent: bindOperation(updateAssistantAIAgentOperation()),
-      /** Updates information about the content. */
-      updateContent: bindOperation(updateContentOperation()),
-      /** Updates the template URI of a knowledge base. This is only supported for knowledge bases of type EXTERNAL. Include a single variable in ${variable} format; this interpolated by Amazon Q in Connect using ingested content. For example, if you ingest a Salesforce article, it has an Id value, and you can set the template URI to https://myInstanceName.lightning.force.com/lightning/r/Knowledge__kav/*${Id}* /view. */
-      updateKnowledgeBaseTemplateUri: bindOperation(
-        updateKnowledgeBaseTemplateUriOperation(),
-      ),
-      /** Updates the Amazon Q in Connect message template. Partial update is supported. If any field is not supplied, it will remain unchanged for the message template that is referenced by the $LATEST qualifier. Any modification will only apply to the message template that is referenced by the $LATEST qualifier. The fields for all available versions will remain unchanged. */
-      updateMessageTemplate: bindOperation(updateMessageTemplateOperation()),
-      /** Updates the Amazon Q in Connect message template metadata. Note that any modification to the message template’s name, description and grouping configuration will applied to the message template pointed by the $LATEST qualifier and all available versions. Partial update is supported. If any field is not supplied, it will remain unchanged for the message template. */
-      updateMessageTemplateMetadata: bindOperation(
-        updateMessageTemplateMetadataOperation(),
-      ),
-      /** Updates an existing Amazon Q in Connect quick response. */
-      updateQuickResponse: bindOperation(updateQuickResponseOperation()),
-      /** Updates a session. A session is a contextual container used for generating recommendations. Connect Customer updates the existing Amazon Q in Connect session for each contact on which Amazon Q in Connect is enabled. */
-      updateSession: bindOperation(updateSessionOperation()),
-      /** Updates the data stored on an Amazon Q in Connect Session. */
-      updateSessionData: bindOperation(updateSessionDataOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAIAgentVersionsPages: bindOperationPages(
-        listAIAgentVersionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAIAgentsPages: bindOperationPages(listAIAgentsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAIGuardrailVersionsPages: bindOperationPages(
-        listAIGuardrailVersionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAIGuardrailsPages: bindOperationPages(
-        listAIGuardrailsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAIPromptVersionsPages: bindOperationPages(
-        listAIPromptVersionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAIPromptsPages: bindOperationPages(listAIPromptsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAssistantAssociationsPages: bindOperationPages(
-        listAssistantAssociationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAssistantsPages: bindOperationPages(
-        listAssistantsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listContentAssociationsPages: bindOperationPages(
-        listContentAssociationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listContentsPages: bindOperationPages(listContentsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listImportJobsPages: bindOperationPages(
-        listImportJobsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listKnowledgeBasesPages: bindOperationPages(
-        listKnowledgeBasesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMessageTemplateVersionsPages: bindOperationPages(
-        listMessageTemplateVersionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMessageTemplatesPages: bindOperationPages(
-        listMessageTemplatesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMessagesPages: bindOperationPages(listMessagesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listModelsPages: bindOperationPages(listModelsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listQuickResponsesPages: bindOperationPages(
-        listQuickResponsesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSpansPages: bindOperationPages(listSpansOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      queryAssistantPages: bindOperationPages(
-        queryAssistantOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchContentPages: bindOperationPages(searchContentOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchMessageTemplatesPages: bindOperationPages(
-        searchMessageTemplatesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchQuickResponsesPages: bindOperationPages(
-        searchQuickResponsesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchSessionsPages: bindOperationPages(
-        searchSessionsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeQConnectClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(qConnectService);
+  const bindOperationPages = aws.bindOperationPages(qConnectService);
+  const listAIAgentVersionsOperationDefinition = listAIAgentVersionsOperation();
+  const listAIAgentsOperationDefinition = listAIAgentsOperation();
+  const listAIGuardrailVersionsOperationDefinition =
+    listAIGuardrailVersionsOperation();
+  const listAIGuardrailsOperationDefinition = listAIGuardrailsOperation();
+  const listAIPromptVersionsOperationDefinition =
+    listAIPromptVersionsOperation();
+  const listAIPromptsOperationDefinition = listAIPromptsOperation();
+  const listAssistantAssociationsOperationDefinition =
+    listAssistantAssociationsOperation();
+  const listAssistantsOperationDefinition = listAssistantsOperation();
+  const listContentAssociationsOperationDefinition =
+    listContentAssociationsOperation();
+  const listContentsOperationDefinition = listContentsOperation();
+  const listImportJobsOperationDefinition = listImportJobsOperation();
+  const listKnowledgeBasesOperationDefinition = listKnowledgeBasesOperation();
+  const listMessageTemplateVersionsOperationDefinition =
+    listMessageTemplateVersionsOperation();
+  const listMessageTemplatesOperationDefinition =
+    listMessageTemplatesOperation();
+  const listMessagesOperationDefinition = listMessagesOperation();
+  const listModelsOperationDefinition = listModelsOperation();
+  const listQuickResponsesOperationDefinition = listQuickResponsesOperation();
+  const listSpansOperationDefinition = listSpansOperation();
+  const queryAssistantOperationDefinition = queryAssistantOperation();
+  const searchContentOperationDefinition = searchContentOperation();
+  const searchMessageTemplatesOperationDefinition =
+    searchMessageTemplatesOperation();
+  const searchQuickResponsesOperationDefinition =
+    searchQuickResponsesOperation();
+  const searchSessionsOperationDefinition = searchSessionsOperation();
+  return {
+    /** Activates a specific version of the Amazon Q in Connect message template. After the version is activated, the previous active version will be deactivated automatically. You can use the $ACTIVE_VERSION qualifier later to reference the version that is in active status. */
+    activateMessageTemplate: bindOperation(activateMessageTemplateOperation()),
+    /** Creates an Amazon Q in Connect AI Agent. */
+    createAIAgent: bindOperation(createAIAgentOperation()),
+    /** Creates and Amazon Q in Connect AI Agent version. */
+    createAIAgentVersion: bindOperation(createAIAgentVersionOperation()),
+    /** Creates an Amazon Q in Connect AI Guardrail. */
+    createAIGuardrail: bindOperation(createAIGuardrailOperation()),
+    /** Creates an Amazon Q in Connect AI Guardrail version. */
+    createAIGuardrailVersion: bindOperation(
+      createAIGuardrailVersionOperation(),
+    ),
+    /** Creates an Amazon Q in Connect AI Prompt. */
+    createAIPrompt: bindOperation(createAIPromptOperation()),
+    /** Creates an Amazon Q in Connect AI Prompt version. */
+    createAIPromptVersion: bindOperation(createAIPromptVersionOperation()),
+    /** Creates an Amazon Q in Connect assistant. */
+    createAssistant: bindOperation(createAssistantOperation()),
+    /** Creates an association between an Amazon Q in Connect assistant and another resource. Currently, the only supported association is with a knowledge base. An assistant can have only a single association. */
+    createAssistantAssociation: bindOperation(
+      createAssistantAssociationOperation(),
+    ),
+    /** Creates Amazon Q in Connect content. Before to calling this API, use StartContentUpload to upload an asset. */
+    createContent: bindOperation(createContentOperation()),
+    /** Creates an association between a content resource in a knowledge base and step-by-step guides. Step-by-step guides offer instructions to agents for resolving common customer issues. You create a content association to integrate Amazon Q in Connect and step-by-step guides. */
+    createContentAssociation: bindOperation(
+      createContentAssociationOperation(),
+    ),
+    /** Creates a knowledge base. */
+    createKnowledgeBase: bindOperation(createKnowledgeBaseOperation()),
+    /** Creates an Amazon Q in Connect message template. The name of the message template has to be unique for each knowledge base. The channel subtype of the message template is immutable and cannot be modified after creation. After the message template is created, you can use the $LATEST qualifier to reference the created message template. */
+    createMessageTemplate: bindOperation(createMessageTemplateOperation()),
+    /** Uploads an attachment file to the specified Amazon Q in Connect message template. The name of the message template attachment has to be unique for each message template referenced by the $LATEST qualifier. The body of the attachment file should be encoded using base64 encoding. After the file is uploaded, you can use the pre-signed Amazon S3 URL returned in response to download the uploaded file. */
+    createMessageTemplateAttachment: bindOperation(
+      createMessageTemplateAttachmentOperation(),
+    ),
+    /** Creates a new Amazon Q in Connect message template version from the current content and configuration of a message template. Versions are immutable and monotonically increasing. Once a version is created, you can reference a specific version of the message template by passing in &lt;message-template-id&gt;:&lt;versionNumber&gt; as the message template identifier. An error is displayed if the supplied messageTemplateContentSha256 is different from the messageTemplateContentSha256 of the message template with $LATEST qualifier. If multiple CreateMessageTemplateVersion requests are made while the message template remains the same, only the first invocation creates a new version and the succeeding requests will return the same response as the first invocation. */
+    createMessageTemplateVersion: bindOperation(
+      createMessageTemplateVersionOperation(),
+    ),
+    /** Creates an Amazon Q in Connect quick response. */
+    createQuickResponse: bindOperation(createQuickResponseOperation()),
+    /** Creates a session. A session is a contextual container used for generating recommendations. Connect Customer creates a new Amazon Q in Connect session for each contact on which Amazon Q in Connect is enabled. */
+    createSession: bindOperation(createSessionOperation()),
+    /** Deactivates a specific version of the Amazon Q in Connect message template . After the version is deactivated, you can no longer use the $ACTIVE_VERSION qualifier to reference the version in active status. */
+    deactivateMessageTemplate: bindOperation(
+      deactivateMessageTemplateOperation(),
+    ),
+    /** Deletes an Amazon Q in Connect AI Agent. Success means AWS accepted the request. */
+    deleteAIAgent: bindOperation(deleteAIAgentOperation()),
+    /** Deletes an Amazon Q in Connect AI Agent Version. Success means AWS accepted the request. */
+    deleteAIAgentVersion: bindOperation(deleteAIAgentVersionOperation()),
+    /** Deletes an Amazon Q in Connect AI Guardrail. Success means AWS accepted the request. */
+    deleteAIGuardrail: bindOperation(deleteAIGuardrailOperation()),
+    /** Delete and Amazon Q in Connect AI Guardrail version. Success means AWS accepted the request. */
+    deleteAIGuardrailVersion: bindOperation(
+      deleteAIGuardrailVersionOperation(),
+    ),
+    /** Deletes an Amazon Q in Connect AI Prompt. Success means AWS accepted the request. */
+    deleteAIPrompt: bindOperation(deleteAIPromptOperation()),
+    /** Delete and Amazon Q in Connect AI Prompt version. Success means AWS accepted the request. */
+    deleteAIPromptVersion: bindOperation(deleteAIPromptVersionOperation()),
+    /** Deletes an assistant. Success means AWS accepted the request. */
+    deleteAssistant: bindOperation(deleteAssistantOperation()),
+    /** Deletes an assistant association. Success means AWS accepted the request. */
+    deleteAssistantAssociation: bindOperation(
+      deleteAssistantAssociationOperation(),
+    ),
+    /** Deletes the content. Success means AWS accepted the request. */
+    deleteContent: bindOperation(deleteContentOperation()),
+    /** Deletes the content association. Success means AWS accepted the request. */
+    deleteContentAssociation: bindOperation(
+      deleteContentAssociationOperation(),
+    ),
+    /** Deletes the quick response import job. Success means AWS accepted the request. */
+    deleteImportJob: bindOperation(deleteImportJobOperation()),
+    /** Deletes the knowledge base. Success means AWS accepted the request. */
+    deleteKnowledgeBase: bindOperation(deleteKnowledgeBaseOperation()),
+    /** Deletes an Amazon Q in Connect message template entirely or a specific version of the message template if version is supplied in the request. You can provide the message template identifier as &lt;message-template-id&gt;:&lt;versionNumber&gt; to delete a specific version of the message template. If it is not supplied, the message template and all available versions will be deleted. Success means AWS accepted the request. */
+    deleteMessageTemplate: bindOperation(deleteMessageTemplateOperation()),
+    /** Deletes the attachment file from the Amazon Q in Connect message template that is referenced by $LATEST qualifier. Attachments on available message template versions will remain unchanged. Success means AWS accepted the request. */
+    deleteMessageTemplateAttachment: bindOperation(
+      deleteMessageTemplateAttachmentOperation(),
+    ),
+    /** Deletes a quick response. Success means AWS accepted the request. */
+    deleteQuickResponse: bindOperation(deleteQuickResponseOperation()),
+    /** Gets an Amazon Q in Connect AI Agent. */
+    getAIAgent: bindOperation(getAIAgentOperation()),
+    /** Gets the Amazon Q in Connect AI Guardrail. */
+    getAIGuardrail: bindOperation(getAIGuardrailOperation()),
+    /** Gets and Amazon Q in Connect AI Prompt. */
+    getAIPrompt: bindOperation(getAIPromptOperation()),
+    /** Retrieves information about an assistant. */
+    getAssistant: bindOperation(getAssistantOperation()),
+    /** Retrieves information about an assistant association. */
+    getAssistantAssociation: bindOperation(getAssistantAssociationOperation()),
+    /** Retrieves content, including a pre-signed URL to download the content. */
+    getContent: bindOperation(getContentOperation()),
+    /** Returns the content association. */
+    getContentAssociation: bindOperation(getContentAssociationOperation()),
+    /** Retrieves summary information about the content. */
+    getContentSummary: bindOperation(getContentSummaryOperation()),
+    /** Retrieves the started import job. */
+    getImportJob: bindOperation(getImportJobOperation()),
+    /** Retrieves information about the knowledge base. */
+    getKnowledgeBase: bindOperation(getKnowledgeBaseOperation()),
+    /** Retrieves the Amazon Q in Connect message template. The message template identifier can contain an optional qualifier, for example, &lt;message-template-id&gt;:&lt;qualifier&gt;, which is either an actual version number or an Amazon Q Connect managed qualifier $ACTIVE_VERSION | $LATEST. If it is not supplied, then $LATEST is assumed implicitly. */
+    getMessageTemplate: bindOperation(getMessageTemplateOperation()),
+    /** Retrieves next message on an Amazon Q in Connect session. */
+    getNextMessage: bindOperation(getNextMessageOperation()),
+    /** Retrieves the quick response. */
+    getQuickResponse: bindOperation(getQuickResponseOperation()),
+    /** This API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024, you will need to create a new Assistant in the Connect Customer console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications. */
+    getRecommendations: bindOperation(getRecommendationsOperation()),
+    /** Retrieves information for a specified session. */
+    getSession: bindOperation(getSessionOperation()),
+    /** List AI Agent versions. This call returns one page. Use listAIAgentVersionsPages to read subsequent pages. */
+    listAIAgentVersions: bindOperation(listAIAgentVersionsOperationDefinition),
+    /** Lists AI Agents. This call returns one page. Use listAIAgentsPages to read subsequent pages. */
+    listAIAgents: bindOperation(listAIAgentsOperationDefinition),
+    /** Lists AI Guardrail versions. This call returns one page. Use listAIGuardrailVersionsPages to read subsequent pages. */
+    listAIGuardrailVersions: bindOperation(
+      listAIGuardrailVersionsOperationDefinition,
+    ),
+    /** Lists the AI Guardrails available on the Amazon Q in Connect assistant. This call returns one page. Use listAIGuardrailsPages to read subsequent pages. */
+    listAIGuardrails: bindOperation(listAIGuardrailsOperationDefinition),
+    /** Lists AI Prompt versions. This call returns one page. Use listAIPromptVersionsPages to read subsequent pages. */
+    listAIPromptVersions: bindOperation(
+      listAIPromptVersionsOperationDefinition,
+    ),
+    /** Lists the AI Prompts available on the Amazon Q in Connect assistant. This call returns one page. Use listAIPromptsPages to read subsequent pages. */
+    listAIPrompts: bindOperation(listAIPromptsOperationDefinition),
+    /** Lists information about assistant associations. This call returns one page. Use listAssistantAssociationsPages to read subsequent pages. */
+    listAssistantAssociations: bindOperation(
+      listAssistantAssociationsOperationDefinition,
+    ),
+    /** Lists information about assistants. This call returns one page. Use listAssistantsPages to read subsequent pages. */
+    listAssistants: bindOperation(listAssistantsOperationDefinition),
+    /** Lists the content associations. This call returns one page. Use listContentAssociationsPages to read subsequent pages. */
+    listContentAssociations: bindOperation(
+      listContentAssociationsOperationDefinition,
+    ),
+    /** Lists the content. This call returns one page. Use listContentsPages to read subsequent pages. */
+    listContents: bindOperation(listContentsOperationDefinition),
+    /** Lists information about import jobs. This call returns one page. Use listImportJobsPages to read subsequent pages. */
+    listImportJobs: bindOperation(listImportJobsOperationDefinition),
+    /** Lists the knowledge bases. This call returns one page. Use listKnowledgeBasesPages to read subsequent pages. */
+    listKnowledgeBases: bindOperation(listKnowledgeBasesOperationDefinition),
+    /** Lists all the available versions for the specified Amazon Q in Connect message template. This call returns one page. Use listMessageTemplateVersionsPages to read subsequent pages. */
+    listMessageTemplateVersions: bindOperation(
+      listMessageTemplateVersionsOperationDefinition,
+    ),
+    /** Lists all the available Amazon Q in Connect message templates for the specified knowledge base. This call returns one page. Use listMessageTemplatesPages to read subsequent pages. */
+    listMessageTemplates: bindOperation(
+      listMessageTemplatesOperationDefinition,
+    ),
+    /** Lists messages on an Amazon Q in Connect session. This call returns one page. Use listMessagesPages to read subsequent pages. */
+    listMessages: bindOperation(listMessagesOperationDefinition),
+    /** Lists the models available to an Amazon Q in Connect assistant in the assistant's Amazon Web Services Region. The available models are determined by the region of the specified assistant. This call returns one page. Use listModelsPages to read subsequent pages. */
+    listModels: bindOperation(listModelsOperationDefinition),
+    /** Lists information about quick response. This call returns one page. Use listQuickResponsesPages to read subsequent pages. */
+    listQuickResponses: bindOperation(listQuickResponsesOperationDefinition),
+    /** Retrieves AI agent execution traces for a session, providing granular visibility into agent orchestration flows, LLM interactions, and tool invocations. This call returns one page. Use listSpansPages to read subsequent pages. */
+    listSpans: bindOperation(listSpansOperationDefinition),
+    /** Lists the tags for the specified resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Removes the specified recommendations from the specified assistant's queue of newly available recommendations. You can use this API in conjunction with GetRecommendations and a waitTimeSeconds input for long-polling behavior and avoiding duplicate recommendations. */
+    notifyRecommendationsReceived: bindOperation(
+      notifyRecommendationsReceivedOperation(),
+    ),
+    /** Provides feedback against the specified assistant for the specified target. This API only supports generative targets. */
+    putFeedback: bindOperation(putFeedbackOperation()),
+    /** This API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024, you will need to create a new Assistant in the Connect Customer console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications. This call returns one page. Use queryAssistantPages to read subsequent pages. */
+    queryAssistant: bindOperation(queryAssistantOperationDefinition),
+    /** Registers a replica Region KMS key for an Amazon Q in Connect assistant. To use this operation, you must have kms:GenerateDataKey permission on the replica key. */
+    registerAssistantReplicaKey: bindOperation(
+      registerAssistantReplicaKeyOperation(),
+    ),
+    /** Registers a replica Region KMS key for an Amazon Q in Connect knowledge base. To use this operation, you must have kms:GenerateDataKey permission on the replica key. You must also have kms:CreateGrant permission on the primary key. */
+    registerKnowledgeBaseReplicaKey: bindOperation(
+      registerKnowledgeBaseReplicaKeyOperation(),
+    ),
+    /** Removes the AI Agent that is set for use by default on an Amazon Q in Connect Assistant. Success means AWS accepted the request. */
+    removeAssistantAIAgent: bindOperation(removeAssistantAIAgentOperation()),
+    /** Removes a URI template from a knowledge base. Success means AWS accepted the request. */
+    removeKnowledgeBaseTemplateUri: bindOperation(
+      removeKnowledgeBaseTemplateUriOperation(),
+    ),
+    /** Renders the Amazon Q in Connect message template based on the attribute values provided and generates the message content. For any variable present in the message template, if the attribute value is neither provided in the attribute request parameter nor the default attribute of the message template, the rendered message content will keep the variable placeholder as it is and return the attribute keys that are missing. */
+    renderMessageTemplate: bindOperation(renderMessageTemplateOperation()),
+    /** Retrieves content from knowledge sources based on a query. */
+    retrieve: bindOperation(retrieveOperation()),
+    /** Searches for content in a specified knowledge base. Can be used to get a specific content resource by its name. This call returns one page. Use searchContentPages to read subsequent pages. */
+    searchContent: bindOperation(searchContentOperationDefinition),
+    /** Searches for Amazon Q in Connect message templates in the specified knowledge base. This call returns one page. Use searchMessageTemplatesPages to read subsequent pages. */
+    searchMessageTemplates: bindOperation(
+      searchMessageTemplatesOperationDefinition,
+    ),
+    /** Searches existing Amazon Q in Connect quick responses in an Amazon Q in Connect knowledge base. This call returns one page. Use searchQuickResponsesPages to read subsequent pages. */
+    searchQuickResponses: bindOperation(
+      searchQuickResponsesOperationDefinition,
+    ),
+    /** Searches for sessions. This call returns one page. Use searchSessionsPages to read subsequent pages. */
+    searchSessions: bindOperation(searchSessionsOperationDefinition),
+    /** Submits a message to the Amazon Q in Connect session. */
+    sendMessage: bindOperation(sendMessageOperation()),
+    /** Get a URL to upload content to a knowledge base. To upload content, first make a PUT request to the returned URL with your file, making sure to include the required headers. Then use CreateContent to finalize the content creation process or UpdateContent to modify an existing resource. You can only upload content to a knowledge base of type CUSTOM. */
+    startContentUpload: bindOperation(startContentUploadOperation()),
+    /** Start an asynchronous job to import Amazon Q in Connect resources from an uploaded source file. Before calling this API, use StartContentUpload to upload an asset that contains the resource data. */
+    startImportJob: bindOperation(startImportJobOperation()),
+    /** Adds the specified tags to the specified resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes the specified tags from the specified resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates an AI Agent. */
+    updateAIAgent: bindOperation(updateAIAgentOperation()),
+    /** Updates an AI Guardrail. */
+    updateAIGuardrail: bindOperation(updateAIGuardrailOperation()),
+    /** Updates an AI Prompt. */
+    updateAIPrompt: bindOperation(updateAIPromptOperation()),
+    /** Updates the AI Agent that is set for use by default on an Amazon Q in Connect Assistant. */
+    updateAssistantAIAgent: bindOperation(updateAssistantAIAgentOperation()),
+    /** Updates information about the content. */
+    updateContent: bindOperation(updateContentOperation()),
+    /** Updates the template URI of a knowledge base. This is only supported for knowledge bases of type EXTERNAL. Include a single variable in ${variable} format; this interpolated by Amazon Q in Connect using ingested content. For example, if you ingest a Salesforce article, it has an Id value, and you can set the template URI to https://myInstanceName.lightning.force.com/lightning/r/Knowledge__kav/*${Id}* /view. */
+    updateKnowledgeBaseTemplateUri: bindOperation(
+      updateKnowledgeBaseTemplateUriOperation(),
+    ),
+    /** Updates the Amazon Q in Connect message template. Partial update is supported. If any field is not supplied, it will remain unchanged for the message template that is referenced by the $LATEST qualifier. Any modification will only apply to the message template that is referenced by the $LATEST qualifier. The fields for all available versions will remain unchanged. */
+    updateMessageTemplate: bindOperation(updateMessageTemplateOperation()),
+    /** Updates the Amazon Q in Connect message template metadata. Note that any modification to the message template’s name, description and grouping configuration will applied to the message template pointed by the $LATEST qualifier and all available versions. Partial update is supported. If any field is not supplied, it will remain unchanged for the message template. */
+    updateMessageTemplateMetadata: bindOperation(
+      updateMessageTemplateMetadataOperation(),
+    ),
+    /** Updates an existing Amazon Q in Connect quick response. */
+    updateQuickResponse: bindOperation(updateQuickResponseOperation()),
+    /** Updates a session. A session is a contextual container used for generating recommendations. Connect Customer updates the existing Amazon Q in Connect session for each contact on which Amazon Q in Connect is enabled. */
+    updateSession: bindOperation(updateSessionOperation()),
+    /** Updates the data stored on an Amazon Q in Connect Session. */
+    updateSessionData: bindOperation(updateSessionDataOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAIAgentVersionsPages: bindOperationPages(
+      listAIAgentVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAIAgentsPages: bindOperationPages(listAIAgentsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAIGuardrailVersionsPages: bindOperationPages(
+      listAIGuardrailVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAIGuardrailsPages: bindOperationPages(
+      listAIGuardrailsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAIPromptVersionsPages: bindOperationPages(
+      listAIPromptVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAIPromptsPages: bindOperationPages(listAIPromptsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAssistantAssociationsPages: bindOperationPages(
+      listAssistantAssociationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAssistantsPages: bindOperationPages(listAssistantsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listContentAssociationsPages: bindOperationPages(
+      listContentAssociationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listContentsPages: bindOperationPages(listContentsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listImportJobsPages: bindOperationPages(listImportJobsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listKnowledgeBasesPages: bindOperationPages(
+      listKnowledgeBasesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMessageTemplateVersionsPages: bindOperationPages(
+      listMessageTemplateVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMessageTemplatesPages: bindOperationPages(
+      listMessageTemplatesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMessagesPages: bindOperationPages(listMessagesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listModelsPages: bindOperationPages(listModelsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listQuickResponsesPages: bindOperationPages(
+      listQuickResponsesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSpansPages: bindOperationPages(listSpansOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    queryAssistantPages: bindOperationPages(queryAssistantOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchContentPages: bindOperationPages(searchContentOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchMessageTemplatesPages: bindOperationPages(
+      searchMessageTemplatesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchQuickResponsesPages: bindOperationPages(
+      searchQuickResponsesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchSessionsPages: bindOperationPages(searchSessionsOperationDefinition),
+  };
+});

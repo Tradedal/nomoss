@@ -2,8 +2,8 @@
   "serviceName": "CostExplorer",
   "smithy": {
     "specification": "refs/aws-api-models/models/cost-explorer/service/2017-10-25/cost-explorer-2017-10-25.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "71c8863117f84fdc5e82971d0e92cf67c46cbba39a4f3520c1ceb5b3a1eeb42f",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "6a88946d691cb17e0a104b3ddae17670986495eb5c56abef067dd4f62d2c8e02",
     "serviceId": "com.amazonaws.costexplorer#AWSInsightsIndexService",
     "corrections": [
       {

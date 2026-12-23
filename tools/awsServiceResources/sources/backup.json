@@ -2,8 +2,8 @@
   "serviceName": "Backup",
   "smithy": {
     "specification": "refs/aws-api-models/models/backup/service/2018-11-15/backup-2018-11-15.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "42fd0f16fd8896247137607430b54f69079678c8fb461afe3fe54a4fdf00f65d",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "e9365d44b047a28572220b0c2633916dc5b92ace161bf6685594a83ac9003791",
     "serviceId": "com.amazonaws.backup#CryoControllerUserManager",
     "corrections": [
       {

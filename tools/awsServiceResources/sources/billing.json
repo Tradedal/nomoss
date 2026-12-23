@@ -2,8 +2,8 @@
   "serviceName": "Billing",
   "smithy": {
     "specification": "refs/aws-api-models/models/billing/service/2023-09-07/billing-2023-09-07.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "59b5ea5a659b244753c17db6a77e1e55a1db586aab3a730a9fd97d2235d5f07f",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "c1276eb21a5ce216d49e050e1af83bd80b19fbe3b08fce519dd039161163a7d2",
     "serviceId": "com.amazonaws.billing#AWSBilling",
     "corrections": [
       {

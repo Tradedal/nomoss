@@ -1,9 +1,154 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AlreadyExistsException,
+  CancelKeyDeletionRequest,
+  CancelKeyDeletionResponse,
+  CloudHsmClusterInUseException,
+  CloudHsmClusterInvalidConfigurationException,
+  CloudHsmClusterNotActiveException,
+  CloudHsmClusterNotFoundException,
+  CloudHsmClusterNotRelatedException,
+  ConflictException,
+  ConnectCustomKeyStoreRequest,
+  CreateAliasRequest,
+  CreateCustomKeyStoreRequest,
+  CreateCustomKeyStoreResponse,
+  CreateGrantRequest,
+  CreateGrantResponse,
+  CreateKeyRequest,
+  CreateKeyResponse,
+  CustomKeyStoreHasCMKsException,
+  CustomKeyStoreInvalidStateException,
+  CustomKeyStoreNameInUseException,
+  CustomKeyStoreNotFoundException,
+  DecapsulateRequest,
+  DecapsulateResponse,
+  DecryptRequest,
+  DecryptResponse,
+  DeleteAliasRequest,
+  DeleteCustomKeyStoreRequest,
+  DeleteImportedKeyMaterialRequest,
+  DeleteImportedKeyMaterialResponse,
+  DependencyTimeoutException,
+  DeriveSharedSecretRequest,
+  DeriveSharedSecretResponse,
+  DescribeCustomKeyStoresRequest,
+  DescribeCustomKeyStoresResponse,
+  DescribeKeyRequest,
+  DescribeKeyResponse,
+  DisabledException,
+  DisableKeyRequest,
+  DisableKeyRotationRequest,
+  DisconnectCustomKeyStoreRequest,
+  DryRunOperationException,
+  EnableKeyRequest,
+  EnableKeyRotationRequest,
+  EncapsulateRequest,
+  EncapsulateResponse,
+  EncryptRequest,
+  EncryptResponse,
+  ExpiredImportTokenException,
+  GenerateDataKeyPairRequest,
+  GenerateDataKeyPairResponse,
+  GenerateDataKeyPairWithoutPlaintextRequest,
+  GenerateDataKeyPairWithoutPlaintextResponse,
+  GenerateDataKeyRequest,
+  GenerateDataKeyResponse,
+  GenerateDataKeyWithoutPlaintextRequest,
+  GenerateDataKeyWithoutPlaintextResponse,
+  GenerateMacRequest,
+  GenerateMacResponse,
+  GenerateRandomRequest,
+  GenerateRandomResponse,
+  GetKeyLastUsageRequest,
+  GetKeyLastUsageResponse,
+  GetKeyPolicyRequest,
+  GetKeyPolicyResponse,
+  GetKeyRotationStatusRequest,
+  GetKeyRotationStatusResponse,
+  GetParametersForImportRequest,
+  GetParametersForImportResponse,
+  GetPublicKeyRequest,
+  GetPublicKeyResponse,
+  ImportKeyMaterialRequest,
+  ImportKeyMaterialResponse,
+  IncorrectKeyException,
+  IncorrectKeyMaterialException,
+  IncorrectTrustAnchorException,
+  InvalidAliasNameException,
+  InvalidArnException,
+  InvalidCiphertextException,
+  InvalidGrantIdException,
+  InvalidGrantTokenException,
+  InvalidImportTokenException,
+  InvalidKeyUsageException,
+  InvalidMarkerException,
+  KeyUnavailableException,
+  KMSInternalException,
+  KMSInvalidMacException,
+  KMSInvalidSignatureException,
+  KMSInvalidStateException,
+  LimitExceededException,
+  ListAliasesRequest,
+  ListAliasesResponse,
+  ListGrantsRequest,
+  ListGrantsResponse,
+  ListKeyPoliciesRequest,
+  ListKeyPoliciesResponse,
+  ListKeyRotationsRequest,
+  ListKeyRotationsResponse,
+  ListKeysRequest,
+  ListKeysResponse,
+  ListResourceTagsRequest,
+  ListResourceTagsResponse,
+  ListRetirableGrantsRequest,
+  MalformedPolicyDocumentException,
+  NotFoundException,
+  PutKeyPolicyRequest,
+  ReEncryptRequest,
+  ReEncryptResponse,
+  ReplicateKeyRequest,
+  ReplicateKeyResponse,
+  RetireGrantRequest,
+  RevokeGrantRequest,
+  RotateKeyOnDemandRequest,
+  RotateKeyOnDemandResponse,
+  ScheduleKeyDeletionRequest,
+  ScheduleKeyDeletionResponse,
+  SignRequest,
+  SignResponse,
+  TagException,
+  TagResourceRequest,
+  UnsupportedOperationException,
+  UntagResourceRequest,
+  UpdateAliasRequest,
+  UpdateCustomKeyStoreRequest,
+  UpdateKeyDescriptionRequest,
+  UpdatePrimaryRegionRequest,
+  VerifyMacRequest,
+  VerifyMacResponse,
+  VerifyRequest,
+  VerifyResponse,
+  XksKeyAlreadyInUseException,
+  XksKeyInvalidConfigurationException,
+  XksKeyNotFoundException,
+  XksProxyIncorrectAuthenticationCredentialException,
+  XksProxyInvalidConfigurationException,
+  XksProxyInvalidResponseException,
+  XksProxyUriEndpointInUseException,
+  XksProxyUriInUseException,
+  XksProxyUriUnreachableException,
+  XksProxyVpcEndpointServiceInUseException,
+  XksProxyVpcEndpointServiceInvalidConfigurationException,
+  XksProxyVpcEndpointServiceNotFoundException,
+} from "./schemas.js";
 
 export const kmsService: AwsServiceDefinition = {
   service: "com.amazonaws.kms#TrentService",
@@ -136,336 +281,336 @@ const kmsErrorInvalidArnException = {
   name: "InvalidArnException",
   code: "InvalidArn",
   retryable: null,
-  schema: Schemas.InvalidArnException,
+  schema: InvalidArnException,
 };
 
 const kmsErrorNotFoundException = {
   name: "NotFoundException",
   code: "NotFound",
   retryable: null,
-  schema: Schemas.NotFoundException,
+  schema: NotFoundException,
 };
 
 const kmsErrorKMSInvalidStateException = {
   name: "KMSInvalidStateException",
   code: "KMSInvalidStateException",
   retryable: null,
-  schema: Schemas.KMSInvalidStateException,
+  schema: KMSInvalidStateException,
 };
 
 const kmsErrorKMSInternalException = {
   name: "KMSInternalException",
   code: "KMSInternal",
   retryable: null,
-  schema: Schemas.KMSInternalException,
+  schema: KMSInternalException,
 };
 
 const kmsErrorDependencyTimeoutException = {
   name: "DependencyTimeoutException",
   code: "DependencyTimeout",
   retryable: null,
-  schema: Schemas.DependencyTimeoutException,
+  schema: DependencyTimeoutException,
 };
 
 const kmsErrorCloudHsmClusterInvalidConfigurationException = {
   name: "CloudHsmClusterInvalidConfigurationException",
   code: "CloudHsmClusterInvalidConfigurationException",
   retryable: null,
-  schema: Schemas.CloudHsmClusterInvalidConfigurationException,
+  schema: CloudHsmClusterInvalidConfigurationException,
 };
 
 const kmsErrorCloudHsmClusterNotActiveException = {
   name: "CloudHsmClusterNotActiveException",
   code: "CloudHsmClusterNotActiveException",
   retryable: null,
-  schema: Schemas.CloudHsmClusterNotActiveException,
+  schema: CloudHsmClusterNotActiveException,
 };
 
 const kmsErrorCustomKeyStoreInvalidStateException = {
   name: "CustomKeyStoreInvalidStateException",
   code: "CustomKeyStoreInvalidStateException",
   retryable: null,
-  schema: Schemas.CustomKeyStoreInvalidStateException,
+  schema: CustomKeyStoreInvalidStateException,
 };
 
 const kmsErrorCustomKeyStoreNotFoundException = {
   name: "CustomKeyStoreNotFoundException",
   code: "CustomKeyStoreNotFoundException",
   retryable: null,
-  schema: Schemas.CustomKeyStoreNotFoundException,
+  schema: CustomKeyStoreNotFoundException,
 };
 
 const kmsErrorInvalidAliasNameException = {
   name: "InvalidAliasNameException",
   code: "InvalidAliasName",
   retryable: null,
-  schema: Schemas.InvalidAliasNameException,
+  schema: InvalidAliasNameException,
 };
 
 const kmsErrorLimitExceededException = {
   name: "LimitExceededException",
   code: "LimitExceeded",
   retryable: null,
-  schema: Schemas.LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const kmsErrorAlreadyExistsException = {
   name: "AlreadyExistsException",
   code: "AlreadyExists",
   retryable: null,
-  schema: Schemas.AlreadyExistsException,
+  schema: AlreadyExistsException,
 };
 
 const kmsErrorCloudHsmClusterInUseException = {
   name: "CloudHsmClusterInUseException",
   code: "CloudHsmClusterInUseException",
   retryable: null,
-  schema: Schemas.CloudHsmClusterInUseException,
+  schema: CloudHsmClusterInUseException,
 };
 
 const kmsErrorCloudHsmClusterNotFoundException = {
   name: "CloudHsmClusterNotFoundException",
   code: "CloudHsmClusterNotFoundException",
   retryable: null,
-  schema: Schemas.CloudHsmClusterNotFoundException,
+  schema: CloudHsmClusterNotFoundException,
 };
 
 const kmsErrorCustomKeyStoreNameInUseException = {
   name: "CustomKeyStoreNameInUseException",
   code: "CustomKeyStoreNameInUseException",
   retryable: null,
-  schema: Schemas.CustomKeyStoreNameInUseException,
+  schema: CustomKeyStoreNameInUseException,
 };
 
 const kmsErrorIncorrectTrustAnchorException = {
   name: "IncorrectTrustAnchorException",
   code: "IncorrectTrustAnchorException",
   retryable: null,
-  schema: Schemas.IncorrectTrustAnchorException,
+  schema: IncorrectTrustAnchorException,
 };
 
 const kmsErrorXksProxyIncorrectAuthenticationCredentialException = {
   name: "XksProxyIncorrectAuthenticationCredentialException",
   code: "XksProxyIncorrectAuthenticationCredentialException",
   retryable: null,
-  schema: Schemas.XksProxyIncorrectAuthenticationCredentialException,
+  schema: XksProxyIncorrectAuthenticationCredentialException,
 };
 
 const kmsErrorXksProxyInvalidConfigurationException = {
   name: "XksProxyInvalidConfigurationException",
   code: "XksProxyInvalidConfigurationException",
   retryable: null,
-  schema: Schemas.XksProxyInvalidConfigurationException,
+  schema: XksProxyInvalidConfigurationException,
 };
 
 const kmsErrorXksProxyInvalidResponseException = {
   name: "XksProxyInvalidResponseException",
   code: "XksProxyInvalidResponseException",
   retryable: null,
-  schema: Schemas.XksProxyInvalidResponseException,
+  schema: XksProxyInvalidResponseException,
 };
 
 const kmsErrorXksProxyUriEndpointInUseException = {
   name: "XksProxyUriEndpointInUseException",
   code: "XksProxyUriEndpointInUseException",
   retryable: null,
-  schema: Schemas.XksProxyUriEndpointInUseException,
+  schema: XksProxyUriEndpointInUseException,
 };
 
 const kmsErrorXksProxyUriInUseException = {
   name: "XksProxyUriInUseException",
   code: "XksProxyUriInUseException",
   retryable: null,
-  schema: Schemas.XksProxyUriInUseException,
+  schema: XksProxyUriInUseException,
 };
 
 const kmsErrorXksProxyUriUnreachableException = {
   name: "XksProxyUriUnreachableException",
   code: "XksProxyUriUnreachableException",
   retryable: null,
-  schema: Schemas.XksProxyUriUnreachableException,
+  schema: XksProxyUriUnreachableException,
 };
 
 const kmsErrorXksProxyVpcEndpointServiceInUseException = {
   name: "XksProxyVpcEndpointServiceInUseException",
   code: "XksProxyVpcEndpointServiceInUseException",
   retryable: null,
-  schema: Schemas.XksProxyVpcEndpointServiceInUseException,
+  schema: XksProxyVpcEndpointServiceInUseException,
 };
 
 const kmsErrorXksProxyVpcEndpointServiceInvalidConfigurationException = {
   name: "XksProxyVpcEndpointServiceInvalidConfigurationException",
   code: "XksProxyVpcEndpointServiceInvalidConfigurationException",
   retryable: null,
-  schema: Schemas.XksProxyVpcEndpointServiceInvalidConfigurationException,
+  schema: XksProxyVpcEndpointServiceInvalidConfigurationException,
 };
 
 const kmsErrorXksProxyVpcEndpointServiceNotFoundException = {
   name: "XksProxyVpcEndpointServiceNotFoundException",
   code: "XksProxyVpcEndpointServiceNotFoundException",
   retryable: null,
-  schema: Schemas.XksProxyVpcEndpointServiceNotFoundException,
+  schema: XksProxyVpcEndpointServiceNotFoundException,
 };
 
 const kmsErrorInvalidGrantTokenException = {
   name: "InvalidGrantTokenException",
   code: "InvalidGrantToken",
   retryable: null,
-  schema: Schemas.InvalidGrantTokenException,
+  schema: InvalidGrantTokenException,
 };
 
 const kmsErrorDisabledException = {
   name: "DisabledException",
   code: "Disabled",
   retryable: null,
-  schema: Schemas.DisabledException,
+  schema: DisabledException,
 };
 
 const kmsErrorDryRunOperationException = {
   name: "DryRunOperationException",
   code: "DryRunOperation",
   retryable: null,
-  schema: Schemas.DryRunOperationException,
+  schema: DryRunOperationException,
 };
 
 const kmsErrorMalformedPolicyDocumentException = {
   name: "MalformedPolicyDocumentException",
   code: "MalformedPolicyDocument",
   retryable: null,
-  schema: Schemas.MalformedPolicyDocumentException,
+  schema: MalformedPolicyDocumentException,
 };
 
 const kmsErrorTagException = {
   name: "TagException",
   code: "TagException",
   retryable: null,
-  schema: Schemas.TagException,
+  schema: TagException,
 };
 
 const kmsErrorUnsupportedOperationException = {
   name: "UnsupportedOperationException",
   code: "UnsupportedOperation",
   retryable: null,
-  schema: Schemas.UnsupportedOperationException,
+  schema: UnsupportedOperationException,
 };
 
 const kmsErrorXksKeyAlreadyInUseException = {
   name: "XksKeyAlreadyInUseException",
   code: "XksKeyAlreadyInUse",
   retryable: null,
-  schema: Schemas.XksKeyAlreadyInUseException,
+  schema: XksKeyAlreadyInUseException,
 };
 
 const kmsErrorXksKeyInvalidConfigurationException = {
   name: "XksKeyInvalidConfigurationException",
   code: "XksKeyInvalidConfiguration",
   retryable: null,
-  schema: Schemas.XksKeyInvalidConfigurationException,
+  schema: XksKeyInvalidConfigurationException,
 };
 
 const kmsErrorXksKeyNotFoundException = {
   name: "XksKeyNotFoundException",
   code: "XksKeyNotFoundException",
   retryable: null,
-  schema: Schemas.XksKeyNotFoundException,
+  schema: XksKeyNotFoundException,
 };
 
 const kmsErrorInvalidCiphertextException = {
   name: "InvalidCiphertextException",
   code: "InvalidCiphertext",
   retryable: null,
-  schema: Schemas.InvalidCiphertextException,
+  schema: InvalidCiphertextException,
 };
 
 const kmsErrorInvalidKeyUsageException = {
   name: "InvalidKeyUsageException",
   code: "InvalidKeyUsage",
   retryable: null,
-  schema: Schemas.InvalidKeyUsageException,
+  schema: InvalidKeyUsageException,
 };
 
 const kmsErrorKeyUnavailableException = {
   name: "KeyUnavailableException",
   code: "KeyUnavailable",
   retryable: null,
-  schema: Schemas.KeyUnavailableException,
+  schema: KeyUnavailableException,
 };
 
 const kmsErrorIncorrectKeyException = {
   name: "IncorrectKeyException",
   code: "IncorrectKeyException",
   retryable: null,
-  schema: Schemas.IncorrectKeyException,
+  schema: IncorrectKeyException,
 };
 
 const kmsErrorCustomKeyStoreHasCMKsException = {
   name: "CustomKeyStoreHasCMKsException",
   code: "CustomKeyStoreHasCMKsException",
   retryable: null,
-  schema: Schemas.CustomKeyStoreHasCMKsException,
+  schema: CustomKeyStoreHasCMKsException,
 };
 
 const kmsErrorInvalidMarkerException = {
   name: "InvalidMarkerException",
   code: "InvalidMarker",
   retryable: null,
-  schema: Schemas.InvalidMarkerException,
+  schema: InvalidMarkerException,
 };
 
 const kmsErrorExpiredImportTokenException = {
   name: "ExpiredImportTokenException",
   code: "ExpiredImportTokenException",
   retryable: null,
-  schema: Schemas.ExpiredImportTokenException,
+  schema: ExpiredImportTokenException,
 };
 
 const kmsErrorIncorrectKeyMaterialException = {
   name: "IncorrectKeyMaterialException",
   code: "IncorrectKeyMaterialException",
   retryable: null,
-  schema: Schemas.IncorrectKeyMaterialException,
+  schema: IncorrectKeyMaterialException,
 };
 
 const kmsErrorInvalidImportTokenException = {
   name: "InvalidImportTokenException",
   code: "InvalidImportTokenException",
   retryable: null,
-  schema: Schemas.InvalidImportTokenException,
+  schema: InvalidImportTokenException,
 };
 
 const kmsErrorInvalidGrantIdException = {
   name: "InvalidGrantIdException",
   code: "InvalidGrantId",
   retryable: null,
-  schema: Schemas.InvalidGrantIdException,
+  schema: InvalidGrantIdException,
 };
 
 const kmsErrorConflictException = {
   name: "ConflictException",
   code: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const kmsErrorCloudHsmClusterNotRelatedException = {
   name: "CloudHsmClusterNotRelatedException",
   code: "CloudHsmClusterNotRelatedException",
   retryable: null,
-  schema: Schemas.CloudHsmClusterNotRelatedException,
+  schema: CloudHsmClusterNotRelatedException,
 };
 
 const kmsErrorKMSInvalidSignatureException = {
   name: "KMSInvalidSignatureException",
   code: "KMSInvalidSignature",
   retryable: null,
-  schema: Schemas.KMSInvalidSignatureException,
+  schema: KMSInvalidSignatureException,
 };
 
 const kmsErrorKMSInvalidMacException = {
   name: "KMSInvalidMacException",
   code: "KMSInvalidMac",
   retryable: null,
-  schema: Schemas.KMSInvalidMacException,
+  schema: KMSInvalidMacException,
 };
 
 const cancelKeyDeletionOperation = () =>
@@ -478,14 +623,14 @@ const cancelKeyDeletionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CancelKeyDeletionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CancelKeyDeletionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CancelKeyDeletionRequest,
-    output: Schemas.CancelKeyDeletionResponse,
+    input: CancelKeyDeletionRequest,
+    output: CancelKeyDeletionResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorNotFoundException,
@@ -505,13 +650,13 @@ const connectCustomKeyStoreOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ConnectCustomKeyStoreRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ConnectCustomKeyStoreRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ConnectCustomKeyStoreRequest,
+    input: ConnectCustomKeyStoreRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorCloudHsmClusterInvalidConfigurationException,
@@ -532,13 +677,13 @@ const createAliasOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateAliasRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateAliasRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateAliasRequest,
+    input: CreateAliasRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorInvalidAliasNameException,
@@ -561,14 +706,14 @@ const createCustomKeyStoreOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateCustomKeyStoreRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateCustomKeyStoreRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateCustomKeyStoreRequest,
-    output: Schemas.CreateCustomKeyStoreResponse,
+    input: CreateCustomKeyStoreRequest,
+    output: CreateCustomKeyStoreResponse,
     errors: [
       kmsErrorCloudHsmClusterInUseException,
       kmsErrorCloudHsmClusterInvalidConfigurationException,
@@ -600,14 +745,14 @@ const createGrantOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateGrantRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateGrantRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateGrantRequest,
-    output: Schemas.CreateGrantResponse,
+    input: CreateGrantRequest,
+    output: CreateGrantResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorInvalidGrantTokenException,
@@ -631,14 +776,14 @@ const createKeyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateKeyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateKeyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateKeyRequest,
-    output: Schemas.CreateKeyResponse,
+    input: CreateKeyRequest,
+    output: CreateKeyResponse,
     errors: [
       kmsErrorCloudHsmClusterInvalidConfigurationException,
       kmsErrorCustomKeyStoreInvalidStateException,
@@ -666,14 +811,14 @@ const decapsulateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DecapsulateRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DecapsulateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DecapsulateRequest,
-    output: Schemas.DecapsulateResponse,
+    input: DecapsulateRequest,
+    output: DecapsulateResponse,
     errors: [
       kmsErrorInvalidCiphertextException,
       kmsErrorInvalidGrantTokenException,
@@ -698,14 +843,14 @@ const decryptOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DecryptRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DecryptRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DecryptRequest,
-    output: Schemas.DecryptResponse,
+    input: DecryptRequest,
+    output: DecryptResponse,
     errors: [
       kmsErrorIncorrectKeyException,
       kmsErrorInvalidCiphertextException,
@@ -731,13 +876,13 @@ const deleteAliasOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteAliasRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteAliasRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteAliasRequest,
+    input: DeleteAliasRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorNotFoundException,
@@ -757,13 +902,13 @@ const deleteCustomKeyStoreOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteCustomKeyStoreRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteCustomKeyStoreRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteCustomKeyStoreRequest,
+    input: DeleteCustomKeyStoreRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorCustomKeyStoreHasCMKsException,
@@ -783,14 +928,14 @@ const deleteImportedKeyMaterialOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteImportedKeyMaterialRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteImportedKeyMaterialRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteImportedKeyMaterialRequest,
-    output: Schemas.DeleteImportedKeyMaterialResponse,
+    input: DeleteImportedKeyMaterialRequest,
+    output: DeleteImportedKeyMaterialResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorUnsupportedOperationException,
@@ -811,14 +956,14 @@ const deriveSharedSecretOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeriveSharedSecretRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeriveSharedSecretRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeriveSharedSecretRequest,
-    output: Schemas.DeriveSharedSecretResponse,
+    input: DeriveSharedSecretRequest,
+    output: DeriveSharedSecretResponse,
     errors: [
       kmsErrorInvalidGrantTokenException,
       kmsErrorInvalidKeyUsageException,
@@ -846,14 +991,14 @@ const describeCustomKeyStoresOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: Schemas.DescribeCustomKeyStoresRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeCustomKeyStoresRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeCustomKeyStoresRequest,
-    output: Schemas.DescribeCustomKeyStoresResponse,
+    input: DescribeCustomKeyStoresRequest,
+    output: DescribeCustomKeyStoresResponse,
     errors: [
       kmsErrorCustomKeyStoreNotFoundException,
       kmsErrorInvalidMarkerException,
@@ -871,14 +1016,14 @@ const describeKeyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeKeyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeKeyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeKeyRequest,
-    output: Schemas.DescribeKeyResponse,
+    input: DescribeKeyRequest,
+    output: DescribeKeyResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorNotFoundException,
@@ -897,13 +1042,13 @@ const disableKeyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisableKeyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisableKeyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisableKeyRequest,
+    input: DisableKeyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorInvalidArnException,
@@ -924,13 +1069,13 @@ const disableKeyRotationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisableKeyRotationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisableKeyRotationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisableKeyRotationRequest,
+    input: DisableKeyRotationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorInvalidArnException,
@@ -953,13 +1098,13 @@ const disconnectCustomKeyStoreOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisconnectCustomKeyStoreRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisconnectCustomKeyStoreRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisconnectCustomKeyStoreRequest,
+    input: DisconnectCustomKeyStoreRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorCustomKeyStoreInvalidStateException,
@@ -978,13 +1123,13 @@ const enableKeyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.EnableKeyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: EnableKeyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.EnableKeyRequest,
+    input: EnableKeyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorInvalidArnException,
@@ -1006,13 +1151,13 @@ const enableKeyRotationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.EnableKeyRotationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: EnableKeyRotationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.EnableKeyRotationRequest,
+    input: EnableKeyRotationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorInvalidArnException,
@@ -1035,14 +1180,14 @@ const encapsulateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.EncapsulateRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: EncapsulateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.EncapsulateRequest,
-    output: Schemas.EncapsulateResponse,
+    input: EncapsulateRequest,
+    output: EncapsulateResponse,
     errors: [
       kmsErrorInvalidGrantTokenException,
       kmsErrorInvalidKeyUsageException,
@@ -1066,14 +1211,14 @@ const encryptOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.EncryptRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: EncryptRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.EncryptRequest,
-    output: Schemas.EncryptResponse,
+    input: EncryptRequest,
+    output: EncryptResponse,
     errors: [
       kmsErrorInvalidGrantTokenException,
       kmsErrorInvalidKeyUsageException,
@@ -1097,14 +1242,14 @@ const generateDataKeyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GenerateDataKeyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GenerateDataKeyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GenerateDataKeyRequest,
-    output: Schemas.GenerateDataKeyResponse,
+    input: GenerateDataKeyRequest,
+    output: GenerateDataKeyResponse,
     errors: [
       kmsErrorInvalidGrantTokenException,
       kmsErrorInvalidKeyUsageException,
@@ -1128,14 +1273,14 @@ const generateDataKeyPairOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GenerateDataKeyPairRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GenerateDataKeyPairRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GenerateDataKeyPairRequest,
-    output: Schemas.GenerateDataKeyPairResponse,
+    input: GenerateDataKeyPairRequest,
+    output: GenerateDataKeyPairResponse,
     errors: [
       kmsErrorInvalidGrantTokenException,
       kmsErrorInvalidKeyUsageException,
@@ -1160,14 +1305,14 @@ const generateDataKeyPairWithoutPlaintextOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GenerateDataKeyPairWithoutPlaintextRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GenerateDataKeyPairWithoutPlaintextRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GenerateDataKeyPairWithoutPlaintextRequest,
-    output: Schemas.GenerateDataKeyPairWithoutPlaintextResponse,
+    input: GenerateDataKeyPairWithoutPlaintextRequest,
+    output: GenerateDataKeyPairWithoutPlaintextResponse,
     errors: [
       kmsErrorInvalidGrantTokenException,
       kmsErrorInvalidKeyUsageException,
@@ -1192,14 +1337,14 @@ const generateDataKeyWithoutPlaintextOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GenerateDataKeyWithoutPlaintextRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GenerateDataKeyWithoutPlaintextRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GenerateDataKeyWithoutPlaintextRequest,
-    output: Schemas.GenerateDataKeyWithoutPlaintextResponse,
+    input: GenerateDataKeyWithoutPlaintextRequest,
+    output: GenerateDataKeyWithoutPlaintextResponse,
     errors: [
       kmsErrorInvalidGrantTokenException,
       kmsErrorInvalidKeyUsageException,
@@ -1223,14 +1368,14 @@ const generateMacOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GenerateMacRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GenerateMacRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GenerateMacRequest,
-    output: Schemas.GenerateMacResponse,
+    input: GenerateMacRequest,
+    output: GenerateMacResponse,
     errors: [
       kmsErrorInvalidGrantTokenException,
       kmsErrorInvalidKeyUsageException,
@@ -1253,14 +1398,14 @@ const generateRandomOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GenerateRandomRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GenerateRandomRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GenerateRandomRequest,
-    output: Schemas.GenerateRandomResponse,
+    input: GenerateRandomRequest,
+    output: GenerateRandomResponse,
     errors: [
       kmsErrorCustomKeyStoreInvalidStateException,
       kmsErrorCustomKeyStoreNotFoundException,
@@ -1280,14 +1425,14 @@ const getKeyLastUsageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetKeyLastUsageRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetKeyLastUsageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetKeyLastUsageRequest,
-    output: Schemas.GetKeyLastUsageResponse,
+    input: GetKeyLastUsageRequest,
+    output: GetKeyLastUsageResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorNotFoundException,
@@ -1306,14 +1451,14 @@ const getKeyPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetKeyPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetKeyPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetKeyPolicyRequest,
-    output: Schemas.GetKeyPolicyResponse,
+    input: GetKeyPolicyRequest,
+    output: GetKeyPolicyResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorNotFoundException,
@@ -1333,14 +1478,14 @@ const getKeyRotationStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetKeyRotationStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetKeyRotationStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetKeyRotationStatusRequest,
-    output: Schemas.GetKeyRotationStatusResponse,
+    input: GetKeyRotationStatusRequest,
+    output: GetKeyRotationStatusResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorUnsupportedOperationException,
@@ -1361,14 +1506,14 @@ const getParametersForImportOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetParametersForImportRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetParametersForImportRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetParametersForImportRequest,
-    output: Schemas.GetParametersForImportResponse,
+    input: GetParametersForImportRequest,
+    output: GetParametersForImportResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorUnsupportedOperationException,
@@ -1389,14 +1534,14 @@ const getPublicKeyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetPublicKeyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetPublicKeyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetPublicKeyRequest,
-    output: Schemas.GetPublicKeyResponse,
+    input: GetPublicKeyRequest,
+    output: GetPublicKeyResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorInvalidGrantTokenException,
@@ -1421,14 +1566,14 @@ const importKeyMaterialOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ImportKeyMaterialRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ImportKeyMaterialRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ImportKeyMaterialRequest,
-    output: Schemas.ImportKeyMaterialResponse,
+    input: ImportKeyMaterialRequest,
+    output: ImportKeyMaterialResponse,
     errors: [
       kmsErrorExpiredImportTokenException,
       kmsErrorIncorrectKeyMaterialException,
@@ -1457,14 +1602,14 @@ const listAliasesOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: Schemas.ListAliasesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAliasesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListAliasesRequest,
-    output: Schemas.ListAliasesResponse,
+    input: ListAliasesRequest,
+    output: ListAliasesResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorInvalidMarkerException,
@@ -1488,14 +1633,14 @@ const listGrantsOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: Schemas.ListGrantsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListGrantsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListGrantsRequest,
-    output: Schemas.ListGrantsResponse,
+    input: ListGrantsRequest,
+    output: ListGrantsResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorInvalidGrantIdException,
@@ -1521,14 +1666,14 @@ const listKeyPoliciesOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: Schemas.ListKeyPoliciesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListKeyPoliciesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListKeyPoliciesRequest,
-    output: Schemas.ListKeyPoliciesResponse,
+    input: ListKeyPoliciesRequest,
+    output: ListKeyPoliciesResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorNotFoundException,
@@ -1552,14 +1697,14 @@ const listKeyRotationsOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: Schemas.ListKeyRotationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListKeyRotationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListKeyRotationsRequest,
-    output: Schemas.ListKeyRotationsResponse,
+    input: ListKeyRotationsRequest,
+    output: ListKeyRotationsResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorInvalidMarkerException,
@@ -1584,14 +1729,14 @@ const listKeysOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: Schemas.ListKeysRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListKeysRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListKeysRequest,
-    output: Schemas.ListKeysResponse,
+    input: ListKeysRequest,
+    output: ListKeysResponse,
     errors: [
       kmsErrorInvalidMarkerException,
       kmsErrorKMSInternalException,
@@ -1613,14 +1758,14 @@ const listResourceTagsOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: Schemas.ListResourceTagsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListResourceTagsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListResourceTagsRequest,
-    output: Schemas.ListResourceTagsResponse,
+    input: ListResourceTagsRequest,
+    output: ListResourceTagsResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorInvalidMarkerException,
@@ -1643,14 +1788,14 @@ const listRetirableGrantsOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: Schemas.ListRetirableGrantsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListRetirableGrantsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListRetirableGrantsRequest,
-    output: Schemas.ListGrantsResponse,
+    input: ListRetirableGrantsRequest,
+    output: ListGrantsResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorInvalidMarkerException,
@@ -1670,13 +1815,13 @@ const putKeyPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutKeyPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutKeyPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutKeyPolicyRequest,
+    input: PutKeyPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorInvalidArnException,
@@ -1700,14 +1845,14 @@ const reEncryptOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ReEncryptRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ReEncryptRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ReEncryptRequest,
-    output: Schemas.ReEncryptResponse,
+    input: ReEncryptRequest,
+    output: ReEncryptResponse,
     errors: [
       kmsErrorIncorrectKeyException,
       kmsErrorInvalidCiphertextException,
@@ -1733,14 +1878,14 @@ const replicateKeyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ReplicateKeyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ReplicateKeyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ReplicateKeyRequest,
-    output: Schemas.ReplicateKeyResponse,
+    input: ReplicateKeyRequest,
+    output: ReplicateKeyResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorLimitExceededException,
@@ -1765,13 +1910,13 @@ const retireGrantOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RetireGrantRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RetireGrantRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RetireGrantRequest,
+    input: RetireGrantRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorInvalidArnException,
@@ -1795,13 +1940,13 @@ const revokeGrantOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RevokeGrantRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RevokeGrantRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RevokeGrantRequest,
+    input: RevokeGrantRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorInvalidArnException,
@@ -1824,14 +1969,14 @@ const rotateKeyOnDemandOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RotateKeyOnDemandRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RotateKeyOnDemandRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RotateKeyOnDemandRequest,
-    output: Schemas.RotateKeyOnDemandResponse,
+    input: RotateKeyOnDemandRequest,
+    output: RotateKeyOnDemandResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorLimitExceededException,
@@ -1855,14 +2000,14 @@ const scheduleKeyDeletionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ScheduleKeyDeletionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ScheduleKeyDeletionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ScheduleKeyDeletionRequest,
-    output: Schemas.ScheduleKeyDeletionResponse,
+    input: ScheduleKeyDeletionRequest,
+    output: ScheduleKeyDeletionResponse,
     errors: [
       kmsErrorInvalidArnException,
       kmsErrorNotFoundException,
@@ -1882,14 +2027,14 @@ const signOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SignRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: SignRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SignRequest,
-    output: Schemas.SignResponse,
+    input: SignRequest,
+    output: SignResponse,
     errors: [
       kmsErrorInvalidGrantTokenException,
       kmsErrorInvalidKeyUsageException,
@@ -1913,13 +2058,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorInvalidArnException,
@@ -1941,13 +2086,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UntagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorInvalidArnException,
@@ -1968,13 +2113,13 @@ const updateAliasOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateAliasRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateAliasRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateAliasRequest,
+    input: UpdateAliasRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorLimitExceededException,
@@ -1995,13 +2140,13 @@ const updateCustomKeyStoreOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateCustomKeyStoreRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateCustomKeyStoreRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateCustomKeyStoreRequest,
+    input: UpdateCustomKeyStoreRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorCloudHsmClusterInvalidConfigurationException,
@@ -2034,13 +2179,13 @@ const updateKeyDescriptionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateKeyDescriptionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateKeyDescriptionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateKeyDescriptionRequest,
+    input: UpdateKeyDescriptionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorInvalidArnException,
@@ -2061,13 +2206,13 @@ const updatePrimaryRegionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdatePrimaryRegionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdatePrimaryRegionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdatePrimaryRegionRequest,
+    input: UpdatePrimaryRegionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kmsErrorInvalidArnException,
@@ -2089,14 +2234,14 @@ const verifyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.VerifyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: VerifyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.VerifyRequest,
-    output: Schemas.VerifyResponse,
+    input: VerifyRequest,
+    output: VerifyResponse,
     errors: [
       kmsErrorInvalidGrantTokenException,
       kmsErrorInvalidKeyUsageException,
@@ -2121,14 +2266,14 @@ const verifyMacOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.VerifyMacRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: VerifyMacRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.VerifyMacRequest,
-    output: Schemas.VerifyMacResponse,
+    input: VerifyMacRequest,
+    output: VerifyMacResponse,
     errors: [
       kmsErrorInvalidGrantTokenException,
       kmsErrorInvalidKeyUsageException,
@@ -2144,145 +2289,145 @@ const verifyMacOperation = () =>
 
 /** Cancels the deletion of a KMS key. When this operation succeeds, the key state of the KMS key is Disabled. To enable the KMS key, use EnableKey. */
 export const makeCancelKeyDeletion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(cancelKeyDeletionOperation()),
   );
 
 /** Connects or reconnects a custom key store to its backing key store. For an CloudHSM key store, ConnectCustomKeyStore connects the key store to its associated CloudHSM cluster. For an external key store, ConnectCustomKeyStore connects the key store to the external key store proxy that communicates with your external key manager. Success means AWS accepted the request. */
 export const makeConnectCustomKeyStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(connectCustomKeyStoreOperation()),
   );
 
 /** Creates a friendly name for a KMS key. Success means AWS accepted the request. */
 export const makeCreateAlias = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(createAliasOperation()),
   );
 
 /** Creates a custom key store backed by a key store that you own and manage. When you use a KMS key in a custom key store for a cryptographic operation, the cryptographic operation is actually performed in your key store using your keys. KMS supports CloudHSM key stores backed by an CloudHSM cluster and external key stores backed by an external key store proxy and external key manager outside of Amazon Web Services. */
 export const makeCreateCustomKeyStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(createCustomKeyStoreOperation()),
   );
 
 /** Adds a grant to a KMS key. */
 export const makeCreateGrant = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(createGrantOperation()),
   );
 
 /** Creates a unique customer managed KMS key in your Amazon Web Services account and Region. You can use a KMS key in cryptographic operations, such as encryption and signing. Some Amazon Web Services services let you use KMS keys that you create and manage to protect your service resources. */
 export const makeCreateKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(createKeyOperation()),
   );
 
 /** Recovers the shared secret that was encapsulated with the public key of an ML-KEM KMS key. Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM), specified in FIPS 203 on the NIST website, is a post-quantum algorithm for establishing a shared secret between two parties. For an example of how two parties establish a shared secret over an insecure channel using ML-KEM, see ML-KEM keys in KMS in the Key Management Service Developer Guide. */
 export const makeDecapsulate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(decapsulateOperation()),
   );
 
 /** Decrypts ciphertext that was encrypted by a KMS key using any of the following operations: */
 export const makeDecrypt = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(decryptOperation()),
   );
 
 /** Deletes the specified alias. Success means AWS accepted the request. */
 export const makeDeleteAlias = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(deleteAliasOperation()),
   );
 
 /** Deletes a custom key store. This operation does not affect any backing elements of the custom key store. It does not delete the CloudHSM cluster that is associated with an CloudHSM key store, or affect any users or keys in the cluster. For an external key store, it does not affect the external key store proxy, external key manager, or any external keys. Success means AWS accepted the request. */
 export const makeDeleteCustomKeyStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(deleteCustomKeyStoreOperation()),
   );
 
 /** Deletes key material that was previously imported. This operation makes the specified KMS key temporarily unusable. To restore the usability of the KMS key, reimport the same key material. For more information about importing key material into KMS, see Importing Key Material in the Key Management Service Developer Guide. */
 export const makeDeleteImportedKeyMaterial = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(deleteImportedKeyMaterialOperation()),
   );
 
 /** Derives a shared secret using a key agreement algorithm. */
 export const makeDeriveSharedSecret = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(deriveSharedSecretOperation()),
   );
 
 /** Gets information about custom key stores in the account and Region. This call returns one page. Use describeCustomKeyStoresPages to read subsequent pages. */
 export const makeDescribeCustomKeyStores = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(describeCustomKeyStoresOperation()),
   );
 
 /** Provides detailed information about a KMS key. You can run DescribeKey on a customer managed key or an Amazon Web Services managed key. */
 export const makeDescribeKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(describeKeyOperation()),
   );
 
 /** Sets the state of a KMS key to disabled. This change temporarily prevents use of the KMS key for cryptographic operations. Success means AWS accepted the request. */
 export const makeDisableKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(disableKeyOperation()),
   );
 
 /** Disables automatic rotation of the key material of the specified symmetric encryption KMS key. Success means AWS accepted the request. */
 export const makeDisableKeyRotation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(disableKeyRotationOperation()),
   );
 
 /** Disconnects the custom key store from its backing key store. This operation disconnects an CloudHSM key store from its associated CloudHSM cluster or disconnects an external key store from the external key store proxy that communicates with your external key manager. Success means AWS accepted the request. */
 export const makeDisconnectCustomKeyStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(disconnectCustomKeyStoreOperation()),
   );
 
 /** Sets the key state of a KMS key to enabled. This allows you to use the KMS key for cryptographic operations. Success means AWS accepted the request. */
 export const makeEnableKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(enableKeyOperation()),
   );
 
 /** Enables automatic rotation of the key material of the specified symmetric encryption KMS key. Success means AWS accepted the request. */
 export const makeEnableKeyRotation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(enableKeyRotationOperation()),
   );
 
 /** Generates a shared secret and its encapsulated (ciphertext) form using the public key of an ML-KEM KMS key pair. Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM), specified in FIPS 203 on the NIST website, is a post-quantum algorithm for establishing a shared secret between two parties. */
 export const makeEncapsulate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(encapsulateOperation()),
   );
 
 /** Encrypts plaintext of up to 4,096 bytes using a KMS key. You can use a symmetric or asymmetric KMS key with a KeyUsage of ENCRYPT_DECRYPT. */
 export const makeEncrypt = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(encryptOperation()),
   );
 
 /** Returns a unique symmetric data key for use outside of KMS. This operation returns a plaintext copy of the data key and a copy that is encrypted under a symmetric encryption KMS key that you specify. The bytes in the plaintext key are random; they are not related to the caller or the KMS key. You can use the plaintext key to encrypt your data outside of KMS and store the encrypted data key with the encrypted data. */
 export const makeGenerateDataKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(generateDataKeyOperation()),
   );
 
 /** Returns a unique asymmetric data key pair for use outside of KMS. This operation returns a plaintext public key, a plaintext private key, and a copy of the private key that is encrypted under the symmetric encryption KMS key you specify. You can use the data key pair to perform asymmetric cryptography and implement digital signatures outside of KMS. The bytes in the keys are random; they are not related to the caller or to the KMS key that is used to encrypt the private key. */
 export const makeGenerateDataKeyPair = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(generateDataKeyPairOperation()),
   );
 
 /** Returns a unique asymmetric data key pair for use outside of KMS. This operation returns a plaintext public key and a copy of the private key that is encrypted under the symmetric encryption KMS key you specify. Unlike GenerateDataKeyPair, this operation does not return a plaintext private key. The bytes in the keys are random; they are not related to the caller or to the KMS key that is used to encrypt the private key. */
 export const makeGenerateDataKeyPairWithoutPlaintext = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(
       generateDataKeyPairWithoutPlaintextOperation(),
     ),
@@ -2290,198 +2435,198 @@ export const makeGenerateDataKeyPairWithoutPlaintext = () =>
 
 /** Returns a unique symmetric data key for use outside of KMS. This operation returns a data key that is encrypted under a symmetric encryption KMS key that you specify. The bytes in the key are random; they are not related to the caller or to the KMS key. */
 export const makeGenerateDataKeyWithoutPlaintext = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(generateDataKeyWithoutPlaintextOperation()),
   );
 
 /** Generates a hash-based message authentication code (HMAC) for a message using an HMAC KMS key and a MAC algorithm that the key supports. HMAC KMS keys and the HMAC algorithms that KMS uses conform to industry standards defined in RFC 2104. */
 export const makeGenerateMac = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(generateMacOperation()),
   );
 
 /** Returns a random byte string that is cryptographically secure. */
 export const makeGenerateRandom = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(generateRandomOperation()),
   );
 
 /** Returns usage information about the last successful cryptographic operation performed with a specified KMS key, including the operation type, timestamp, and associated CloudTrail event ID. */
 export const makeGetKeyLastUsage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(getKeyLastUsageOperation()),
   );
 
 /** Gets a key policy attached to the specified KMS key. */
 export const makeGetKeyPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(getKeyPolicyOperation()),
   );
 
 /** Provides detailed information about the rotation status for a KMS key, including whether automatic rotation of the key material is enabled for the specified KMS key, the rotation period, and the next scheduled rotation date. */
 export const makeGetKeyRotationStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(getKeyRotationStatusOperation()),
   );
 
 /** Returns the public key and an import token you need to import or reimport key material for a KMS key. */
 export const makeGetParametersForImport = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(getParametersForImportOperation()),
   );
 
 /** Returns the public key of an asymmetric KMS key. Unlike the private key of a asymmetric KMS key, which never leaves KMS unencrypted, callers with kms:GetPublicKey permission can download the public key of an asymmetric KMS key. You can share the public key to allow others to encrypt messages and verify signatures outside of KMS. For information about asymmetric KMS keys, see Asymmetric KMS keys in the Key Management Service Developer Guide. */
 export const makeGetPublicKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(getPublicKeyOperation()),
   );
 
 /** Imports or reimports key material into an existing KMS key that was created without key material. You can also use this operation to set or update the expiration model and expiration date of the imported key material. */
 export const makeImportKeyMaterial = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(importKeyMaterialOperation()),
   );
 
 /** Gets a list of aliases in the caller's Amazon Web Services account and region. For more information about aliases, see CreateAlias. This call returns one page. Use listAliasesPages to read subsequent pages. */
 export const makeListAliases = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(listAliasesOperation()),
   );
 
 /** Gets a list of all grants for the specified KMS key. This call returns one page. Use listGrantsPages to read subsequent pages. */
 export const makeListGrants = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(listGrantsOperation()),
   );
 
-/** Gets the names of the key policies that are attached to a KMS key. This operation is designed to get policy names that you can use in a GetKeyPolicy operation. However, the only valid policy name is default. This call returns one page. Use listKeyPoliciesPages to read subsequent pages. */
+/** Gets the names of the key policies that are attached to a KMS key. This operation is designed to get policy names that you can use in a GetKeyPolicy operation. The valid policy names are default and AWS_RAM. This call returns one page. Use listKeyPoliciesPages to read subsequent pages. */
 export const makeListKeyPolicies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(listKeyPoliciesOperation()),
   );
 
 /** Returns information about the key materials associated with the specified KMS key. You can use the optional IncludeKeyMaterial parameter to control which key materials are included in the response. This call returns one page. Use listKeyRotationsPages to read subsequent pages. */
 export const makeListKeyRotations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(listKeyRotationsOperation()),
   );
 
 /** Gets a list of all KMS keys in the caller's Amazon Web Services account and Region. This call returns one page. Use listKeysPages to read subsequent pages. */
 export const makeListKeys = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(listKeysOperation()),
   );
 
 /** Returns all tags on the specified KMS key. This call returns one page. Use listResourceTagsPages to read subsequent pages. */
 export const makeListResourceTags = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(listResourceTagsOperation()),
   );
 
 /** Returns information about all grants in the Amazon Web Services account and Region that have the specified retiring principal or retiring service principal. This call returns one page. Use listRetirableGrantsPages to read subsequent pages. */
 export const makeListRetirableGrants = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(listRetirableGrantsOperation()),
   );
 
-/** Attaches a key policy to the specified KMS key. Success means AWS accepted the request. */
+/** Attaches a key policy to the specified KMS key. You can use this operation to set only the default key policy. Success means AWS accepted the request. */
 export const makePutKeyPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(putKeyPolicyOperation()),
   );
 
 /** Decrypts ciphertext and then reencrypts it entirely within KMS. You can use this operation to change the KMS key under which data is encrypted, such as when you manually rotate a KMS key or change the KMS key that protects a ciphertext. You can also use it to reencrypt ciphertext under the same KMS key, such as to change the encryption context of a ciphertext. */
 export const makeReEncrypt = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(reEncryptOperation()),
   );
 
 /** Replicates a multi-Region key into the specified Region. This operation creates a multi-Region replica key based on a multi-Region primary key in a different Region of the same Amazon Web Services partition. You can create multiple replicas of a primary key, but each must be in a different Region. To create a multi-Region primary key, use the CreateKey operation. */
 export const makeReplicateKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(replicateKeyOperation()),
   );
 
 /** Deletes a grant. Typically, you retire a grant when you no longer need its permissions. To identify the grant to retire, use a grant token, or both the grant ID and a key identifier (key ID or key ARN) of the KMS key. The CreateGrant operation returns both values. Success means AWS accepted the request. */
 export const makeRetireGrant = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(retireGrantOperation()),
   );
 
 /** Deletes the specified grant. You revoke a grant to terminate the permissions that the grant allows. For more information, see Retiring and revoking grants in the Key Management Service Developer Guide . Success means AWS accepted the request. */
 export const makeRevokeGrant = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(revokeGrantOperation()),
   );
 
 /** Immediately initiates rotation of the key material of the specified symmetric encryption KMS key. */
 export const makeRotateKeyOnDemand = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(rotateKeyOnDemandOperation()),
   );
 
 /** Schedules the deletion of a KMS key. By default, KMS applies a waiting period of 30 days, but you can specify a waiting period of 7-30 days. When this operation is successful, the key state of the KMS key changes to PendingDeletion and the key can't be used in any cryptographic operations. It remains in this state for the duration of the waiting period. Before the waiting period ends, you can use CancelKeyDeletion to cancel the deletion of the KMS key. After the waiting period ends, KMS deletes the KMS key, its key material, and all KMS data associated with it, including all aliases that refer to it. */
 export const makeScheduleKeyDeletion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(scheduleKeyDeletionOperation()),
   );
 
 /** Creates a digital signature for a message or message digest by using the private key in an asymmetric signing KMS key. To verify the signature, use the Verify operation, or use the public key in the same asymmetric KMS key outside of KMS. For information about asymmetric KMS keys, see Asymmetric KMS keys in the Key Management Service Developer Guide. */
 export const makeSign = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(signOperation()),
   );
 
 /** Adds or edits tags on a customer managed key. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(tagResourceOperation()),
   );
 
 /** Deletes tags from a customer managed key. To delete a tag, specify the tag key and the KMS key. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(untagResourceOperation()),
   );
 
 /** Associates an existing KMS alias with a different KMS key. Each alias is associated with only one KMS key at a time, although a KMS key can have multiple aliases. The alias and the KMS key must be in the same Amazon Web Services account and Region. Success means AWS accepted the request. */
 export const makeUpdateAlias = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(updateAliasOperation()),
   );
 
 /** Changes the properties of a custom key store. You can use this operation to change the properties of an CloudHSM key store or an external key store. Success means AWS accepted the request. */
 export const makeUpdateCustomKeyStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(updateCustomKeyStoreOperation()),
   );
 
 /** Updates the description of a KMS key. To see the description of a KMS key, use DescribeKey. Success means AWS accepted the request. */
 export const makeUpdateKeyDescription = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(updateKeyDescriptionOperation()),
   );
 
 /** Changes the primary key of a multi-Region key. Success means AWS accepted the request. */
 export const makeUpdatePrimaryRegion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(updatePrimaryRegionOperation()),
   );
 
 /** Verifies a digital signature that was generated by the Sign operation. */
 export const makeVerify = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(verifyOperation()),
   );
 
 /** Verifies the hash-based message authentication code (HMAC) for a specified message, HMAC KMS key, and MAC algorithm. To verify the HMAC, VerifyMac computes an HMAC using the message, HMAC KMS key, and MAC algorithm that you specify, and compares the computed HMAC to the HMAC that you specify. If the HMACs are identical, the verification succeeds; otherwise, it fails. Verification indicates that the message hasn't changed since the HMAC was calculated, and the specified key was used to generate and verify the HMAC. */
 export const makeVerifyMac = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kmsService)(verifyMacOperation()),
   );
 
 /** The makeKMSClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeKMSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
+export const makeKMSClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(kmsService);
   const bindOperationPages = aws.bindOperationPages(kmsService);
   const describeCustomKeyStoresOperationDefinition =
@@ -2574,7 +2719,7 @@ export const makeKMSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     listAliases: bindOperation(listAliasesOperationDefinition),
     /** Gets a list of all grants for the specified KMS key. This call returns one page. Use listGrantsPages to read subsequent pages. */
     listGrants: bindOperation(listGrantsOperationDefinition),
-    /** Gets the names of the key policies that are attached to a KMS key. This operation is designed to get policy names that you can use in a GetKeyPolicy operation. However, the only valid policy name is default. This call returns one page. Use listKeyPoliciesPages to read subsequent pages. */
+    /** Gets the names of the key policies that are attached to a KMS key. This operation is designed to get policy names that you can use in a GetKeyPolicy operation. The valid policy names are default and AWS_RAM. This call returns one page. Use listKeyPoliciesPages to read subsequent pages. */
     listKeyPolicies: bindOperation(listKeyPoliciesOperationDefinition),
     /** Returns information about the key materials associated with the specified KMS key. You can use the optional IncludeKeyMaterial parameter to control which key materials are included in the response. This call returns one page. Use listKeyRotationsPages to read subsequent pages. */
     listKeyRotations: bindOperation(listKeyRotationsOperationDefinition),
@@ -2584,7 +2729,7 @@ export const makeKMSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     listResourceTags: bindOperation(listResourceTagsOperationDefinition),
     /** Returns information about all grants in the Amazon Web Services account and Region that have the specified retiring principal or retiring service principal. This call returns one page. Use listRetirableGrantsPages to read subsequent pages. */
     listRetirableGrants: bindOperation(listRetirableGrantsOperationDefinition),
-    /** Attaches a key policy to the specified KMS key. Success means AWS accepted the request. */
+    /** Attaches a key policy to the specified KMS key. You can use this operation to set only the default key policy. Success means AWS accepted the request. */
     putKeyPolicy: bindOperation(putKeyPolicyOperation()),
     /** Decrypts ciphertext and then reencrypts it entirely within KMS. You can use this operation to change the KMS key under which data is encrypted, such as when you manually rotate a KMS key or change the KMS key that protects a ciphertext. You can also use it to reencrypt ciphertext under the same KMS key, such as to change the encryption context of a ciphertext. */
     reEncrypt: bindOperation(reEncryptOperation()),

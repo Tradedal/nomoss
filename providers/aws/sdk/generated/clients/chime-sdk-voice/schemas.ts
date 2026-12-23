@@ -4,31 +4,31 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  Never,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Never as Schema_Never,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
+  Struct,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^([a-z0-9]{21,22}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
       "u",
@@ -37,15 +37,15 @@ const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\+?[1-9]\\d{1,14}$", "u")),
+  isPattern(new globalThis.RegExp("^\\+?[1-9]\\d{1,14}$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("\\S", "u")),
+  isPattern(new globalThis.RegExp("\\S", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^$|^[a-zA-Z0-9,\\._\\-]+(\\s+[a-zA-Z0-9,\\._\\-]+)*$",
       "u",
@@ -54,19 +54,19 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^$|^[a-zA-Z0-9 ]{0,30}$", "u")),
+  isPattern(new globalThis.RegExp("^$|^[a-zA-Z0-9 ]{0,30}$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9 _.-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9 _.-]+$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[-_a-zA-Z0-9]*$", "u")),
+  isPattern(new globalThis.RegExp("^[-_a-zA-Z0-9]*$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$",
       "u",
@@ -75,31 +75,31 @@ const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^$|^[a-zA-Z0-9 ]{2,15}$", "u")),
+  isPattern(new globalThis.RegExp("^$|^[a-zA-Z0-9 ]{2,15}$", "u")),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^arn[\\/:\\-_\\.a-zA-Z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^arn[\\/:\\-_\\.a-zA-Z0-9]+$", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^$|^[A-Z]{2,2}$", "u")),
+  isPattern(new globalThis.RegExp("^$|^[A-Z]{2,2}$", "u")),
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Z]{2}$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Z]{2}$", "u")),
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^8(00|33|44|55|66|77|88)$", "u")),
+  isPattern(new globalThis.RegExp("^8(00|33|44|55|66|77|88)$", "u")),
 );
 
 const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^$|^[0-9]{3,3}$", "u")),
+  isPattern(new globalThis.RegExp("^$|^[0-9]{3,3}$", "u")),
 );
 
 const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z-]*)?:lambda:[a-z]{2}((-gov)|(-iso(b?)))?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
       "u",
@@ -108,7 +108,7 @@ const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(?!(^xn--|.+-s3alias$))^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$",
       "u",
@@ -117,7 +117,7 @@ const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^amzn1\\.application-oa2-client\\.[0-9a-fA-F]{32}$",
       "u",
@@ -127,14 +127,12 @@ const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
 
 export const AssociatePhoneNumbersWithVoiceConnectorRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       E164PhoneNumbers: Schema_Array(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
       ),
-      ForceAssociate: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
+      ForceAssociate: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }),
   );
 
@@ -143,14 +141,12 @@ export type AssociatePhoneNumbersWithVoiceConnectorRequest =
 
 export const AssociatePhoneNumbersWithVoiceConnectorGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorGroupId: Schema_String.check(schemaPattern_3),
       E164PhoneNumbers: Schema_Array(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
       ),
-      ForceAssociate: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
+      ForceAssociate: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }),
   );
 
@@ -159,8 +155,8 @@ export type AssociatePhoneNumbersWithVoiceConnectorGroupRequest =
 
 export const BatchDeletePhoneNumberRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      PhoneNumberIds: Schema_Array(Schema_String).check(Schema_isMinLength(1)),
+    Struct({
+      PhoneNumberIds: Schema_Array(Schema_String).check(isMinLength(1)),
     }),
 );
 
@@ -168,10 +164,10 @@ export type BatchDeletePhoneNumberRequest =
   typeof BatchDeletePhoneNumberRequest.Type;
 
 export const CreateVoiceProfileRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SpeakerSearchTaskId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_3,
     ),
   }),
@@ -180,7 +176,7 @@ export const CreateVoiceProfileRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateVoiceProfileRequest = typeof CreateVoiceProfileRequest.Type;
 
 export const DeletePhoneNumberRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     PhoneNumberId: Schema_String.annotate({ format: "password" }).check(
       schemaPattern_3,
     ),
@@ -190,11 +186,11 @@ export const DeletePhoneNumberRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeletePhoneNumberRequest = typeof DeletePhoneNumberRequest.Type;
 
 export const DeleteProxySessionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     VoiceConnectorId: Schema_String.check(schemaPattern),
     ProxySessionId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
       schemaPattern_3,
     ),
   }),
@@ -204,7 +200,7 @@ export type DeleteProxySessionRequest = typeof DeleteProxySessionRequest.Type;
 
 export const DeleteSipMediaApplicationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SipMediaApplicationId: Schema_String.check(schemaPattern_3),
     }),
   );
@@ -213,7 +209,7 @@ export type DeleteSipMediaApplicationRequest =
   typeof DeleteSipMediaApplicationRequest.Type;
 
 export const DeleteSipRuleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SipRuleId: Schema_String.check(schemaPattern_3),
   }),
 );
@@ -222,7 +218,7 @@ export type DeleteSipRuleRequest = typeof DeleteSipRuleRequest.Type;
 
 export const DeleteVoiceConnectorRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
     }),
 );
@@ -244,7 +240,7 @@ export type DeleteVoiceConnectorExternalSystemsConfigurationRequest =
 
 export const DeleteVoiceConnectorGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorGroupId: Schema_String.check(schemaPattern_3),
     }),
   );
@@ -277,7 +273,7 @@ export type DeleteVoiceConnectorTerminationRequest =
 
 export const DeleteVoiceConnectorTerminationCredentialsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       Usernames: Schema_Array(Schema_String.annotate({ format: "password" })),
     }),
@@ -287,10 +283,10 @@ export type DeleteVoiceConnectorTerminationCredentialsRequest =
   typeof DeleteVoiceConnectorTerminationCredentialsRequest.Type;
 
 export const DeleteVoiceProfileRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     VoiceProfileId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_3,
     ),
   }),
@@ -300,10 +296,10 @@ export type DeleteVoiceProfileRequest = typeof DeleteVoiceProfileRequest.Type;
 
 export const DeleteVoiceProfileDomainRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       VoiceProfileDomainId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
     }),
@@ -314,7 +310,7 @@ export type DeleteVoiceProfileDomainRequest =
 
 export const DisassociatePhoneNumbersFromVoiceConnectorRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       E164PhoneNumbers: Schema_Array(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
@@ -327,7 +323,7 @@ export type DisassociatePhoneNumbersFromVoiceConnectorRequest =
 
 export const DisassociatePhoneNumbersFromVoiceConnectorGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorGroupId: Schema_String.check(schemaPattern_3),
       E164PhoneNumbers: Schema_Array(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
@@ -339,7 +335,7 @@ export type DisassociatePhoneNumbersFromVoiceConnectorGroupRequest =
   typeof DisassociatePhoneNumbersFromVoiceConnectorGroupRequest.Type;
 
 export const Unit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(Schema_String, Schema_Never),
+  Schema_Record(Schema_String, Never),
 );
 
 export type Unit = typeof Unit.Type;
@@ -349,7 +345,7 @@ export const GetPhoneNumberRequest = DeletePhoneNumberRequest;
 export type GetPhoneNumberRequest = typeof GetPhoneNumberRequest.Type;
 
 export const GetPhoneNumberOrderRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     PhoneNumberOrderId: Schema_String.check(schemaPattern_8),
   }),
 );
@@ -358,13 +354,13 @@ export type GetPhoneNumberOrderRequest = typeof GetPhoneNumberOrderRequest.Type;
 
 export const GetPhoneNumberSettingsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CallingName: Schema_optionalKey(
+    Struct({
+      CallingName: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(schemaPattern_9),
         ),
       ),
-      CallingNameUpdatedTimestamp: Schema_optionalKey(
+      CallingNameUpdatedTimestamp: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
     }),
@@ -400,11 +396,11 @@ export type GetSipRuleRequest = typeof GetSipRuleRequest.Type;
 
 export const GetSpeakerSearchTaskRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       SpeakerSearchTaskId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
     }),
@@ -478,11 +474,11 @@ export type GetVoiceProfileDomainRequest =
 
 export const GetVoiceToneAnalysisTaskRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       VoiceToneAnalysisTaskId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
       IsCaller: Schema_Boolean,
@@ -494,23 +490,20 @@ export type GetVoiceToneAnalysisTaskRequest =
 
 export const ListPhoneNumberOrdersRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(65535),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
         ),
       ),
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
@@ -524,26 +517,23 @@ export type ListPhoneNumberOrdersRequest =
 
 export const ListSipMediaApplicationsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      MaxResults: Schema_optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(65535),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
         ),
       ),
     }),
@@ -553,29 +543,26 @@ export type ListSipMediaApplicationsRequest =
   typeof ListSipMediaApplicationsRequest.Type;
 
 export const ListSipRulesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SipMediaApplicationId: Schema_optionalKey(
+  Struct({
+    SipMediaApplicationId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    MaxResults: Schema_optionalKey(
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(
+    NextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(65535),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
       ),
     ),
   }),
@@ -584,10 +571,10 @@ export const ListSipRulesRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListSipRulesRequest = typeof ListSipRulesRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceARN: Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_10,
     ),
   }),
@@ -597,16 +584,16 @@ export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
 
 export const ListVoiceConnectorGroupsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
@@ -626,8 +613,8 @@ export type ListVoiceConnectorTerminationCredentialsRequest =
 
 export const ListVoiceConnectorTerminationCredentialsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Usernames: Schema_optionalKey(
+    Struct({
+      Usernames: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.annotate({ format: "password" })),
         ),
@@ -648,21 +635,21 @@ export type ListVoiceProfileDomainsRequest =
   typeof ListVoiceProfileDomainsRequest.Type;
 
 export const ListVoiceProfilesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     VoiceProfileDomainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_3,
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    MaxResults: Schema_optionalKey(
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -675,18 +662,18 @@ export type ListVoiceProfilesRequest = typeof ListVoiceProfilesRequest.Type;
 
 export const PutVoiceConnectorProxyRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       DefaultSessionExpiryMinutes: Schema_Number.check(Schema_isFinite()),
       PhoneNumberPoolCountries: Schema_Array(
         Schema_String.check(schemaPattern_11),
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(100)),
-      FallBackPhoneNumber: Schema_optionalKey(
+      ).check(isMinLength(1), isMaxLength(100)),
+      FallBackPhoneNumber: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
         ),
       ),
-      Disabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Disabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }),
 );
 
@@ -699,8 +686,8 @@ export type RestorePhoneNumberRequest = typeof RestorePhoneNumberRequest.Type;
 
 export const SearchAvailablePhoneNumbersResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      E164PhoneNumbers: Schema_optionalKey(
+    Struct({
+      E164PhoneNumbers: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
             Schema_String.annotate({ format: "password" }).check(
@@ -709,7 +696,7 @@ export const SearchAvailablePhoneNumbersResponseContent =
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -723,11 +710,11 @@ export type StopSpeakerSearchTaskRequest =
 
 export const StopVoiceToneAnalysisTaskRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       VoiceToneAnalysisTaskId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
     }),
@@ -737,18 +724,18 @@ export type StopVoiceToneAnalysisTaskRequest =
   typeof StopVoiceToneAnalysisTaskRequest.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceARN: Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_10,
     ),
     TagKeys: Schema_Array(
       Schema_String.annotate({ format: "password" }).check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
       ),
-    ).check(Schema_isMinLength(1), Schema_isMaxLength(50)),
+    ).check(isMinLength(1), isMaxLength(50)),
   }),
 );
 
@@ -756,7 +743,7 @@ export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
 export const UpdatePhoneNumberSettingsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       CallingName: Schema_String.annotate({ format: "password" }).check(
         schemaPattern_9,
       ),
@@ -768,11 +755,11 @@ export type UpdatePhoneNumberSettingsRequest =
 
 export const UpdateVoiceConnectorRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       Name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_6,
       ),
       RequireEncryption: Schema_Boolean,
@@ -783,15 +770,15 @@ export type UpdateVoiceConnectorRequest =
   typeof UpdateVoiceConnectorRequest.Type;
 
 export const UpdateVoiceProfileRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     VoiceProfileId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_3,
     ),
     SpeakerSearchTaskId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_3,
     ),
   }),
@@ -801,27 +788,24 @@ export type UpdateVoiceProfileRequest = typeof UpdateVoiceProfileRequest.Type;
 
 export const UpdateVoiceProfileDomainRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       VoiceProfileDomainId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_6,
           ),
         ),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(1024),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
         ),
       ),
     }),
@@ -831,7 +815,7 @@ export type UpdateVoiceProfileDomainRequest =
   typeof UpdateVoiceProfileDomainRequest.Type;
 
 export const ValidateE911AddressRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AwsAccountId: Schema_String.check(schemaPattern_3),
     StreetNumber: Schema_String.annotate({ format: "password" }).check(
       schemaPattern_3,
@@ -885,7 +869,7 @@ export const GeoMatchLevel = /* @__PURE__ */ initializeSchema(() =>
 export type GeoMatchLevel = typeof GeoMatchLevel.Type;
 
 export const GeoMatchParams = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Country: Schema_String.check(schemaPattern_11),
     AreaCode: Schema_String.check(schemaPattern_14),
   }).annotate({ identifier: "GeoMatchParams" }),
@@ -895,12 +879,12 @@ export type GeoMatchParams = typeof GeoMatchParams.Type;
 
 export const SipMediaApplicationEndpoint = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      LambdaArn: Schema_optionalKey(
+    Struct({
+      LambdaArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(10000),
+            isMinCodePoints(0),
+            isMaxCodePoints(10000),
             schemaPattern_15,
           ),
         ),
@@ -912,14 +896,14 @@ export type SipMediaApplicationEndpoint =
   typeof SipMediaApplicationEndpoint.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
     ),
     Value: Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
+      isMinCodePoints(0),
+      isMaxCodePoints(256),
     ),
   }).annotate({ identifier: "Tag" }),
 );
@@ -931,15 +915,13 @@ export const SipHeadersMap = /* @__PURE__ */ initializeSchema(() =>
     Schema_String,
     Schema_String.annotate({ format: "password" }),
   ).check(
-    Schema_isMinProperties(0).annotate({
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema_isMaxProperties(20).annotate({
+    isMaxProperties(20).annotate({
       expected: "a value with at most 20 entries",
     }),
-    Schema_isPropertyNames(
-      Schema_String.annotate({ format: "password" }),
-    ).annotate({
+    isPropertyNames(Schema_String.annotate({ format: "password" })).annotate({
       identifier: "SipHeadersMap",
       expected: "an object with property names matching the schema",
     }),
@@ -953,15 +935,13 @@ export const SMACreateCallArgumentsMap = /* @__PURE__ */ initializeSchema(() =>
     Schema_String,
     Schema_String.annotate({ format: "password" }),
   ).check(
-    Schema_isMinProperties(0).annotate({
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema_isMaxProperties(20).annotate({
+    isMaxProperties(20).annotate({
       expected: "a value with at most 20 entries",
     }),
-    Schema_isPropertyNames(
-      Schema_String.annotate({ format: "password" }),
-    ).annotate({
+    isPropertyNames(Schema_String.annotate({ format: "password" })).annotate({
       identifier: "SMACreateCallArgumentsMap",
       expected: "an object with property names matching the schema",
     }),
@@ -971,8 +951,8 @@ export const SMACreateCallArgumentsMap = /* @__PURE__ */ initializeSchema(() =>
 export type SMACreateCallArgumentsMap = typeof SMACreateCallArgumentsMap.Type;
 
 export const SipMediaApplicationCall = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TransactionId: Schema_optionalKey(
+  Struct({
+    TransactionId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_8)),
     ),
   }).annotate({ identifier: "SipMediaApplicationCall" }),
@@ -987,21 +967,21 @@ export const SipRuleTriggerType = /* @__PURE__ */ initializeSchema(() =>
 export type SipRuleTriggerType = typeof SipRuleTriggerType.Type;
 
 export const SipRuleTargetApplication = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SipMediaApplicationId: Schema_optionalKey(
+  Struct({
+    SipMediaApplicationId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    Priority: Schema_optionalKey(
+    Priority: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    AwsRegion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    AwsRegion: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SipRuleTargetApplication" }),
 );
 
@@ -1027,16 +1007,16 @@ export const NetworkType = /* @__PURE__ */ initializeSchema(() =>
 export type NetworkType = typeof NetworkType.Type;
 
 export const VoiceConnectorItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     VoiceConnectorId: Schema_String.check(schemaPattern),
-    Priority: Schema_optionalKey(
+    Priority: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 1 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(99).annotate({
+          isLessThanOrEqualTo(99).annotate({
             expected: "a value less than or equal to 99",
           }),
         ),
@@ -1054,41 +1034,41 @@ export const CallDistributionType = /* @__PURE__ */ initializeSchema(() =>
 export type CallDistributionType = typeof CallDistributionType.Type;
 
 export const VoiceProfile = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    VoiceProfileId: Schema_optionalKey(
+  Struct({
+    VoiceProfileId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_3,
         ),
       ),
     ),
-    VoiceProfileArn: Schema_optionalKey(
+    VoiceProfileArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_10,
         ),
       ),
     ),
-    VoiceProfileDomainId: Schema_optionalKey(
+    VoiceProfileDomainId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_3,
         ),
       ),
     ),
-    CreatedTimestamp: Schema_optionalKey(
+    CreatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    UpdatedTimestamp: Schema_optionalKey(
+    UpdatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    ExpirationTimestamp: Schema_optionalKey(
+    ExpirationTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }).annotate({ identifier: "VoiceProfile" }),
@@ -1098,10 +1078,10 @@ export type VoiceProfile = typeof VoiceProfile.Type;
 
 export const ServerSideEncryptionConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       KmsKeyArn: Schema_String.annotate({ format: "password" }).check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
+        isMinLength(1),
+        isMaxCodePoints(1024),
         schemaPattern_10,
       ),
     }).annotate({ identifier: "ServerSideEncryptionConfiguration" }),
@@ -1111,12 +1091,12 @@ export type ServerSideEncryptionConfiguration =
   typeof ServerSideEncryptionConfiguration.Type;
 
 export const VoiceConnectorSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CdrBucket: Schema_optionalKey(
+  Struct({
+    CdrBucket: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_16,
         ),
       ),
@@ -1128,8 +1108,8 @@ export type VoiceConnectorSettings = typeof VoiceConnectorSettings.Type;
 
 export const SipMediaApplicationLoggingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EnableSipMediaApplicationMessageLogs: Schema_optionalKey(
+    Struct({
+      EnableSipMediaApplicationMessageLogs: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
     }).annotate({ identifier: "SipMediaApplicationLoggingConfiguration" }),
@@ -1139,28 +1119,26 @@ export type SipMediaApplicationLoggingConfiguration =
   typeof SipMediaApplicationLoggingConfiguration.Type;
 
 export const LoggingConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EnableSIPLogs: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    EnableMediaMetricLogs: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
+  Struct({
+    EnableSIPLogs: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    EnableMediaMetricLogs: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "LoggingConfiguration" }),
 );
 
 export type LoggingConfiguration = typeof LoggingConfiguration.Type;
 
 export const Proxy1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DefaultSessionExpiryMinutes: Schema_optionalKey(
+  Struct({
+    DefaultSessionExpiryMinutes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Disabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    FallBackPhoneNumber: Schema_optionalKey(
+    Disabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    FallBackPhoneNumber: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
       ),
     ),
-    PhoneNumberCountries: Schema_optionalKey(
+    PhoneNumberCountries: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "Proxy" }),
@@ -1169,40 +1147,40 @@ export const Proxy1 = /* @__PURE__ */ initializeSchema(() =>
 export type Proxy1 = typeof Proxy1.Type;
 
 export const Termination = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CpsLimit: Schema_optionalKey(
+  Struct({
+    CpsLimit: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    DefaultPhoneNumber: Schema_optionalKey(
+    DefaultPhoneNumber: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
       ),
     ),
-    CallingRegions: Schema_optionalKey(
+    CallingRegions: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    CidrAllowedList: Schema_optionalKey(
+    CidrAllowedList: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    Disabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Disabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "Termination" }),
 );
 
 export type Termination = typeof Termination.Type;
 
 export const TerminationHealth = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Timestamp: Schema_optionalKey(
+  Struct({
+    Timestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    Source: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Source: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "TerminationHealth" }),
 );
 
@@ -1221,46 +1199,43 @@ export const ProxySessionStatus = /* @__PURE__ */ initializeSchema(() =>
 export type ProxySessionStatus = typeof ProxySessionStatus.Type;
 
 export const VoiceProfileDomainSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    VoiceProfileDomainId: Schema_optionalKey(
+  Struct({
+    VoiceProfileDomainId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_3,
         ),
       ),
     ),
-    VoiceProfileDomainArn: Schema_optionalKey(
+    VoiceProfileDomainArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_10,
         ),
       ),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_6,
         ),
       ),
     ),
-    Description: Schema_optionalKey(
+    Description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(1024),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
       ),
     ),
-    CreatedTimestamp: Schema_optionalKey(
+    CreatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    UpdatedTimestamp: Schema_optionalKey(
+    UpdatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }).annotate({ identifier: "VoiceProfileDomainSummary" }),
@@ -1269,41 +1244,41 @@ export const VoiceProfileDomainSummary = /* @__PURE__ */ initializeSchema(() =>
 export type VoiceProfileDomainSummary = typeof VoiceProfileDomainSummary.Type;
 
 export const VoiceProfileSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    VoiceProfileId: Schema_optionalKey(
+  Struct({
+    VoiceProfileId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_3,
         ),
       ),
     ),
-    VoiceProfileArn: Schema_optionalKey(
+    VoiceProfileArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_10,
         ),
       ),
     ),
-    VoiceProfileDomainId: Schema_optionalKey(
+    VoiceProfileDomainId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_3,
         ),
       ),
     ),
-    CreatedTimestamp: Schema_optionalKey(
+    CreatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    UpdatedTimestamp: Schema_optionalKey(
+    UpdatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    ExpirationTimestamp: Schema_optionalKey(
+    ExpirationTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }).annotate({ identifier: "VoiceProfileSummary" }),
@@ -1325,11 +1300,11 @@ export const ContactCenterSystemType = /* @__PURE__ */ initializeSchema(() =>
 export type ContactCenterSystemType = typeof ContactCenterSystemType.Type;
 
 export const Credential = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Username: Schema_optionalKey(
+  Struct({
+    Username: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "password" })),
     ),
-    Password: Schema_optionalKey(
+    Password: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "password" })),
     ),
   }).annotate({ identifier: "Credential" }),
@@ -1360,15 +1335,13 @@ export const SMAUpdateCallArgumentsMap = /* @__PURE__ */ initializeSchema(() =>
     Schema_String,
     Schema_String.annotate({ format: "password" }),
   ).check(
-    Schema_isMinProperties(0).annotate({
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema_isMaxProperties(20).annotate({
+    isMaxProperties(20).annotate({
       expected: "a value with at most 20 entries",
     }),
-    Schema_isPropertyNames(
-      Schema_String.annotate({ format: "password" }),
-    ).annotate({
+    isPropertyNames(Schema_String.annotate({ format: "password" })).annotate({
       identifier: "SMAUpdateCallArgumentsMap",
       expected: "an object with property names matching the schema",
     }),
@@ -1378,53 +1351,53 @@ export const SMAUpdateCallArgumentsMap = /* @__PURE__ */ initializeSchema(() =>
 export type SMAUpdateCallArgumentsMap = typeof SMAUpdateCallArgumentsMap.Type;
 
 export const Address = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    streetName: Schema_optionalKey(
+  Struct({
+    streetName: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    streetSuffix: Schema_optionalKey(
+    streetSuffix: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    postDirectional: Schema_optionalKey(
+    postDirectional: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    preDirectional: Schema_optionalKey(
+    preDirectional: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    streetNumber: Schema_optionalKey(
+    streetNumber: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    city: Schema_optionalKey(
+    city: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    state: Schema_optionalKey(
+    state: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    postalCode: Schema_optionalKey(
+    postalCode: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    postalCodePlus4: Schema_optionalKey(
+    postalCodePlus4: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    country: Schema_optionalKey(
+    country: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
@@ -1435,38 +1408,38 @@ export const Address = /* @__PURE__ */ initializeSchema(() =>
 export type Address = typeof Address.Type;
 
 export const CandidateAddress = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    streetInfo: Schema_optionalKey(
+  Struct({
+    streetInfo: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    streetNumber: Schema_optionalKey(
+    streetNumber: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    city: Schema_optionalKey(
+    city: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    state: Schema_optionalKey(
+    state: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    postalCode: Schema_optionalKey(
+    postalCode: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    postalCodePlus4: Schema_optionalKey(
+    postalCodePlus4: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    country: Schema_optionalKey(
+    country: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
@@ -1489,13 +1462,13 @@ export const PhoneNumberOrderType = /* @__PURE__ */ initializeSchema(() =>
 export type PhoneNumberOrderType = typeof PhoneNumberOrderType.Type;
 
 export const Participant = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PhoneNumber: Schema_optionalKey(
+  Struct({
+    PhoneNumber: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
       ),
     ),
-    ProxyPhoneNumber: Schema_optionalKey(
+    ProxyPhoneNumber: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
       ),
@@ -1512,13 +1485,13 @@ export const PhoneNumberStatus = /* @__PURE__ */ initializeSchema(() =>
 export type PhoneNumberStatus = typeof PhoneNumberStatus.Type;
 
 export const PhoneNumberCapabilities = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InboundCall: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    OutboundCall: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    InboundSMS: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    OutboundSMS: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    InboundMMS: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    OutboundMMS: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  Struct({
+    InboundCall: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    OutboundCall: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    InboundSMS: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    OutboundSMS: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    InboundMMS: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    OutboundMMS: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "PhoneNumberCapabilities" }),
 );
 
@@ -1537,20 +1510,20 @@ export const AlexaSkillStatus = /* @__PURE__ */ initializeSchema(() =>
 export type AlexaSkillStatus = typeof AlexaSkillStatus.Type;
 
 export const CallDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    VoiceConnectorId: Schema_optionalKey(
+  Struct({
+    VoiceConnectorId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    TransactionId: Schema_optionalKey(
+    TransactionId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_3,
         ),
       ),
     ),
-    IsCaller: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    IsCaller: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "CallDetails" }),
 );
 
@@ -1558,11 +1531,11 @@ export type CallDetails = typeof CallDetails.Type;
 
 export const DNISEmergencyCallingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       EmergencyPhoneNumber: Schema_String.annotate({
         format: "password",
       }).check(schemaPattern_2),
-      TestPhoneNumber: Schema_optionalKey(
+      TestPhoneNumber: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
         ),
@@ -1575,13 +1548,13 @@ export type DNISEmergencyCallingConfiguration =
   typeof DNISEmergencyCallingConfiguration.Type;
 
 export const MediaInsightsConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Disabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    ConfigurationArn: Schema_optionalKey(
+  Struct({
+    Disabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    ConfigurationArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_10,
         ),
       ),
@@ -1598,25 +1571,25 @@ export const OrderedPhoneNumberStatus = /* @__PURE__ */ initializeSchema(() =>
 export type OrderedPhoneNumberStatus = typeof OrderedPhoneNumberStatus.Type;
 
 export const SpeakerSearchResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ConfidenceScore: Schema_optionalKey(
+  Struct({
+    ConfidenceScore: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float", default: 0 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1).annotate({
+          isLessThanOrEqualTo(1).annotate({
             expected: "a value less than or equal to 1",
           }),
         ),
       ),
     ),
-    VoiceProfileId: Schema_optionalKey(
+    VoiceProfileId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_3,
         ),
       ),
@@ -1639,9 +1612,9 @@ export const NotificationTarget = /* @__PURE__ */ initializeSchema(() =>
 export type NotificationTarget = typeof NotificationTarget.Type;
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Code: Schema_optionalKey(optionalRestJsonMember(ErrorCode)),
-    Message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    Code: optionalKey(optionalRestJsonMember(ErrorCode)),
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -1650,6 +1623,10 @@ export type AccessDeniedException = typeof AccessDeniedException.Type;
 export const BadRequestException = AccessDeniedException;
 
 export type BadRequestException = typeof BadRequestException.Type;
+
+export const ConflictException = AccessDeniedException;
+
+export type ConflictException = typeof ConflictException.Type;
 
 export const ForbiddenException = AccessDeniedException;
 
@@ -1682,10 +1659,6 @@ export const ResourceLimitExceededException = AccessDeniedException;
 export type ResourceLimitExceededException =
   typeof ResourceLimitExceededException.Type;
 
-export const ConflictException = AccessDeniedException;
-
-export type ConflictException = typeof ConflictException.Type;
-
 export const GoneException = AccessDeniedException;
 
 export type GoneException = typeof GoneException.Type;
@@ -1696,14 +1669,14 @@ export type UnprocessableEntityException =
   typeof UnprocessableEntityException.Type;
 
 export const PhoneNumberError = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PhoneNumberId: Schema_optionalKey(
+  Struct({
+    PhoneNumberId: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    ErrorCode: Schema_optionalKey(optionalRestJsonMember(ErrorCode)),
-    ErrorMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    ErrorCode: optionalKey(optionalRestJsonMember(ErrorCode)),
+    ErrorMessage: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "PhoneNumberError" }),
 );
 
@@ -1711,16 +1684,16 @@ export type PhoneNumberError = typeof PhoneNumberError.Type;
 
 export const CreatePhoneNumberOrderRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ProductType: PhoneNumberProductType,
       E164PhoneNumbers: Schema_Array(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
+            isMinCodePoints(0),
+            isMaxCodePoints(256),
             schemaPattern_4,
           ),
         ),
@@ -1733,7 +1706,7 @@ export type CreatePhoneNumberOrderRequest =
 
 export const ListSupportedPhoneNumberCountriesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ProductType: PhoneNumberProductType,
     }),
   );
@@ -1742,23 +1715,21 @@ export type ListSupportedPhoneNumberCountriesRequest =
   typeof ListSupportedPhoneNumberCountriesRequest.Type;
 
 export const UpdatePhoneNumberRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     PhoneNumberId: Schema_String.annotate({ format: "password" }).check(
       schemaPattern_3,
     ),
-    ProductType: Schema_optionalKey(
-      optionalRestJsonMember(PhoneNumberProductType),
-    ),
-    CallingName: Schema_optionalKey(
+    ProductType: optionalKey(optionalRestJsonMember(PhoneNumberProductType)),
+    CallingName: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_9),
       ),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
+          isMinCodePoints(0),
+          isMaxCodePoints(256),
           schemaPattern_4,
         ),
       ),
@@ -1770,23 +1741,21 @@ export type UpdatePhoneNumberRequest = typeof UpdatePhoneNumberRequest.Type;
 
 export const UpdatePhoneNumberRequestItem = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       PhoneNumberId: Schema_String.annotate({ format: "password" }).check(
         schemaPattern_3,
       ),
-      ProductType: Schema_optionalKey(
-        optionalRestJsonMember(PhoneNumberProductType),
-      ),
-      CallingName: Schema_optionalKey(
+      ProductType: optionalKey(optionalRestJsonMember(PhoneNumberProductType)),
+      CallingName: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(schemaPattern_9),
         ),
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
+            isMinCodePoints(0),
+            isMaxCodePoints(256),
             schemaPattern_4,
           ),
         ),
@@ -1798,19 +1767,19 @@ export type UpdatePhoneNumberRequestItem =
   typeof UpdatePhoneNumberRequestItem.Type;
 
 export const UpdateProxySessionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     VoiceConnectorId: Schema_String.check(schemaPattern),
     ProxySessionId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
       schemaPattern_3,
     ),
     Capabilities: Schema_Array(Capability),
-    ExpiryMinutes: Schema_optionalKey(
+    ExpiryMinutes: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
@@ -1822,32 +1791,32 @@ export const UpdateProxySessionRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateProxySessionRequest = typeof UpdateProxySessionRequest.Type;
 
 export const CreateProxySessionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     VoiceConnectorId: Schema_String.check(schemaPattern),
     ParticipantPhoneNumbers: Schema_Array(
       Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
-    ).check(Schema_isMinLength(2), Schema_isMaxLength(2)),
-    Name: Schema_optionalKey(
+    ).check(isMinLength(2), isMaxLength(2)),
+    Name: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_5),
       ),
     ),
-    ExpiryMinutes: Schema_optionalKey(
+    ExpiryMinutes: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
     Capabilities: Schema_Array(Capability),
-    NumberSelectionBehavior: Schema_optionalKey(
+    NumberSelectionBehavior: optionalKey(
       optionalRestJsonMember(NumberSelectionBehavior),
     ),
-    GeoMatchLevel: Schema_optionalKey(optionalRestJsonMember(GeoMatchLevel)),
-    GeoMatchParams: Schema_optionalKey(optionalRestJsonMember(GeoMatchParams)),
+    GeoMatchLevel: optionalKey(optionalRestJsonMember(GeoMatchLevel)),
+    GeoMatchParams: optionalKey(optionalRestJsonMember(GeoMatchParams)),
   }),
 );
 
@@ -1855,22 +1824,22 @@ export type CreateProxySessionRequest = typeof CreateProxySessionRequest.Type;
 
 export const UpdateSipMediaApplicationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SipMediaApplicationId: Schema_String.check(schemaPattern_3),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_6,
           ),
         ),
       ),
-      Endpoints: Schema_optionalKey(
+      Endpoints: optionalKey(
         optionalRestJsonMember(
           Schema_Array(SipMediaApplicationEndpoint).check(
-            Schema_isMinLength(1),
-            Schema_isMaxLength(1),
+            isMinLength(1),
+            isMaxLength(1),
           ),
         ),
       ),
@@ -1881,35 +1850,35 @@ export type UpdateSipMediaApplicationRequest =
   typeof UpdateSipMediaApplicationRequest.Type;
 
 export const SipMediaApplication = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SipMediaApplicationId: Schema_optionalKey(
+  Struct({
+    SipMediaApplicationId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    AwsRegion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Name: Schema_optionalKey(
+    AwsRegion: optionalKey(optionalRestJsonMember(Schema_String)),
+    Name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_6,
         ),
       ),
     ),
-    Endpoints: Schema_optionalKey(
+    Endpoints: optionalKey(
       optionalRestJsonMember(
         Schema_Array(SipMediaApplicationEndpoint).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
+          isMinLength(1),
+          isMaxLength(1),
         ),
       ),
     ),
-    CreatedTimestamp: Schema_optionalKey(
+    CreatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    UpdatedTimestamp: Schema_optionalKey(
+    UpdatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    SipMediaApplicationArn: Schema_optionalKey(
+    SipMediaApplicationArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
   }).annotate({ identifier: "SipMediaApplication" }),
@@ -1919,23 +1888,20 @@ export type SipMediaApplication = typeof SipMediaApplication.Type;
 
 export const CreateSipMediaApplicationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AwsRegion: Schema_String,
       Name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_6,
       ),
       Endpoints: Schema_Array(SipMediaApplicationEndpoint).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(1),
+        isMinLength(1),
+        isMaxLength(1),
       ),
-      Tags: Schema_optionalKey(
+      Tags: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(1),
-            Schema_isMaxLength(50),
-          ),
+          Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
         ),
       ),
     }),
@@ -1946,13 +1912,10 @@ export type CreateSipMediaApplicationRequest =
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Tags: Schema_optionalKey(
+    Struct({
+      Tags: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(1),
-            Schema_isMaxLength(50),
-          ),
+          Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
         ),
       ),
     }),
@@ -1962,16 +1925,13 @@ export type ListTagsForResourceResponseContent =
   typeof ListTagsForResourceResponseContent.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceARN: Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_10,
     ),
-    Tags: Schema_Array(Tag).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(50),
-    ),
+    Tags: Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
   }),
 );
 
@@ -1979,7 +1939,7 @@ export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const CreateSipMediaApplicationCallRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       FromPhoneNumber: Schema_String.annotate({ format: "password" }).check(
         schemaPattern_2,
       ),
@@ -1987,8 +1947,8 @@ export const CreateSipMediaApplicationCallRequest =
         schemaPattern_2,
       ),
       SipMediaApplicationId: Schema_String.check(schemaPattern_3),
-      SipHeaders: Schema_optionalKey(optionalRestJsonMember(SipHeadersMap)),
-      ArgumentsMap: Schema_optionalKey(
+      SipHeaders: optionalKey(optionalRestJsonMember(SipHeadersMap)),
+      ArgumentsMap: optionalKey(
         optionalRestJsonMember(SMACreateCallArgumentsMap),
       ),
     }),
@@ -1999,8 +1959,8 @@ export type CreateSipMediaApplicationCallRequest =
 
 export const CreateSipMediaApplicationCallResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SipMediaApplicationCall: Schema_optionalKey(
+    Struct({
+      SipMediaApplicationCall: optionalKey(
         optionalRestJsonMember(SipMediaApplicationCall),
       ),
     }),
@@ -2016,18 +1976,18 @@ export type UpdateSipMediaApplicationCallResponseContent =
   typeof UpdateSipMediaApplicationCallResponseContent.Type;
 
 export const CreateSipRuleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_6,
     ),
     TriggerType: SipRuleTriggerType,
     TriggerValue: Schema_String.check(schemaPattern_3),
-    Disabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Disabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     TargetApplications: Schema_Array(SipRuleTargetApplication).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(25),
+      isMinLength(1),
+      isMaxLength(25),
     ),
   }),
 );
@@ -2035,19 +1995,19 @@ export const CreateSipRuleRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateSipRuleRequest = typeof CreateSipRuleRequest.Type;
 
 export const UpdateSipRuleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SipRuleId: Schema_String.check(schemaPattern_3),
     Name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_6,
     ),
-    Disabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    TargetApplications: Schema_optionalKey(
+    Disabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    TargetApplications: optionalKey(
       optionalRestJsonMember(
         Schema_Array(SipRuleTargetApplication).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(25),
+          isMinLength(1),
+          isMaxLength(25),
         ),
       ),
     ),
@@ -2057,36 +2017,36 @@ export const UpdateSipRuleRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateSipRuleRequest = typeof UpdateSipRuleRequest.Type;
 
 export const SipRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SipRuleId: Schema_optionalKey(
+  Struct({
+    SipRuleId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_6,
         ),
       ),
     ),
-    Disabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    TriggerType: Schema_optionalKey(optionalRestJsonMember(SipRuleTriggerType)),
-    TriggerValue: Schema_optionalKey(
+    Disabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    TriggerType: optionalKey(optionalRestJsonMember(SipRuleTriggerType)),
+    TriggerValue: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    TargetApplications: Schema_optionalKey(
+    TargetApplications: optionalKey(
       optionalRestJsonMember(
         Schema_Array(SipRuleTargetApplication).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(25),
+          isMinLength(1),
+          isMaxLength(25),
         ),
       ),
     ),
-    CreatedTimestamp: Schema_optionalKey(
+    CreatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    UpdatedTimestamp: Schema_optionalKey(
+    UpdatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }).annotate({ identifier: "SipRule" }),
@@ -2096,8 +2056,8 @@ export type SipRule = typeof SipRule.Type;
 
 export const ListAvailableVoiceConnectorRegionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      VoiceConnectorRegions: Schema_optionalKey(
+    Struct({
+      VoiceConnectorRegions: optionalKey(
         optionalRestJsonMember(Schema_Array(VoiceConnectorAwsRegion)),
       ),
     }),
@@ -2108,28 +2068,23 @@ export type ListAvailableVoiceConnectorRegionsResponseContent =
 
 export const CreateVoiceConnectorRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_6,
       ),
-      AwsRegion: Schema_optionalKey(
-        optionalRestJsonMember(VoiceConnectorAwsRegion),
-      ),
+      AwsRegion: optionalKey(optionalRestJsonMember(VoiceConnectorAwsRegion)),
       RequireEncryption: Schema_Boolean,
-      Tags: Schema_optionalKey(
+      Tags: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(1),
-            Schema_isMaxLength(50),
-          ),
+          Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
         ),
       ),
-      IntegrationType: Schema_optionalKey(
+      IntegrationType: optionalKey(
         optionalRestJsonMember(VoiceConnectorIntegrationType),
       ),
-      NetworkType: Schema_optionalKey(optionalRestJsonMember(NetworkType)),
+      NetworkType: optionalKey(optionalRestJsonMember(NetworkType)),
     }),
 );
 
@@ -2137,39 +2092,35 @@ export type CreateVoiceConnectorRequest =
   typeof CreateVoiceConnectorRequest.Type;
 
 export const VoiceConnector = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    VoiceConnectorId: Schema_optionalKey(
+  Struct({
+    VoiceConnectorId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    AwsRegion: Schema_optionalKey(
-      optionalRestJsonMember(VoiceConnectorAwsRegion),
-    ),
-    Name: Schema_optionalKey(
+    AwsRegion: optionalKey(optionalRestJsonMember(VoiceConnectorAwsRegion)),
+    Name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_6,
         ),
       ),
     ),
-    OutboundHostName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    RequireEncryption: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    CreatedTimestamp: Schema_optionalKey(
+    OutboundHostName: optionalKey(optionalRestJsonMember(Schema_String)),
+    RequireEncryption: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    CreatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    UpdatedTimestamp: Schema_optionalKey(
+    UpdatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    VoiceConnectorArn: Schema_optionalKey(
+    VoiceConnectorArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    IntegrationType: Schema_optionalKey(
+    IntegrationType: optionalKey(
       optionalRestJsonMember(VoiceConnectorIntegrationType),
     ),
-    NetworkType: Schema_optionalKey(optionalRestJsonMember(NetworkType)),
+    NetworkType: optionalKey(optionalRestJsonMember(NetworkType)),
   }).annotate({ identifier: "VoiceConnector" }),
 );
 
@@ -2177,16 +2128,16 @@ export type VoiceConnector = typeof VoiceConnector.Type;
 
 export const CreateVoiceConnectorGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_6,
       ),
-      VoiceConnectorItems: Schema_optionalKey(
+      VoiceConnectorItems: optionalKey(
         optionalRestJsonMember(Schema_Array(VoiceConnectorItem)),
       ),
-      CallDistributionType: Schema_optionalKey(
+      CallDistributionType: optionalKey(
         optionalRestJsonMember(CallDistributionType),
       ),
     }),
@@ -2197,15 +2148,15 @@ export type CreateVoiceConnectorGroupRequest =
 
 export const UpdateVoiceConnectorGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorGroupId: Schema_String.check(schemaPattern_3),
       Name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_6,
       ),
       VoiceConnectorItems: Schema_Array(VoiceConnectorItem),
-      CallDistributionType: Schema_optionalKey(
+      CallDistributionType: optionalKey(
         optionalRestJsonMember(CallDistributionType),
       ),
     }),
@@ -2215,32 +2166,32 @@ export type UpdateVoiceConnectorGroupRequest =
   typeof UpdateVoiceConnectorGroupRequest.Type;
 
 export const VoiceConnectorGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    VoiceConnectorGroupId: Schema_optionalKey(
+  Struct({
+    VoiceConnectorGroupId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_6,
         ),
       ),
     ),
-    VoiceConnectorItems: Schema_optionalKey(
+    VoiceConnectorItems: optionalKey(
       optionalRestJsonMember(Schema_Array(VoiceConnectorItem)),
     ),
-    CreatedTimestamp: Schema_optionalKey(
+    CreatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    UpdatedTimestamp: Schema_optionalKey(
+    UpdatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    VoiceConnectorGroupArn: Schema_optionalKey(
+    VoiceConnectorGroupArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    CallDistributionType: Schema_optionalKey(
+    CallDistributionType: optionalKey(
       optionalRestJsonMember(CallDistributionType),
     ),
   }).annotate({ identifier: "VoiceConnectorGroup" }),
@@ -2250,8 +2201,8 @@ export type VoiceConnectorGroup = typeof VoiceConnectorGroup.Type;
 
 export const CreateVoiceProfileResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      VoiceProfile: Schema_optionalKey(optionalRestJsonMember(VoiceProfile)),
+    Struct({
+      VoiceProfile: optionalKey(optionalRestJsonMember(VoiceProfile)),
     }),
   );
 
@@ -2271,30 +2222,24 @@ export type UpdateVoiceProfileResponseContent =
 
 export const CreateVoiceProfileDomainRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_6,
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(1024),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
         ),
       ),
       ServerSideEncryptionConfiguration: ServerSideEncryptionConfiguration,
-      ClientRequestToken: Schema_optionalKey(
+      ClientRequestToken: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_7)),
       ),
-      Tags: Schema_optionalKey(
+      Tags: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(1),
-            Schema_isMaxLength(50),
-          ),
+          Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
         ),
       ),
     }),
@@ -2304,49 +2249,46 @@ export type CreateVoiceProfileDomainRequest =
   typeof CreateVoiceProfileDomainRequest.Type;
 
 export const VoiceProfileDomain = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    VoiceProfileDomainId: Schema_optionalKey(
+  Struct({
+    VoiceProfileDomainId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_3,
         ),
       ),
     ),
-    VoiceProfileDomainArn: Schema_optionalKey(
+    VoiceProfileDomainArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_10,
         ),
       ),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_6,
         ),
       ),
     ),
-    Description: Schema_optionalKey(
+    Description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(1024),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
       ),
     ),
-    ServerSideEncryptionConfiguration: Schema_optionalKey(
+    ServerSideEncryptionConfiguration: optionalKey(
       optionalRestJsonMember(ServerSideEncryptionConfiguration),
     ),
-    CreatedTimestamp: Schema_optionalKey(
+    CreatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    UpdatedTimestamp: Schema_optionalKey(
+    UpdatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }).annotate({ identifier: "VoiceProfileDomain" }),
@@ -2356,8 +2298,8 @@ export type VoiceProfileDomain = typeof VoiceProfileDomain.Type;
 
 export const GetGlobalSettingsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      VoiceConnector: Schema_optionalKey(
+    Struct({
+      VoiceConnector: optionalKey(
         optionalRestJsonMember(VoiceConnectorSettings),
       ),
     }),
@@ -2368,7 +2310,7 @@ export type GetGlobalSettingsResponseContent =
 
 export const UpdateGlobalSettingsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       VoiceConnector: VoiceConnectorSettings,
     }),
 );
@@ -2378,8 +2320,8 @@ export type UpdateGlobalSettingsRequest =
 
 export const GetSipMediaApplicationLoggingConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SipMediaApplicationLoggingConfiguration: Schema_optionalKey(
+    Struct({
+      SipMediaApplicationLoggingConfiguration: optionalKey(
         optionalRestJsonMember(SipMediaApplicationLoggingConfiguration),
       ),
     }),
@@ -2390,9 +2332,9 @@ export type GetSipMediaApplicationLoggingConfigurationResponseContent =
 
 export const PutSipMediaApplicationLoggingConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SipMediaApplicationId: Schema_String.check(schemaPattern_3),
-      SipMediaApplicationLoggingConfiguration: Schema_optionalKey(
+      SipMediaApplicationLoggingConfiguration: optionalKey(
         optionalRestJsonMember(SipMediaApplicationLoggingConfiguration),
       ),
     }),
@@ -2409,8 +2351,8 @@ export type PutSipMediaApplicationLoggingConfigurationResponseContent =
 
 export const GetVoiceConnectorLoggingConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LoggingConfiguration: Schema_optionalKey(
+    Struct({
+      LoggingConfiguration: optionalKey(
         optionalRestJsonMember(LoggingConfiguration),
       ),
     }),
@@ -2421,7 +2363,7 @@ export type GetVoiceConnectorLoggingConfigurationResponseContent =
 
 export const PutVoiceConnectorLoggingConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       LoggingConfiguration: LoggingConfiguration,
     }),
@@ -2438,8 +2380,8 @@ export type PutVoiceConnectorLoggingConfigurationResponseContent =
 
 export const GetVoiceConnectorProxyResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Proxy: Schema_optionalKey(optionalRestJsonMember(Proxy1)),
+    Struct({
+      Proxy: optionalKey(optionalRestJsonMember(Proxy1)),
     }),
   );
 
@@ -2454,8 +2396,8 @@ export type PutVoiceConnectorProxyResponseContent =
 
 export const GetVoiceConnectorTerminationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Termination: Schema_optionalKey(optionalRestJsonMember(Termination)),
+    Struct({
+      Termination: optionalKey(optionalRestJsonMember(Termination)),
     }),
   );
 
@@ -2464,7 +2406,7 @@ export type GetVoiceConnectorTerminationResponseContent =
 
 export const PutVoiceConnectorTerminationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       Termination: Termination,
     }),
@@ -2481,10 +2423,8 @@ export type PutVoiceConnectorTerminationResponseContent =
 
 export const GetVoiceConnectorTerminationHealthResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      TerminationHealth: Schema_optionalKey(
-        optionalRestJsonMember(TerminationHealth),
-      ),
+    Struct({
+      TerminationHealth: optionalKey(optionalRestJsonMember(TerminationHealth)),
     }),
   );
 
@@ -2492,41 +2432,35 @@ export type GetVoiceConnectorTerminationHealthResponseContent =
   typeof GetVoiceConnectorTerminationHealthResponseContent.Type;
 
 export const ListPhoneNumbersRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Status: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ProductType: Schema_optionalKey(
-      optionalRestJsonMember(PhoneNumberProductType),
-    ),
-    FilterName: Schema_optionalKey(
-      optionalRestJsonMember(PhoneNumberAssociationName),
-    ),
-    FilterValue: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    Status: optionalKey(optionalRestJsonMember(Schema_String)),
+    ProductType: optionalKey(optionalRestJsonMember(PhoneNumberProductType)),
+    FilterName: optionalKey(optionalRestJsonMember(PhoneNumberAssociationName)),
+    FilterValue: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListPhoneNumbersRequest = typeof ListPhoneNumbersRequest.Type;
 
 export const PhoneNumberAssociation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Value: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Name: Schema_optionalKey(
-      optionalRestJsonMember(PhoneNumberAssociationName),
-    ),
-    AssociatedTimestamp: Schema_optionalKey(
+  Struct({
+    Value: optionalKey(optionalRestJsonMember(Schema_String)),
+    Name: optionalKey(optionalRestJsonMember(PhoneNumberAssociationName)),
+    AssociatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }).annotate({ identifier: "PhoneNumberAssociation" }),
@@ -2535,25 +2469,22 @@ export const PhoneNumberAssociation = /* @__PURE__ */ initializeSchema(() =>
 export type PhoneNumberAssociation = typeof PhoneNumberAssociation.Type;
 
 export const ListProxySessionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     VoiceConnectorId: Schema_String.check(schemaPattern),
-    Status: Schema_optionalKey(optionalRestJsonMember(ProxySessionStatus)),
-    NextToken: Schema_optionalKey(
+    Status: optionalKey(optionalRestJsonMember(ProxySessionStatus)),
+    NextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(65535),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
       ),
     ),
-    MaxResults: Schema_optionalKey(
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -2566,11 +2497,11 @@ export type ListProxySessionsRequest = typeof ListProxySessionsRequest.Type;
 
 export const ListVoiceProfileDomainsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      VoiceProfileDomains: Schema_optionalKey(
+    Struct({
+      VoiceProfileDomains: optionalKey(
         optionalRestJsonMember(Schema_Array(VoiceProfileDomainSummary)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2579,11 +2510,11 @@ export type ListVoiceProfileDomainsResponseContent =
 
 export const ListVoiceProfilesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      VoiceProfiles: Schema_optionalKey(
+    Struct({
+      VoiceProfiles: optionalKey(
         optionalRestJsonMember(Schema_Array(VoiceProfileSummary)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2592,12 +2523,12 @@ export type ListVoiceProfilesResponseContent =
 
 export const PutVoiceConnectorExternalSystemsConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
-      SessionBorderControllerTypes: Schema_optionalKey(
+      SessionBorderControllerTypes: optionalKey(
         optionalRestJsonMember(Schema_Array(SessionBorderControllerType)),
       ),
-      ContactCenterSystemTypes: Schema_optionalKey(
+      ContactCenterSystemTypes: optionalKey(
         optionalRestJsonMember(Schema_Array(ContactCenterSystemType)),
       ),
     }),
@@ -2608,11 +2539,11 @@ export type PutVoiceConnectorExternalSystemsConfigurationRequest =
 
 export const ExternalSystemsConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      SessionBorderControllerTypes: Schema_optionalKey(
+    Struct({
+      SessionBorderControllerTypes: optionalKey(
         optionalRestJsonMember(Schema_Array(SessionBorderControllerType)),
       ),
-      ContactCenterSystemTypes: Schema_optionalKey(
+      ContactCenterSystemTypes: optionalKey(
         optionalRestJsonMember(Schema_Array(ContactCenterSystemType)),
       ),
     }).annotate({ identifier: "ExternalSystemsConfiguration" }),
@@ -2623,9 +2554,9 @@ export type ExternalSystemsConfiguration =
 
 export const PutVoiceConnectorTerminationCredentialsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
-      Credentials: Schema_optionalKey(
+      Credentials: optionalKey(
         optionalRestJsonMember(Schema_Array(Credential)),
       ),
     }),
@@ -2636,39 +2567,37 @@ export type PutVoiceConnectorTerminationCredentialsRequest =
 
 export const SearchAvailablePhoneNumbersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AreaCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      City: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      Country: Schema_optionalKey(
+    Struct({
+      AreaCode: optionalKey(optionalRestJsonMember(Schema_String)),
+      City: optionalKey(optionalRestJsonMember(Schema_String)),
+      Country: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_12)),
       ),
-      State: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      TollFreePrefix: Schema_optionalKey(
+      State: optionalKey(optionalRestJsonMember(Schema_String)),
+      TollFreePrefix: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(3),
-            Schema_isMaxCodePoints(3),
+            isMinCodePoints(3),
+            isMaxCodePoints(3),
             schemaPattern_13,
           ),
         ),
       ),
-      PhoneNumberType: Schema_optionalKey(
-        optionalRestJsonMember(PhoneNumberType),
-      ),
-      MaxResults: Schema_optionalKey(
+      PhoneNumberType: optionalKey(optionalRestJsonMember(PhoneNumberType)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(500).annotate({
+            isLessThanOrEqualTo(500).annotate({
               expected: "a value less than or equal to 500",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2676,11 +2605,11 @@ export type SearchAvailablePhoneNumbersRequest =
   typeof SearchAvailablePhoneNumbersRequest.Type;
 
 export const PhoneNumberCountry = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CountryCode: Schema_optionalKey(
+  Struct({
+    CountryCode: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_12)),
     ),
-    SupportedPhoneNumberTypes: Schema_optionalKey(
+    SupportedPhoneNumberTypes: optionalKey(
       optionalRestJsonMember(Schema_Array(PhoneNumberType)),
     ),
   }).annotate({ identifier: "PhoneNumberCountry" }),
@@ -2690,22 +2619,22 @@ export type PhoneNumberCountry = typeof PhoneNumberCountry.Type;
 
 export const StartSpeakerSearchTaskRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       TransactionId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
       VoiceProfileDomainId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
-      ClientRequestToken: Schema_optionalKey(
+      ClientRequestToken: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_7)),
       ),
-      CallLeg: Schema_optionalKey(optionalRestJsonMember(CallLegType)),
+      CallLeg: optionalKey(optionalRestJsonMember(CallLegType)),
     }),
 );
 
@@ -2714,15 +2643,15 @@ export type StartSpeakerSearchTaskRequest =
 
 export const StartVoiceToneAnalysisTaskRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       TransactionId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
       LanguageCode: LanguageCode,
-      ClientRequestToken: Schema_optionalKey(
+      ClientRequestToken: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_7)),
       ),
     }),
@@ -2733,7 +2662,7 @@ export type StartVoiceToneAnalysisTaskRequest =
 
 export const UpdateSipMediaApplicationCallRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SipMediaApplicationId: Schema_String.check(schemaPattern_3),
       TransactionId: Schema_String.check(schemaPattern_3),
       Arguments: SMAUpdateCallArgumentsMap,
@@ -2745,25 +2674,23 @@ export type UpdateSipMediaApplicationCallRequest =
 
 export const ValidateE911AddressResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ValidationResult: Schema_optionalKey(
+    Struct({
+      ValidationResult: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ default: 0 }).check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(2).annotate({
+            isLessThanOrEqualTo(2).annotate({
               expected: "a value less than or equal to 2",
             }),
           ),
         ),
       ),
-      AddressExternalId: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      Address: Schema_optionalKey(optionalRestJsonMember(Address)),
-      CandidateAddressList: Schema_optionalKey(
+      AddressExternalId: optionalKey(optionalRestJsonMember(Schema_String)),
+      Address: optionalKey(optionalRestJsonMember(Address)),
+      CandidateAddressList: optionalKey(
         optionalRestJsonMember(Schema_Array(CandidateAddress)),
       ),
     }),
@@ -2773,58 +2700,53 @@ export type ValidateE911AddressResponseContent =
   typeof ValidateE911AddressResponseContent.Type;
 
 export const ProxySession = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    VoiceConnectorId: Schema_optionalKey(
+  Struct({
+    VoiceConnectorId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    ProxySessionId: Schema_optionalKey(
+    ProxySessionId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(128),
+          isMinLength(1),
+          isMaxCodePoints(128),
           schemaPattern_3,
         ),
       ),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(128),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
       ),
     ),
-    Status: Schema_optionalKey(optionalRestJsonMember(ProxySessionStatus)),
-    ExpiryMinutes: Schema_optionalKey(
+    Status: optionalKey(optionalRestJsonMember(ProxySessionStatus)),
+    ExpiryMinutes: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    Capabilities: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Capability)),
-    ),
-    CreatedTimestamp: Schema_optionalKey(
+    Capabilities: optionalKey(optionalRestJsonMember(Schema_Array(Capability))),
+    CreatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    UpdatedTimestamp: Schema_optionalKey(
+    UpdatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    EndedTimestamp: Schema_optionalKey(
+    EndedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    Participants: Schema_optionalKey(
+    Participants: optionalKey(
       optionalRestJsonMember(Schema_Array(Participant)),
     ),
-    NumberSelectionBehavior: Schema_optionalKey(
+    NumberSelectionBehavior: optionalKey(
       optionalRestJsonMember(NumberSelectionBehavior),
     ),
-    GeoMatchLevel: Schema_optionalKey(optionalRestJsonMember(GeoMatchLevel)),
-    GeoMatchParams: Schema_optionalKey(optionalRestJsonMember(GeoMatchParams)),
+    GeoMatchLevel: optionalKey(optionalRestJsonMember(GeoMatchLevel)),
+    GeoMatchParams: optionalKey(optionalRestJsonMember(GeoMatchParams)),
   }).annotate({ identifier: "ProxySession" }),
 );
 
@@ -2832,15 +2754,15 @@ export type ProxySession = typeof ProxySession.Type;
 
 export const SipMediaApplicationAlexaSkillConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AlexaSkillStatus: AlexaSkillStatus,
       AlexaSkillIds: Schema_Array(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(64),
+          isMinCodePoints(0),
+          isMaxCodePoints(64),
           schemaPattern_17,
         ),
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(1)),
+      ).check(isMinLength(1), isMaxLength(1)),
     }).annotate({ identifier: "SipMediaApplicationAlexaSkillConfiguration" }),
   );
 
@@ -2848,30 +2770,30 @@ export type SipMediaApplicationAlexaSkillConfiguration =
   typeof SipMediaApplicationAlexaSkillConfiguration.Type;
 
 export const VoiceToneAnalysisTask = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    VoiceToneAnalysisTaskId: Schema_optionalKey(
+  Struct({
+    VoiceToneAnalysisTaskId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_3,
         ),
       ),
     ),
-    VoiceToneAnalysisTaskStatus: Schema_optionalKey(
+    VoiceToneAnalysisTaskStatus: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    CallDetails: Schema_optionalKey(optionalRestJsonMember(CallDetails)),
-    CreatedTimestamp: Schema_optionalKey(
+    CallDetails: optionalKey(optionalRestJsonMember(CallDetails)),
+    CreatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    UpdatedTimestamp: Schema_optionalKey(
+    UpdatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    StartedTimestamp: Schema_optionalKey(
+    StartedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    StatusMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "VoiceToneAnalysisTask" }),
 );
 
@@ -2879,8 +2801,8 @@ export type VoiceToneAnalysisTask = typeof VoiceToneAnalysisTask.Type;
 
 export const EmergencyCallingConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      DNIS: Schema_optionalKey(
+    Struct({
+      DNIS: optionalKey(
         optionalRestJsonMember(Schema_Array(DNISEmergencyCallingConfiguration)),
       ),
     }).annotate({ identifier: "EmergencyCallingConfiguration" }),
@@ -2890,30 +2812,28 @@ export type EmergencyCallingConfiguration =
   typeof EmergencyCallingConfiguration.Type;
 
 export const OrderedPhoneNumber = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    E164PhoneNumber: Schema_optionalKey(
+  Struct({
+    E164PhoneNumber: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
       ),
     ),
-    Status: Schema_optionalKey(
-      optionalRestJsonMember(OrderedPhoneNumberStatus),
-    ),
+    Status: optionalKey(optionalRestJsonMember(OrderedPhoneNumberStatus)),
   }).annotate({ identifier: "OrderedPhoneNumber" }),
 );
 
 export type OrderedPhoneNumber = typeof OrderedPhoneNumber.Type;
 
 export const SpeakerSearchDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Results: Schema_optionalKey(
+  Struct({
+    Results: optionalKey(
       optionalRestJsonMember(Schema_Array(SpeakerSearchResult)),
     ),
-    VoiceprintGenerationStatus: Schema_optionalKey(
+    VoiceprintGenerationStatus: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_3,
         ),
       ),
@@ -2924,45 +2844,43 @@ export const SpeakerSearchDetails = /* @__PURE__ */ initializeSchema(() =>
 export type SpeakerSearchDetails = typeof SpeakerSearchDetails.Type;
 
 export const OriginationRoute = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Host: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Port: Schema_optionalKey(
+  Struct({
+    Host: optionalKey(optionalRestJsonMember(Schema_String)),
+    Port: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
     ),
-    Protocol: Schema_optionalKey(
-      optionalRestJsonMember(OriginationRouteProtocol),
-    ),
-    Priority: Schema_optionalKey(
+    Protocol: optionalKey(optionalRestJsonMember(OriginationRouteProtocol)),
+    Priority: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    Weight: Schema_optionalKey(
+    Weight: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -2975,8 +2893,8 @@ export type OriginationRoute = typeof OriginationRoute.Type;
 
 export const StreamingNotificationTarget = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      NotificationTarget: Schema_optionalKey(
+    Struct({
+      NotificationTarget: optionalKey(
         optionalRestJsonMember(NotificationTarget),
       ),
     }).annotate({ identifier: "StreamingNotificationTarget" }),
@@ -2987,8 +2905,8 @@ export type StreamingNotificationTarget =
 
 export const AssociatePhoneNumbersWithVoiceConnectorResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      PhoneNumberErrors: Schema_optionalKey(
+    Struct({
+      PhoneNumberErrors: optionalKey(
         optionalRestJsonMember(Schema_Array(PhoneNumberError)),
       ),
     }),
@@ -3029,7 +2947,7 @@ export type DisassociatePhoneNumbersFromVoiceConnectorGroupResponseContent =
 
 export const BatchUpdatePhoneNumberRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       UpdatePhoneNumberRequestItems: Schema_Array(UpdatePhoneNumberRequestItem),
     }),
 );
@@ -3039,8 +2957,8 @@ export type BatchUpdatePhoneNumberRequest =
 
 export const CreateSipMediaApplicationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SipMediaApplication: Schema_optionalKey(
+    Struct({
+      SipMediaApplication: optionalKey(
         optionalRestJsonMember(SipMediaApplication),
       ),
     }),
@@ -3057,16 +2975,13 @@ export type GetSipMediaApplicationResponseContent =
 
 export const ListSipMediaApplicationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SipMediaApplications: Schema_optionalKey(
+    Struct({
+      SipMediaApplications: optionalKey(
         optionalRestJsonMember(Schema_Array(SipMediaApplication)),
       ),
-      NextToken: Schema_optionalKey(
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(65535),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
         ),
       ),
     }),
@@ -3083,8 +2998,8 @@ export type UpdateSipMediaApplicationResponseContent =
 
 export const CreateSipRuleResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      SipRule: Schema_optionalKey(optionalRestJsonMember(SipRule)),
+    Struct({
+      SipRule: optionalKey(optionalRestJsonMember(SipRule)),
     }),
 );
 
@@ -3097,16 +3012,11 @@ export type GetSipRuleResponseContent = typeof GetSipRuleResponseContent.Type;
 
 export const ListSipRulesResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      SipRules: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(SipRule)),
-      ),
-      NextToken: Schema_optionalKey(
+    Struct({
+      SipRules: optionalKey(optionalRestJsonMember(Schema_Array(SipRule))),
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(65535),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
         ),
       ),
     }),
@@ -3122,10 +3032,8 @@ export type UpdateSipRuleResponseContent =
 
 export const CreateVoiceConnectorResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      VoiceConnector: Schema_optionalKey(
-        optionalRestJsonMember(VoiceConnector),
-      ),
+    Struct({
+      VoiceConnector: optionalKey(optionalRestJsonMember(VoiceConnector)),
     }),
   );
 
@@ -3140,11 +3048,11 @@ export type GetVoiceConnectorResponseContent =
 
 export const ListVoiceConnectorsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      VoiceConnectors: Schema_optionalKey(
+    Struct({
+      VoiceConnectors: optionalKey(
         optionalRestJsonMember(Schema_Array(VoiceConnector)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -3159,8 +3067,8 @@ export type UpdateVoiceConnectorResponseContent =
 
 export const CreateVoiceConnectorGroupResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      VoiceConnectorGroup: Schema_optionalKey(
+    Struct({
+      VoiceConnectorGroup: optionalKey(
         optionalRestJsonMember(VoiceConnectorGroup),
       ),
     }),
@@ -3177,11 +3085,11 @@ export type GetVoiceConnectorGroupResponseContent =
 
 export const ListVoiceConnectorGroupsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      VoiceConnectorGroups: Schema_optionalKey(
+    Struct({
+      VoiceConnectorGroups: optionalKey(
         optionalRestJsonMember(Schema_Array(VoiceConnectorGroup)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -3196,8 +3104,8 @@ export type UpdateVoiceConnectorGroupResponseContent =
 
 export const CreateVoiceProfileDomainResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      VoiceProfileDomain: Schema_optionalKey(
+    Struct({
+      VoiceProfileDomain: optionalKey(
         optionalRestJsonMember(VoiceProfileDomain),
       ),
     }),
@@ -3219,59 +3127,53 @@ export type UpdateVoiceProfileDomainResponseContent =
   typeof UpdateVoiceProfileDomainResponseContent.Type;
 
 export const PhoneNumber = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PhoneNumberId: Schema_optionalKey(
+  Struct({
+    PhoneNumberId: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_3),
       ),
     ),
-    E164PhoneNumber: Schema_optionalKey(
+    E164PhoneNumber: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
       ),
     ),
-    PhoneNumberArn: Schema_optionalKey(
+    PhoneNumberArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    Country: Schema_optionalKey(
+    Country: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_12)),
     ),
-    Type: Schema_optionalKey(optionalRestJsonMember(PhoneNumberType)),
-    ProductType: Schema_optionalKey(
-      optionalRestJsonMember(PhoneNumberProductType),
-    ),
-    Status: Schema_optionalKey(optionalRestJsonMember(PhoneNumberStatus)),
-    Capabilities: Schema_optionalKey(
-      optionalRestJsonMember(PhoneNumberCapabilities),
-    ),
-    Associations: Schema_optionalKey(
+    Type: optionalKey(optionalRestJsonMember(PhoneNumberType)),
+    ProductType: optionalKey(optionalRestJsonMember(PhoneNumberProductType)),
+    Status: optionalKey(optionalRestJsonMember(PhoneNumberStatus)),
+    Capabilities: optionalKey(optionalRestJsonMember(PhoneNumberCapabilities)),
+    Associations: optionalKey(
       optionalRestJsonMember(Schema_Array(PhoneNumberAssociation)),
     ),
-    CallingName: Schema_optionalKey(
+    CallingName: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(schemaPattern_9),
       ),
     ),
-    CallingNameStatus: Schema_optionalKey(
-      optionalRestJsonMember(CallingNameStatus),
-    ),
-    CreatedTimestamp: Schema_optionalKey(
+    CallingNameStatus: optionalKey(optionalRestJsonMember(CallingNameStatus)),
+    CreatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    UpdatedTimestamp: Schema_optionalKey(
+    UpdatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    DeletionTimestamp: Schema_optionalKey(
+    DeletionTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    OrderId: Schema_optionalKey(
+    OrderId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_8)),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
+          isMinCodePoints(0),
+          isMaxCodePoints(256),
           schemaPattern_4,
         ),
       ),
@@ -3283,8 +3185,8 @@ export type PhoneNumber = typeof PhoneNumber.Type;
 
 export const GetVoiceConnectorExternalSystemsConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ExternalSystemsConfiguration: Schema_optionalKey(
+    Struct({
+      ExternalSystemsConfiguration: optionalKey(
         optionalRestJsonMember(ExternalSystemsConfiguration),
       ),
     }),
@@ -3301,8 +3203,8 @@ export type PutVoiceConnectorExternalSystemsConfigurationResponseContent =
 
 export const ListSupportedPhoneNumberCountriesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      PhoneNumberCountries: Schema_optionalKey(
+    Struct({
+      PhoneNumberCountries: optionalKey(
         optionalRestJsonMember(Schema_Array(PhoneNumberCountry)),
       ),
     }),
@@ -3313,8 +3215,8 @@ export type ListSupportedPhoneNumberCountriesResponseContent =
 
 export const CreateProxySessionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ProxySession: Schema_optionalKey(optionalRestJsonMember(ProxySession)),
+    Struct({
+      ProxySession: optionalKey(optionalRestJsonMember(ProxySession)),
     }),
   );
 
@@ -3328,16 +3230,13 @@ export type GetProxySessionResponseContent =
 
 export const ListProxySessionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ProxySessions: Schema_optionalKey(
+    Struct({
+      ProxySessions: optionalKey(
         optionalRestJsonMember(Schema_Array(ProxySession)),
       ),
-      NextToken: Schema_optionalKey(
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(65535),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
         ),
       ),
     }),
@@ -3354,8 +3253,8 @@ export type UpdateProxySessionResponseContent =
 
 export const GetSipMediaApplicationAlexaSkillConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SipMediaApplicationAlexaSkillConfiguration: Schema_optionalKey(
+    Struct({
+      SipMediaApplicationAlexaSkillConfiguration: optionalKey(
         optionalRestJsonMember(SipMediaApplicationAlexaSkillConfiguration),
       ),
     }),
@@ -3366,9 +3265,9 @@ export type GetSipMediaApplicationAlexaSkillConfigurationResponseContent =
 
 export const PutSipMediaApplicationAlexaSkillConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SipMediaApplicationId: Schema_String.check(schemaPattern_3),
-      SipMediaApplicationAlexaSkillConfiguration: Schema_optionalKey(
+      SipMediaApplicationAlexaSkillConfiguration: optionalKey(
         optionalRestJsonMember(SipMediaApplicationAlexaSkillConfiguration),
       ),
     }),
@@ -3385,8 +3284,8 @@ export type PutSipMediaApplicationAlexaSkillConfigurationResponseContent =
 
 export const GetVoiceToneAnalysisTaskResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      VoiceToneAnalysisTask: Schema_optionalKey(
+    Struct({
+      VoiceToneAnalysisTask: optionalKey(
         optionalRestJsonMember(VoiceToneAnalysisTask),
       ),
     }),
@@ -3403,8 +3302,8 @@ export type StartVoiceToneAnalysisTaskResponseContent =
 
 export const GetVoiceConnectorEmergencyCallingConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EmergencyCallingConfiguration: Schema_optionalKey(
+    Struct({
+      EmergencyCallingConfiguration: optionalKey(
         optionalRestJsonMember(EmergencyCallingConfiguration),
       ),
     }),
@@ -3415,7 +3314,7 @@ export type GetVoiceConnectorEmergencyCallingConfigurationResponseContent =
 
 export const PutVoiceConnectorEmergencyCallingConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       EmergencyCallingConfiguration: EmergencyCallingConfiguration,
     }),
@@ -3431,92 +3330,88 @@ export type PutVoiceConnectorEmergencyCallingConfigurationResponseContent =
   typeof PutVoiceConnectorEmergencyCallingConfigurationResponseContent.Type;
 
 export const PhoneNumberOrder = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PhoneNumberOrderId: Schema_optionalKey(
+  Struct({
+    PhoneNumberOrderId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_8)),
     ),
-    ProductType: Schema_optionalKey(
-      optionalRestJsonMember(PhoneNumberProductType),
-    ),
-    Status: Schema_optionalKey(optionalRestJsonMember(PhoneNumberOrderStatus)),
-    OrderType: Schema_optionalKey(optionalRestJsonMember(PhoneNumberOrderType)),
-    OrderedPhoneNumbers: Schema_optionalKey(
+    ProductType: optionalKey(optionalRestJsonMember(PhoneNumberProductType)),
+    Status: optionalKey(optionalRestJsonMember(PhoneNumberOrderStatus)),
+    OrderType: optionalKey(optionalRestJsonMember(PhoneNumberOrderType)),
+    OrderedPhoneNumbers: optionalKey(
       optionalRestJsonMember(Schema_Array(OrderedPhoneNumber)),
     ),
-    CreatedTimestamp: Schema_optionalKey(
+    CreatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    UpdatedTimestamp: Schema_optionalKey(
+    UpdatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    FocDate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    FocDate: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "PhoneNumberOrder" }),
 );
 
 export type PhoneNumberOrder = typeof PhoneNumberOrder.Type;
 
 export const SpeakerSearchTask = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SpeakerSearchTaskId: Schema_optionalKey(
+  Struct({
+    SpeakerSearchTaskId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_3,
         ),
       ),
     ),
-    SpeakerSearchTaskStatus: Schema_optionalKey(
+    SpeakerSearchTaskStatus: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    CallDetails: Schema_optionalKey(optionalRestJsonMember(CallDetails)),
-    SpeakerSearchDetails: Schema_optionalKey(
+    CallDetails: optionalKey(optionalRestJsonMember(CallDetails)),
+    SpeakerSearchDetails: optionalKey(
       optionalRestJsonMember(SpeakerSearchDetails),
     ),
-    CreatedTimestamp: Schema_optionalKey(
+    CreatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    UpdatedTimestamp: Schema_optionalKey(
+    UpdatedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    StartedTimestamp: Schema_optionalKey(
+    StartedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    StatusMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SpeakerSearchTask" }),
 );
 
 export type SpeakerSearchTask = typeof SpeakerSearchTask.Type;
 
 export const Origination = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Routes: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(OriginationRoute)),
-    ),
-    Disabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  Struct({
+    Routes: optionalKey(optionalRestJsonMember(Schema_Array(OriginationRoute))),
+    Disabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "Origination" }),
 );
 
 export type Origination = typeof Origination.Type;
 
 export const StreamingConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DataRetentionInHours: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
     Disabled: Schema_Boolean,
-    StreamingNotificationTargets: Schema_optionalKey(
+    StreamingNotificationTargets: optionalKey(
       optionalRestJsonMember(
         Schema_Array(StreamingNotificationTarget).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(3),
+          isMinLength(1),
+          isMaxLength(3),
         ),
       ),
     ),
-    MediaInsightsConfiguration: Schema_optionalKey(
+    MediaInsightsConfiguration: optionalKey(
       optionalRestJsonMember(MediaInsightsConfiguration),
     ),
   }).annotate({ identifier: "StreamingConfiguration" }),
@@ -3526,8 +3421,8 @@ export type StreamingConfiguration = typeof StreamingConfiguration.Type;
 
 export const GetPhoneNumberResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      PhoneNumber: Schema_optionalKey(optionalRestJsonMember(PhoneNumber)),
+    Struct({
+      PhoneNumber: optionalKey(optionalRestJsonMember(PhoneNumber)),
     }),
 );
 
@@ -3536,11 +3431,11 @@ export type GetPhoneNumberResponseContent =
 
 export const ListPhoneNumbersResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      PhoneNumbers: Schema_optionalKey(
+    Struct({
+      PhoneNumbers: optionalKey(
         optionalRestJsonMember(Schema_Array(PhoneNumber)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -3559,10 +3454,8 @@ export type UpdatePhoneNumberResponseContent =
 
 export const CreatePhoneNumberOrderResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      PhoneNumberOrder: Schema_optionalKey(
-        optionalRestJsonMember(PhoneNumberOrder),
-      ),
+    Struct({
+      PhoneNumberOrder: optionalKey(optionalRestJsonMember(PhoneNumberOrder)),
     }),
   );
 
@@ -3577,11 +3470,11 @@ export type GetPhoneNumberOrderResponseContent =
 
 export const ListPhoneNumberOrdersResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      PhoneNumberOrders: Schema_optionalKey(
+    Struct({
+      PhoneNumberOrders: optionalKey(
         optionalRestJsonMember(Schema_Array(PhoneNumberOrder)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -3590,10 +3483,8 @@ export type ListPhoneNumberOrdersResponseContent =
 
 export const GetSpeakerSearchTaskResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SpeakerSearchTask: Schema_optionalKey(
-        optionalRestJsonMember(SpeakerSearchTask),
-      ),
+    Struct({
+      SpeakerSearchTask: optionalKey(optionalRestJsonMember(SpeakerSearchTask)),
     }),
   );
 
@@ -3608,8 +3499,8 @@ export type StartSpeakerSearchTaskResponseContent =
 
 export const GetVoiceConnectorOriginationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Origination: Schema_optionalKey(optionalRestJsonMember(Origination)),
+    Struct({
+      Origination: optionalKey(optionalRestJsonMember(Origination)),
     }),
   );
 
@@ -3618,7 +3509,7 @@ export type GetVoiceConnectorOriginationResponseContent =
 
 export const PutVoiceConnectorOriginationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       Origination: Origination,
     }),
@@ -3635,8 +3526,8 @@ export type PutVoiceConnectorOriginationResponseContent =
 
 export const GetVoiceConnectorStreamingConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      StreamingConfiguration: Schema_optionalKey(
+    Struct({
+      StreamingConfiguration: optionalKey(
         optionalRestJsonMember(StreamingConfiguration),
       ),
     }),
@@ -3647,7 +3538,7 @@ export type GetVoiceConnectorStreamingConfigurationResponseContent =
 
 export const PutVoiceConnectorStreamingConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       VoiceConnectorId: Schema_String.check(schemaPattern),
       StreamingConfiguration: StreamingConfiguration,
     }),

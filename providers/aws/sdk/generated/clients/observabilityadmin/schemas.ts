@@ -4,39 +4,40 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  isUnique,
+  Json,
+  Never,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  isUnique as Schema_isUnique,
-  Json as Schema_Json,
-  Never as Schema_Never,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9A-Za-z-_.#/]+$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9A-Za-z-_.#/]+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws([a-z0-9\\-]+)?:([a-zA-Z0-9\\-]+):([a-z0-9\\-]+)?:([0-9]{12})?:(.+)$",
       "u",
@@ -45,11 +46,28 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("[a-z][a-z0-9\\-]+", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z][a-zA-Z0-9\\-_.]*$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(new globalThis.RegExp("^[!-~]+$", "u")),
+);
+
+const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("[a-z][a-z0-9\\-]+", "u")),
+);
+
+const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^([a-z0-9]+|arn:aws[a-z0-9\\-]*:observabilityadmin:[a-z0-9-]+:[0-9]{12}:connector\\/(azure\\/)?[a-z0-9]+)$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws([a-z0-9\\-]+)?:resource-explorer-2:([a-z0-9\\-]+)?:([0-9]{12})?:managed-view\\/(.+)$",
       "u",
@@ -57,24 +75,46 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
-);
-
-const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$", "u"),
-  ),
-);
-
-const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-  ),
-);
-
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws(-[a-z]+)*:observabilityadmin:[a-z0-9\\-]+:[0-9]{12}:telemetry-enrichments\\/[a-z][a-z0-9]{9,63}$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[a-zA-Z][a-zA-Z0-9\\-]*$", "u")),
+);
+
+const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9+/=_-]+$", "u")),
+);
+
+const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
+);
+
+const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$", "u")),
+);
+
+const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u")),
+);
+
+const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-zA-Z-]*:kms:[a-z0-9-]+:\\d{12}:key\\/(mrk-)?[a-f0-9-]+$",
       "u",
@@ -82,8 +122,46 @@ const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws(-[a-z]+)*:config:[a-z0-9\\-]+:[0-9]{12}:connector\\/[^\\r\\n]+$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws(-[a-z]+)*:config:[a-z0-9\\-]+:[0-9]{12}:configuration-recorder\\/[^\\r\\n]+$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^[A-Za-z0-9]+\\.[A-Za-z0-9]+\\/[A-Za-z0-9/]+$", "u"),
+  ),
+);
+
+const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[a-z0-9]+$", "u")),
+);
+
+const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[-\\w._()]+$", "u")),
+);
+
+const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^[A-Za-z][A-Za-z0-9-]{4,48}[A-Za-z0-9]$", "u"),
+  ),
+);
+
+const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(?:[\\._\\-/#A-Za-z0-9]+|\\$\\{[A-Za-z]+(?:\\.[A-Za-z]+){1,2}\\})+$",
       "u",
@@ -91,8 +169,8 @@ const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-zA-Z-]*:iam::\\d{12}:role\\/[\\w+=,.@/-]+$",
       "u",
@@ -100,18 +178,48 @@ const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9A-Za-z_\\-:]+$", "u")),
+const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^[^<>%&\\\\?/${}'\"`\\u0000-\\u001F\\u007F]+$", "u"),
+  ),
+);
+
+const schemaPattern_25 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^[^${}'\"`\\\\<>\\u0000-\\u001F\\u007F]*$", "u"),
+  ),
+);
+
+const schemaPattern_26 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^\\/[sS][uU][bB][sS][cC][rR][iI][pP][tT][iI][oO][nN][sS]\\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(\\/[rR][eE][sS][oO][uU][rR][cC][eE][gG][rR][oO][uU][pP][sS]\\/[^/${}'\"`\\\\<>%&?#\\s\\u0000-\\u001F\\u007F]+)?\\/[pP][rR][oO][vV][iI][dD][eE][rR][sS]\\/[A-Za-z0-9.]+\\/[^/${}'\"`\\\\<>%&?#\\s\\u0000-\\u001F\\u007F]+(\\/[^/${}'\"`\\\\<>%&?#\\s\\u0000-\\u001F\\u007F]+)*$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^\\/[sS][uU][bB][sS][cC][rR][iI][pP][tT][iI][oO][nN][sS]\\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\\/[rR][eE][sS][oO][uU][rR][cC][eE][gG][rR][oO][uU][pP][sS]\\/[^/${}'\"`\\\\<>%&?#\\s\\u0000-\\u001F\\u007F]+\\/[pP][rR][oO][vV][iI][dD][eE][rR][sS]\\/[mM][iI][cC][rR][oO][sS][oO][fF][tT]\\.[sS][tT][oO][rR][aA][gG][eE]\\/[sS][tT][oO][rR][aA][gG][eE][aA][cC][cC][oO][uU][nN][tT][sS]\\/[a-z0-9]{3,24}$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_28 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[0-9A-Za-z_\\-:.]+$", "u")),
 );
 
 export const CreateCentralizationRuleForOrganizationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      RuleArn: Schema_optionalKey(
+    Struct({
+      RuleArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1011),
+            isMinLength(1),
+            isMaxCodePoints(1011),
             schemaPattern_2,
           ),
         ),
@@ -124,9 +232,9 @@ export type CreateCentralizationRuleForOrganizationResponseContent = {
 };
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    amznErrorType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
+    amznErrorType: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -136,10 +244,10 @@ export type AccessDeniedException = {
 };
 
 export const ConflictException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ResourceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ResourceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceId: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceType: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -150,10 +258,10 @@ export type ConflictException = {
 };
 
 export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    amznErrorType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    retryAfterSeconds: Schema_optionalKey(
+  Struct({
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
+    amznErrorType: optionalKey(optionalRestJsonMember(Schema_String)),
+    retryAfterSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -167,13 +275,13 @@ export type InternalServerException = {
 
 export const ServiceQuotaExceededException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      ResourceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      ResourceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      ServiceCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      QuotaCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      amznErrorType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      Message: optionalKey(optionalRestJsonMember(Schema_String)),
+      ResourceId: optionalKey(optionalRestJsonMember(Schema_String)),
+      ResourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+      ServiceCode: optionalKey(optionalRestJsonMember(Schema_String)),
+      QuotaCode: optionalKey(optionalRestJsonMember(Schema_String)),
+      amznErrorType: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -187,8 +295,8 @@ export type ServiceQuotaExceededException = {
 };
 
 export const TooManyRequestsException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -198,15 +306,15 @@ export type TooManyRequestsException = {
 
 export const CreateDatasetIntegrationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Arn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1011),
+        isMinLength(1),
+        isMaxCodePoints(1011),
         schemaPattern_2,
       ),
       RoleArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1011),
+        isMinLength(1),
+        isMaxCodePoints(1011),
         schemaPattern_2,
       ),
       CreatedAt: Schema_Number.annotate({ format: "double" }).check(
@@ -227,12 +335,12 @@ export type CreateDatasetIntegrationResponseContent = {
 
 export const CreateS3TableIntegrationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(
+    Struct({
+      Arn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1011),
+            isMinLength(1),
+            isMaxCodePoints(1011),
             schemaPattern_2,
           ),
         ),
@@ -267,10 +375,10 @@ export type CreateTelemetryRuleForOrganizationResponseContent = {
 
 export const DeleteCentralizationRuleForOrganizationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       RuleIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1011),
+        isMinLength(1),
+        isMaxCodePoints(1011),
       ),
     }),
   );
@@ -287,12 +395,32 @@ export type ResourceNotFoundException = {
   readonly ResourceType?: typeof Schema_String.Type;
 };
 
+export const DeleteConnectorInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ConnectorIdentifier: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1011),
+      schemaPattern_6,
+    ),
+  }),
+);
+
+export type DeleteConnectorInput = {
+  readonly ConnectorIdentifier: typeof Schema_String.Type;
+};
+
+export const InvalidStateException = TooManyRequestsException;
+
+export type InvalidStateException = {
+  readonly Message?: typeof Schema_String.Type;
+};
+
 export const DeleteDatasetIntegrationInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Arn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1011),
+        isMinLength(1),
+        isMaxCodePoints(1011),
         schemaPattern_2,
       ),
     }),
@@ -308,18 +436,12 @@ export type DeleteS3TableIntegrationInput = {
   readonly Arn: typeof Schema_String.Type;
 };
 
-export const InvalidStateException = TooManyRequestsException;
-
-export type InvalidStateException = {
-  readonly Message?: typeof Schema_String.Type;
-};
-
 export const DeleteTelemetryPipelineInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       PipelineIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(512),
+        isMinLength(1),
+        isMaxCodePoints(512),
       ),
     }),
 );
@@ -349,6 +471,18 @@ export type GetCentralizationRuleForOrganizationInput = {
   readonly RuleIdentifier: typeof Schema_String.Type;
 };
 
+export const GetConnectorInput = DeleteConnectorInput;
+
+export type GetConnectorInput = {
+  readonly ConnectorIdentifier: typeof Schema_String.Type;
+};
+
+export const GetConnectorTelemetryManifestInput = DeleteConnectorInput;
+
+export type GetConnectorTelemetryManifestInput = {
+  readonly ConnectorIdentifier: typeof Schema_String.Type;
+};
+
 export const GetDatasetIntegrationInput = DeleteDatasetIntegrationInput;
 
 export type GetDatasetIntegrationInput = {
@@ -357,31 +491,31 @@ export type GetDatasetIntegrationInput = {
 
 export const GetDatasetIntegrationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(
+    Struct({
+      Arn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1011),
+            isMinLength(1),
+            isMaxCodePoints(1011),
             schemaPattern_2,
           ),
         ),
       ),
-      RoleArn: Schema_optionalKey(
+      RoleArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1011),
+            isMinLength(1),
+            isMaxCodePoints(1011),
             schemaPattern_2,
           ),
         ),
       ),
-      CreatedAt: Schema_optionalKey(
+      CreatedAt: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      UpdatedAt: Schema_optionalKey(
+      UpdatedAt: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
@@ -403,11 +537,11 @@ export type GetS3TableIntegrationInput = {
 };
 
 export const Unit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(Schema_String, Schema_Never),
+  Schema_Record(Schema_String, Never),
 );
 
 export type Unit = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Never.Type>
+  Record<typeof Schema_String.Type, typeof Never.Type>
 >;
 
 export const GetTelemetryPipelineInput = DeleteTelemetryPipelineInput;
@@ -430,32 +564,43 @@ export type GetTelemetryRuleForOrganizationInput = {
   readonly RuleIdentifier: typeof Schema_String.Type;
 };
 
+export const GetThirdPartyTelemetryEnrichmentInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      TelemetryEnrichmentIdentifier: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+      ),
+    }),
+  );
+
+export type GetThirdPartyTelemetryEnrichmentInput = {
+  readonly TelemetryEnrichmentIdentifier: typeof Schema_String.Type;
+};
+
 export const ListCentralizationRulesForOrganizationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      RuleNamePrefix: Schema_optionalKey(
+    Struct({
+      RuleNamePrefix: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(100),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(100)),
         ),
       ),
-      AllRegions: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      MaxResults: Schema_optionalKey(
+      AllRegions: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -466,23 +611,55 @@ export type ListCentralizationRulesForOrganizationInput = {
   readonly NextToken?: typeof Schema_String.Type;
 };
 
+export const ListConnectorsInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    MaxResults: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+    ),
+    NextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(8192),
+          schemaPattern_10,
+        ),
+      ),
+    ),
+  }),
+);
+
+export type ListConnectorsInput = {
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
 export const ListDatasetIntegrationsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      MaxResults: Schema_optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -499,10 +676,10 @@ export type ListS3TableIntegrationsInput = {
 };
 
 export const ListTagsForResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceARN: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1011),
+      isMinLength(1),
+      isMaxCodePoints(1011),
       schemaPattern_2,
     ),
   }),
@@ -520,22 +697,22 @@ export type ListTelemetryPipelinesInput = {
 };
 
 export const ListTelemetryRulesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RuleNamePrefix: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    RuleNamePrefix: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -547,49 +724,45 @@ export type ListTelemetryRulesInput = {
 
 export const ListTelemetryRulesForOrganizationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      RuleNamePrefix: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      SourceAccountIds: Schema_optionalKey(
+    Struct({
+      RuleNamePrefix: optionalKey(optionalRestJsonMember(Schema_String)),
+      SourceAccountIds: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
             Schema_String.check(
-              Schema_isMinCodePoints(12),
-              Schema_isMaxCodePoints(12),
-              schemaPattern_5,
+              isMinCodePoints(12),
+              isMaxCodePoints(12),
+              schemaPattern_11,
             ),
           ).check(
-            Schema_isMinLength(1),
-            Schema_isMaxLength(10),
-            Schema_isUnique().annotate({
-              expected: "an array with unique items",
-            }),
+            isMinLength(1),
+            isMaxLength(10),
+            isUnique().annotate({ expected: "an array with unique items" }),
           ),
         ),
       ),
-      SourceOrganizationUnitIds: Schema_optionalKey(
+      SourceOrganizationUnitIds: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Schema_String.check(schemaPattern_6)).check(
-            Schema_isMinLength(1),
-            Schema_isUnique().annotate({
-              expected: "an array with unique items",
-            }),
+          Schema_Array(Schema_String.check(schemaPattern_12)).check(
+            isMinLength(1),
+            isUnique().annotate({ expected: "an array with unique items" }),
           ),
         ),
       ),
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -601,20 +774,29 @@ export type ListTelemetryRulesForOrganizationInput = {
   readonly NextToken?: typeof Schema_String.Type;
 };
 
+export const PutConnectorTelemetryManifestResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Version: Schema_Number.check(Schema_isFinite()),
+    }),
+  );
+
+export type PutConnectorTelemetryManifestResponseContent = {
+  readonly Version: typeof Schema_Number.Type;
+};
+
 export const StartTelemetryEvaluationInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Regions: Schema_optionalKey(
+    Struct({
+      Regions: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Schema_String.check(Schema_isMinLength(1))).check(
-            Schema_isMinLength(1),
-            Schema_isUnique().annotate({
-              expected: "an array with unique items",
-            }),
+          Schema_Array(Schema_String.check(isMinLength(1))).check(
+            isMinLength(1),
+            isUnique().annotate({ expected: "an array with unique items" }),
           ),
         ),
       ),
-      AllRegions: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      AllRegions: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }),
 );
 
@@ -631,20 +813,33 @@ export type StartTelemetryEvaluationForOrganizationInput = {
   readonly AllRegions?: typeof Schema_Boolean.Type;
 };
 
+export const StartTelemetryPipelineRefreshInput = DeleteTelemetryPipelineInput;
+
+export type StartTelemetryPipelineRefreshInput = {
+  readonly PipelineIdentifier: typeof Schema_String.Type;
+};
+
+export const StopThirdPartyTelemetryEnrichmentInput =
+  GetThirdPartyTelemetryEnrichmentInput;
+
+export type StopThirdPartyTelemetryEnrichmentInput = {
+  readonly TelemetryEnrichmentIdentifier: typeof Schema_String.Type;
+};
+
 export const UntagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceARN: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1011),
+      isMinLength(1),
+      isMaxCodePoints(1011),
       schemaPattern_2,
     ),
     TagKeys: Schema_Array(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
-        schemaPattern_7,
+        isMinLength(1),
+        isMaxCodePoints(128),
+        schemaPattern_13,
       ),
-    ).check(Schema_isMinLength(1), Schema_isMaxLength(50)),
+    ).check(isMinLength(1), isMaxLength(50)),
   }),
 );
 
@@ -662,15 +857,15 @@ export type UpdateCentralizationRuleForOrganizationResponseContent = {
 
 export const UpdateDatasetIntegrationInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Arn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1011),
+        isMinLength(1),
+        isMaxCodePoints(1011),
         schemaPattern_2,
       ),
       RoleArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1011),
+        isMinLength(1),
+        isMaxCodePoints(1011),
         schemaPattern_2,
       ),
     }),
@@ -709,22 +904,20 @@ export const TagMapInput = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
     Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_7,
+      isMinCodePoints(0),
+      isMaxCodePoints(256),
+      schemaPattern_13,
     ),
   ).check(
-    Schema_isMinProperties(1).annotate({
-      expected: "a value with at least 1 entry",
-    }),
-    Schema_isMaxProperties(50).annotate({
+    isMinProperties(1).annotate({ expected: "a value with at least 1 entry" }),
+    isMaxProperties(50).annotate({
       expected: "a value with at most 50 entries",
     }),
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
-        schemaPattern_7,
+        isMinLength(1),
+        isMaxCodePoints(128),
+        schemaPattern_13,
       ),
     ).annotate({
       identifier: "TagMapInput",
@@ -739,11 +932,8 @@ export type TagMapInput = Readonly<
 
 export const TelemetryPipelineConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Body: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(24000),
-      ),
+    Struct({
+      Body: Schema_String.check(isMinLength(1), isMaxCodePoints(24000)),
     }).annotate({ identifier: "TelemetryPipelineConfiguration" }),
 );
 
@@ -781,6 +971,18 @@ export const ContextGraphStatus = /* @__PURE__ */ initializeSchema(() =>
 
 export type ContextGraphStatus = typeof Schema_String.Type;
 
+export const SetupFormat = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "SetupFormat" }),
+);
+
+export type SetupFormat = typeof Schema_String.Type;
+
+export const ConnectorProvider = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ConnectorProvider" }),
+);
+
+export type ConnectorProvider = typeof Schema_String.Type;
+
 export const IntegrationStatus = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "IntegrationStatus" }),
 );
@@ -800,17 +1002,17 @@ export const Status = /* @__PURE__ */ initializeSchema(() =>
 export type Status = typeof Schema_String.Type;
 
 export const RegionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Region: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMinLength(1))),
+  Struct({
+    Region: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMinLength(1))),
     ),
-    Status: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    FailureReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    RuleArn: Schema_optionalKey(
+    Status: optionalKey(optionalRestJsonMember(Schema_String)),
+    FailureReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    RuleArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1011),
+          isMinLength(1),
+          isMaxCodePoints(1011),
           schemaPattern_2,
         ),
       ),
@@ -825,28 +1027,50 @@ export type RegionStatus = {
   readonly RuleArn?: typeof Schema_String.Type;
 };
 
+export const ThirdPartyTelemetryEnrichmentStatus =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_String.annotate({
+      identifier: "ThirdPartyTelemetryEnrichmentStatus",
+    }),
+  );
+
+export type ThirdPartyTelemetryEnrichmentStatus = typeof Schema_String.Type;
+
+export const TagMapOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
+      identifier: "TagMapOutput",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type TagMapOutput = Readonly<
+  Record<typeof Schema_String.Type, typeof Schema_String.Type>
+>;
+
 export const DatasetIntegrationSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Arn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1011),
+      isMinLength(1),
+      isMaxCodePoints(1011),
       schemaPattern_2,
     ),
-    RoleArn: Schema_optionalKey(
+    RoleArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1011),
+          isMinLength(1),
+          isMaxCodePoints(1011),
           schemaPattern_2,
         ),
       ),
     ),
-    CreatedAt: Schema_optionalKey(
+    CreatedAt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    UpdatedAt: Schema_optionalKey(
+    UpdatedAt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -867,29 +1091,21 @@ export const ResourceType = /* @__PURE__ */ initializeSchema(() =>
 
 export type ResourceType = typeof Schema_String.Type;
 
-export const TagMapOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
-      identifier: "TagMapOutput",
-      expected: "an object with property names matching the schema",
-    }),
-  ),
+export const ThirdPartyTelemetrySource = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ThirdPartyTelemetrySource" }),
 );
 
-export type TagMapOutput = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_String.Type>
->;
+export type ThirdPartyTelemetrySource = typeof Schema_String.Type;
 
-export const SignalType: Schema_Codec<SignalType> =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_String.annotate({ identifier: "SignalType" }),
-  );
+export const SignalType: Codec<SignalType> = /* @__PURE__ */ initializeSchema(
+  () => Schema_String.annotate({ identifier: "SignalType" }),
+);
 
 export type SignalType = typeof Schema_String.Type;
 
 export const FieldMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "FieldMap",
       expected: "an object with property names matching the schema",
     }),
@@ -899,6 +1115,27 @@ export const FieldMap = /* @__PURE__ */ initializeSchema(() =>
 export type FieldMap = Readonly<
   Record<typeof Schema_String.Type, typeof Schema_String.Type>
 >;
+
+export const AzureConnectorConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      TenantIdentifier: Schema_String.check(
+        isMinCodePoints(36),
+        isMaxCodePoints(36),
+        schemaPattern_14,
+      ),
+      ClientIdentifier: Schema_String.check(
+        isMinCodePoints(36),
+        isMaxCodePoints(36),
+        schemaPattern_14,
+      ),
+    }).annotate({ identifier: "AzureConnectorConfiguration" }),
+);
+
+export type AzureConnectorConfiguration = {
+  readonly TenantIdentifier: typeof Schema_String.Type;
+  readonly ClientIdentifier: typeof Schema_String.Type;
+};
 
 export const SSEAlgorithm = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "SSEAlgorithm" }),
@@ -926,13 +1163,72 @@ export type TelemetryPipelineStatus = typeof Schema_String.Type;
 
 export const TelemetryPipelineStatusReason = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      Description: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "TelemetryPipelineStatusReason" }),
 );
 
 export type TelemetryPipelineStatusReason = {
   readonly Description?: typeof Schema_String.Type;
+};
+
+export const SourceProgress = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Active: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
+      ),
+    ),
+    Total: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "SourceProgress" }),
+);
+
+export type SourceProgress = {
+  readonly Active?: typeof Schema_Number.Type;
+  readonly Total?: typeof Schema_Number.Type;
+};
+
+export const AzureTelemetrySourceConfigurationOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      AwsConfigConnectorArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_16,
+          ),
+        ),
+      ),
+      ServiceLinkedRecorderArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_17,
+          ),
+        ),
+      ),
+    }).annotate({ identifier: "AzureTelemetrySourceConfigurationOutput" }),
+  );
+
+export type AzureTelemetrySourceConfigurationOutput = {
+  readonly AwsConfigConnectorArn?: typeof Schema_String.Type;
+  readonly ServiceLinkedRecorderArn?: typeof Schema_String.Type;
 };
 
 export const TelemetryState = /* @__PURE__ */ initializeSchema(() =>
@@ -941,6 +1237,21 @@ export const TelemetryState = /* @__PURE__ */ initializeSchema(() =>
 
 export type TelemetryState = typeof Schema_String.Type;
 
+export const AzureTelemetrySourceConfigurationInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      AwsConfigConnectorArn: Schema_String.check(
+        isMinCodePoints(20),
+        isMaxCodePoints(2048),
+        schemaPattern_16,
+      ),
+    }).annotate({ identifier: "AzureTelemetrySourceConfigurationInput" }),
+  );
+
+export type AzureTelemetrySourceConfigurationInput = {
+  readonly AwsConfigConnectorArn: typeof Schema_String.Type;
+};
+
 export const RecordFormat = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "RecordFormat" }),
 );
@@ -948,8 +1259,8 @@ export const RecordFormat = /* @__PURE__ */ initializeSchema(() =>
 export type RecordFormat = typeof Schema_String.Type;
 
 export const PipelineOutputError = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "PipelineOutputError" }),
 );
 
@@ -958,13 +1269,10 @@ export type PipelineOutputError = {
 };
 
 export const SourceMetricsConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MetricsSelectionCriteria: Schema_optionalKey(
+  Struct({
+    MetricsSelectionCriteria: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2000),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(2000)),
       ),
     ),
   }).annotate({ identifier: "SourceMetricsConfiguration" }),
@@ -974,16 +1282,31 @@ export type SourceMetricsConfiguration = {
   readonly MetricsSelectionCriteria?: typeof Schema_String.Type;
 };
 
+export const SourceProfilesConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ProfilesSelectionCriteria: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2000)),
+        ),
+      ),
+    }).annotate({ identifier: "SourceProfilesConfiguration" }),
+);
+
+export type SourceProfilesConfiguration = {
+  readonly ProfilesSelectionCriteria?: typeof Schema_String.Type;
+};
+
 export const SourceContextGraphConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "SourceContextGraphConfiguration" }),
 );
 
 export type SourceContextGraphConfiguration = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Json.Type>
+  Record<typeof Schema_String.Type, typeof Json.Type>
 >;
 
 export const DestinationType = /* @__PURE__ */ initializeSchema(() =>
@@ -992,25 +1315,9 @@ export const DestinationType = /* @__PURE__ */ initializeSchema(() =>
 
 export type DestinationType = typeof Schema_String.Type;
 
-export const VPCFlowLogParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LogFormat: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    TrafficType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    MaxAggregationInterval: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-  }).annotate({ identifier: "VPCFlowLogParameters" }),
-);
-
-export type VPCFlowLogParameters = {
-  readonly LogFormat?: typeof Schema_String.Type;
-  readonly TrafficType?: typeof Schema_String.Type;
-  readonly MaxAggregationInterval?: typeof Schema_Number.Type;
-};
-
 export const Source = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Type: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    Type: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Source" }),
 );
 
@@ -1019,9 +1326,9 @@ export type Source = {
 };
 
 export const DataSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Type: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    Name: optionalKey(optionalRestJsonMember(Schema_String)),
+    Type: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "DataSource" }),
 );
 
@@ -1030,20 +1337,149 @@ export type DataSource = {
   readonly Type?: typeof Schema_String.Type;
 };
 
+export const AzureManagementGroupsQuery = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ParentManagementGroupId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(90),
+          schemaPattern_20,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "AzureManagementGroupsQuery" }),
+);
+
+export type AzureManagementGroupsQuery = {
+  readonly ParentManagementGroupId?: typeof Schema_String.Type;
+};
+
+export const AzureSubscriptionsQuery = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ManagementGroupId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(90),
+          schemaPattern_20,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "AzureSubscriptionsQuery" }),
+);
+
+export type AzureSubscriptionsQuery = {
+  readonly ManagementGroupId?: typeof Schema_String.Type;
+};
+
+export const AzureManagementGroupSummary = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Id: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(90),
+        schemaPattern_20,
+      ),
+      Name: optionalKey(optionalRestJsonMember(Schema_String)),
+      DisplayName: optionalKey(optionalRestJsonMember(Schema_String)),
+    }).annotate({ identifier: "AzureManagementGroupSummary" }),
+);
+
+export type AzureManagementGroupSummary = {
+  readonly Id: typeof Schema_String.Type;
+  readonly Name?: typeof Schema_String.Type;
+  readonly DisplayName?: typeof Schema_String.Type;
+};
+
+export const AzureSubscriptionSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    SubscriptionId: Schema_String.check(
+      isMinCodePoints(36),
+      isMaxCodePoints(36),
+      schemaPattern_14,
+    ),
+    DisplayName: optionalKey(optionalRestJsonMember(Schema_String)),
+    State: optionalKey(optionalRestJsonMember(Schema_String)),
+    ManagementGroupId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(90),
+          schemaPattern_20,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "AzureSubscriptionSummary" }),
+);
+
+export type AzureSubscriptionSummary = {
+  readonly SubscriptionId: typeof Schema_String.Type;
+  readonly DisplayName?: typeof Schema_String.Type;
+  readonly State?: typeof Schema_String.Type;
+  readonly ManagementGroupId?: typeof Schema_String.Type;
+};
+
+export const AzureEventHubSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceId: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+    EventHubName: Schema_String,
+    NamespaceName: Schema_String.check(
+      isMinCodePoints(6),
+      isMaxCodePoints(50),
+      schemaPattern_21,
+    ),
+    FullyQualifiedNamespace: Schema_String,
+    Region: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_19,
+        ),
+      ),
+    ),
+    SubscriptionId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(36),
+          isMaxCodePoints(36),
+          schemaPattern_14,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "AzureEventHubSummary" }),
+);
+
+export type AzureEventHubSummary = {
+  readonly ResourceId: typeof Schema_String.Type;
+  readonly EventHubName: typeof Schema_String.Type;
+  readonly NamespaceName: typeof Schema_String.Type;
+  readonly FullyQualifiedNamespace: typeof Schema_String.Type;
+  readonly Region?: typeof Schema_String.Type;
+  readonly SubscriptionId?: typeof Schema_String.Type;
+};
+
 export const EncryptedLogGroupStrategy = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "EncryptedLogGroupStrategy" }),
 );
 
 export type EncryptedLogGroupStrategy = typeof Schema_String.Type;
 
+export const CentralizeWithDataProtection = /* @__PURE__ */ initializeSchema(
+  () => Schema_String.annotate({ identifier: "CentralizeWithDataProtection" }),
+);
+
+export type CentralizeWithDataProtection = typeof Schema_String.Type;
+
 export const LogsBackupConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Region: Schema_String.check(Schema_isMinLength(1)),
-    KmsKeyArn: Schema_optionalKey(
+  Struct({
+    Region: Schema_String.check(isMinLength(1)),
+    KmsKeyArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1011),
+          isMinLength(1),
+          isMaxCodePoints(1011),
           schemaPattern_2,
         ),
       ),
@@ -1057,11 +1493,11 @@ export type LogsBackupConfiguration = {
 };
 
 export const LogGroupNameConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     LogGroupNamePattern: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(512),
-      schemaPattern_9,
+      isMinLength(1),
+      isMaxCodePoints(512),
+      schemaPattern_22,
     ),
   }).annotate({ identifier: "LogGroupNameConfiguration" }),
 );
@@ -1077,12 +1513,23 @@ export const DeletionProtection = /* @__PURE__ */ initializeSchema(() =>
 export type DeletionProtection = typeof Schema_String.Type;
 
 export const MetricsBackupConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Region: Schema_String.check(Schema_isMinLength(1)),
+  Struct({
+    Region: Schema_String.check(isMinLength(1)),
   }).annotate({ identifier: "MetricsBackupConfiguration" }),
 );
 
 export type MetricsBackupConfiguration = {
+  readonly Region: typeof Schema_String.Type;
+};
+
+export const ProfilesBackupConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Region: Schema_String.check(isMinLength(1)),
+    }).annotate({ identifier: "ProfilesBackupConfiguration" }),
+);
+
+export type ProfilesBackupConfiguration = {
   readonly Region: typeof Schema_String.Type;
 };
 
@@ -1109,6 +1556,88 @@ export const MskEnhancedMonitoringLevel = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type MskEnhancedMonitoringLevel = typeof Schema_String.Type;
+
+export const AzureTelemetryType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "AzureTelemetryType" }),
+);
+
+export type AzureTelemetryType = typeof Schema_String.Type;
+
+export const AzureQueryScope = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ManagementGroupId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(90),
+          schemaPattern_20,
+        ),
+      ),
+    ),
+    SubscriptionIds: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(
+          Schema_String.check(
+            isMinCodePoints(36),
+            isMaxCodePoints(36),
+            schemaPattern_14,
+          ),
+        ).check(isMinLength(1), isMaxLength(1000)),
+      ),
+    ),
+  }).annotate({ identifier: "AzureQueryScope" }),
+);
+
+export type AzureQueryScope = {
+  readonly ManagementGroupId?: typeof Schema_String.Type;
+  readonly SubscriptionIds?: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const TagFilter = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Key: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(512),
+      schemaPattern_24,
+    ),
+    Values: Schema_Array(
+      Schema_String.check(
+        isMinCodePoints(0),
+        isMaxCodePoints(256),
+        schemaPattern_25,
+      ),
+    ).check(isMinLength(1), isMaxLength(50)),
+  }).annotate({ identifier: "TagFilter" }),
+);
+
+export type TagFilter = {
+  readonly Key: typeof Schema_String.Type;
+  readonly Values: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const AzureResourceTags = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(
+    Schema_String,
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+  ).check(
+    isMinProperties(0).annotate({
+      expected: "a value with at least 0 entries",
+    }),
+    isMaxProperties(50).annotate({
+      expected: "a value with at most 50 entries",
+    }),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
+    ).annotate({
+      identifier: "AzureResourceTags",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type AzureResourceTags = Readonly<
+  Record<typeof Schema_String.Type, typeof Schema_String.Type>
+>;
 
 export const EncryptionStrategy = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "EncryptionStrategy" }),
@@ -1137,25 +1666,26 @@ export const TagConflictResolutionStrategy = /* @__PURE__ */ initializeSchema(
 
 export type TagConflictResolutionStrategy = typeof Schema_String.Type;
 
+export const VPCFlowLogTagFieldResourceType = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.annotate({ identifier: "VPCFlowLogTagFieldResourceType" }),
+);
+
+export type VPCFlowLogTagFieldResourceType = typeof Schema_String.Type;
+
 export const AdvancedFieldSelector = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Field: Schema_String,
-    Equals: Schema_optionalKey(
+    Equals: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    StartsWith: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    StartsWith: Schema_optionalKey(
+    EndsWith: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    NotEquals: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    NotStartsWith: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    EndsWith: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    NotEquals: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    NotStartsWith: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    NotEndsWith: Schema_optionalKey(
+    NotEndsWith: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "AdvancedFieldSelector" }),
@@ -1172,10 +1702,10 @@ export type AdvancedFieldSelector = {
 };
 
 export const SingleHeader = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(64)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
       ),
     ),
   }).annotate({ identifier: "SingleHeader" }),
@@ -1191,20 +1721,100 @@ export const FilterBehavior = /* @__PURE__ */ initializeSchema(() =>
 
 export type FilterBehavior = typeof Schema_String.Type;
 
+export const AzureResourceIdScope = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Region: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_19,
+    ),
+    ResourceIds: Schema_Array(
+      Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(1024),
+        schemaPattern_26,
+      ),
+    ).check(isMinLength(1), isMaxLength(1000)),
+  }).annotate({ identifier: "AzureResourceIdScope" }),
+);
+
+export type AzureResourceIdScope = {
+  readonly Region: typeof Schema_String.Type;
+  readonly ResourceIds: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const AzureEventHubTier = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "AzureEventHubTier" }),
+);
+
+export type AzureEventHubTier = typeof Schema_String.Type;
+
+export const AzureAwsManagedFlowLogs = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    RetentionDays: Schema_Number.check(
+      Schema_isFinite(),
+      isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+      isLessThanOrEqualTo(365).annotate({
+        expected: "a value less than or equal to 365",
+      }),
+    ),
+  }).annotate({ identifier: "AzureAwsManagedFlowLogs" }),
+);
+
+export type AzureAwsManagedFlowLogs = {
+  readonly RetentionDays: typeof Schema_Number.Type;
+};
+
 export const FilterRequirement = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "FilterRequirement" }),
 );
 
 export type FilterRequirement = typeof Schema_String.Type;
 
+export const AllSubscriptions = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(
+    Schema_String,
+    Json.annotate({ expected: "JSON value" }),
+  ).annotate({ identifier: "AllSubscriptions" }),
+);
+
+export type AllSubscriptions = Readonly<
+  Record<typeof Schema_String.Type, typeof Json.Type>
+>;
+
+export const AzureFlowLogStorageAccountScope = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Region: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_19,
+      ),
+      StorageAccountIds: Schema_Array(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(1024),
+          schemaPattern_27,
+        ),
+      ).check(isMinLength(1), isMaxLength(100)),
+    }).annotate({ identifier: "AzureFlowLogStorageAccountScope" }),
+);
+
+export type AzureFlowLogStorageAccountScope = {
+  readonly Region: typeof Schema_String.Type;
+  readonly StorageAccountIds: ReadonlyArray<typeof Schema_String.Type>;
+};
+
 export const LabelNameCondition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LabelName: Schema_optionalKey(
+  Struct({
+    LabelName: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
-          schemaPattern_11,
+          isMinLength(1),
+          isMaxCodePoints(1024),
+          schemaPattern_28,
         ),
       ),
     ),
@@ -1223,13 +1833,13 @@ export type Action = typeof Schema_String.Type;
 
 export const CreateDatasetIntegrationInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       RoleArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1011),
+        isMinLength(1),
+        isMaxCodePoints(1011),
         schemaPattern_2,
       ),
-      Tags: Schema_optionalKey(optionalRestJsonMember(TagMapInput)),
+      Tags: optionalKey(optionalRestJsonMember(TagMapInput)),
     }),
 );
 
@@ -1239,10 +1849,10 @@ export type CreateDatasetIntegrationInput = {
 };
 
 export const TagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceARN: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1011),
+      isMinLength(1),
+      isMaxCodePoints(1011),
       schemaPattern_2,
     ),
     Tags: TagMapInput,
@@ -1256,14 +1866,14 @@ export type TagResourceInput = {
 
 export const CreateTelemetryPipelineInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Name: Schema_String.check(
-        Schema_isMinCodePoints(3),
-        Schema_isMaxCodePoints(28),
-        schemaPattern_3,
+        isMinCodePoints(3),
+        isMaxCodePoints(28),
+        schemaPattern_5,
       ),
       Configuration: TelemetryPipelineConfiguration,
-      Tags: Schema_optionalKey(optionalRestJsonMember(TagMapInput)),
+      Tags: optionalKey(optionalRestJsonMember(TagMapInput)),
     }),
 );
 
@@ -1275,10 +1885,10 @@ export type CreateTelemetryPipelineInput = {
 
 export const UpdateTelemetryPipelineInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       PipelineIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(512),
+        isMinLength(1),
+        isMaxCodePoints(512),
       ),
       Configuration: TelemetryPipelineConfiguration,
     }),
@@ -1291,7 +1901,7 @@ export type UpdateTelemetryPipelineInput = {
 
 export const ValidateTelemetryPipelineConfigurationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Configuration: TelemetryPipelineConfiguration,
     }),
   );
@@ -1301,53 +1911,49 @@ export type ValidateTelemetryPipelineConfigurationInput = {
 };
 
 export const CentralizationRuleSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RuleName: Schema_optionalKey(
+  Struct({
+    RuleName: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(100),
+          isMinLength(1),
+          isMaxCodePoints(100),
           schemaPattern,
         ),
       ),
     ),
-    RuleArn: Schema_optionalKey(
+    RuleArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1011),
+          isMinLength(1),
+          isMaxCodePoints(1011),
           schemaPattern_2,
         ),
       ),
     ),
-    CreatorAccountId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    CreatedTimeStamp: Schema_optionalKey(
+    CreatorAccountId: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreatedTimeStamp: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    CreatedRegion: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMinLength(1))),
+    CreatedRegion: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMinLength(1))),
     ),
-    LastUpdateTimeStamp: Schema_optionalKey(
+    LastUpdateTimeStamp: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    RuleHealth: Schema_optionalKey(optionalRestJsonMember(RuleHealth)),
-    FailureReason: Schema_optionalKey(
+    RuleHealth: optionalKey(optionalRestJsonMember(RuleHealth)),
+    FailureReason: optionalKey(
       optionalRestJsonMember(CentralizationFailureReason),
     ),
-    TagPropagationStatus: Schema_optionalKey(
+    TagPropagationStatus: optionalKey(
       optionalRestJsonMember(TagPropagationStatus),
     ),
-    TagPropagationFailureReason: Schema_optionalKey(
+    TagPropagationFailureReason: optionalKey(
       optionalRestJsonMember(TagPropagationFailureReason),
     ),
-    ContextGraphStatus: Schema_optionalKey(
-      optionalRestJsonMember(ContextGraphStatus),
-    ),
-    DestinationAccountId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    DestinationRegion: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMinLength(1))),
+    ContextGraphStatus: optionalKey(optionalRestJsonMember(ContextGraphStatus)),
+    DestinationAccountId: optionalKey(optionalRestJsonMember(Schema_String)),
+    DestinationRegion: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMinLength(1))),
     ),
   }).annotate({ identifier: "CentralizationRuleSummary" }),
 );
@@ -1368,18 +1974,85 @@ export type CentralizationRuleSummary = {
   readonly DestinationRegion?: typeof Schema_String.Type;
 };
 
-export const IntegrationSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Arn: Schema_optionalKey(
+export const GetConnectorTelemetrySetupInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ConnectorIdentifier: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(1011),
+        schemaPattern_6,
+      ),
+      Format: optionalKey(optionalRestJsonMember(SetupFormat)),
+    }),
+);
+
+export type GetConnectorTelemetrySetupInput = {
+  readonly ConnectorIdentifier: typeof Schema_String.Type;
+  readonly Format?: SetupFormat;
+};
+
+export const SetupArtifact = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    FileName: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+    Content: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(262144)),
+    Format: SetupFormat,
+    ContentType: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(127)),
+      ),
+    ),
+  }).annotate({ identifier: "SetupArtifact" }),
+);
+
+export type SetupArtifact = {
+  readonly FileName: typeof Schema_String.Type;
+  readonly Content: typeof Schema_String.Type;
+  readonly Format: SetupFormat;
+  readonly ContentType?: typeof Schema_String.Type;
+};
+
+export const ConnectorSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Arn: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1011),
+      schemaPattern_2,
+    ),
+    Provider: ConnectorProvider,
+    Name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1011),
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern_3,
+        ),
+      ),
+    ),
+    CreatedTimeStamp: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+  }).annotate({ identifier: "ConnectorSummary" }),
+);
+
+export type ConnectorSummary = {
+  readonly Arn: typeof Schema_String.Type;
+  readonly Provider: ConnectorProvider;
+  readonly Name?: typeof Schema_String.Type;
+  readonly CreatedTimeStamp?: typeof Schema_Number.Type;
+};
+
+export const IntegrationSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Arn: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(1011),
           schemaPattern_2,
         ),
       ),
     ),
-    Status: Schema_optionalKey(optionalRestJsonMember(IntegrationStatus)),
+    Status: optionalKey(optionalRestJsonMember(IntegrationStatus)),
   }).annotate({ identifier: "IntegrationSummary" }),
 );
 
@@ -1390,16 +2063,14 @@ export type IntegrationSummary = {
 
 export const GetTelemetryEnrichmentStatusResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Status: Schema_optionalKey(
-        optionalRestJsonMember(TelemetryEnrichmentStatus),
-      ),
-      AwsResourceExplorerManagedViewArn: Schema_optionalKey(
+    Struct({
+      Status: optionalKey(optionalRestJsonMember(TelemetryEnrichmentStatus)),
+      AwsResourceExplorerManagedViewArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(2048),
-            schemaPattern_4,
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_7,
           ),
         ),
       ),
@@ -1421,10 +2092,8 @@ export type StartTelemetryEnrichmentResponseContent = {
 
 export const StopTelemetryEnrichmentResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Status: Schema_optionalKey(
-        optionalRestJsonMember(TelemetryEnrichmentStatus),
-      ),
+    Struct({
+      Status: optionalKey(optionalRestJsonMember(TelemetryEnrichmentStatus)),
     }),
   );
 
@@ -1434,13 +2103,13 @@ export type StopTelemetryEnrichmentResponseContent = {
 
 export const GetTelemetryEvaluationStatusResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Status: Schema_optionalKey(optionalRestJsonMember(Status)),
-      FailureReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      HomeRegion: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(Schema_isMinLength(1))),
+    Struct({
+      Status: optionalKey(optionalRestJsonMember(Status)),
+      FailureReason: optionalKey(optionalRestJsonMember(Schema_String)),
+      HomeRegion: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMinLength(1))),
       ),
-      RegionStatuses: Schema_optionalKey(
+      RegionStatuses: optionalKey(
         optionalRestJsonMember(Schema_Array(RegionStatus)),
       ),
     }),
@@ -1463,22 +2132,9 @@ export type GetTelemetryEvaluationStatusForOrganizationResponseContent = {
   readonly RegionStatuses?: ReadonlyArray<RegionStatus>;
 };
 
-export const ListDatasetIntegrationsResponseContent =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DatasetIntegrationSummaries: Schema_Array(DatasetIntegrationSummary),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    }),
-  );
-
-export type ListDatasetIntegrationsResponseContent = {
-  readonly DatasetIntegrationSummaries: ReadonlyArray<DatasetIntegrationSummary>;
-  readonly NextToken?: typeof Schema_String.Type;
-};
-
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Tags: TagMapOutput,
     }),
   );
@@ -1487,11 +2143,105 @@ export type ListTagsForResourceResponseContent = {
   readonly Tags: TagMapOutput;
 };
 
+export const ListDatasetIntegrationsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      DatasetIntegrationSummaries: Schema_Array(DatasetIntegrationSummary),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type ListDatasetIntegrationsResponseContent = {
+  readonly DatasetIntegrationSummaries: ReadonlyArray<DatasetIntegrationSummary>;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const ListThirdPartyTelemetryEnrichmentsInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Status: optionalKey(
+        optionalRestJsonMember(ThirdPartyTelemetryEnrichmentStatus),
+      ),
+      TelemetrySource: optionalKey(
+        optionalRestJsonMember(ThirdPartyTelemetrySource),
+      ),
+      MaxResults: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(100).annotate({
+              expected: "a value less than or equal to 100",
+            }),
+          ),
+        ),
+      ),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type ListThirdPartyTelemetryEnrichmentsInput = {
+  readonly Status?: ThirdPartyTelemetryEnrichmentStatus;
+  readonly TelemetrySource?: ThirdPartyTelemetrySource;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const StopThirdPartyTelemetryEnrichmentResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Name: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_9,
+      ),
+      TelemetrySource: ThirdPartyTelemetrySource,
+      Status: ThirdPartyTelemetryEnrichmentStatus,
+      StatusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type StopThirdPartyTelemetryEnrichmentResponseContent = {
+  readonly Name: typeof Schema_String.Type;
+  readonly TelemetrySource: ThirdPartyTelemetrySource;
+  readonly Status: ThirdPartyTelemetryEnrichmentStatus;
+  readonly StatusReason?: typeof Schema_String.Type;
+};
+
+export const ThirdPartyTelemetryEnrichmentSummary =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Name: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_9,
+          ),
+        ),
+      ),
+      TelemetrySource: optionalKey(
+        optionalRestJsonMember(ThirdPartyTelemetrySource),
+      ),
+      Status: optionalKey(
+        optionalRestJsonMember(ThirdPartyTelemetryEnrichmentStatus),
+      ),
+    }).annotate({ identifier: "ThirdPartyTelemetryEnrichmentSummary" }),
+  );
+
+export type ThirdPartyTelemetryEnrichmentSummary = {
+  readonly Name?: typeof Schema_String.Type;
+  readonly TelemetrySource?: ThirdPartyTelemetrySource;
+  readonly Status?: ThirdPartyTelemetryEnrichmentStatus;
+};
+
 export const ValidationError = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Reason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    FieldMap: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
+  Struct({
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
+    Reason: optionalKey(optionalRestJsonMember(Schema_String)),
+    FieldMap: optionalKey(optionalRestJsonMember(FieldMap)),
   }).annotate({ identifier: "ValidationError" }),
 );
 
@@ -1501,14 +2251,31 @@ export type ValidationError = {
   readonly FieldMap?: FieldMap;
 };
 
+export const ConnectorConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        Azure: AzureConnectorConfiguration,
+      }).annotate({ title: "Azure" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "ConnectorConfiguration" }),
+);
+
+export type ConnectorConfiguration = {
+  readonly Azure: AzureConnectorConfiguration;
+};
+
 export const Encryption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SseAlgorithm: SSEAlgorithm,
-    KmsKeyArn: Schema_optionalKey(
+    KmsKeyArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1011),
+          isMinLength(1),
+          isMaxCodePoints(1011),
           schemaPattern_2,
         ),
       ),
@@ -1522,34 +2289,34 @@ export type Encryption = {
 };
 
 export const TelemetryRuleSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RuleName: Schema_optionalKey(
+  Struct({
+    RuleName: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(100),
+          isMinLength(1),
+          isMaxCodePoints(100),
           schemaPattern,
         ),
       ),
     ),
-    RuleArn: Schema_optionalKey(
+    RuleArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1011),
+          isMinLength(1),
+          isMaxCodePoints(1011),
           schemaPattern_2,
         ),
       ),
     ),
-    CreatedTimeStamp: Schema_optionalKey(
+    CreatedTimeStamp: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    LastUpdateTimeStamp: Schema_optionalKey(
+    LastUpdateTimeStamp: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    ResourceType: Schema_optionalKey(optionalRestJsonMember(ResourceType)),
-    TelemetryType: Schema_optionalKey(optionalRestJsonMember(TelemetryType)),
-    TelemetrySourceTypes: Schema_optionalKey(
+    ResourceType: optionalKey(optionalRestJsonMember(ResourceType)),
+    TelemetryType: optionalKey(optionalRestJsonMember(TelemetryType)),
+    TelemetrySourceTypes: optionalKey(
       optionalRestJsonMember(Schema_Array(TelemetrySourceType)),
     ),
   }).annotate({ identifier: "TelemetryRuleSummary" }),
@@ -1565,58 +2332,28 @@ export type TelemetryRuleSummary = {
   readonly TelemetrySourceTypes?: ReadonlyArray<TelemetrySourceType>;
 };
 
-export const TelemetryPipeline = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CreatedTimeStamp: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    LastUpdateTimeStamp: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    Arn: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1011),
-          schemaPattern_2,
-        ),
-      ),
-    ),
-    Name: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(3),
-          Schema_isMaxCodePoints(28),
-          schemaPattern_3,
-        ),
-      ),
-    ),
-    Configuration: Schema_optionalKey(
-      optionalRestJsonMember(TelemetryPipelineConfiguration),
-    ),
-    Status: Schema_optionalKey(optionalRestJsonMember(TelemetryPipelineStatus)),
-    StatusReason: Schema_optionalKey(
-      optionalRestJsonMember(TelemetryPipelineStatusReason),
-    ),
-    Tags: Schema_optionalKey(optionalRestJsonMember(TagMapOutput)),
-  }).annotate({ identifier: "TelemetryPipeline" }),
-);
+export const TelemetrySourceConfigurationOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union(
+      [
+        Struct({
+          Azure: AzureTelemetrySourceConfigurationOutput,
+        }).annotate({ title: "Azure" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "TelemetrySourceConfigurationOutput" }),
+  );
 
-export type TelemetryPipeline = {
-  readonly CreatedTimeStamp?: typeof Schema_Number.Type;
-  readonly LastUpdateTimeStamp?: typeof Schema_Number.Type;
-  readonly Arn?: typeof Schema_String.Type;
-  readonly Name?: typeof Schema_String.Type;
-  readonly Configuration?: TelemetryPipelineConfiguration;
-  readonly Status?: TelemetryPipelineStatus;
-  readonly StatusReason?: TelemetryPipelineStatusReason;
-  readonly Tags?: TagMapOutput;
+export type TelemetrySourceConfigurationOutput = {
+  readonly Azure: AzureTelemetrySourceConfigurationOutput;
 };
 
 export const TelemetryConfigurationState = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_Record(Schema_String, TelemetryState).check(
-      Schema_isPropertyNames(Schema_String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "TelemetryConfigurationState",
         expected: "an object with property names matching the schema",
       }),
@@ -1627,10 +2364,28 @@ export type TelemetryConfigurationState = Readonly<
   Record<typeof Schema_String.Type, TelemetryState>
 >;
 
+export const TelemetrySourceConfigurationInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union(
+      [
+        Struct({
+          Azure: AzureTelemetrySourceConfigurationInput,
+        }).annotate({ title: "Azure" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "TelemetrySourceConfigurationInput" }),
+  );
+
+export type TelemetrySourceConfigurationInput = {
+  readonly Azure: AzureTelemetrySourceConfigurationInput;
+};
+
 export const Record1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Data: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Type: Schema_optionalKey(optionalRestJsonMember(RecordFormat)),
+  Struct({
+    Data: optionalKey(optionalRestJsonMember(Schema_String)),
+    Type: optionalKey(optionalRestJsonMember(RecordFormat)),
   }).annotate({ identifier: "Record" }),
 );
 
@@ -1640,20 +2395,16 @@ export type Record1 = {
 };
 
 export const ConfigurationSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Sources: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Source))),
-    DataSources: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(DataSource)),
-    ),
-    Processors: Schema_optionalKey(
+  Struct({
+    Sources: optionalKey(optionalRestJsonMember(Schema_Array(Source))),
+    DataSources: optionalKey(optionalRestJsonMember(Schema_Array(DataSource))),
+    Processors: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    ProcessorCount: Schema_optionalKey(
+    ProcessorCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Sinks: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
+    Sinks: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }).annotate({ identifier: "ConfigurationSummary" }),
 );
 
@@ -1666,24 +2417,24 @@ export type ConfigurationSummary = {
 };
 
 export const SourceLogsConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LogGroupSelectionCriteria: Schema_optionalKey(
+  Struct({
+    LogGroupSelectionCriteria: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ default: "*" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2000),
+          isMinLength(1),
+          isMaxCodePoints(2000),
         ),
       ),
     ),
-    DataSourceSelectionCriteria: Schema_optionalKey(
+    DataSourceSelectionCriteria: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2000),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(2000)),
       ),
     ),
     EncryptedLogGroupStrategy: EncryptedLogGroupStrategy,
+    CentralizeWithDataProtection: optionalKey(
+      optionalRestJsonMember(CentralizeWithDataProtection),
+    ),
   }).annotate({ identifier: "SourceLogsConfiguration" }),
 );
 
@@ -1691,12 +2442,13 @@ export type SourceLogsConfiguration = {
   readonly LogGroupSelectionCriteria?: typeof Schema_String.Type;
   readonly DataSourceSelectionCriteria?: typeof Schema_String.Type;
   readonly EncryptedLogGroupStrategy: EncryptedLogGroupStrategy;
+  readonly CentralizeWithDataProtection?: CentralizeWithDataProtection;
 };
 
 export const DestinationMetricsConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      BackupConfiguration: Schema_optionalKey(
+    Struct({
+      BackupConfiguration: optionalKey(
         optionalRestJsonMember(MetricsBackupConfiguration),
       ),
     }).annotate({ identifier: "DestinationMetricsConfiguration" }),
@@ -1706,11 +2458,24 @@ export type DestinationMetricsConfiguration = {
   readonly BackupConfiguration?: MetricsBackupConfiguration;
 };
 
+export const DestinationProfilesConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      BackupConfiguration: optionalKey(
+        optionalRestJsonMember(ProfilesBackupConfiguration),
+      ),
+    }).annotate({ identifier: "DestinationProfilesConfiguration" }),
+  );
+
+export type DestinationProfilesConfiguration = {
+  readonly BackupConfiguration?: ProfilesBackupConfiguration;
+};
+
 export const ELBLoadBalancerLoggingParameters =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      OutputFormat: Schema_optionalKey(optionalRestJsonMember(OutputFormat)),
-      FieldDelimiter: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      OutputFormat: optionalKey(optionalRestJsonMember(OutputFormat)),
+      FieldDelimiter: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "ELBLoadBalancerLoggingParameters" }),
   );
 
@@ -1720,8 +2485,8 @@ export type ELBLoadBalancerLoggingParameters = {
 };
 
 export const LogDeliveryParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LogTypes: Schema_optionalKey(optionalRestJsonMember(Schema_Array(LogType))),
+  Struct({
+    LogTypes: optionalKey(optionalRestJsonMember(Schema_Array(LogType))),
   }).annotate({ identifier: "LogDeliveryParameters" }),
 );
 
@@ -1730,8 +2495,8 @@ export type LogDeliveryParameters = {
 };
 
 export const MskMonitoringParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EnhancedMonitoring: Schema_optionalKey(
+  Struct({
+    EnhancedMonitoring: optionalKey(
       optionalRestJsonMember(MskEnhancedMonitoringLevel),
     ),
   }).annotate({ identifier: "MskMonitoringParameters" }),
@@ -1741,25 +2506,152 @@ export type MskMonitoringParameters = {
   readonly EnhancedMonitoring?: MskEnhancedMonitoringLevel;
 };
 
-export const LogsEncryptionConfiguration = /* @__PURE__ */ initializeSchema(
+export const AzureResourceTypesQuery = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Scope: optionalKey(optionalRestJsonMember(AzureQueryScope)),
+  }).annotate({ identifier: "AzureResourceTypesQuery" }),
+);
+
+export type AzureResourceTypesQuery = {
+  readonly Scope?: AzureQueryScope;
+};
+
+export const AzureRegionsQuery = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Scope: optionalKey(optionalRestJsonMember(AzureQueryScope)),
+  }).annotate({ identifier: "AzureRegionsQuery" }),
+);
+
+export type AzureRegionsQuery = {
+  readonly Scope?: AzureQueryScope;
+};
+
+export const AzureEventHubsQuery = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Scope: optionalKey(optionalRestJsonMember(AzureQueryScope)),
+    NamespaceName: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(6),
+          isMaxCodePoints(50),
+          schemaPattern_21,
+        ),
+      ),
+    ),
+    Region: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_19,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "AzureEventHubsQuery" }),
+);
+
+export type AzureEventHubsQuery = {
+  readonly Scope?: AzureQueryScope;
+  readonly NamespaceName?: typeof Schema_String.Type;
+  readonly Region?: typeof Schema_String.Type;
+};
+
+export const AzureResourceIdsQuery = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Scope: optionalKey(optionalRestJsonMember(AzureQueryScope)),
+    ResourceType: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern_18,
+        ),
+      ),
+    ),
+    Region: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_19,
+        ),
+      ),
+    ),
+    TagFilters: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(TagFilter).check(isMinLength(1), isMaxLength(50)),
+      ),
+    ),
+  }).annotate({ identifier: "AzureResourceIdsQuery" }),
+);
+
+export type AzureResourceIdsQuery = {
+  readonly Scope?: AzureQueryScope;
+  readonly ResourceType?: typeof Schema_String.Type;
+  readonly Region?: typeof Schema_String.Type;
+  readonly TagFilters?: ReadonlyArray<TagFilter>;
+};
+
+export const AzureResourceIdentifierSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      EncryptionStrategy: EncryptionStrategy,
-      KmsKeyArn: Schema_optionalKey(
+    Struct({
+      ResourceId: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ResourceType: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1011),
+            isMinLength(1),
+            isMaxCodePoints(256),
+            schemaPattern_18,
+          ),
+        ),
+      ),
+      Region: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_19,
+          ),
+        ),
+      ),
+      SubscriptionId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(36),
+            isMaxCodePoints(36),
+            schemaPattern_14,
+          ),
+        ),
+      ),
+      Tags: optionalKey(optionalRestJsonMember(AzureResourceTags)),
+    }).annotate({ identifier: "AzureResourceIdentifierSummary" }),
+);
+
+export type AzureResourceIdentifierSummary = {
+  readonly ResourceId: typeof Schema_String.Type;
+  readonly ResourceType?: typeof Schema_String.Type;
+  readonly Region?: typeof Schema_String.Type;
+  readonly SubscriptionId?: typeof Schema_String.Type;
+  readonly Tags?: AzureResourceTags;
+};
+
+export const LogsEncryptionConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      EncryptionStrategy: EncryptionStrategy,
+      KmsKeyArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(1011),
             schemaPattern_2,
           ),
         ),
       ),
-      EncryptionConflictResolutionStrategy: Schema_optionalKey(
+      EncryptionConflictResolutionStrategy: optionalKey(
         optionalRestJsonMember(EncryptionConflictResolutionStrategy),
       ),
-      EncryptionScope: Schema_optionalKey(
-        optionalRestJsonMember(EncryptionScope),
-      ),
+      EncryptionScope: optionalKey(optionalRestJsonMember(EncryptionScope)),
     }).annotate({ identifier: "LogsEncryptionConfiguration" }),
 );
 
@@ -1772,13 +2664,13 @@ export type LogsEncryptionConfiguration = {
 
 export const TagPropagationConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       DestinationRoleArn: Schema_String.check(
-        Schema_isMinCodePoints(20),
-        Schema_isMaxCodePoints(2048),
-        schemaPattern_10,
+        isMinCodePoints(20),
+        isMaxCodePoints(2048),
+        schemaPattern_23,
       ),
-      TagConflictResolutionStrategy: Schema_optionalKey(
+      TagConflictResolutionStrategy: optionalKey(
         optionalRestJsonMember(TagConflictResolutionStrategy),
       ),
     }).annotate({ identifier: "TagPropagationConfiguration" }),
@@ -1789,9 +2681,24 @@ export type TagPropagationConfiguration = {
   readonly TagConflictResolutionStrategy?: TagConflictResolutionStrategy;
 };
 
+export const VPCFlowLogTagFieldSpecification = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ResourceType: VPCFlowLogTagFieldResourceType,
+      TagKeys: Schema_Array(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ).check(isMinLength(1), isMaxLength(2)),
+    }).annotate({ identifier: "VPCFlowLogTagFieldSpecification" }),
+);
+
+export type VPCFlowLogTagFieldSpecification = {
+  readonly ResourceType: VPCFlowLogTagFieldResourceType;
+  readonly TagKeys: ReadonlyArray<typeof Schema_String.Type>;
+};
+
 export const AdvancedEventSelector = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    Name: optionalKey(optionalRestJsonMember(Schema_String)),
     FieldSelectors: Schema_Array(AdvancedFieldSelector),
   }).annotate({ identifier: "AdvancedEventSelector" }),
 );
@@ -1802,11 +2709,11 @@ export type AdvancedEventSelector = {
 };
 
 export const FieldToMatch = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SingleHeader: Schema_optionalKey(optionalRestJsonMember(SingleHeader)),
-    UriPath: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    QueryString: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Method: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    SingleHeader: optionalKey(optionalRestJsonMember(SingleHeader)),
+    UriPath: optionalKey(optionalRestJsonMember(Schema_String)),
+    QueryString: optionalKey(optionalRestJsonMember(Schema_String)),
+    Method: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "FieldToMatch" }),
 );
 
@@ -1817,9 +2724,73 @@ export type FieldToMatch = {
   readonly Method?: typeof Schema_String.Type;
 };
 
+export const AzureEventHubConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Tier: AzureEventHubTier,
+    PartitionCount: Schema_Number.check(
+      Schema_isFinite(),
+      isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+      isLessThanOrEqualTo(100).annotate({
+        expected: "a value less than or equal to 100",
+      }),
+    ),
+  }).annotate({ identifier: "AzureEventHubConfiguration" }),
+);
+
+export type AzureEventHubConfiguration = {
+  readonly Tier: AzureEventHubTier;
+  readonly PartitionCount: typeof Schema_Number.Type;
+};
+
+export const AzureSubscriptionScope = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        All: AllSubscriptions,
+      }).annotate({ title: "All" }),
+      Struct({
+        Ids: Schema_Array(
+          Schema_String.check(
+            isMinCodePoints(36),
+            isMaxCodePoints(36),
+            schemaPattern_14,
+          ),
+        ).check(isMinLength(1), isMaxLength(1000)),
+      }).annotate({ title: "Ids" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "AzureSubscriptionScope" }),
+);
+
+export type AzureSubscriptionScope =
+  | {
+      readonly All: AllSubscriptions;
+    }
+  | {
+      readonly Ids: ReadonlyArray<typeof Schema_String.Type>;
+    };
+
+export const AzureCustomerManagedFlowLogs = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      StorageAccounts: Schema_Array(AzureFlowLogStorageAccountScope).check(
+        isMinLength(1),
+        isMaxLength(100),
+      ),
+    }).annotate({ identifier: "AzureCustomerManagedFlowLogs" }),
+);
+
+export type AzureCustomerManagedFlowLogs = {
+  readonly StorageAccounts: ReadonlyArray<AzureFlowLogStorageAccountScope>;
+};
+
 export const ActionCondition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Action: Schema_optionalKey(optionalRestJsonMember(Action)),
+  Struct({
+    Action: optionalKey(optionalRestJsonMember(Action)),
   }).annotate({ identifier: "ActionCondition" }),
 );
 
@@ -1829,11 +2800,11 @@ export type ActionCondition = {
 
 export const ListCentralizationRulesForOrganizationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CentralizationRuleSummaries: Schema_optionalKey(
+    Struct({
+      CentralizationRuleSummaries: optionalKey(
         optionalRestJsonMember(Schema_Array(CentralizationRuleSummary)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -1842,13 +2813,66 @@ export type ListCentralizationRulesForOrganizationResponseContent = {
   readonly NextToken?: typeof Schema_String.Type;
 };
 
+export const GetConnectorTelemetrySetupResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Artifacts: Schema_Array(SetupArtifact).check(
+        isMinLength(0),
+        isMaxLength(50),
+      ),
+      RequiredPermissionsToApply: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
+            Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+          ).check(isMinLength(0), isMaxLength(50)),
+        ),
+      ),
+      Format: SetupFormat,
+      Provider: optionalKey(optionalRestJsonMember(ConnectorProvider)),
+      ManifestVersion: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+    }),
+  );
+
+export type GetConnectorTelemetrySetupResponseContent = {
+  readonly Artifacts: ReadonlyArray<SetupArtifact>;
+  readonly RequiredPermissionsToApply?: ReadonlyArray<
+    typeof Schema_String.Type
+  >;
+  readonly Format: SetupFormat;
+  readonly Provider?: ConnectorProvider;
+  readonly ManifestVersion?: typeof Schema_Number.Type;
+};
+
+export const ListConnectorsResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ConnectorSummaries: Schema_Array(ConnectorSummary),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMinLength(1),
+            isMaxCodePoints(8192),
+            schemaPattern_10,
+          ),
+        ),
+      ),
+    }),
+);
+
+export type ListConnectorsResponseContent = {
+  readonly ConnectorSummaries: ReadonlyArray<ConnectorSummary>;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
 export const ListS3TableIntegrationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      IntegrationSummaries: Schema_optionalKey(
+    Struct({
+      IntegrationSummaries: optionalKey(
         optionalRestJsonMember(Schema_Array(IntegrationSummary)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -1857,12 +2881,29 @@ export type ListS3TableIntegrationsResponseContent = {
   readonly NextToken?: typeof Schema_String.Type;
 };
 
+export const ListThirdPartyTelemetryEnrichmentsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      TelemetryEnrichments: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(ThirdPartyTelemetryEnrichmentSummary).check(
+            isMaxLength(100),
+          ),
+        ),
+      ),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type ListThirdPartyTelemetryEnrichmentsResponseContent = {
+  readonly TelemetryEnrichments?: ReadonlyArray<ThirdPartyTelemetryEnrichmentSummary>;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
 export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Errors: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(ValidationError)),
-    ),
+  Struct({
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
+    Errors: optionalKey(optionalRestJsonMember(Schema_Array(ValidationError))),
   }),
 );
 
@@ -1873,8 +2914,8 @@ export type ValidationException = {
 
 export const ValidateTelemetryPipelineConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Errors: Schema_optionalKey(
+    Struct({
+      Errors: optionalKey(
         optionalRestJsonMember(Schema_Array(ValidationError)),
       ),
     }),
@@ -1884,16 +2925,88 @@ export type ValidateTelemetryPipelineConfigurationResponseContent = {
   readonly Errors?: ReadonlyArray<ValidationError>;
 };
 
+export const CreateConnectorInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ConnectorConfiguration: ConnectorConfiguration,
+    RoleArn: Schema_String.check(
+      isMinCodePoints(20),
+      isMaxCodePoints(1011),
+      schemaPattern_2,
+    ),
+    Name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_3,
+    ),
+    Tags: optionalKey(optionalRestJsonMember(TagMapInput)),
+    ClientToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_4,
+        ),
+      ),
+    ),
+  }),
+);
+
+export type CreateConnectorInput = {
+  readonly ConnectorConfiguration: ConnectorConfiguration;
+  readonly RoleArn: typeof Schema_String.Type;
+  readonly Name: typeof Schema_String.Type;
+  readonly Tags?: TagMapInput;
+  readonly ClientToken?: typeof Schema_String.Type;
+};
+
+export const Connector = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Arn: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1011),
+      schemaPattern_2,
+    ),
+    Provider: ConnectorProvider,
+    ConnectorConfiguration: ConnectorConfiguration,
+    RoleArn: Schema_String.check(
+      isMinCodePoints(20),
+      isMaxCodePoints(1011),
+      schemaPattern_2,
+    ),
+    Name: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern_3,
+        ),
+      ),
+    ),
+    CreatedTimeStamp: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+  }).annotate({ identifier: "Connector" }),
+);
+
+export type Connector = {
+  readonly Arn: typeof Schema_String.Type;
+  readonly Provider: ConnectorProvider;
+  readonly ConnectorConfiguration: ConnectorConfiguration;
+  readonly RoleArn: typeof Schema_String.Type;
+  readonly Name?: typeof Schema_String.Type;
+  readonly CreatedTimeStamp?: typeof Schema_Number.Type;
+};
+
 export const CreateS3TableIntegrationInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Encryption: Encryption,
       RoleArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1011),
+        isMinLength(1),
+        isMaxCodePoints(1011),
         schemaPattern_2,
       ),
-      Tags: Schema_optionalKey(optionalRestJsonMember(TagMapInput)),
+      Tags: optionalKey(optionalRestJsonMember(TagMapInput)),
     }),
 );
 
@@ -1905,37 +3018,37 @@ export type CreateS3TableIntegrationInput = {
 
 export const GetS3TableIntegrationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(
+    Struct({
+      Arn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1011),
+            isMinLength(1),
+            isMaxCodePoints(1011),
             schemaPattern_2,
           ),
         ),
       ),
-      RoleArn: Schema_optionalKey(
+      RoleArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1011),
+            isMinLength(1),
+            isMaxCodePoints(1011),
             schemaPattern_2,
           ),
         ),
       ),
-      Status: Schema_optionalKey(optionalRestJsonMember(IntegrationStatus)),
-      Encryption: Schema_optionalKey(optionalRestJsonMember(Encryption)),
-      DestinationTableBucketArn: Schema_optionalKey(
+      Status: optionalKey(optionalRestJsonMember(IntegrationStatus)),
+      Encryption: optionalKey(optionalRestJsonMember(Encryption)),
+      DestinationTableBucketArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1011),
+            isMinLength(1),
+            isMaxCodePoints(1011),
             schemaPattern_2,
           ),
         ),
       ),
-      CreatedTimeStamp: Schema_optionalKey(
+      CreatedTimeStamp: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }),
@@ -1952,11 +3065,11 @@ export type GetS3TableIntegrationResponseContent = {
 
 export const ListTelemetryRulesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      TelemetryRuleSummaries: Schema_optionalKey(
+    Struct({
+      TelemetryRuleSummaries: optionalKey(
         optionalRestJsonMember(Schema_Array(TelemetryRuleSummary)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -1973,56 +3086,102 @@ export type ListTelemetryRulesForOrganizationResponseContent = {
   readonly NextToken?: typeof Schema_String.Type;
 };
 
-export const GetTelemetryPipelineResponseContent =
+export const GetThirdPartyTelemetryEnrichmentResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Pipeline: Schema_optionalKey(optionalRestJsonMember(TelemetryPipeline)),
+    Struct({
+      Arn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_8,
+          ),
+        ),
+      ),
+      Name: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_9,
+      ),
+      Status: ThirdPartyTelemetryEnrichmentStatus,
+      StatusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+      TelemetrySourceConfiguration: TelemetrySourceConfigurationOutput,
+      Tags: optionalKey(optionalRestJsonMember(TagMapOutput)),
     }),
   );
 
-export type GetTelemetryPipelineResponseContent = {
-  readonly Pipeline?: TelemetryPipeline;
+export type GetThirdPartyTelemetryEnrichmentResponseContent = {
+  readonly Arn?: typeof Schema_String.Type;
+  readonly Name: typeof Schema_String.Type;
+  readonly Status: ThirdPartyTelemetryEnrichmentStatus;
+  readonly StatusReason?: typeof Schema_String.Type;
+  readonly TelemetrySourceConfiguration: TelemetrySourceConfigurationOutput;
+  readonly Tags?: TagMapOutput;
+};
+
+export const StartThirdPartyTelemetryEnrichmentResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Arn: Schema_String.check(
+        isMinCodePoints(20),
+        isMaxCodePoints(2048),
+        schemaPattern_8,
+      ),
+      Name: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_9,
+      ),
+      Status: ThirdPartyTelemetryEnrichmentStatus,
+      StatusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+      TelemetrySourceConfiguration: TelemetrySourceConfigurationOutput,
+      Tags: optionalKey(optionalRestJsonMember(TagMapOutput)),
+    }),
+  );
+
+export type StartThirdPartyTelemetryEnrichmentResponseContent = {
+  readonly Arn: typeof Schema_String.Type;
+  readonly Name: typeof Schema_String.Type;
+  readonly Status: ThirdPartyTelemetryEnrichmentStatus;
+  readonly StatusReason?: typeof Schema_String.Type;
+  readonly TelemetrySourceConfiguration: TelemetrySourceConfigurationOutput;
+  readonly Tags?: TagMapOutput;
 };
 
 export const ListResourceTelemetryInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceIdentifierPrefix: Schema_optionalKey(
+  Struct({
+    ResourceIdentifierPrefix: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(3),
-          Schema_isMaxCodePoints(768),
-        ),
+        Schema_String.check(isMinCodePoints(3), isMaxCodePoints(768)),
       ),
     ),
-    ResourceTypes: Schema_optionalKey(
+    ResourceTypes: optionalKey(
       optionalRestJsonMember(
         Schema_Array(ResourceType).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(9),
-          Schema_isUnique().annotate({
-            expected: "an array with unique items",
-          }),
+          isMinLength(1),
+          isMaxLength(9),
+          isUnique().annotate({ expected: "an array with unique items" }),
         ),
       ),
     ),
-    TelemetryConfigurationState: Schema_optionalKey(
+    TelemetryConfigurationState: optionalKey(
       optionalRestJsonMember(TelemetryConfigurationState),
     ),
-    ResourceTags: Schema_optionalKey(optionalRestJsonMember(TagMapInput)),
-    MaxResults: Schema_optionalKey(
+    ResourceTags: optionalKey(optionalRestJsonMember(TagMapInput)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -2037,61 +3196,54 @@ export type ListResourceTelemetryInput = {
 
 export const ListResourceTelemetryForOrganizationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AccountIdentifiers: Schema_optionalKey(
+    Struct({
+      AccountIdentifiers: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
             Schema_String.check(
-              Schema_isMinCodePoints(12),
-              Schema_isMaxCodePoints(12),
-              schemaPattern_5,
+              isMinCodePoints(12),
+              isMaxCodePoints(12),
+              schemaPattern_11,
             ),
           ).check(
-            Schema_isMinLength(1),
-            Schema_isMaxLength(10),
-            Schema_isUnique().annotate({
-              expected: "an array with unique items",
-            }),
+            isMinLength(1),
+            isMaxLength(10),
+            isUnique().annotate({ expected: "an array with unique items" }),
           ),
         ),
       ),
-      ResourceIdentifierPrefix: Schema_optionalKey(
+      ResourceIdentifierPrefix: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(3),
-            Schema_isMaxCodePoints(768),
-          ),
+          Schema_String.check(isMinCodePoints(3), isMaxCodePoints(768)),
         ),
       ),
-      ResourceTypes: Schema_optionalKey(
+      ResourceTypes: optionalKey(
         optionalRestJsonMember(
           Schema_Array(ResourceType).check(
-            Schema_isMinLength(1),
-            Schema_isMaxLength(9),
-            Schema_isUnique().annotate({
-              expected: "an array with unique items",
-            }),
+            isMinLength(1),
+            isMaxLength(9),
+            isUnique().annotate({ expected: "an array with unique items" }),
           ),
         ),
       ),
-      TelemetryConfigurationState: Schema_optionalKey(
+      TelemetryConfigurationState: optionalKey(
         optionalRestJsonMember(TelemetryConfigurationState),
       ),
-      ResourceTags: Schema_optionalKey(optionalRestJsonMember(TagMapInput)),
-      MaxResults: Schema_optionalKey(
+      ResourceTags: optionalKey(optionalRestJsonMember(TagMapInput)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(50).annotate({
+            isLessThanOrEqualTo(50).annotate({
               expected: "a value less than or equal to 50",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2106,28 +3258,26 @@ export type ListResourceTelemetryForOrganizationInput = {
 };
 
 export const TelemetryConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AccountIdentifier: Schema_optionalKey(
+  Struct({
+    AccountIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(12),
-          Schema_isMaxCodePoints(12),
-          schemaPattern_5,
+          isMinCodePoints(12),
+          isMaxCodePoints(12),
+          schemaPattern_11,
         ),
       ),
     ),
-    TelemetryConfigurationState: Schema_optionalKey(
+    TelemetryConfigurationState: optionalKey(
       optionalRestJsonMember(TelemetryConfigurationState),
     ),
-    ResourceType: Schema_optionalKey(optionalRestJsonMember(ResourceType)),
-    ResourceIdentifier: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    ResourceTags: Schema_optionalKey(optionalRestJsonMember(TagMapOutput)),
-    LastUpdateTimeStamp: Schema_optionalKey(
+    ResourceType: optionalKey(optionalRestJsonMember(ResourceType)),
+    ResourceIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceTags: optionalKey(optionalRestJsonMember(TagMapOutput)),
+    LastUpdateTimeStamp: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    TelemetrySourceType: Schema_optionalKey(
+    TelemetrySourceType: optionalKey(
       optionalRestJsonMember(TelemetrySourceType),
     ),
   }).annotate({ identifier: "TelemetryConfiguration" }),
@@ -2143,13 +3293,32 @@ export type TelemetryConfiguration = {
   readonly TelemetrySourceType?: TelemetrySourceType;
 };
 
+export const StartThirdPartyTelemetryEnrichmentInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Name: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_9,
+      ),
+      TelemetrySourceConfiguration: TelemetrySourceConfigurationInput,
+      Tags: optionalKey(optionalRestJsonMember(TagMapInput)),
+    }),
+  );
+
+export type StartThirdPartyTelemetryEnrichmentInput = {
+  readonly Name: typeof Schema_String.Type;
+  readonly TelemetrySourceConfiguration: TelemetrySourceConfigurationInput;
+  readonly Tags?: TagMapInput;
+};
+
 export const TestTelemetryPipelineInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Records: Schema_Array(Record1),
     Configuration: TelemetryPipelineConfiguration,
-    SignalType: Schema_optionalKey(
+    SignalType: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend((): Schema_Codec<SignalType> => SignalType).annotate({
+        suspend((): Codec<SignalType> => SignalType).annotate({
           default: "LOG",
         }),
       ),
@@ -2164,9 +3333,9 @@ export type TestTelemetryPipelineInput = {
 };
 
 export const PipelineOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Record: Schema_optionalKey(optionalRestJsonMember(Record1)),
-    Error: Schema_optionalKey(optionalRestJsonMember(PipelineOutputError)),
+  Struct({
+    Record: optionalKey(optionalRestJsonMember(Record1)),
+    Error: optionalKey(optionalRestJsonMember(PipelineOutputError)),
   }).annotate({ identifier: "PipelineOutput" }),
 );
 
@@ -2175,35 +3344,93 @@ export type PipelineOutput = {
   readonly Error?: PipelineOutputError;
 };
 
-export const TelemetryPipelineSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CreatedTimeStamp: Schema_optionalKey(
+export const TelemetryPipeline = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    CreatedTimeStamp: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    LastUpdateTimeStamp: Schema_optionalKey(
+    LastUpdateTimeStamp: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Arn: Schema_optionalKey(
+    Arn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1011),
+          isMinLength(1),
+          isMaxCodePoints(1011),
           schemaPattern_2,
         ),
       ),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(3),
-          Schema_isMaxCodePoints(28),
-          schemaPattern_3,
+          isMinCodePoints(3),
+          isMaxCodePoints(28),
+          schemaPattern_5,
         ),
       ),
     ),
-    Status: Schema_optionalKey(optionalRestJsonMember(TelemetryPipelineStatus)),
-    Tags: Schema_optionalKey(optionalRestJsonMember(TagMapOutput)),
-    ConfigurationSummary: Schema_optionalKey(
+    Configuration: optionalKey(
+      optionalRestJsonMember(TelemetryPipelineConfiguration),
+    ),
+    Status: optionalKey(optionalRestJsonMember(TelemetryPipelineStatus)),
+    StatusReason: optionalKey(
+      optionalRestJsonMember(TelemetryPipelineStatusReason),
+    ),
+    Tags: optionalKey(optionalRestJsonMember(TagMapOutput)),
+    LastRefreshTimeStamp: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    SourceProgress: optionalKey(optionalRestJsonMember(SourceProgress)),
+    ConfigurationSummary: optionalKey(
+      optionalRestJsonMember(ConfigurationSummary),
+    ),
+  }).annotate({ identifier: "TelemetryPipeline" }),
+);
+
+export type TelemetryPipeline = {
+  readonly CreatedTimeStamp?: typeof Schema_Number.Type;
+  readonly LastUpdateTimeStamp?: typeof Schema_Number.Type;
+  readonly Arn?: typeof Schema_String.Type;
+  readonly Name?: typeof Schema_String.Type;
+  readonly Configuration?: TelemetryPipelineConfiguration;
+  readonly Status?: TelemetryPipelineStatus;
+  readonly StatusReason?: TelemetryPipelineStatusReason;
+  readonly Tags?: TagMapOutput;
+  readonly LastRefreshTimeStamp?: typeof Schema_Number.Type;
+  readonly SourceProgress?: SourceProgress;
+  readonly ConfigurationSummary?: ConfigurationSummary;
+};
+
+export const TelemetryPipelineSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    CreatedTimeStamp: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    LastUpdateTimeStamp: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    Arn: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(1011),
+          schemaPattern_2,
+        ),
+      ),
+    ),
+    Name: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(3),
+          isMaxCodePoints(28),
+          schemaPattern_5,
+        ),
+      ),
+    ),
+    Status: optionalKey(optionalRestJsonMember(TelemetryPipelineStatus)),
+    Tags: optionalKey(optionalRestJsonMember(TagMapOutput)),
+    ConfigurationSummary: optionalKey(
       optionalRestJsonMember(ConfigurationSummary),
     ),
   }).annotate({ identifier: "TelemetryPipelineSummary" }),
@@ -2220,26 +3447,26 @@ export type TelemetryPipelineSummary = {
 };
 
 export const CentralizationRuleSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Regions: Schema_Array(Schema_String.check(Schema_isMinLength(1))).check(
-      Schema_isMinLength(1),
-      Schema_isUnique().annotate({ expected: "an array with unique items" }),
+  Struct({
+    Regions: Schema_Array(Schema_String.check(isMinLength(1))).check(
+      isMinLength(1),
+      isUnique().annotate({ expected: "an array with unique items" }),
     ),
-    Scope: Schema_optionalKey(
+    Scope: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2000),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(2000)),
       ),
     ),
-    SourceLogsConfiguration: Schema_optionalKey(
+    SourceLogsConfiguration: optionalKey(
       optionalRestJsonMember(SourceLogsConfiguration),
     ),
-    SourceMetricsConfiguration: Schema_optionalKey(
+    SourceMetricsConfiguration: optionalKey(
       optionalRestJsonMember(SourceMetricsConfiguration),
     ),
-    SourceContextGraphConfiguration: Schema_optionalKey(
+    SourceProfilesConfiguration: optionalKey(
+      optionalRestJsonMember(SourceProfilesConfiguration),
+    ),
+    SourceContextGraphConfiguration: optionalKey(
       optionalRestJsonMember(SourceContextGraphConfiguration),
     ),
   }).annotate({ identifier: "CentralizationRuleSource" }),
@@ -2250,25 +3477,134 @@ export type CentralizationRuleSource = {
   readonly Scope?: typeof Schema_String.Type;
   readonly SourceLogsConfiguration?: SourceLogsConfiguration;
   readonly SourceMetricsConfiguration?: SourceMetricsConfiguration;
+  readonly SourceProfilesConfiguration?: SourceProfilesConfiguration;
   readonly SourceContextGraphConfiguration?: SourceContextGraphConfiguration;
 };
 
+export const AzureConnectorQuery = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        ManagementGroups: AzureManagementGroupsQuery,
+      }).annotate({ title: "ManagementGroups" }),
+      Struct({
+        Subscriptions: AzureSubscriptionsQuery,
+      }).annotate({ title: "Subscriptions" }),
+      Struct({
+        ResourceTypes: AzureResourceTypesQuery,
+      }).annotate({ title: "ResourceTypes" }),
+      Struct({
+        Regions: AzureRegionsQuery,
+      }).annotate({ title: "Regions" }),
+      Struct({
+        ResourceIds: AzureResourceIdsQuery,
+      }).annotate({ title: "ResourceIds" }),
+      Struct({
+        EventHubs: AzureEventHubsQuery,
+      }).annotate({ title: "EventHubs" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "AzureConnectorQuery" }),
+);
+
+export type AzureConnectorQuery =
+  | {
+      readonly ManagementGroups: AzureManagementGroupsQuery;
+    }
+  | {
+      readonly Subscriptions: AzureSubscriptionsQuery;
+    }
+  | {
+      readonly ResourceTypes: AzureResourceTypesQuery;
+    }
+  | {
+      readonly Regions: AzureRegionsQuery;
+    }
+  | {
+      readonly ResourceIds: AzureResourceIdsQuery;
+    }
+  | {
+      readonly EventHubs: AzureEventHubsQuery;
+    };
+
+export const AzureConnectorQueryResults = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        ManagementGroups: Schema_Array(AzureManagementGroupSummary),
+      }).annotate({ title: "ManagementGroups" }),
+      Struct({
+        Subscriptions: Schema_Array(AzureSubscriptionSummary),
+      }).annotate({ title: "Subscriptions" }),
+      Struct({
+        ResourceTypes: Schema_Array(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(256),
+            schemaPattern_18,
+          ),
+        ),
+      }).annotate({ title: "ResourceTypes" }),
+      Struct({
+        Regions: Schema_Array(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_19,
+          ),
+        ),
+      }).annotate({ title: "Regions" }),
+      Struct({
+        ResourceIds: Schema_Array(AzureResourceIdentifierSummary),
+      }).annotate({ title: "ResourceIds" }),
+      Struct({
+        EventHubs: Schema_Array(AzureEventHubSummary),
+      }).annotate({ title: "EventHubs" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "AzureConnectorQueryResults" }),
+);
+
+export type AzureConnectorQueryResults =
+  | {
+      readonly ManagementGroups: ReadonlyArray<AzureManagementGroupSummary>;
+    }
+  | {
+      readonly Subscriptions: ReadonlyArray<AzureSubscriptionSummary>;
+    }
+  | {
+      readonly ResourceTypes: ReadonlyArray<typeof Schema_String.Type>;
+    }
+  | {
+      readonly Regions: ReadonlyArray<typeof Schema_String.Type>;
+    }
+  | {
+      readonly ResourceIds: ReadonlyArray<AzureResourceIdentifierSummary>;
+    }
+  | {
+      readonly EventHubs: ReadonlyArray<AzureEventHubSummary>;
+    };
+
 export const DestinationLogsConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      LogsEncryptionConfiguration: Schema_optionalKey(
+    Struct({
+      LogsEncryptionConfiguration: optionalKey(
         optionalRestJsonMember(LogsEncryptionConfiguration),
       ),
-      BackupConfiguration: Schema_optionalKey(
+      BackupConfiguration: optionalKey(
         optionalRestJsonMember(LogsBackupConfiguration),
       ),
-      LogGroupNameConfiguration: Schema_optionalKey(
+      LogGroupNameConfiguration: optionalKey(
         optionalRestJsonMember(LogGroupNameConfiguration),
       ),
-      TagPropagationConfiguration: Schema_optionalKey(
+      TagPropagationConfiguration: optionalKey(
         optionalRestJsonMember(TagPropagationConfiguration),
       ),
-      LogGroupDeletionProtection: Schema_optionalKey(
+      LogGroupDeletionProtection: optionalKey(
         optionalRestJsonMember(DeletionProtection),
       ),
     }).annotate({ identifier: "DestinationLogsConfiguration" }),
@@ -2282,8 +3618,33 @@ export type DestinationLogsConfiguration = {
   readonly LogGroupDeletionProtection?: DeletionProtection;
 };
 
+export const VPCFlowLogParameters = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    LogFormat: optionalKey(optionalRestJsonMember(Schema_String)),
+    TrafficType: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxAggregationInterval: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    TagFieldSpecifications: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(VPCFlowLogTagFieldSpecification).check(
+          isMinLength(1),
+          isMaxLength(3),
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "VPCFlowLogParameters" }),
+);
+
+export type VPCFlowLogParameters = {
+  readonly LogFormat?: typeof Schema_String.Type;
+  readonly TrafficType?: typeof Schema_String.Type;
+  readonly MaxAggregationInterval?: typeof Schema_Number.Type;
+  readonly TagFieldSpecifications?: ReadonlyArray<VPCFlowLogTagFieldSpecification>;
+};
+
 export const CloudtrailParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AdvancedEventSelectors: Schema_Array(AdvancedEventSelector),
   }).annotate({ identifier: "CloudtrailParameters" }),
 );
@@ -2292,14 +3653,84 @@ export type CloudtrailParameters = {
   readonly AdvancedEventSelectors: ReadonlyArray<AdvancedEventSelector>;
 };
 
+export const AzureScope = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Subscriptions: optionalKey(optionalRestJsonMember(AzureSubscriptionScope)),
+    Regions: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_19,
+          ),
+        ).check(isMinLength(1), isMaxLength(100)),
+      ),
+    ),
+    ResourceTypes: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(256),
+            schemaPattern_18,
+          ),
+        ).check(isMinLength(1), isMaxLength(100)),
+      ),
+    ),
+    TagFilters: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(TagFilter).check(isMinLength(1), isMaxLength(50)),
+      ),
+    ),
+    Resources: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(AzureResourceIdScope).check(
+          isMinLength(1),
+          isMaxLength(100),
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "AzureScope" }),
+);
+
+export type AzureScope = {
+  readonly Subscriptions?: AzureSubscriptionScope;
+  readonly Regions?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly ResourceTypes?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly TagFilters?: ReadonlyArray<TagFilter>;
+  readonly Resources?: ReadonlyArray<AzureResourceIdScope>;
+};
+
+export const AzureFlowLogsInfrastructure = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union(
+      [
+        Struct({
+          CustomerManaged: AzureCustomerManagedFlowLogs,
+        }).annotate({ title: "CustomerManaged" }),
+        Struct({
+          AwsManaged: AzureAwsManagedFlowLogs,
+        }).annotate({ title: "AwsManaged" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "AzureFlowLogsInfrastructure" }),
+);
+
+export type AzureFlowLogsInfrastructure =
+  | {
+      readonly CustomerManaged: AzureCustomerManagedFlowLogs;
+    }
+  | {
+      readonly AwsManaged: AzureAwsManagedFlowLogs;
+    };
+
 export const Condition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ActionCondition: Schema_optionalKey(
-      optionalRestJsonMember(ActionCondition),
-    ),
-    LabelNameCondition: Schema_optionalKey(
-      optionalRestJsonMember(LabelNameCondition),
-    ),
+  Struct({
+    ActionCondition: optionalKey(optionalRestJsonMember(ActionCondition)),
+    LabelNameCondition: optionalKey(optionalRestJsonMember(LabelNameCondition)),
   }).annotate({ identifier: "Condition" }),
 );
 
@@ -2308,13 +3739,30 @@ export type Condition = {
   readonly LabelNameCondition?: LabelNameCondition;
 };
 
+export const CreateConnectorResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Connector: Connector,
+    }),
+);
+
+export type CreateConnectorResponseContent = {
+  readonly Connector: Connector;
+};
+
+export const GetConnectorResponseContent = CreateConnectorResponseContent;
+
+export type GetConnectorResponseContent = {
+  readonly Connector: Connector;
+};
+
 export const ListResourceTelemetryResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      TelemetryConfigurations: Schema_optionalKey(
+    Struct({
+      TelemetryConfigurations: optionalKey(
         optionalRestJsonMember(Schema_Array(TelemetryConfiguration)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2333,8 +3781,8 @@ export type ListResourceTelemetryForOrganizationResponseContent = {
 
 export const TestTelemetryPipelineResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Results: Schema_optionalKey(
+    Struct({
+      Results: optionalKey(
         optionalRestJsonMember(Schema_Array(PipelineOutput)),
       ),
     }),
@@ -2344,13 +3792,24 @@ export type TestTelemetryPipelineResponseContent = {
   readonly Results?: ReadonlyArray<PipelineOutput>;
 };
 
+export const GetTelemetryPipelineResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Pipeline: optionalKey(optionalRestJsonMember(TelemetryPipeline)),
+    }),
+  );
+
+export type GetTelemetryPipelineResponseContent = {
+  readonly Pipeline?: TelemetryPipeline;
+};
+
 export const ListTelemetryPipelinesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      PipelineSummaries: Schema_optionalKey(
+    Struct({
+      PipelineSummaries: optionalKey(
         optionalRestJsonMember(Schema_Array(TelemetryPipelineSummary)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2359,24 +3818,61 @@ export type ListTelemetryPipelinesResponseContent = {
   readonly NextToken?: typeof Schema_String.Type;
 };
 
+export const ConnectorQuery = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        Azure: AzureConnectorQuery,
+      }).annotate({ title: "Azure" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "ConnectorQuery" }),
+);
+
+export type ConnectorQuery = {
+  readonly Azure: AzureConnectorQuery;
+};
+
+export const ConnectorQueryResults = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        Azure: AzureConnectorQueryResults,
+      }).annotate({ title: "Azure" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "ConnectorQueryResults" }),
+);
+
+export type ConnectorQueryResults = {
+  readonly Azure: AzureConnectorQueryResults;
+};
+
 export const CentralizationRuleDestination = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Region: Schema_String.check(Schema_isMinLength(1)),
-      Account: Schema_optionalKey(
+    Struct({
+      Region: Schema_String.check(isMinLength(1)),
+      Account: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(12),
-            Schema_isMaxCodePoints(12),
-            schemaPattern_5,
+            isMinCodePoints(12),
+            isMaxCodePoints(12),
+            schemaPattern_11,
           ),
         ),
       ),
-      DestinationLogsConfiguration: Schema_optionalKey(
+      DestinationLogsConfiguration: optionalKey(
         optionalRestJsonMember(DestinationLogsConfiguration),
       ),
-      DestinationMetricsConfiguration: Schema_optionalKey(
+      DestinationMetricsConfiguration: optionalKey(
         optionalRestJsonMember(DestinationMetricsConfiguration),
+      ),
+      DestinationProfilesConfiguration: optionalKey(
+        optionalRestJsonMember(DestinationProfilesConfiguration),
       ),
     }).annotate({ identifier: "CentralizationRuleDestination" }),
 );
@@ -2386,16 +3882,60 @@ export type CentralizationRuleDestination = {
   readonly Account?: typeof Schema_String.Type;
   readonly DestinationLogsConfiguration?: DestinationLogsConfiguration;
   readonly DestinationMetricsConfiguration?: DestinationMetricsConfiguration;
+  readonly DestinationProfilesConfiguration?: DestinationProfilesConfiguration;
+};
+
+export const AzureScopeItem = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    TelemetryTypes: Schema_Array(AzureTelemetryType).check(
+      isMinLength(1),
+      isMaxLength(3),
+      isUnique().annotate({ expected: "an array with unique items" }),
+    ),
+    Scope: AzureScope,
+  }).annotate({ identifier: "AzureScopeItem" }),
+);
+
+export type AzureScopeItem = {
+  readonly TelemetryTypes: ReadonlyArray<AzureTelemetryType>;
+  readonly Scope: AzureScope;
+};
+
+export const AzureInfrastructure = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    SubscriptionId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(36),
+          isMaxCodePoints(36),
+          schemaPattern_14,
+        ),
+      ),
+    ),
+    EventHubs: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(AzureEventHubConfiguration).check(
+          isMinLength(1),
+          isMaxLength(1),
+        ),
+      ),
+    ),
+    FlowLogs: optionalKey(optionalRestJsonMember(AzureFlowLogsInfrastructure)),
+  }).annotate({ identifier: "AzureInfrastructure" }),
+);
+
+export type AzureInfrastructure = {
+  readonly SubscriptionId?: typeof Schema_String.Type;
+  readonly EventHubs?: ReadonlyArray<AzureEventHubConfiguration>;
+  readonly FlowLogs?: AzureFlowLogsInfrastructure;
 };
 
 export const Filter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Behavior: Schema_optionalKey(optionalRestJsonMember(FilterBehavior)),
-    Requirement: Schema_optionalKey(optionalRestJsonMember(FilterRequirement)),
-    Conditions: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(Condition).check(Schema_isMinLength(1)),
-      ),
+  Struct({
+    Behavior: optionalKey(optionalRestJsonMember(FilterBehavior)),
+    Requirement: optionalKey(optionalRestJsonMember(FilterRequirement)),
+    Conditions: optionalKey(
+      optionalRestJsonMember(Schema_Array(Condition).check(isMinLength(1))),
     ),
   }).annotate({ identifier: "Filter" }),
 );
@@ -2406,8 +3946,70 @@ export type Filter = {
   readonly Conditions?: ReadonlyArray<Condition>;
 };
 
+export const ListResourcesByConnectorInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ConnectorIdentifier: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(1011),
+        schemaPattern_6,
+      ),
+      Selector: ConnectorQuery,
+      MaxResults: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(1000).annotate({
+              expected: "a value less than or equal to 1000",
+            }),
+          ),
+        ),
+      ),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMinLength(1),
+            isMaxCodePoints(8192),
+            schemaPattern_10,
+          ),
+        ),
+      ),
+    }),
+);
+
+export type ListResourcesByConnectorInput = {
+  readonly ConnectorIdentifier: typeof Schema_String.Type;
+  readonly Selector: ConnectorQuery;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const ListResourcesByConnectorResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Results: ConnectorQueryResults,
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMinLength(1),
+            isMaxCodePoints(8192),
+            schemaPattern_10,
+          ),
+        ),
+      ),
+    }),
+  );
+
+export type ListResourcesByConnectorResponseContent = {
+  readonly Results: ConnectorQueryResults;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
 export const CentralizationRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Source: CentralizationRuleSource,
     Destination: CentralizationRuleDestination,
   }).annotate({ identifier: "CentralizationRule" }),
@@ -2418,12 +4020,50 @@ export type CentralizationRule = {
   readonly Destination: CentralizationRuleDestination;
 };
 
+export const TelemetryManifestSource = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        Azure: Schema_Array(AzureScopeItem).check(
+          isMinLength(0),
+          isMaxLength(100),
+        ),
+      }).annotate({ title: "Azure" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "TelemetryManifestSource" }),
+);
+
+export type TelemetryManifestSource = {
+  readonly Azure: ReadonlyArray<AzureScopeItem>;
+};
+
+export const TelemetryManifestInfrastructure = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union(
+      [
+        Struct({
+          Azure: AzureInfrastructure,
+        }).annotate({ title: "Azure" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "TelemetryManifestInfrastructure" }),
+);
+
+export type TelemetryManifestInfrastructure = {
+  readonly Azure: AzureInfrastructure;
+};
+
 export const LoggingFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Filters: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Filter).check(Schema_isMinLength(1))),
+  Struct({
+    Filters: optionalKey(
+      optionalRestJsonMember(Schema_Array(Filter).check(isMinLength(1))),
     ),
-    DefaultBehavior: Schema_optionalKey(optionalRestJsonMember(FilterBehavior)),
+    DefaultBehavior: optionalKey(optionalRestJsonMember(FilterBehavior)),
   }).annotate({ identifier: "LoggingFilter" }),
 );
 
@@ -2434,14 +4074,14 @@ export type LoggingFilter = {
 
 export const CreateCentralizationRuleForOrganizationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       RuleName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(100),
+        isMinLength(1),
+        isMaxCodePoints(100),
         schemaPattern,
       ),
       Rule: CentralizationRule,
-      Tags: Schema_optionalKey(optionalRestJsonMember(TagMapInput)),
+      Tags: optionalKey(optionalRestJsonMember(TagMapInput)),
     }),
   );
 
@@ -2453,51 +4093,49 @@ export type CreateCentralizationRuleForOrganizationInput = {
 
 export const GetCentralizationRuleForOrganizationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      RuleName: Schema_optionalKey(
+    Struct({
+      RuleName: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(100),
+            isMinLength(1),
+            isMaxCodePoints(100),
             schemaPattern,
           ),
         ),
       ),
-      RuleArn: Schema_optionalKey(
+      RuleArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1011),
+            isMinLength(1),
+            isMaxCodePoints(1011),
             schemaPattern_2,
           ),
         ),
       ),
-      CreatorAccountId: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      CreatedTimeStamp: Schema_optionalKey(
+      CreatorAccountId: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreatedTimeStamp: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      CreatedRegion: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(Schema_isMinLength(1))),
+      CreatedRegion: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMinLength(1))),
       ),
-      LastUpdateTimeStamp: Schema_optionalKey(
+      LastUpdateTimeStamp: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      RuleHealth: Schema_optionalKey(optionalRestJsonMember(RuleHealth)),
-      FailureReason: Schema_optionalKey(
+      RuleHealth: optionalKey(optionalRestJsonMember(RuleHealth)),
+      FailureReason: optionalKey(
         optionalRestJsonMember(CentralizationFailureReason),
       ),
-      TagPropagationStatus: Schema_optionalKey(
+      TagPropagationStatus: optionalKey(
         optionalRestJsonMember(TagPropagationStatus),
       ),
-      TagPropagationFailureReason: Schema_optionalKey(
+      TagPropagationFailureReason: optionalKey(
         optionalRestJsonMember(TagPropagationFailureReason),
       ),
-      ContextGraphStatus: Schema_optionalKey(
+      ContextGraphStatus: optionalKey(
         optionalRestJsonMember(ContextGraphStatus),
       ),
-      CentralizationRule: Schema_optionalKey(
+      CentralizationRule: optionalKey(
         optionalRestJsonMember(CentralizationRule),
       ),
     }),
@@ -2520,10 +4158,10 @@ export type GetCentralizationRuleForOrganizationResponseContent = {
 
 export const UpdateCentralizationRuleForOrganizationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       RuleIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1011),
+        isMinLength(1),
+        isMaxCodePoints(1011),
       ),
       Rule: CentralizationRule,
     }),
@@ -2534,15 +4172,29 @@ export type UpdateCentralizationRuleForOrganizationInput = {
   readonly Rule: CentralizationRule;
 };
 
+export const TelemetryManifest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Source: TelemetryManifestSource,
+    Infrastructure: optionalKey(
+      optionalRestJsonMember(TelemetryManifestInfrastructure),
+    ),
+  }).annotate({ identifier: "TelemetryManifest" }),
+);
+
+export type TelemetryManifest = {
+  readonly Source: TelemetryManifestSource;
+  readonly Infrastructure?: TelemetryManifestInfrastructure;
+};
+
 export const WAFLoggingParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RedactedFields: Schema_optionalKey(
+  Struct({
+    RedactedFields: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(FieldToMatch).check(Schema_isMaxLength(100)),
+        Schema_Array(FieldToMatch).check(isMaxLength(100)),
       ),
     ),
-    LoggingFilter: Schema_optionalKey(optionalRestJsonMember(LoggingFilter)),
-    LogType: Schema_optionalKey(optionalRestJsonMember(WAFLogType)),
+    LoggingFilter: optionalKey(optionalRestJsonMember(LoggingFilter)),
+    LogType: optionalKey(optionalRestJsonMember(WAFLogType)),
   }).annotate({ identifier: "WAFLoggingParameters" }),
 );
 
@@ -2552,52 +4204,96 @@ export type WAFLoggingParameters = {
   readonly LogType?: WAFLogType;
 };
 
+export const GetConnectorTelemetryManifestResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Manifest: TelemetryManifest,
+      Version: Schema_Number.check(Schema_isFinite()),
+      LastUpdateTimeStamp: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+    }),
+  );
+
+export type GetConnectorTelemetryManifestResponseContent = {
+  readonly Manifest: TelemetryManifest;
+  readonly Version: typeof Schema_Number.Type;
+  readonly LastUpdateTimeStamp?: typeof Schema_Number.Type;
+};
+
+export const PutConnectorTelemetryManifestInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ConnectorIdentifier: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(1011),
+        schemaPattern_6,
+      ),
+      Manifest: TelemetryManifest,
+      ExpectedVersion: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      ClientToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_4,
+          ),
+        ),
+      ),
+    }),
+  );
+
+export type PutConnectorTelemetryManifestInput = {
+  readonly ConnectorIdentifier: typeof Schema_String.Type;
+  readonly Manifest: TelemetryManifest;
+  readonly ExpectedVersion?: typeof Schema_Number.Type;
+  readonly ClientToken?: typeof Schema_String.Type;
+};
+
 export const TelemetryDestinationConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DestinationType: Schema_optionalKey(
-        optionalRestJsonMember(DestinationType),
-      ),
-      DestinationPattern: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      RetentionInDays: Schema_optionalKey(
+    Struct({
+      DestinationType: optionalKey(optionalRestJsonMember(DestinationType)),
+      DestinationPattern: optionalKey(optionalRestJsonMember(Schema_String)),
+      RetentionInDays: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(3653).annotate({
+            isLessThanOrEqualTo(3653).annotate({
               expected: "a value less than or equal to 3653",
             }),
           ),
         ),
       ),
-      VPCFlowLogParameters: Schema_optionalKey(
+      VPCFlowLogParameters: optionalKey(
         optionalRestJsonMember(VPCFlowLogParameters),
       ),
-      CloudtrailParameters: Schema_optionalKey(
+      CloudtrailParameters: optionalKey(
         optionalRestJsonMember(CloudtrailParameters),
       ),
-      ELBLoadBalancerLoggingParameters: Schema_optionalKey(
+      ELBLoadBalancerLoggingParameters: optionalKey(
         optionalRestJsonMember(ELBLoadBalancerLoggingParameters),
       ),
-      WAFLoggingParameters: Schema_optionalKey(
+      WAFLoggingParameters: optionalKey(
         optionalRestJsonMember(WAFLoggingParameters),
       ),
-      LogDeliveryParameters: Schema_optionalKey(
+      LogDeliveryParameters: optionalKey(
         optionalRestJsonMember(LogDeliveryParameters),
       ),
-      MskMonitoringParameters: Schema_optionalKey(
+      MskMonitoringParameters: optionalKey(
         optionalRestJsonMember(MskMonitoringParameters),
       ),
-      KmsKeyArn: Schema_optionalKey(
+      KmsKeyArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-            schemaPattern_8,
+            isMinLength(1),
+            isMaxCodePoints(2048),
+            schemaPattern_15,
           ),
         ),
       ),
@@ -2618,33 +4314,27 @@ export type TelemetryDestinationConfiguration = {
 };
 
 export const TelemetryRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceType: Schema_optionalKey(optionalRestJsonMember(ResourceType)),
+  Struct({
+    ResourceType: optionalKey(optionalRestJsonMember(ResourceType)),
     TelemetryType: TelemetryType,
-    TelemetrySourceTypes: Schema_optionalKey(
+    TelemetrySourceTypes: optionalKey(
       optionalRestJsonMember(Schema_Array(TelemetrySourceType)),
     ),
-    DestinationConfiguration: Schema_optionalKey(
+    DestinationConfiguration: optionalKey(
       optionalRestJsonMember(TelemetryDestinationConfiguration),
     ),
-    Scope: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    SelectionCriteria: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    AllowFieldUpdates: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    Regions: Schema_optionalKey(
+    Scope: optionalKey(optionalRestJsonMember(Schema_String)),
+    SelectionCriteria: optionalKey(optionalRestJsonMember(Schema_String)),
+    AllowFieldUpdates: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Regions: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(Schema_String.check(Schema_isMinLength(1))).check(
-          Schema_isMinLength(1),
-          Schema_isUnique().annotate({
-            expected: "an array with unique items",
-          }),
+        Schema_Array(Schema_String.check(isMinLength(1))).check(
+          isMinLength(1),
+          isUnique().annotate({ expected: "an array with unique items" }),
         ),
       ),
     ),
-    AllRegions: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    AllRegions: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "TelemetryRule" }),
 );
 
@@ -2661,14 +4351,14 @@ export type TelemetryRule = {
 };
 
 export const CreateTelemetryRuleInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     RuleName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
+      isMinLength(1),
+      isMaxCodePoints(100),
       schemaPattern,
     ),
     Rule: TelemetryRule,
-    Tags: Schema_optionalKey(optionalRestJsonMember(TagMapInput)),
+    Tags: optionalKey(optionalRestJsonMember(TagMapInput)),
   }),
 );
 
@@ -2688,37 +4378,37 @@ export type CreateTelemetryRuleForOrganizationInput = {
 
 export const GetTelemetryRuleResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      RuleName: Schema_optionalKey(
+    Struct({
+      RuleName: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(100),
+            isMinLength(1),
+            isMaxCodePoints(100),
             schemaPattern,
           ),
         ),
       ),
-      RuleArn: Schema_optionalKey(
+      RuleArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1011),
+            isMinLength(1),
+            isMaxCodePoints(1011),
             schemaPattern_2,
           ),
         ),
       ),
-      CreatedTimeStamp: Schema_optionalKey(
+      CreatedTimeStamp: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      LastUpdateTimeStamp: Schema_optionalKey(
+      LastUpdateTimeStamp: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      TelemetryRule: Schema_optionalKey(optionalRestJsonMember(TelemetryRule)),
-      HomeRegion: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(Schema_isMinLength(1))),
+      TelemetryRule: optionalKey(optionalRestJsonMember(TelemetryRule)),
+      HomeRegion: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMinLength(1))),
       ),
-      IsReplicated: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      RegionStatuses: Schema_optionalKey(
+      IsReplicated: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      RegionStatuses: optionalKey(
         optionalRestJsonMember(Schema_Array(RegionStatus)),
       ),
     }),
@@ -2750,11 +4440,8 @@ export type GetTelemetryRuleForOrganizationResponseContent = {
 };
 
 export const UpdateTelemetryRuleInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RuleIdentifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1011),
-    ),
+  Struct({
+    RuleIdentifier: Schema_String.check(isMinLength(1), isMaxCodePoints(1011)),
     Rule: TelemetryRule,
   }),
 );

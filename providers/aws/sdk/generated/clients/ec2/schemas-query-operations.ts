@@ -2,15 +2,31 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
 import { Function as Fn } from "effect";
-import * as Schema from "effect/Schema";
-import { encodeKeys } from "effect/Schema";
+import {
+  encodeKeys,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  String as Schema_String,
+  Struct,
+} from "effect/Schema";
 import {
   schemaPattern,
   schemaPattern_2,
   schemaPattern_3,
   schemaPattern_4,
   schemaPattern_5,
-  schemaPattern_9,
+  schemaPattern_6,
+  schemaPattern_7,
+  schemaPattern_12,
 } from "./schemaPatterns.js";
 import {
   AccessScopePathRequest,
@@ -33,10 +49,12 @@ import {
   AutoPlacement1,
   AvailabilityMode1,
   AvailabilityZoneAddress,
+  AwsOrganizationsFeature1,
   BlockDeviceMapping1,
   BootModeOverrideValues,
   BootModeValues1,
   CallerRole,
+  CapacityBlockInstanceTypePreference,
   CapacityManagerCondition,
   CapacityReservationDeliveryPreference1,
   CapacityReservationInstancePlatform1,
@@ -56,6 +74,7 @@ import {
   ConnectivityType1,
   CopyTagsFromSource,
   CpuOptionsRequest,
+  CreatePeeringConnectionOptionsRequest,
   CreateTransitGatewayConnectRequestOptions,
   CreateTransitGatewayMulticastDomainRequestOptions,
   CreateTransitGatewayPeeringAttachmentRequestOptions,
@@ -108,6 +127,8 @@ import {
   FleetInstanceMatchCriteria1,
   FleetLaunchTemplateConfigRequest,
   FleetType1,
+  FlexCostAllocationNetworkResourceScope,
+  FlexCostAllocationNetworkResourceType1,
   FlowLogsResourceType,
   FpgaImageAttributeName,
   GatewayType1,
@@ -138,6 +159,7 @@ import {
   InstanceEventWindowAssociationRequest,
   InstanceEventWindowDisassociationRequest,
   InstanceEventWindowTimeRangeRequest,
+  InstanceFlexCostAllocationPolicyDocument1,
   InstanceInterruptionBehavior1,
   InstanceIpv6Address1,
   InstanceMaintenanceOptionsRequest,
@@ -195,6 +217,7 @@ import {
   MetricType1,
   ModifyAvailabilityZoneOptInStatus,
   ModifyTransitGatewayOptions,
+  ModifyTransitGatewayPeeringAttachmentRequestOptions,
   ModifyTransitGatewayVpcAttachmentRequestOptions,
   ModifyVerifiedAccessEndpointCidrOptions,
   ModifyVerifiedAccessEndpointEniOptions,
@@ -204,6 +227,9 @@ import {
   ModifyVerifiedAccessTrustProviderDeviceOptions,
   ModifyVerifiedAccessTrustProviderOidcOptions,
   ModifyVpnTunnelOptionsSpecification,
+  MultiAvailabilityZoneVolumeConfigurationModifyRequest,
+  MultiAvailabilityZoneVolumeConfigurationRequest,
+  NatFlexCostAllocationPolicyDocument1,
   NestedVirtualizationSpecification1,
   NetworkInterfaceAttachmentChanges,
   NetworkInterfaceAttribute,
@@ -220,7 +246,9 @@ import {
   PayerResponsibility1,
   PayerResponsibilityScope1,
   PayerResponsibilityType1,
+  PcxFlexCostAllocationPolicyDocument1,
   PeeringConnectionOptionsRequest,
+  PermissionType1,
   Placement1,
   PlacementStrategy1,
   PlatformValues1,
@@ -257,8 +285,13 @@ import {
   Schedule1,
   ScheduledInstanceRecurrenceRequest,
   ScheduledInstancesLaunchSpecification,
+  SecondaryNetworkAclAddressType1,
+  SecondaryNetworkAclEntryKeyRequest,
+  SecondaryNetworkAclEntryRequest,
   SecondaryNetworkType1,
+  SecondaryNetworkVlanMode1,
   SecureBlobAttributeValue,
+  SecurityGroupAttributeName,
   SecurityGroupRuleDescription,
   SecurityGroupRuleUpdate,
   SelfServicePortal,
@@ -306,6 +339,7 @@ import {
   TransitGatewayRequestOptions,
   TransitGatewayRequestPolicyRule,
   TransportProtocol1,
+  TrimOnAttach1,
   TrustProviderType1,
   UnlimitedSupportedInstanceFamily1,
   UserTrustProviderType1,
@@ -314,9 +348,16 @@ import {
   VerifiedAccessEndpointType1,
   VerifiedAccessLogOptions,
   VerifiedAccessSseSpecificationRequest,
+  VirtualEdgeNetworkGatewayAllowedAdvertisementType1,
+  VirtualEdgeNetworkGatewayRouteRequest,
+  VirtualEdgeNetworkGatewayRouteTableAddressType1,
+  VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest,
+  VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest,
+  VirtualEdgeNetworkRouteServerPeerEndpoint1,
   VirtualizationType1,
   VolumeAttributeName,
   VolumeDetail,
+  VolumePlacement1,
   VolumeType1,
   VpcAttributeName,
   VpcEncryptionControlConfiguration,
@@ -334,9 +375,9 @@ const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 
 export const AcceptCapacityReservationBillingOwnershipRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      CapacityReservationId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      CapacityReservationId: Schema_String,
     }),
   );
 
@@ -345,9 +386,9 @@ export type AcceptCapacityReservationBillingOwnershipRequest =
 
 export const AcceptTransitGatewayClientVpnAttachmentRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayAttachmentId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayAttachmentId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -356,11 +397,11 @@ export type AcceptTransitGatewayClientVpnAttachmentRequest =
 
 export const AcceptTransitGatewayMulticastDomainAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayMulticastDomainId: Schema.optionalKey(Schema.String),
-      TransitGatewayAttachmentId: Schema.optionalKey(Schema.String),
-      SubnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayMulticastDomainId: optionalKey(Schema_String),
+      TransitGatewayAttachmentId: optionalKey(Schema_String),
+      SubnetIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -373,6 +414,12 @@ export const AcceptTransitGatewayPeeringAttachmentRequest =
 export type AcceptTransitGatewayPeeringAttachmentRequest =
   typeof AcceptTransitGatewayPeeringAttachmentRequest.Type;
 
+export const AcceptTransitGatewaySseConnectAttachmentRequest =
+  AcceptTransitGatewayClientVpnAttachmentRequest;
+
+export type AcceptTransitGatewaySseConnectAttachmentRequest =
+  typeof AcceptTransitGatewaySseConnectAttachmentRequest.Type;
+
 export const AcceptTransitGatewayVpcAttachmentRequest =
   AcceptTransitGatewayClientVpnAttachmentRequest;
 
@@ -381,13 +428,17 @@ export type AcceptTransitGatewayVpcAttachmentRequest =
 
 export const AcceptVpcEndpointConnectionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ServiceId: Schema.String,
-      VpcEndpointIds: Schema.Array(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ServiceId: Schema_String,
+      VpcEndpointIds: Schema_Array(Schema_String),
+      TransitGatewayAttachmentIds: optionalKey(
+        Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(50)),
+      ),
     }).pipe(
       encodeKeys({
         VpcEndpointIds: "VpcEndpointId",
+        TransitGatewayAttachmentIds: "TransitGatewayAttachmentId",
       }),
     ),
   );
@@ -397,9 +448,9 @@ export type AcceptVpcEndpointConnectionsRequest =
 
 export const AcceptVpcPeeringConnectionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      VpcPeeringConnectionId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      VpcPeeringConnectionId: Schema_String,
     }),
   );
 
@@ -407,11 +458,11 @@ export type AcceptVpcPeeringConnectionRequest =
   typeof AcceptVpcPeeringConnectionRequest.Type;
 
 export const AdvertiseByoipCidrRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Cidr: Schema.String,
-    Asn: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    NetworkBorderGroup: Schema.optionalKey(Schema.String),
+  Struct({
+    Cidr: Schema_String,
+    Asn: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    NetworkBorderGroup: optionalKey(Schema_String),
   }),
 );
 
@@ -419,11 +470,11 @@ export type AdvertiseByoipCidrRequest = typeof AdvertiseByoipCidrRequest.Type;
 
 export const ApplySecurityGroupsToClientVpnTargetNetworkRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      VpcId: Schema.String,
-      SecurityGroupIds: Schema.Array(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      VpcId: Schema_String,
+      SecurityGroupIds: Schema_Array(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         SecurityGroupIds: "SecurityGroupId",
@@ -435,14 +486,12 @@ export type ApplySecurityGroupsToClientVpnTargetNetworkRequest =
   typeof ApplySecurityGroupsToClientVpnTargetNetworkRequest.Type;
 
 export const AssignIpv6AddressesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Ipv6PrefixCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    Ipv6Prefixes: Schema.optionalKey(Schema.Array(Schema.String)),
-    NetworkInterfaceId: Schema.String,
-    Ipv6Addresses: Schema.optionalKey(Schema.Array(Schema.String)),
-    Ipv6AddressCount: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
+  Struct({
+    Ipv6PrefixCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Ipv6Prefixes: optionalKey(Schema_Array(Schema_String)),
+    NetworkInterfaceId: Schema_String,
+    Ipv6Addresses: optionalKey(Schema_Array(Schema_String)),
+    Ipv6AddressCount: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).pipe(
     encodeKeys({
       Ipv6Prefixes: "Ipv6Prefix",
@@ -454,17 +503,15 @@ export type AssignIpv6AddressesRequest = typeof AssignIpv6AddressesRequest.Type;
 
 export const AssignPrivateIpAddressesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Ipv4Prefixes: Schema.optionalKey(Schema.Array(Schema.String)),
-      Ipv4PrefixCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+    Struct({
+      Ipv4Prefixes: optionalKey(Schema_Array(Schema_String)),
+      Ipv4PrefixCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NetworkInterfaceId: Schema_String,
+      PrivateIpAddresses: optionalKey(Schema_Array(Schema_String)),
+      SecondaryPrivateIpAddressCount: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      NetworkInterfaceId: Schema.String,
-      PrivateIpAddresses: Schema.optionalKey(Schema.Array(Schema.String)),
-      SecondaryPrivateIpAddressCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      AllowReassignment: Schema.optionalKey(Schema.Boolean),
+      AllowReassignment: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Ipv4Prefixes: "Ipv4Prefix",
@@ -478,21 +525,21 @@ export type AssignPrivateIpAddressesRequest =
 
 export const AssignPrivateNatGatewayAddressRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NatGatewayId: Schema.String,
-      PrivateIpAddresses: Schema.optionalKey(Schema.Array(Schema.String)),
-      PrivateIpAddressCount: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      NatGatewayId: Schema_String,
+      PrivateIpAddresses: optionalKey(Schema_Array(Schema_String)),
+      PrivateIpAddressCount: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(31).annotate({
+          isLessThanOrEqualTo(31).annotate({
             expected: "a value less than or equal to 31",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         PrivateIpAddresses: "PrivateIpAddress",
@@ -504,14 +551,14 @@ export type AssignPrivateNatGatewayAddressRequest =
   typeof AssignPrivateNatGatewayAddressRequest.Type;
 
 export const AssociateAddressRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AllocationId: Schema.optionalKey(Schema.String),
-    InstanceId: Schema.optionalKey(Schema.String),
-    PublicIp: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    NetworkInterfaceId: Schema.optionalKey(Schema.String),
-    PrivateIpAddress: Schema.optionalKey(Schema.String),
-    AllowReassociation: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    AllocationId: optionalKey(Schema_String),
+    InstanceId: optionalKey(Schema_String),
+    PublicIp: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    NetworkInterfaceId: optionalKey(Schema_String),
+    PrivateIpAddress: optionalKey(Schema_String),
+    AllowReassociation: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -519,13 +566,13 @@ export type AssociateAddressRequest = typeof AssociateAddressRequest.Type;
 
 export const AssociateCapacityReservationBillingOwnerRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      CapacityReservationId: Schema.String,
-      UnusedReservationBillingOwnerId: Schema.String.check(
-        Schema.isMinCodePoints(12),
-        Schema.isMaxCodePoints(12),
-        schemaPattern_3,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      CapacityReservationId: Schema_String,
+      UnusedReservationBillingOwnerId: Schema_String.check(
+        isMinCodePoints(12),
+        isMaxCodePoints(12),
+        schemaPattern_5,
       ),
     }),
   );
@@ -535,13 +582,13 @@ export type AssociateCapacityReservationBillingOwnerRequest =
 
 export const AssociateClientVpnTargetNetworkRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      SubnetId: Schema.optionalKey(Schema.String),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      AvailabilityZone: Schema.optionalKey(Schema.String),
-      AvailabilityZoneId: Schema.optionalKey(Schema.String),
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      SubnetId: optionalKey(Schema_String),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      AvailabilityZone: optionalKey(Schema_String),
+      AvailabilityZoneId: optionalKey(Schema_String),
     }),
   );
 
@@ -550,10 +597,10 @@ export type AssociateClientVpnTargetNetworkRequest =
 
 export const AssociateDhcpOptionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DhcpOptionsId: Schema.String,
-      VpcId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      DhcpOptionsId: Schema_String,
+      VpcId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -562,10 +609,10 @@ export type AssociateDhcpOptionsRequest =
 
 export const AssociateEnclaveCertificateIamRoleRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CertificateArn: Schema.String,
-      RoleArn: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      CertificateArn: Schema_String,
+      RoleArn: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -573,24 +620,34 @@ export type AssociateEnclaveCertificateIamRoleRequest =
   typeof AssociateEnclaveCertificateIamRoleRequest.Type;
 
 export const AssociateIpamByoasnRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Asn: Schema.String,
-    Cidr: Schema.String,
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    Asn: Schema_String,
+    Cidr: Schema_String,
   }),
 );
 
 export type AssociateIpamByoasnRequest = typeof AssociateIpamByoasnRequest.Type;
 
+export const AssociateKmsKeyIdRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    SnapshotId: optionalKey(Schema_String),
+    KmsKeyId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
+  }),
+);
+
+export type AssociateKmsKeyIdRequest = typeof AssociateKmsKeyIdRequest.Type;
+
 export const AssociateNatGatewayAddressRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NatGatewayId: Schema.String,
-      AllocationIds: Schema.Array(Schema.String),
-      PrivateIpAddresses: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      AvailabilityZone: Schema.optionalKey(Schema.String),
-      AvailabilityZoneId: Schema.optionalKey(Schema.String),
+    Struct({
+      NatGatewayId: Schema_String,
+      AllocationIds: Schema_Array(Schema_String),
+      PrivateIpAddresses: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+      AvailabilityZone: optionalKey(Schema_String),
+      AvailabilityZoneId: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         AllocationIds: "AllocationId",
@@ -604,10 +661,10 @@ export type AssociateNatGatewayAddressRequest =
 
 export const AssociateRouteServerRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RouteServerId: Schema.String,
-      VpcId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      RouteServerId: Schema_String,
+      VpcId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -615,12 +672,12 @@ export type AssociateRouteServerRequest =
   typeof AssociateRouteServerRequest.Type;
 
 export const AssociateRouteTableRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    GatewayId: Schema.optionalKey(Schema.String),
-    PublicIpv4Pool: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    SubnetId: Schema.optionalKey(Schema.String),
-    RouteTableId: Schema.String,
+  Struct({
+    GatewayId: optionalKey(Schema_String),
+    PublicIpv4Pool: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    SubnetId: optionalKey(Schema_String),
+    RouteTableId: Schema_String,
   }),
 );
 
@@ -628,10 +685,10 @@ export type AssociateRouteTableRequest = typeof AssociateRouteTableRequest.Type;
 
 export const AssociateSecurityGroupVpcRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      GroupId: Schema.String,
-      VpcId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      GroupId: Schema_String,
+      VpcId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -640,13 +697,11 @@ export type AssociateSecurityGroupVpcRequest =
 
 export const AssociateSubnetCidrBlockRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Ipv6IpamPoolId: Schema.optionalKey(Schema.String),
-      Ipv6NetmaskLength: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      SubnetId: Schema.String,
-      Ipv6CidrBlock: Schema.optionalKey(Schema.String),
+    Struct({
+      Ipv6IpamPoolId: optionalKey(Schema_String),
+      Ipv6NetmaskLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+      SubnetId: Schema_String,
+      Ipv6CidrBlock: optionalKey(Schema_String),
     }),
 );
 
@@ -655,11 +710,11 @@ export type AssociateSubnetCidrBlockRequest =
 
 export const AssociateTransitGatewayMulticastDomainRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayMulticastDomainId: Schema.String,
-      TransitGatewayAttachmentId: Schema.String,
-      SubnetIds: Schema.Array(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayMulticastDomainId: Schema_String,
+      TransitGatewayAttachmentId: Schema_String,
+      SubnetIds: Schema_Array(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -668,10 +723,10 @@ export type AssociateTransitGatewayMulticastDomainRequest =
 
 export const AssociateTransitGatewayPolicyTableRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayPolicyTableId: Schema.String,
-      TransitGatewayAttachmentId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayPolicyTableId: Schema_String,
+      TransitGatewayAttachmentId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -680,10 +735,10 @@ export type AssociateTransitGatewayPolicyTableRequest =
 
 export const AssociateTransitGatewayRouteTableRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayRouteTableId: Schema.String,
-      TransitGatewayAttachmentId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayRouteTableId: Schema_String,
+      TransitGatewayAttachmentId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -692,13 +747,13 @@ export type AssociateTransitGatewayRouteTableRequest =
 
 export const AssociateTrunkInterfaceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      BranchInterfaceId: Schema.String,
-      TrunkInterfaceId: Schema.String,
-      VlanId: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      GreKey: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      BranchInterfaceId: Schema_String,
+      TrunkInterfaceId: Schema_String,
+      VlanId: optionalKey(Schema_Number.check(Schema_isFinite())),
+      GreKey: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -707,21 +762,17 @@ export type AssociateTrunkInterfaceRequest =
 
 export const AssociateVpcCidrBlockRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CidrBlock: Schema.optionalKey(Schema.String),
-      Ipv6CidrBlockNetworkBorderGroup: Schema.optionalKey(Schema.String),
-      Ipv6Pool: Schema.optionalKey(Schema.String),
-      Ipv6CidrBlock: Schema.optionalKey(Schema.String),
-      Ipv4IpamPoolId: Schema.optionalKey(Schema.String),
-      Ipv4NetmaskLength: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      Ipv6IpamPoolId: Schema.optionalKey(Schema.String),
-      Ipv6NetmaskLength: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      VpcId: Schema.String,
-      AmazonProvidedIpv6CidrBlock: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      CidrBlock: optionalKey(Schema_String),
+      Ipv6CidrBlockNetworkBorderGroup: optionalKey(Schema_String),
+      Ipv6Pool: optionalKey(Schema_String),
+      Ipv6CidrBlock: optionalKey(Schema_String),
+      Ipv4IpamPoolId: optionalKey(Schema_String),
+      Ipv4NetmaskLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Ipv6IpamPoolId: optionalKey(Schema_String),
+      Ipv6NetmaskLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+      VpcId: Schema_String,
+      AmazonProvidedIpv6CidrBlock: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -730,11 +781,11 @@ export type AssociateVpcCidrBlockRequest =
 
 export const AttachClassicLinkVpcRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceId: Schema.String,
-      VpcId: Schema.String,
-      Groups: Schema.Array(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceId: Schema_String,
+      VpcId: Schema_String,
+      Groups: Schema_Array(Schema_String),
     }).pipe(
       encodeKeys({
         Groups: "SecurityGroupId",
@@ -747,13 +798,13 @@ export type AttachClassicLinkVpcRequest =
 
 export const AttachImageWatermarkRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ImageId: Schema.String,
-      WatermarkName: Schema.String.check(
-        Schema.isMinCodePoints(3),
-        Schema.isMaxCodePoints(128),
+    Struct({
+      ImageId: Schema_String,
+      WatermarkName: Schema_String.check(
+        isMinCodePoints(3),
+        isMaxCodePoints(128),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -762,10 +813,10 @@ export type AttachImageWatermarkRequest =
 
 export const AttachInternetGatewayRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InternetGatewayId: Schema.String,
-      VpcId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InternetGatewayId: Schema_String,
+      VpcId: Schema_String,
     }),
 );
 
@@ -774,11 +825,11 @@ export type AttachInternetGatewayRequest =
 
 export const AttachVerifiedAccessTrustProviderRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessInstanceId: Schema.String,
-      VerifiedAccessTrustProviderId: Schema.String,
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      VerifiedAccessInstanceId: Schema_String,
+      VerifiedAccessTrustProviderId: Schema_String,
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -786,22 +837,22 @@ export type AttachVerifiedAccessTrustProviderRequest =
   typeof AttachVerifiedAccessTrustProviderRequest.Type;
 
 export const AttachVolumeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Device: Schema.String,
-    InstanceId: Schema.String,
-    VolumeId: Schema.String,
-    EbsCardIndex: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    Device: Schema_String,
+    InstanceId: Schema_String,
+    VolumeId: Schema_String,
+    EbsCardIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type AttachVolumeRequest = typeof AttachVolumeRequest.Type;
 
 export const AttachVpnGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    VpcId: Schema.String,
-    VpnGatewayId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    VpcId: Schema_String,
+    VpnGatewayId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -809,14 +860,14 @@ export type AttachVpnGatewayRequest = typeof AttachVpnGatewayRequest.Type;
 
 export const AuthorizeClientVpnIngressRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      TargetNetworkCidr: Schema.String,
-      AccessGroupId: Schema.optionalKey(Schema.String),
-      AuthorizeAllGroups: Schema.optionalKey(Schema.Boolean),
-      Description: Schema.optionalKey(Schema.String),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      TargetNetworkCidr: Schema_String,
+      AccessGroupId: optionalKey(Schema_String),
+      AuthorizeAllGroups: optionalKey(Schema_Boolean),
+      Description: optionalKey(Schema_String),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -825,12 +876,12 @@ export type AuthorizeClientVpnIngressRequest =
 
 export const BatchModifyIpamRoutingPolicyRegistrationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamInternetRegistryAssociationId: Schema.String,
-      DeltaJson: Schema.String,
-      Force: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamInternetRegistryAssociationId: Schema_String,
+      DeltaJson: Schema_String,
+      Force: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
     }),
   );
 
@@ -838,9 +889,9 @@ export type BatchModifyIpamRoutingPolicyRegistrationsRequest =
   typeof BatchModifyIpamRoutingPolicyRegistrationsRequest.Type;
 
 export const CancelBundleTaskRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BundleId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    BundleId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -848,9 +899,9 @@ export type CancelBundleTaskRequest = typeof CancelBundleTaskRequest.Type;
 
 export const CancelCapacityReservationFleetsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      CapacityReservationFleetIds: Schema.Array(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      CapacityReservationFleetIds: Schema_Array(Schema_String),
     }).pipe(
       encodeKeys({
         CapacityReservationFleetIds: "CapacityReservationFleetId",
@@ -862,10 +913,10 @@ export type CancelCapacityReservationFleetsRequest =
   typeof CancelCapacityReservationFleetsRequest.Type;
 
 export const CancelConversionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    ConversionTaskId: Schema.String,
-    ReasonMessage: Schema.optionalKey(Schema.String),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    ConversionTaskId: Schema_String,
+    ReasonMessage: optionalKey(Schema_String),
   }),
 );
 
@@ -873,9 +924,9 @@ export type CancelConversionRequest = typeof CancelConversionRequest.Type;
 
 export const CancelDeclarativePoliciesReportRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ReportId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ReportId: Schema_String,
     }),
   );
 
@@ -883,8 +934,8 @@ export type CancelDeclarativePoliciesReportRequest =
   typeof CancelDeclarativePoliciesReportRequest.Type;
 
 export const CancelExportTaskRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ExportTaskId: Schema.String,
+  Struct({
+    ExportTaskId: Schema_String,
   }),
 );
 
@@ -892,9 +943,9 @@ export type CancelExportTaskRequest = typeof CancelExportTaskRequest.Type;
 
 export const CancelImageLaunchPermissionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ImageId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ImageId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -902,10 +953,10 @@ export type CancelImageLaunchPermissionRequest =
   typeof CancelImageLaunchPermissionRequest.Type;
 
 export const CancelImportTaskRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CancelReason: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    ImportTaskId: Schema.optionalKey(Schema.String),
+  Struct({
+    CancelReason: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    ImportTaskId: optionalKey(Schema_String),
   }),
 );
 
@@ -913,8 +964,8 @@ export type CancelImportTaskRequest = typeof CancelImportTaskRequest.Type;
 
 export const CancelReservedInstancesListingRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ReservedInstancesListingId: Schema.String,
+    Struct({
+      ReservedInstancesListingId: Schema_String,
     }),
   );
 
@@ -923,10 +974,10 @@ export type CancelReservedInstancesListingRequest =
 
 export const CancelSpotFleetRequestsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SpotFleetRequestIds: Schema.Array(Schema.String),
-      TerminateInstances: Schema.Boolean,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      SpotFleetRequestIds: Schema_Array(Schema_String),
+      TerminateInstances: Schema_Boolean,
     }).pipe(
       encodeKeys({
         SpotFleetRequestIds: "SpotFleetRequestId",
@@ -939,9 +990,9 @@ export type CancelSpotFleetRequestsRequest =
 
 export const CancelSpotInstanceRequestsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SpotInstanceRequestIds: Schema.Array(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      SpotInstanceRequestIds: Schema_Array(Schema_String),
     }).pipe(
       encodeKeys({
         SpotInstanceRequestIds: "SpotInstanceRequestId",
@@ -954,10 +1005,10 @@ export type CancelSpotInstanceRequestsRequest =
 
 export const ConfirmProductInstanceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      InstanceId: Schema.String,
-      ProductCode: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      InstanceId: Schema_String,
+      ProductCode: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -965,13 +1016,13 @@ export type ConfirmProductInstanceRequest =
   typeof ConfirmProductInstanceRequest.Type;
 
 export const CopyFpgaImageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    SourceFpgaImageId: Schema.String,
-    Description: Schema.optionalKey(Schema.String),
-    Name: Schema.optionalKey(Schema.String),
-    SourceRegion: Schema.String,
-    ClientToken: Schema.optionalKey(Schema.String),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    SourceFpgaImageId: Schema_String,
+    Description: optionalKey(Schema_String),
+    Name: optionalKey(Schema_String),
+    SourceRegion: Schema_String,
+    ClientToken: optionalKey(Schema_String),
   }),
 );
 
@@ -979,13 +1030,13 @@ export type CopyFpgaImageRequest = typeof CopyFpgaImageRequest.Type;
 
 export const CreateClientVpnRouteRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      DestinationCidrBlock: Schema.String,
-      TargetVpcSubnetId: Schema.optionalKey(Schema.String),
-      Description: Schema.optionalKey(Schema.String),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      DestinationCidrBlock: Schema_String,
+      TargetVpcSubnetId: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -993,29 +1044,29 @@ export type CreateClientVpnRouteRequest =
   typeof CreateClientVpnRouteRequest.Type;
 
 export const CreateCoipCidrRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Cidr: Schema.String,
-    CoipPoolId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    Cidr: Schema_String,
+    CoipPoolId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type CreateCoipCidrRequest = typeof CreateCoipCidrRequest.Type;
 
 export const CreateDefaultSubnetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AvailabilityZone: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Ipv6Native: Schema.optionalKey(Schema.Boolean),
-    AvailabilityZoneId: Schema.optionalKey(Schema.String),
+  Struct({
+    AvailabilityZone: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    Ipv6Native: optionalKey(Schema_Boolean),
+    AvailabilityZoneId: optionalKey(Schema_String),
   }),
 );
 
 export type CreateDefaultSubnetRequest = typeof CreateDefaultSubnetRequest.Type;
 
 export const CreateDefaultVpcRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -1023,26 +1074,26 @@ export type CreateDefaultVpcRequest = typeof CreateDefaultVpcRequest.Type;
 
 export const CreateIpamRoutingPolicyRegistrationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamInternetRegistryAssociationId: Schema.String,
-      Cidr: Schema.String,
-      Asns: Schema.Array(Schema.String),
-      PermitMoreSpecificAnnouncements: Schema.optionalKey(Schema.Boolean),
-      MaxLength: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamInternetRegistryAssociationId: Schema_String,
+      Cidr: Schema_String,
+      Asns: Schema_Array(Schema_String),
+      PermitMoreSpecificAnnouncements: optionalKey(Schema_Boolean),
+      MaxLength: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(48).annotate({
+          isLessThanOrEqualTo(48).annotate({
             expected: "a value less than or equal to 48",
           }),
         ),
       ),
-      Description: Schema.optionalKey(Schema.String),
-      Force: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
+      Description: optionalKey(Schema_String),
+      Force: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Asns: "Asn",
@@ -1055,13 +1106,13 @@ export type CreateIpamRoutingPolicyRegistrationRequest =
 
 export const CreateLocalGatewayRouteRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DestinationCidrBlock: Schema.optionalKey(Schema.String),
-      LocalGatewayRouteTableId: Schema.String,
-      LocalGatewayVirtualInterfaceGroupId: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NetworkInterfaceId: Schema.optionalKey(Schema.String),
-      DestinationPrefixListId: Schema.optionalKey(Schema.String),
+    Struct({
+      DestinationCidrBlock: optionalKey(Schema_String),
+      LocalGatewayRouteTableId: Schema_String,
+      LocalGatewayVirtualInterfaceGroupId: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      NetworkInterfaceId: optionalKey(Schema_String),
+      DestinationPrefixListId: optionalKey(Schema_String),
     }),
 );
 
@@ -1069,24 +1120,24 @@ export type CreateLocalGatewayRouteRequest =
   typeof CreateLocalGatewayRouteRequest.Type;
 
 export const CreateRouteRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DestinationPrefixListId: Schema.optionalKey(Schema.String),
-    VpcEndpointId: Schema.optionalKey(Schema.String),
-    TransitGatewayId: Schema.optionalKey(Schema.String),
-    LocalGatewayId: Schema.optionalKey(Schema.String),
-    CarrierGatewayId: Schema.optionalKey(Schema.String),
-    CoreNetworkArn: Schema.optionalKey(Schema.String),
-    OdbNetworkArn: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    RouteTableId: Schema.String,
-    DestinationCidrBlock: Schema.optionalKey(Schema.String),
-    GatewayId: Schema.optionalKey(Schema.String),
-    DestinationIpv6CidrBlock: Schema.optionalKey(Schema.String),
-    EgressOnlyInternetGatewayId: Schema.optionalKey(Schema.String),
-    InstanceId: Schema.optionalKey(Schema.String),
-    NetworkInterfaceId: Schema.optionalKey(Schema.String),
-    VpcPeeringConnectionId: Schema.optionalKey(Schema.String),
-    NatGatewayId: Schema.optionalKey(Schema.String),
+  Struct({
+    DestinationPrefixListId: optionalKey(Schema_String),
+    VpcEndpointId: optionalKey(Schema_String),
+    TransitGatewayId: optionalKey(Schema_String),
+    LocalGatewayId: optionalKey(Schema_String),
+    CarrierGatewayId: optionalKey(Schema_String),
+    CoreNetworkArn: optionalKey(Schema_String),
+    OdbNetworkArn: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    RouteTableId: Schema_String,
+    DestinationCidrBlock: optionalKey(Schema_String),
+    GatewayId: optionalKey(Schema_String),
+    DestinationIpv6CidrBlock: optionalKey(Schema_String),
+    EgressOnlyInternetGatewayId: optionalKey(Schema_String),
+    InstanceId: optionalKey(Schema_String),
+    NetworkInterfaceId: optionalKey(Schema_String),
+    VpcPeeringConnectionId: optionalKey(Schema_String),
+    NatGatewayId: optionalKey(Schema_String),
   }),
 );
 
@@ -1094,10 +1145,10 @@ export type CreateRouteRequest = typeof CreateRouteRequest.Type;
 
 export const CreateSpotDatafeedSubscriptionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Bucket: Schema.String,
-      Prefix: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Bucket: Schema_String,
+      Prefix: optionalKey(Schema_String),
     }),
   );
 
@@ -1106,12 +1157,12 @@ export type CreateSpotDatafeedSubscriptionRequest =
 
 export const CreateTransitGatewayPrefixListReferenceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayRouteTableId: Schema.String,
-      PrefixListId: Schema.String,
-      TransitGatewayAttachmentId: Schema.optionalKey(Schema.String),
-      Blackhole: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayRouteTableId: Schema_String,
+      PrefixListId: Schema_String,
+      TransitGatewayAttachmentId: optionalKey(Schema_String),
+      Blackhole: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1120,12 +1171,12 @@ export type CreateTransitGatewayPrefixListReferenceRequest =
 
 export const CreateTransitGatewayRouteRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DestinationCidrBlock: Schema.String,
-      TransitGatewayRouteTableId: Schema.String,
-      TransitGatewayAttachmentId: Schema.optionalKey(Schema.String),
-      Blackhole: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      DestinationCidrBlock: Schema_String,
+      TransitGatewayRouteTableId: Schema_String,
+      TransitGatewayAttachmentId: optionalKey(Schema_String),
+      Blackhole: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1134,13 +1185,13 @@ export type CreateTransitGatewayRouteRequest =
 
 export const CreateVpcEndpointConnectionNotificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ServiceId: Schema.optionalKey(Schema.String),
-      VpcEndpointId: Schema.optionalKey(Schema.String),
-      ConnectionNotificationArn: Schema.String,
-      ConnectionEvents: Schema.Array(Schema.String),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ServiceId: optionalKey(Schema_String),
+      VpcEndpointId: optionalKey(Schema_String),
+      ConnectionNotificationArn: Schema_String,
+      ConnectionEvents: Schema_Array(Schema_String),
+      ClientToken: optionalKey(Schema_String),
     }),
   );
 
@@ -1149,9 +1200,9 @@ export type CreateVpcEndpointConnectionNotificationRequest =
 
 export const CreateVpnConnectionRouteRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DestinationCidrBlock: Schema.String,
-      VpnConnectionId: Schema.String,
+    Struct({
+      DestinationCidrBlock: Schema_String,
+      VpnConnectionId: Schema_String,
     }),
 );
 
@@ -1160,10 +1211,10 @@ export type CreateVpnConnectionRouteRequest =
 
 export const DeleteApplicationStatusCheckRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ApplicationStatusCheckId: Schema.String,
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ApplicationStatusCheckId: Schema_String,
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1172,9 +1223,9 @@ export type DeleteApplicationStatusCheckRequest =
 
 export const DeleteCapacityManagerDataExportRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityManagerDataExportId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      CapacityManagerDataExportId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1183,9 +1234,9 @@ export type DeleteCapacityManagerDataExportRequest =
 
 export const DeleteCarrierGatewayRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CarrierGatewayId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      CarrierGatewayId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -1194,9 +1245,9 @@ export type DeleteCarrierGatewayRequest =
 
 export const DeleteClientVpnEndpointRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -1211,11 +1262,11 @@ export type DeleteClientVpnEndpointAuthorizationPolicyRequest =
 
 export const DeleteClientVpnRouteRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      TargetVpcSubnetId: Schema.optionalKey(Schema.String),
-      DestinationCidrBlock: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      TargetVpcSubnetId: optionalKey(Schema_String),
+      DestinationCidrBlock: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -1227,9 +1278,9 @@ export const DeleteCoipCidrRequest = CreateCoipCidrRequest;
 export type DeleteCoipCidrRequest = typeof DeleteCoipCidrRequest.Type;
 
 export const DeleteCoipPoolRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CoipPoolId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    CoipPoolId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -1237,9 +1288,9 @@ export type DeleteCoipPoolRequest = typeof DeleteCoipPoolRequest.Type;
 
 export const DeleteCustomerGatewayRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CustomerGatewayId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      CustomerGatewayId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -1247,9 +1298,9 @@ export type DeleteCustomerGatewayRequest =
   typeof DeleteCustomerGatewayRequest.Type;
 
 export const DeleteDhcpOptionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DhcpOptionsId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    DhcpOptionsId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -1257,9 +1308,9 @@ export type DeleteDhcpOptionsRequest = typeof DeleteDhcpOptionsRequest.Type;
 
 export const DeleteEgressOnlyInternetGatewayRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      EgressOnlyInternetGatewayId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      EgressOnlyInternetGatewayId: Schema_String,
     }),
   );
 
@@ -1267,10 +1318,10 @@ export type DeleteEgressOnlyInternetGatewayRequest =
   typeof DeleteEgressOnlyInternetGatewayRequest.Type;
 
 export const DeleteFleetsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    FleetIds: Schema.Array(Schema.String),
-    TerminateInstances: Schema.Boolean,
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    FleetIds: Schema_Array(Schema_String),
+    TerminateInstances: Schema_Boolean,
   }).pipe(
     encodeKeys({
       FleetIds: "FleetId",
@@ -1281,9 +1332,9 @@ export const DeleteFleetsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteFleetsRequest = typeof DeleteFleetsRequest.Type;
 
 export const DeleteFlowLogsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    FlowLogIds: Schema.Array(Schema.String),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    FlowLogIds: Schema_Array(Schema_String),
   }).pipe(
     encodeKeys({
       FlowLogIds: "FlowLogId",
@@ -1294,9 +1345,9 @@ export const DeleteFlowLogsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteFlowLogsRequest = typeof DeleteFlowLogsRequest.Type;
 
 export const DeleteFpgaImageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    FpgaImageId: Schema.String,
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    FpgaImageId: Schema_String,
   }),
 );
 
@@ -1304,9 +1355,9 @@ export type DeleteFpgaImageRequest = typeof DeleteFpgaImageRequest.Type;
 
 export const DeleteImageUsageReportRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ReportId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ReportId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -1315,9 +1366,9 @@ export type DeleteImageUsageReportRequest =
 
 export const DeleteInstanceConnectEndpointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceConnectEndpointId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceConnectEndpointId: Schema_String,
     }),
   );
 
@@ -1326,10 +1377,10 @@ export type DeleteInstanceConnectEndpointRequest =
 
 export const DeleteInstanceEventWindowRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ForceDelete: Schema.optionalKey(Schema.Boolean),
-      InstanceEventWindowId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ForceDelete: optionalKey(Schema_Boolean),
+      InstanceEventWindowId: Schema_String,
     }),
   );
 
@@ -1338,9 +1389,9 @@ export type DeleteInstanceEventWindowRequest =
 
 export const DeleteInternetGatewayRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InternetGatewayId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InternetGatewayId: Schema_String,
     }),
 );
 
@@ -1348,10 +1399,10 @@ export type DeleteInternetGatewayRequest =
   typeof DeleteInternetGatewayRequest.Type;
 
 export const DeleteIpamRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    IpamId: Schema.String,
-    Cascade: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    IpamId: Schema_String,
+    Cascade: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -1359,9 +1410,9 @@ export type DeleteIpamRequest = typeof DeleteIpamRequest.Type;
 
 export const DeleteIpamExternalResourceVerificationTokenRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamExternalResourceVerificationTokenId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamExternalResourceVerificationTokenId: Schema_String,
     }),
   );
 
@@ -1370,9 +1421,9 @@ export type DeleteIpamExternalResourceVerificationTokenRequest =
 
 export const DeleteIpamInternetRegistryAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamInternetRegistryAssociationId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamInternetRegistryAssociationId: Schema_String,
     }),
   );
 
@@ -1380,19 +1431,19 @@ export type DeleteIpamInternetRegistryAssociationRequest =
   typeof DeleteIpamInternetRegistryAssociationRequest.Type;
 
 export const DeleteIpamPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    IpamPolicyId: Schema.String,
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    IpamPolicyId: Schema_String,
   }),
 );
 
 export type DeleteIpamPolicyRequest = typeof DeleteIpamPolicyRequest.Type;
 
 export const DeleteIpamPoolRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    IpamPoolId: Schema.String,
-    Cascade: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    IpamPoolId: Schema_String,
+    Cascade: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -1400,9 +1451,9 @@ export type DeleteIpamPoolRequest = typeof DeleteIpamPoolRequest.Type;
 
 export const DeleteIpamPrefixListResolverRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPrefixListResolverId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPrefixListResolverId: Schema_String,
     }),
   );
 
@@ -1411,9 +1462,9 @@ export type DeleteIpamPrefixListResolverRequest =
 
 export const DeleteIpamPrefixListResolverTargetRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPrefixListResolverTargetId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPrefixListResolverTargetId: Schema_String,
     }),
   );
 
@@ -1422,9 +1473,9 @@ export type DeleteIpamPrefixListResolverTargetRequest =
 
 export const DeleteIpamResourceDiscoveryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamResourceDiscoveryId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamResourceDiscoveryId: Schema_String,
     }),
   );
 
@@ -1433,12 +1484,12 @@ export type DeleteIpamResourceDiscoveryRequest =
 
 export const DeleteIpamRoutingPolicyRegistrationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamInternetRegistryAssociationId: Schema.String,
-      Cidr: Schema.String,
-      Force: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamInternetRegistryAssociationId: Schema_String,
+      Cidr: Schema_String,
+      Force: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
     }),
   );
 
@@ -1446,19 +1497,19 @@ export type DeleteIpamRoutingPolicyRegistrationRequest =
   typeof DeleteIpamRoutingPolicyRegistrationRequest.Type;
 
 export const DeleteIpamScopeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    IpamScopeId: Schema.String,
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    IpamScopeId: Schema_String,
   }),
 );
 
 export type DeleteIpamScopeRequest = typeof DeleteIpamScopeRequest.Type;
 
 export const DeleteKeyPairRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyName: Schema.optionalKey(Schema.String),
-    KeyPairId: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    KeyName: optionalKey(Schema_String),
+    KeyPairId: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -1466,14 +1517,14 @@ export type DeleteKeyPairRequest = typeof DeleteKeyPairRequest.Type;
 
 export const DeleteLaunchTemplateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      LaunchTemplateId: Schema.optionalKey(Schema.String),
-      LaunchTemplateName: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinCodePoints(3),
-          Schema.isMaxCodePoints(128),
-          schemaPattern_4,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      LaunchTemplateId: optionalKey(Schema_String),
+      LaunchTemplateName: optionalKey(
+        Schema_String.check(
+          isMinCodePoints(3),
+          isMaxCodePoints(128),
+          schemaPattern_6,
         ),
       ),
     }),
@@ -1484,17 +1535,17 @@ export type DeleteLaunchTemplateRequest =
 
 export const DeleteLaunchTemplateVersionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      LaunchTemplateId: Schema.optionalKey(Schema.String),
-      LaunchTemplateName: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinCodePoints(3),
-          Schema.isMaxCodePoints(128),
-          schemaPattern_4,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      LaunchTemplateId: optionalKey(Schema_String),
+      LaunchTemplateName: optionalKey(
+        Schema_String.check(
+          isMinCodePoints(3),
+          isMaxCodePoints(128),
+          schemaPattern_6,
         ),
       ),
-      Versions: Schema.Array(Schema.String),
+      Versions: Schema_Array(Schema_String),
     }).pipe(
       encodeKeys({
         Versions: "LaunchTemplateVersion",
@@ -1507,11 +1558,11 @@ export type DeleteLaunchTemplateVersionsRequest =
 
 export const DeleteLocalGatewayRouteRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DestinationCidrBlock: Schema.optionalKey(Schema.String),
-      LocalGatewayRouteTableId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      DestinationPrefixListId: Schema.optionalKey(Schema.String),
+    Struct({
+      DestinationCidrBlock: optionalKey(Schema_String),
+      LocalGatewayRouteTableId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+      DestinationPrefixListId: optionalKey(Schema_String),
     }),
 );
 
@@ -1520,9 +1571,9 @@ export type DeleteLocalGatewayRouteRequest =
 
 export const DeleteLocalGatewayRouteTableRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayRouteTableId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      LocalGatewayRouteTableId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1531,9 +1582,9 @@ export type DeleteLocalGatewayRouteTableRequest =
 
 export const DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayRouteTableVirtualInterfaceGroupAssociationId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      LocalGatewayRouteTableVirtualInterfaceGroupAssociationId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1542,9 +1593,9 @@ export type DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationRequest 
 
 export const DeleteLocalGatewayRouteTableVpcAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayRouteTableVpcAssociationId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      LocalGatewayRouteTableVpcAssociationId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1553,9 +1604,9 @@ export type DeleteLocalGatewayRouteTableVpcAssociationRequest =
 
 export const DeleteLocalGatewayVirtualInterfaceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayVirtualInterfaceId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      LocalGatewayVirtualInterfaceId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1564,9 +1615,9 @@ export type DeleteLocalGatewayVirtualInterfaceRequest =
 
 export const DeleteLocalGatewayVirtualInterfaceGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayVirtualInterfaceGroupId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      LocalGatewayVirtualInterfaceGroupId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1575,28 +1626,39 @@ export type DeleteLocalGatewayVirtualInterfaceGroupRequest =
 
 export const DeleteManagedPrefixListRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      PrefixListId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      PrefixListId: Schema_String,
     }),
 );
 
 export type DeleteManagedPrefixListRequest =
   typeof DeleteManagedPrefixListRequest.Type;
 
+export const DeleteMetricCategoryRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      MetricCategoryId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+);
+
+export type DeleteMetricCategoryRequest =
+  typeof DeleteMetricCategoryRequest.Type;
+
 export const DeleteNatGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    NatGatewayId: Schema.String,
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    NatGatewayId: Schema_String,
   }),
 );
 
 export type DeleteNatGatewayRequest = typeof DeleteNatGatewayRequest.Type;
 
 export const DeleteNetworkAclRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    NetworkAclId: Schema.String,
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    NetworkAclId: Schema_String,
   }),
 );
 
@@ -1604,11 +1666,11 @@ export type DeleteNetworkAclRequest = typeof DeleteNetworkAclRequest.Type;
 
 export const DeleteNetworkAclEntryRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NetworkAclId: Schema.String,
-      RuleNumber: Schema.Number.check(Schema.isFinite()),
-      Egress: Schema.Boolean,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      NetworkAclId: Schema_String,
+      RuleNumber: Schema_Number.check(Schema_isFinite()),
+      Egress: Schema_Boolean,
     }),
 );
 
@@ -1617,9 +1679,9 @@ export type DeleteNetworkAclEntryRequest =
 
 export const DeleteNetworkInsightsAccessScopeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NetworkInsightsAccessScopeId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      NetworkInsightsAccessScopeId: Schema_String,
     }),
   );
 
@@ -1628,9 +1690,9 @@ export type DeleteNetworkInsightsAccessScopeRequest =
 
 export const DeleteNetworkInsightsAccessScopeAnalysisRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInsightsAccessScopeAnalysisId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      NetworkInsightsAccessScopeAnalysisId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1639,9 +1701,9 @@ export type DeleteNetworkInsightsAccessScopeAnalysisRequest =
 
 export const DeleteNetworkInsightsAnalysisRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NetworkInsightsAnalysisId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      NetworkInsightsAnalysisId: Schema_String,
     }),
   );
 
@@ -1650,9 +1712,9 @@ export type DeleteNetworkInsightsAnalysisRequest =
 
 export const DeleteNetworkInsightsPathRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NetworkInsightsPathId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      NetworkInsightsPathId: Schema_String,
     }),
   );
 
@@ -1661,9 +1723,9 @@ export type DeleteNetworkInsightsPathRequest =
 
 export const DeleteNetworkInterfaceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NetworkInterfaceId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      NetworkInterfaceId: Schema_String,
     }),
 );
 
@@ -1672,21 +1734,38 @@ export type DeleteNetworkInterfaceRequest =
 
 export const DeleteNetworkInterfacePermissionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInterfacePermissionId: Schema.String,
-      Force: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      NetworkInterfacePermissionId: Schema_String,
+      Force: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
 export type DeleteNetworkInterfacePermissionRequest =
   typeof DeleteNetworkInterfacePermissionRequest.Type;
 
+export const DeleteNetworkingFlexCostAllocationPoliciesRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      FcaPolicyIds: Schema_Array(
+        Schema_String.check(
+          isMinCodePoints(22),
+          isMaxCodePoints(22),
+          schemaPattern,
+        ),
+      ).check(isMinLength(1), isMaxLength(50)),
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type DeleteNetworkingFlexCostAllocationPoliciesRequest =
+  typeof DeleteNetworkingFlexCostAllocationPoliciesRequest.Type;
+
 export const DeletePlacementGroupRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      GroupName: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      GroupName: Schema_String,
     }),
 );
 
@@ -1695,10 +1774,10 @@ export type DeletePlacementGroupRequest =
 
 export const DeletePublicIpv4PoolRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      PoolId: Schema.String,
-      NetworkBorderGroup: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      PoolId: Schema_String,
+      NetworkBorderGroup: optionalKey(Schema_String),
     }),
 );
 
@@ -1707,11 +1786,11 @@ export type DeletePublicIpv4PoolRequest =
 
 export const DeleteQueuedReservedInstancesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ReservedInstancesIds: Schema.Array(Schema.String).check(
-        Schema.isMinLength(1),
-        Schema.isMaxLength(100),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ReservedInstancesIds: Schema_Array(Schema_String).check(
+        isMinLength(1),
+        isMaxLength(100),
       ),
     }).pipe(
       encodeKeys({
@@ -1724,21 +1803,21 @@ export type DeleteQueuedReservedInstancesRequest =
   typeof DeleteQueuedReservedInstancesRequest.Type;
 
 export const DeleteRouteRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DestinationPrefixListId: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    RouteTableId: Schema.String,
-    DestinationCidrBlock: Schema.optionalKey(Schema.String),
-    DestinationIpv6CidrBlock: Schema.optionalKey(Schema.String),
+  Struct({
+    DestinationPrefixListId: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    RouteTableId: Schema_String,
+    DestinationCidrBlock: optionalKey(Schema_String),
+    DestinationIpv6CidrBlock: optionalKey(Schema_String),
   }),
 );
 
 export type DeleteRouteRequest = typeof DeleteRouteRequest.Type;
 
 export const DeleteRouteServerRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RouteServerId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    RouteServerId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -1746,9 +1825,9 @@ export type DeleteRouteServerRequest = typeof DeleteRouteServerRequest.Type;
 
 export const DeleteRouteServerEndpointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RouteServerEndpointId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      RouteServerEndpointId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1757,9 +1836,9 @@ export type DeleteRouteServerEndpointRequest =
 
 export const DeleteRouteServerPeerRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RouteServerPeerId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      RouteServerPeerId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -1767,9 +1846,9 @@ export type DeleteRouteServerPeerRequest =
   typeof DeleteRouteServerPeerRequest.Type;
 
 export const DeleteRouteTableRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    RouteTableId: Schema.String,
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    RouteTableId: Schema_String,
   }),
 );
 
@@ -1777,22 +1856,46 @@ export type DeleteRouteTableRequest = typeof DeleteRouteTableRequest.Type;
 
 export const DeleteSecondaryNetworkRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SecondaryNetworkId: Schema.String,
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      SecondaryNetworkId: Schema_String,
     }),
 );
 
 export type DeleteSecondaryNetworkRequest =
   typeof DeleteSecondaryNetworkRequest.Type;
 
+export const DeleteSecondaryNetworkAclRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      SecondaryNetworkAclId: Schema_String,
+    }),
+  );
+
+export type DeleteSecondaryNetworkAclRequest =
+  typeof DeleteSecondaryNetworkAclRequest.Type;
+
+export const DeleteSecondaryNetworkAclAssociationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      SecondaryNetworkAclAssociationId: Schema_String,
+    }),
+  );
+
+export type DeleteSecondaryNetworkAclAssociationRequest =
+  typeof DeleteSecondaryNetworkAclAssociationRequest.Type;
+
 export const DeleteSecondarySubnetRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SecondarySubnetId: Schema.String,
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      SecondarySubnetId: Schema_String,
     }),
 );
 
@@ -1800,19 +1903,19 @@ export type DeleteSecondarySubnetRequest =
   typeof DeleteSecondarySubnetRequest.Type;
 
 export const DeleteSecurityGroupRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    GroupId: Schema.optionalKey(Schema.String),
-    GroupName: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    GroupId: optionalKey(Schema_String),
+    GroupName: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type DeleteSecurityGroupRequest = typeof DeleteSecurityGroupRequest.Type;
 
 export const DeleteSnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SnapshotId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    SnapshotId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -1824,9 +1927,9 @@ export type DeleteSpotDatafeedSubscriptionRequest =
   typeof DeleteSpotDatafeedSubscriptionRequest.Type;
 
 export const DeleteSubnetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SubnetId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    SubnetId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -1834,9 +1937,9 @@ export type DeleteSubnetRequest = typeof DeleteSubnetRequest.Type;
 
 export const DeleteSubnetCidrReservationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SubnetCidrReservationId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      SubnetCidrReservationId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1845,9 +1948,9 @@ export type DeleteSubnetCidrReservationRequest =
 
 export const DeleteTrafficMirrorFilterRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TrafficMirrorFilterId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TrafficMirrorFilterId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1856,9 +1959,9 @@ export type DeleteTrafficMirrorFilterRequest =
 
 export const DeleteTrafficMirrorFilterRuleRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TrafficMirrorFilterRuleId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TrafficMirrorFilterRuleId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1867,9 +1970,9 @@ export type DeleteTrafficMirrorFilterRuleRequest =
 
 export const DeleteTrafficMirrorSessionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TrafficMirrorSessionId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TrafficMirrorSessionId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1878,9 +1981,9 @@ export type DeleteTrafficMirrorSessionRequest =
 
 export const DeleteTrafficMirrorTargetRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TrafficMirrorTargetId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TrafficMirrorTargetId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1889,9 +1992,9 @@ export type DeleteTrafficMirrorTargetRequest =
 
 export const DeleteTransitGatewayRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      TransitGatewayId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -1912,9 +2015,9 @@ export type DeleteTransitGatewayConnectRequest =
 
 export const DeleteTransitGatewayConnectPeerRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayConnectPeerId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayConnectPeerId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1923,9 +2026,9 @@ export type DeleteTransitGatewayConnectPeerRequest =
 
 export const DeleteTransitGatewayMeteringPolicyRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayMeteringPolicyId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayMeteringPolicyId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1934,10 +2037,10 @@ export type DeleteTransitGatewayMeteringPolicyRequest =
 
 export const DeleteTransitGatewayMeteringPolicyEntryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayMeteringPolicyId: Schema.String,
-      PolicyRuleNumber: Schema.Number.check(Schema.isFinite()),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayMeteringPolicyId: Schema_String,
+      PolicyRuleNumber: Schema_Number.check(Schema_isFinite()),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1946,14 +2049,20 @@ export type DeleteTransitGatewayMeteringPolicyEntryRequest =
 
 export const DeleteTransitGatewayMulticastDomainRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayMulticastDomainId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayMulticastDomainId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
 export type DeleteTransitGatewayMulticastDomainRequest =
   typeof DeleteTransitGatewayMulticastDomainRequest.Type;
+
+export const DeleteTransitGatewayNetworkFunctionAttachmentRequest =
+  AcceptTransitGatewayClientVpnAttachmentRequest;
+
+export type DeleteTransitGatewayNetworkFunctionAttachmentRequest =
+  typeof DeleteTransitGatewayNetworkFunctionAttachmentRequest.Type;
 
 export const DeleteTransitGatewayPeeringAttachmentRequest =
   AcceptTransitGatewayClientVpnAttachmentRequest;
@@ -1963,9 +2072,9 @@ export type DeleteTransitGatewayPeeringAttachmentRequest =
 
 export const DeleteTransitGatewayPolicyTableRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayPolicyTableId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayPolicyTableId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1974,10 +2083,10 @@ export type DeleteTransitGatewayPolicyTableRequest =
 
 export const DeleteTransitGatewayPolicyTableEntryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayPolicyTableId: Schema.String,
-      PolicyRuleNumber: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayPolicyTableId: Schema_String,
+      PolicyRuleNumber: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1986,10 +2095,10 @@ export type DeleteTransitGatewayPolicyTableEntryRequest =
 
 export const DeleteTransitGatewayPrefixListReferenceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayRouteTableId: Schema.String,
-      PrefixListId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayRouteTableId: Schema_String,
+      PrefixListId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1998,10 +2107,10 @@ export type DeleteTransitGatewayPrefixListReferenceRequest =
 
 export const DeleteTransitGatewayRouteRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayRouteTableId: Schema.String,
-      DestinationCidrBlock: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayRouteTableId: Schema_String,
+      DestinationCidrBlock: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -2010,9 +2119,9 @@ export type DeleteTransitGatewayRouteRequest =
 
 export const DeleteTransitGatewayRouteTableRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayRouteTableId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayRouteTableId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -2021,9 +2130,9 @@ export type DeleteTransitGatewayRouteTableRequest =
 
 export const DeleteTransitGatewayRouteTableAnnouncementRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayRouteTableAnnouncementId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayRouteTableAnnouncementId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -2038,10 +2147,10 @@ export type DeleteTransitGatewayVpcAttachmentRequest =
 
 export const DeleteVerifiedAccessEndpointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessEndpointId: Schema.String,
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      VerifiedAccessEndpointId: Schema_String,
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -2050,10 +2159,10 @@ export type DeleteVerifiedAccessEndpointRequest =
 
 export const DeleteVerifiedAccessGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessGroupId: Schema.String,
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      VerifiedAccessGroupId: Schema_String,
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -2062,10 +2171,10 @@ export type DeleteVerifiedAccessGroupRequest =
 
 export const DeleteVerifiedAccessInstanceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessInstanceId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      VerifiedAccessInstanceId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
     }),
   );
 
@@ -2074,29 +2183,108 @@ export type DeleteVerifiedAccessInstanceRequest =
 
 export const DeleteVerifiedAccessTrustProviderRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessTrustProviderId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      VerifiedAccessTrustProviderId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
     }),
   );
 
 export type DeleteVerifiedAccessTrustProviderRequest =
   typeof DeleteVerifiedAccessTrustProviderRequest.Type;
 
+export const DeleteVirtualEdgeNetworkGatewayRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      VirtualEdgeNetworkGatewayId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type DeleteVirtualEdgeNetworkGatewayRequest =
+  typeof DeleteVirtualEdgeNetworkGatewayRequest.Type;
+
+export const DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      VirtualEdgeNetworkGatewayId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+      Ipv4CidrBlock: optionalKey(Schema_String),
+      Ipv6CidrBlock: optionalKey(Schema_String),
+    }),
+  );
+
+export type DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest =
+  typeof DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.Type;
+
+export const DeleteVirtualEdgeNetworkGatewayRouteTableRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      VirtualEdgeNetworkGatewayRouteTableId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type DeleteVirtualEdgeNetworkGatewayRouteTableRequest =
+  typeof DeleteVirtualEdgeNetworkGatewayRouteTableRequest.Type;
+
+export const DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      VirtualEdgeNetworkGatewayRouteTableAssociationId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest =
+  typeof DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest.Type;
+
+export const DeleteVirtualEdgeNetworkGatewayRoutesRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      VirtualEdgeNetworkGatewayRouteTableId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+      Ipv4DestinationCidrBlocks: optionalKey(Schema_Array(Schema_String)),
+      Ipv6DestinationCidrBlocks: optionalKey(Schema_Array(Schema_String)),
+    }).pipe(
+      encodeKeys({
+        Ipv4DestinationCidrBlocks: "Ipv4DestinationCidrBlock",
+        Ipv6DestinationCidrBlocks: "Ipv6DestinationCidrBlock",
+      }),
+    ),
+  );
+
+export type DeleteVirtualEdgeNetworkGatewayRoutesRequest =
+  typeof DeleteVirtualEdgeNetworkGatewayRoutesRequest.Type;
+
+export const DeleteVirtualEdgeNetworkRouteServerPeerRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      VirtualEdgeNetworkRouteServerPeerId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type DeleteVirtualEdgeNetworkRouteServerPeerRequest =
+  typeof DeleteVirtualEdgeNetworkRouteServerPeerRequest.Type;
+
 export const DeleteVolumeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    VolumeId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    VolumeId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type DeleteVolumeRequest = typeof DeleteVolumeRequest.Type;
 
 export const DeleteVpcRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    VpcId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    VpcId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -2104,9 +2292,9 @@ export type DeleteVpcRequest = typeof DeleteVpcRequest.Type;
 
 export const DeleteVpcBlockPublicAccessExclusionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ExclusionId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ExclusionId: Schema_String,
     }),
   );
 
@@ -2115,9 +2303,9 @@ export type DeleteVpcBlockPublicAccessExclusionRequest =
 
 export const DeleteVpcEncryptionControlRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      VpcEncryptionControlId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      VpcEncryptionControlId: Schema_String,
     }),
   );
 
@@ -2126,9 +2314,9 @@ export type DeleteVpcEncryptionControlRequest =
 
 export const DeleteVpcEndpointConnectionNotificationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ConnectionNotificationIds: Schema.Array(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ConnectionNotificationIds: Schema_Array(Schema_String),
     }).pipe(
       encodeKeys({
         ConnectionNotificationIds: "ConnectionNotificationId",
@@ -2141,9 +2329,9 @@ export type DeleteVpcEndpointConnectionNotificationsRequest =
 
 export const DeleteVpcEndpointServiceConfigurationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ServiceIds: Schema.Array(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ServiceIds: Schema_Array(Schema_String),
     }).pipe(
       encodeKeys({
         ServiceIds: "ServiceId",
@@ -2155,9 +2343,9 @@ export type DeleteVpcEndpointServiceConfigurationsRequest =
   typeof DeleteVpcEndpointServiceConfigurationsRequest.Type;
 
 export const DeleteVpcEndpointsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    VpcEndpointIds: Schema.Array(Schema.String),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    VpcEndpointIds: Schema_Array(Schema_String),
   }).pipe(
     encodeKeys({
       VpcEndpointIds: "VpcEndpointId",
@@ -2175,9 +2363,9 @@ export type DeleteVpcPeeringConnectionRequest =
 
 export const DeleteVpnConcentratorRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      VpnConcentratorId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      VpnConcentratorId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -2185,9 +2373,9 @@ export type DeleteVpnConcentratorRequest =
   typeof DeleteVpnConcentratorRequest.Type;
 
 export const DeleteVpnConnectionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    VpnConnectionId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    VpnConnectionId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -2199,9 +2387,9 @@ export type DeleteVpnConnectionRouteRequest =
   typeof DeleteVpnConnectionRouteRequest.Type;
 
 export const DeleteVpnGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    VpnGatewayId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    VpnGatewayId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -2209,9 +2397,9 @@ export type DeleteVpnGatewayRequest = typeof DeleteVpnGatewayRequest.Type;
 
 export const DeprovisionByoipCidrRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Cidr: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      Cidr: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -2220,10 +2408,10 @@ export type DeprovisionByoipCidrRequest =
 
 export const DeprovisionIpamByoasnRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamId: Schema.String,
-      Asn: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamId: Schema_String,
+      Asn: Schema_String,
     }),
 );
 
@@ -2232,10 +2420,10 @@ export type DeprovisionIpamByoasnRequest =
 
 export const DeprovisionIpamPoolCidrRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPoolId: Schema.String,
-      Cidr: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPoolId: Schema_String,
+      Cidr: optionalKey(Schema_String),
     }),
 );
 
@@ -2244,10 +2432,10 @@ export type DeprovisionIpamPoolCidrRequest =
 
 export const DeprovisionPublicIpv4PoolCidrRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      PoolId: Schema.String,
-      Cidr: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      PoolId: Schema_String,
+      Cidr: Schema_String,
     }),
   );
 
@@ -2255,10 +2443,10 @@ export type DeprovisionPublicIpv4PoolCidrRequest =
   typeof DeprovisionPublicIpv4PoolCidrRequest.Type;
 
 export const DeregisterImageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ImageId: Schema.String,
-    DeleteAssociatedSnapshots: Schema.optionalKey(Schema.Boolean),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    ImageId: Schema_String,
+    DeleteAssociatedSnapshots: optionalKey(Schema_Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -2266,11 +2454,11 @@ export type DeregisterImageRequest = typeof DeregisterImageRequest.Type;
 
 export const DeregisterTransitGatewayMulticastGroupMembersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayMulticastDomainId: Schema.optionalKey(Schema.String),
-      GroupIpAddress: Schema.optionalKey(Schema.String),
-      NetworkInterfaceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayMulticastDomainId: optionalKey(Schema_String),
+      GroupIpAddress: optionalKey(Schema_String),
+      NetworkInterfaceIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -2291,21 +2479,21 @@ export type DescribeAccountVpcEncryptionControlRequest =
 
 export const DescribeAddressTransfersRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AllocationIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      AllocationIds: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         AllocationIds: "AllocationId",
@@ -2322,18 +2510,18 @@ export type DescribeAggregateIdFormatRequest =
   typeof DescribeAggregateIdFormatRequest.Type;
 
 export const DescribeByoipCidrsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    MaxResults: Schema.Number.check(
-      Schema.isFinite(),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    MaxResults: Schema_Number.check(
+      Schema_isFinite(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema.isLessThanOrEqualTo(100).annotate({
+      isLessThanOrEqualTo(100).annotate({
         expected: "a value less than or equal to 100",
       }),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -2341,20 +2529,20 @@ export type DescribeByoipCidrsRequest = typeof DescribeByoipCidrsRequest.Type;
 
 export const DescribeCapacityBlockExtensionOfferingsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      CapacityBlockExtensionDurationHours: Schema.Number.check(
-        Schema.isFinite(),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      CapacityBlockExtensionDurationHours: Schema_Number.check(
+        Schema_isFinite(),
       ),
-      CapacityReservationId: Schema.String,
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      CapacityReservationId: Schema_String,
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -2365,47 +2553,11 @@ export const DescribeCapacityBlockExtensionOfferingsRequest =
 export type DescribeCapacityBlockExtensionOfferingsRequest =
   typeof DescribeCapacityBlockExtensionOfferingsRequest.Type;
 
-export const DescribeCapacityBlockOfferingsRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceType: Schema.optionalKey(Schema.String),
-      InstanceCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      StartDateRange: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      EndDateRange: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      CapacityDurationHours: Schema.Number.check(Schema.isFinite()),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
-            expected: "a value greater than or equal to 1",
-          }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
-            expected: "a value less than or equal to 1000",
-          }),
-        ),
-      ),
-      UltraserverType: Schema.optionalKey(Schema.String),
-      UltraserverCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      AllAvailabilityZones: Schema.optionalKey(Schema.Boolean),
-    }),
-  );
-
-export type DescribeCapacityBlockOfferingsRequest =
-  typeof DescribeCapacityBlockOfferingsRequest.Type;
-
 export const DescribeConversionTasksRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ConversionTaskIds: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ConversionTaskIds: optionalKey(Schema_Array(Schema_String)),
     }).pipe(
       encodeKeys({
         ConversionTaskIds: "ConversionTaskId",
@@ -2418,21 +2570,21 @@ export type DescribeConversionTasksRequest =
 
 export const DescribeDeclarativePoliciesReportsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      ReportIds: Schema.optionalKey(Schema.Array(Schema.String)),
+      ReportIds: optionalKey(Schema_Array(Schema_String)),
     }).pipe(
       encodeKeys({
         ReportIds: "ReportId",
@@ -2444,8 +2596,8 @@ export type DescribeDeclarativePoliciesReportsRequest =
   typeof DescribeDeclarativePoliciesReportsRequest.Type;
 
 export const DescribeIdFormatRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Resource: Schema.optionalKey(Schema.String),
+  Struct({
+    Resource: optionalKey(Schema_String),
   }),
 );
 
@@ -2453,9 +2605,9 @@ export type DescribeIdFormatRequest = typeof DescribeIdFormatRequest.Type;
 
 export const DescribeIdentityIdFormatRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Resource: Schema.optionalKey(Schema.String),
-      PrincipalArn: Schema.String,
+    Struct({
+      Resource: optionalKey(Schema_String),
+      PrincipalArn: Schema_String,
     }),
 );
 
@@ -2469,20 +2621,20 @@ export type DescribeInstanceEventNotificationAttributesRequest =
   typeof DescribeInstanceEventNotificationAttributesRequest.Type;
 
 export const DescribeIpamByoasnRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -2490,21 +2642,21 @@ export type DescribeIpamByoasnRequest = typeof DescribeIpamByoasnRequest.Type;
 
 export const DescribePrincipalIdFormatRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Resources: Schema.optionalKey(Schema.Array(Schema.String)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Resources: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Resources: "Resource",
@@ -2517,9 +2669,9 @@ export type DescribePrincipalIdFormatRequest =
 
 export const DescribeSecurityGroupReferencesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      GroupId: Schema.Array(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      GroupId: Schema_Array(Schema_String),
     }),
   );
 
@@ -2533,17 +2685,17 @@ export type DescribeSpotDatafeedSubscriptionRequest =
 
 export const DescribeSpotFleetInstancesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SpotFleetRequestId: Schema.String,
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      SpotFleetRequestId: Schema_String,
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -2556,11 +2708,11 @@ export type DescribeSpotFleetInstancesRequest =
 
 export const DescribeSpotFleetRequestsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SpotFleetRequestIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      SpotFleetRequestIds: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).pipe(
       encodeKeys({
         SpotFleetRequestIds: "SpotFleetRequestId",
@@ -2573,26 +2725,23 @@ export type DescribeSpotFleetRequestsRequest =
 
 export const DescribeStaleSecurityGroupsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinLength(1),
-          Schema.isMaxCodePoints(1024),
-        ),
+      NextToken: optionalKey(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
       ),
-      VpcId: Schema.String,
+      VpcId: Schema_String,
     }),
   );
 
@@ -2607,24 +2756,21 @@ export type DescribeVpcBlockPublicAccessOptionsRequest =
 
 export const DescribeVpcClassicLinkDnsSupportRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VpcIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      VpcIds: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinLength(1),
-          Schema.isMaxCodePoints(1024),
-        ),
+      NextToken: optionalKey(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
       ),
     }),
   );
@@ -2634,10 +2780,10 @@ export type DescribeVpcClassicLinkDnsSupportRequest =
 
 export const DetachClassicLinkVpcRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceId: Schema.String,
-      VpcId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceId: Schema_String,
+      VpcId: Schema_String,
     }),
 );
 
@@ -2646,10 +2792,10 @@ export type DetachClassicLinkVpcRequest =
 
 export const DetachImageWatermarkRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ImageId: Schema.String,
-      WatermarkKey: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ImageId: Schema_String,
+      WatermarkKey: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -2663,10 +2809,10 @@ export type DetachInternetGatewayRequest =
 
 export const DetachNetworkInterfaceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      AttachmentId: Schema.String,
-      Force: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      AttachmentId: Schema_String,
+      Force: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -2680,12 +2826,12 @@ export type DetachVerifiedAccessTrustProviderRequest =
   typeof DetachVerifiedAccessTrustProviderRequest.Type;
 
 export const DetachVolumeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Device: Schema.optionalKey(Schema.String),
-    Force: Schema.optionalKey(Schema.Boolean),
-    InstanceId: Schema.optionalKey(Schema.String),
-    VolumeId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    Device: optionalKey(Schema_String),
+    Force: optionalKey(Schema_Boolean),
+    InstanceId: optionalKey(Schema_String),
+    VolumeId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -2697,9 +2843,9 @@ export type DetachVpnGatewayRequest = typeof DetachVpnGatewayRequest.Type;
 
 export const DisableAddressTransferRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AllocationId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      AllocationId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -2713,10 +2859,10 @@ export type DisableAllowedImagesSettingsRequest =
 
 export const DisableApplicationStatusCheckSuppressionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      InstanceIds: optionalKey(Schema_Array(Schema_String)),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         InstanceIds: "InstanceId",
@@ -2727,11 +2873,16 @@ export const DisableApplicationStatusCheckSuppressionRequest =
 export type DisableApplicationStatusCheckSuppressionRequest =
   typeof DisableApplicationStatusCheckSuppressionRequest.Type;
 
+export const DisableAwsOrganizationsManagementRequest = CreateDefaultVpcRequest;
+
+export type DisableAwsOrganizationsManagementRequest =
+  typeof DisableAwsOrganizationsManagementRequest.Type;
+
 export const DisableCapacityManagerRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
     }),
 );
 
@@ -2744,10 +2895,10 @@ export type DisableEbsEncryptionByDefaultRequest =
   typeof DisableEbsEncryptionByDefaultRequest.Type;
 
 export const DisableFastLaunchRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ImageId: Schema.String,
-    Force: Schema.optionalKey(Schema.Boolean),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    ImageId: Schema_String,
+    Force: optionalKey(Schema_Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -2755,11 +2906,11 @@ export type DisableFastLaunchRequest = typeof DisableFastLaunchRequest.Type;
 
 export const DisableFastSnapshotRestoresRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AvailabilityZones: Schema.optionalKey(Schema.Array(Schema.String)),
-      AvailabilityZoneIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      SourceSnapshotIds: Schema.Array(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      AvailabilityZones: optionalKey(Schema_Array(Schema_String)),
+      AvailabilityZoneIds: optionalKey(Schema_Array(Schema_String)),
+      SourceSnapshotIds: Schema_Array(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         AvailabilityZones: "AvailabilityZone",
@@ -2795,12 +2946,12 @@ export type DisableImageDeregistrationProtectionRequest =
 
 export const DisableInstanceSqlHaStandbyDetectionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceIds: Schema.Array(Schema.String).check(
-        Schema.isMinLength(1),
-        Schema.isMaxLength(30),
+    Struct({
+      InstanceIds: Schema_Array(Schema_String).check(
+        isMinLength(1),
+        isMaxLength(30),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         InstanceIds: "InstanceId",
@@ -2813,9 +2964,9 @@ export type DisableInstanceSqlHaStandbyDetectionsRequest =
 
 export const DisableIpamOrganizationAdminAccountRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      DelegatedAdminAccountId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      DelegatedAdminAccountId: Schema_String,
     }),
   );
 
@@ -2823,10 +2974,10 @@ export type DisableIpamOrganizationAdminAccountRequest =
   typeof DisableIpamOrganizationAdminAccountRequest.Type;
 
 export const DisableIpamPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    IpamPolicyId: Schema.String,
-    OrganizationTargetId: Schema.optionalKey(Schema.String),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    IpamPolicyId: Schema_String,
+    OrganizationTargetId: optionalKey(Schema_String),
   }),
 );
 
@@ -2834,10 +2985,10 @@ export type DisableIpamPolicyRequest = typeof DisableIpamPolicyRequest.Type;
 
 export const DisableRouteServerPropagationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RouteServerId: Schema.String,
-      RouteTableId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      RouteServerId: Schema_String,
+      RouteTableId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -2856,11 +3007,11 @@ export type DisableSnapshotBlockPublicAccessRequest =
 
 export const DisableTransitGatewayRouteTablePropagationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayRouteTableId: Schema.String,
-      TransitGatewayAttachmentId: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      TransitGatewayRouteTableAnnouncementId: Schema.optionalKey(Schema.String),
+    Struct({
+      TransitGatewayRouteTableId: Schema_String,
+      TransitGatewayAttachmentId: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      TransitGatewayRouteTableAnnouncementId: optionalKey(Schema_String),
     }),
   );
 
@@ -2869,10 +3020,10 @@ export type DisableTransitGatewayRouteTablePropagationRequest =
 
 export const DisableVgwRoutePropagationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      GatewayId: Schema.String,
-      RouteTableId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      GatewayId: Schema_String,
+      RouteTableId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -2881,9 +3032,9 @@ export type DisableVgwRoutePropagationRequest =
 
 export const DisableVpcClassicLinkRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      VpcId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      VpcId: Schema_String,
     }),
 );
 
@@ -2892,8 +3043,8 @@ export type DisableVpcClassicLinkRequest =
 
 export const DisableVpcClassicLinkDnsSupportRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VpcId: Schema.optionalKey(Schema.String),
+    Struct({
+      VpcId: optionalKey(Schema_String),
     }),
   );
 
@@ -2901,10 +3052,10 @@ export type DisableVpcClassicLinkDnsSupportRequest =
   typeof DisableVpcClassicLinkDnsSupportRequest.Type;
 
 export const DisassociateAddressRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AssociationId: Schema.optionalKey(Schema.String),
-    PublicIp: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    AssociationId: optionalKey(Schema_String),
+    PublicIp: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -2918,10 +3069,10 @@ export type DisassociateCapacityReservationBillingOwnerRequest =
 
 export const DisassociateClientVpnTargetNetworkRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      AssociationId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      AssociationId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -2936,8 +3087,8 @@ export type DisassociateEnclaveCertificateIamRoleRequest =
 
 export const DisassociateIamInstanceProfileRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AssociationId: Schema.String,
+    Struct({
+      AssociationId: Schema_String,
     }),
   );
 
@@ -2951,32 +3102,37 @@ export type DisassociateIpamByoasnRequest =
 
 export const DisassociateIpamResourceDiscoveryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamResourceDiscoveryAssociationId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamResourceDiscoveryAssociationId: Schema_String,
     }),
   );
 
 export type DisassociateIpamResourceDiscoveryRequest =
   typeof DisassociateIpamResourceDiscoveryRequest.Type;
 
+export const DisassociateKmsKeyIdRequest = AssociateKmsKeyIdRequest;
+
+export type DisassociateKmsKeyIdRequest =
+  typeof DisassociateKmsKeyIdRequest.Type;
+
 export const DisassociateNatGatewayAddressRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NatGatewayId: Schema.String,
-      AssociationIds: Schema.Array(Schema.String),
-      MaxDrainDurationSeconds: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      NatGatewayId: Schema_String,
+      AssociationIds: Schema_Array(Schema_String),
+      MaxDrainDurationSeconds: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(4000).annotate({
+          isLessThanOrEqualTo(4000).annotate({
             expected: "a value less than or equal to 4000",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         AssociationIds: "AssociationId",
@@ -2987,6 +3143,23 @@ export const DisassociateNatGatewayAddressRequest =
 export type DisassociateNatGatewayAddressRequest =
   typeof DisassociateNatGatewayAddressRequest.Type;
 
+export const DisassociateNetworkingFlexCostAllocationPolicyRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      FcaPolicyAssociationIds: Schema_Array(
+        Schema_String.check(
+          isMinCodePoints(27),
+          isMaxCodePoints(27),
+          schemaPattern_2,
+        ),
+      ).check(isMinLength(1), isMaxLength(100)),
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type DisassociateNetworkingFlexCostAllocationPolicyRequest =
+  typeof DisassociateNetworkingFlexCostAllocationPolicyRequest.Type;
+
 export const DisassociateRouteServerRequest = AssociateRouteServerRequest;
 
 export type DisassociateRouteServerRequest =
@@ -2994,9 +3167,9 @@ export type DisassociateRouteServerRequest =
 
 export const DisassociateRouteTableRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      AssociationId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      AssociationId: Schema_String,
     }),
 );
 
@@ -3035,10 +3208,10 @@ export type DisassociateTransitGatewayRouteTableRequest =
 
 export const DisassociateTrunkInterfaceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AssociationId: Schema.String,
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      AssociationId: Schema_String,
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3053,10 +3226,10 @@ export type DisassociateVpcCidrBlockRequest =
 
 export const EnableAddressTransferRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AllocationId: Schema.String,
-      TransferAccountId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      AllocationId: Schema_String,
+      TransferAccountId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -3065,13 +3238,11 @@ export type EnableAddressTransferRequest =
 
 export const EnableApplicationStatusCheckSuppressionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DurationSeconds: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      InstanceIds: optionalKey(Schema_Array(Schema_String)),
+      DurationSeconds: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         InstanceIds: "InstanceId",
@@ -3084,10 +3255,10 @@ export type EnableApplicationStatusCheckSuppressionRequest =
 
 export const EnableCapacityManagerRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      OrganizationsAccess: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      OrganizationsAccess: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
     }),
 );
 
@@ -3111,10 +3282,10 @@ export type EnableImageRequest = typeof EnableImageRequest.Type;
 
 export const EnableImageDeprecationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ImageId: Schema.String,
-      DeprecateAt: Schema.String.annotate({ format: "date-time" }),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ImageId: Schema_String,
+      DeprecateAt: Schema_String.annotate({ format: "date-time" }),
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -3123,10 +3294,10 @@ export type EnableImageDeprecationRequest =
 
 export const EnableImageDeregistrationProtectionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ImageId: Schema.String,
-      WithCooldown: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ImageId: Schema_String,
+      WithCooldown: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3135,15 +3306,13 @@ export type EnableImageDeregistrationProtectionRequest =
 
 export const EnableInstanceSqlHaStandbyDetectionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceIds: Schema.Array(Schema.String).check(
-        Schema.isMinLength(1),
-        Schema.isMaxLength(30),
+    Struct({
+      InstanceIds: Schema_Array(Schema_String).check(
+        isMinLength(1),
+        isMaxLength(30),
       ),
-      SqlServerCredentials: Schema.optionalKey(
-        Schema.String.check(schemaPattern_9),
-      ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      SqlServerCredentials: optionalKey(Schema_String.check(schemaPattern_12)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         InstanceIds: "InstanceId",
@@ -3156,15 +3325,15 @@ export type EnableInstanceSqlHaStandbyDetectionsRequest =
 
 export const EnableIpamInternetRegistryAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamInternetRegistryAssociationId: Schema.String,
-      RpkiVersion: Schema.String,
-      ServiceUri: Schema.String,
-      ChildHandle: Schema.String,
-      ParentHandle: Schema.String,
-      ParentBpkiTa: Schema.String,
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamInternetRegistryAssociationId: Schema_String,
+      RpkiVersion: Schema_String,
+      ServiceUri: Schema_String,
+      ChildHandle: Schema_String,
+      ParentHandle: Schema_String,
+      ParentBpkiTa: Schema_String,
+      ClientToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3211,9 +3380,9 @@ export type EnableVgwRoutePropagationRequest =
   typeof EnableVgwRoutePropagationRequest.Type;
 
 export const EnableVolumeIORequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    VolumeId: Schema.String,
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    VolumeId: Schema_String,
   }),
 );
 
@@ -3244,21 +3413,33 @@ export type ExportClientVpnClientConfigurationRequest =
 
 export const ExportVerifiedAccessInstanceClientConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessInstanceId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      VerifiedAccessInstanceId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
 export type ExportVerifiedAccessInstanceClientConfigurationRequest =
   typeof ExportVerifiedAccessInstanceClientConfigurationRequest.Type;
 
+export const FailoverVolumesRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    VolumeId: optionalKey(Schema_String),
+    InstanceId: optionalKey(Schema_String),
+    SourceActiveAvailabilityZone: optionalKey(Schema_String),
+    SourceActiveAvailabilityZoneId: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+  }),
+);
+
+export type FailoverVolumesRequest = typeof FailoverVolumesRequest.Type;
+
 export const GetActiveVpnTunnelStatusRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      VpnConnectionId: Schema.String,
-      VpnTunnelOutsideIpAddress: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      VpnConnectionId: Schema_String,
+      VpnTunnelOutsideIpAddress: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -3272,9 +3453,9 @@ export type GetAllowedImagesSettingsRequest =
 
 export const GetAssociatedEnclaveCertificateIamRolesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CertificateArn: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      CertificateArn: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3283,21 +3464,21 @@ export type GetAssociatedEnclaveCertificateIamRolesRequest =
 
 export const GetAssociatedIpv6PoolCidrsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      PoolId: Schema.String,
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      PoolId: Schema_String,
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3311,20 +3492,20 @@ export type GetCapacityManagerAttributesRequest =
 
 export const GetCapacityManagerMonitoredTagKeysRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3333,21 +3514,21 @@ export type GetCapacityManagerMonitoredTagKeysRequest =
 
 export const GetCapacityReservationUsageRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationId: Schema.String,
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      CapacityReservationId: Schema_String,
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3361,10 +3542,10 @@ export type GetClientVpnEndpointAuthorizationPolicyRequest =
   typeof GetClientVpnEndpointAuthorizationPolicyRequest.Type;
 
 export const GetConsoleOutputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    InstanceId: Schema.String,
-    Latest: Schema.optionalKey(Schema.Boolean),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    InstanceId: Schema_String,
+    Latest: optionalKey(Schema_Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -3372,10 +3553,10 @@ export type GetConsoleOutputRequest = typeof GetConsoleOutputRequest.Type;
 
 export const GetConsoleScreenshotRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceId: Schema.String,
-      WakeUp: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceId: Schema_String,
+      WakeUp: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -3411,9 +3592,9 @@ export type GetGroupsForCapacityReservationRequest =
 
 export const GetHostReservationPurchasePreviewRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      HostIdSet: Schema.Array(Schema.String),
-      OfferingId: Schema.String,
+    Struct({
+      HostIdSet: Schema_Array(Schema_String),
+      OfferingId: Schema_String,
     }),
   );
 
@@ -3430,21 +3611,21 @@ export type GetImageBlockPublicAccessStateRequest =
   typeof GetImageBlockPublicAccessStateRequest.Type;
 
 export const GetImageFindingsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ImageId: Schema.String,
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    ImageId: Schema_String,
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    NextToken: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -3456,9 +3637,9 @@ export type GetInstanceMetadataDefaultsRequest =
   typeof GetInstanceMetadataDefaultsRequest.Type;
 
 export const GetInstanceUefiDataRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    InstanceId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    InstanceId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -3466,29 +3647,25 @@ export type GetInstanceUefiDataRequest = typeof GetInstanceUefiDataRequest.Type;
 
 export const GetIpamAddressHistoryRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Cidr: Schema.String,
-      IpamScopeId: Schema.String,
-      VpcId: Schema.optionalKey(Schema.String),
-      StartTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      EndTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Cidr: Schema_String,
+      IpamScopeId: Schema_String,
+      VpcId: optionalKey(Schema_String),
+      StartTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      EndTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -3497,22 +3674,22 @@ export type GetIpamAddressHistoryRequest =
 
 export const GetIpamPrefixListResolverVersionEntriesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPrefixListResolverId: Schema.String,
-      IpamPrefixListResolverVersion: Schema.Number.check(Schema.isFinite()),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPrefixListResolverId: Schema_String,
+      IpamPrefixListResolverVersion: Schema_Number.check(Schema_isFinite()),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3521,22 +3698,22 @@ export type GetIpamPrefixListResolverVersionEntriesRequest =
 
 export const GetIpamRouteOriginAuthorizationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamInternetRegistryAssociationId: Schema.String,
-      Cidr: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamInternetRegistryAssociationId: Schema_String,
+      Cidr: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3551,9 +3728,9 @@ export type GetIpamRoutingPolicyRegistrationsRequest =
 
 export const GetLaunchTemplateDataRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceId: Schema_String,
     }),
 );
 
@@ -3562,21 +3739,21 @@ export type GetLaunchTemplateDataRequest =
 
 export const GetManagedPrefixListAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      PrefixListId: Schema.String,
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      PrefixListId: Schema_String,
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3585,22 +3762,22 @@ export type GetManagedPrefixListAssociationsRequest =
 
 export const GetManagedPrefixListEntriesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      PrefixListId: Schema.String,
-      TargetVersion: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      PrefixListId: Schema_String,
+      TargetVersion: optionalKey(Schema_Number.check(Schema_isFinite())),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3614,21 +3791,21 @@ export type GetManagedResourceVisibilityRequest =
 
 export const GetNetworkInsightsAccessScopeAnalysisFindingsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInsightsAccessScopeAnalysisId: Schema.String,
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      NetworkInsightsAccessScopeAnalysisId: Schema_String,
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3637,14 +3814,42 @@ export type GetNetworkInsightsAccessScopeAnalysisFindingsRequest =
 
 export const GetNetworkInsightsAccessScopeContentRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInsightsAccessScopeId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      NetworkInsightsAccessScopeId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
 export type GetNetworkInsightsAccessScopeContentRequest =
   typeof GetNetworkInsightsAccessScopeContentRequest.Type;
+
+export const GetNetworkingFlexCostAllocationPolicyVersionsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      FcaPolicyId: Schema_String.check(
+        isMinCodePoints(22),
+        isMaxCodePoints(22),
+        schemaPattern,
+      ),
+      VersionsToInclude: optionalKey(
+        Schema_Array(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(2147483647).annotate({
+              expected: "a value less than or equal to 2147483647",
+            }),
+          ),
+        ).check(isMinLength(1), isMaxLength(100)),
+      ),
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type GetNetworkingFlexCostAllocationPolicyVersionsRequest =
+  typeof GetNetworkingFlexCostAllocationPolicyVersionsRequest.Type;
 
 export const GetPasswordDataRequest = GetInstanceUefiDataRequest;
 
@@ -3657,10 +3862,10 @@ export type GetRouteServerAssociationsRequest =
 
 export const GetRouteServerPropagationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RouteServerId: Schema.String,
-      RouteTableId: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      RouteServerId: Schema_String,
+      RouteTableId: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3685,9 +3890,9 @@ export type GetTransitGatewayAttachmentNatConfigurationRequest =
 
 export const GetVerifiedAccessEndpointPolicyRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessEndpointId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      VerifiedAccessEndpointId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3696,21 +3901,21 @@ export type GetVerifiedAccessEndpointPolicyRequest =
 
 export const GetVerifiedAccessEndpointTargetsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessEndpointId: Schema.String,
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      VerifiedAccessEndpointId: Schema_String,
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3719,9 +3924,9 @@ export type GetVerifiedAccessEndpointTargetsRequest =
 
 export const GetVerifiedAccessGroupPolicyRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessGroupId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      VerifiedAccessGroupId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3730,21 +3935,21 @@ export type GetVerifiedAccessGroupPolicyRequest =
 
 export const GetVpcResourcesBlockingEncryptionEnforcementRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VpcId: Schema.String,
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      VpcId: Schema_String,
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3753,12 +3958,12 @@ export type GetVpcResourcesBlockingEncryptionEnforcementRequest =
 
 export const GetVpnConnectionDeviceSampleConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VpnConnectionId: Schema.String,
-      VpnConnectionDeviceTypeId: Schema.String,
-      InternetKeyExchangeVersion: Schema.optionalKey(Schema.String),
-      SampleType: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      VpnConnectionId: Schema_String,
+      VpnConnectionDeviceTypeId: Schema_String,
+      InternetKeyExchangeVersion: optionalKey(Schema_String),
+      SampleType: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3767,20 +3972,20 @@ export type GetVpnConnectionDeviceSampleConfigurationRequest =
 
 export const GetVpnConnectionDeviceTypesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(200).annotate({
+    Struct({
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(200).annotate({
             expected: "a value greater than or equal to 200",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3795,10 +4000,10 @@ export type GetVpnTunnelReplacementStatusRequest =
 
 export const ImportClientVpnClientCertificateRevocationListRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      CertificateRevocationList: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      CertificateRevocationList: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3807,21 +4012,21 @@ export type ImportClientVpnClientCertificateRevocationListRequest =
 
 export const ListImagesInRecycleBinRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ImageIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      ImageIds: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         ImageIds: "ImageId",
@@ -3834,21 +4039,21 @@ export type ListImagesInRecycleBinRequest =
 
 export const ListSnapshotsInRecycleBinRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      SnapshotIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      SnapshotIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         SnapshotIds: "SnapshotId",
@@ -3861,11 +4066,11 @@ export type ListSnapshotsInRecycleBinRequest =
 
 export const ListVolumesInRecycleBinRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      VolumeIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      VolumeIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         VolumeIds: "VolumeId",
@@ -3878,10 +4083,10 @@ export type ListVolumesInRecycleBinRequest =
 
 export const ModifyAddressAttributeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AllocationId: Schema.String,
-      DomainName: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      AllocationId: Schema_String,
+      DomainName: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -3890,16 +4095,12 @@ export type ModifyAddressAttributeRequest =
 
 export const ModifyCapacityReservationFleetRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationFleetId: Schema.String,
-      TotalTargetCapacity: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      EndDate: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      RemoveEndDate: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      CapacityReservationFleetId: Schema_String,
+      TotalTargetCapacity: optionalKey(Schema_Number.check(Schema_isFinite())),
+      EndDate: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      DryRun: optionalKey(Schema_Boolean),
+      RemoveEndDate: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -3908,9 +4109,9 @@ export type ModifyCapacityReservationFleetRequest =
 
 export const ModifyEbsDefaultKmsKeyIdRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      KmsKeyId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      KmsKeyId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -3918,9 +4119,9 @@ export type ModifyEbsDefaultKmsKeyIdRequest =
   typeof ModifyEbsDefaultKmsKeyIdRequest.Type;
 
 export const ModifyIdFormatRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Resource: Schema.String,
-    UseLongIds: Schema.Boolean,
+  Struct({
+    Resource: Schema_String,
+    UseLongIds: Schema_Boolean,
   }),
 );
 
@@ -3928,10 +4129,10 @@ export type ModifyIdFormatRequest = typeof ModifyIdFormatRequest.Type;
 
 export const ModifyIdentityIdFormatRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Resource: Schema.String,
-      UseLongIds: Schema.Boolean,
-      PrincipalArn: Schema.String,
+    Struct({
+      Resource: Schema_String,
+      UseLongIds: Schema_Boolean,
+      PrincipalArn: Schema_String,
     }),
 );
 
@@ -3940,11 +4141,11 @@ export type ModifyIdentityIdFormatRequest =
 
 export const ModifyInstanceEventStartTimeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceId: Schema.String,
-      InstanceEventId: Schema.String,
-      NotBefore: Schema.String.annotate({ format: "date-time" }),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceId: Schema_String,
+      InstanceEventId: Schema_String,
+      NotBefore: Schema_String.annotate({ format: "date-time" }),
     }),
   );
 
@@ -3953,10 +4154,10 @@ export type ModifyInstanceEventStartTimeRequest =
 
 export const ModifyIpamPoolAllocationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPoolAllocationId: Schema.String,
-      Description: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPoolAllocationId: Schema_String,
+      Description: optionalKey(Schema_String),
     }),
 );
 
@@ -3965,14 +4166,12 @@ export type ModifyIpamPoolAllocationRequest =
 
 export const ModifyIpamPrefixListResolverTargetRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPrefixListResolverTargetId: Schema.String,
-      DesiredVersion: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      TrackLatestVersion: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPrefixListResolverTargetId: Schema_String,
+      DesiredVersion: optionalKey(Schema_Number.check(Schema_isFinite())),
+      TrackLatestVersion: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3981,14 +4180,14 @@ export type ModifyIpamPrefixListResolverTargetRequest =
 
 export const ModifyIpamResourceCidrRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ResourceId: Schema.String,
-      ResourceCidr: Schema.String,
-      ResourceRegion: Schema.String,
-      CurrentIpamScopeId: Schema.String,
-      DestinationIpamScopeId: Schema.optionalKey(Schema.String),
-      Monitored: Schema.Boolean,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ResourceId: Schema_String,
+      ResourceCidr: Schema_String,
+      ResourceRegion: Schema_String,
+      CurrentIpamScopeId: Schema_String,
+      DestinationIpamScopeId: optionalKey(Schema_String),
+      Monitored: Schema_Boolean,
     }),
 );
 
@@ -4003,18 +4202,18 @@ export type ModifyIpamRoutingPolicyRegistrationRequest =
 
 export const ModifyLaunchTemplateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
-      LaunchTemplateId: Schema.optionalKey(Schema.String),
-      LaunchTemplateName: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinCodePoints(3),
-          Schema.isMaxCodePoints(128),
-          schemaPattern_4,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
+      LaunchTemplateId: optionalKey(Schema_String),
+      LaunchTemplateName: optionalKey(
+        Schema_String.check(
+          isMinCodePoints(3),
+          isMaxCodePoints(128),
+          schemaPattern_6,
         ),
       ),
-      DefaultVersion: Schema.optionalKey(Schema.String),
+      DefaultVersion: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         DefaultVersion: "SetDefaultVersion",
@@ -4027,30 +4226,54 @@ export type ModifyLaunchTemplateRequest =
 
 export const ModifyLocalGatewayRouteRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DestinationCidrBlock: Schema.optionalKey(Schema.String),
-      LocalGatewayRouteTableId: Schema.String,
-      LocalGatewayVirtualInterfaceGroupId: Schema.optionalKey(Schema.String),
-      NetworkInterfaceId: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      DestinationPrefixListId: Schema.optionalKey(Schema.String),
+    Struct({
+      DestinationCidrBlock: optionalKey(Schema_String),
+      LocalGatewayRouteTableId: Schema_String,
+      LocalGatewayVirtualInterfaceGroupId: optionalKey(Schema_String),
+      NetworkInterfaceId: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      DestinationPrefixListId: optionalKey(Schema_String),
     }),
 );
 
 export type ModifyLocalGatewayRouteRequest =
   typeof ModifyLocalGatewayRouteRequest.Type;
 
+export const ModifyMetricCategoryRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      MetricCategoryId: Schema_String,
+      Metrics: Schema_Array(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+    }).pipe(
+      encodeKeys({
+        Metrics: "Metric",
+      }),
+    ),
+);
+
+export type ModifyMetricCategoryRequest =
+  typeof ModifyMetricCategoryRequest.Type;
+
+export const ModifySecurityGroupAttributeRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      GroupId: Schema_String,
+      MaxRules: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type ModifySecurityGroupAttributeRequest =
+  typeof ModifySecurityGroupAttributeRequest.Type;
+
 export const ModifyTransitGatewayMeteringPolicyRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayMeteringPolicyId: Schema.String,
-      AddMiddleboxAttachmentIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      RemoveMiddleboxAttachmentIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayMeteringPolicyId: Schema_String,
+      AddMiddleboxAttachmentIds: optionalKey(Schema_Array(Schema_String)),
+      RemoveMiddleboxAttachmentIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         AddMiddleboxAttachmentIds: "AddMiddleboxAttachmentId",
@@ -4062,6 +4285,28 @@ export const ModifyTransitGatewayMeteringPolicyRequest =
 export type ModifyTransitGatewayMeteringPolicyRequest =
   typeof ModifyTransitGatewayMeteringPolicyRequest.Type;
 
+export const ModifyTransitGatewayNetworkFunctionAttachmentRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      TransitGatewayAttachmentId: Schema_String,
+      AddAvailabilityZones: optionalKey(Schema_Array(Schema_String)),
+      AddAvailabilityZoneIds: optionalKey(Schema_Array(Schema_String)),
+      RemoveAvailabilityZones: optionalKey(Schema_Array(Schema_String)),
+      RemoveAvailabilityZoneIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+    }).pipe(
+      encodeKeys({
+        AddAvailabilityZones: "AddAvailabilityZone",
+        AddAvailabilityZoneIds: "AddAvailabilityZoneId",
+        RemoveAvailabilityZones: "RemoveAvailabilityZone",
+        RemoveAvailabilityZoneIds: "RemoveAvailabilityZoneId",
+      }),
+    ),
+  );
+
+export type ModifyTransitGatewayNetworkFunctionAttachmentRequest =
+  typeof ModifyTransitGatewayNetworkFunctionAttachmentRequest.Type;
+
 export const ModifyTransitGatewayPrefixListReferenceRequest =
   CreateTransitGatewayPrefixListReferenceRequest;
 
@@ -4070,12 +4315,12 @@ export type ModifyTransitGatewayPrefixListReferenceRequest =
 
 export const ModifyVerifiedAccessGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessGroupId: Schema.String,
-      VerifiedAccessInstanceId: Schema.optionalKey(Schema.String),
-      Description: Schema.optionalKey(Schema.String),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      VerifiedAccessGroupId: Schema_String,
+      VerifiedAccessInstanceId: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -4084,12 +4329,12 @@ export type ModifyVerifiedAccessGroupRequest =
 
 export const ModifyVerifiedAccessInstanceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessInstanceId: Schema.String,
-      Description: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
-      CidrEndpointsCustomSubDomain: Schema.optionalKey(Schema.String),
+    Struct({
+      VerifiedAccessInstanceId: Schema_String,
+      Description: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
+      CidrEndpointsCustomSubDomain: optionalKey(Schema_String),
     }),
   );
 
@@ -4098,11 +4343,11 @@ export type ModifyVerifiedAccessInstanceRequest =
 
 export const ModifyVpcEndpointConnectionNotificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ConnectionNotificationId: Schema.String,
-      ConnectionNotificationArn: Schema.optionalKey(Schema.String),
-      ConnectionEvents: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ConnectionNotificationId: Schema_String,
+      ConnectionNotificationArn: optionalKey(Schema_String),
+      ConnectionEvents: optionalKey(Schema_Array(Schema_String)),
     }),
   );
 
@@ -4111,32 +4356,20 @@ export type ModifyVpcEndpointConnectionNotificationRequest =
 
 export const ModifyVpcEndpointServiceConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ServiceId: Schema.String,
-      PrivateDnsName: Schema.optionalKey(Schema.String),
-      RemovePrivateDnsName: Schema.optionalKey(Schema.Boolean),
-      AcceptanceRequired: Schema.optionalKey(Schema.Boolean),
-      AddNetworkLoadBalancerArns: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      RemoveNetworkLoadBalancerArns: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      AddGatewayLoadBalancerArns: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      RemoveGatewayLoadBalancerArns: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      AddSupportedIpAddressTypes: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      RemoveSupportedIpAddressTypes: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      AddSupportedRegions: Schema.optionalKey(Schema.Array(Schema.String)),
-      RemoveSupportedRegions: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ServiceId: Schema_String,
+      PrivateDnsName: optionalKey(Schema_String),
+      RemovePrivateDnsName: optionalKey(Schema_Boolean),
+      AcceptanceRequired: optionalKey(Schema_Boolean),
+      AddNetworkLoadBalancerArns: optionalKey(Schema_Array(Schema_String)),
+      RemoveNetworkLoadBalancerArns: optionalKey(Schema_Array(Schema_String)),
+      AddGatewayLoadBalancerArns: optionalKey(Schema_Array(Schema_String)),
+      RemoveGatewayLoadBalancerArns: optionalKey(Schema_Array(Schema_String)),
+      AddSupportedIpAddressTypes: optionalKey(Schema_Array(Schema_String)),
+      RemoveSupportedIpAddressTypes: optionalKey(Schema_Array(Schema_String)),
+      AddSupportedRegions: optionalKey(Schema_Array(Schema_String)),
+      RemoveSupportedRegions: optionalKey(Schema_Array(Schema_String)),
     }).pipe(
       encodeKeys({
         AddNetworkLoadBalancerArns: "AddNetworkLoadBalancerArn",
@@ -4154,26 +4387,13 @@ export const ModifyVpcEndpointServiceConfigurationRequest =
 export type ModifyVpcEndpointServiceConfigurationRequest =
   typeof ModifyVpcEndpointServiceConfigurationRequest.Type;
 
-export const ModifyVpcEndpointServicePermissionsRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ServiceId: Schema.String,
-      AddAllowedPrincipals: Schema.optionalKey(Schema.Array(Schema.String)),
-      RemoveAllowedPrincipals: Schema.optionalKey(Schema.Array(Schema.String)),
-    }),
-  );
-
-export type ModifyVpcEndpointServicePermissionsRequest =
-  typeof ModifyVpcEndpointServicePermissionsRequest.Type;
-
 export const ModifyVpnConnectionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    VpnConnectionId: Schema.String,
-    TransitGatewayId: Schema.optionalKey(Schema.String),
-    CustomerGatewayId: Schema.optionalKey(Schema.String),
-    VpnGatewayId: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    VpnConnectionId: Schema_String,
+    TransitGatewayId: optionalKey(Schema_String),
+    CustomerGatewayId: optionalKey(Schema_String),
+    VpnGatewayId: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -4186,12 +4406,14 @@ export type ModifyVpnTunnelCertificateRequest =
   typeof ModifyVpnTunnelCertificateRequest.Type;
 
 export const MonitorInstancesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    InstanceIds: Schema.Array(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    InstanceIds: Schema_Array(Schema_String),
+    MetricCategoryIds: optionalKey(Schema_Array(Schema_String)),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       InstanceIds: "InstanceId",
+      MetricCategoryIds: "MetricCategoryId",
     }),
   ),
 );
@@ -4199,20 +4421,20 @@ export const MonitorInstancesRequest = /* @__PURE__ */ initializeSchema(() =>
 export type MonitorInstancesRequest = typeof MonitorInstancesRequest.Type;
 
 export const MoveAddressToVpcRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    PublicIp: Schema.String,
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    PublicIp: Schema_String,
   }),
 );
 
 export type MoveAddressToVpcRequest = typeof MoveAddressToVpcRequest.Type;
 
 export const MoveByoipCidrToIpamRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Cidr: Schema.String,
-    IpamPoolId: Schema.String,
-    IpamPoolOwner: Schema.String,
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    Cidr: Schema_String,
+    IpamPoolId: Schema_String,
+    IpamPoolOwner: Schema_String,
   }),
 );
 
@@ -4220,12 +4442,12 @@ export type MoveByoipCidrToIpamRequest = typeof MoveByoipCidrToIpamRequest.Type;
 
 export const MoveCapacityReservationInstancesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
-      SourceCapacityReservationId: Schema.String,
-      DestinationCapacityReservationId: Schema.String,
-      InstanceCount: Schema.Number.check(Schema.isFinite()),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
+      SourceCapacityReservationId: Schema_String,
+      DestinationCapacityReservationId: Schema_String,
+      InstanceCount: Schema_Number.check(Schema_isFinite()),
     }),
   );
 
@@ -4234,12 +4456,12 @@ export type MoveCapacityReservationInstancesRequest =
 
 export const ProvisionPublicIpv4PoolCidrRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPoolId: Schema.String,
-      PoolId: Schema.String,
-      NetmaskLength: Schema.Number.check(Schema.isFinite()),
-      NetworkBorderGroup: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPoolId: Schema_String,
+      PoolId: Schema_String,
+      NetmaskLength: Schema_Number.check(Schema_isFinite()),
+      NetworkBorderGroup: optionalKey(Schema_String),
     }),
   );
 
@@ -4248,27 +4470,36 @@ export type ProvisionPublicIpv4PoolCidrRequest =
 
 export const PurchaseCapacityBlockExtensionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityBlockExtensionOfferingId: Schema.String,
-      CapacityReservationId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      CapacityBlockExtensionOfferingId: Schema_String,
+      CapacityReservationId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
 export type PurchaseCapacityBlockExtensionRequest =
   typeof PurchaseCapacityBlockExtensionRequest.Type;
 
-export const RebootInstancesRequest = MonitorInstancesRequest;
+export const RebootInstancesRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    InstanceIds: Schema_Array(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+  }).pipe(
+    encodeKeys({
+      InstanceIds: "InstanceId",
+    }),
+  ),
+);
 
 export type RebootInstancesRequest = typeof RebootInstancesRequest.Type;
 
 export const RegisterTransitGatewayMulticastGroupMembersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayMulticastDomainId: Schema.String,
-      GroupIpAddress: Schema.optionalKey(Schema.String),
-      NetworkInterfaceIds: Schema.Array(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayMulticastDomainId: Schema_String,
+      GroupIpAddress: optionalKey(Schema_String),
+      NetworkInterfaceIds: Schema_Array(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -4305,6 +4536,12 @@ export const RejectTransitGatewayPeeringAttachmentRequest =
 export type RejectTransitGatewayPeeringAttachmentRequest =
   typeof RejectTransitGatewayPeeringAttachmentRequest.Type;
 
+export const RejectTransitGatewaySseConnectAttachmentRequest =
+  AcceptTransitGatewayClientVpnAttachmentRequest;
+
+export type RejectTransitGatewaySseConnectAttachmentRequest =
+  typeof RejectTransitGatewaySseConnectAttachmentRequest.Type;
+
 export const RejectTransitGatewayVpcAttachmentRequest =
   AcceptTransitGatewayClientVpnAttachmentRequest;
 
@@ -4324,19 +4561,19 @@ export type RejectVpcPeeringConnectionRequest =
   typeof RejectVpcPeeringConnectionRequest.Type;
 
 export const ReleaseAddressRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AllocationId: Schema.optionalKey(Schema.String),
-    PublicIp: Schema.optionalKey(Schema.String),
-    NetworkBorderGroup: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    AllocationId: optionalKey(Schema_String),
+    PublicIp: optionalKey(Schema_String),
+    NetworkBorderGroup: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type ReleaseAddressRequest = typeof ReleaseAddressRequest.Type;
 
 export const ReleaseHostsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    HostIds: Schema.Array(Schema.String),
+  Struct({
+    HostIds: Schema_Array(Schema_String),
   }).pipe(
     encodeKeys({
       HostIds: "HostId",
@@ -4348,11 +4585,11 @@ export type ReleaseHostsRequest = typeof ReleaseHostsRequest.Type;
 
 export const ReleaseIpamPoolAllocationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPoolId: Schema.String,
-      Cidr: Schema.String,
-      IpamPoolAllocationId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPoolId: Schema_String,
+      Cidr: Schema_String,
+      IpamPoolAllocationId: Schema_String,
     }),
   );
 
@@ -4361,10 +4598,10 @@ export type ReleaseIpamPoolAllocationRequest =
 
 export const ReplaceNetworkAclAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      AssociationId: Schema.String,
-      NetworkAclId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      AssociationId: Schema_String,
+      NetworkAclId: Schema_String,
     }),
   );
 
@@ -4372,25 +4609,25 @@ export type ReplaceNetworkAclAssociationRequest =
   typeof ReplaceNetworkAclAssociationRequest.Type;
 
 export const ReplaceRouteRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DestinationPrefixListId: Schema.optionalKey(Schema.String),
-    VpcEndpointId: Schema.optionalKey(Schema.String),
-    LocalTarget: Schema.optionalKey(Schema.Boolean),
-    TransitGatewayId: Schema.optionalKey(Schema.String),
-    LocalGatewayId: Schema.optionalKey(Schema.String),
-    CarrierGatewayId: Schema.optionalKey(Schema.String),
-    CoreNetworkArn: Schema.optionalKey(Schema.String),
-    OdbNetworkArn: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    RouteTableId: Schema.String,
-    DestinationCidrBlock: Schema.optionalKey(Schema.String),
-    GatewayId: Schema.optionalKey(Schema.String),
-    DestinationIpv6CidrBlock: Schema.optionalKey(Schema.String),
-    EgressOnlyInternetGatewayId: Schema.optionalKey(Schema.String),
-    InstanceId: Schema.optionalKey(Schema.String),
-    NetworkInterfaceId: Schema.optionalKey(Schema.String),
-    VpcPeeringConnectionId: Schema.optionalKey(Schema.String),
-    NatGatewayId: Schema.optionalKey(Schema.String),
+  Struct({
+    DestinationPrefixListId: optionalKey(Schema_String),
+    VpcEndpointId: optionalKey(Schema_String),
+    LocalTarget: optionalKey(Schema_Boolean),
+    TransitGatewayId: optionalKey(Schema_String),
+    LocalGatewayId: optionalKey(Schema_String),
+    CarrierGatewayId: optionalKey(Schema_String),
+    CoreNetworkArn: optionalKey(Schema_String),
+    OdbNetworkArn: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    RouteTableId: Schema_String,
+    DestinationCidrBlock: optionalKey(Schema_String),
+    GatewayId: optionalKey(Schema_String),
+    DestinationIpv6CidrBlock: optionalKey(Schema_String),
+    EgressOnlyInternetGatewayId: optionalKey(Schema_String),
+    InstanceId: optionalKey(Schema_String),
+    NetworkInterfaceId: optionalKey(Schema_String),
+    VpcPeeringConnectionId: optionalKey(Schema_String),
+    NatGatewayId: optionalKey(Schema_String),
   }),
 );
 
@@ -4398,10 +4635,10 @@ export type ReplaceRouteRequest = typeof ReplaceRouteRequest.Type;
 
 export const ReplaceRouteTableAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      AssociationId: Schema.String,
-      RouteTableId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      AssociationId: Schema_String,
+      RouteTableId: Schema_String,
     }),
   );
 
@@ -4415,11 +4652,11 @@ export type ReplaceTransitGatewayRouteRequest =
   typeof ReplaceTransitGatewayRouteRequest.Type;
 
 export const ReplaceVpnTunnelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    VpnConnectionId: Schema.String,
-    VpnTunnelOutsideIpAddress: Schema.String,
-    ApplyPendingMaintenance: Schema.optionalKey(Schema.Boolean),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    VpnConnectionId: Schema_String,
+    VpnTunnelOutsideIpAddress: Schema_String,
+    ApplyPendingMaintenance: optionalKey(Schema_Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -4432,10 +4669,10 @@ export type ResetEbsDefaultKmsKeyIdRequest =
 
 export const ResetNetworkInterfaceAttributeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NetworkInterfaceId: Schema.String,
-      SourceDestCheck: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      NetworkInterfaceId: Schema_String,
+      SourceDestCheck: optionalKey(Schema_String),
     }),
   );
 
@@ -4455,11 +4692,11 @@ export type RestoreImageFromRecycleBinRequest =
 
 export const RestoreManagedPrefixListVersionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      PrefixListId: Schema.String,
-      PreviousVersion: Schema.Number.check(Schema.isFinite()),
-      CurrentVersion: Schema.Number.check(Schema.isFinite()),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      PrefixListId: Schema_String,
+      PreviousVersion: Schema_Number.check(Schema_isFinite()),
+      CurrentVersion: Schema_Number.check(Schema_isFinite()),
     }),
   );
 
@@ -4472,13 +4709,11 @@ export type RestoreSnapshotFromRecycleBinRequest =
   typeof RestoreSnapshotFromRecycleBinRequest.Type;
 
 export const RestoreSnapshotTierRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SnapshotId: Schema.String,
-    TemporaryRestoreDays: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
-    PermanentRestore: Schema.optionalKey(Schema.Boolean),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    SnapshotId: Schema_String,
+    TemporaryRestoreDays: optionalKey(Schema_Number.check(Schema_isFinite())),
+    PermanentRestore: optionalKey(Schema_Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -4491,12 +4726,12 @@ export type RestoreVolumeFromRecycleBinRequest =
 
 export const RevokeClientVpnIngressRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      TargetNetworkCidr: Schema.String,
-      AccessGroupId: Schema.optionalKey(Schema.String),
-      RevokeAllGroups: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      TargetNetworkCidr: Schema_String,
+      AccessGroupId: optionalKey(Schema_String),
+      RevokeAllGroups: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -4509,10 +4744,10 @@ export type SendDiagnosticInterruptRequest =
   typeof SendDiagnosticInterruptRequest.Type;
 
 export const StartInstancesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    InstanceIds: Schema.Array(Schema.String),
-    AdditionalInfo: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    InstanceIds: Schema_Array(Schema_String),
+    AdditionalInfo: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       InstanceIds: "InstanceId",
@@ -4524,9 +4759,9 @@ export type StartInstancesRequest = typeof StartInstancesRequest.Type;
 
 export const StartVpcEndpointServicePrivateDnsVerificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ServiceId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ServiceId: Schema_String,
     }),
   );
 
@@ -4534,12 +4769,12 @@ export type StartVpcEndpointServicePrivateDnsVerificationRequest =
   typeof StartVpcEndpointServicePrivateDnsVerificationRequest.Type;
 
 export const StopInstancesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    InstanceIds: Schema.Array(Schema.String),
-    Hibernate: Schema.optionalKey(Schema.Boolean),
-    SkipOsShutdown: Schema.optionalKey(Schema.Boolean),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Force: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    InstanceIds: Schema_Array(Schema_String),
+    Hibernate: optionalKey(Schema_Boolean),
+    SkipOsShutdown: optionalKey(Schema_Boolean),
+    DryRun: optionalKey(Schema_Boolean),
+    Force: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       InstanceIds: "InstanceId",
@@ -4551,11 +4786,11 @@ export type StopInstancesRequest = typeof StopInstancesRequest.Type;
 
 export const TerminateClientVpnConnectionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      ConnectionId: Schema.optionalKey(Schema.String),
-      Username: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      ConnectionId: optionalKey(Schema_String),
+      Username: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -4563,11 +4798,11 @@ export type TerminateClientVpnConnectionsRequest =
   typeof TerminateClientVpnConnectionsRequest.Type;
 
 export const TerminateInstancesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    InstanceIds: Schema.Array(Schema.String),
-    Force: Schema.optionalKey(Schema.Boolean),
-    SkipOsShutdown: Schema.optionalKey(Schema.Boolean),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    InstanceIds: Schema_Array(Schema_String),
+    Force: optionalKey(Schema_Boolean),
+    SkipOsShutdown: optionalKey(Schema_Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       InstanceIds: "InstanceId",
@@ -4579,10 +4814,10 @@ export type TerminateInstancesRequest = typeof TerminateInstancesRequest.Type;
 
 export const UnassignIpv6AddressesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Ipv6Prefixes: Schema.optionalKey(Schema.Array(Schema.String)),
-      NetworkInterfaceId: Schema.String,
-      Ipv6Addresses: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      Ipv6Prefixes: optionalKey(Schema_Array(Schema_String)),
+      NetworkInterfaceId: Schema_String,
+      Ipv6Addresses: optionalKey(Schema_Array(Schema_String)),
     }).pipe(
       encodeKeys({
         Ipv6Prefixes: "Ipv6Prefix",
@@ -4595,10 +4830,10 @@ export type UnassignIpv6AddressesRequest =
 
 export const UnassignPrivateIpAddressesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Ipv4Prefixes: Schema.optionalKey(Schema.Array(Schema.String)),
-      NetworkInterfaceId: Schema.String,
-      PrivateIpAddresses: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      Ipv4Prefixes: optionalKey(Schema_Array(Schema_String)),
+      NetworkInterfaceId: Schema_String,
+      PrivateIpAddresses: optionalKey(Schema_Array(Schema_String)),
     }).pipe(
       encodeKeys({
         Ipv4Prefixes: "Ipv4Prefix",
@@ -4612,21 +4847,21 @@ export type UnassignPrivateIpAddressesRequest =
 
 export const UnassignPrivateNatGatewayAddressRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NatGatewayId: Schema.String,
-      PrivateIpAddresses: Schema.Array(Schema.String),
-      MaxDrainDurationSeconds: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      NatGatewayId: Schema_String,
+      PrivateIpAddresses: Schema_Array(Schema_String),
+      MaxDrainDurationSeconds: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(4000).annotate({
+          isLessThanOrEqualTo(4000).annotate({
             expected: "a value less than or equal to 4000",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         PrivateIpAddresses: "PrivateIpAddress",
@@ -4647,11 +4882,11 @@ export type UnmonitorInstancesRequest = typeof UnmonitorInstancesRequest.Type;
 
 export const UpdateCapacityManagerMonitoredTagKeysRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ActivateTagKeys: Schema.optionalKey(Schema.Array(Schema.String)),
-      DeactivateTagKeys: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      ActivateTagKeys: optionalKey(Schema_Array(Schema_String)),
+      DeactivateTagKeys: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         ActivateTagKeys: "ActivateTagKey",
@@ -4665,10 +4900,10 @@ export type UpdateCapacityManagerMonitoredTagKeysRequest =
 
 export const UpdateCapacityManagerOrganizationsAccessRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationsAccess: Schema.Boolean,
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      OrganizationsAccess: Schema_Boolean,
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
     }),
   );
 
@@ -4677,9 +4912,9 @@ export type UpdateCapacityManagerOrganizationsAccessRequest =
 
 export const ValidateSecurityGroupQuotasForInterfaceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SecurityGroupIds: Schema.Array(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      SecurityGroupIds: Schema_Array(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         SecurityGroupIds: "SecurityGroupId",
@@ -4696,11 +4931,11 @@ export type WithdrawByoipCidrRequest = typeof WithdrawByoipCidrRequest.Type;
 
 export const AcceptReservedInstancesExchangeQuoteRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ReservedInstanceIds: Schema.Array(Schema.String),
-      TargetConfigurations: Schema.optionalKey(
-        Schema.Array(TargetConfigurationRequest),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ReservedInstanceIds: Schema_Array(Schema_String),
+      TargetConfigurations: optionalKey(
+        Schema_Array(TargetConfigurationRequest),
       ),
     }).pipe(
       encodeKeys({
@@ -4720,13 +4955,13 @@ export type GetReservedInstancesExchangeQuoteRequest =
   typeof GetReservedInstancesExchangeQuoteRequest.Type;
 
 export const ModifyHostsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    HostRecovery: Schema.optionalKey(HostRecovery1),
-    InstanceType: Schema.optionalKey(Schema.String),
-    InstanceFamily: Schema.optionalKey(Schema.String),
-    HostMaintenance: Schema.optionalKey(HostMaintenance1),
-    HostIds: Schema.Array(Schema.String),
-    AutoPlacement: Schema.optionalKey(AutoPlacement1),
+  Struct({
+    HostRecovery: optionalKey(HostRecovery1),
+    InstanceType: optionalKey(Schema_String),
+    InstanceFamily: optionalKey(Schema_String),
+    HostMaintenance: optionalKey(HostMaintenance1),
+    HostIds: Schema_Array(Schema_String),
+    AutoPlacement: optionalKey(AutoPlacement1),
   }).pipe(
     encodeKeys({
       HostIds: "HostId",
@@ -4738,14 +4973,14 @@ export type ModifyHostsRequest = typeof ModifyHostsRequest.Type;
 
 export const AssociateApplicationStatusCheckRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ApplicationStatusCheckId: Schema.String,
-      TargetTagAssociations: Schema.optionalKey(
-        Schema.Array(CustomTagKeyValueRequestPair),
+    Struct({
+      ApplicationStatusCheckId: Schema_String,
+      TargetTagAssociations: optionalKey(
+        Schema_Array(CustomTagKeyValueRequestPair),
       ),
-      InstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      InstanceIds: optionalKey(Schema_Array(Schema_String)),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TargetTagAssociations: "TargetTagAssociation",
@@ -4765,9 +5000,9 @@ export type DisassociateApplicationStatusCheckRequest =
 
 export const AssociateIamInstanceProfileRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       IamInstanceProfile: IamInstanceProfileSpecification1,
-      InstanceId: Schema.String,
+      InstanceId: Schema_String,
     }),
   );
 
@@ -4776,9 +5011,9 @@ export type AssociateIamInstanceProfileRequest =
 
 export const ReplaceIamInstanceProfileAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       IamInstanceProfile: IamInstanceProfileSpecification1,
-      AssociationId: Schema.String,
+      AssociationId: Schema_String,
     }),
   );
 
@@ -4787,49 +5022,31 @@ export type ReplaceIamInstanceProfileAssociationRequest =
 
 export const CancelCapacityReservationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ApplyCancellationCharges: Schema.optionalKey(ApplyCancellationCharges1),
-      QuoteId: Schema.optionalKey(Schema.String),
+    Struct({
+      CapacityReservationId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+      ApplyCancellationCharges: optionalKey(ApplyCancellationCharges1),
+      QuoteId: optionalKey(Schema_String),
     }),
   );
 
 export type CancelCapacityReservationRequest =
   typeof CancelCapacityReservationRequest.Type;
 
-export const ModifyVolumeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    VolumeId: Schema.String,
-    Size: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    VolumeType: Schema.optionalKey(VolumeType1),
-    Iops: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    Throughput: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    MultiAttachEnabled: Schema.optionalKey(Schema.Boolean),
-  }),
-);
-
-export type ModifyVolumeRequest = typeof ModifyVolumeRequest.Type;
-
 export const ModifyCapacityReservationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationId: Schema.String,
-      InstanceCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      EndDate: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      EndDateType: Schema.optionalKey(EndDateType1),
-      Accept: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      AdditionalInfo: Schema.optionalKey(Schema.String),
-      InstanceMatchCriteria: Schema.optionalKey(InstanceMatchCriteria1),
-      AcceptModificationTerms: Schema.optionalKey(Schema.Boolean),
-      StartDate: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      QuoteId: Schema.optionalKey(Schema.String),
+    Struct({
+      CapacityReservationId: Schema_String,
+      InstanceCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      EndDate: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      EndDateType: optionalKey(EndDateType1),
+      Accept: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
+      AdditionalInfo: optionalKey(Schema_String),
+      InstanceMatchCriteria: optionalKey(InstanceMatchCriteria1),
+      AcceptModificationTerms: optionalKey(Schema_Boolean),
+      StartDate: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      QuoteId: optionalKey(Schema_String),
     }),
   );
 
@@ -4838,17 +5055,14 @@ export type ModifyCapacityReservationRequest =
 
 export const ModifyInstanceConnectEndpointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceConnectEndpointId: Schema.String,
-      IpAddressType: Schema.optionalKey(IpAddressType1),
-      SecurityGroupIds: Schema.optionalKey(
-        Schema.Array(Schema.String).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(16),
-        ),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceConnectEndpointId: Schema_String,
+      IpAddressType: optionalKey(IpAddressType1),
+      SecurityGroupIds: optionalKey(
+        Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(16)),
       ),
-      PreserveClientIp: Schema.optionalKey(Schema.Boolean),
+      PreserveClientIp: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         SecurityGroupIds: "SecurityGroupId",
@@ -4861,13 +5075,11 @@ export type ModifyInstanceConnectEndpointRequest =
 
 export const UpdateInterruptibleCapacityReservationAllocationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationId: Schema.String,
-      TargetInstanceCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ZeroSizePreference: Schema.optionalKey(ZeroSizePreference1),
+    Struct({
+      CapacityReservationId: Schema_String,
+      TargetInstanceCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DryRun: optionalKey(Schema_Boolean),
+      ZeroSizePreference: optionalKey(ZeroSizePreference1),
     }),
   );
 
@@ -4875,50 +5087,50 @@ export type UpdateInterruptibleCapacityReservationAllocationRequest =
   typeof UpdateInterruptibleCapacityReservationAllocationRequest.Type;
 
 export const ModifyIpamPoolRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    IpamPoolId: Schema.String,
-    Description: Schema.optionalKey(Schema.String),
-    AutoImport: Schema.optionalKey(Schema.Boolean),
-    AllocationMinNetmaskLength: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    IpamPoolId: Schema_String,
+    Description: optionalKey(Schema_String),
+    AutoImport: optionalKey(Schema_Boolean),
+    AllocationMinNetmaskLength: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(128).annotate({
+        isLessThanOrEqualTo(128).annotate({
           expected: "a value less than or equal to 128",
         }),
       ),
     ),
-    AllocationMaxNetmaskLength: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    AllocationMaxNetmaskLength: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(128).annotate({
+        isLessThanOrEqualTo(128).annotate({
           expected: "a value less than or equal to 128",
         }),
       ),
     ),
-    AllocationDefaultNetmaskLength: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    AllocationDefaultNetmaskLength: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(128).annotate({
+        isLessThanOrEqualTo(128).annotate({
           expected: "a value less than or equal to 128",
         }),
       ),
     ),
-    ClearAllocationDefaultNetmaskLength: Schema.optionalKey(Schema.Boolean),
-    AddAllocationResourceTags: Schema.optionalKey(
-      Schema.Array(RequestIpamResourceTag),
+    ClearAllocationDefaultNetmaskLength: optionalKey(Schema_Boolean),
+    AddAllocationResourceTags: optionalKey(
+      Schema_Array(RequestIpamResourceTag),
     ),
-    RemoveAllocationResourceTags: Schema.optionalKey(
-      Schema.Array(RequestIpamResourceTag),
+    RemoveAllocationResourceTags: optionalKey(
+      Schema_Array(RequestIpamResourceTag),
     ),
   }).pipe(
     encodeKeys({
@@ -4932,17 +5144,17 @@ export type ModifyIpamPoolRequest = typeof ModifyIpamPoolRequest.Type;
 
 export const CreateNetworkAclEntryRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NetworkAclId: Schema.String,
-      RuleNumber: Schema.Number.check(Schema.isFinite()),
-      Protocol: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      NetworkAclId: Schema_String,
+      RuleNumber: Schema_Number.check(Schema_isFinite()),
+      Protocol: Schema_String,
       RuleAction: RuleAction1,
-      Egress: Schema.Boolean,
-      CidrBlock: Schema.optionalKey(Schema.String),
-      Ipv6CidrBlock: Schema.optionalKey(Schema.String),
-      IcmpTypeCode: Schema.optionalKey(IcmpTypeCode1),
-      PortRange: Schema.optionalKey(PortRange1),
+      Egress: Schema_Boolean,
+      CidrBlock: optionalKey(Schema_String),
+      Ipv6CidrBlock: optionalKey(Schema_String),
+      IcmpTypeCode: optionalKey(IcmpTypeCode1),
+      PortRange: optionalKey(PortRange1),
     }).pipe(
       encodeKeys({
         IcmpTypeCode: "Icmp",
@@ -4960,12 +5172,12 @@ export type ReplaceNetworkAclEntryRequest =
 
 export const CreateNetworkInterfacePermissionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInterfaceId: Schema.String,
-      AwsAccountId: Schema.optionalKey(Schema.String),
-      AwsService: Schema.optionalKey(Schema.String),
+    Struct({
+      NetworkInterfaceId: Schema_String,
+      AwsAccountId: optionalKey(Schema_String),
+      AwsService: optionalKey(Schema_String),
       Permission: InterfacePermissionType1,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -4973,14 +5185,12 @@ export type CreateNetworkInterfacePermissionRequest =
   typeof CreateNetworkInterfacePermissionRequest.Type;
 
 export const ModifyRouteServerRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RouteServerId: Schema.String,
-    PersistRoutes: Schema.optionalKey(RouteServerPersistRoutesAction),
-    PersistRoutesDuration: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
-    SnsNotificationsEnabled: Schema.optionalKey(Schema.Boolean),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    RouteServerId: Schema_String,
+    PersistRoutes: optionalKey(RouteServerPersistRoutesAction),
+    PersistRoutesDuration: optionalKey(Schema_Number.check(Schema_isFinite())),
+    SnsNotificationsEnabled: optionalKey(Schema_Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -4988,11 +5198,11 @@ export type ModifyRouteServerRequest = typeof ModifyRouteServerRequest.Type;
 
 export const CreateStoreImageTaskRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ImageId: Schema.String,
-      Bucket: Schema.String,
-      S3ObjectTags: Schema.optionalKey(Schema.Array(S3ObjectTag)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ImageId: Schema_String,
+      Bucket: Schema_String,
+      S3ObjectTags: optionalKey(Schema_Array(S3ObjectTag)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         S3ObjectTags: "S3ObjectTag",
@@ -5004,10 +5214,10 @@ export type CreateStoreImageTaskRequest =
   typeof CreateStoreImageTaskRequest.Type;
 
 export const CreateTagsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Resources: Schema.Array(Schema.String),
-    Tags: Schema.Array(Tag1),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    Resources: Schema_Array(Schema_String),
+    Tags: Schema_Array(Tag1),
   }).pipe(
     encodeKeys({
       Resources: "ResourceId",
@@ -5019,10 +5229,10 @@ export const CreateTagsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateTagsRequest = typeof CreateTagsRequest.Type;
 
 export const DeleteTagsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Resources: Schema.Array(Schema.String),
-    Tags: Schema.optionalKey(Schema.Array(Tag1)),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    Resources: Schema_Array(Schema_String),
+    Tags: optionalKey(Schema_Array(Tag1)),
   }).pipe(
     encodeKeys({
       Resources: "ResourceId",
@@ -5035,24 +5245,24 @@ export type DeleteTagsRequest = typeof DeleteTagsRequest.Type;
 
 export const CreateTransitGatewayMeteringPolicyEntryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayMeteringPolicyId: Schema.String,
-      PolicyRuleNumber: Schema.Number.check(Schema.isFinite()),
-      SourceTransitGatewayAttachmentId: Schema.optionalKey(Schema.String),
-      SourceTransitGatewayAttachmentType: Schema.optionalKey(
+    Struct({
+      TransitGatewayMeteringPolicyId: Schema_String,
+      PolicyRuleNumber: Schema_Number.check(Schema_isFinite()),
+      SourceTransitGatewayAttachmentId: optionalKey(Schema_String),
+      SourceTransitGatewayAttachmentType: optionalKey(
         TransitGatewayAttachmentResourceType1,
       ),
-      SourceCidrBlock: Schema.optionalKey(Schema.String),
-      SourcePortRange: Schema.optionalKey(Schema.String),
-      DestinationTransitGatewayAttachmentId: Schema.optionalKey(Schema.String),
-      DestinationTransitGatewayAttachmentType: Schema.optionalKey(
+      SourceCidrBlock: optionalKey(Schema_String),
+      SourcePortRange: optionalKey(Schema_String),
+      DestinationTransitGatewayAttachmentId: optionalKey(Schema_String),
+      DestinationTransitGatewayAttachmentType: optionalKey(
         TransitGatewayAttachmentResourceType1,
       ),
-      DestinationCidrBlock: Schema.optionalKey(Schema.String),
-      DestinationPortRange: Schema.optionalKey(Schema.String),
-      Protocol: Schema.optionalKey(Schema.String),
+      DestinationCidrBlock: optionalKey(Schema_String),
+      DestinationPortRange: optionalKey(Schema_String),
+      Protocol: optionalKey(Schema_String),
       MeteredAccount: TransitGatewayMeteringPayerType1,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -5061,15 +5271,13 @@ export type CreateTransitGatewayMeteringPolicyEntryRequest =
 
 export const ModifyVerifiedAccessEndpointPolicyRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessEndpointId: Schema.String,
-      PolicyEnabled: Schema.optionalKey(Schema.Boolean),
-      PolicyDocument: Schema.optionalKey(Schema.String),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SseSpecification: Schema.optionalKey(
-        VerifiedAccessSseSpecificationRequest,
-      ),
+    Struct({
+      VerifiedAccessEndpointId: Schema_String,
+      PolicyEnabled: optionalKey(Schema_Boolean),
+      PolicyDocument: optionalKey(Schema_String),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      SseSpecification: optionalKey(VerifiedAccessSseSpecificationRequest),
     }),
   );
 
@@ -5078,26 +5286,47 @@ export type ModifyVerifiedAccessEndpointPolicyRequest =
 
 export const ModifyVerifiedAccessGroupPolicyRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessGroupId: Schema.String,
-      PolicyEnabled: Schema.optionalKey(Schema.Boolean),
-      PolicyDocument: Schema.optionalKey(Schema.String),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SseSpecification: Schema.optionalKey(
-        VerifiedAccessSseSpecificationRequest,
-      ),
+    Struct({
+      VerifiedAccessGroupId: Schema_String,
+      PolicyEnabled: optionalKey(Schema_Boolean),
+      PolicyDocument: optionalKey(Schema_String),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      SseSpecification: optionalKey(VerifiedAccessSseSpecificationRequest),
     }),
   );
 
 export type ModifyVerifiedAccessGroupPolicyRequest =
   typeof ModifyVerifiedAccessGroupPolicyRequest.Type;
 
+export const CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      VirtualEdgeNetworkGatewayId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPoolId: optionalKey(Schema_String),
+      Ipv4CidrBlock: optionalKey(Schema_String),
+      Ipv4NetmaskLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Ipv6CidrBlock: optionalKey(Schema_String),
+      Ipv6NetmaskLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Types: optionalKey(
+        Schema_Array(VirtualEdgeNetworkGatewayAllowedAdvertisementType1),
+      ),
+    }).pipe(
+      encodeKeys({
+        Types: "Type",
+      }),
+    ),
+  );
+
+export type CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest =
+  typeof CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.Type;
+
 export const ModifyVpcBlockPublicAccessExclusionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ExclusionId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ExclusionId: Schema_String,
       InternetGatewayExclusionMode: InternetGatewayExclusionMode1,
     }),
   );
@@ -5107,8 +5336,8 @@ export type ModifyVpcBlockPublicAccessExclusionRequest =
 
 export const DeregisterInstanceEventNotificationAttributesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
       InstanceTagAttribute: DeregisterInstanceTagAttributeRequest,
     }),
   );
@@ -5118,9 +5347,9 @@ export type DeregisterInstanceEventNotificationAttributesRequest =
 
 export const DescribeAccountAttributesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      AttributeNames: Schema.optionalKey(Schema.Array(AccountAttributeName)),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      AttributeNames: optionalKey(Schema_Array(AccountAttributeName)),
     }).pipe(
       encodeKeys({
         AttributeNames: "AttributeName",
@@ -5132,11 +5361,11 @@ export type DescribeAccountAttributesRequest =
   typeof DescribeAccountAttributesRequest.Type;
 
 export const DescribeAddressesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    PublicIps: Schema.optionalKey(Schema.Array(Schema.String)),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    AllocationIds: Schema.optionalKey(Schema.Array(Schema.String)),
+  Struct({
+    PublicIps: optionalKey(Schema_Array(Schema_String)),
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
+    AllocationIds: optionalKey(Schema_Array(Schema_String)),
   }).pipe(
     encodeKeys({
       PublicIps: "PublicIp",
@@ -5150,22 +5379,22 @@ export type DescribeAddressesRequest = typeof DescribeAddressesRequest.Type;
 
 export const DescribeApplicationStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      InstanceIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         InstanceIds: "InstanceId",
@@ -5179,24 +5408,22 @@ export type DescribeApplicationStatusRequest =
 
 export const DescribeApplicationStatusCheckAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ApplicationStatusCheckIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      ApplicationStatusCheckIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         ApplicationStatusCheckIds: "ApplicationStatusCheckId",
@@ -5210,25 +5437,23 @@ export type DescribeApplicationStatusCheckAssociationsRequest =
 
 export const DescribeApplicationStatusChecksRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ApplicationStatusCheckIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      ApplicationStatusCheckIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      IncludeAll: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      IncludeAll: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         ApplicationStatusCheckIds: "ApplicationStatusCheckId",
@@ -5242,12 +5467,12 @@ export type DescribeApplicationStatusChecksRequest =
 
 export const DescribeAvailabilityZonesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ZoneNames: Schema.optionalKey(Schema.Array(Schema.String)),
-      ZoneIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      AllAvailabilityZones: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+    Struct({
+      ZoneNames: optionalKey(Schema_Array(Schema_String)),
+      ZoneIds: optionalKey(Schema_Array(Schema_String)),
+      AllAvailabilityZones: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         ZoneNames: "ZoneName",
@@ -5262,21 +5487,21 @@ export type DescribeAvailabilityZonesRequest =
 
 export const DescribeAwsNetworkPerformanceMetricSubscriptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -5288,10 +5513,10 @@ export type DescribeAwsNetworkPerformanceMetricSubscriptionsRequest =
   typeof DescribeAwsNetworkPerformanceMetricSubscriptionsRequest.Type;
 
 export const DescribeBundleTasksRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BundleIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
+  Struct({
+    BundleIds: optionalKey(Schema_Array(Schema_String)),
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
   }).pipe(
     encodeKeys({
       BundleIds: "BundleId",
@@ -5304,22 +5529,22 @@ export type DescribeBundleTasksRequest = typeof DescribeBundleTasksRequest.Type;
 
 export const DescribeCapacityBlockExtensionHistoryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      CapacityReservationIds: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         CapacityReservationIds: "CapacityReservationId",
@@ -5333,22 +5558,22 @@ export type DescribeCapacityBlockExtensionHistoryRequest =
 
 export const DescribeCapacityBlockStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityBlockIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      CapacityBlockIds: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         CapacityBlockIds: "CapacityBlockId",
@@ -5367,24 +5592,22 @@ export type DescribeCapacityBlocksRequest =
 
 export const DescribeCapacityManagerDataExportsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityManagerDataExportIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      CapacityManagerDataExportIds: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         CapacityManagerDataExportIds: "CapacityManagerDataExportId",
@@ -5398,24 +5621,24 @@ export type DescribeCapacityManagerDataExportsRequest =
 
 export const DescribeCapacityReservationCancellationQuotesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationCancellationQuoteIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
+    Struct({
+      CapacityReservationCancellationQuoteIds: optionalKey(
+        Schema_Array(Schema_String),
       ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         CapacityReservationCancellationQuoteIds:
@@ -5430,27 +5653,24 @@ export type DescribeCapacityReservationCancellationQuotesRequest =
 
 export const DescribeCapacityReservationDateChangeQuotesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationModificationQuoteIds: Schema.optionalKey(
-        Schema.Array(Schema.String).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(1000),
-        ),
+    Struct({
+      CapacityReservationModificationQuoteIds: optionalKey(
+        Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(1000)),
       ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         CapacityReservationModificationQuoteIds:
@@ -5465,24 +5685,22 @@ export type DescribeCapacityReservationDateChangeQuotesRequest =
 
 export const DescribeCapacityReservationFleetsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationFleetIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      CapacityReservationFleetIds: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         CapacityReservationFleetIds: "CapacityReservationFleetId",
@@ -5496,22 +5714,22 @@ export type DescribeCapacityReservationFleetsRequest =
 
 export const DescribeCapacityReservationTopologyRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(10).annotate({
+          isLessThanOrEqualTo(10).annotate({
             expected: "a value less than or equal to 10",
           }),
         ),
       ),
-      CapacityReservationIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      CapacityReservationIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         CapacityReservationIds: "CapacityReservationId",
@@ -5531,22 +5749,22 @@ export type DescribeCapacityReservationsRequest =
 
 export const DescribeCarrierGatewaysRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CarrierGatewayIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      CarrierGatewayIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         CarrierGatewayIds: "CarrierGatewayId",
@@ -5560,18 +5778,18 @@ export type DescribeCarrierGatewaysRequest =
 
 export const DescribeClassicLinkInstancesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -5589,18 +5807,18 @@ export type DescribeClassicLinkInstancesRequest =
 
 export const DescribeClientVpnAuthorizationRulesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -5617,22 +5835,22 @@ export type DescribeClientVpnAuthorizationRulesRequest =
 
 export const DescribeClientVpnConnectionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -5645,22 +5863,22 @@ export type DescribeClientVpnConnectionsRequest =
 
 export const DescribeClientVpnEndpointsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientVpnEndpointIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      ClientVpnEndpointIds: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         ClientVpnEndpointIds: "ClientVpnEndpointId",
@@ -5674,22 +5892,22 @@ export type DescribeClientVpnEndpointsRequest =
 
 export const DescribeClientVpnRoutesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -5702,23 +5920,23 @@ export type DescribeClientVpnRoutesRequest =
 
 export const DescribeClientVpnTargetNetworksRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      AssociationIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      AssociationIds: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -5730,22 +5948,22 @@ export type DescribeClientVpnTargetNetworksRequest =
   typeof DescribeClientVpnTargetNetworksRequest.Type;
 
 export const DescribeCoipPoolsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    PoolIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
+  Struct({
+    PoolIds: optionalKey(Schema_Array(Schema_String)),
+    Filters: optionalKey(Schema_Array(Filter)),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    NextToken: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       PoolIds: "PoolId",
@@ -5758,10 +5976,10 @@ export type DescribeCoipPoolsRequest = typeof DescribeCoipPoolsRequest.Type;
 
 export const DescribeCustomerGatewaysRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CustomerGatewayIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      CustomerGatewayIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         CustomerGatewayIds: "CustomerGatewayId",
@@ -5774,22 +5992,22 @@ export type DescribeCustomerGatewaysRequest =
   typeof DescribeCustomerGatewaysRequest.Type;
 
 export const DescribeDhcpOptionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DhcpOptionsIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
+  Struct({
+    DhcpOptionsIds: optionalKey(Schema_Array(Schema_String)),
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
   }).pipe(
     encodeKeys({
       DhcpOptionsIds: "DhcpOptionsId",
@@ -5802,24 +6020,22 @@ export type DescribeDhcpOptionsRequest = typeof DescribeDhcpOptionsRequest.Type;
 
 export const DescribeEgressOnlyInternetGatewaysRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      EgressOnlyInternetGatewayIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      EgressOnlyInternetGatewayIds: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         EgressOnlyInternetGatewayIds: "EgressOnlyInternetGatewayId",
@@ -5832,22 +6048,22 @@ export type DescribeEgressOnlyInternetGatewaysRequest =
   typeof DescribeEgressOnlyInternetGatewaysRequest.Type;
 
 export const DescribeElasticGpusRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ElasticGpuIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(10).annotate({
+  Struct({
+    ElasticGpuIds: optionalKey(Schema_Array(Schema_String)),
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
+    NextToken: optionalKey(Schema_String),
   }).pipe(
     encodeKeys({
       ElasticGpuIds: "ElasticGpuId",
@@ -5860,22 +6076,22 @@ export type DescribeElasticGpusRequest = typeof DescribeElasticGpusRequest.Type;
 
 export const DescribeExportImageTasksRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      ExportImageTaskIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      ExportImageTaskIds: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -5888,9 +6104,9 @@ export type DescribeExportImageTasksRequest =
   typeof DescribeExportImageTasksRequest.Type;
 
 export const DescribeExportTasksRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    ExportTaskIds: Schema.optionalKey(Schema.Array(Schema.String)),
+  Struct({
+    Filters: optionalKey(Schema_Array(Filter)),
+    ExportTaskIds: optionalKey(Schema_Array(Schema_String)),
   }).pipe(
     encodeKeys({
       Filters: "Filter",
@@ -5903,22 +6119,22 @@ export type DescribeExportTasksRequest = typeof DescribeExportTasksRequest.Type;
 
 export const DescribeFastLaunchImagesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ImageIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      ImageIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(200).annotate({
+          isLessThanOrEqualTo(200).annotate({
             expected: "a value less than or equal to 200",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         ImageIds: "ImageId",
@@ -5932,21 +6148,21 @@ export type DescribeFastLaunchImagesRequest =
 
 export const DescribeFastSnapshotRestoresRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(200).annotate({
+          isLessThanOrEqualTo(200).annotate({
             expected: "a value less than or equal to 200",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -5959,12 +6175,12 @@ export type DescribeFastSnapshotRestoresRequest =
 
 export const DescribeFleetInstancesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
-      FleetId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
+      FleetId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -5976,12 +6192,12 @@ export type DescribeFleetInstancesRequest =
   typeof DescribeFleetInstancesRequest.Type;
 
 export const DescribeFleetsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    NextToken: Schema.optionalKey(Schema.String),
-    FleetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+    NextToken: optionalKey(Schema_String),
+    FleetIds: optionalKey(Schema_Array(Schema_String)),
+    Filters: optionalKey(Schema_Array(Filter)),
   }).pipe(
     encodeKeys({
       FleetIds: "FleetId",
@@ -5993,12 +6209,12 @@ export const DescribeFleetsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeFleetsRequest = typeof DescribeFleetsRequest.Type;
 
 export const DescribeFlowLogsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filter: Schema.optionalKey(Schema.Array(Filter)),
-    FlowLogIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    NextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    Filter: optionalKey(Schema_Array(Filter)),
+    FlowLogIds: optionalKey(Schema_Array(Schema_String)),
+    MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+    NextToken: optionalKey(Schema_String),
   }).pipe(
     encodeKeys({
       FlowLogIds: "FlowLogId",
@@ -6009,19 +6225,19 @@ export const DescribeFlowLogsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeFlowLogsRequest = typeof DescribeFlowLogsRequest.Type;
 
 export const DescribeFpgaImagesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    FpgaImageIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    Owners: Schema.optionalKey(Schema.Array(Schema.String)),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    FpgaImageIds: optionalKey(Schema_Array(Schema_String)),
+    Owners: optionalKey(Schema_Array(Schema_String)),
+    Filters: optionalKey(Schema_Array(Filter)),
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
@@ -6039,23 +6255,23 @@ export type DescribeFpgaImagesRequest = typeof DescribeFpgaImagesRequest.Type;
 
 export const DescribeHostReservationOfferingsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Filter: Schema.optionalKey(Schema.Array(Filter)),
-      MaxDuration: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      Filter: optionalKey(Schema_Array(Filter)),
+      MaxDuration: optionalKey(Schema_Number.check(Schema_isFinite())),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
       ),
-      MinDuration: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
-      OfferingId: Schema.optionalKey(Schema.String),
+      MinDuration: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
+      OfferingId: optionalKey(Schema_String),
     }),
   );
 
@@ -6064,11 +6280,11 @@ export type DescribeHostReservationOfferingsRequest =
 
 export const DescribeHostReservationsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Filter: Schema.optionalKey(Schema.Array(Filter)),
-      HostReservationIdSet: Schema.optionalKey(Schema.Array(Schema.String)),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      Filter: optionalKey(Schema_Array(Filter)),
+      HostReservationIdSet: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -6076,11 +6292,11 @@ export type DescribeHostReservationsRequest =
   typeof DescribeHostReservationsRequest.Type;
 
 export const DescribeHostsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    HostIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    Filter: Schema.optionalKey(Schema.Array(Filter)),
+  Struct({
+    HostIds: optionalKey(Schema_Array(Schema_String)),
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Filter: optionalKey(Schema_Array(Filter)),
   }).pipe(
     encodeKeys({
       HostIds: "HostId",
@@ -6092,21 +6308,21 @@ export type DescribeHostsRequest = typeof DescribeHostsRequest.Type;
 
 export const DescribeIamInstanceProfileAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AssociationIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      AssociationIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         AssociationIds: "AssociationId",
@@ -6120,26 +6336,20 @@ export type DescribeIamInstanceProfileAssociationsRequest =
 
 export const DescribeImageUsageReportEntriesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ImageIds: Schema.optionalKey(
-        Schema.Array(Schema.String).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(200),
-        ),
+    Struct({
+      ImageIds: optionalKey(
+        Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(200)),
       ),
-      ReportIds: Schema.optionalKey(
-        Schema.Array(Schema.String).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(200),
-        ),
+      ReportIds: optionalKey(
+        Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(200)),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
@@ -6163,16 +6373,16 @@ export type DescribeImageUsageReportsRequest =
   typeof DescribeImageUsageReportsRequest.Type;
 
 export const DescribeImagesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ExecutableUsers: Schema.optionalKey(Schema.Array(Schema.String)),
-    ImageIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    Owners: Schema.optionalKey(Schema.Array(Schema.String)),
-    IncludeDeprecated: Schema.optionalKey(Schema.Boolean),
-    IncludeDisabled: Schema.optionalKey(Schema.Boolean),
-    MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    NextToken: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
+  Struct({
+    ExecutableUsers: optionalKey(Schema_Array(Schema_String)),
+    ImageIds: optionalKey(Schema_Array(Schema_String)),
+    Owners: optionalKey(Schema_Array(Schema_String)),
+    IncludeDeprecated: optionalKey(Schema_Boolean),
+    IncludeDisabled: optionalKey(Schema_Boolean),
+    MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+    NextToken: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
   }).pipe(
     encodeKeys({
       ExecutableUsers: "ExecutableBy",
@@ -6187,12 +6397,12 @@ export type DescribeImagesRequest = typeof DescribeImagesRequest.Type;
 
 export const DescribeImportImageTasksRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      ImportTaskIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      ImportTaskIds: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         ImportTaskIds: "ImportTaskId",
@@ -6211,24 +6421,22 @@ export type DescribeImportSnapshotTasksRequest =
 
 export const DescribeInstanceConnectEndpointsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      InstanceConnectEndpointIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      InstanceConnectEndpointIds: optionalKey(Schema_Array(Schema_String)),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -6242,22 +6450,22 @@ export type DescribeInstanceConnectEndpointsRequest =
 
 export const DescribeInstanceCreditSpecificationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      InstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      InstanceIds: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -6271,22 +6479,22 @@ export type DescribeInstanceCreditSpecificationsRequest =
 
 export const DescribeInstanceEventWindowsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceEventWindowIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(20).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceEventWindowIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(20).annotate({
             expected: "a value greater than or equal to 20",
           }),
-          Schema.isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         InstanceEventWindowIds: "InstanceEventWindowId",
@@ -6300,22 +6508,22 @@ export type DescribeInstanceEventWindowsRequest =
 
 export const DescribeInstanceImageMetadataRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      InstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      Filters: optionalKey(Schema_Array(Filter)),
+      InstanceIds: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -6329,28 +6537,24 @@ export type DescribeInstanceImageMetadataRequest =
 
 export const DescribeInstanceSqlHaHistoryStatesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      StartTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      EndTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      InstanceIds: optionalKey(Schema_Array(Schema_String)),
+      StartTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      EndTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         InstanceIds: "InstanceId",
@@ -6364,22 +6568,22 @@ export type DescribeInstanceSqlHaHistoryStatesRequest =
 
 export const DescribeInstanceSqlHaStatesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      InstanceIds: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         InstanceIds: "InstanceId",
@@ -6393,14 +6597,14 @@ export type DescribeInstanceSqlHaStatesRequest =
 
 export const DescribeInstanceStatusRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      InstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
-      IncludeManagedResources: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      IncludeAllInstances: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      InstanceIds: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
+      IncludeManagedResources: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      IncludeAllInstances: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         InstanceIds: "InstanceId",
@@ -6414,23 +6618,23 @@ export type DescribeInstanceStatusRequest =
 
 export const DescribeInstanceTopologyRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      InstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      GroupNames: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      InstanceIds: optionalKey(Schema_Array(Schema_String)),
+      GroupNames: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         InstanceIds: "InstanceId",
@@ -6444,13 +6648,13 @@ export type DescribeInstanceTopologyRequest =
   typeof DescribeInstanceTopologyRequest.Type;
 
 export const DescribeInstancesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    InstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    IncludeManagedResources: Schema.optionalKey(Schema.Boolean),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  Struct({
+    InstanceIds: optionalKey(Schema_Array(Schema_String)),
+    IncludeManagedResources: optionalKey(Schema_Boolean),
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).pipe(
     encodeKeys({
       InstanceIds: "InstanceId",
@@ -6463,22 +6667,22 @@ export type DescribeInstancesRequest = typeof DescribeInstancesRequest.Type;
 
 export const DescribeInternetGatewaysRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InternetGatewayIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
+      InternetGatewayIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         InternetGatewayIds: "InternetGatewayId",
@@ -6492,23 +6696,23 @@ export type DescribeInternetGatewaysRequest =
 
 export const DescribeIpamExternalResourceVerificationTokensRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      IpamExternalResourceVerificationTokenIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
+      IpamExternalResourceVerificationTokenIds: optionalKey(
+        Schema_Array(Schema_String),
       ),
     }).pipe(
       encodeKeys({
@@ -6524,24 +6728,24 @@ export type DescribeIpamExternalResourceVerificationTokensRequest =
 
 export const DescribeIpamInternetRegistryAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamInternetRegistryAssociationIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamInternetRegistryAssociationIds: optionalKey(
+        Schema_Array(Schema_String),
       ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         IpamInternetRegistryAssociationIds: "IpamInternetRegistryAssociationId",
@@ -6555,22 +6759,22 @@ export type DescribeIpamInternetRegistryAssociationsRequest =
 
 export const DescribeIpamPoliciesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      IpamPolicyIds: Schema.optionalKey(Schema.Array(Schema.String)),
+      NextToken: optionalKey(Schema_String),
+      IpamPolicyIds: optionalKey(Schema_Array(Schema_String)),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -6584,22 +6788,22 @@ export type DescribeIpamPoliciesRequest =
 
 export const DescribeIpamPoolAllocationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPoolAllocationIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1000).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPoolAllocationIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema.isLessThanOrEqualTo(100000).annotate({
+          isLessThanOrEqualTo(100000).annotate({
             expected: "a value less than or equal to 100000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         IpamPoolAllocationIds: "IpamPoolAllocationId",
@@ -6612,22 +6816,22 @@ export type DescribeIpamPoolAllocationsRequest =
   typeof DescribeIpamPoolAllocationsRequest.Type;
 
 export const DescribeIpamPoolsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
-          expected: "a value greater than or equal to 5",
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
-    IpamPoolIds: Schema.optionalKey(Schema.Array(Schema.String)),
+    NextToken: optionalKey(Schema_String),
+    IpamPoolIds: optionalKey(Schema_Array(Schema_String)),
   }).pipe(
     encodeKeys({
       Filters: "Filter",
@@ -6640,25 +6844,23 @@ export type DescribeIpamPoolsRequest = typeof DescribeIpamPoolsRequest.Type;
 
 export const DescribeIpamPrefixListResolverTargetsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      IpamPrefixListResolverTargetIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      IpamPrefixListResolverId: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
+      IpamPrefixListResolverTargetIds: optionalKey(Schema_Array(Schema_String)),
+      IpamPrefixListResolverId: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -6672,24 +6874,22 @@ export type DescribeIpamPrefixListResolverTargetsRequest =
 
 export const DescribeIpamPrefixListResolversRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      IpamPrefixListResolverIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
+      NextToken: optionalKey(Schema_String),
+      IpamPrefixListResolverIds: optionalKey(Schema_Array(Schema_String)),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -6703,22 +6903,22 @@ export type DescribeIpamPrefixListResolversRequest =
 
 export const DescribeIpamResourceDiscoveriesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamResourceDiscoveryIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamResourceDiscoveryIds: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         IpamResourceDiscoveryIds: "IpamResourceDiscoveryId",
@@ -6732,24 +6932,24 @@ export type DescribeIpamResourceDiscoveriesRequest =
 
 export const DescribeIpamResourceDiscoveryAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamResourceDiscoveryAssociationIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamResourceDiscoveryAssociationIds: optionalKey(
+        Schema_Array(Schema_String),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         IpamResourceDiscoveryAssociationIds:
@@ -6763,22 +6963,22 @@ export type DescribeIpamResourceDiscoveryAssociationsRequest =
   typeof DescribeIpamResourceDiscoveryAssociationsRequest.Type;
 
 export const DescribeIpamScopesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
-          expected: "a value greater than or equal to 5",
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
-    IpamScopeIds: Schema.optionalKey(Schema.Array(Schema.String)),
+    NextToken: optionalKey(Schema_String),
+    IpamScopeIds: optionalKey(Schema_Array(Schema_String)),
   }).pipe(
     encodeKeys({
       Filters: "Filter",
@@ -6790,22 +6990,22 @@ export const DescribeIpamScopesRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeIpamScopesRequest = typeof DescribeIpamScopesRequest.Type;
 
 export const DescribeIpamsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
-          expected: "a value greater than or equal to 5",
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
-    IpamIds: Schema.optionalKey(Schema.Array(Schema.String)),
+    NextToken: optionalKey(Schema_String),
+    IpamIds: optionalKey(Schema_Array(Schema_String)),
   }).pipe(
     encodeKeys({
       Filters: "Filter",
@@ -6817,22 +7017,22 @@ export const DescribeIpamsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeIpamsRequest = typeof DescribeIpamsRequest.Type;
 
 export const DescribeIpv6PoolsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    PoolIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    PoolIds: optionalKey(Schema_Array(Schema_String)),
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
   }).pipe(
     encodeKeys({
       PoolIds: "PoolId",
@@ -6844,12 +7044,12 @@ export const DescribeIpv6PoolsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeIpv6PoolsRequest = typeof DescribeIpv6PoolsRequest.Type;
 
 export const DescribeKeyPairsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyNames: Schema.optionalKey(Schema.Array(Schema.String)),
-    KeyPairIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    IncludePublicKey: Schema.optionalKey(Schema.Boolean),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
+  Struct({
+    KeyNames: optionalKey(Schema_Array(Schema_String)),
+    KeyPairIds: optionalKey(Schema_Array(Schema_String)),
+    IncludePublicKey: optionalKey(Schema_Boolean),
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
   }).pipe(
     encodeKeys({
       KeyNames: "KeyName",
@@ -6863,24 +7063,24 @@ export type DescribeKeyPairsRequest = typeof DescribeKeyPairsRequest.Type;
 
 export const DescribeLaunchTemplateVersionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      LaunchTemplateId: Schema.optionalKey(Schema.String),
-      LaunchTemplateName: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinCodePoints(3),
-          Schema.isMaxCodePoints(128),
-          schemaPattern_4,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      LaunchTemplateId: optionalKey(Schema_String),
+      LaunchTemplateName: optionalKey(
+        Schema_String.check(
+          isMinCodePoints(3),
+          isMaxCodePoints(128),
+          schemaPattern_6,
         ),
       ),
-      Versions: Schema.optionalKey(Schema.Array(Schema.String)),
-      MinVersion: Schema.optionalKey(Schema.String),
-      MaxVersion: Schema.optionalKey(Schema.String),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      ResolveAlias: Schema.optionalKey(Schema.Boolean),
-      IncludeManagedResources: Schema.optionalKey(Schema.Boolean),
+      Versions: optionalKey(Schema_Array(Schema_String)),
+      MinVersion: optionalKey(Schema_String),
+      MaxVersion: optionalKey(Schema_String),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Filters: optionalKey(Schema_Array(Filter)),
+      ResolveAlias: optionalKey(Schema_Boolean),
+      IncludeManagedResources: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Versions: "LaunchTemplateVersion",
@@ -6894,32 +7094,32 @@ export type DescribeLaunchTemplateVersionsRequest =
 
 export const DescribeLaunchTemplatesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      LaunchTemplateIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      LaunchTemplateNames: Schema.optionalKey(
-        Schema.Array(
-          Schema.String.check(
-            Schema.isMinCodePoints(3),
-            Schema.isMaxCodePoints(128),
-            schemaPattern_4,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      LaunchTemplateIds: optionalKey(Schema_Array(Schema_String)),
+      LaunchTemplateNames: optionalKey(
+        Schema_Array(
+          Schema_String.check(
+            isMinCodePoints(3),
+            isMaxCodePoints(128),
+            schemaPattern_6,
           ),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(200).annotate({
+          isLessThanOrEqualTo(200).annotate({
             expected: "a value less than or equal to 200",
           }),
         ),
       ),
-      IncludeManagedResources: Schema.optionalKey(Schema.Boolean),
+      IncludeManagedResources: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         LaunchTemplateIds: "LaunchTemplateId",
@@ -6934,23 +7134,24 @@ export type DescribeLaunchTemplatesRequest =
 
 export const DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayRouteTableVirtualInterfaceGroupAssociationIds:
-        Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      LocalGatewayRouteTableVirtualInterfaceGroupAssociationIds: optionalKey(
+        Schema_Array(Schema_String),
+      ),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         LocalGatewayRouteTableVirtualInterfaceGroupAssociationIds:
@@ -6965,24 +7166,24 @@ export type DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsReque
 
 export const DescribeLocalGatewayRouteTableVpcAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayRouteTableVpcAssociationIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
+    Struct({
+      LocalGatewayRouteTableVpcAssociationIds: optionalKey(
+        Schema_Array(Schema_String),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         LocalGatewayRouteTableVpcAssociationIds:
@@ -6997,24 +7198,22 @@ export type DescribeLocalGatewayRouteTableVpcAssociationsRequest =
 
 export const DescribeLocalGatewayRouteTablesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayRouteTableIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      LocalGatewayRouteTableIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         LocalGatewayRouteTableIds: "LocalGatewayRouteTableId",
@@ -7028,24 +7227,24 @@ export type DescribeLocalGatewayRouteTablesRequest =
 
 export const DescribeLocalGatewayVirtualInterfaceGroupsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayVirtualInterfaceGroupIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
+    Struct({
+      LocalGatewayVirtualInterfaceGroupIds: optionalKey(
+        Schema_Array(Schema_String),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         LocalGatewayVirtualInterfaceGroupIds:
@@ -7060,24 +7259,22 @@ export type DescribeLocalGatewayVirtualInterfaceGroupsRequest =
 
 export const DescribeLocalGatewayVirtualInterfacesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayVirtualInterfaceIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      LocalGatewayVirtualInterfaceIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         LocalGatewayVirtualInterfaceIds: "LocalGatewayVirtualInterfaceId",
@@ -7091,22 +7288,22 @@ export type DescribeLocalGatewayVirtualInterfacesRequest =
 
 export const DescribeLocalGatewaysRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      LocalGatewayIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      LocalGatewayIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         LocalGatewayIds: "LocalGatewayId",
@@ -7120,22 +7317,22 @@ export type DescribeLocalGatewaysRequest =
 
 export const DescribeLockedSnapshotsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      SnapshotIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      SnapshotIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -7148,21 +7345,21 @@ export type DescribeLockedSnapshotsRequest =
   typeof DescribeLockedSnapshotsRequest.Type;
 
 export const DescribeMacHostsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    HostIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
+  Struct({
+    Filters: optionalKey(Schema_Array(Filter)),
+    HostIds: optionalKey(Schema_Array(Schema_String)),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-        Schema.isLessThanOrEqualTo(500).annotate({
+        isLessThanOrEqualTo(500).annotate({
           expected: "a value less than or equal to 500",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
+    NextToken: optionalKey(Schema_String),
   }).pipe(
     encodeKeys({
       Filters: "Filter",
@@ -7175,22 +7372,22 @@ export type DescribeMacHostsRequest = typeof DescribeMacHostsRequest.Type;
 
 export const DescribeMacModificationTasksRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MacModificationTaskIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MacModificationTaskIds: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -7204,22 +7401,22 @@ export type DescribeMacModificationTasksRequest =
 
 export const DescribeManagedPrefixListsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      PrefixListIds: Schema.optionalKey(Schema.Array(Schema.String)),
+      NextToken: optionalKey(Schema_String),
+      PrefixListIds: optionalKey(Schema_Array(Schema_String)),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -7231,20 +7428,49 @@ export const DescribeManagedPrefixListsRequest =
 export type DescribeManagedPrefixListsRequest =
   typeof DescribeManagedPrefixListsRequest.Type;
 
-export const DescribeMovingAddressesRequest = /* @__PURE__ */ initializeSchema(
+export const DescribeMetricCategoriesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      PublicIps: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      MetricCategoryIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+    }).pipe(
+      encodeKeys({
+        MetricCategoryIds: "MetricCategoryId",
+        Filters: "Filter",
+      }),
+    ),
+);
+
+export type DescribeMetricCategoriesRequest =
+  typeof DescribeMetricCategoriesRequest.Type;
+
+export const DescribeMovingAddressesRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      PublicIps: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
+            expected: "a value greater than or equal to 5",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -7261,22 +7487,22 @@ export type DescribeMovingAddressesRequest =
   typeof DescribeMovingAddressesRequest.Type;
 
 export const DescribeNatGatewaysRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filter: Schema.optionalKey(Schema.Array(Filter)),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    Filter: optionalKey(Schema_Array(Filter)),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    NatGatewayIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    NextToken: Schema.optionalKey(Schema.String),
+    NatGatewayIds: optionalKey(Schema_Array(Schema_String)),
+    NextToken: optionalKey(Schema_String),
   }).pipe(
     encodeKeys({
       NatGatewayIds: "NatGatewayId",
@@ -7287,22 +7513,22 @@ export const DescribeNatGatewaysRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeNatGatewaysRequest = typeof DescribeNatGatewaysRequest.Type;
 
 export const DescribeNetworkAclsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
+  Struct({
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    NetworkAclIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
+    DryRun: optionalKey(Schema_Boolean),
+    NetworkAclIds: optionalKey(Schema_Array(Schema_String)),
+    Filters: optionalKey(Schema_Array(Filter)),
   }).pipe(
     encodeKeys({
       NetworkAclIds: "NetworkAclId",
@@ -7315,31 +7541,31 @@ export type DescribeNetworkAclsRequest = typeof DescribeNetworkAclsRequest.Type;
 
 export const DescribeNetworkInsightsAccessScopeAnalysesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInsightsAccessScopeAnalysisIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
+    Struct({
+      NetworkInsightsAccessScopeAnalysisIds: optionalKey(
+        Schema_Array(Schema_String),
       ),
-      NetworkInsightsAccessScopeId: Schema.optionalKey(Schema.String),
-      AnalysisStartTimeBegin: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
+      NetworkInsightsAccessScopeId: optionalKey(Schema_String),
+      AnalysisStartTimeBegin: optionalKey(
+        Schema_String.annotate({ format: "date-time" }),
       ),
-      AnalysisStartTimeEnd: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
+      AnalysisStartTimeEnd: optionalKey(
+        Schema_String.annotate({ format: "date-time" }),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NextToken: Schema.optionalKey(Schema.String),
+      DryRun: optionalKey(Schema_Boolean),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         NetworkInsightsAccessScopeAnalysisIds:
@@ -7354,24 +7580,22 @@ export type DescribeNetworkInsightsAccessScopeAnalysesRequest =
 
 export const DescribeNetworkInsightsAccessScopesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInsightsAccessScopeIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      NetworkInsightsAccessScopeIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NextToken: Schema.optionalKey(Schema.String),
+      DryRun: optionalKey(Schema_Boolean),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         NetworkInsightsAccessScopeIds: "NetworkInsightsAccessScopeId",
@@ -7385,31 +7609,29 @@ export type DescribeNetworkInsightsAccessScopesRequest =
 
 export const DescribeNetworkInsightsAnalysesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInsightsAnalysisIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
+    Struct({
+      NetworkInsightsAnalysisIds: optionalKey(Schema_Array(Schema_String)),
+      NetworkInsightsPathId: optionalKey(Schema_String),
+      AnalysisStartTime: optionalKey(
+        Schema_String.annotate({ format: "date-time" }),
       ),
-      NetworkInsightsPathId: Schema.optionalKey(Schema.String),
-      AnalysisStartTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
+      AnalysisEndTime: optionalKey(
+        Schema_String.annotate({ format: "date-time" }),
       ),
-      AnalysisEndTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NextToken: Schema.optionalKey(Schema.String),
+      DryRun: optionalKey(Schema_Boolean),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         NetworkInsightsAnalysisIds: "NetworkInsightsAnalysisId",
@@ -7423,22 +7645,22 @@ export type DescribeNetworkInsightsAnalysesRequest =
 
 export const DescribeNetworkInsightsPathsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInsightsPathIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      NetworkInsightsPathIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NextToken: Schema.optionalKey(Schema.String),
+      DryRun: optionalKey(Schema_Boolean),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         NetworkInsightsPathIds: "NetworkInsightsPathId",
@@ -7452,19 +7674,17 @@ export type DescribeNetworkInsightsPathsRequest =
 
 export const DescribeNetworkInterfacePermissionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInterfacePermissionIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      NetworkInterfacePermissionIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
@@ -7482,23 +7702,23 @@ export type DescribeNetworkInterfacePermissionsRequest =
 
 export const DescribeNetworkInterfacesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      IncludeManagedResources: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NetworkInterfaceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      IncludeManagedResources: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
+      NetworkInterfaceIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         NetworkInterfaceIds: "NetworkInterfaceId",
@@ -7510,23 +7730,87 @@ export const DescribeNetworkInterfacesRequest =
 export type DescribeNetworkInterfacesRequest =
   typeof DescribeNetworkInterfacesRequest.Type;
 
+export const DescribeNetworkingFlexCostAllocationPoliciesRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      FcaPolicyIds: optionalKey(
+        Schema_Array(
+          Schema_String.check(
+            isMinCodePoints(22),
+            isMaxCodePoints(22),
+            schemaPattern,
+          ),
+        ).check(isMinLength(1), isMaxLength(1000)),
+      ),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
+            expected: "a value greater than or equal to 5",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type DescribeNetworkingFlexCostAllocationPoliciesRequest =
+  typeof DescribeNetworkingFlexCostAllocationPoliciesRequest.Type;
+
+export const DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      FcaPolicyAssociationIds: optionalKey(
+        Schema_Array(
+          Schema_String.check(
+            isMinCodePoints(27),
+            isMaxCodePoints(27),
+            schemaPattern_2,
+          ),
+        ).check(isMinLength(1), isMaxLength(1000)),
+      ),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
+            expected: "a value greater than or equal to 5",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest =
+  typeof DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest.Type;
+
 export const DescribeOutpostLagsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    OutpostLagIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
+  Struct({
+    OutpostLagIds: optionalKey(Schema_Array(Schema_String)),
+    Filters: optionalKey(Schema_Array(Filter)),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    NextToken: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       OutpostLagIds: "OutpostLagId",
@@ -7539,11 +7823,11 @@ export type DescribeOutpostLagsRequest = typeof DescribeOutpostLagsRequest.Type;
 
 export const DescribePlacementGroupsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      GroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      GroupNames: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+    Struct({
+      GroupIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+      GroupNames: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         GroupIds: "GroupId",
@@ -7557,12 +7841,12 @@ export type DescribePlacementGroupsRequest =
   typeof DescribePlacementGroupsRequest.Type;
 
 export const DescribePrefixListsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    NextToken: Schema.optionalKey(Schema.String),
-    PrefixListIds: Schema.optionalKey(Schema.Array(Schema.String)),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
+    MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+    NextToken: optionalKey(Schema_String),
+    PrefixListIds: optionalKey(Schema_Array(Schema_String)),
   }).pipe(
     encodeKeys({
       Filters: "Filter",
@@ -7575,21 +7859,21 @@ export type DescribePrefixListsRequest = typeof DescribePrefixListsRequest.Type;
 
 export const DescribePublicIpv4PoolsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      PoolIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      PoolIds: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(10).annotate({
+          isLessThanOrEqualTo(10).annotate({
             expected: "a value less than or equal to 10",
           }),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         PoolIds: "PoolId",
@@ -7602,11 +7886,11 @@ export type DescribePublicIpv4PoolsRequest =
   typeof DescribePublicIpv4PoolsRequest.Type;
 
 export const DescribeRegionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RegionNames: Schema.optionalKey(Schema.Array(Schema.String)),
-    AllRegions: Schema.optionalKey(Schema.Boolean),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
+  Struct({
+    RegionNames: optionalKey(Schema_Array(Schema_String)),
+    AllRegions: optionalKey(Schema_Boolean),
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
   }).pipe(
     encodeKeys({
       RegionNames: "RegionName",
@@ -7619,22 +7903,22 @@ export type DescribeRegionsRequest = typeof DescribeRegionsRequest.Type;
 
 export const DescribeReplaceRootVolumeTasksRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ReplaceRootVolumeTaskIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      ReplaceRootVolumeTaskIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         ReplaceRootVolumeTaskIds: "ReplaceRootVolumeTaskId",
@@ -7648,10 +7932,10 @@ export type DescribeReplaceRootVolumeTasksRequest =
 
 export const DescribeReservedInstancesListingsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ReservedInstancesId: Schema.optionalKey(Schema.String),
-      ReservedInstancesListingId: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+    Struct({
+      ReservedInstancesId: optionalKey(Schema_String),
+      ReservedInstancesListingId: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -7664,12 +7948,12 @@ export type DescribeReservedInstancesListingsRequest =
 
 export const DescribeReservedInstancesModificationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ReservedInstancesModificationIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
+    Struct({
+      ReservedInstancesModificationIds: optionalKey(
+        Schema_Array(Schema_String),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         ReservedInstancesModificationIds: "ReservedInstancesModificationId",
@@ -7683,22 +7967,22 @@ export type DescribeReservedInstancesModificationsRequest =
 
 export const DescribeRouteServerEndpointsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RouteServerEndpointIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      RouteServerEndpointIds: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         RouteServerEndpointIds: "RouteServerEndpointId",
@@ -7712,22 +7996,22 @@ export type DescribeRouteServerEndpointsRequest =
 
 export const DescribeRouteServerPeersRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RouteServerPeerIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      RouteServerPeerIds: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         RouteServerPeerIds: "RouteServerPeerId",
@@ -7741,22 +8025,22 @@ export type DescribeRouteServerPeersRequest =
 
 export const DescribeRouteServersRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RouteServerIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      RouteServerIds: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         RouteServerIds: "RouteServerId",
@@ -7769,22 +8053,22 @@ export type DescribeRouteServersRequest =
   typeof DescribeRouteServersRequest.Type;
 
 export const DescribeRouteTablesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
+  Struct({
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    RouteTableIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
+    DryRun: optionalKey(Schema_Boolean),
+    RouteTableIds: optionalKey(Schema_Array(Schema_String)),
+    Filters: optionalKey(Schema_Array(Filter)),
   }).pipe(
     encodeKeys({
       RouteTableIds: "RouteTableId",
@@ -7797,22 +8081,22 @@ export type DescribeRouteTablesRequest = typeof DescribeRouteTablesRequest.Type;
 
 export const DescribeSecondaryInterfacesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      SecondaryInterfaceIds: Schema.optionalKey(Schema.Array(Schema.String)),
+      NextToken: optionalKey(Schema_String),
+      SecondaryInterfaceIds: optionalKey(Schema_Array(Schema_String)),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -7824,24 +8108,111 @@ export const DescribeSecondaryInterfacesRequest =
 export type DescribeSecondaryInterfacesRequest =
   typeof DescribeSecondaryInterfacesRequest.Type;
 
-export const DescribeSecondaryNetworksRequest =
+export const DescribeSecondaryNetworkAclAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      SecondaryNetworkIds: Schema.optionalKey(Schema.Array(Schema.String)),
+      NextToken: optionalKey(Schema_String),
+      SecondaryNetworkAclAssociationIds: optionalKey(
+        Schema_Array(Schema_String),
+      ),
+    }).pipe(
+      encodeKeys({
+        Filters: "Filter",
+        SecondaryNetworkAclAssociationIds: "SecondaryNetworkAclAssociationId",
+      }),
+    ),
+  );
+
+export type DescribeSecondaryNetworkAclAssociationsRequest =
+  typeof DescribeSecondaryNetworkAclAssociationsRequest.Type;
+
+export const DescribeSecondaryNetworkAclEntriesRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
+            expected: "a value greater than or equal to 5",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(Schema_String),
+    }).pipe(
+      encodeKeys({
+        Filters: "Filter",
+      }),
+    ),
+  );
+
+export type DescribeSecondaryNetworkAclEntriesRequest =
+  typeof DescribeSecondaryNetworkAclEntriesRequest.Type;
+
+export const DescribeSecondaryNetworkAclsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
+            expected: "a value greater than or equal to 5",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(Schema_String),
+      SecondaryNetworkAclIds: optionalKey(Schema_Array(Schema_String)),
+    }).pipe(
+      encodeKeys({
+        Filters: "Filter",
+        SecondaryNetworkAclIds: "SecondaryNetworkAclId",
+      }),
+    ),
+  );
+
+export type DescribeSecondaryNetworkAclsRequest =
+  typeof DescribeSecondaryNetworkAclsRequest.Type;
+
+export const DescribeSecondaryNetworksRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
+            expected: "a value greater than or equal to 5",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(Schema_String),
+      SecondaryNetworkIds: optionalKey(Schema_Array(Schema_String)),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -7855,22 +8226,22 @@ export type DescribeSecondaryNetworksRequest =
 
 export const DescribeSecondarySubnetsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      SecondarySubnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
+      NextToken: optionalKey(Schema_String),
+      SecondarySubnetIds: optionalKey(Schema_Array(Schema_String)),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -7884,18 +8255,18 @@ export type DescribeSecondarySubnetsRequest =
 
 export const DescribeSecurityGroupRulesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      SecurityGroupRuleIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      Filters: optionalKey(Schema_Array(Filter)),
+      SecurityGroupRuleIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -7913,21 +8284,21 @@ export type DescribeSecurityGroupRulesRequest =
 
 export const DescribeSecurityGroupVpcAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -7940,23 +8311,23 @@ export type DescribeSecurityGroupVpcAssociationsRequest =
 
 export const DescribeSecurityGroupsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      GroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      GroupNames: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      GroupIds: optionalKey(Schema_Array(Schema_String)),
+      GroupNames: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         GroupIds: "GroupId",
@@ -7971,24 +8342,22 @@ export type DescribeSecurityGroupsRequest =
 
 export const DescribeServiceLinkVirtualInterfacesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ServiceLinkVirtualInterfaceIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      ServiceLinkVirtualInterfaceIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         ServiceLinkVirtualInterfaceIds: "ServiceLinkVirtualInterfaceId",
@@ -8002,11 +8371,11 @@ export type DescribeServiceLinkVirtualInterfacesRequest =
 
 export const DescribeSnapshotTierStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+    Struct({
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -8018,14 +8387,14 @@ export type DescribeSnapshotTierStatusRequest =
   typeof DescribeSnapshotTierStatusRequest.Type;
 
 export const DescribeSnapshotsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    NextToken: Schema.optionalKey(Schema.String),
-    OwnerIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    RestorableByUserIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    SnapshotIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
+  Struct({
+    MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+    NextToken: optionalKey(Schema_String),
+    OwnerIds: optionalKey(Schema_Array(Schema_String)),
+    RestorableByUserIds: optionalKey(Schema_Array(Schema_String)),
+    SnapshotIds: optionalKey(Schema_Array(Schema_String)),
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
   }).pipe(
     encodeKeys({
       OwnerIds: "Owner",
@@ -8040,12 +8409,12 @@ export type DescribeSnapshotsRequest = typeof DescribeSnapshotsRequest.Type;
 
 export const DescribeSpotInstanceRequestsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SpotInstanceRequestIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+    Struct({
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DryRun: optionalKey(Schema_Boolean),
+      SpotInstanceRequestIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         SpotInstanceRequestIds: "SpotInstanceRequestId",
@@ -8059,18 +8428,18 @@ export type DescribeSpotInstanceRequestsRequest =
 
 export const DescribeStoreImageTasksRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ImageIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      ImageIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(200).annotate({
+          isLessThanOrEqualTo(200).annotate({
             expected: "a value less than or equal to 200",
           }),
         ),
@@ -8087,22 +8456,22 @@ export type DescribeStoreImageTasksRequest =
   typeof DescribeStoreImageTasksRequest.Type;
 
 export const DescribeSubnetsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    SubnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
+  Struct({
+    Filters: optionalKey(Schema_Array(Filter)),
+    SubnetIds: optionalKey(Schema_Array(Schema_String)),
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       Filters: "Filter",
@@ -8114,11 +8483,11 @@ export const DescribeSubnetsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeSubnetsRequest = typeof DescribeSubnetsRequest.Type;
 
 export const DescribeTagsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    NextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
+    MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+    NextToken: optionalKey(Schema_String),
   }).pipe(
     encodeKeys({
       Filters: "Filter",
@@ -8130,25 +8499,23 @@ export type DescribeTagsRequest = typeof DescribeTagsRequest.Type;
 
 export const DescribeTrafficMirrorFilterRulesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TrafficMirrorFilterRuleIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      TrafficMirrorFilterId: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TrafficMirrorFilterRuleIds: optionalKey(Schema_Array(Schema_String)),
+      TrafficMirrorFilterId: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TrafficMirrorFilterRuleIds: "TrafficMirrorFilterRuleId",
@@ -8162,22 +8529,22 @@ export type DescribeTrafficMirrorFilterRulesRequest =
 
 export const DescribeTrafficMirrorFiltersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TrafficMirrorFilterIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TrafficMirrorFilterIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TrafficMirrorFilterIds: "TrafficMirrorFilterId",
@@ -8191,22 +8558,22 @@ export type DescribeTrafficMirrorFiltersRequest =
 
 export const DescribeTrafficMirrorSessionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TrafficMirrorSessionIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TrafficMirrorSessionIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TrafficMirrorSessionIds: "TrafficMirrorSessionId",
@@ -8220,22 +8587,22 @@ export type DescribeTrafficMirrorSessionsRequest =
 
 export const DescribeTrafficMirrorTargetsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TrafficMirrorTargetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TrafficMirrorTargetIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TrafficMirrorTargetIds: "TrafficMirrorTargetId",
@@ -8249,24 +8616,22 @@ export type DescribeTrafficMirrorTargetsRequest =
 
 export const DescribeTransitGatewayAttachmentsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayAttachmentIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TransitGatewayAttachmentIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -8279,24 +8644,22 @@ export type DescribeTransitGatewayAttachmentsRequest =
 
 export const DescribeTransitGatewayConnectPeersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayConnectPeerIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TransitGatewayConnectPeerIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -8315,24 +8678,22 @@ export type DescribeTransitGatewayConnectsRequest =
 
 export const DescribeTransitGatewayMeteringPoliciesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayMeteringPolicyIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TransitGatewayMeteringPolicyIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -8345,24 +8706,24 @@ export type DescribeTransitGatewayMeteringPoliciesRequest =
 
 export const DescribeTransitGatewayMulticastDomainsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayMulticastDomainIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
+    Struct({
+      TransitGatewayMulticastDomainIds: optionalKey(
+        Schema_Array(Schema_String),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -8373,6 +8734,35 @@ export const DescribeTransitGatewayMulticastDomainsRequest =
 export type DescribeTransitGatewayMulticastDomainsRequest =
   typeof DescribeTransitGatewayMulticastDomainsRequest.Type;
 
+export const DescribeTransitGatewayNetworkFunctionAttachmentsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      TransitGatewayAttachmentIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
+            expected: "a value greater than or equal to 5",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+    }).pipe(
+      encodeKeys({
+        TransitGatewayAttachmentIds: "TransitGatewayAttachmentId",
+        Filters: "Filter",
+      }),
+    ),
+  );
+
+export type DescribeTransitGatewayNetworkFunctionAttachmentsRequest =
+  typeof DescribeTransitGatewayNetworkFunctionAttachmentsRequest.Type;
+
 export const DescribeTransitGatewayPeeringAttachmentsRequest =
   DescribeTransitGatewayAttachmentsRequest;
 
@@ -8381,24 +8771,22 @@ export type DescribeTransitGatewayPeeringAttachmentsRequest =
 
 export const DescribeTransitGatewayPolicyTablesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayPolicyTableIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TransitGatewayPolicyTableIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -8411,24 +8799,24 @@ export type DescribeTransitGatewayPolicyTablesRequest =
 
 export const DescribeTransitGatewayRouteTableAnnouncementsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayRouteTableAnnouncementIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
+    Struct({
+      TransitGatewayRouteTableAnnouncementIds: optionalKey(
+        Schema_Array(Schema_String),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -8441,24 +8829,22 @@ export type DescribeTransitGatewayRouteTableAnnouncementsRequest =
 
 export const DescribeTransitGatewayRouteTablesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayRouteTableIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TransitGatewayRouteTableIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -8477,22 +8863,22 @@ export type DescribeTransitGatewayVpcAttachmentsRequest =
 
 export const DescribeTransitGatewaysRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      TransitGatewayIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TransitGatewayIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -8505,18 +8891,18 @@ export type DescribeTransitGatewaysRequest =
 
 export const DescribeTrunkInterfaceAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AssociationIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      AssociationIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
@@ -8534,26 +8920,24 @@ export type DescribeTrunkInterfaceAssociationsRequest =
 
 export const DescribeVerifiedAccessEndpointsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessEndpointIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      VerifiedAccessInstanceId: Schema.optionalKey(Schema.String),
-      VerifiedAccessGroupId: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      VerifiedAccessEndpointIds: optionalKey(Schema_Array(Schema_String)),
+      VerifiedAccessInstanceId: optionalKey(Schema_String),
+      VerifiedAccessGroupId: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         VerifiedAccessEndpointIds: "VerifiedAccessEndpointId",
@@ -8567,23 +8951,23 @@ export type DescribeVerifiedAccessEndpointsRequest =
 
 export const DescribeVerifiedAccessGroupsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessGroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      VerifiedAccessInstanceId: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      VerifiedAccessGroupIds: optionalKey(Schema_Array(Schema_String)),
+      VerifiedAccessInstanceId: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         VerifiedAccessGroupIds: "VerifiedAccessGroupId",
@@ -8597,24 +8981,22 @@ export type DescribeVerifiedAccessGroupsRequest =
 
 export const DescribeVerifiedAccessInstanceLoggingConfigurationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessInstanceIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      VerifiedAccessInstanceIds: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(10).annotate({
+          isLessThanOrEqualTo(10).annotate({
             expected: "a value less than or equal to 10",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         VerifiedAccessInstanceIds: "VerifiedAccessInstanceId",
@@ -8628,24 +9010,22 @@ export type DescribeVerifiedAccessInstanceLoggingConfigurationsRequest =
 
 export const DescribeVerifiedAccessInstancesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessInstanceIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      VerifiedAccessInstanceIds: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(200).annotate({
+          isLessThanOrEqualTo(200).annotate({
             expected: "a value less than or equal to 200",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         VerifiedAccessInstanceIds: "VerifiedAccessInstanceId",
@@ -8659,24 +9039,22 @@ export type DescribeVerifiedAccessInstancesRequest =
 
 export const DescribeVerifiedAccessTrustProvidersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessTrustProviderIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      VerifiedAccessTrustProviderIds: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(200).annotate({
+          isLessThanOrEqualTo(200).annotate({
             expected: "a value less than or equal to 200",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         VerifiedAccessTrustProviderIds: "VerifiedAccessTrustProviderId",
@@ -8688,15 +9066,186 @@ export const DescribeVerifiedAccessTrustProvidersRequest =
 export type DescribeVerifiedAccessTrustProvidersRequest =
   typeof DescribeVerifiedAccessTrustProvidersRequest.Type;
 
+export const DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest =
+  DescribeSecondaryNetworkAclEntriesRequest;
+
+export type DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest =
+  typeof DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest.Type;
+
+export const DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      VirtualEdgeNetworkGatewayRouteTableAssociationIds: optionalKey(
+        Schema_Array(Schema_String),
+      ),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
+            expected: "a value greater than or equal to 5",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(Schema_String),
+    }).pipe(
+      encodeKeys({
+        VirtualEdgeNetworkGatewayRouteTableAssociationIds:
+          "VirtualEdgeNetworkGatewayRouteTableAssociationId",
+        Filters: "Filter",
+      }),
+    ),
+  );
+
+export type DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest =
+  typeof DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest.Type;
+
+export const DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      VirtualEdgeNetworkGatewayRouteTableId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
+            expected: "a value greater than or equal to 5",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(Schema_String),
+    }).pipe(
+      encodeKeys({
+        Filters: "Filter",
+      }),
+    ),
+  );
+
+export type DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest =
+  typeof DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest.Type;
+
+export const DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest =
+  DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest;
+
+export type DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest =
+  typeof DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest.Type;
+
+export const DescribeVirtualEdgeNetworkGatewayRouteTablesRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      VirtualEdgeNetworkGatewayRouteTableIds: optionalKey(
+        Schema_Array(Schema_String),
+      ),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
+            expected: "a value greater than or equal to 5",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(Schema_String),
+    }).pipe(
+      encodeKeys({
+        VirtualEdgeNetworkGatewayRouteTableIds:
+          "VirtualEdgeNetworkGatewayRouteTableId",
+        Filters: "Filter",
+      }),
+    ),
+  );
+
+export type DescribeVirtualEdgeNetworkGatewayRouteTablesRequest =
+  typeof DescribeVirtualEdgeNetworkGatewayRouteTablesRequest.Type;
+
+export const DescribeVirtualEdgeNetworkGatewayRoutesRequest =
+  DescribeSecondaryNetworkAclEntriesRequest;
+
+export type DescribeVirtualEdgeNetworkGatewayRoutesRequest =
+  typeof DescribeVirtualEdgeNetworkGatewayRoutesRequest.Type;
+
+export const DescribeVirtualEdgeNetworkGatewaysRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      VirtualEdgeNetworkGatewayIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
+            expected: "a value greater than or equal to 5",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(Schema_String),
+    }).pipe(
+      encodeKeys({
+        VirtualEdgeNetworkGatewayIds: "VirtualEdgeNetworkGatewayId",
+        Filters: "Filter",
+      }),
+    ),
+  );
+
+export type DescribeVirtualEdgeNetworkGatewaysRequest =
+  typeof DescribeVirtualEdgeNetworkGatewaysRequest.Type;
+
+export const DescribeVirtualEdgeNetworkRouteServerPeersRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      VirtualEdgeNetworkRouteServerPeerIds: optionalKey(
+        Schema_Array(Schema_String),
+      ),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
+            expected: "a value greater than or equal to 5",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(Schema_String),
+    }).pipe(
+      encodeKeys({
+        VirtualEdgeNetworkRouteServerPeerIds:
+          "VirtualEdgeNetworkRouteServerPeerId",
+        Filters: "Filter",
+      }),
+    ),
+  );
+
+export type DescribeVirtualEdgeNetworkRouteServerPeersRequest =
+  typeof DescribeVirtualEdgeNetworkRouteServerPeersRequest.Type;
+
 export const DescribeVolumeStatusRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
-      VolumeIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      IncludeManagedResources: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+    Struct({
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
+      VolumeIds: optionalKey(Schema_Array(Schema_String)),
+      IncludeManagedResources: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         VolumeIds: "VolumeId",
@@ -8709,13 +9258,13 @@ export type DescribeVolumeStatusRequest =
   typeof DescribeVolumeStatusRequest.Type;
 
 export const DescribeVolumesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    VolumeIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    IncludeManagedResources: Schema.optionalKey(Schema.Boolean),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  Struct({
+    VolumeIds: optionalKey(Schema_Array(Schema_String)),
+    IncludeManagedResources: optionalKey(Schema_Boolean),
+    DryRun: optionalKey(Schema_Boolean),
+    Filters: optionalKey(Schema_Array(Filter)),
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).pipe(
     encodeKeys({
       VolumeIds: "VolumeId",
@@ -8728,13 +9277,13 @@ export type DescribeVolumesRequest = typeof DescribeVolumesRequest.Type;
 
 export const DescribeVolumesModificationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      VolumeIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      IncludeManagedResources: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      VolumeIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      IncludeManagedResources: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         VolumeIds: "VolumeId",
@@ -8748,18 +9297,18 @@ export type DescribeVolumesModificationsRequest =
 
 export const DescribeVpcBlockPublicAccessExclusionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      ExclusionIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      ExclusionIds: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -8777,10 +9326,10 @@ export type DescribeVpcBlockPublicAccessExclusionsRequest =
 
 export const DescribeVpcClassicLinkRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      VpcIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      VpcIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         VpcIds: "VpcId",
@@ -8794,19 +9343,19 @@ export type DescribeVpcClassicLinkRequest =
 
 export const DescribeVpcEncryptionControlsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      VpcEncryptionControlIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      VpcIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      VpcEncryptionControlIds: optionalKey(Schema_Array(Schema_String)),
+      VpcIds: optionalKey(Schema_Array(Schema_String)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -8825,22 +9374,22 @@ export type DescribeVpcEncryptionControlsRequest =
 
 export const DescribeVpcEndpointAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      VpcEndpointIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      VpcEndpointIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         VpcEndpointIds: "VpcEndpointId",
@@ -8854,12 +9403,12 @@ export type DescribeVpcEndpointAssociationsRequest =
 
 export const DescribeVpcEndpointConnectionNotificationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ConnectionNotificationId: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ConnectionNotificationId: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -8877,12 +9426,12 @@ export type DescribeVpcEndpointConnectionsRequest =
 
 export const DescribeVpcEndpointServiceConfigurationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ServiceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ServiceIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         ServiceIds: "ServiceId",
@@ -8896,12 +9445,12 @@ export type DescribeVpcEndpointServiceConfigurationsRequest =
 
 export const DescribeVpcEndpointServicePermissionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ServiceId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ServiceId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -8914,13 +9463,13 @@ export type DescribeVpcEndpointServicePermissionsRequest =
 
 export const DescribeVpcEndpointServicesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ServiceNames: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
-      ServiceRegions: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ServiceNames: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
+      ServiceRegions: optionalKey(Schema_Array(Schema_String)),
     }).pipe(
       encodeKeys({
         ServiceNames: "ServiceName",
@@ -8935,12 +9484,12 @@ export type DescribeVpcEndpointServicesRequest =
 
 export const DescribeVpcEndpointsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      VpcEndpointIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      VpcEndpointIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         VpcEndpointIds: "VpcEndpointId",
@@ -8954,22 +9503,22 @@ export type DescribeVpcEndpointsRequest =
 
 export const DescribeVpcPeeringConnectionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      VpcPeeringConnectionIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
+      VpcPeeringConnectionIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         VpcPeeringConnectionIds: "VpcPeeringConnectionId",
@@ -8982,22 +9531,22 @@ export type DescribeVpcPeeringConnectionsRequest =
   typeof DescribeVpcPeeringConnectionsRequest.Type;
 
 export const DescribeVpcsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    VpcIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
+  Struct({
+    Filters: optionalKey(Schema_Array(Filter)),
+    VpcIds: optionalKey(Schema_Array(Schema_String)),
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       Filters: "Filter",
@@ -9010,22 +9559,22 @@ export type DescribeVpcsRequest = typeof DescribeVpcsRequest.Type;
 
 export const DescribeVpnConcentratorsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      VpnConcentratorIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(200).annotate({
+    Struct({
+      VpnConcentratorIds: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(200).annotate({
             expected: "a value greater than or equal to 200",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         VpnConcentratorIds: "VpnConcentratorId",
@@ -9039,10 +9588,10 @@ export type DescribeVpnConcentratorsRequest =
 
 export const DescribeVpnConnectionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      VpnConnectionIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      Filters: optionalKey(Schema_Array(Filter)),
+      VpnConnectionIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9055,10 +9604,10 @@ export type DescribeVpnConnectionsRequest =
   typeof DescribeVpnConnectionsRequest.Type;
 
 export const DescribeVpnGatewaysRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    VpnGatewayIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    Filters: optionalKey(Schema_Array(Filter)),
+    VpnGatewayIds: optionalKey(Schema_Array(Schema_String)),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       Filters: "Filter",
@@ -9071,11 +9620,11 @@ export type DescribeVpnGatewaysRequest = typeof DescribeVpnGatewaysRequest.Type;
 
 export const ExportTransitGatewayRoutesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayRouteTableId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      S3Bucket: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayRouteTableId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      S3Bucket: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9087,22 +9636,22 @@ export type ExportTransitGatewayRoutesRequest =
   typeof ExportTransitGatewayRoutesRequest.Type;
 
 export const GetCoipPoolUsageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    PoolId: Schema.String,
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
+  Struct({
+    PoolId: Schema_String,
+    Filters: optionalKey(Schema_Array(Filter)),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    NextToken: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       Filters: "Filter",
@@ -9114,19 +9663,19 @@ export type GetCoipPoolUsageRequest = typeof GetCoipPoolUsageRequest.Type;
 
 export const GetIpamDiscoveredAccountsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamResourceDiscoveryId: Schema.String,
-      DiscoveryRegion: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamResourceDiscoveryId: Schema_String,
+      DiscoveryRegion: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -9143,19 +9692,19 @@ export type GetIpamDiscoveredAccountsRequest =
 
 export const GetIpamDiscoveredPublicAddressesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamResourceDiscoveryId: Schema.String,
-      AddressRegion: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamResourceDiscoveryId: Schema_String,
+      AddressRegion: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -9172,19 +9721,19 @@ export type GetIpamDiscoveredPublicAddressesRequest =
 
 export const GetIpamDiscoveredResourceCidrsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamResourceDiscoveryId: Schema.String,
-      ResourceRegion: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamResourceDiscoveryId: Schema_String,
+      ResourceRegion: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -9207,22 +9756,22 @@ export type GetIpamDiscoveredRoutesRequest =
 
 export const GetIpamInternetRegistryAssociationAsnsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamInternetRegistryAssociationId: Schema.String,
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamInternetRegistryAssociationId: Schema_String,
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9241,22 +9790,22 @@ export type GetIpamInternetRegistryAssociationCidrsRequest =
 
 export const GetIpamPolicyOrganizationTargetsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      IpamPolicyId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      IpamPolicyId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9269,23 +9818,23 @@ export type GetIpamPolicyOrganizationTargetsRequest =
 
 export const GetIpamPoolAllocationsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPoolId: Schema.String,
-      IpamPoolAllocationId: Schema.optionalKey(Schema.String),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1000).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPoolId: Schema_String,
+      IpamPoolAllocationId: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema.isLessThanOrEqualTo(100000).annotate({
+          isLessThanOrEqualTo(100000).annotate({
             expected: "a value less than or equal to 100000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9297,22 +9846,22 @@ export type GetIpamPoolAllocationsRequest =
   typeof GetIpamPoolAllocationsRequest.Type;
 
 export const GetIpamPoolCidrsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    IpamPoolId: Schema.String,
-    Filters: Schema.optionalKey(Schema.Array(Filter)),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(5).annotate({
-          expected: "a value greater than or equal to 5",
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    IpamPoolId: Schema_String,
+    Filters: optionalKey(Schema_Array(Filter)),
+    MaxResults: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
+    NextToken: optionalKey(Schema_String),
   }).pipe(
     encodeKeys({
       Filters: "Filter",
@@ -9324,22 +9873,22 @@ export type GetIpamPoolCidrsRequest = typeof GetIpamPoolCidrsRequest.Type;
 
 export const GetIpamPrefixListResolverRulesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPrefixListResolverId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPrefixListResolverId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9352,25 +9901,25 @@ export type GetIpamPrefixListResolverRulesRequest =
 
 export const GetIpamPrefixListResolverVersionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPrefixListResolverId: Schema.String,
-      IpamPrefixListResolverVersions: Schema.optionalKey(
-        Schema.Array(Schema.Number.check(Schema.isFinite())),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPrefixListResolverId: Schema_String,
+      IpamPrefixListResolverVersions: optionalKey(
+        Schema_Array(Schema_Number.check(Schema_isFinite())),
       ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      NextToken: Schema.optionalKey(Schema.String),
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         IpamPrefixListResolverVersions: "IpamPrefixListResolverVersion",
@@ -9384,18 +9933,18 @@ export type GetIpamPrefixListResolverVersionsRequest =
 
 export const GetIpamRouteProtectionFindingsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -9412,22 +9961,22 @@ export type GetIpamRouteProtectionFindingsRequest =
 
 export const GetRouteServerRoutingDatabaseRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RouteServerId: Schema.String,
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      RouteServerId: Schema_String,
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9440,22 +9989,22 @@ export type GetRouteServerRoutingDatabaseRequest =
 
 export const GetSecurityGroupsForVpcRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      VpcId: Schema.String,
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      VpcId: Schema_String,
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9468,18 +10017,18 @@ export type GetSecurityGroupsForVpcRequest =
 
 export const GetSubnetCidrReservationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      SubnetId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      Filters: optionalKey(Schema_Array(Filter)),
+      SubnetId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -9496,22 +10045,22 @@ export type GetSubnetCidrReservationsRequest =
 
 export const GetTransitGatewayAttachmentPropagationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayAttachmentId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TransitGatewayAttachmentId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9524,22 +10073,22 @@ export type GetTransitGatewayAttachmentPropagationsRequest =
 
 export const GetTransitGatewayMeteringPolicyEntriesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayMeteringPolicyId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TransitGatewayMeteringPolicyId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9552,22 +10101,22 @@ export type GetTransitGatewayMeteringPolicyEntriesRequest =
 
 export const GetTransitGatewayMulticastDomainAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayMulticastDomainId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TransitGatewayMulticastDomainId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9580,22 +10129,22 @@ export type GetTransitGatewayMulticastDomainAssociationsRequest =
 
 export const GetTransitGatewayPolicyTableAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayPolicyTableId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TransitGatewayPolicyTableId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9614,22 +10163,22 @@ export type GetTransitGatewayPolicyTableEntriesRequest =
 
 export const GetTransitGatewayPrefixListReferencesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayRouteTableId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TransitGatewayRouteTableId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9654,12 +10203,12 @@ export type GetTransitGatewayRouteTablePropagationsRequest =
 
 export const SearchLocalGatewayRoutesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      LocalGatewayRouteTableId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      LocalGatewayRouteTableId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9678,22 +10227,22 @@ export type SearchTransitGatewayMulticastGroupsRequest =
 
 export const SearchTransitGatewayRoutesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayRouteTableId: Schema.String,
-      Filters: Schema.Array(Filter),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      TransitGatewayRouteTableId: Schema_String,
+      Filters: Schema_Array(Filter),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NextToken: Schema.optionalKey(Schema.String),
+      DryRun: optionalKey(Schema_Boolean),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9706,22 +10255,22 @@ export type SearchTransitGatewayRoutesRequest =
 
 export const DescribeAddressesAttributeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AllocationIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Attribute: Schema.optionalKey(AddressAttributeName),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      AllocationIds: optionalKey(Schema_Array(Schema_String)),
+      Attribute: optionalKey(AddressAttributeName),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         AllocationIds: "AllocationId",
@@ -9734,35 +10283,79 @@ export type DescribeAddressesAttributeRequest =
 
 export const ResetAddressAttributeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AllocationId: Schema.String,
+    Struct({
+      AllocationId: Schema_String,
       Attribute: AddressAttributeName,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
 export type ResetAddressAttributeRequest =
   typeof ResetAddressAttributeRequest.Type;
 
-export const DescribeCapacityReservationBillingRequestsRequest =
+export const DescribeCapacityBlockOfferingsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Role: CallerRole,
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceType: optionalKey(Schema_String),
+      InstanceCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      StartDateRange: optionalKey(
+        Schema_String.annotate({ format: "date-time" }),
+      ),
+      EndDateRange: optionalKey(
+        Schema_String.annotate({ format: "date-time" }),
+      ),
+      CapacityDurationHours: Schema_Number.check(Schema_isFinite()),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      UltraserverType: optionalKey(Schema_String),
+      UltraserverCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      AllAvailabilityZones: optionalKey(Schema_Boolean),
+      InstanceTypePreferences: optionalKey(
+        Schema_Array(CapacityBlockInstanceTypePreference).check(
+          isMinLength(0),
+          isMaxLength(10),
+        ),
+      ),
+    }).pipe(
+      encodeKeys({
+        InstanceTypePreferences: "InstanceTypePreference",
+      }),
+    ),
+  );
+
+export type DescribeCapacityBlockOfferingsRequest =
+  typeof DescribeCapacityBlockOfferingsRequest.Type;
+
+export const DescribeCapacityReservationBillingRequestsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CapacityReservationIds: optionalKey(Schema_Array(Schema_String)),
+      Role: CallerRole,
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      Filters: optionalKey(Schema_Array(Filter)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         CapacityReservationIds: "CapacityReservationId",
@@ -9776,13 +10369,13 @@ export type DescribeCapacityReservationBillingRequestsRequest =
 
 export const DescribeFleetHistoryRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      EventType: Schema.optionalKey(FleetEventType1),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
-      FleetId: Schema.String,
-      StartTime: Schema.String.annotate({ format: "date-time" }),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      EventType: optionalKey(FleetEventType1),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
+      FleetId: Schema_String,
+      StartTime: Schema_String.annotate({ format: "date-time" }),
     }),
 );
 
@@ -9791,9 +10384,9 @@ export type DescribeFleetHistoryRequest =
 
 export const DescribeFpgaImageAttributeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      FpgaImageId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      FpgaImageId: Schema_String,
       Attribute: FpgaImageAttributeName,
     }),
   );
@@ -9803,10 +10396,10 @@ export type DescribeFpgaImageAttributeRequest =
 
 export const DescribeImageAttributeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       Attribute: ImageAttributeName,
-      ImageId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      ImageId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -9815,9 +10408,9 @@ export type DescribeImageAttributeRequest =
 
 export const DescribeInstanceAttributeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceId: Schema_String,
       Attribute: InstanceAttributeName,
     }),
   );
@@ -9832,22 +10425,22 @@ export type ResetInstanceAttributeRequest =
 
 export const DescribeInstanceTypeOfferingsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      LocationType: Schema.optionalKey(LocationType1),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      LocationType: optionalKey(LocationType1),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -9860,28 +10453,25 @@ export type DescribeInstanceTypeOfferingsRequest =
 
 export const DescribeInstanceTypesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceTypes: Schema.optionalKey(
-        Schema.Array(InstanceType1).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(100),
-        ),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceTypes: optionalKey(
+        Schema_Array(InstanceType1).check(isMinLength(0), isMaxLength(100)),
       ),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      IncludeUnsupportedInRegion: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      IncludeUnsupportedInRegion: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         InstanceTypes: "InstanceType",
@@ -9895,21 +10485,17 @@ export type DescribeInstanceTypesRequest =
 
 export const DescribeSpotPriceHistoryRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AvailabilityZoneId: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      StartTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      EndTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      InstanceTypes: Schema.optionalKey(Schema.Array(InstanceType1)),
-      ProductDescriptions: Schema.optionalKey(Schema.Array(Schema.String)),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      AvailabilityZone: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      AvailabilityZoneId: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      StartTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      EndTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      InstanceTypes: optionalKey(Schema_Array(InstanceType1)),
+      ProductDescriptions: optionalKey(Schema_Array(Schema_String)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      AvailabilityZone: optionalKey(Schema_String),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         InstanceTypes: "InstanceType",
@@ -9924,10 +10510,10 @@ export type DescribeSpotPriceHistoryRequest =
 
 export const DescribeNetworkInterfaceAttributeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NetworkInterfaceId: Schema.String,
-      Attribute: Schema.optionalKey(NetworkInterfaceAttribute),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      NetworkInterfaceId: Schema_String,
+      Attribute: optionalKey(NetworkInterfaceAttribute),
     }),
   );
 
@@ -9936,12 +10522,12 @@ export type DescribeNetworkInterfaceAttributeRequest =
 
 export const DescribeReservedInstancesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OfferingClass: Schema.optionalKey(OfferingClassType1),
-      ReservedInstancesIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      OfferingType: Schema.optionalKey(OfferingTypeValues1),
+    Struct({
+      OfferingClass: optionalKey(OfferingClassType1),
+      ReservedInstancesIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      OfferingType: optionalKey(OfferingTypeValues1),
     }).pipe(
       encodeKeys({
         ReservedInstancesIds: "ReservedInstancesId",
@@ -9955,27 +10541,23 @@ export type DescribeReservedInstancesRequest =
 
 export const DescribeReservedInstancesOfferingsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AvailabilityZone: Schema.optionalKey(Schema.String),
-      IncludeMarketplace: Schema.optionalKey(Schema.Boolean),
-      InstanceType: Schema.optionalKey(InstanceType1),
-      MaxDuration: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      MaxInstanceCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      MinDuration: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      OfferingClass: Schema.optionalKey(OfferingClassType1),
-      ProductDescription: Schema.optionalKey(RIProductDescription1),
-      ReservedInstancesOfferingIds: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      AvailabilityZoneId: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      InstanceTenancy: Schema.optionalKey(Tenancy1),
-      OfferingType: Schema.optionalKey(OfferingTypeValues1),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+    Struct({
+      AvailabilityZone: optionalKey(Schema_String),
+      IncludeMarketplace: optionalKey(Schema_Boolean),
+      InstanceType: optionalKey(InstanceType1),
+      MaxDuration: optionalKey(Schema_Number.check(Schema_isFinite())),
+      MaxInstanceCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      MinDuration: optionalKey(Schema_Number.check(Schema_isFinite())),
+      OfferingClass: optionalKey(OfferingClassType1),
+      ProductDescription: optionalKey(RIProductDescription1),
+      ReservedInstancesOfferingIds: optionalKey(Schema_Array(Schema_String)),
+      AvailabilityZoneId: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      InstanceTenancy: optionalKey(Tenancy1),
+      OfferingType: optionalKey(OfferingTypeValues1),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).pipe(
       encodeKeys({
         ReservedInstancesOfferingIds: "ReservedInstancesOfferingId",
@@ -9989,28 +10571,28 @@ export type DescribeReservedInstancesOfferingsRequest =
 
 export const DescribeScheduledInstanceAvailabilityRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
       FirstSlotStartTimeRange: SlotDateTimeRangeRequest,
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema.isLessThanOrEqualTo(300).annotate({
+          isLessThanOrEqualTo(300).annotate({
             expected: "a value less than or equal to 300",
           }),
         ),
       ),
-      MaxSlotDurationInHours: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      MaxSlotDurationInHours: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      MinSlotDurationInHours: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      MinSlotDurationInHours: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
       Recurrence: ScheduledInstanceRecurrenceRequest,
     }).pipe(
       encodeKeys({
@@ -10024,13 +10606,13 @@ export type DescribeScheduledInstanceAvailabilityRequest =
 
 export const DescribeScheduledInstancesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
-      ScheduledInstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      SlotStartTimeRange: Schema.optionalKey(SlotStartTimeRangeRequest),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
+      ScheduledInstanceIds: optionalKey(Schema_Array(Schema_String)),
+      SlotStartTimeRange: optionalKey(SlotStartTimeRangeRequest),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -10044,10 +10626,10 @@ export type DescribeScheduledInstancesRequest =
 
 export const DescribeSnapshotAttributeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       Attribute: SnapshotAttributeName,
-      SnapshotId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      SnapshotId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -10061,19 +10643,19 @@ export type ResetSnapshotAttributeRequest =
 
 export const DescribeSpotFleetRequestHistoryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SpotFleetRequestId: Schema.String,
-      EventType: Schema.optionalKey(EventType1),
-      StartTime: Schema.String.annotate({ format: "date-time" }),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      SpotFleetRequestId: Schema_String,
+      EventType: optionalKey(EventType1),
+      StartTime: Schema_String.annotate({ format: "date-time" }),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -10086,10 +10668,10 @@ export type DescribeSpotFleetRequestHistoryRequest =
 
 export const DescribeVolumeAttributeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       Attribute: VolumeAttributeName,
-      VolumeId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      VolumeId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -10098,10 +10680,10 @@ export type DescribeVolumeAttributeRequest =
 
 export const DescribeVpcAttributeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       Attribute: VpcAttributeName,
-      VpcId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      VpcId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -10110,12 +10692,12 @@ export type DescribeVpcAttributeRequest =
 
 export const DisableAwsNetworkPerformanceMetricSubscriptionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Source: Schema.optionalKey(Schema.String),
-      Destination: Schema.optionalKey(Schema.String),
-      Metric: Schema.optionalKey(MetricType1),
-      Statistic: Schema.optionalKey(StatisticType1),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      Source: optionalKey(Schema_String),
+      Destination: optionalKey(Schema_String),
+      Metric: optionalKey(MetricType1),
+      Statistic: optionalKey(StatisticType1),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -10128,11 +10710,49 @@ export const EnableAwsNetworkPerformanceMetricSubscriptionRequest =
 export type EnableAwsNetworkPerformanceMetricSubscriptionRequest =
   typeof EnableAwsNetworkPerformanceMetricSubscriptionRequest.Type;
 
+export const DisableAwsOrganizationsFeatureRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Feature: AwsOrganizationsFeature1,
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type DisableAwsOrganizationsFeatureRequest =
+  typeof DisableAwsOrganizationsFeatureRequest.Type;
+
+export const EnableAwsOrganizationsFeatureRequest =
+  DisableAwsOrganizationsFeatureRequest;
+
+export type EnableAwsOrganizationsFeatureRequest =
+  typeof EnableAwsOrganizationsFeatureRequest.Type;
+
+export const EnableAwsOrganizationsManagementRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Features: optionalKey(Schema_Array(AwsOrganizationsFeature1)),
+    }).pipe(
+      encodeKeys({
+        Features: "Feature",
+      }),
+    ),
+  );
+
+export type EnableAwsOrganizationsManagementRequest =
+  typeof EnableAwsOrganizationsManagementRequest.Type;
+
+export const GetAwsOrganizationsFeatureStateRequest =
+  DisableAwsOrganizationsFeatureRequest;
+
+export type GetAwsOrganizationsFeatureStateRequest =
+  typeof GetAwsOrganizationsFeatureStateRequest.Type;
+
 export const EnableAllowedImagesSettingsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       AllowedImagesSettingsState: AllowedImagesSettingsEnabledState1,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -10140,19 +10760,13 @@ export type EnableAllowedImagesSettingsRequest =
   typeof EnableAllowedImagesSettingsRequest.Type;
 
 export const EnableFastLaunchRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ImageId: Schema.String,
-    ResourceType: Schema.optionalKey(Schema.String),
-    SnapshotConfiguration: Schema.optionalKey(
-      FastLaunchSnapshotConfigurationRequest,
-    ),
-    LaunchTemplate: Schema.optionalKey(
-      FastLaunchLaunchTemplateSpecificationRequest,
-    ),
-    MaxParallelLaunches: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    ImageId: Schema_String,
+    ResourceType: optionalKey(Schema_String),
+    SnapshotConfiguration: optionalKey(FastLaunchSnapshotConfigurationRequest),
+    LaunchTemplate: optionalKey(FastLaunchLaunchTemplateSpecificationRequest),
+    MaxParallelLaunches: optionalKey(Schema_Number.check(Schema_isFinite())),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -10160,9 +10774,9 @@ export type EnableFastLaunchRequest = typeof EnableFastLaunchRequest.Type;
 
 export const EnableImageBlockPublicAccessRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ImageBlockPublicAccessState: ImageBlockPublicAccessEnabledState1,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -10171,9 +10785,9 @@ export type EnableImageBlockPublicAccessRequest =
 
 export const EnableSnapshotBlockPublicAccessRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       State: SnapshotBlockPublicAccessState1,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -10182,8 +10796,8 @@ export type EnableSnapshotBlockPublicAccessRequest =
 
 export const GetDefaultCreditSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
       InstanceFamily: UnlimitedSupportedInstanceFamily1,
     }),
   );
@@ -10193,10 +10807,10 @@ export type GetDefaultCreditSpecificationRequest =
 
 export const ModifyDefaultCreditSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
       InstanceFamily: UnlimitedSupportedInstanceFamily1,
-      CpuCredits: Schema.String,
+      CpuCredits: Schema_String,
     }),
   );
 
@@ -10204,11 +10818,11 @@ export type ModifyDefaultCreditSpecificationRequest =
   typeof ModifyDefaultCreditSpecificationRequest.Type;
 
 export const GetInstanceTpmEkPubRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    InstanceId: Schema.String,
+  Struct({
+    InstanceId: Schema_String,
     KeyType: EkPubKeyType1,
     KeyFormat: EkPubKeyFormat1,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -10216,24 +10830,24 @@ export type GetInstanceTpmEkPubRequest = typeof GetInstanceTpmEkPubRequest.Type;
 
 export const GetIpamPolicyAllocationRulesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPolicyId: Schema.String,
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      Locale: Schema.optionalKey(Schema.String),
-      ResourceType: Schema.optionalKey(IpamPolicyResourceType1),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPolicyId: Schema_String,
+      Filters: optionalKey(Schema_Array(Filter)),
+      Locale: optionalKey(Schema_String),
+      ResourceType: optionalKey(IpamPolicyResourceType1),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -10246,27 +10860,27 @@ export type GetIpamPolicyAllocationRulesRequest =
 
 export const GetIpamResourceCidrsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Filters: Schema.optionalKey(Schema.Array(Filter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      IpamScopeId: Schema.String,
-      IpamPoolId: Schema.optionalKey(Schema.String),
-      ResourceId: Schema.optionalKey(Schema.String),
-      ResourceType: Schema.optionalKey(IpamResourceType1),
-      ResourceTag: Schema.optionalKey(RequestIpamResourceTag),
-      ResourceOwner: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
+      IpamScopeId: Schema_String,
+      IpamPoolId: optionalKey(Schema_String),
+      ResourceId: optionalKey(Schema_String),
+      ResourceType: optionalKey(IpamResourceType1),
+      ResourceTag: optionalKey(RequestIpamResourceTag),
+      ResourceOwner: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Filters: "Filter",
@@ -10279,29 +10893,25 @@ export type GetIpamResourceCidrsRequest =
 
 export const GetIpamRoutingPolicyRegistrationDeltasRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamInternetRegistryAssociationId: Schema.String,
-      DeltaId: Schema.optionalKey(Schema.String),
-      StartTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      EndTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      ChronologicalOrder: Schema.optionalKey(ChronologicalOrder),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
-            expected: "a value greater than or equal to 5",
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamInternetRegistryAssociationId: Schema_String,
+      DeltaId: optionalKey(Schema_String),
+      StartTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      EndTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      ChronologicalOrder: optionalKey(ChronologicalOrder),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -10309,34 +10919,34 @@ export type GetIpamRoutingPolicyRegistrationDeltasRequest =
   typeof GetIpamRoutingPolicyRegistrationDeltasRequest.Type;
 
 export const LockSnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SnapshotId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    SnapshotId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
     LockMode: LockMode,
-    CoolOffPeriod: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    CoolOffPeriod: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(72).annotate({
+        isLessThanOrEqualTo(72).annotate({
           expected: "a value less than or equal to 72",
         }),
       ),
     ),
-    LockDuration: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    LockDuration: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(36500).annotate({
+        isLessThanOrEqualTo(36500).annotate({
           expected: "a value less than or equal to 36500",
         }),
       ),
     ),
-    ExpirationDate: Schema.optionalKey(
-      Schema.String.annotate({ format: "date-time" }),
+    ExpirationDate: optionalKey(
+      Schema_String.annotate({ format: "date-time" }),
     ),
   }),
 );
@@ -10345,25 +10955,23 @@ export type LockSnapshotRequest = typeof LockSnapshotRequest.Type;
 
 export const ModifyAccountVpcEncryptionControlRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Mode: Schema.optionalKey(AccountVpcEncryptionControlMode1),
-      InternetGateway: Schema.optionalKey(
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Mode: optionalKey(AccountVpcEncryptionControlMode1),
+      InternetGateway: optionalKey(VpcEncryptionControlExclusionStateInput),
+      EgressOnlyInternetGateway: optionalKey(
         VpcEncryptionControlExclusionStateInput,
       ),
-      EgressOnlyInternetGateway: Schema.optionalKey(
+      NatGateway: optionalKey(VpcEncryptionControlExclusionStateInput),
+      VirtualPrivateGateway: optionalKey(
         VpcEncryptionControlExclusionStateInput,
       ),
-      NatGateway: Schema.optionalKey(VpcEncryptionControlExclusionStateInput),
-      VirtualPrivateGateway: Schema.optionalKey(
-        VpcEncryptionControlExclusionStateInput,
-      ),
-      VpcPeering: Schema.optionalKey(VpcEncryptionControlExclusionStateInput),
-      Lambda: Schema.optionalKey(VpcEncryptionControlExclusionStateInput),
-      VpcLattice: Schema.optionalKey(VpcEncryptionControlExclusionStateInput),
-      ElasticFileSystem: Schema.optionalKey(
-        VpcEncryptionControlExclusionStateInput,
-      ),
+      VpcPeering: optionalKey(VpcEncryptionControlExclusionStateInput),
+      Lambda: optionalKey(VpcEncryptionControlExclusionStateInput),
+      VpcLattice: optionalKey(VpcEncryptionControlExclusionStateInput),
+      ElasticFileSystem: optionalKey(VpcEncryptionControlExclusionStateInput),
+      GlobalAccelerator: optionalKey(VpcEncryptionControlExclusionStateInput),
+      ApiGatewayV2: optionalKey(VpcEncryptionControlExclusionStateInput),
     }),
   );
 
@@ -10372,10 +10980,10 @@ export type ModifyAccountVpcEncryptionControlRequest =
 
 export const ModifyAvailabilityZoneGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      GroupName: Schema.String,
+    Struct({
+      GroupName: Schema_String,
       OptInStatus: ModifyAvailabilityZoneOptInStatus,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -10384,13 +10992,13 @@ export type ModifyAvailabilityZoneGroupRequest =
 
 export const ModifyClientVpnEndpointAuthorizationPolicyRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      PolicyDocument: Schema.optionalKey(Schema.String),
-      Description: Schema.optionalKey(Schema.String),
-      ShadowMode: Schema.optionalKey(ClientVpnAuthorizationPolicyShadowMode1),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      PolicyDocument: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      ShadowMode: optionalKey(ClientVpnAuthorizationPolicyShadowMode1),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -10399,10 +11007,10 @@ export type ModifyClientVpnEndpointAuthorizationPolicyRequest =
 
 export const ModifyVolumeAttributeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AutoEnableIO: Schema.optionalKey(AttributeBooleanValue1),
-      VolumeId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      AutoEnableIO: optionalKey(AttributeBooleanValue1),
+      VolumeId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -10410,13 +11018,11 @@ export type ModifyVolumeAttributeRequest =
   typeof ModifyVolumeAttributeRequest.Type;
 
 export const ModifyVpcAttributeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    EnableDnsHostnames: Schema.optionalKey(AttributeBooleanValue1),
-    EnableDnsSupport: Schema.optionalKey(AttributeBooleanValue1),
-    VpcId: Schema.String,
-    EnableNetworkAddressUsageMetrics: Schema.optionalKey(
-      AttributeBooleanValue1,
-    ),
+  Struct({
+    EnableDnsHostnames: optionalKey(AttributeBooleanValue1),
+    EnableDnsSupport: optionalKey(AttributeBooleanValue1),
+    VpcId: Schema_String,
+    EnableNetworkAddressUsageMetrics: optionalKey(AttributeBooleanValue1),
   }),
 );
 
@@ -10424,16 +11030,12 @@ export type ModifyVpcAttributeRequest = typeof ModifyVpcAttributeRequest.Type;
 
 export const ModifyInstanceCpuOptionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      InstanceId: Schema.String,
-      CoreCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      ThreadsPerCore: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      NestedVirtualization: Schema.optionalKey(
-        NestedVirtualizationSpecification1,
-      ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      InstanceId: Schema_String,
+      CoreCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ThreadsPerCore: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NestedVirtualization: optionalKey(NestedVirtualizationSpecification1),
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -10442,10 +11044,10 @@ export type ModifyInstanceCpuOptionsRequest =
 
 export const ModifyInstanceCreditSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
-      InstanceCreditSpecifications: Schema.Array(
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
+      InstanceCreditSpecifications: Schema_Array(
         InstanceCreditSpecificationRequest,
       ),
     }).pipe(
@@ -10460,11 +11062,11 @@ export type ModifyInstanceCreditSpecificationRequest =
 
 export const ModifyInstanceMaintenanceOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceId: Schema.String,
-      AutoRecovery: Schema.optionalKey(InstanceAutoRecoveryState1),
-      RebootMigration: Schema.optionalKey(InstanceRebootMigrationState1),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      InstanceId: Schema_String,
+      AutoRecovery: optionalKey(InstanceAutoRecoveryState1),
+      RebootMigration: optionalKey(InstanceRebootMigrationState1),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -10473,17 +11075,15 @@ export type ModifyInstanceMaintenanceOptionsRequest =
 
 export const ModifyInstanceMetadataDefaultsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      HttpTokens: Schema.optionalKey(MetadataDefaultHttpTokensState),
-      HttpPutResponseHopLimit: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+    Struct({
+      HttpTokens: optionalKey(MetadataDefaultHttpTokensState),
+      HttpPutResponseHopLimit: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      HttpEndpoint: Schema.optionalKey(DefaultInstanceMetadataEndpointState),
-      InstanceMetadataTags: Schema.optionalKey(
-        DefaultInstanceMetadataTagsState,
-      ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      HttpTokensEnforced: Schema.optionalKey(DefaultHttpTokensEnforcedState),
+      HttpEndpoint: optionalKey(DefaultInstanceMetadataEndpointState),
+      InstanceMetadataTags: optionalKey(DefaultInstanceMetadataTagsState),
+      DryRun: optionalKey(Schema_Boolean),
+      HttpTokensEnforced: optionalKey(DefaultHttpTokensEnforcedState),
     }),
   );
 
@@ -10492,16 +11092,16 @@ export type ModifyInstanceMetadataDefaultsRequest =
 
 export const ModifyInstanceMetadataOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceId: Schema.String,
-      HttpTokens: Schema.optionalKey(HttpTokensState1),
-      HttpPutResponseHopLimit: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+    Struct({
+      InstanceId: Schema_String,
+      HttpTokens: optionalKey(HttpTokensState1),
+      HttpPutResponseHopLimit: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      HttpEndpoint: Schema.optionalKey(InstanceMetadataEndpointState1),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      HttpProtocolIpv6: Schema.optionalKey(InstanceMetadataProtocolState1),
-      InstanceMetadataTags: Schema.optionalKey(InstanceMetadataTagsState1),
+      HttpEndpoint: optionalKey(InstanceMetadataEndpointState1),
+      DryRun: optionalKey(Schema_Boolean),
+      HttpProtocolIpv6: optionalKey(InstanceMetadataProtocolState1),
+      InstanceMetadataTags: optionalKey(InstanceMetadataTagsState1),
     }),
   );
 
@@ -10510,10 +11110,10 @@ export type ModifyInstanceMetadataOptionsRequest =
 
 export const ModifyInstanceNetworkPerformanceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceId: Schema.String,
+    Struct({
+      InstanceId: Schema_String,
       BandwidthWeighting: InstanceBandwidthWeighting1,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -10522,17 +11122,15 @@ export type ModifyInstanceNetworkPerformanceRequest =
 
 export const ModifyInstancePlacementRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      GroupName: Schema.optionalKey(Schema.String),
-      PartitionNumber: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      HostResourceGroupArn: Schema.optionalKey(Schema.String),
-      GroupId: Schema.optionalKey(Schema.String),
-      InstanceId: Schema.String,
-      Tenancy: Schema.optionalKey(HostTenancy),
-      Affinity: Schema.optionalKey(Affinity),
-      HostId: Schema.optionalKey(Schema.String),
+    Struct({
+      GroupName: optionalKey(Schema_String),
+      PartitionNumber: optionalKey(Schema_Number.check(Schema_isFinite())),
+      HostResourceGroupArn: optionalKey(Schema_String),
+      GroupId: optionalKey(Schema_String),
+      InstanceId: Schema_String,
+      Tenancy: optionalKey(HostTenancy),
+      Affinity: optionalKey(Affinity),
+      HostId: optionalKey(Schema_String),
     }),
 );
 
@@ -10540,25 +11138,25 @@ export type ModifyInstancePlacementRequest =
   typeof ModifyInstancePlacementRequest.Type;
 
 export const ModifyIpamRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    IpamId: Schema.String,
-    Description: Schema.optionalKey(Schema.String),
-    AddOperatingRegions: Schema.optionalKey(
-      Schema.Array(AddIpamOperatingRegion).check(
-        Schema.isMinLength(0),
-        Schema.isMaxLength(50),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    IpamId: Schema_String,
+    Description: optionalKey(Schema_String),
+    AddOperatingRegions: optionalKey(
+      Schema_Array(AddIpamOperatingRegion).check(
+        isMinLength(0),
+        isMaxLength(50),
       ),
     ),
-    RemoveOperatingRegions: Schema.optionalKey(
-      Schema.Array(RemoveIpamOperatingRegion).check(
-        Schema.isMinLength(0),
-        Schema.isMaxLength(50),
+    RemoveOperatingRegions: optionalKey(
+      Schema_Array(RemoveIpamOperatingRegion).check(
+        isMinLength(0),
+        isMaxLength(50),
       ),
     ),
-    Tier: Schema.optionalKey(IpamTier1),
-    EnablePrivateGua: Schema.optionalKey(Schema.Boolean),
-    MeteredAccount: Schema.optionalKey(IpamMeteredAccount1),
+    Tier: optionalKey(IpamTier1),
+    EnablePrivateGua: optionalKey(Schema_Boolean),
+    MeteredAccount: optionalKey(IpamMeteredAccount1),
   }).pipe(
     encodeKeys({
       AddOperatingRegions: "AddOperatingRegion",
@@ -10571,13 +11169,13 @@ export type ModifyIpamRequest = typeof ModifyIpamRequest.Type;
 
 export const ModifyIpamPolicyAllocationRulesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPolicyId: Schema.String,
-      Locale: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPolicyId: Schema_String,
+      Locale: Schema_String,
       ResourceType: IpamPolicyResourceType1,
-      AllocationRules: Schema.optionalKey(
-        Schema.Array(IpamPolicyAllocationRuleRequest),
+      AllocationRules: optionalKey(
+        Schema_Array(IpamPolicyAllocationRuleRequest),
       ),
     }).pipe(
       encodeKeys({
@@ -10591,32 +11189,32 @@ export type ModifyIpamPolicyAllocationRulesRequest =
 
 export const ModifyIpamResourceDiscoveryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamResourceDiscoveryId: Schema.String,
-      Description: Schema.optionalKey(Schema.String),
-      AddOperatingRegions: Schema.optionalKey(
-        Schema.Array(AddIpamOperatingRegion).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(50),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamResourceDiscoveryId: Schema_String,
+      Description: optionalKey(Schema_String),
+      AddOperatingRegions: optionalKey(
+        Schema_Array(AddIpamOperatingRegion).check(
+          isMinLength(0),
+          isMaxLength(50),
         ),
       ),
-      RemoveOperatingRegions: Schema.optionalKey(
-        Schema.Array(RemoveIpamOperatingRegion).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(50),
+      RemoveOperatingRegions: optionalKey(
+        Schema_Array(RemoveIpamOperatingRegion).check(
+          isMinLength(0),
+          isMaxLength(50),
         ),
       ),
-      AddOrganizationalUnitExclusions: Schema.optionalKey(
-        Schema.Array(AddIpamOrganizationalUnitExclusion).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(10),
+      AddOrganizationalUnitExclusions: optionalKey(
+        Schema_Array(AddIpamOrganizationalUnitExclusion).check(
+          isMinLength(0),
+          isMaxLength(10),
         ),
       ),
-      RemoveOrganizationalUnitExclusions: Schema.optionalKey(
-        Schema.Array(RemoveIpamOrganizationalUnitExclusion).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(10),
+      RemoveOrganizationalUnitExclusions: optionalKey(
+        Schema_Array(RemoveIpamOrganizationalUnitExclusion).check(
+          isMinLength(0),
+          isMaxLength(10),
         ),
       ),
     }).pipe(
@@ -10634,27 +11232,25 @@ export type ModifyIpamResourceDiscoveryRequest =
 
 export const ModifyManagedPrefixListRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      PrefixListId: Schema.String,
-      CurrentVersion: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      PrefixListName: Schema.optionalKey(Schema.String),
-      AddEntries: Schema.optionalKey(
-        Schema.Array(AddPrefixListEntry).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(100),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      PrefixListId: Schema_String,
+      CurrentVersion: optionalKey(Schema_Number.check(Schema_isFinite())),
+      PrefixListName: optionalKey(Schema_String),
+      AddEntries: optionalKey(
+        Schema_Array(AddPrefixListEntry).check(
+          isMinLength(0),
+          isMaxLength(100),
         ),
       ),
-      RemoveEntries: Schema.optionalKey(
-        Schema.Array(RemovePrefixListEntry).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(100),
+      RemoveEntries: optionalKey(
+        Schema_Array(RemovePrefixListEntry).check(
+          isMinLength(0),
+          isMaxLength(100),
         ),
       ),
-      MaxEntries: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      IpamPrefixListResolverSyncEnabled: Schema.optionalKey(Schema.Boolean),
+      MaxEntries: optionalKey(Schema_Number.check(Schema_isFinite())),
+      IpamPrefixListResolverSyncEnabled: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         AddEntries: "AddEntry",
@@ -10668,8 +11264,8 @@ export type ModifyManagedPrefixListRequest =
 
 export const ModifyManagedResourceVisibilityRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
       DefaultVisibility: ManagedResourceDefaultVisibility1,
     }),
   );
@@ -10679,12 +11275,12 @@ export type ModifyManagedResourceVisibilityRequest =
 
 export const ModifyPrivateDnsNameOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceId: Schema.String,
-      PrivateDnsHostnameType: Schema.optionalKey(HostnameType1),
-      EnableResourceNameDnsARecord: Schema.optionalKey(Schema.Boolean),
-      EnableResourceNameDnsAAAARecord: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceId: Schema_String,
+      PrivateDnsHostnameType: optionalKey(HostnameType1),
+      EnableResourceNameDnsARecord: optionalKey(Schema_Boolean),
+      EnableResourceNameDnsAAAARecord: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -10693,24 +11289,22 @@ export type ModifyPrivateDnsNameOptionsRequest =
 
 export const ModifySubnetAttributeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AssignIpv6AddressOnCreation: Schema.optionalKey(AttributeBooleanValue1),
-      MapPublicIpOnLaunch: Schema.optionalKey(AttributeBooleanValue1),
-      SubnetId: Schema.String,
-      MapCustomerOwnedIpOnLaunch: Schema.optionalKey(AttributeBooleanValue1),
-      CustomerOwnedIpv4Pool: Schema.optionalKey(Schema.String),
-      EnableDns64: Schema.optionalKey(AttributeBooleanValue1),
-      PrivateDnsHostnameTypeOnLaunch: Schema.optionalKey(HostnameType1),
-      EnableResourceNameDnsARecordOnLaunch: Schema.optionalKey(
+    Struct({
+      AssignIpv6AddressOnCreation: optionalKey(AttributeBooleanValue1),
+      MapPublicIpOnLaunch: optionalKey(AttributeBooleanValue1),
+      SubnetId: Schema_String,
+      MapCustomerOwnedIpOnLaunch: optionalKey(AttributeBooleanValue1),
+      CustomerOwnedIpv4Pool: optionalKey(Schema_String),
+      EnableDns64: optionalKey(AttributeBooleanValue1),
+      PrivateDnsHostnameTypeOnLaunch: optionalKey(HostnameType1),
+      EnableResourceNameDnsARecordOnLaunch: optionalKey(AttributeBooleanValue1),
+      EnableResourceNameDnsAAAARecordOnLaunch: optionalKey(
         AttributeBooleanValue1,
       ),
-      EnableResourceNameDnsAAAARecordOnLaunch: Schema.optionalKey(
-        AttributeBooleanValue1,
+      EnableLniAtDeviceIndex: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      EnableLniAtDeviceIndex: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      DisableLniAtDeviceIndex: Schema.optionalKey(AttributeBooleanValue1),
+      DisableLniAtDeviceIndex: optionalKey(AttributeBooleanValue1),
     }),
 );
 
@@ -10719,10 +11313,10 @@ export type ModifySubnetAttributeRequest =
 
 export const ModifyPublicIpDnsNameOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInterfaceId: Schema.String,
+    Struct({
+      NetworkInterfaceId: Schema_String,
       HostnameType: PublicIpDnsOption,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -10730,10 +11324,10 @@ export type ModifyPublicIpDnsNameOptionsRequest =
   typeof ModifyPublicIpDnsNameOptionsRequest.Type;
 
 export const ModifySnapshotTierRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SnapshotId: Schema.String,
-    StorageTier: Schema.optionalKey(TargetStorageTier),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    SnapshotId: Schema_String,
+    StorageTier: optionalKey(TargetStorageTier),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -10741,15 +11335,15 @@ export type ModifySnapshotTierRequest = typeof ModifySnapshotTierRequest.Type;
 
 export const ModifyTrafficMirrorFilterNetworkServicesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TrafficMirrorFilterId: Schema.String,
-      AddNetworkServices: Schema.optionalKey(
-        Schema.Array(TrafficMirrorNetworkService1),
+    Struct({
+      TrafficMirrorFilterId: Schema_String,
+      AddNetworkServices: optionalKey(
+        Schema_Array(TrafficMirrorNetworkService1),
       ),
-      RemoveNetworkServices: Schema.optionalKey(
-        Schema.Array(TrafficMirrorNetworkService1),
+      RemoveNetworkServices: optionalKey(
+        Schema_Array(TrafficMirrorNetworkService1),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         AddNetworkServices: "AddNetworkService",
@@ -10763,21 +11357,19 @@ export type ModifyTrafficMirrorFilterNetworkServicesRequest =
 
 export const ModifyTrafficMirrorFilterRuleRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TrafficMirrorFilterRuleId: Schema.String,
-      TrafficDirection: Schema.optionalKey(TrafficDirection1),
-      RuleNumber: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      RuleAction: Schema.optionalKey(TrafficMirrorRuleAction1),
-      DestinationPortRange: Schema.optionalKey(TrafficMirrorPortRangeRequest),
-      SourcePortRange: Schema.optionalKey(TrafficMirrorPortRangeRequest),
-      Protocol: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      DestinationCidrBlock: Schema.optionalKey(Schema.String),
-      SourceCidrBlock: Schema.optionalKey(Schema.String),
-      Description: Schema.optionalKey(Schema.String),
-      RemoveFields: Schema.optionalKey(
-        Schema.Array(TrafficMirrorFilterRuleField),
-      ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TrafficMirrorFilterRuleId: Schema_String,
+      TrafficDirection: optionalKey(TrafficDirection1),
+      RuleNumber: optionalKey(Schema_Number.check(Schema_isFinite())),
+      RuleAction: optionalKey(TrafficMirrorRuleAction1),
+      DestinationPortRange: optionalKey(TrafficMirrorPortRangeRequest),
+      SourcePortRange: optionalKey(TrafficMirrorPortRangeRequest),
+      Protocol: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DestinationCidrBlock: optionalKey(Schema_String),
+      SourceCidrBlock: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      RemoveFields: optionalKey(Schema_Array(TrafficMirrorFilterRuleField)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         RemoveFields: "RemoveField",
@@ -10790,18 +11382,16 @@ export type ModifyTrafficMirrorFilterRuleRequest =
 
 export const ModifyTrafficMirrorSessionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TrafficMirrorSessionId: Schema.String,
-      TrafficMirrorTargetId: Schema.optionalKey(Schema.String),
-      TrafficMirrorFilterId: Schema.optionalKey(Schema.String),
-      PacketLength: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      SessionNumber: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      VirtualNetworkId: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      Description: Schema.optionalKey(Schema.String),
-      RemoveFields: Schema.optionalKey(Schema.Array(TrafficMirrorSessionField)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TrafficMirrorSessionId: Schema_String,
+      TrafficMirrorTargetId: optionalKey(Schema_String),
+      TrafficMirrorFilterId: optionalKey(Schema_String),
+      PacketLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+      SessionNumber: optionalKey(Schema_Number.check(Schema_isFinite())),
+      VirtualNetworkId: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Description: optionalKey(Schema_String),
+      RemoveFields: optionalKey(Schema_Array(TrafficMirrorSessionField)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         RemoveFields: "RemoveField",
@@ -10814,22 +11404,22 @@ export type ModifyTrafficMirrorSessionRequest =
 
 export const ModifyTransitGatewayAttachmentNatConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayAttachmentId: Schema.String,
-      NatGatewaySupport: Schema.optionalKey(
+    Struct({
+      TransitGatewayAttachmentId: Schema_String,
+      NatGatewaySupport: optionalKey(
         TransitGatewayAttachmentNatGatewaySupportValue,
       ),
-      NatSystemRouteSupport: Schema.optionalKey(
+      NatSystemRouteSupport: optionalKey(
         TransitGatewayAttachmentNatSystemRouteSupportValue1,
       ),
-      NatGatewayRules: Schema.optionalKey(
-        Schema.Array(TransitGatewayNatRuleRequest).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(50),
+      NatGatewayRules: optionalKey(
+        Schema_Array(TransitGatewayNatRuleRequest).check(
+          isMinLength(0),
+          isMaxLength(50),
         ),
       ),
-      ResetNatGatewayRules: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      ResetNatGatewayRules: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         NatGatewayRules: "NatGatewayRule",
@@ -10842,21 +11432,17 @@ export type ModifyTransitGatewayAttachmentNatConfigurationRequest =
 
 export const ModifyVerifiedAccessTrustProviderRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessTrustProviderId: Schema.String,
-      OidcOptions: Schema.optionalKey(
-        ModifyVerifiedAccessTrustProviderOidcOptions,
-      ),
-      DeviceOptions: Schema.optionalKey(
+    Struct({
+      VerifiedAccessTrustProviderId: Schema_String,
+      OidcOptions: optionalKey(ModifyVerifiedAccessTrustProviderOidcOptions),
+      DeviceOptions: optionalKey(
         ModifyVerifiedAccessTrustProviderDeviceOptions,
       ),
-      Description: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
-      SseSpecification: Schema.optionalKey(
-        VerifiedAccessSseSpecificationRequest,
-      ),
-      NativeApplicationOidcOptions: Schema.optionalKey(
+      Description: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
+      SseSpecification: optionalKey(VerifiedAccessSseSpecificationRequest),
+      NativeApplicationOidcOptions: optionalKey(
         ModifyVerifiedAccessNativeApplicationOidcOptions,
       ),
     }),
@@ -10867,8 +11453,8 @@ export type ModifyVerifiedAccessTrustProviderRequest =
 
 export const ModifyVpcBlockPublicAccessOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
       InternetGatewayBlockMode: InternetGatewayBlockMode1,
     }),
   );
@@ -10878,32 +11464,30 @@ export type ModifyVpcBlockPublicAccessOptionsRequest =
 
 export const ModifyVpcEncryptionControlRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      VpcEncryptionControlId: Schema.String,
-      Mode: Schema.optionalKey(VpcEncryptionControlMode1),
-      InternetGatewayExclusion: Schema.optionalKey(
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      VpcEncryptionControlId: Schema_String,
+      Mode: optionalKey(VpcEncryptionControlMode1),
+      InternetGatewayExclusion: optionalKey(
         VpcEncryptionControlExclusionStateInput,
       ),
-      EgressOnlyInternetGatewayExclusion: Schema.optionalKey(
+      EgressOnlyInternetGatewayExclusion: optionalKey(
         VpcEncryptionControlExclusionStateInput,
       ),
-      NatGatewayExclusion: Schema.optionalKey(
+      NatGatewayExclusion: optionalKey(VpcEncryptionControlExclusionStateInput),
+      VirtualPrivateGatewayExclusion: optionalKey(
         VpcEncryptionControlExclusionStateInput,
       ),
-      VirtualPrivateGatewayExclusion: Schema.optionalKey(
+      VpcPeeringExclusion: optionalKey(VpcEncryptionControlExclusionStateInput),
+      LambdaExclusion: optionalKey(VpcEncryptionControlExclusionStateInput),
+      VpcLatticeExclusion: optionalKey(VpcEncryptionControlExclusionStateInput),
+      ElasticFileSystemExclusion: optionalKey(
         VpcEncryptionControlExclusionStateInput,
       ),
-      VpcPeeringExclusion: Schema.optionalKey(
+      GlobalAcceleratorExclusion: optionalKey(
         VpcEncryptionControlExclusionStateInput,
       ),
-      LambdaExclusion: Schema.optionalKey(
-        VpcEncryptionControlExclusionStateInput,
-      ),
-      VpcLatticeExclusion: Schema.optionalKey(
-        VpcEncryptionControlExclusionStateInput,
-      ),
-      ElasticFileSystemExclusion: Schema.optionalKey(
+      ApiGatewayV2Exclusion: optionalKey(
         VpcEncryptionControlExclusionStateInput,
       ),
     }),
@@ -10914,10 +11498,10 @@ export type ModifyVpcEncryptionControlRequest =
 
 export const ModifyVpcEndpointPayerResponsibilityRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ServiceId: Schema.optionalKey(Schema.String),
-      VpcEndpointId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ServiceId: optionalKey(Schema_String),
+      VpcEndpointId: Schema_String,
       PayerResponsibility: PayerResponsibilityType1,
       Scope: PayerResponsibilityScope1,
     }),
@@ -10928,9 +11512,9 @@ export type ModifyVpcEndpointPayerResponsibilityRequest =
 
 export const ModifyVpcEndpointServicePayerResponsibilityRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ServiceId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ServiceId: Schema_String,
       PayerResponsibility: PayerResponsibility1,
     }),
   );
@@ -10938,28 +11522,25 @@ export const ModifyVpcEndpointServicePayerResponsibilityRequest =
 export type ModifyVpcEndpointServicePayerResponsibilityRequest =
   typeof ModifyVpcEndpointServicePayerResponsibilityRequest.Type;
 
-export const ModifyVpcPeeringConnectionOptionsRequest =
+export const ModifyVpcEndpointServicePermissionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AccepterPeeringConnectionOptions: Schema.optionalKey(
-        PeeringConnectionOptionsRequest,
-      ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      RequesterPeeringConnectionOptions: Schema.optionalKey(
-        PeeringConnectionOptionsRequest,
-      ),
-      VpcPeeringConnectionId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ServiceId: Schema_String,
+      AddAllowedPrincipals: optionalKey(Schema_Array(Schema_String)),
+      RemoveAllowedPrincipals: optionalKey(Schema_Array(Schema_String)),
+      PermissionType: optionalKey(PermissionType1),
     }),
   );
 
-export type ModifyVpcPeeringConnectionOptionsRequest =
-  typeof ModifyVpcPeeringConnectionOptionsRequest.Type;
+export type ModifyVpcEndpointServicePermissionsRequest =
+  typeof ModifyVpcEndpointServicePermissionsRequest.Type;
 
 export const ModifyVpcTenancyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    VpcId: Schema.String,
+  Struct({
+    VpcId: Schema_String,
     InstanceTenancy: VpcTenancy,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -10967,14 +11548,14 @@ export type ModifyVpcTenancyRequest = typeof ModifyVpcTenancyRequest.Type;
 
 export const ModifyVpnConnectionOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VpnConnectionId: Schema.String,
-      LocalIpv4NetworkCidr: Schema.optionalKey(Schema.String),
-      RemoteIpv4NetworkCidr: Schema.optionalKey(Schema.String),
-      LocalIpv6NetworkCidr: Schema.optionalKey(Schema.String),
-      RemoteIpv6NetworkCidr: Schema.optionalKey(Schema.String),
-      TunnelBandwidth: Schema.optionalKey(VpnTunnelBandwidth1),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      VpnConnectionId: Schema_String,
+      LocalIpv4NetworkCidr: optionalKey(Schema_String),
+      RemoteIpv4NetworkCidr: optionalKey(Schema_String),
+      LocalIpv6NetworkCidr: optionalKey(Schema_String),
+      RemoteIpv6NetworkCidr: optionalKey(Schema_String),
+      TunnelBandwidth: optionalKey(VpnTunnelBandwidth1),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -10982,10 +11563,10 @@ export type ModifyVpnConnectionOptionsRequest =
   typeof ModifyVpnConnectionOptionsRequest.Type;
 
 export const ProvisionIpamByoasnRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    IpamId: Schema.String,
-    Asn: Schema.String,
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    IpamId: Schema_String,
+    Asn: Schema_String,
     AsnAuthorizationContext: AsnAuthorizationContext,
   }),
 );
@@ -10994,19 +11575,15 @@ export type ProvisionIpamByoasnRequest = typeof ProvisionIpamByoasnRequest.Type;
 
 export const ProvisionIpamPoolCidrRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPoolId: Schema.String,
-      Cidr: Schema.optionalKey(Schema.String),
-      CidrAuthorizationContext: Schema.optionalKey(
-        IpamCidrAuthorizationContext,
-      ),
-      NetmaskLength: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      ClientToken: Schema.optionalKey(Schema.String),
-      VerificationMethod: Schema.optionalKey(VerificationMethod),
-      IpamExternalResourceVerificationTokenId: Schema.optionalKey(
-        Schema.String,
-      ),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPoolId: Schema_String,
+      Cidr: optionalKey(Schema_String),
+      CidrAuthorizationContext: optionalKey(IpamCidrAuthorizationContext),
+      NetmaskLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ClientToken: optionalKey(Schema_String),
+      VerificationMethod: optionalKey(VerificationMethod),
+      IpamExternalResourceVerificationTokenId: optionalKey(Schema_String),
     }),
 );
 
@@ -11015,12 +11592,10 @@ export type ProvisionIpamPoolCidrRequest =
 
 export const PurchaseScheduledInstancesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      PurchaseRequests: Schema.Array(PurchaseRequest).check(
-        Schema.isMinLength(1),
-      ),
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      PurchaseRequests: Schema_Array(PurchaseRequest).check(isMinLength(1)),
     }).pipe(
       encodeKeys({
         PurchaseRequests: "PurchaseRequest",
@@ -11033,8 +11608,8 @@ export type PurchaseScheduledInstancesRequest =
 
 export const RegisterInstanceEventNotificationAttributesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
       InstanceTagAttribute: RegisterInstanceTagAttributeRequest,
     }),
   );
@@ -11044,12 +11619,10 @@ export type RegisterInstanceEventNotificationAttributesRequest =
 
 export const ReplaceImageInstanceTypeSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ImageId: Schema.String,
-      InstanceTypeSpecification: Schema.optionalKey(
-        InstanceTypeSpecificationRequest,
-      ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ImageId: Schema_String,
+      InstanceTypeSpecification: optionalKey(InstanceTypeSpecificationRequest),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -11058,20 +11631,14 @@ export type ReplaceImageInstanceTypeSpecificationRequest =
 
 export const ReportInstanceStatusRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Instances: Schema.Array(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Instances: Schema_Array(Schema_String),
       Status: ReportStatusType,
-      StartTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      EndTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      ReasonCodes: Schema.Array(ReportInstanceReasonCodes),
-      Description: Schema.optionalKey(
-        Schema.String.annotate({ format: "password" }),
-      ),
+      StartTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      EndTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      ReasonCodes: Schema_Array(ReportInstanceReasonCodes),
+      Description: optionalKey(Schema_String.annotate({ format: "password" })),
     }).pipe(
       encodeKeys({
         Instances: "InstanceId",
@@ -11085,10 +11652,10 @@ export type ReportInstanceStatusRequest =
 
 export const ResetFpgaImageAttributeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      FpgaImageId: Schema.String,
-      Attribute: Schema.optionalKey(ResetFpgaImageAttributeName),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      FpgaImageId: Schema_String,
+      Attribute: optionalKey(ResetFpgaImageAttributeName),
     }),
 );
 
@@ -11096,20 +11663,32 @@ export type ResetFpgaImageAttributeRequest =
   typeof ResetFpgaImageAttributeRequest.Type;
 
 export const ResetImageAttributeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Attribute: ResetImageAttributeName,
-    ImageId: Schema.String,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    ImageId: Schema_String,
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type ResetImageAttributeRequest = typeof ResetImageAttributeRequest.Type;
 
+export const ResetSecurityGroupAttributeRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      GroupId: Schema_String,
+      Attribute: SecurityGroupAttributeName,
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type ResetSecurityGroupAttributeRequest =
+  typeof ResetSecurityGroupAttributeRequest.Type;
+
 export const AssociateInstanceEventWindowRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceEventWindowId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceEventWindowId: Schema_String,
       AssociationTarget: InstanceEventWindowAssociationRequest,
     }),
   );
@@ -11119,9 +11698,9 @@ export type AssociateInstanceEventWindowRequest =
 
 export const DisassociateInstanceEventWindowRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceEventWindowId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceEventWindowId: Schema_String,
       AssociationTarget: InstanceEventWindowDisassociationRequest,
     }),
   );
@@ -11130,12 +11709,12 @@ export type DisassociateInstanceEventWindowRequest =
   typeof DisassociateInstanceEventWindowRequest.Type;
 
 export const ImportVolumeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AvailabilityZoneId: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    AvailabilityZone: Schema.optionalKey(Schema.String),
+  Struct({
+    AvailabilityZoneId: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    AvailabilityZone: optionalKey(Schema_String),
     Image: DiskImageDetail,
-    Description: Schema.optionalKey(Schema.String),
+    Description: optionalKey(Schema_String),
     Volume: VolumeDetail,
   }),
 );
@@ -11144,11 +11723,11 @@ export type ImportVolumeRequest = typeof ImportVolumeRequest.Type;
 
 export const CreateReservedInstancesListingRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ReservedInstancesId: Schema.String,
-      InstanceCount: Schema.Number.check(Schema.isFinite()),
-      PriceSchedules: Schema.Array(PriceScheduleSpecification),
-      ClientToken: Schema.String,
+    Struct({
+      ReservedInstancesId: Schema_String,
+      InstanceCount: Schema_Number.check(Schema_isFinite()),
+      PriceSchedules: Schema_Array(PriceScheduleSpecification),
+      ClientToken: Schema_String,
     }),
   );
 
@@ -11157,14 +11736,14 @@ export type CreateReservedInstancesListingRequest =
 
 export const PurchaseReservedInstancesOfferingRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceCount: Schema.Number.check(Schema.isFinite()),
-      ReservedInstancesOfferingId: Schema.String,
-      PurchaseTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
+    Struct({
+      InstanceCount: Schema_Number.check(Schema_isFinite()),
+      ReservedInstancesOfferingId: Schema_String,
+      PurchaseTime: optionalKey(
+        Schema_String.annotate({ format: "date-time" }),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      LimitPrice: Schema.optionalKey(ReservedInstanceLimitPrice),
+      DryRun: optionalKey(Schema_Boolean),
+      LimitPrice: optionalKey(ReservedInstanceLimitPrice),
     }),
   );
 
@@ -11173,10 +11752,10 @@ export type PurchaseReservedInstancesOfferingRequest =
 
 export const AcceptAddressTransferRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Address: Schema.String,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      Address: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11188,15 +11767,15 @@ export type AcceptAddressTransferRequest =
   typeof AcceptAddressTransferRequest.Type;
 
 export const AllocateAddressRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Domain: Schema.optionalKey(DomainType1),
-    Address: Schema.optionalKey(Schema.String),
-    PublicIpv4Pool: Schema.optionalKey(Schema.String),
-    NetworkBorderGroup: Schema.optionalKey(Schema.String),
-    CustomerOwnedIpv4Pool: Schema.optionalKey(Schema.String),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    IpamPoolId: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    Domain: optionalKey(DomainType1),
+    Address: optionalKey(Schema_String),
+    PublicIpv4Pool: optionalKey(Schema_String),
+    NetworkBorderGroup: optionalKey(Schema_String),
+    CustomerOwnedIpv4Pool: optionalKey(Schema_String),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    IpamPoolId: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -11208,17 +11787,17 @@ export type AllocateAddressRequest = typeof AllocateAddressRequest.Type;
 
 export const AllocateIpamPoolCidrRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPoolId: Schema.String,
-      Cidr: Schema.optionalKey(Schema.String),
-      NetmaskLength: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      ClientToken: Schema.optionalKey(Schema.String),
-      Description: Schema.optionalKey(Schema.String),
-      PreviewNextCidr: Schema.optionalKey(Schema.Boolean),
-      AllowedCidrs: Schema.optionalKey(Schema.Array(Schema.String)),
-      DisallowedCidrs: Schema.optionalKey(Schema.Array(Schema.String)),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPoolId: Schema_String,
+      Cidr: optionalKey(Schema_String),
+      NetmaskLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ClientToken: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      PreviewNextCidr: optionalKey(Schema_Boolean),
+      AllowedCidrs: optionalKey(Schema_Array(Schema_String)),
+      DisallowedCidrs: optionalKey(Schema_Array(Schema_String)),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         AllowedCidrs: "AllowedCidr",
@@ -11233,12 +11812,12 @@ export type AllocateIpamPoolCidrRequest =
 
 export const AssociateIpamResourceDiscoveryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamId: Schema.String,
-      IpamResourceDiscoveryId: Schema.String,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamId: Schema_String,
+      IpamResourceDiscoveryId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11250,36 +11829,27 @@ export type AssociateIpamResourceDiscoveryRequest =
   typeof AssociateIpamResourceDiscoveryRequest.Type;
 
 export const CopyImageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClientToken: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0),
-        Schema.isMaxCodePoints(128),
-      ),
+  Struct({
+    ClientToken: optionalKey(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
     ),
-    Description: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0),
-        Schema.isMaxCodePoints(255),
-      ),
+    Description: optionalKey(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(255)),
     ),
-    Encrypted: Schema.optionalKey(Schema.Boolean),
-    KmsKeyId: Schema.optionalKey(Schema.String),
-    Name: Schema.String.check(
-      Schema.isMinCodePoints(3),
-      Schema.isMaxCodePoints(128),
+    Encrypted: optionalKey(Schema_Boolean),
+    KmsKeyId: optionalKey(Schema_String),
+    Name: Schema_String.check(isMinCodePoints(3), isMaxCodePoints(128)),
+    SourceImageId: Schema_String,
+    SourceRegion: Schema_String,
+    DestinationOutpostArn: optionalKey(Schema_String),
+    CopyImageTags: optionalKey(Schema_Boolean),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    SnapshotCopyCompletionDurationMinutes: optionalKey(
+      Schema_Number.check(Schema_isFinite()),
     ),
-    SourceImageId: Schema.String,
-    SourceRegion: Schema.String,
-    DestinationOutpostArn: Schema.optionalKey(Schema.String),
-    CopyImageTags: Schema.optionalKey(Schema.Boolean),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    SnapshotCopyCompletionDurationMinutes: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
-    DestinationAvailabilityZone: Schema.optionalKey(Schema.String),
-    DestinationAvailabilityZoneId: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    DestinationAvailabilityZone: optionalKey(Schema_String),
+    DestinationAvailabilityZoneId: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -11290,31 +11860,29 @@ export const CopyImageRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CopyImageRequest = typeof CopyImageRequest.Type;
 
 export const CopySnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Description: Schema.optionalKey(Schema.String),
-    DestinationOutpostArn: Schema.optionalKey(Schema.String),
-    DestinationRegion: Schema.optionalKey(Schema.String),
-    Encrypted: Schema.optionalKey(Schema.Boolean),
-    KmsKeyId: Schema.optionalKey(Schema.String),
-    PresignedUrl: Schema.optionalKey(
-      Schema.String.annotate({ format: "password" }),
-    ),
-    SourceRegion: Schema.String,
-    SourceSnapshotId: Schema.String,
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    CompletionDurationMinutes: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    Description: optionalKey(Schema_String),
+    DestinationOutpostArn: optionalKey(Schema_String),
+    DestinationRegion: optionalKey(Schema_String),
+    Encrypted: optionalKey(Schema_Boolean),
+    KmsKeyId: optionalKey(Schema_String),
+    PresignedUrl: optionalKey(Schema_String.annotate({ format: "password" })),
+    SourceRegion: Schema_String,
+    SourceSnapshotId: Schema_String,
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    CompletionDurationMinutes: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(2880).annotate({
+        isLessThanOrEqualTo(2880).annotate({
           expected: "a value less than or equal to 2880",
         }),
       ),
     ),
-    DestinationAvailabilityZone: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    DestinationAvailabilityZone: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -11325,18 +11893,18 @@ export const CopySnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CopySnapshotRequest = typeof CopySnapshotRequest.Type;
 
 export const CopyVolumesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SourceVolumeId: Schema.String,
-    Iops: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    Size: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    VolumeType: Schema.optionalKey(VolumeType1),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    MultiAttachEnabled: Schema.optionalKey(Schema.Boolean),
-    Throughput: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    ClientToken: Schema.optionalKey(Schema.String),
-    Encrypted: Schema.optionalKey(Schema.Boolean),
-    KmsKeyId: Schema.optionalKey(Schema.String),
+  Struct({
+    SourceVolumeId: Schema_String,
+    Iops: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Size: optionalKey(Schema_Number.check(Schema_isFinite())),
+    VolumeType: optionalKey(VolumeType1),
+    DryRun: optionalKey(Schema_Boolean),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    MultiAttachEnabled: optionalKey(Schema_Boolean),
+    Throughput: optionalKey(Schema_Number.check(Schema_isFinite())),
+    ClientToken: optionalKey(Schema_String),
+    Encrypted: optionalKey(Schema_Boolean),
+    KmsKeyId: optionalKey(Schema_String),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -11348,14 +11916,14 @@ export type CopyVolumesRequest = typeof CopyVolumesRequest.Type;
 
 export const CreateCapacityManagerDataExportRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      S3BucketName: Schema.String,
-      S3BucketPrefix: Schema.optionalKey(Schema.String),
+    Struct({
+      S3BucketName: Schema_String,
+      S3BucketPrefix: optionalKey(Schema_String),
       Schedule: Schedule1,
       OutputFormat: OutputFormat1,
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11368,44 +11936,36 @@ export type CreateCapacityManagerDataExportRequest =
 
 export const CreateCapacityReservationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientToken: Schema.optionalKey(Schema.String),
-      InstanceType: Schema.String,
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      InstanceType: Schema_String,
       InstancePlatform: CapacityReservationInstancePlatform1,
-      AvailabilityZone: Schema.optionalKey(Schema.String),
-      AvailabilityZoneId: Schema.optionalKey(Schema.String),
-      Tenancy: Schema.optionalKey(CapacityReservationTenancy1),
-      InstanceCount: Schema.Number.check(Schema.isFinite()),
-      EbsOptimized: Schema.optionalKey(Schema.Boolean),
-      EphemeralStorage: Schema.optionalKey(Schema.Boolean),
-      EndDate: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      EndDateType: Schema.optionalKey(EndDateType1),
-      InstanceMatchCriteria: Schema.optionalKey(InstanceMatchCriteria1),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      OutpostArn: Schema.optionalKey(Schema.String.check(schemaPattern)),
-      PlacementGroupArn: Schema.optionalKey(
-        Schema.String.check(schemaPattern_2),
-      ),
-      StartDate: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      CommitmentDuration: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      AvailabilityZone: optionalKey(Schema_String),
+      AvailabilityZoneId: optionalKey(Schema_String),
+      Tenancy: optionalKey(CapacityReservationTenancy1),
+      InstanceCount: Schema_Number.check(Schema_isFinite()),
+      EbsOptimized: optionalKey(Schema_Boolean),
+      EphemeralStorage: optionalKey(Schema_Boolean),
+      EndDate: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      EndDateType: optionalKey(EndDateType1),
+      InstanceMatchCriteria: optionalKey(InstanceMatchCriteria1),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
+      OutpostArn: optionalKey(Schema_String.check(schemaPattern_3)),
+      PlacementGroupArn: optionalKey(Schema_String.check(schemaPattern_4)),
+      StartDate: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      CommitmentDuration: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(200000000).annotate({
+          isLessThanOrEqualTo(200000000).annotate({
             expected: "a value less than or equal to 200000000",
           }),
         ),
       ),
-      DeliveryPreference: Schema.optionalKey(
-        CapacityReservationDeliveryPreference1,
-      ),
+      DeliveryPreference: optionalKey(CapacityReservationDeliveryPreference1),
     }),
   );
 
@@ -11414,12 +11974,12 @@ export type CreateCapacityReservationRequest =
 
 export const CreateCapacityReservationBySplittingRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
-      SourceCapacityReservationId: Schema.String,
-      InstanceCount: Schema.Number.check(Schema.isFinite()),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
+      SourceCapacityReservationId: Schema_String,
+      InstanceCount: Schema_Number.check(Schema_isFinite()),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11432,11 +11992,11 @@ export type CreateCapacityReservationBySplittingRequest =
 
 export const CreateCapacityReservationCancellationQuoteRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationId: Schema.String,
-      ClientToken: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      CapacityReservationId: Schema_String,
+      ClientToken: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11449,12 +12009,12 @@ export type CreateCapacityReservationCancellationQuoteRequest =
 
 export const CreateCapacityReservationDateChangeQuoteRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationId: Schema.String,
-      NewStartDate: Schema.String.annotate({ format: "date-time" }),
-      ClientToken: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      CapacityReservationId: Schema_String,
+      NewStartDate: Schema_String.annotate({ format: "date-time" }),
+      ClientToken: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11467,11 +12027,11 @@ export type CreateCapacityReservationDateChangeQuoteRequest =
 
 export const CreateCarrierGatewayRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      VpcId: Schema.String,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      VpcId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11483,10 +12043,10 @@ export type CreateCarrierGatewayRequest =
   typeof CreateCarrierGatewayRequest.Type;
 
 export const CreateCoipPoolRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    LocalGatewayRouteTableId: Schema.String,
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    LocalGatewayRouteTableId: Schema_String,
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -11498,18 +12058,16 @@ export type CreateCoipPoolRequest = typeof CreateCoipPoolRequest.Type;
 
 export const CreateCustomerGatewayRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      BgpAsn: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      PublicIp: Schema.optionalKey(Schema.String),
-      CertificateArn: Schema.optionalKey(Schema.String),
+    Struct({
+      BgpAsn: optionalKey(Schema_Number.check(Schema_isFinite())),
+      PublicIp: optionalKey(Schema_String),
+      CertificateArn: optionalKey(Schema_String),
       Type: GatewayType1,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DeviceName: Schema.optionalKey(Schema.String),
-      IpAddress: Schema.optionalKey(Schema.String),
-      BgpAsnExtended: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DeviceName: optionalKey(Schema_String),
+      IpAddress: optionalKey(Schema_String),
+      BgpAsnExtended: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11522,12 +12080,12 @@ export type CreateCustomerGatewayRequest =
 
 export const CreateDelegateMacVolumeOwnershipTaskRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceId: Schema.String,
-      MacCredentials: Schema.String.annotate({ format: "password" }),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceId: Schema_String,
+      MacCredentials: Schema_String.annotate({ format: "password" }),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11539,10 +12097,10 @@ export type CreateDelegateMacVolumeOwnershipTaskRequest =
   typeof CreateDelegateMacVolumeOwnershipTaskRequest.Type;
 
 export const CreateDhcpOptionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DhcpConfigurations: Schema.Array(NewDhcpConfiguration),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    DhcpConfigurations: Schema_Array(NewDhcpConfiguration),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       DhcpConfigurations: "DhcpConfiguration",
@@ -11555,11 +12113,11 @@ export type CreateDhcpOptionsRequest = typeof CreateDhcpOptionsRequest.Type;
 
 export const CreateEgressOnlyInternetGatewayRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      VpcId: Schema.String,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      VpcId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11571,14 +12129,14 @@ export type CreateEgressOnlyInternetGatewayRequest =
   typeof CreateEgressOnlyInternetGatewayRequest.Type;
 
 export const CreateFpgaImageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
     InputStorageLocation: StorageLocation,
-    LogsStorageLocation: Schema.optionalKey(StorageLocation),
-    Description: Schema.optionalKey(Schema.String),
-    Name: Schema.optionalKey(Schema.String),
-    ClientToken: Schema.optionalKey(Schema.String),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+    LogsStorageLocation: optionalKey(StorageLocation),
+    Description: optionalKey(Schema_String),
+    Name: optionalKey(Schema_String),
+    ClientToken: optionalKey(Schema_String),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -11590,19 +12148,16 @@ export type CreateFpgaImageRequest = typeof CreateFpgaImageRequest.Type;
 
 export const CreateInstanceConnectEndpointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SubnetId: Schema.String,
-      SecurityGroupIds: Schema.optionalKey(
-        Schema.Array(Schema.String).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(16),
-        ),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      SubnetId: Schema_String,
+      SecurityGroupIds: optionalKey(
+        Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(16)),
       ),
-      PreserveClientIp: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      IpAddressType: Schema.optionalKey(IpAddressType1),
+      PreserveClientIp: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      IpAddressType: optionalKey(IpAddressType1),
     }).pipe(
       encodeKeys({
         SecurityGroupIds: "SecurityGroupId",
@@ -11616,9 +12171,9 @@ export type CreateInstanceConnectEndpointRequest =
 
 export const CreateInternetGatewayRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11631,13 +12186,13 @@ export type CreateInternetGatewayRequest =
 
 export const CreateInterruptibleCapacityReservationAllocationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationId: Schema.String,
-      InstanceCount: Schema.Number.check(Schema.isFinite()),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ZeroSizePreference: Schema.optionalKey(ZeroSizePreference1),
+    Struct({
+      CapacityReservationId: Schema_String,
+      InstanceCount: Schema_Number.check(Schema_isFinite()),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ZeroSizePreference: optionalKey(ZeroSizePreference1),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11649,20 +12204,20 @@ export type CreateInterruptibleCapacityReservationAllocationRequest =
   typeof CreateInterruptibleCapacityReservationAllocationRequest.Type;
 
 export const CreateIpamRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Description: Schema.optionalKey(Schema.String),
-    OperatingRegions: Schema.optionalKey(
-      Schema.Array(AddIpamOperatingRegion).check(
-        Schema.isMinLength(0),
-        Schema.isMaxLength(50),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    Description: optionalKey(Schema_String),
+    OperatingRegions: optionalKey(
+      Schema_Array(AddIpamOperatingRegion).check(
+        isMinLength(0),
+        isMaxLength(50),
       ),
     ),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    ClientToken: Schema.optionalKey(Schema.String),
-    Tier: Schema.optionalKey(IpamTier1),
-    EnablePrivateGua: Schema.optionalKey(Schema.Boolean),
-    MeteredAccount: Schema.optionalKey(IpamMeteredAccount1),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    ClientToken: optionalKey(Schema_String),
+    Tier: optionalKey(IpamTier1),
+    EnablePrivateGua: optionalKey(Schema_Boolean),
+    MeteredAccount: optionalKey(IpamMeteredAccount1),
   }).pipe(
     encodeKeys({
       OperatingRegions: "OperatingRegion",
@@ -11675,11 +12230,11 @@ export type CreateIpamRequest = typeof CreateIpamRequest.Type;
 
 export const CreateIpamExternalResourceVerificationTokenRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamId: Schema.String,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11692,14 +12247,14 @@ export type CreateIpamExternalResourceVerificationTokenRequest =
 
 export const CreateIpamInternetRegistryAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamId: Schema_String,
       Rir: Rir1,
-      OrganizationHandle: Schema.String,
-      Description: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ClientToken: Schema.optionalKey(Schema.String),
+      OrganizationHandle: Schema_String,
+      Description: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11711,11 +12266,11 @@ export type CreateIpamInternetRegistryAssociationRequest =
   typeof CreateIpamInternetRegistryAssociationRequest.Type;
 
 export const CreateIpamPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    ClientToken: Schema.optionalKey(Schema.String),
-    IpamId: Schema.String,
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    ClientToken: optionalKey(Schema_String),
+    IpamId: Schema_String,
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -11727,17 +12282,15 @@ export type CreateIpamPolicyRequest = typeof CreateIpamPolicyRequest.Type;
 
 export const CreateIpamPrefixListResolverTargetRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPrefixListResolverId: Schema.String,
-      PrefixListId: Schema.String,
-      PrefixListRegion: Schema.String,
-      DesiredVersion: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      TrackLatestVersion: Schema.Boolean,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPrefixListResolverId: Schema_String,
+      PrefixListId: Schema_String,
+      PrefixListRegion: Schema_String,
+      DesiredVersion: optionalKey(Schema_Number.check(Schema_isFinite())),
+      TrackLatestVersion: Schema_Boolean,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11750,17 +12303,17 @@ export type CreateIpamPrefixListResolverTargetRequest =
 
 export const CreateIpamResourceDiscoveryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Description: Schema.optionalKey(Schema.String),
-      OperatingRegions: Schema.optionalKey(
-        Schema.Array(AddIpamOperatingRegion).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(50),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Description: optionalKey(Schema_String),
+      OperatingRegions: optionalKey(
+        Schema_Array(AddIpamOperatingRegion).check(
+          isMinLength(0),
+          isMaxLength(50),
         ),
       ),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ClientToken: Schema.optionalKey(Schema.String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         OperatingRegions: "OperatingRegion",
@@ -11773,12 +12326,12 @@ export type CreateIpamResourceDiscoveryRequest =
   typeof CreateIpamResourceDiscoveryRequest.Type;
 
 export const CreateKeyPairRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyName: Schema.String,
-    KeyType: Schema.optionalKey(KeyType1),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    KeyFormat: Schema.optionalKey(KeyFormat),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    KeyName: Schema_String,
+    KeyType: optionalKey(KeyType1),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    KeyFormat: optionalKey(KeyFormat),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -11790,11 +12343,11 @@ export type CreateKeyPairRequest = typeof CreateKeyPairRequest.Type;
 
 export const CreateLocalGatewayRouteTableRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayId: Schema.String,
-      Mode: Schema.optionalKey(LocalGatewayRouteTableMode1),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      LocalGatewayId: Schema_String,
+      Mode: optionalKey(LocalGatewayRouteTableMode1),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11807,11 +12360,11 @@ export type CreateLocalGatewayRouteTableRequest =
 
 export const CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayRouteTableId: Schema.String,
-      LocalGatewayVirtualInterfaceGroupId: Schema.String,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      LocalGatewayRouteTableId: Schema_String,
+      LocalGatewayVirtualInterfaceGroupId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11824,11 +12377,11 @@ export type CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationRequest 
 
 export const CreateLocalGatewayRouteTableVpcAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayRouteTableId: Schema.String,
-      VpcId: Schema.String,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      LocalGatewayRouteTableId: Schema_String,
+      VpcId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11841,18 +12394,16 @@ export type CreateLocalGatewayRouteTableVpcAssociationRequest =
 
 export const CreateLocalGatewayVirtualInterfaceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayVirtualInterfaceGroupId: Schema.String,
-      OutpostLagId: Schema.String,
-      Vlan: Schema.Number.check(Schema.isFinite()),
-      LocalAddress: Schema.String,
-      PeerAddress: Schema.String,
-      PeerBgpAsn: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      PeerBgpAsnExtended: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
+    Struct({
+      LocalGatewayVirtualInterfaceGroupId: Schema_String,
+      OutpostLagId: Schema_String,
+      Vlan: Schema_Number.check(Schema_isFinite()),
+      LocalAddress: Schema_String,
+      PeerAddress: Schema_String,
+      PeerBgpAsn: optionalKey(Schema_Number.check(Schema_isFinite())),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
+      PeerBgpAsnExtended: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11865,14 +12416,12 @@ export type CreateLocalGatewayVirtualInterfaceRequest =
 
 export const CreateLocalGatewayVirtualInterfaceGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LocalGatewayId: Schema.String,
-      LocalBgpAsn: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      LocalBgpAsnExtended: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      LocalGatewayId: Schema_String,
+      LocalBgpAsn: optionalKey(Schema_Number.check(Schema_isFinite())),
+      LocalBgpAsnExtended: optionalKey(Schema_Number.check(Schema_isFinite())),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11885,19 +12434,19 @@ export type CreateLocalGatewayVirtualInterfaceGroupRequest =
 
 export const CreateMacSystemIntegrityProtectionModificationTaskRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceId: Schema.String,
-      MacCredentials: Schema.optionalKey(
-        Schema.String.annotate({ format: "password" }),
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceId: Schema_String,
+      MacCredentials: optionalKey(
+        Schema_String.annotate({ format: "password" }),
       ),
-      MacSystemIntegrityProtectionConfiguration: Schema.optionalKey(
+      MacSystemIntegrityProtectionConfiguration: optionalKey(
         MacSystemIntegrityProtectionConfigurationRequest,
       ),
       MacSystemIntegrityProtectionStatus:
         MacSystemIntegrityProtectionSettingStatus1,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -11910,19 +12459,19 @@ export type CreateMacSystemIntegrityProtectionModificationTaskRequest =
 
 export const CreateManagedPrefixListRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      PrefixListName: Schema.String,
-      Entries: Schema.optionalKey(
-        Schema.Array(AddPrefixListEntry).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(100),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      PrefixListName: Schema_String,
+      Entries: optionalKey(
+        Schema_Array(AddPrefixListEntry).check(
+          isMinLength(0),
+          isMaxLength(100),
         ),
       ),
-      MaxEntries: Schema.Number.check(Schema.isFinite()),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      AddressFamily: Schema.String,
-      ClientToken: Schema.optionalKey(Schema.String),
+      MaxEntries: Schema_Number.check(Schema_isFinite()),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      AddressFamily: Schema_String,
+      ClientToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Entries: "Entry",
@@ -11934,31 +12483,47 @@ export const CreateManagedPrefixListRequest = /* @__PURE__ */ initializeSchema(
 export type CreateManagedPrefixListRequest =
   typeof CreateManagedPrefixListRequest.Type;
 
+export const CreateMetricCategoryRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Metrics: Schema_Array(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+    }).pipe(
+      encodeKeys({
+        Metrics: "Metric",
+        TagSpecifications: "TagSpecification",
+      }),
+    ),
+);
+
+export type CreateMetricCategoryRequest =
+  typeof CreateMetricCategoryRequest.Type;
+
 export const CreateNatGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AvailabilityMode: Schema.optionalKey(AvailabilityMode1),
-    AllocationId: Schema.optionalKey(Schema.String),
-    ClientToken: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    SubnetId: Schema.optionalKey(Schema.String),
-    VpcId: Schema.optionalKey(Schema.String),
-    AvailabilityZoneAddresses: Schema.optionalKey(
-      Schema.Array(AvailabilityZoneAddress),
+  Struct({
+    AvailabilityMode: optionalKey(AvailabilityMode1),
+    AllocationId: optionalKey(Schema_String),
+    ClientToken: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    SubnetId: optionalKey(Schema_String),
+    VpcId: optionalKey(Schema_String),
+    AvailabilityZoneAddresses: optionalKey(
+      Schema_Array(AvailabilityZoneAddress),
     ),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    ConnectivityType: Schema.optionalKey(ConnectivityType1),
-    PrivateIpAddress: Schema.optionalKey(Schema.String),
-    SecondaryAllocationIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    SecondaryPrivateIpAddresses: Schema.optionalKey(
-      Schema.Array(Schema.String),
-    ),
-    SecondaryPrivateIpAddressCount: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    ConnectivityType: optionalKey(ConnectivityType1),
+    PrivateIpAddress: optionalKey(Schema_String),
+    SecondaryAllocationIds: optionalKey(Schema_Array(Schema_String)),
+    SecondaryPrivateIpAddresses: optionalKey(Schema_Array(Schema_String)),
+    SecondaryPrivateIpAddressCount: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(31).annotate({
+        isLessThanOrEqualTo(31).annotate({
           expected: "a value less than or equal to 31",
         }),
       ),
@@ -11976,11 +12541,11 @@ export const CreateNatGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateNatGatewayRequest = typeof CreateNatGatewayRequest.Type;
 
 export const CreateNetworkAclRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    ClientToken: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    VpcId: Schema.String,
+  Struct({
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    ClientToken: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    VpcId: Schema_String,
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -11992,42 +12557,32 @@ export type CreateNetworkAclRequest = typeof CreateNetworkAclRequest.Type;
 
 export const CreateNetworkInterfaceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Ipv4Prefixes: Schema.optionalKey(
-        Schema.Array(Ipv4PrefixSpecificationRequest1),
-      ),
-      Ipv4PrefixCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      Ipv6Prefixes: Schema.optionalKey(
-        Schema.Array(Ipv6PrefixSpecificationRequest1),
-      ),
-      Ipv6PrefixCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      InterfaceType: Schema.optionalKey(NetworkInterfaceCreationType),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ClientToken: Schema.optionalKey(Schema.String),
-      EnablePrimaryIpv6: Schema.optionalKey(Schema.Boolean),
-      ConnectionTrackingSpecification: Schema.optionalKey(
+    Struct({
+      Ipv4Prefixes: optionalKey(Schema_Array(Ipv4PrefixSpecificationRequest1)),
+      Ipv4PrefixCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Ipv6Prefixes: optionalKey(Schema_Array(Ipv6PrefixSpecificationRequest1)),
+      Ipv6PrefixCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      InterfaceType: optionalKey(NetworkInterfaceCreationType),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
+      EnablePrimaryIpv6: optionalKey(Schema_Boolean),
+      ConnectionTrackingSpecification: optionalKey(
         ConnectionTrackingSpecificationRequest1,
       ),
-      Operator: Schema.optionalKey(OperatorRequest),
-      SubnetId: Schema.String,
-      Description: Schema.optionalKey(Schema.String),
-      PrivateIpAddress: Schema.optionalKey(Schema.String),
-      Groups: Schema.optionalKey(Schema.Array(Schema.String)),
-      PrivateIpAddresses: Schema.optionalKey(
-        Schema.Array(PrivateIpAddressSpecification1),
+      Operator: optionalKey(OperatorRequest),
+      SubnetId: Schema_String,
+      Description: optionalKey(Schema_String),
+      PrivateIpAddress: optionalKey(Schema_String),
+      Groups: optionalKey(Schema_Array(Schema_String)),
+      PrivateIpAddresses: optionalKey(
+        Schema_Array(PrivateIpAddressSpecification1),
       ),
-      SecondaryPrivateIpAddressCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      SecondaryPrivateIpAddressCount: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      Ipv6Addresses: Schema.optionalKey(Schema.Array(InstanceIpv6Address1)),
-      Ipv6AddressCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      Ipv6Addresses: optionalKey(Schema_Array(InstanceIpv6Address1)),
+      Ipv6AddressCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         Ipv4Prefixes: "Ipv4Prefix",
@@ -12043,18 +12598,16 @@ export type CreateNetworkInterfaceRequest =
 
 export const CreatePlacementGroupRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      PartitionCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      SpreadLevel: Schema.optionalKey(SpreadLevel1),
-      LinkedGroupId: Schema.optionalKey(Schema.String),
-      Operator: Schema.optionalKey(OperatorRequest),
-      ParentGroupId: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      GroupName: Schema.optionalKey(Schema.String),
-      Strategy: Schema.optionalKey(PlacementStrategy1),
+    Struct({
+      PartitionCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      SpreadLevel: optionalKey(SpreadLevel1),
+      LinkedGroupId: optionalKey(Schema_String),
+      Operator: optionalKey(OperatorRequest),
+      ParentGroupId: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      GroupName: optionalKey(Schema_String),
+      Strategy: optionalKey(PlacementStrategy1),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12067,10 +12620,10 @@ export type CreatePlacementGroupRequest =
 
 export const CreatePublicIpv4PoolRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      NetworkBorderGroup: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      NetworkBorderGroup: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12083,18 +12636,18 @@ export type CreatePublicIpv4PoolRequest =
 
 export const CreateReplaceRootVolumeTaskRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceId: Schema.String,
-      SnapshotId: Schema.optionalKey(Schema.String),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ImageId: Schema.optionalKey(Schema.String),
-      DeleteReplacedRootVolume: Schema.optionalKey(Schema.Boolean),
-      VolumeInitializationRate: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+    Struct({
+      InstanceId: Schema_String,
+      SnapshotId: optionalKey(Schema_String),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ImageId: optionalKey(Schema_String),
+      DeleteReplacedRootVolume: optionalKey(Schema_Boolean),
+      VolumeInitializationRate: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      VolumeId: Schema.optionalKey(Schema.String),
+      VolumeId: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12107,17 +12660,14 @@ export type CreateReplaceRootVolumeTaskRequest =
 
 export const CreateRestoreImageTaskRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Bucket: Schema.String,
-      ObjectKey: Schema.String,
-      Name: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinCodePoints(3),
-          Schema.isMaxCodePoints(128),
-        ),
+    Struct({
+      Bucket: Schema_String,
+      ObjectKey: Schema_String,
+      Name: optionalKey(
+        Schema_String.check(isMinCodePoints(3), isMaxCodePoints(128)),
       ),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12129,16 +12679,14 @@ export type CreateRestoreImageTaskRequest =
   typeof CreateRestoreImageTaskRequest.Type;
 
 export const CreateRouteServerRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AmazonSideAsn: Schema.Number.check(Schema.isFinite()),
-    ClientToken: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    PersistRoutes: Schema.optionalKey(RouteServerPersistRoutesAction),
-    PersistRoutesDuration: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
-    SnsNotificationsEnabled: Schema.optionalKey(Schema.Boolean),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+  Struct({
+    AmazonSideAsn: Schema_Number.check(Schema_isFinite()),
+    ClientToken: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    PersistRoutes: optionalKey(RouteServerPersistRoutesAction),
+    PersistRoutesDuration: optionalKey(Schema_Number.check(Schema_isFinite())),
+    SnsNotificationsEnabled: optionalKey(Schema_Boolean),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -12150,12 +12698,12 @@ export type CreateRouteServerRequest = typeof CreateRouteServerRequest.Type;
 
 export const CreateRouteServerEndpointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RouteServerId: Schema.String,
-      SubnetId: Schema.String,
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+    Struct({
+      RouteServerId: Schema_String,
+      SubnetId: Schema_String,
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12172,12 +12720,16 @@ export type CreateRouteTableRequest = typeof CreateRouteTableRequest.Type;
 
 export const CreateSecondaryNetworkRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Ipv4CidrBlock: Schema.String,
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      Ipv4CidrBlock: optionalKey(Schema_String),
       NetworkType: SecondaryNetworkType1,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+      VlanMode: optionalKey(SecondaryNetworkVlanMode1),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      AvailabilityZone: optionalKey(Schema_String),
+      AvailabilityZoneId: optionalKey(Schema_String),
+      DefaultNativeVlan: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12188,16 +12740,53 @@ export const CreateSecondaryNetworkRequest = /* @__PURE__ */ initializeSchema(
 export type CreateSecondaryNetworkRequest =
   typeof CreateSecondaryNetworkRequest.Type;
 
+export const CreateSecondaryNetworkAclRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      AddressType: optionalKey(SecondaryNetworkAclAddressType1),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      SecondaryNetworkId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    }).pipe(
+      encodeKeys({
+        TagSpecifications: "TagSpecification",
+      }),
+    ),
+  );
+
+export type CreateSecondaryNetworkAclRequest =
+  typeof CreateSecondaryNetworkAclRequest.Type;
+
+export const CreateSecondaryNetworkAclAssociationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      SecondaryNetworkAclId: Schema_String,
+      SecondarySubnetId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    }).pipe(
+      encodeKeys({
+        TagSpecifications: "TagSpecification",
+      }),
+    ),
+  );
+
+export type CreateSecondaryNetworkAclAssociationRequest =
+  typeof CreateSecondaryNetworkAclAssociationRequest.Type;
+
 export const CreateSecondarySubnetRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ClientToken: Schema.optionalKey(Schema.String),
-      AvailabilityZone: Schema.optionalKey(Schema.String),
-      AvailabilityZoneId: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Ipv4CidrBlock: Schema.String,
-      SecondaryNetworkId: Schema.String,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      AvailabilityZone: optionalKey(Schema_String),
+      AvailabilityZoneId: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      Ipv4CidrBlock: optionalKey(Schema_String),
+      SecondaryNetworkId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      Ipv6CidrBlock: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12209,12 +12798,13 @@ export type CreateSecondarySubnetRequest =
   typeof CreateSecondarySubnetRequest.Type;
 
 export const CreateSecurityGroupRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Description: Schema.String,
-    GroupName: Schema.String,
-    VpcId: Schema.optionalKey(Schema.String),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    Description: Schema_String,
+    GroupName: Schema_String,
+    VpcId: optionalKey(Schema_String),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    MaxRules: optionalKey(Schema_Number.check(Schema_isFinite())),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       Description: "GroupDescription",
@@ -12226,13 +12816,13 @@ export const CreateSecurityGroupRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateSecurityGroupRequest = typeof CreateSecurityGroupRequest.Type;
 
 export const CreateSnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Description: Schema.optionalKey(Schema.String),
-    OutpostArn: Schema.optionalKey(Schema.String),
-    VolumeId: Schema.String,
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    Location: Schema.optionalKey(SnapshotLocationEnum),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    Description: optionalKey(Schema_String),
+    OutpostArn: optionalKey(Schema_String),
+    VolumeId: Schema_String,
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    Location: optionalKey(SnapshotLocationEnum),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -12243,14 +12833,14 @@ export const CreateSnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateSnapshotRequest = typeof CreateSnapshotRequest.Type;
 
 export const CreateSnapshotsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Description: Schema.optionalKey(Schema.String),
+  Struct({
+    Description: optionalKey(Schema_String),
     InstanceSpecification: InstanceSpecification,
-    OutpostArn: Schema.optionalKey(Schema.String),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    CopyTagsFromSource: Schema.optionalKey(CopyTagsFromSource),
-    Location: Schema.optionalKey(SnapshotLocationEnum),
+    OutpostArn: optionalKey(Schema_String),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    DryRun: optionalKey(Schema_Boolean),
+    CopyTagsFromSource: optionalKey(CopyTagsFromSource),
+    Location: optionalKey(SnapshotLocationEnum),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -12261,24 +12851,20 @@ export const CreateSnapshotsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateSnapshotsRequest = typeof CreateSnapshotsRequest.Type;
 
 export const CreateSubnetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    AvailabilityZone: Schema.optionalKey(Schema.String),
-    AvailabilityZoneId: Schema.optionalKey(Schema.String),
-    CidrBlock: Schema.optionalKey(Schema.String),
-    Ipv6CidrBlock: Schema.optionalKey(Schema.String),
-    OutpostArn: Schema.optionalKey(Schema.String),
-    VpcId: Schema.String,
-    Ipv6Native: Schema.optionalKey(Schema.Boolean),
-    Ipv4IpamPoolId: Schema.optionalKey(Schema.String),
-    Ipv4NetmaskLength: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
-    Ipv6IpamPoolId: Schema.optionalKey(Schema.String),
-    Ipv6NetmaskLength: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    AvailabilityZone: optionalKey(Schema_String),
+    AvailabilityZoneId: optionalKey(Schema_String),
+    CidrBlock: optionalKey(Schema_String),
+    Ipv6CidrBlock: optionalKey(Schema_String),
+    OutpostArn: optionalKey(Schema_String),
+    VpcId: Schema_String,
+    Ipv6Native: optionalKey(Schema_Boolean),
+    Ipv4IpamPoolId: optionalKey(Schema_String),
+    Ipv4NetmaskLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Ipv6IpamPoolId: optionalKey(Schema_String),
+    Ipv6NetmaskLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -12290,13 +12876,13 @@ export type CreateSubnetRequest = typeof CreateSubnetRequest.Type;
 
 export const CreateSubnetCidrReservationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SubnetId: Schema.String,
-      Cidr: Schema.String,
+    Struct({
+      SubnetId: Schema_String,
+      Cidr: Schema_String,
       ReservationType: SubnetCidrReservationType1,
-      Description: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+      Description: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12309,11 +12895,11 @@ export type CreateSubnetCidrReservationRequest =
 
 export const CreateTrafficMirrorFilterRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Description: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      Description: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12326,20 +12912,20 @@ export type CreateTrafficMirrorFilterRequest =
 
 export const CreateTrafficMirrorFilterRuleRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TrafficMirrorFilterId: Schema.String,
+    Struct({
+      TrafficMirrorFilterId: Schema_String,
       TrafficDirection: TrafficDirection1,
-      RuleNumber: Schema.Number.check(Schema.isFinite()),
+      RuleNumber: Schema_Number.check(Schema_isFinite()),
       RuleAction: TrafficMirrorRuleAction1,
-      DestinationPortRange: Schema.optionalKey(TrafficMirrorPortRangeRequest),
-      SourcePortRange: Schema.optionalKey(TrafficMirrorPortRangeRequest),
-      Protocol: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      DestinationCidrBlock: Schema.String,
-      SourceCidrBlock: Schema.String,
-      Description: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+      DestinationPortRange: optionalKey(TrafficMirrorPortRangeRequest),
+      SourcePortRange: optionalKey(TrafficMirrorPortRangeRequest),
+      Protocol: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DestinationCidrBlock: Schema_String,
+      SourceCidrBlock: Schema_String,
+      Description: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12352,19 +12938,17 @@ export type CreateTrafficMirrorFilterRuleRequest =
 
 export const CreateTrafficMirrorSessionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInterfaceId: Schema.String,
-      TrafficMirrorTargetId: Schema.String,
-      TrafficMirrorFilterId: Schema.String,
-      PacketLength: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      SessionNumber: Schema.Number.check(Schema.isFinite()),
-      VirtualNetworkId: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      Description: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
+    Struct({
+      NetworkInterfaceId: Schema_String,
+      TrafficMirrorTargetId: Schema_String,
+      TrafficMirrorFilterId: Schema_String,
+      PacketLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+      SessionNumber: Schema_Number.check(Schema_isFinite()),
+      VirtualNetworkId: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Description: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12377,14 +12961,14 @@ export type CreateTrafficMirrorSessionRequest =
 
 export const CreateTrafficMirrorTargetRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInterfaceId: Schema.optionalKey(Schema.String),
-      NetworkLoadBalancerArn: Schema.optionalKey(Schema.String),
-      Description: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
-      GatewayLoadBalancerEndpointId: Schema.optionalKey(Schema.String),
+    Struct({
+      NetworkInterfaceId: optionalKey(Schema_String),
+      NetworkLoadBalancerArn: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
+      GatewayLoadBalancerEndpointId: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12397,14 +12981,14 @@ export type CreateTrafficMirrorTargetRequest =
 
 export const CreateTransitGatewayConnectPeerRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayAttachmentId: Schema.String,
-      TransitGatewayAddress: Schema.optionalKey(Schema.String),
-      PeerAddress: Schema.String,
-      BgpOptions: Schema.optionalKey(TransitGatewayConnectRequestBgpOptions),
-      InsideCidrBlocks: Schema.Array(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayAttachmentId: Schema_String,
+      TransitGatewayAddress: optionalKey(Schema_String),
+      PeerAddress: Schema_String,
+      BgpOptions: optionalKey(TransitGatewayConnectRequestBgpOptions),
+      InsideCidrBlocks: Schema_Array(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12417,11 +13001,11 @@ export type CreateTransitGatewayConnectPeerRequest =
 
 export const CreateTransitGatewayMeteringPolicyRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayId: Schema.String,
-      MiddleboxAttachmentIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayId: Schema_String,
+      MiddleboxAttachmentIds: optionalKey(Schema_Array(Schema_String)),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         MiddleboxAttachmentIds: "MiddleboxAttachmentId",
@@ -12432,12 +13016,33 @@ export const CreateTransitGatewayMeteringPolicyRequest =
 export type CreateTransitGatewayMeteringPolicyRequest =
   typeof CreateTransitGatewayMeteringPolicyRequest.Type;
 
+export const CreateTransitGatewayNetworkFunctionAttachmentRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      TransitGatewayId: Schema_String,
+      ServiceName: Schema_String,
+      AvailabilityZones: optionalKey(Schema_Array(Schema_String)),
+      AvailabilityZoneIds: optionalKey(Schema_Array(Schema_String)),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
+    }).pipe(
+      encodeKeys({
+        AvailabilityZones: "AvailabilityZone",
+        AvailabilityZoneIds: "AvailabilityZoneId",
+        TagSpecifications: "TagSpecification",
+      }),
+    ),
+  );
+
+export type CreateTransitGatewayNetworkFunctionAttachmentRequest =
+  typeof CreateTransitGatewayNetworkFunctionAttachmentRequest.Type;
+
 export const CreateTransitGatewayPolicyTableRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayId: Schema.String,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -12452,11 +13057,11 @@ export type CreateTransitGatewayRouteTableRequest =
 
 export const CreateTransitGatewayRouteTableAnnouncementRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayRouteTableId: Schema.String,
-      PeeringAttachmentId: Schema.String,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayRouteTableId: Schema_String,
+      PeeringAttachmentId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12469,16 +13074,14 @@ export type CreateTransitGatewayRouteTableAnnouncementRequest =
 
 export const CreateVerifiedAccessGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessInstanceId: Schema.String,
-      Description: Schema.optionalKey(Schema.String),
-      PolicyDocument: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SseSpecification: Schema.optionalKey(
-        VerifiedAccessSseSpecificationRequest,
-      ),
+    Struct({
+      VerifiedAccessInstanceId: Schema_String,
+      Description: optionalKey(Schema_String),
+      PolicyDocument: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      SseSpecification: optionalKey(VerifiedAccessSseSpecificationRequest),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12491,13 +13094,13 @@ export type CreateVerifiedAccessGroupRequest =
 
 export const CreateVerifiedAccessInstanceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Description: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      FIPSEnabled: Schema.optionalKey(Schema.Boolean),
-      CidrEndpointsCustomSubDomain: Schema.optionalKey(Schema.String),
+    Struct({
+      Description: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      FIPSEnabled: optionalKey(Schema_Boolean),
+      CidrEndpointsCustomSubDomain: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12510,25 +13113,21 @@ export type CreateVerifiedAccessInstanceRequest =
 
 export const CreateVerifiedAccessTrustProviderRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       TrustProviderType: TrustProviderType1,
-      UserTrustProviderType: Schema.optionalKey(UserTrustProviderType1),
-      DeviceTrustProviderType: Schema.optionalKey(DeviceTrustProviderType1),
-      OidcOptions: Schema.optionalKey(
-        CreateVerifiedAccessTrustProviderOidcOptions,
-      ),
-      DeviceOptions: Schema.optionalKey(
+      UserTrustProviderType: optionalKey(UserTrustProviderType1),
+      DeviceTrustProviderType: optionalKey(DeviceTrustProviderType1),
+      OidcOptions: optionalKey(CreateVerifiedAccessTrustProviderOidcOptions),
+      DeviceOptions: optionalKey(
         CreateVerifiedAccessTrustProviderDeviceOptions,
       ),
-      PolicyReferenceName: Schema.String,
-      Description: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SseSpecification: Schema.optionalKey(
-        VerifiedAccessSseSpecificationRequest,
-      ),
-      NativeApplicationOidcOptions: Schema.optionalKey(
+      PolicyReferenceName: Schema_String,
+      Description: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      SseSpecification: optionalKey(VerifiedAccessSseSpecificationRequest),
+      NativeApplicationOidcOptions: optionalKey(
         CreateVerifiedAccessNativeApplicationOidcOptions,
       ),
     }).pipe(
@@ -12541,54 +13140,56 @@ export const CreateVerifiedAccessTrustProviderRequest =
 export type CreateVerifiedAccessTrustProviderRequest =
   typeof CreateVerifiedAccessTrustProviderRequest.Type;
 
-export const CreateVolumeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AvailabilityZone: Schema.optionalKey(Schema.String),
-    AvailabilityZoneId: Schema.optionalKey(Schema.String),
-    Encrypted: Schema.optionalKey(Schema.Boolean),
-    Iops: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    KmsKeyId: Schema.optionalKey(Schema.String),
-    OutpostArn: Schema.optionalKey(Schema.String),
-    Size: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    SnapshotId: Schema.optionalKey(Schema.String),
-    VolumeType: Schema.optionalKey(VolumeType1),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    MultiAttachEnabled: Schema.optionalKey(Schema.Boolean),
-    Throughput: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    ClientToken: Schema.optionalKey(Schema.String),
-    VolumeInitializationRate: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
+export const CreateVirtualEdgeNetworkGatewayRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      SecondaryNetworkId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    }).pipe(
+      encodeKeys({
+        TagSpecifications: "TagSpecification",
+      }),
     ),
-    Operator: Schema.optionalKey(OperatorRequest),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-  }).pipe(
-    encodeKeys({
-      TagSpecifications: "TagSpecification",
-    }),
-  ),
-);
+  );
 
-export type CreateVolumeRequest = typeof CreateVolumeRequest.Type;
+export type CreateVirtualEdgeNetworkGatewayRequest =
+  typeof CreateVirtualEdgeNetworkGatewayRequest.Type;
+
+export const CreateVirtualEdgeNetworkGatewayRouteTableRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      VirtualEdgeNetworkGatewayId: Schema_String,
+      AddressType: optionalKey(VirtualEdgeNetworkGatewayRouteTableAddressType1),
+      DryRun: optionalKey(Schema_Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    }).pipe(
+      encodeKeys({
+        TagSpecifications: "TagSpecification",
+      }),
+    ),
+  );
+
+export type CreateVirtualEdgeNetworkGatewayRouteTableRequest =
+  typeof CreateVirtualEdgeNetworkGatewayRouteTableRequest.Type;
 
 export const CreateVpcRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CidrBlock: Schema.optionalKey(Schema.String),
-    Ipv6Pool: Schema.optionalKey(Schema.String),
-    Ipv6CidrBlock: Schema.optionalKey(Schema.String),
-    Ipv4IpamPoolId: Schema.optionalKey(Schema.String),
-    Ipv4NetmaskLength: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
-    Ipv6IpamPoolId: Schema.optionalKey(Schema.String),
-    Ipv6NetmaskLength: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
-    Ipv6CidrBlockNetworkBorderGroup: Schema.optionalKey(Schema.String),
-    VpcEncryptionControl: Schema.optionalKey(VpcEncryptionControlConfiguration),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    InstanceTenancy: Schema.optionalKey(Tenancy1),
-    AmazonProvidedIpv6CidrBlock: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    CidrBlock: optionalKey(Schema_String),
+    Ipv6Pool: optionalKey(Schema_String),
+    Ipv6CidrBlock: optionalKey(Schema_String),
+    Ipv4IpamPoolId: optionalKey(Schema_String),
+    Ipv4NetmaskLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Ipv6IpamPoolId: optionalKey(Schema_String),
+    Ipv6NetmaskLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Ipv6CidrBlockNetworkBorderGroup: optionalKey(Schema_String),
+    VpcEncryptionControl: optionalKey(VpcEncryptionControlConfiguration),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    DryRun: optionalKey(Schema_Boolean),
+    InstanceTenancy: optionalKey(Tenancy1),
+    AmazonProvidedIpv6CidrBlock: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -12600,12 +13201,12 @@ export type CreateVpcRequest = typeof CreateVpcRequest.Type;
 
 export const CreateVpcBlockPublicAccessExclusionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SubnetId: Schema.optionalKey(Schema.String),
-      VpcId: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      SubnetId: optionalKey(Schema_String),
+      VpcId: optionalKey(Schema_String),
       InternetGatewayExclusionMode: InternetGatewayExclusionMode1,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12618,10 +13219,10 @@ export type CreateVpcBlockPublicAccessExclusionRequest =
 
 export const CreateVpcEncryptionControlRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      VpcId: Schema.String,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      VpcId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12634,16 +13235,16 @@ export type CreateVpcEncryptionControlRequest =
 
 export const CreateVpcEndpointServiceConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      AcceptanceRequired: Schema.optionalKey(Schema.Boolean),
-      PrivateDnsName: Schema.optionalKey(Schema.String),
-      NetworkLoadBalancerArns: Schema.optionalKey(Schema.Array(Schema.String)),
-      GatewayLoadBalancerArns: Schema.optionalKey(Schema.Array(Schema.String)),
-      SupportedIpAddressTypes: Schema.optionalKey(Schema.Array(Schema.String)),
-      SupportedRegions: Schema.optionalKey(Schema.Array(Schema.String)),
-      ClientToken: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      AcceptanceRequired: optionalKey(Schema_Boolean),
+      PrivateDnsName: optionalKey(Schema_String),
+      NetworkLoadBalancerArns: optionalKey(Schema_Array(Schema_String)),
+      GatewayLoadBalancerArns: optionalKey(Schema_Array(Schema_String)),
+      SupportedIpAddressTypes: optionalKey(Schema_Array(Schema_String)),
+      SupportedRegions: optionalKey(Schema_Array(Schema_String)),
+      ClientToken: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         NetworkLoadBalancerArns: "NetworkLoadBalancerArn",
@@ -12658,32 +13259,13 @@ export const CreateVpcEndpointServiceConfigurationRequest =
 export type CreateVpcEndpointServiceConfigurationRequest =
   typeof CreateVpcEndpointServiceConfigurationRequest.Type;
 
-export const CreateVpcPeeringConnectionRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      PeerRegion: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      VpcId: Schema.String,
-      PeerVpcId: Schema.optionalKey(Schema.String),
-      PeerOwnerId: Schema.optionalKey(Schema.String),
-    }).pipe(
-      encodeKeys({
-        TagSpecifications: "TagSpecification",
-      }),
-    ),
-  );
-
-export type CreateVpcPeeringConnectionRequest =
-  typeof CreateVpcPeeringConnectionRequest.Type;
-
 export const CreateVpnConcentratorRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       Type: VpnConcentratorType,
-      TransitGatewayId: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      TransitGatewayId: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12695,12 +13277,12 @@ export type CreateVpnConcentratorRequest =
   typeof CreateVpnConcentratorRequest.Type;
 
 export const CreateVpnGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AvailabilityZone: Schema.optionalKey(Schema.String),
+  Struct({
+    AvailabilityZone: optionalKey(Schema_String),
     Type: GatewayType1,
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    AmazonSideAsn: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    AmazonSideAsn: optionalKey(Schema_Number.check(Schema_isFinite())),
+    DryRun: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -12711,15 +13293,15 @@ export const CreateVpnGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateVpnGatewayRequest = typeof CreateVpnGatewayRequest.Type;
 
 export const ExportImageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClientToken: Schema.optionalKey(Schema.String),
-    Description: Schema.optionalKey(Schema.String),
+  Struct({
+    ClientToken: optionalKey(Schema_String),
+    Description: optionalKey(Schema_String),
     DiskImageFormat: DiskImageFormat1,
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    ImageId: Schema.String,
+    DryRun: optionalKey(Schema_Boolean),
+    ImageId: Schema_String,
     S3ExportLocation: ExportTaskS3LocationRequest,
-    RoleName: Schema.optionalKey(Schema.String),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+    RoleName: optionalKey(Schema_String),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -12730,11 +13312,11 @@ export const ExportImageRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ExportImageRequest = typeof ExportImageRequest.Type;
 
 export const ImportKeyPairRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    KeyName: Schema.String,
-    PublicKeyMaterial: Schema.String,
+  Struct({
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    DryRun: optionalKey(Schema_Boolean),
+    KeyName: Schema_String,
+    PublicKeyMaterial: Schema_String,
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -12745,15 +13327,15 @@ export const ImportKeyPairRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ImportKeyPairRequest = typeof ImportKeyPairRequest.Type;
 
 export const ProvisionByoipCidrRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Cidr: Schema.String,
-    CidrAuthorizationContext: Schema.optionalKey(CidrAuthorizationContext),
-    PubliclyAdvertisable: Schema.optionalKey(Schema.Boolean),
-    Description: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    PoolTagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    MultiRegion: Schema.optionalKey(Schema.Boolean),
-    NetworkBorderGroup: Schema.optionalKey(Schema.String),
+  Struct({
+    Cidr: Schema_String,
+    CidrAuthorizationContext: optionalKey(CidrAuthorizationContext),
+    PubliclyAdvertisable: optionalKey(Schema_Boolean),
+    Description: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    PoolTagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    MultiRegion: optionalKey(Schema_Boolean),
+    NetworkBorderGroup: optionalKey(Schema_String),
   }).pipe(
     encodeKeys({
       PoolTagSpecifications: "PoolTagSpecification",
@@ -12765,10 +13347,10 @@ export type ProvisionByoipCidrRequest = typeof ProvisionByoipCidrRequest.Type;
 
 export const PurchaseCapacityBlockRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      CapacityBlockOfferingId: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      CapacityBlockOfferingId: Schema_String,
       InstancePlatform: CapacityReservationInstancePlatform1,
     }).pipe(
       encodeKeys({
@@ -12782,13 +13364,13 @@ export type PurchaseCapacityBlockRequest =
 
 export const PurchaseHostReservationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ClientToken: Schema.optionalKey(Schema.String),
-      CurrencyCode: Schema.optionalKey(CurrencyCodeValues1),
-      HostIdSet: Schema.Array(Schema.String),
-      LimitPrice: Schema.optionalKey(Schema.String),
-      OfferingId: Schema.String,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      CurrencyCode: optionalKey(CurrencyCodeValues1),
+      HostIdSet: Schema_Array(Schema_String),
+      LimitPrice: optionalKey(Schema_String),
+      OfferingId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12801,12 +13383,12 @@ export type PurchaseHostReservationRequest =
 
 export const StartDeclarativePoliciesReportRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      S3Bucket: Schema.String,
-      S3Prefix: Schema.optionalKey(Schema.String),
-      TargetId: Schema.String,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      S3Bucket: Schema_String,
+      S3Prefix: optionalKey(Schema_String),
+      TargetId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12819,11 +13401,11 @@ export type StartDeclarativePoliciesReportRequest =
 
 export const StartNetworkInsightsAccessScopeAnalysisRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInsightsAccessScopeId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ClientToken: Schema.String,
+    Struct({
+      NetworkInsightsAccessScopeId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: Schema_String,
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12836,28 +13418,22 @@ export type StartNetworkInsightsAccessScopeAnalysisRequest =
 
 export const StartNetworkInsightsAnalysisRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInsightsPathId: Schema.String,
-      AdditionalAccounts: Schema.optionalKey(Schema.Array(Schema.String)),
-      FilterInArns: Schema.optionalKey(
-        Schema.Array(
-          Schema.String.check(
-            Schema.isMinLength(1),
-            Schema.isMaxCodePoints(1283),
-          ),
+    Struct({
+      NetworkInsightsPathId: Schema_String,
+      AdditionalAccounts: optionalKey(Schema_Array(Schema_String)),
+      FilterInArns: optionalKey(
+        Schema_Array(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1283)),
         ),
       ),
-      FilterOutArns: Schema.optionalKey(
-        Schema.Array(
-          Schema.String.check(
-            Schema.isMinLength(1),
-            Schema.isMaxCodePoints(1283),
-          ),
+      FilterOutArns: optionalKey(
+        Schema_Array(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1283)),
         ),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ClientToken: Schema.String,
+      DryRun: optionalKey(Schema_Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: Schema_String,
     }).pipe(
       encodeKeys({
         AdditionalAccounts: "AdditionalAccount",
@@ -12872,20 +13448,20 @@ export type StartNetworkInsightsAnalysisRequest =
   typeof StartNetworkInsightsAnalysisRequest.Type;
 
 export const AllocateHostsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    InstanceFamily: Schema.optionalKey(Schema.String),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    HostRecovery: Schema.optionalKey(HostRecovery1),
-    OutpostArn: Schema.optionalKey(Schema.String),
-    HostMaintenance: Schema.optionalKey(HostMaintenance1),
-    AssetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    AvailabilityZoneId: Schema.optionalKey(Schema.String),
-    CpuOptions: Schema.optionalKey(HostCpuOptionsRequest),
-    AutoPlacement: Schema.optionalKey(AutoPlacement1),
-    ClientToken: Schema.optionalKey(Schema.String),
-    InstanceType: Schema.optionalKey(Schema.String),
-    Quantity: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    AvailabilityZone: Schema.optionalKey(Schema.String),
+  Struct({
+    InstanceFamily: optionalKey(Schema_String),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    HostRecovery: optionalKey(HostRecovery1),
+    OutpostArn: optionalKey(Schema_String),
+    HostMaintenance: optionalKey(HostMaintenance1),
+    AssetIds: optionalKey(Schema_Array(Schema_String)),
+    AvailabilityZoneId: optionalKey(Schema_String),
+    CpuOptions: optionalKey(HostCpuOptionsRequest),
+    AutoPlacement: optionalKey(AutoPlacement1),
+    ClientToken: optionalKey(Schema_String),
+    InstanceType: optionalKey(Schema_String),
+    Quantity: optionalKey(Schema_Number.check(Schema_isFinite())),
+    AvailabilityZone: optionalKey(Schema_String),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -12896,18 +13472,36 @@ export const AllocateHostsRequest = /* @__PURE__ */ initializeSchema(() =>
 
 export type AllocateHostsRequest = typeof AllocateHostsRequest.Type;
 
+export const AssociateNetworkingFlexCostAllocationPolicyRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      FcaPolicyId: Schema_String.check(
+        isMinCodePoints(22),
+        isMaxCodePoints(22),
+        schemaPattern,
+      ),
+      NetworkResourceIds: optionalKey(
+        Schema_Array(Schema_String).check(isMinLength(1), isMaxLength(20)),
+      ),
+      NetworkResourceScope: optionalKey(FlexCostAllocationNetworkResourceScope),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type AssociateNetworkingFlexCostAllocationPolicyRequest =
+  typeof AssociateNetworkingFlexCostAllocationPolicyRequest.Type;
+
 export const AttachNetworkInterfaceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      NetworkCardIndex: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      EnaSrdSpecification: Schema.optionalKey(EnaSrdSpecification),
-      EnaQueueCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NetworkInterfaceId: Schema.String,
-      InstanceId: Schema.String,
-      DeviceIndex: Schema.Number.check(Schema.isFinite()),
+    Struct({
+      NetworkCardIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+      EnaSrdSpecification: optionalKey(EnaSrdSpecification),
+      EnaQueueCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DryRun: optionalKey(Schema_Boolean),
+      NetworkInterfaceId: Schema_String,
+      InstanceId: Schema_String,
+      DeviceIndex: Schema_Number.check(Schema_isFinite()),
     }),
 );
 
@@ -12916,20 +13510,20 @@ export type AttachNetworkInterfaceRequest =
 
 export const ModifyNetworkInterfaceAttributeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      EnaSrdSpecification: Schema.optionalKey(EnaSrdSpecification),
-      EnablePrimaryIpv6: Schema.optionalKey(Schema.Boolean),
-      ConnectionTrackingSpecification: Schema.optionalKey(
+    Struct({
+      EnaSrdSpecification: optionalKey(EnaSrdSpecification),
+      EnablePrimaryIpv6: optionalKey(Schema_Boolean),
+      ConnectionTrackingSpecification: optionalKey(
         ConnectionTrackingSpecificationRequest1,
       ),
-      AssociatePublicIpAddress: Schema.optionalKey(Schema.Boolean),
-      AssociatedSubnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      NetworkInterfaceId: Schema.String,
-      Description: Schema.optionalKey(AttributeValue1),
-      SourceDestCheck: Schema.optionalKey(AttributeBooleanValue1),
-      Groups: Schema.optionalKey(Schema.Array(Schema.String)),
-      Attachment: Schema.optionalKey(NetworkInterfaceAttachmentChanges),
+      AssociatePublicIpAddress: optionalKey(Schema_Boolean),
+      AssociatedSubnetIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+      NetworkInterfaceId: Schema_String,
+      Description: optionalKey(AttributeValue1),
+      SourceDestCheck: optionalKey(AttributeBooleanValue1),
+      Groups: optionalKey(Schema_Array(Schema_String)),
+      Attachment: optionalKey(NetworkInterfaceAttachmentChanges),
     }).pipe(
       encodeKeys({
         AssociatedSubnetIds: "AssociatedSubnetId",
@@ -12943,17 +13537,17 @@ export type ModifyNetworkInterfaceAttributeRequest =
 
 export const AuthorizeSecurityGroupEgressRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      GroupId: Schema.String,
-      SourceSecurityGroupName: Schema.optionalKey(Schema.String),
-      SourceSecurityGroupOwnerId: Schema.optionalKey(Schema.String),
-      IpProtocol: Schema.optionalKey(Schema.String),
-      FromPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      ToPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      CidrIp: Schema.optionalKey(Schema.String),
-      IpPermissions: Schema.optionalKey(Schema.Array(IpPermission1)),
+    Struct({
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
+      GroupId: Schema_String,
+      SourceSecurityGroupName: optionalKey(Schema_String),
+      SourceSecurityGroupOwnerId: optionalKey(Schema_String),
+      IpProtocol: optionalKey(Schema_String),
+      FromPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ToPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+      CidrIp: optionalKey(Schema_String),
+      IpPermissions: optionalKey(Schema_Array(IpPermission1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12966,18 +13560,18 @@ export type AuthorizeSecurityGroupEgressRequest =
 
 export const AuthorizeSecurityGroupIngressRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CidrIp: Schema.optionalKey(Schema.String),
-      FromPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      GroupId: Schema.optionalKey(Schema.String),
-      GroupName: Schema.optionalKey(Schema.String),
-      IpPermissions: Schema.optionalKey(Schema.Array(IpPermission1)),
-      IpProtocol: Schema.optionalKey(Schema.String),
-      SourceSecurityGroupName: Schema.optionalKey(Schema.String),
-      SourceSecurityGroupOwnerId: Schema.optionalKey(Schema.String),
-      ToPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      CidrIp: optionalKey(Schema_String),
+      FromPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+      GroupId: optionalKey(Schema_String),
+      GroupName: optionalKey(Schema_String),
+      IpPermissions: optionalKey(Schema_Array(IpPermission1)),
+      IpProtocol: optionalKey(Schema_String),
+      SourceSecurityGroupName: optionalKey(Schema_String),
+      SourceSecurityGroupOwnerId: optionalKey(Schema_String),
+      ToPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -12990,17 +13584,17 @@ export type AuthorizeSecurityGroupIngressRequest =
 
 export const RevokeSecurityGroupEgressRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SecurityGroupRuleIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      GroupId: Schema.String,
-      SourceSecurityGroupName: Schema.optionalKey(Schema.String),
-      SourceSecurityGroupOwnerId: Schema.optionalKey(Schema.String),
-      IpProtocol: Schema.optionalKey(Schema.String),
-      FromPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      ToPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      CidrIp: Schema.optionalKey(Schema.String),
-      IpPermissions: Schema.optionalKey(Schema.Array(IpPermission1)),
+    Struct({
+      SecurityGroupRuleIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
+      GroupId: Schema_String,
+      SourceSecurityGroupName: optionalKey(Schema_String),
+      SourceSecurityGroupOwnerId: optionalKey(Schema_String),
+      IpProtocol: optionalKey(Schema_String),
+      FromPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ToPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+      CidrIp: optionalKey(Schema_String),
+      IpPermissions: optionalKey(Schema_Array(IpPermission1)),
     }).pipe(
       encodeKeys({
         SecurityGroupRuleIds: "SecurityGroupRuleId",
@@ -13013,18 +13607,18 @@ export type RevokeSecurityGroupEgressRequest =
 
 export const RevokeSecurityGroupIngressRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CidrIp: Schema.optionalKey(Schema.String),
-      FromPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      GroupId: Schema.optionalKey(Schema.String),
-      GroupName: Schema.optionalKey(Schema.String),
-      IpPermissions: Schema.optionalKey(Schema.Array(IpPermission1)),
-      IpProtocol: Schema.optionalKey(Schema.String),
-      SourceSecurityGroupName: Schema.optionalKey(Schema.String),
-      SourceSecurityGroupOwnerId: Schema.optionalKey(Schema.String),
-      ToPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      SecurityGroupRuleIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      CidrIp: optionalKey(Schema_String),
+      FromPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+      GroupId: optionalKey(Schema_String),
+      GroupName: optionalKey(Schema_String),
+      IpPermissions: optionalKey(Schema_Array(IpPermission1)),
+      IpProtocol: optionalKey(Schema_String),
+      SourceSecurityGroupName: optionalKey(Schema_String),
+      SourceSecurityGroupOwnerId: optionalKey(Schema_String),
+      ToPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+      SecurityGroupRuleIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         SecurityGroupRuleIds: "SecurityGroupRuleId",
@@ -13037,13 +13631,13 @@ export type RevokeSecurityGroupIngressRequest =
 
 export const UpdateSecurityGroupRuleDescriptionsEgressRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      GroupId: Schema.optionalKey(Schema.String),
-      GroupName: Schema.optionalKey(Schema.String),
-      IpPermissions: Schema.optionalKey(Schema.Array(IpPermission1)),
-      SecurityGroupRuleDescriptions: Schema.optionalKey(
-        Schema.Array(SecurityGroupRuleDescription),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      GroupId: optionalKey(Schema_String),
+      GroupName: optionalKey(Schema_String),
+      IpPermissions: optionalKey(Schema_Array(IpPermission1)),
+      SecurityGroupRuleDescriptions: optionalKey(
+        Schema_Array(SecurityGroupRuleDescription),
       ),
     }).pipe(
       encodeKeys({
@@ -13062,10 +13656,10 @@ export type UpdateSecurityGroupRuleDescriptionsIngressRequest =
   typeof UpdateSecurityGroupRuleDescriptionsIngressRequest.Type;
 
 export const BundleInstanceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    InstanceId: Schema.String,
+  Struct({
+    InstanceId: Schema_String,
     Storage: Storage1,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -13073,48 +13667,42 @@ export type BundleInstanceRequest = typeof BundleInstanceRequest.Type;
 
 export const CreateApplicationStatusCheckRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      HealthCheckPaths: Schema.optionalKey(
-        Schema.Array(HealthCheckPathRequestObject),
-      ),
-      Aggregation: Schema.optionalKey(AggregationStatusEnum1),
+    Struct({
+      HealthCheckPaths: optionalKey(Schema_Array(HealthCheckPathRequestObject)),
+      Aggregation: optionalKey(AggregationStatusEnum1),
       Protocol: NetworkProtocolEnum1,
-      Port: Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+      Port: Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
-      Path: Schema.optionalKey(Schema.String),
-      DeviceIndex: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      IpVersion: Schema.optionalKey(IpVersionEnum1),
-      IpScope: Schema.optionalKey(IpScopeEnum1),
-      Interval: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      Timeout: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      FailureThreshold: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      SuccessThreshold: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      StatusCodeMatcher: Schema.optionalKey(Schema.String),
-      InitializationGracePeriodSeconds: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(-1).annotate({
+      Path: optionalKey(Schema_String),
+      DeviceIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+      IpVersion: optionalKey(IpVersionEnum1),
+      IpScope: optionalKey(IpScopeEnum1),
+      Interval: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Timeout: optionalKey(Schema_Number.check(Schema_isFinite())),
+      FailureThreshold: optionalKey(Schema_Number.check(Schema_isFinite())),
+      SuccessThreshold: optionalKey(Schema_Number.check(Schema_isFinite())),
+      StatusCodeMatcher: optionalKey(Schema_String),
+      InitializationGracePeriodSeconds: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(-1).annotate({
             expected: "a value greater than or equal to -1",
           }),
-          Schema.isLessThanOrEqualTo(600).annotate({
+          isLessThanOrEqualTo(600).annotate({
             expected: "a value less than or equal to 600",
           }),
         ),
       ),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         HealthCheckPaths: "HealthCheckPath",
@@ -13128,50 +13716,44 @@ export type CreateApplicationStatusCheckRequest =
 
 export const ModifyApplicationStatusCheckRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ApplicationStatusCheckId: Schema.String,
-      Aggregation: Schema.optionalKey(AggregationStatusEnum1),
-      HealthCheckPaths: Schema.optionalKey(
-        Schema.Array(HealthCheckPathRequestObject),
-      ),
-      Protocol: Schema.optionalKey(NetworkProtocolEnum1),
-      Port: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      ApplicationStatusCheckId: Schema_String,
+      Aggregation: optionalKey(AggregationStatusEnum1),
+      HealthCheckPaths: optionalKey(Schema_Array(HealthCheckPathRequestObject)),
+      Protocol: optionalKey(NetworkProtocolEnum1),
+      Port: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
-      Path: Schema.optionalKey(Schema.String),
-      DeviceIndex: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      IpVersion: Schema.optionalKey(IpVersionEnum1),
-      IpScope: Schema.optionalKey(IpScopeEnum1),
-      Interval: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      Timeout: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      FailureThreshold: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      SuccessThreshold: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      StatusCodeMatcher: Schema.optionalKey(Schema.String),
-      InitializationGracePeriodSeconds: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(-1).annotate({
+      Path: optionalKey(Schema_String),
+      DeviceIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+      IpVersion: optionalKey(IpVersionEnum1),
+      IpScope: optionalKey(IpScopeEnum1),
+      Interval: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Timeout: optionalKey(Schema_Number.check(Schema_isFinite())),
+      FailureThreshold: optionalKey(Schema_Number.check(Schema_isFinite())),
+      SuccessThreshold: optionalKey(Schema_Number.check(Schema_isFinite())),
+      StatusCodeMatcher: optionalKey(Schema_String),
+      InitializationGracePeriodSeconds: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(-1).annotate({
             expected: "a value greater than or equal to -1",
           }),
-          Schema.isLessThanOrEqualTo(600).annotate({
+          isLessThanOrEqualTo(600).annotate({
             expected: "a value less than or equal to 600",
           }),
         ),
       ),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         HealthCheckPaths: "HealthCheckPath",
@@ -13183,27 +13765,25 @@ export type ModifyApplicationStatusCheckRequest =
   typeof ModifyApplicationStatusCheckRequest.Type;
 
 export const CreateFlowLogsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    ClientToken: Schema.optionalKey(Schema.String),
-    DeliverLogsPermissionArn: Schema.optionalKey(Schema.String),
-    DeliverCrossAccountRole: Schema.optionalKey(Schema.String),
-    LogGroupName: Schema.optionalKey(Schema.String),
-    ResourceIds: Schema.Array(Schema.String),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    ClientToken: optionalKey(Schema_String),
+    DeliverLogsPermissionArn: optionalKey(Schema_String),
+    DeliverCrossAccountRole: optionalKey(Schema_String),
+    LogGroupName: optionalKey(Schema_String),
+    ResourceIds: Schema_Array(Schema_String),
     ResourceType: FlowLogsResourceType,
-    TrafficType: Schema.optionalKey(TrafficType1),
-    LogDestinationType: Schema.optionalKey(LogDestinationType1),
-    LogDestination: Schema.optionalKey(Schema.String),
-    LogFormat: Schema.optionalKey(Schema.String),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    MaxAggregationInterval: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
-    DestinationOptions: Schema.optionalKey(DestinationOptionsRequest),
-    TagFieldSpecifications: Schema.optionalKey(
-      Schema.Array(TagFieldSpecificationRequest).check(
-        Schema.isMinLength(1),
-        Schema.isMaxLength(3),
+    TrafficType: optionalKey(TrafficType1),
+    LogDestinationType: optionalKey(LogDestinationType1),
+    LogDestination: optionalKey(Schema_String),
+    LogFormat: optionalKey(Schema_String),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    MaxAggregationInterval: optionalKey(Schema_Number.check(Schema_isFinite())),
+    DestinationOptions: optionalKey(DestinationOptionsRequest),
+    TagFieldSpecifications: optionalKey(
+      Schema_Array(TagFieldSpecificationRequest).check(
+        isMinLength(1),
+        isMaxLength(3),
       ),
     ),
   }).pipe(
@@ -13219,23 +13799,17 @@ export type CreateFlowLogsRequest = typeof CreateFlowLogsRequest.Type;
 
 export const CreateImageUsageReportRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ImageId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ResourceTypes: Schema.Array(ImageUsageResourceTypeRequest),
-      AccountIds: Schema.optionalKey(
-        Schema.Array(Schema.String).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(200),
-        ),
+    Struct({
+      ImageId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+      ResourceTypes: Schema_Array(ImageUsageResourceTypeRequest),
+      AccountIds: optionalKey(
+        Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(200)),
       ),
-      ClientToken: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinCodePoints(0),
-          Schema.isMaxCodePoints(128),
-        ),
+      ClientToken: optionalKey(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
       ),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         ResourceTypes: "ResourceType",
@@ -13250,14 +13824,14 @@ export type CreateImageUsageReportRequest =
 
 export const CreateInstanceEventWindowRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Name: Schema.optionalKey(Schema.String),
-      TimeRanges: Schema.optionalKey(
-        Schema.Array(InstanceEventWindowTimeRangeRequest),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Name: optionalKey(Schema_String),
+      TimeRanges: optionalKey(
+        Schema_Array(InstanceEventWindowTimeRangeRequest),
       ),
-      CronExpression: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+      CronExpression: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TimeRanges: "TimeRange",
@@ -13271,14 +13845,14 @@ export type CreateInstanceEventWindowRequest =
 
 export const ModifyInstanceEventWindowRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      Name: Schema.optionalKey(Schema.String),
-      InstanceEventWindowId: Schema.String,
-      TimeRanges: Schema.optionalKey(
-        Schema.Array(InstanceEventWindowTimeRangeRequest),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Name: optionalKey(Schema_String),
+      InstanceEventWindowId: Schema_String,
+      TimeRanges: optionalKey(
+        Schema_Array(InstanceEventWindowTimeRangeRequest),
       ),
-      CronExpression: Schema.optionalKey(Schema.String),
+      CronExpression: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         TimeRanges: "TimeRange",
@@ -13291,10 +13865,10 @@ export type ModifyInstanceEventWindowRequest =
 
 export const CreateInstanceExportTaskRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      Description: Schema.optionalKey(Schema.String),
-      InstanceId: Schema.String,
+    Struct({
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      Description: optionalKey(Schema_String),
+      InstanceId: Schema_String,
       TargetEnvironment: ExportEnvironment1,
       ExportToS3Task: ExportToS3TaskSpecification,
     }).pipe(
@@ -13309,56 +13883,54 @@ export type CreateInstanceExportTaskRequest =
   typeof CreateInstanceExportTaskRequest.Type;
 
 export const CreateIpamPoolRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    IpamScopeId: Schema.String,
-    Locale: Schema.optionalKey(Schema.String),
-    SourceIpamPoolId: Schema.optionalKey(Schema.String),
-    Description: Schema.optionalKey(Schema.String),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    IpamScopeId: Schema_String,
+    Locale: optionalKey(Schema_String),
+    SourceIpamPoolId: optionalKey(Schema_String),
+    Description: optionalKey(Schema_String),
     AddressFamily: AddressFamily1,
-    AutoImport: Schema.optionalKey(Schema.Boolean),
-    PubliclyAdvertisable: Schema.optionalKey(Schema.Boolean),
-    AllocationMinNetmaskLength: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    AutoImport: optionalKey(Schema_Boolean),
+    PubliclyAdvertisable: optionalKey(Schema_Boolean),
+    AllocationMinNetmaskLength: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(128).annotate({
+        isLessThanOrEqualTo(128).annotate({
           expected: "a value less than or equal to 128",
         }),
       ),
     ),
-    AllocationMaxNetmaskLength: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    AllocationMaxNetmaskLength: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(128).annotate({
+        isLessThanOrEqualTo(128).annotate({
           expected: "a value less than or equal to 128",
         }),
       ),
     ),
-    AllocationDefaultNetmaskLength: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    AllocationDefaultNetmaskLength: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(128).annotate({
+        isLessThanOrEqualTo(128).annotate({
           expected: "a value less than or equal to 128",
         }),
       ),
     ),
-    AllocationResourceTags: Schema.optionalKey(
-      Schema.Array(RequestIpamResourceTag),
-    ),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    ClientToken: Schema.optionalKey(Schema.String),
-    AwsService: Schema.optionalKey(IpamPoolAwsService1),
-    PublicIpSource: Schema.optionalKey(IpamPoolPublicIpSource1),
-    SourceResource: Schema.optionalKey(IpamPoolSourceResourceRequest),
+    AllocationResourceTags: optionalKey(Schema_Array(RequestIpamResourceTag)),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    ClientToken: optionalKey(Schema_String),
+    AwsService: optionalKey(IpamPoolAwsService1),
+    PublicIpSource: optionalKey(IpamPoolPublicIpSource1),
+    SourceResource: optionalKey(IpamPoolSourceResourceRequest),
   }).pipe(
     encodeKeys({
       AllocationResourceTags: "AllocationResourceTag",
@@ -13370,15 +13942,13 @@ export const CreateIpamPoolRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateIpamPoolRequest = typeof CreateIpamPoolRequest.Type;
 
 export const CreateIpamScopeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    IpamId: Schema.String,
-    Description: Schema.optionalKey(Schema.String),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    ClientToken: Schema.optionalKey(Schema.String),
-    ExternalAuthorityConfiguration: Schema.optionalKey(
-      ExternalAuthorityConfiguration,
-    ),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    IpamId: Schema_String,
+    Description: optionalKey(Schema_String),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    ClientToken: optionalKey(Schema_String),
+    ExternalAuthorityConfiguration: optionalKey(ExternalAuthorityConfiguration),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -13389,14 +13959,12 @@ export const CreateIpamScopeRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateIpamScopeRequest = typeof CreateIpamScopeRequest.Type;
 
 export const ModifyIpamScopeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    IpamScopeId: Schema.String,
-    Description: Schema.optionalKey(Schema.String),
-    ExternalAuthorityConfiguration: Schema.optionalKey(
-      ExternalAuthorityConfiguration,
-    ),
-    RemoveExternalAuthorityConfiguration: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    IpamScopeId: Schema_String,
+    Description: optionalKey(Schema_String),
+    ExternalAuthorityConfiguration: optionalKey(ExternalAuthorityConfiguration),
+    RemoveExternalAuthorityConfiguration: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -13404,40 +13972,40 @@ export type ModifyIpamScopeRequest = typeof ModifyIpamScopeRequest.Type;
 
 export const CreateNetworkInsightsPathRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SourceIp: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinCodePoints(0),
-          Schema.isMaxCodePoints(15),
-          schemaPattern_5,
+    Struct({
+      SourceIp: optionalKey(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(15),
+          schemaPattern_7,
         ),
       ),
-      DestinationIp: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinCodePoints(0),
-          Schema.isMaxCodePoints(15),
-          schemaPattern_5,
+      DestinationIp: optionalKey(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(15),
+          schemaPattern_7,
         ),
       ),
-      Source: Schema.String,
-      Destination: Schema.optionalKey(Schema.String),
+      Source: Schema_String,
+      Destination: optionalKey(Schema_String),
       Protocol: Protocol1,
-      DestinationPort: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      DestinationPort: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.String,
-      FilterAtSource: Schema.optionalKey(PathRequestFilter),
-      FilterAtDestination: Schema.optionalKey(PathRequestFilter),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: Schema_String,
+      FilterAtSource: optionalKey(PathRequestFilter),
+      FilterAtDestination: optionalKey(PathRequestFilter),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -13450,12 +14018,12 @@ export type CreateNetworkInsightsPathRequest =
 
 export const CreateRouteServerPeerRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RouteServerEndpointId: Schema.String,
-      PeerAddress: Schema.String,
+    Struct({
+      RouteServerEndpointId: Schema_String,
+      PeerAddress: Schema_String,
       BgpOptions: RouteServerBgpOptionsRequest,
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -13466,13 +14034,45 @@ export const CreateRouteServerPeerRequest = /* @__PURE__ */ initializeSchema(
 export type CreateRouteServerPeerRequest =
   typeof CreateRouteServerPeerRequest.Type;
 
+export const DeleteSecondaryNetworkAclEntriesRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Entries: optionalKey(Schema_Array(SecondaryNetworkAclEntryKeyRequest)),
+      SecondaryNetworkAclId: Schema_String,
+    }).pipe(
+      encodeKeys({
+        Entries: "Entry",
+      }),
+    ),
+  );
+
+export type DeleteSecondaryNetworkAclEntriesRequest =
+  typeof DeleteSecondaryNetworkAclEntriesRequest.Type;
+
+export const CreateSecondaryNetworkAclEntriesRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      Entries: Schema_Array(SecondaryNetworkAclEntryRequest),
+      SecondaryNetworkAclId: Schema_String,
+    }).pipe(
+      encodeKeys({
+        Entries: "Entry",
+      }),
+    ),
+  );
+
+export type CreateSecondaryNetworkAclEntriesRequest =
+  typeof CreateSecondaryNetworkAclEntriesRequest.Type;
+
 export const CreateTransitGatewayRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Description: Schema.optionalKey(Schema.String),
-      Options: Schema.optionalKey(TransitGatewayRequestOptions),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      Description: optionalKey(Schema_String),
+      Options: optionalKey(TransitGatewayRequestOptions),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -13485,11 +14085,11 @@ export type CreateTransitGatewayRequest =
 
 export const CreateTransitGatewayConnectRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransportTransitGatewayAttachmentId: Schema.String,
+    Struct({
+      TransportTransitGatewayAttachmentId: Schema_String,
       Options: CreateTransitGatewayConnectRequestOptions,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -13502,13 +14102,11 @@ export type CreateTransitGatewayConnectRequest =
 
 export const CreateTransitGatewayMulticastDomainRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayId: Schema.String,
-      Options: Schema.optionalKey(
-        CreateTransitGatewayMulticastDomainRequestOptions,
-      ),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayId: Schema_String,
+      Options: optionalKey(CreateTransitGatewayMulticastDomainRequestOptions),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -13521,16 +14119,14 @@ export type CreateTransitGatewayMulticastDomainRequest =
 
 export const CreateTransitGatewayPeeringAttachmentRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayId: Schema.String,
-      PeerTransitGatewayId: Schema.String,
-      PeerAccountId: Schema.String,
-      PeerRegion: Schema.String,
-      Options: Schema.optionalKey(
-        CreateTransitGatewayPeeringAttachmentRequestOptions,
-      ),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayId: Schema_String,
+      PeerTransitGatewayId: Schema_String,
+      PeerAccountId: Schema_String,
+      PeerRegion: Schema_String,
+      Options: optionalKey(CreateTransitGatewayPeeringAttachmentRequestOptions),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -13541,14 +14137,26 @@ export const CreateTransitGatewayPeeringAttachmentRequest =
 export type CreateTransitGatewayPeeringAttachmentRequest =
   typeof CreateTransitGatewayPeeringAttachmentRequest.Type;
 
+export const ModifyTransitGatewayPeeringAttachmentRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      TransitGatewayAttachmentId: Schema_String,
+      Options: optionalKey(ModifyTransitGatewayPeeringAttachmentRequestOptions),
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type ModifyTransitGatewayPeeringAttachmentRequest =
+  typeof ModifyTransitGatewayPeeringAttachmentRequest.Type;
+
 export const CreateTransitGatewayPolicyTableEntryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayPolicyTableId: Schema.String,
-      PolicyRuleNumber: Schema.String,
-      PolicyRule: Schema.optionalKey(TransitGatewayRequestPolicyRule),
-      TargetRouteTableId: Schema.String,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayPolicyTableId: Schema_String,
+      PolicyRuleNumber: Schema_String,
+      PolicyRule: optionalKey(TransitGatewayRequestPolicyRule),
+      TargetRouteTableId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -13557,12 +14165,12 @@ export type CreateTransitGatewayPolicyTableEntryRequest =
 
 export const ModifyTransitGatewayPolicyTableEntryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayPolicyTableId: Schema.String,
-      PolicyRuleNumber: Schema.String,
-      PolicyRule: Schema.optionalKey(TransitGatewayRequestPolicyRule),
-      TargetRouteTableId: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayPolicyTableId: Schema_String,
+      PolicyRuleNumber: Schema_String,
+      PolicyRule: optionalKey(TransitGatewayRequestPolicyRule),
+      TargetRouteTableId: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -13571,15 +14179,13 @@ export type ModifyTransitGatewayPolicyTableEntryRequest =
 
 export const CreateTransitGatewayVpcAttachmentRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayId: Schema.String,
-      VpcId: Schema.String,
-      SubnetIds: Schema.Array(Schema.String),
-      Options: Schema.optionalKey(
-        CreateTransitGatewayVpcAttachmentRequestOptions,
-      ),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayId: Schema_String,
+      VpcId: Schema_String,
+      SubnetIds: Schema_Array(Schema_String),
+      Options: optionalKey(CreateTransitGatewayVpcAttachmentRequestOptions),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -13588,14 +14194,12 @@ export type CreateTransitGatewayVpcAttachmentRequest =
 
 export const ModifyTransitGatewayVpcAttachmentRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayAttachmentId: Schema.String,
-      AddSubnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      RemoveSubnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Options: Schema.optionalKey(
-        ModifyTransitGatewayVpcAttachmentRequestOptions,
-      ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayAttachmentId: Schema_String,
+      AddSubnetIds: optionalKey(Schema_Array(Schema_String)),
+      RemoveSubnetIds: optionalKey(Schema_Array(Schema_String)),
+      Options: optionalKey(ModifyTransitGatewayVpcAttachmentRequestOptions),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -13604,30 +14208,28 @@ export type ModifyTransitGatewayVpcAttachmentRequest =
 
 export const CreateVerifiedAccessEndpointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessGroupId: Schema.String,
+    Struct({
+      VerifiedAccessGroupId: Schema_String,
       EndpointType: VerifiedAccessEndpointType1,
       AttachmentType: VerifiedAccessEndpointAttachmentType1,
-      DomainCertificateArn: Schema.optionalKey(Schema.String),
-      ApplicationDomain: Schema.optionalKey(Schema.String),
-      EndpointDomainPrefix: Schema.optionalKey(Schema.String),
-      SecurityGroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      LoadBalancerOptions: Schema.optionalKey(
+      DomainCertificateArn: optionalKey(Schema_String),
+      ApplicationDomain: optionalKey(Schema_String),
+      EndpointDomainPrefix: optionalKey(Schema_String),
+      SecurityGroupIds: optionalKey(Schema_Array(Schema_String)),
+      LoadBalancerOptions: optionalKey(
         CreateVerifiedAccessEndpointLoadBalancerOptions,
       ),
-      NetworkInterfaceOptions: Schema.optionalKey(
+      NetworkInterfaceOptions: optionalKey(
         CreateVerifiedAccessEndpointEniOptions,
       ),
-      Description: Schema.optionalKey(Schema.String),
-      PolicyDocument: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SseSpecification: Schema.optionalKey(
-        VerifiedAccessSseSpecificationRequest,
-      ),
-      RdsOptions: Schema.optionalKey(CreateVerifiedAccessEndpointRdsOptions),
-      CidrOptions: Schema.optionalKey(CreateVerifiedAccessEndpointCidrOptions),
+      Description: optionalKey(Schema_String),
+      PolicyDocument: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      SseSpecification: optionalKey(VerifiedAccessSseSpecificationRequest),
+      RdsOptions: optionalKey(CreateVerifiedAccessEndpointRdsOptions),
+      CidrOptions: optionalKey(CreateVerifiedAccessEndpointCidrOptions),
     }).pipe(
       encodeKeys({
         SecurityGroupIds: "SecurityGroupId",
@@ -13639,25 +14241,138 @@ export const CreateVerifiedAccessEndpointRequest =
 export type CreateVerifiedAccessEndpointRequest =
   typeof CreateVerifiedAccessEndpointRequest.Type;
 
+export const CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      BgpOptions: optionalKey(
+        VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest,
+      ),
+      ClientToken: optionalKey(Schema_String),
+      VirtualEdgeNetworkGatewayRouteTableId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+      SecondarySubnetId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    }).pipe(
+      encodeKeys({
+        TagSpecifications: "TagSpecification",
+      }),
+    ),
+  );
+
+export type CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest =
+  typeof CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest.Type;
+
+export const CreateVirtualEdgeNetworkGatewayRoutesRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      VirtualEdgeNetworkGatewayRouteTableId: Schema_String,
+      DryRun: optionalKey(Schema_Boolean),
+      Routes: Schema_Array(VirtualEdgeNetworkGatewayRouteRequest),
+    }).pipe(
+      encodeKeys({
+        Routes: "Route",
+      }),
+    ),
+  );
+
+export type CreateVirtualEdgeNetworkGatewayRoutesRequest =
+  typeof CreateVirtualEdgeNetworkGatewayRoutesRequest.Type;
+
+export const CreateVirtualEdgeNetworkRouteServerPeerRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      AmazonSideAsn: Schema_Number.check(Schema_isFinite()),
+      BgpOptions: VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest,
+      DryRun: optionalKey(Schema_Boolean),
+      Ipv4PeerAddressRange: optionalKey(Schema_String),
+      Ipv6PeerAddressRange: optionalKey(Schema_String),
+      SecondarySubnetId: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      RouteServerEndpoint: optionalKey(
+        VirtualEdgeNetworkRouteServerPeerEndpoint1,
+      ),
+    }).pipe(
+      encodeKeys({
+        TagSpecifications: "TagSpecification",
+      }),
+    ),
+  );
+
+export type CreateVirtualEdgeNetworkRouteServerPeerRequest =
+  typeof CreateVirtualEdgeNetworkRouteServerPeerRequest.Type;
+
+export const CreateVolumeRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    AvailabilityZone: optionalKey(Schema_String),
+    AvailabilityZoneId: optionalKey(Schema_String),
+    Encrypted: optionalKey(Schema_Boolean),
+    Iops: optionalKey(Schema_Number.check(Schema_isFinite())),
+    KmsKeyId: optionalKey(Schema_String),
+    OutpostArn: optionalKey(Schema_String),
+    Size: optionalKey(Schema_Number.check(Schema_isFinite())),
+    SnapshotId: optionalKey(Schema_String),
+    VolumeType: optionalKey(VolumeType1),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    MultiAttachEnabled: optionalKey(Schema_Boolean),
+    Throughput: optionalKey(Schema_Number.check(Schema_isFinite())),
+    ClientToken: optionalKey(Schema_String),
+    VolumePlacement: optionalKey(VolumePlacement1),
+    VolumeInitializationRate: optionalKey(
+      Schema_Number.check(Schema_isFinite()),
+    ),
+    Operator: optionalKey(OperatorRequest),
+    MultiAvailabilityZoneConfiguration: optionalKey(
+      MultiAvailabilityZoneVolumeConfigurationRequest,
+    ),
+    TrimOnAttach: optionalKey(TrimOnAttach1),
+    DryRun: optionalKey(Schema_Boolean),
+  }).pipe(
+    encodeKeys({
+      TagSpecifications: "TagSpecification",
+    }),
+  ),
+);
+
+export type CreateVolumeRequest = typeof CreateVolumeRequest.Type;
+
+export const ModifyVolumeRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    VolumeId: Schema_String,
+    Size: optionalKey(Schema_Number.check(Schema_isFinite())),
+    VolumeType: optionalKey(VolumeType1),
+    Iops: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Throughput: optionalKey(Schema_Number.check(Schema_isFinite())),
+    MultiAttachEnabled: optionalKey(Schema_Boolean),
+    MultiAvailabilityZoneConfiguration: optionalKey(
+      MultiAvailabilityZoneVolumeConfigurationModifyRequest,
+    ),
+    TrimOnAttach: optionalKey(TrimOnAttach1),
+  }),
+);
+
+export type ModifyVolumeRequest = typeof ModifyVolumeRequest.Type;
+
 export const CreateVpcEndpointRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    VpcEndpointType: Schema.optionalKey(VpcEndpointType1),
-    VpcId: Schema.String,
-    ServiceName: Schema.optionalKey(Schema.String),
-    PolicyDocument: Schema.optionalKey(Schema.String),
-    RouteTableIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    SubnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    SecurityGroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    IpAddressType: Schema.optionalKey(IpAddressType1),
-    DnsOptions: Schema.optionalKey(DnsOptionsSpecification),
-    ClientToken: Schema.optionalKey(Schema.String),
-    PrivateDnsEnabled: Schema.optionalKey(Schema.Boolean),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    SubnetConfigurations: Schema.optionalKey(Schema.Array(SubnetConfiguration)),
-    ServiceNetworkArn: Schema.optionalKey(Schema.String),
-    ResourceConfigurationArn: Schema.optionalKey(Schema.String),
-    ServiceRegion: Schema.optionalKey(Schema.String),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    VpcEndpointType: optionalKey(VpcEndpointType1),
+    VpcId: Schema_String,
+    ServiceName: optionalKey(Schema_String),
+    PolicyDocument: optionalKey(Schema_String),
+    RouteTableIds: optionalKey(Schema_Array(Schema_String)),
+    SubnetIds: optionalKey(Schema_Array(Schema_String)),
+    SecurityGroupIds: optionalKey(Schema_Array(Schema_String)),
+    IpAddressType: optionalKey(IpAddressType1),
+    DnsOptions: optionalKey(DnsOptionsSpecification),
+    ClientToken: optionalKey(Schema_String),
+    PrivateDnsEnabled: optionalKey(Schema_Boolean),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    SubnetConfigurations: optionalKey(Schema_Array(SubnetConfiguration)),
+    ServiceNetworkArn: optionalKey(Schema_String),
+    ResourceConfigurationArn: optionalKey(Schema_String),
+    ServiceRegion: optionalKey(Schema_String),
   }).pipe(
     encodeKeys({
       RouteTableIds: "RouteTableId",
@@ -13672,21 +14387,21 @@ export const CreateVpcEndpointRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateVpcEndpointRequest = typeof CreateVpcEndpointRequest.Type;
 
 export const ModifyVpcEndpointRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    VpcEndpointId: Schema.String,
-    ResetPolicy: Schema.optionalKey(Schema.Boolean),
-    PolicyDocument: Schema.optionalKey(Schema.String),
-    AddRouteTableIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    RemoveRouteTableIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    AddSubnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    RemoveSubnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    AddSecurityGroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    RemoveSecurityGroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    IpAddressType: Schema.optionalKey(IpAddressType1),
-    DnsOptions: Schema.optionalKey(DnsOptionsSpecification),
-    PrivateDnsEnabled: Schema.optionalKey(Schema.Boolean),
-    SubnetConfigurations: Schema.optionalKey(Schema.Array(SubnetConfiguration)),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    VpcEndpointId: Schema_String,
+    ResetPolicy: optionalKey(Schema_Boolean),
+    PolicyDocument: optionalKey(Schema_String),
+    AddRouteTableIds: optionalKey(Schema_Array(Schema_String)),
+    RemoveRouteTableIds: optionalKey(Schema_Array(Schema_String)),
+    AddSubnetIds: optionalKey(Schema_Array(Schema_String)),
+    RemoveSubnetIds: optionalKey(Schema_Array(Schema_String)),
+    AddSecurityGroupIds: optionalKey(Schema_Array(Schema_String)),
+    RemoveSecurityGroupIds: optionalKey(Schema_Array(Schema_String)),
+    IpAddressType: optionalKey(IpAddressType1),
+    DnsOptions: optionalKey(DnsOptionsSpecification),
+    PrivateDnsEnabled: optionalKey(Schema_Boolean),
+    SubnetConfigurations: optionalKey(Schema_Array(SubnetConfiguration)),
   }).pipe(
     encodeKeys({
       AddRouteTableIds: "AddRouteTableId",
@@ -13702,19 +14417,54 @@ export const ModifyVpcEndpointRequest = /* @__PURE__ */ initializeSchema(() =>
 
 export type ModifyVpcEndpointRequest = typeof ModifyVpcEndpointRequest.Type;
 
+export const CreateVpcPeeringConnectionRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      PeerRegion: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      RequesterPeeringConnectionOptions: optionalKey(
+        CreatePeeringConnectionOptionsRequest,
+      ),
+      DryRun: optionalKey(Schema_Boolean),
+      VpcId: Schema_String,
+      PeerVpcId: optionalKey(Schema_String),
+      PeerOwnerId: optionalKey(Schema_String),
+    }).pipe(
+      encodeKeys({
+        TagSpecifications: "TagSpecification",
+      }),
+    ),
+  );
+
+export type CreateVpcPeeringConnectionRequest =
+  typeof CreateVpcPeeringConnectionRequest.Type;
+
+export const ModifyVpcPeeringConnectionOptionsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      AccepterPeeringConnectionOptions: optionalKey(
+        PeeringConnectionOptionsRequest,
+      ),
+      DryRun: optionalKey(Schema_Boolean),
+      RequesterPeeringConnectionOptions: optionalKey(
+        PeeringConnectionOptionsRequest,
+      ),
+      VpcPeeringConnectionId: Schema_String,
+    }),
+  );
+
+export type ModifyVpcPeeringConnectionOptionsRequest =
+  typeof ModifyVpcPeeringConnectionOptionsRequest.Type;
+
 export const GetAwsNetworkPerformanceDataRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DataQueries: Schema.optionalKey(Schema.Array(DataQuery)),
-      StartTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      EndTime: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      DataQueries: optionalKey(Schema_Array(DataQuery)),
+      StartTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      EndTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         DataQueries: "DataQuery",
@@ -13726,25 +14476,25 @@ export type GetAwsNetworkPerformanceDataRequest =
   typeof GetAwsNetworkPerformanceDataRequest.Type;
 
 export const ImportImageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Architecture: Schema.optionalKey(Schema.String),
-    ClientData: Schema.optionalKey(ClientData),
-    ClientToken: Schema.optionalKey(Schema.String),
-    Description: Schema.optionalKey(Schema.String),
-    DiskContainers: Schema.optionalKey(Schema.Array(ImageDiskContainer)),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Encrypted: Schema.optionalKey(Schema.Boolean),
-    Hypervisor: Schema.optionalKey(Schema.String),
-    KmsKeyId: Schema.optionalKey(Schema.String),
-    LicenseType: Schema.optionalKey(Schema.String),
-    Platform: Schema.optionalKey(Schema.String),
-    RoleName: Schema.optionalKey(Schema.String),
-    LicenseSpecifications: Schema.optionalKey(
-      Schema.Array(ImportImageLicenseConfigurationRequest),
+  Struct({
+    Architecture: optionalKey(Schema_String),
+    ClientData: optionalKey(ClientData),
+    ClientToken: optionalKey(Schema_String),
+    Description: optionalKey(Schema_String),
+    DiskContainers: optionalKey(Schema_Array(ImageDiskContainer)),
+    DryRun: optionalKey(Schema_Boolean),
+    Encrypted: optionalKey(Schema_Boolean),
+    Hypervisor: optionalKey(Schema_String),
+    KmsKeyId: optionalKey(Schema_String),
+    LicenseType: optionalKey(Schema_String),
+    Platform: optionalKey(Schema_String),
+    RoleName: optionalKey(Schema_String),
+    LicenseSpecifications: optionalKey(
+      Schema_Array(ImportImageLicenseConfigurationRequest),
     ),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    UsageOperation: Schema.optionalKey(Schema.String),
-    BootMode: Schema.optionalKey(BootModeValues1),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    UsageOperation: optionalKey(Schema_String),
+    BootMode: optionalKey(BootModeValues1),
   }).pipe(
     encodeKeys({
       DiskContainers: "DiskContainer",
@@ -13756,16 +14506,16 @@ export const ImportImageRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ImportImageRequest = typeof ImportImageRequest.Type;
 
 export const ImportSnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClientData: Schema.optionalKey(ClientData),
-    ClientToken: Schema.optionalKey(Schema.String),
-    Description: Schema.optionalKey(Schema.String),
-    DiskContainer: Schema.optionalKey(SnapshotDiskContainer),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Encrypted: Schema.optionalKey(Schema.Boolean),
-    KmsKeyId: Schema.optionalKey(Schema.String),
-    RoleName: Schema.optionalKey(Schema.String),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+  Struct({
+    ClientData: optionalKey(ClientData),
+    ClientToken: optionalKey(Schema_String),
+    Description: optionalKey(Schema_String),
+    DiskContainer: optionalKey(SnapshotDiskContainer),
+    DryRun: optionalKey(Schema_Boolean),
+    Encrypted: optionalKey(Schema_Boolean),
+    KmsKeyId: optionalKey(Schema_String),
+    RoleName: optionalKey(Schema_String),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -13777,27 +14527,27 @@ export type ImportSnapshotRequest = typeof ImportSnapshotRequest.Type;
 
 export const ModifyInstanceAttributeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      SourceDestCheck: Schema.optionalKey(AttributeBooleanValue1),
-      EnclaveOptions: Schema.optionalKey(EnclaveOptionsRequest),
-      DisableApiStop: Schema.optionalKey(AttributeBooleanValue1),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceId: Schema.String,
-      Attribute: Schema.optionalKey(InstanceAttributeName),
-      Value: Schema.optionalKey(Schema.String.annotate({ format: "password" })),
-      BlockDeviceMappings: Schema.optionalKey(
-        Schema.Array(InstanceBlockDeviceMappingSpecification),
+    Struct({
+      SourceDestCheck: optionalKey(AttributeBooleanValue1),
+      EnclaveOptions: optionalKey(EnclaveOptionsRequest),
+      DisableApiStop: optionalKey(AttributeBooleanValue1),
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceId: Schema_String,
+      Attribute: optionalKey(InstanceAttributeName),
+      Value: optionalKey(Schema_String.annotate({ format: "password" })),
+      BlockDeviceMappings: optionalKey(
+        Schema_Array(InstanceBlockDeviceMappingSpecification),
       ),
-      DisableApiTermination: Schema.optionalKey(AttributeBooleanValue1),
-      InstanceType: Schema.optionalKey(AttributeValue1),
-      Kernel: Schema.optionalKey(AttributeValue1),
-      Ramdisk: Schema.optionalKey(AttributeValue1),
-      UserData: Schema.optionalKey(SecureBlobAttributeValue),
-      InstanceInitiatedShutdownBehavior: Schema.optionalKey(AttributeValue1),
-      Groups: Schema.optionalKey(Schema.Array(Schema.String)),
-      EbsOptimized: Schema.optionalKey(AttributeBooleanValue1),
-      SriovNetSupport: Schema.optionalKey(AttributeValue1),
-      EnaSupport: Schema.optionalKey(AttributeBooleanValue1),
+      DisableApiTermination: optionalKey(AttributeBooleanValue1),
+      InstanceType: optionalKey(AttributeValue1),
+      Kernel: optionalKey(AttributeValue1),
+      Ramdisk: optionalKey(AttributeValue1),
+      UserData: optionalKey(SecureBlobAttributeValue),
+      InstanceInitiatedShutdownBehavior: optionalKey(AttributeValue1),
+      Groups: optionalKey(Schema_Array(Schema_String)),
+      EbsOptimized: optionalKey(AttributeBooleanValue1),
+      SriovNetSupport: optionalKey(AttributeValue1),
+      EnaSupport: optionalKey(AttributeBooleanValue1),
     }).pipe(
       encodeKeys({
         BlockDeviceMappings: "BlockDeviceMapping",
@@ -13811,10 +14561,10 @@ export type ModifyInstanceAttributeRequest =
 
 export const ModifyInstanceCapacityReservationAttributesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceId: Schema.String,
+    Struct({
+      InstanceId: Schema_String,
       CapacityReservationSpecification: CapacityReservationSpecification,
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -13823,10 +14573,10 @@ export type ModifyInstanceCapacityReservationAttributesRequest =
 
 export const ModifyReservedInstancesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ReservedInstancesIds: Schema.Array(Schema.String),
-      ClientToken: Schema.optionalKey(Schema.String),
-      TargetConfigurations: Schema.Array(ReservedInstancesConfiguration1),
+    Struct({
+      ReservedInstancesIds: Schema_Array(Schema_String),
+      ClientToken: optionalKey(Schema_String),
+      TargetConfigurations: Schema_Array(ReservedInstancesConfiguration1),
     }).pipe(
       encodeKeys({
         ReservedInstancesIds: "ReservedInstancesId",
@@ -13840,10 +14590,10 @@ export type ModifyReservedInstancesRequest =
 
 export const ModifySecurityGroupRulesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      GroupId: Schema.String,
-      SecurityGroupRules: Schema.Array(SecurityGroupRuleUpdate),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      GroupId: Schema_String,
+      SecurityGroupRules: Schema_Array(SecurityGroupRuleUpdate),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         SecurityGroupRules: "SecurityGroupRule",
@@ -13856,11 +14606,11 @@ export type ModifySecurityGroupRulesRequest =
 
 export const ModifyTransitGatewayRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      TransitGatewayId: Schema.String,
-      Description: Schema.optionalKey(Schema.String),
-      Options: Schema.optionalKey(ModifyTransitGatewayOptions),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      TransitGatewayId: Schema_String,
+      Description: optionalKey(Schema_String),
+      Options: optionalKey(ModifyTransitGatewayOptions),
+      DryRun: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -13869,20 +14619,20 @@ export type ModifyTransitGatewayRequest =
 
 export const ModifyVerifiedAccessEndpointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessEndpointId: Schema.String,
-      VerifiedAccessGroupId: Schema.optionalKey(Schema.String),
-      LoadBalancerOptions: Schema.optionalKey(
+    Struct({
+      VerifiedAccessEndpointId: Schema_String,
+      VerifiedAccessGroupId: optionalKey(Schema_String),
+      LoadBalancerOptions: optionalKey(
         ModifyVerifiedAccessEndpointLoadBalancerOptions,
       ),
-      NetworkInterfaceOptions: Schema.optionalKey(
+      NetworkInterfaceOptions: optionalKey(
         ModifyVerifiedAccessEndpointEniOptions,
       ),
-      Description: Schema.optionalKey(Schema.String),
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      RdsOptions: Schema.optionalKey(ModifyVerifiedAccessEndpointRdsOptions),
-      CidrOptions: Schema.optionalKey(ModifyVerifiedAccessEndpointCidrOptions),
+      Description: optionalKey(Schema_String),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      RdsOptions: optionalKey(ModifyVerifiedAccessEndpointRdsOptions),
+      CidrOptions: optionalKey(ModifyVerifiedAccessEndpointCidrOptions),
     }),
   );
 
@@ -13891,96 +14641,23 @@ export type ModifyVerifiedAccessEndpointRequest =
 
 export const ModifyVerifiedAccessInstanceLoggingConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VerifiedAccessInstanceId: Schema.String,
+    Struct({
+      VerifiedAccessInstanceId: Schema_String,
       AccessLogs: VerifiedAccessLogOptions,
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
     }),
   );
 
 export type ModifyVerifiedAccessInstanceLoggingConfigurationRequest =
   typeof ModifyVerifiedAccessInstanceLoggingConfigurationRequest.Type;
 
-export const CreateImageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    SnapshotLocation: Schema.optionalKey(SnapshotLocationEnum),
-    BootModeOverride: Schema.optionalKey(BootModeOverrideValues),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    InstanceId: Schema.String,
-    Name: Schema.String.check(
-      Schema.isMinCodePoints(3),
-      Schema.isMaxCodePoints(128),
-    ),
-    Description: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0),
-        Schema.isMaxCodePoints(255),
-      ),
-    ),
-    NoReboot: Schema.optionalKey(Schema.Boolean),
-    BlockDeviceMappings: Schema.optionalKey(Schema.Array(BlockDeviceMapping1)),
-  }).pipe(
-    encodeKeys({
-      TagSpecifications: "TagSpecification",
-      BlockDeviceMappings: "BlockDeviceMapping",
-    }),
-  ),
-);
-
-export type CreateImageRequest = typeof CreateImageRequest.Type;
-
-export const RegisterImageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ImageLocation: Schema.optionalKey(Schema.String),
-    BillingProducts: Schema.optionalKey(Schema.Array(Schema.String)),
-    BootMode: Schema.optionalKey(BootModeValues1),
-    TpmSupport: Schema.optionalKey(TpmSupportValues1),
-    UefiData: Schema.optionalKey(
-      Schema.String.annotate({ format: "password" }).check(
-        Schema.isMinCodePoints(0),
-        Schema.isMaxCodePoints(64000),
-      ),
-    ),
-    ImdsSupport: Schema.optionalKey(ImdsSupportValues1),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Name: Schema.String.check(
-      Schema.isMinCodePoints(3),
-      Schema.isMaxCodePoints(128),
-    ),
-    Description: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0),
-        Schema.isMaxCodePoints(255),
-      ),
-    ),
-    Architecture: Schema.optionalKey(ArchitectureValues1),
-    KernelId: Schema.optionalKey(Schema.String),
-    RamdiskId: Schema.optionalKey(Schema.String),
-    RootDeviceName: Schema.optionalKey(Schema.String),
-    BlockDeviceMappings: Schema.optionalKey(Schema.Array(BlockDeviceMapping1)),
-    VirtualizationType: Schema.optionalKey(Schema.String),
-    SriovNetSupport: Schema.optionalKey(Schema.String),
-    EnaSupport: Schema.optionalKey(Schema.Boolean),
-  }).pipe(
-    encodeKeys({
-      BillingProducts: "BillingProduct",
-      TagSpecifications: "TagSpecification",
-      BlockDeviceMappings: "BlockDeviceMapping",
-    }),
-  ),
-);
-
-export type RegisterImageRequest = typeof RegisterImageRequest.Type;
-
 export const ImportInstanceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Description: Schema.optionalKey(Schema.String),
-    LaunchSpecification: Schema.optionalKey(ImportInstanceLaunchSpecification),
-    DiskImages: Schema.optionalKey(Schema.Array(DiskImage)),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    Description: optionalKey(Schema_String),
+    LaunchSpecification: optionalKey(ImportInstanceLaunchSpecification),
+    DiskImages: optionalKey(Schema_Array(DiskImage)),
     Platform: PlatformValues1,
   }).pipe(
     encodeKeys({
@@ -13993,37 +14670,33 @@ export type ImportInstanceRequest = typeof ImportInstanceRequest.Type;
 
 export const CreateClientVpnEndpointRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ClientCidrBlock: Schema.optionalKey(Schema.String),
-      ServerCertificateArn: Schema.String,
-      AuthenticationOptions: Schema.Array(ClientVpnAuthenticationRequest),
+    Struct({
+      ClientCidrBlock: optionalKey(Schema_String),
+      ServerCertificateArn: Schema_String,
+      AuthenticationOptions: Schema_Array(ClientVpnAuthenticationRequest),
       ConnectionLogOptions: ConnectionLogOptions,
-      DnsServers: Schema.optionalKey(Schema.Array(Schema.String)),
-      TransportProtocol: Schema.optionalKey(TransportProtocol1),
-      VpnPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      Description: Schema.optionalKey(Schema.String),
-      SplitTunnel: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      SecurityGroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      VpcId: Schema.optionalKey(Schema.String),
-      SelfServicePortal: Schema.optionalKey(SelfServicePortal),
-      ClientConnectOptions: Schema.optionalKey(ClientConnectOptions),
-      SessionTimeoutHours: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      ClientLoginBannerOptions: Schema.optionalKey(ClientLoginBannerOptions),
-      ClientRouteEnforcementOptions: Schema.optionalKey(
-        ClientRouteEnforcementOptions,
-      ),
-      DisconnectOnSessionTimeout: Schema.optionalKey(Schema.Boolean),
-      EndpointIpAddressType: Schema.optionalKey(EndpointIpAddressType1),
-      TrafficIpAddressType: Schema.optionalKey(TrafficIpAddressType1),
-      TransitGatewayConfiguration: Schema.optionalKey(
+      DnsServers: optionalKey(Schema_Array(Schema_String)),
+      TransportProtocol: optionalKey(TransportProtocol1),
+      VpnPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Description: optionalKey(Schema_String),
+      SplitTunnel: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      SecurityGroupIds: optionalKey(Schema_Array(Schema_String)),
+      VpcId: optionalKey(Schema_String),
+      SelfServicePortal: optionalKey(SelfServicePortal),
+      ClientConnectOptions: optionalKey(ClientConnectOptions),
+      SessionTimeoutHours: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ClientLoginBannerOptions: optionalKey(ClientLoginBannerOptions),
+      ClientRouteEnforcementOptions: optionalKey(ClientRouteEnforcementOptions),
+      DisconnectOnSessionTimeout: optionalKey(Schema_Boolean),
+      EndpointIpAddressType: optionalKey(EndpointIpAddressType1),
+      TrafficIpAddressType: optionalKey(TrafficIpAddressType1),
+      TransitGatewayConfiguration: optionalKey(
         TransitGatewayConfigurationInputStructure,
       ),
-      DevicePostureOptions: Schema.optionalKey(DevicePostureOptions),
+      DevicePostureOptions: optionalKey(DevicePostureOptions),
     }).pipe(
       encodeKeys({
         AuthenticationOptions: "Authentication",
@@ -14038,31 +14711,27 @@ export type CreateClientVpnEndpointRequest =
 
 export const ModifyClientVpnEndpointRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ClientVpnEndpointId: Schema.String,
-      ServerCertificateArn: Schema.optionalKey(Schema.String),
-      ConnectionLogOptions: Schema.optionalKey(ConnectionLogOptions),
-      DnsServers: Schema.optionalKey(DnsServersOptionsModifyStructure),
-      VpnPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      Description: Schema.optionalKey(Schema.String),
-      SplitTunnel: Schema.optionalKey(Schema.Boolean),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SecurityGroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      VpcId: Schema.optionalKey(Schema.String),
-      SelfServicePortal: Schema.optionalKey(SelfServicePortal),
-      ClientConnectOptions: Schema.optionalKey(ClientConnectOptions),
-      SessionTimeoutHours: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      ClientLoginBannerOptions: Schema.optionalKey(ClientLoginBannerOptions),
-      ClientRouteEnforcementOptions: Schema.optionalKey(
-        ClientRouteEnforcementOptions,
-      ),
-      DisconnectOnSessionTimeout: Schema.optionalKey(Schema.Boolean),
-      TransitGatewayConfiguration: Schema.optionalKey(
+    Struct({
+      ClientVpnEndpointId: Schema_String,
+      ServerCertificateArn: optionalKey(Schema_String),
+      ConnectionLogOptions: optionalKey(ConnectionLogOptions),
+      DnsServers: optionalKey(DnsServersOptionsModifyStructure),
+      VpnPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Description: optionalKey(Schema_String),
+      SplitTunnel: optionalKey(Schema_Boolean),
+      DryRun: optionalKey(Schema_Boolean),
+      SecurityGroupIds: optionalKey(Schema_Array(Schema_String)),
+      VpcId: optionalKey(Schema_String),
+      SelfServicePortal: optionalKey(SelfServicePortal),
+      ClientConnectOptions: optionalKey(ClientConnectOptions),
+      SessionTimeoutHours: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ClientLoginBannerOptions: optionalKey(ClientLoginBannerOptions),
+      ClientRouteEnforcementOptions: optionalKey(ClientRouteEnforcementOptions),
+      DisconnectOnSessionTimeout: optionalKey(Schema_Boolean),
+      TransitGatewayConfiguration: optionalKey(
         TransitGatewayConfigurationInputStructure,
       ),
-      DevicePostureOptions: Schema.optionalKey(DevicePostureOptions),
+      DevicePostureOptions: optionalKey(DevicePostureOptions),
     }).pipe(
       encodeKeys({
         SecurityGroupIds: "SecurityGroupId",
@@ -14075,16 +14744,14 @@ export type ModifyClientVpnEndpointRequest =
 
 export const CreateIpamPrefixListResolverRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamId: Schema.String,
-      Description: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamId: Schema_String,
+      Description: optionalKey(Schema_String),
       AddressFamily: AddressFamily1,
-      Rules: Schema.optionalKey(
-        Schema.Array(IpamPrefixListResolverRuleRequest),
-      ),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      ClientToken: Schema.optionalKey(Schema.String),
+      Rules: optionalKey(Schema_Array(IpamPrefixListResolverRuleRequest)),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         Rules: "Rule",
@@ -14098,13 +14765,11 @@ export type CreateIpamPrefixListResolverRequest =
 
 export const ModifyIpamPrefixListResolverRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      IpamPrefixListResolverId: Schema.String,
-      Description: Schema.optionalKey(Schema.String),
-      Rules: Schema.optionalKey(
-        Schema.Array(IpamPrefixListResolverRuleRequest),
-      ),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      IpamPrefixListResolverId: Schema_String,
+      Description: optionalKey(Schema_String),
+      Rules: optionalKey(Schema_Array(IpamPrefixListResolverRuleRequest)),
     }).pipe(
       encodeKeys({
         Rules: "Rule",
@@ -14115,21 +14780,64 @@ export const ModifyIpamPrefixListResolverRequest =
 export type ModifyIpamPrefixListResolverRequest =
   typeof ModifyIpamPrefixListResolverRequest.Type;
 
+export const CreateNetworkingFlexCostAllocationPolicyRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      NetworkResourceType: FlexCostAllocationNetworkResourceType1,
+      NatFcaPolicyDocument: optionalKey(NatFlexCostAllocationPolicyDocument1),
+      InstanceFcaPolicyDocument: optionalKey(
+        InstanceFlexCostAllocationPolicyDocument1,
+      ),
+      PcxFcaPolicyDocument: optionalKey(PcxFlexCostAllocationPolicyDocument1),
+      ShowBackEnabled: optionalKey(Schema_Boolean),
+      Description: optionalKey(Schema_String),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type CreateNetworkingFlexCostAllocationPolicyRequest =
+  typeof CreateNetworkingFlexCostAllocationPolicyRequest.Type;
+
+export const ModifyNetworkingFlexCostAllocationPolicyRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      FcaPolicyId: Schema_String.check(
+        isMinCodePoints(22),
+        isMaxCodePoints(22),
+        schemaPattern,
+      ),
+      NatFcaPolicyDocument: optionalKey(NatFlexCostAllocationPolicyDocument1),
+      InstanceFcaPolicyDocument: optionalKey(
+        InstanceFlexCostAllocationPolicyDocument1,
+      ),
+      PcxFcaPolicyDocument: optionalKey(PcxFlexCostAllocationPolicyDocument1),
+      ShowBackEnabled: optionalKey(Schema_Boolean),
+      Description: optionalKey(Schema_String),
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+    }),
+  );
+
+export type ModifyNetworkingFlexCostAllocationPolicyRequest =
+  typeof ModifyNetworkingFlexCostAllocationPolicyRequest.Type;
+
 export const DescribeImageReferencesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ImageIds: Schema.Array(Schema.String).check(
-        Schema.isMinLength(1),
-        Schema.isMaxLength(10),
+    Struct({
+      ImageIds: Schema_Array(Schema_String).check(
+        isMinLength(1),
+        isMaxLength(10),
       ),
-      IncludeAllResourceTypes: Schema.optionalKey(Schema.Boolean),
-      ResourceTypes: Schema.optionalKey(Schema.Array(ResourceTypeRequest)),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(5).annotate({
+      IncludeAllResourceTypes: optionalKey(Schema_Boolean),
+      ResourceTypes: optionalKey(Schema_Array(ResourceTypeRequest)),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
         ),
@@ -14147,34 +14855,28 @@ export type DescribeImageReferencesRequest =
 
 export const GetCapacityManagerMetricDataRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      MetricNames: Schema.Array(Metric1).check(
-        Schema.isMinLength(0),
-        Schema.isMaxLength(40),
-      ),
-      StartTime: Schema.String.annotate({ format: "date-time" }),
-      EndTime: Schema.String.annotate({ format: "date-time" }),
-      Period: Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(3600).annotate({
+    Struct({
+      MetricNames: Schema_Array(Metric1).check(isMinLength(0), isMaxLength(40)),
+      StartTime: Schema_String.annotate({ format: "date-time" }),
+      EndTime: Schema_String.annotate({ format: "date-time" }),
+      Period: Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(3600).annotate({
           expected: "a value greater than or equal to 3600",
         }),
       ),
-      GroupBy: Schema.optionalKey(
-        Schema.Array(GroupBy).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(20),
+      GroupBy: optionalKey(
+        Schema_Array(GroupBy).check(isMinLength(0), isMaxLength(20)),
+      ),
+      FilterBy: optionalKey(
+        Schema_Array(CapacityManagerCondition).check(
+          isMinLength(0),
+          isMaxLength(20),
         ),
       ),
-      FilterBy: Schema.optionalKey(
-        Schema.Array(CapacityManagerCondition).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(20),
-        ),
-      ),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         MetricNames: "MetricName",
@@ -14187,26 +14889,20 @@ export type GetCapacityManagerMetricDataRequest =
 
 export const GetCapacityManagerMetricDimensionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      GroupBy: Schema.Array(GroupBy).check(
-        Schema.isMinLength(0),
-        Schema.isMaxLength(20),
-      ),
-      FilterBy: Schema.optionalKey(
-        Schema.Array(CapacityManagerCondition).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(20),
+    Struct({
+      GroupBy: Schema_Array(GroupBy).check(isMinLength(0), isMaxLength(20)),
+      FilterBy: optionalKey(
+        Schema_Array(CapacityManagerCondition).check(
+          isMinLength(0),
+          isMaxLength(20),
         ),
       ),
-      StartTime: Schema.String.annotate({ format: "date-time" }),
-      EndTime: Schema.String.annotate({ format: "date-time" }),
-      MetricNames: Schema.Array(Metric1).check(
-        Schema.isMinLength(0),
-        Schema.isMaxLength(40),
-      ),
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      StartTime: Schema_String.annotate({ format: "date-time" }),
+      EndTime: Schema_String.annotate({ format: "date-time" }),
+      MetricNames: Schema_Array(Metric1).check(isMinLength(0), isMaxLength(40)),
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         MetricNames: "MetricName",
@@ -14219,10 +14915,10 @@ export type GetCapacityManagerMetricDimensionsRequest =
 
 export const GetFlowLogsIntegrationTemplateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      FlowLogId: Schema.String,
-      ConfigDeliveryS3DestinationArn: Schema.String,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      FlowLogId: Schema_String,
+      ConfigDeliveryS3DestinationArn: Schema_String,
       IntegrateServices: IntegrateServices,
     }).pipe(
       encodeKeys({
@@ -14236,17 +14932,17 @@ export type GetFlowLogsIntegrationTemplateRequest =
 
 export const ModifyFpgaImageAttributeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      FpgaImageId: Schema.String,
-      Attribute: Schema.optionalKey(FpgaImageAttributeName),
-      OperationType: Schema.optionalKey(OperationType),
-      UserIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      UserGroups: Schema.optionalKey(Schema.Array(Schema.String)),
-      ProductCodes: Schema.optionalKey(Schema.Array(Schema.String)),
-      LoadPermission: Schema.optionalKey(LoadPermissionModifications),
-      Description: Schema.optionalKey(Schema.String),
-      Name: Schema.optionalKey(Schema.String),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      FpgaImageId: Schema_String,
+      Attribute: optionalKey(FpgaImageAttributeName),
+      OperationType: optionalKey(OperationType),
+      UserIds: optionalKey(Schema_Array(Schema_String)),
+      UserGroups: optionalKey(Schema_Array(Schema_String)),
+      ProductCodes: optionalKey(Schema_Array(Schema_String)),
+      LoadPermission: optionalKey(LoadPermissionModifications),
+      Description: optionalKey(Schema_String),
+      Name: optionalKey(Schema_String),
     }).pipe(
       encodeKeys({
         UserIds: "UserId",
@@ -14261,20 +14957,20 @@ export type ModifyFpgaImageAttributeRequest =
 
 export const ModifyImageAttributeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Attribute: Schema.optionalKey(Schema.String),
-      Description: Schema.optionalKey(AttributeValue1),
-      ImageId: Schema.String,
-      LaunchPermission: Schema.optionalKey(LaunchPermissionModifications),
-      OperationType: Schema.optionalKey(OperationType),
-      ProductCodes: Schema.optionalKey(Schema.Array(Schema.String)),
-      UserGroups: Schema.optionalKey(Schema.Array(Schema.String)),
-      UserIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Value: Schema.optionalKey(Schema.String),
-      OrganizationArns: Schema.optionalKey(Schema.Array(Schema.String)),
-      OrganizationalUnitArns: Schema.optionalKey(Schema.Array(Schema.String)),
-      ImdsSupport: Schema.optionalKey(AttributeValue1),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      Attribute: optionalKey(Schema_String),
+      Description: optionalKey(AttributeValue1),
+      ImageId: Schema_String,
+      LaunchPermission: optionalKey(LaunchPermissionModifications),
+      OperationType: optionalKey(OperationType),
+      ProductCodes: optionalKey(Schema_Array(Schema_String)),
+      UserGroups: optionalKey(Schema_Array(Schema_String)),
+      UserIds: optionalKey(Schema_Array(Schema_String)),
+      Value: optionalKey(Schema_String),
+      OrganizationArns: optionalKey(Schema_Array(Schema_String)),
+      OrganizationalUnitArns: optionalKey(Schema_Array(Schema_String)),
+      ImdsSupport: optionalKey(AttributeValue1),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         ProductCodes: "ProductCode",
@@ -14291,16 +14987,14 @@ export type ModifyImageAttributeRequest =
 
 export const ModifySnapshotAttributeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Attribute: Schema.optionalKey(SnapshotAttributeName),
-      CreateVolumePermission: Schema.optionalKey(
-        CreateVolumePermissionModifications,
-      ),
-      GroupNames: Schema.optionalKey(Schema.Array(Schema.String)),
-      OperationType: Schema.optionalKey(OperationType),
-      SnapshotId: Schema.String,
-      UserIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      Attribute: optionalKey(SnapshotAttributeName),
+      CreateVolumePermission: optionalKey(CreateVolumePermissionModifications),
+      GroupNames: optionalKey(Schema_Array(Schema_String)),
+      OperationType: optionalKey(OperationType),
+      SnapshotId: Schema_String,
+      UserIds: optionalKey(Schema_Array(Schema_String)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         GroupNames: "UserGroup",
@@ -14314,13 +15008,13 @@ export type ModifySnapshotAttributeRequest =
 
 export const ModifyVpnTunnelOptionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      VpnConnectionId: Schema.String,
-      VpnTunnelOutsideIpAddress: Schema.String,
+    Struct({
+      VpnConnectionId: Schema_String,
+      VpnTunnelOutsideIpAddress: Schema_String,
       TunnelOptions: ModifyVpnTunnelOptionsSpecification,
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SkipTunnelReplacement: Schema.optionalKey(Schema.Boolean),
-      PreSharedKeyStorage: Schema.optionalKey(Schema.String),
+      DryRun: optionalKey(Schema_Boolean),
+      SkipTunnelReplacement: optionalKey(Schema_Boolean),
+      PreSharedKeyStorage: optionalKey(Schema_String),
     }),
 );
 
@@ -14329,9 +15023,9 @@ export type ModifyVpnTunnelOptionsRequest =
 
 export const ReplaceImageCriteriaInAllowedImagesSettingsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ImageCriteria: Schema.optionalKey(Schema.Array(ImageCriterionRequest)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      ImageCriteria: optionalKey(Schema_Array(ImageCriterionRequest)),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         ImageCriteria: "ImageCriterion",
@@ -14342,70 +15036,234 @@ export const ReplaceImageCriteriaInAllowedImagesSettingsRequest =
 export type ReplaceImageCriteriaInAllowedImagesSettingsRequest =
   typeof ReplaceImageCriteriaInAllowedImagesSettingsRequest.Type;
 
+export const RunScheduledInstancesRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ClientToken: optionalKey(Schema_String),
+      DryRun: optionalKey(Schema_Boolean),
+      InstanceCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      LaunchSpecification: ScheduledInstancesLaunchSpecification,
+      ScheduledInstanceId: Schema_String,
+    }),
+);
+
+export type RunScheduledInstancesRequest =
+  typeof RunScheduledInstancesRequest.Type;
+
+export const CreateNetworkInsightsAccessScopeRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      MatchPaths: optionalKey(Schema_Array(AccessScopePathRequest)),
+      ExcludePaths: optionalKey(Schema_Array(AccessScopePathRequest)),
+      ClientToken: Schema_String,
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
+    }).pipe(
+      encodeKeys({
+        MatchPaths: "MatchPath",
+        ExcludePaths: "ExcludePath",
+        TagSpecifications: "TagSpecification",
+      }),
+    ),
+  );
+
+export type CreateNetworkInsightsAccessScopeRequest =
+  typeof CreateNetworkInsightsAccessScopeRequest.Type;
+
+export const CreateVpnConnectionRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    CustomerGatewayId: Schema_String,
+    Type: Schema_String,
+    VpnGatewayId: optionalKey(Schema_String),
+    TransitGatewayId: optionalKey(Schema_String),
+    VpnConcentratorId: optionalKey(Schema_String),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    PreSharedKeyStorage: optionalKey(Schema_String),
+    DryRun: optionalKey(Schema_Boolean),
+    Options: optionalKey(VpnConnectionOptionsSpecification),
+  }).pipe(
+    encodeKeys({
+      TagSpecifications: "TagSpecification",
+    }),
+  ),
+);
+
+export type CreateVpnConnectionRequest = typeof CreateVpnConnectionRequest.Type;
+
+export const CreateCapacityReservationFleetRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      AllocationStrategy: optionalKey(Schema_String),
+      ClientToken: optionalKey(Schema_String),
+      InstanceTypeSpecifications: optionalKey(
+        Schema_Array(ReservationFleetInstanceSpecification),
+      ),
+      InstanceRequirements: optionalKey(InstanceRequirementsRequest1),
+      AvailabilityZone: optionalKey(Schema_String),
+      AvailabilityZoneId: optionalKey(Schema_String),
+      Tenancy: optionalKey(FleetCapacityReservationTenancy1),
+      TotalTargetCapacity: Schema_Number.check(Schema_isFinite()),
+      EndDate: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      InstanceMatchCriteria: optionalKey(FleetInstanceMatchCriteria1),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      DryRun: optionalKey(Schema_Boolean),
+    }).pipe(
+      encodeKeys({
+        InstanceTypeSpecifications: "InstanceTypeSpecification",
+        TagSpecifications: "TagSpecification",
+      }),
+    ),
+  );
+
+export type CreateCapacityReservationFleetRequest =
+  typeof CreateCapacityReservationFleetRequest.Type;
+
+export const GetInstanceTypesFromInstanceRequirementsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ArchitectureTypes: Schema_Array(ArchitectureType1).check(
+        isMinLength(0),
+        isMaxLength(3),
+      ),
+      VirtualizationTypes: Schema_Array(VirtualizationType1).check(
+        isMinLength(0),
+        isMaxLength(2),
+      ),
+      InstanceRequirements: InstanceRequirementsRequest1,
+      MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NextToken: optionalKey(Schema_String),
+      Context: optionalKey(Schema_String),
+    }).pipe(
+      encodeKeys({
+        ArchitectureTypes: "ArchitectureType",
+        VirtualizationTypes: "VirtualizationType",
+      }),
+    ),
+  );
+
+export type GetInstanceTypesFromInstanceRequirementsRequest =
+  typeof GetInstanceTypesFromInstanceRequirementsRequest.Type;
+
+export const CreateImageRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    SnapshotLocation: optionalKey(SnapshotLocationEnum),
+    BootModeOverride: optionalKey(BootModeOverrideValues),
+    DryRun: optionalKey(Schema_Boolean),
+    InstanceId: Schema_String,
+    Name: Schema_String.check(isMinCodePoints(3), isMaxCodePoints(128)),
+    Description: optionalKey(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(255)),
+    ),
+    NoReboot: optionalKey(Schema_Boolean),
+    BlockDeviceMappings: optionalKey(Schema_Array(BlockDeviceMapping1)),
+  }).pipe(
+    encodeKeys({
+      TagSpecifications: "TagSpecification",
+      BlockDeviceMappings: "BlockDeviceMapping",
+    }),
+  ),
+);
+
+export type CreateImageRequest = typeof CreateImageRequest.Type;
+
+export const RegisterImageRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ImageLocation: optionalKey(Schema_String),
+    BillingProducts: optionalKey(Schema_Array(Schema_String)),
+    BootMode: optionalKey(BootModeValues1),
+    TpmSupport: optionalKey(TpmSupportValues1),
+    UefiData: optionalKey(
+      Schema_String.annotate({ format: "password" }).check(
+        isMinCodePoints(0),
+        isMaxCodePoints(64000),
+      ),
+    ),
+    ImdsSupport: optionalKey(ImdsSupportValues1),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    DryRun: optionalKey(Schema_Boolean),
+    Name: Schema_String.check(isMinCodePoints(3), isMaxCodePoints(128)),
+    Description: optionalKey(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(255)),
+    ),
+    Architecture: optionalKey(ArchitectureValues1),
+    KernelId: optionalKey(Schema_String),
+    RamdiskId: optionalKey(Schema_String),
+    RootDeviceName: optionalKey(Schema_String),
+    BlockDeviceMappings: optionalKey(Schema_Array(BlockDeviceMapping1)),
+    VirtualizationType: optionalKey(Schema_String),
+    SriovNetSupport: optionalKey(Schema_String),
+    EnaSupport: optionalKey(Schema_Boolean),
+  }).pipe(
+    encodeKeys({
+      BillingProducts: "BillingProduct",
+      TagSpecifications: "TagSpecification",
+      BlockDeviceMappings: "BlockDeviceMapping",
+    }),
+  ),
+);
+
+export type RegisterImageRequest = typeof RegisterImageRequest.Type;
+
 export const RunInstancesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BlockDeviceMappings: Schema.optionalKey(Schema.Array(BlockDeviceMapping1)),
-    ImageId: Schema.optionalKey(Schema.String),
-    InstanceType: Schema.optionalKey(InstanceType1),
-    Ipv6AddressCount: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
+  Struct({
+    BlockDeviceMappings: optionalKey(Schema_Array(BlockDeviceMapping1)),
+    ImageId: optionalKey(Schema_String),
+    InstanceType: optionalKey(InstanceType1),
+    Ipv6AddressCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Ipv6Addresses: optionalKey(Schema_Array(InstanceIpv6Address1)),
+    KernelId: optionalKey(Schema_String),
+    KeyName: optionalKey(Schema_String),
+    MaxCount: Schema_Number.check(Schema_isFinite()),
+    MinCount: Schema_Number.check(Schema_isFinite()),
+    Monitoring: optionalKey(RunInstancesMonitoringEnabled1),
+    Placement: optionalKey(Placement1),
+    RamdiskId: optionalKey(Schema_String),
+    SecurityGroupIds: optionalKey(Schema_Array(Schema_String)),
+    SecurityGroups: optionalKey(Schema_Array(Schema_String)),
+    SubnetId: optionalKey(Schema_String),
+    UserData: optionalKey(Schema_String.annotate({ format: "password" })),
+    ElasticGpuSpecification: optionalKey(Schema_Array(ElasticGpuSpecification)),
+    ElasticInferenceAccelerators: optionalKey(
+      Schema_Array(ElasticInferenceAccelerator),
     ),
-    Ipv6Addresses: Schema.optionalKey(Schema.Array(InstanceIpv6Address1)),
-    KernelId: Schema.optionalKey(Schema.String),
-    KeyName: Schema.optionalKey(Schema.String),
-    MaxCount: Schema.Number.check(Schema.isFinite()),
-    MinCount: Schema.Number.check(Schema.isFinite()),
-    Monitoring: Schema.optionalKey(RunInstancesMonitoringEnabled1),
-    Placement: Schema.optionalKey(Placement1),
-    RamdiskId: Schema.optionalKey(Schema.String),
-    SecurityGroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    SecurityGroups: Schema.optionalKey(Schema.Array(Schema.String)),
-    SubnetId: Schema.optionalKey(Schema.String),
-    UserData: Schema.optionalKey(
-      Schema.String.annotate({ format: "password" }),
-    ),
-    ElasticGpuSpecification: Schema.optionalKey(
-      Schema.Array(ElasticGpuSpecification),
-    ),
-    ElasticInferenceAccelerators: Schema.optionalKey(
-      Schema.Array(ElasticInferenceAccelerator),
-    ),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    LaunchTemplate: Schema.optionalKey(LaunchTemplateSpecification),
-    InstanceMarketOptions: Schema.optionalKey(InstanceMarketOptionsRequest),
-    CreditSpecification: Schema.optionalKey(CreditSpecificationRequest),
-    CpuOptions: Schema.optionalKey(CpuOptionsRequest),
-    CapacityReservationSpecification: Schema.optionalKey(
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    LaunchTemplate: optionalKey(LaunchTemplateSpecification),
+    InstanceMarketOptions: optionalKey(InstanceMarketOptionsRequest),
+    CreditSpecification: optionalKey(CreditSpecificationRequest),
+    CpuOptions: optionalKey(CpuOptionsRequest),
+    CapacityReservationSpecification: optionalKey(
       CapacityReservationSpecification,
     ),
-    HibernationOptions: Schema.optionalKey(HibernationOptionsRequest),
-    LicenseSpecifications: Schema.optionalKey(
-      Schema.Array(LicenseConfigurationRequest),
+    HibernationOptions: optionalKey(HibernationOptionsRequest),
+    LicenseSpecifications: optionalKey(
+      Schema_Array(LicenseConfigurationRequest),
     ),
-    MetadataOptions: Schema.optionalKey(InstanceMetadataOptionsRequest),
-    EnclaveOptions: Schema.optionalKey(EnclaveOptionsRequest),
-    PrivateDnsNameOptions: Schema.optionalKey(PrivateDnsNameOptionsRequest),
-    MaintenanceOptions: Schema.optionalKey(InstanceMaintenanceOptionsRequest),
-    DisableApiStop: Schema.optionalKey(Schema.Boolean),
-    EnablePrimaryIpv6: Schema.optionalKey(Schema.Boolean),
-    NetworkPerformanceOptions: Schema.optionalKey(
+    MetadataOptions: optionalKey(InstanceMetadataOptionsRequest),
+    EnclaveOptions: optionalKey(EnclaveOptionsRequest),
+    PrivateDnsNameOptions: optionalKey(PrivateDnsNameOptionsRequest),
+    MaintenanceOptions: optionalKey(InstanceMaintenanceOptionsRequest),
+    DisableApiStop: optionalKey(Schema_Boolean),
+    EnablePrimaryIpv6: optionalKey(Schema_Boolean),
+    NetworkPerformanceOptions: optionalKey(
       InstanceNetworkPerformanceOptionsRequest,
     ),
-    Operator: Schema.optionalKey(OperatorRequest),
-    SecondaryInterfaces: Schema.optionalKey(
-      Schema.Array(InstanceSecondaryInterfaceSpecificationRequest),
+    Operator: optionalKey(OperatorRequest),
+    SecondaryInterfaces: optionalKey(
+      Schema_Array(InstanceSecondaryInterfaceSpecificationRequest),
     ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    DisableApiTermination: Schema.optionalKey(Schema.Boolean),
-    InstanceInitiatedShutdownBehavior: Schema.optionalKey(ShutdownBehavior1),
-    PrivateIpAddress: Schema.optionalKey(Schema.String),
-    ClientToken: Schema.optionalKey(Schema.String),
-    AdditionalInfo: Schema.optionalKey(Schema.String),
-    NetworkInterfaces: Schema.optionalKey(
-      Schema.Array(InstanceNetworkInterfaceSpecification1),
+    DryRun: optionalKey(Schema_Boolean),
+    DisableApiTermination: optionalKey(Schema_Boolean),
+    InstanceInitiatedShutdownBehavior: optionalKey(ShutdownBehavior1),
+    PrivateIpAddress: optionalKey(Schema_String),
+    ClientToken: optionalKey(Schema_String),
+    AdditionalInfo: optionalKey(Schema_String),
+    NetworkInterfaces: optionalKey(
+      Schema_Array(InstanceNetworkInterfaceSpecification1),
     ),
-    IamInstanceProfile: Schema.optionalKey(IamInstanceProfileSpecification1),
-    EbsOptimized: Schema.optionalKey(Schema.Boolean),
+    IamInstanceProfile: optionalKey(IamInstanceProfileSpecification1),
+    EbsOptimized: optionalKey(Schema_Boolean),
   }).pipe(
     encodeKeys({
       BlockDeviceMappings: "BlockDeviceMapping",
@@ -14423,166 +15281,18 @@ export const RunInstancesRequest = /* @__PURE__ */ initializeSchema(() =>
 
 export type RunInstancesRequest = typeof RunInstancesRequest.Type;
 
-export const RunScheduledInstancesRequest = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Struct({
-      ClientToken: Schema.optionalKey(Schema.String),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      InstanceCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      LaunchSpecification: ScheduledInstancesLaunchSpecification,
-      ScheduledInstanceId: Schema.String,
-    }),
-);
-
-export type RunScheduledInstancesRequest =
-  typeof RunScheduledInstancesRequest.Type;
-
-export const CreateNetworkInsightsAccessScopeRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      MatchPaths: Schema.optionalKey(Schema.Array(AccessScopePathRequest)),
-      ExcludePaths: Schema.optionalKey(Schema.Array(AccessScopePathRequest)),
-      ClientToken: Schema.String,
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-    }).pipe(
-      encodeKeys({
-        MatchPaths: "MatchPath",
-        ExcludePaths: "ExcludePath",
-        TagSpecifications: "TagSpecification",
-      }),
-    ),
-  );
-
-export type CreateNetworkInsightsAccessScopeRequest =
-  typeof CreateNetworkInsightsAccessScopeRequest.Type;
-
-export const CreateVpnConnectionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CustomerGatewayId: Schema.String,
-    Type: Schema.String,
-    VpnGatewayId: Schema.optionalKey(Schema.String),
-    TransitGatewayId: Schema.optionalKey(Schema.String),
-    VpnConcentratorId: Schema.optionalKey(Schema.String),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    PreSharedKeyStorage: Schema.optionalKey(Schema.String),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Options: Schema.optionalKey(VpnConnectionOptionsSpecification),
-  }).pipe(
-    encodeKeys({
-      TagSpecifications: "TagSpecification",
-    }),
-  ),
-);
-
-export type CreateVpnConnectionRequest = typeof CreateVpnConnectionRequest.Type;
-
-export const RequestSpotInstancesRequest = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Struct({
-      LaunchSpecification: Schema.optionalKey(RequestSpotLaunchSpecification),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      InstanceInterruptionBehavior: Schema.optionalKey(
-        InstanceInterruptionBehavior1,
-      ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      SpotPrice: Schema.optionalKey(Schema.String),
-      ClientToken: Schema.optionalKey(Schema.String),
-      InstanceCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      Type: Schema.optionalKey(SpotInstanceType1),
-      ValidFrom: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      ValidUntil: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      LaunchGroup: Schema.optionalKey(Schema.String),
-      AvailabilityZoneGroup: Schema.optionalKey(Schema.String),
-      BlockDurationMinutes: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-    }).pipe(
-      encodeKeys({
-        TagSpecifications: "TagSpecification",
-      }),
-    ),
-);
-
-export type RequestSpotInstancesRequest =
-  typeof RequestSpotInstancesRequest.Type;
-
-export const CreateCapacityReservationFleetRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AllocationStrategy: Schema.optionalKey(Schema.String),
-      ClientToken: Schema.optionalKey(Schema.String),
-      InstanceTypeSpecifications: Schema.optionalKey(
-        Schema.Array(ReservationFleetInstanceSpecification),
-      ),
-      InstanceRequirements: Schema.optionalKey(InstanceRequirementsRequest1),
-      AvailabilityZone: Schema.optionalKey(Schema.String),
-      AvailabilityZoneId: Schema.optionalKey(Schema.String),
-      Tenancy: Schema.optionalKey(FleetCapacityReservationTenancy1),
-      TotalTargetCapacity: Schema.Number.check(Schema.isFinite()),
-      EndDate: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      InstanceMatchCriteria: Schema.optionalKey(FleetInstanceMatchCriteria1),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-    }).pipe(
-      encodeKeys({
-        InstanceTypeSpecifications: "InstanceTypeSpecification",
-        TagSpecifications: "TagSpecification",
-      }),
-    ),
-  );
-
-export type CreateCapacityReservationFleetRequest =
-  typeof CreateCapacityReservationFleetRequest.Type;
-
-export const GetInstanceTypesFromInstanceRequirementsRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ArchitectureTypes: Schema.Array(ArchitectureType1).check(
-        Schema.isMinLength(0),
-        Schema.isMaxLength(3),
-      ),
-      VirtualizationTypes: Schema.Array(VirtualizationType1).check(
-        Schema.isMinLength(0),
-        Schema.isMaxLength(2),
-      ),
-      InstanceRequirements: InstanceRequirementsRequest1,
-      MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      NextToken: Schema.optionalKey(Schema.String),
-      Context: Schema.optionalKey(Schema.String),
-    }).pipe(
-      encodeKeys({
-        ArchitectureTypes: "ArchitectureType",
-        VirtualizationTypes: "VirtualizationType",
-      }),
-    ),
-  );
-
-export type GetInstanceTypesFromInstanceRequirementsRequest =
-  typeof GetInstanceTypesFromInstanceRequirementsRequest.Type;
-
 export const CreateLaunchTemplateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
-      LaunchTemplateName: Schema.String,
-      VersionDescription: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinCodePoints(0),
-          Schema.isMaxCodePoints(255),
-        ),
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
+      LaunchTemplateName: Schema_String,
+      VersionDescription: optionalKey(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(255)),
       ),
       LaunchTemplateData: RequestLaunchTemplateData,
-      Operator: Schema.optionalKey(OperatorRequest),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+      Operator: optionalKey(OperatorRequest),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     }).pipe(
       encodeKeys({
         TagSpecifications: "TagSpecification",
@@ -14595,26 +15305,23 @@ export type CreateLaunchTemplateRequest =
 
 export const CreateLaunchTemplateVersionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      ClientToken: Schema.optionalKey(Schema.String),
-      LaunchTemplateId: Schema.optionalKey(Schema.String),
-      LaunchTemplateName: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinCodePoints(3),
-          Schema.isMaxCodePoints(128),
-          schemaPattern_4,
+    Struct({
+      DryRun: optionalKey(Schema_Boolean),
+      ClientToken: optionalKey(Schema_String),
+      LaunchTemplateId: optionalKey(Schema_String),
+      LaunchTemplateName: optionalKey(
+        Schema_String.check(
+          isMinCodePoints(3),
+          isMaxCodePoints(128),
+          schemaPattern_6,
         ),
       ),
-      SourceVersion: Schema.optionalKey(Schema.String),
-      VersionDescription: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinCodePoints(0),
-          Schema.isMaxCodePoints(255),
-        ),
+      SourceVersion: optionalKey(Schema_String),
+      VersionDescription: optionalKey(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(255)),
       ),
       LaunchTemplateData: RequestLaunchTemplateData,
-      ResolveAlias: Schema.optionalKey(Schema.Boolean),
+      ResolveAlias: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -14623,29 +15330,26 @@ export type CreateLaunchTemplateVersionRequest =
 
 export const GetCapacityManagerSupportabilityScoresRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       MarketType: SupportabilityMarketType,
-      CapacityAmount: Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+      CapacityAmount: Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
       CapacityUnit: CapacityUnit,
-      CapacityAvailabilityZoneIds: Schema.Array(Schema.String).check(
-        Schema.isMinLength(0),
-        Schema.isMaxLength(10),
+      CapacityAvailabilityZoneIds: Schema_Array(Schema_String).check(
+        isMinLength(0),
+        isMaxLength(10),
       ),
-      InstanceTypes: Schema.optionalKey(
-        Schema.Array(Schema.String).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(50),
-        ),
+      InstanceTypes: optionalKey(
+        Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(50)),
       ),
-      InstanceRequirementsWithMetadata: Schema.optionalKey(
+      InstanceRequirementsWithMetadata: optionalKey(
         InstanceRequirementsWithMetadataRequest,
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         CapacityAvailabilityZoneIds: "CapacityAvailabilityZoneId",
@@ -14659,47 +15363,41 @@ export type GetCapacityManagerSupportabilityScoresRequest =
 
 export const GetSpotPlacementScoresRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      InstanceTypes: Schema.optionalKey(
-        Schema.Array(Schema.String).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(1000),
-        ),
+    Struct({
+      InstanceTypes: optionalKey(
+        Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(1000)),
       ),
-      TargetCapacity: Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+      TargetCapacity: Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(2000000000).annotate({
+        isLessThanOrEqualTo(2000000000).annotate({
           expected: "a value less than or equal to 2000000000",
         }),
       ),
-      TargetCapacityUnitType: Schema.optionalKey(TargetCapacityUnitType1),
-      SingleAvailabilityZone: Schema.optionalKey(Schema.Boolean),
-      RegionNames: Schema.optionalKey(
-        Schema.Array(Schema.String).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(10),
-        ),
+      TargetCapacityUnitType: optionalKey(TargetCapacityUnitType1),
+      SingleAvailabilityZone: optionalKey(Schema_Boolean),
+      RegionNames: optionalKey(
+        Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(10)),
       ),
-      InstanceRequirementsWithMetadata: Schema.optionalKey(
+      InstanceRequirementsWithMetadata: optionalKey(
         InstanceRequirementsWithMetadataRequest,
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(10).annotate({
+      DryRun: optionalKey(Schema_Boolean),
+      MaxResults: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(10).annotate({
             expected: "a value greater than or equal to 10",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      IncludeLocalZones: Schema.optionalKey(Schema.Boolean),
+      NextToken: optionalKey(Schema_String),
+      IncludeLocalZones: optionalKey(Schema_Boolean),
     }).pipe(
       encodeKeys({
         InstanceTypes: "InstanceType",
@@ -14711,32 +15409,54 @@ export const GetSpotPlacementScoresRequest = /* @__PURE__ */ initializeSchema(
 export type GetSpotPlacementScoresRequest =
   typeof GetSpotPlacementScoresRequest.Type;
 
+export const RequestSpotInstancesRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      LaunchSpecification: optionalKey(RequestSpotLaunchSpecification),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+      InstanceInterruptionBehavior: optionalKey(InstanceInterruptionBehavior1),
+      DryRun: optionalKey(Schema_Boolean),
+      SpotPrice: optionalKey(Schema_String),
+      ClientToken: optionalKey(Schema_String),
+      InstanceCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Type: optionalKey(SpotInstanceType1),
+      ValidFrom: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      ValidUntil: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      LaunchGroup: optionalKey(Schema_String),
+      AvailabilityZoneGroup: optionalKey(Schema_String),
+      BlockDurationMinutes: optionalKey(Schema_Number.check(Schema_isFinite())),
+    }).pipe(
+      encodeKeys({
+        TagSpecifications: "TagSpecification",
+      }),
+    ),
+);
+
+export type RequestSpotInstancesRequest =
+  typeof RequestSpotInstancesRequest.Type;
+
 export const CreateFleetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    ClientToken: Schema.optionalKey(Schema.String),
-    SpotOptions: Schema.optionalKey(SpotOptionsRequest),
-    OnDemandOptions: Schema.optionalKey(OnDemandOptionsRequest),
-    ReservedCapacityOptions: Schema.optionalKey(ReservedCapacityOptionsRequest),
-    ExcessCapacityTerminationPolicy: Schema.optionalKey(
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    ClientToken: optionalKey(Schema_String),
+    SpotOptions: optionalKey(SpotOptionsRequest),
+    OnDemandOptions: optionalKey(OnDemandOptionsRequest),
+    ReservedCapacityOptions: optionalKey(ReservedCapacityOptionsRequest),
+    ExcessCapacityTerminationPolicy: optionalKey(
       FleetExcessCapacityTerminationPolicy1,
     ),
-    LaunchTemplateConfigs: Schema.Array(FleetLaunchTemplateConfigRequest).check(
-      Schema.isMinLength(0),
-      Schema.isMaxLength(50),
+    LaunchTemplateConfigs: Schema_Array(FleetLaunchTemplateConfigRequest).check(
+      isMinLength(0),
+      isMaxLength(50),
     ),
     TargetCapacitySpecification: TargetCapacitySpecificationRequest,
-    TerminateInstancesWithExpiration: Schema.optionalKey(Schema.Boolean),
-    Type: Schema.optionalKey(FleetType1),
-    ValidFrom: Schema.optionalKey(
-      Schema.String.annotate({ format: "date-time" }),
-    ),
-    ValidUntil: Schema.optionalKey(
-      Schema.String.annotate({ format: "date-time" }),
-    ),
-    ReplaceUnhealthyInstances: Schema.optionalKey(Schema.Boolean),
-    TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
-    Context: Schema.optionalKey(Schema.String),
+    TerminateInstancesWithExpiration: optionalKey(Schema_Boolean),
+    Type: optionalKey(FleetType1),
+    ValidFrom: optionalKey(Schema_String.annotate({ format: "date-time" })),
+    ValidUntil: optionalKey(Schema_String.annotate({ format: "date-time" })),
+    ReplaceUnhealthyInstances: optionalKey(Schema_Boolean),
+    TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
+    Context: optionalKey(Schema_String),
   }).pipe(
     encodeKeys({
       TagSpecifications: "TagSpecification",
@@ -14747,22 +15467,22 @@ export const CreateFleetRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateFleetRequest = typeof CreateFleetRequest.Type;
 
 export const ModifyFleetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    ExcessCapacityTerminationPolicy: Schema.optionalKey(
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
+    ExcessCapacityTerminationPolicy: optionalKey(
       FleetExcessCapacityTerminationPolicy1,
     ),
-    LaunchTemplateConfigs: Schema.optionalKey(
-      Schema.Array(FleetLaunchTemplateConfigRequest).check(
-        Schema.isMinLength(0),
-        Schema.isMaxLength(50),
+    LaunchTemplateConfigs: optionalKey(
+      Schema_Array(FleetLaunchTemplateConfigRequest).check(
+        isMinLength(0),
+        isMaxLength(50),
       ),
     ),
-    FleetId: Schema.String,
-    TargetCapacitySpecification: Schema.optionalKey(
+    FleetId: Schema_String,
+    TargetCapacitySpecification: optionalKey(
       TargetCapacitySpecificationRequest,
     ),
-    Context: Schema.optionalKey(Schema.String),
+    Context: optionalKey(Schema_String),
   }).pipe(
     encodeKeys({
       LaunchTemplateConfigs: "LaunchTemplateConfig",
@@ -14774,19 +15494,15 @@ export type ModifyFleetRequest = typeof ModifyFleetRequest.Type;
 
 export const ModifySpotFleetRequestRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      LaunchTemplateConfigs: Schema.optionalKey(
-        Schema.Array(LaunchTemplateConfig1),
+    Struct({
+      LaunchTemplateConfigs: optionalKey(Schema_Array(LaunchTemplateConfig1)),
+      OnDemandTargetCapacity: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      OnDemandTargetCapacity: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      Context: Schema.optionalKey(Schema.String),
-      SpotFleetRequestId: Schema.String,
-      TargetCapacity: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      ExcessCapacityTerminationPolicy: Schema.optionalKey(
+      Context: optionalKey(Schema_String),
+      SpotFleetRequestId: Schema_String,
+      TargetCapacity: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ExcessCapacityTerminationPolicy: optionalKey(
         ExcessCapacityTerminationPolicy1,
       ),
     }).pipe(
@@ -14800,8 +15516,8 @@ export type ModifySpotFleetRequestRequest =
   typeof ModifySpotFleetRequestRequest.Type;
 
 export const RequestSpotFleetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    DryRun: optionalKey(Schema_Boolean),
     SpotFleetRequestConfig: SpotFleetRequestConfigData1,
   }),
 );

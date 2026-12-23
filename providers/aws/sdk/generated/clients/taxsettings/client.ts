@@ -3,46 +3,46 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AttachmentUploadException as Schemas_AttachmentUploadException,
-  BatchDeleteTaxRegistrationRequest as Schemas_BatchDeleteTaxRegistrationRequest,
-  BatchDeleteTaxRegistrationResponseContent as Schemas_BatchDeleteTaxRegistrationResponseContent,
-  BatchGetTaxExemptionsRequest as Schemas_BatchGetTaxExemptionsRequest,
-  BatchGetTaxExemptionsResponseContent as Schemas_BatchGetTaxExemptionsResponseContent,
-  BatchPutTaxRegistrationRequest as Schemas_BatchPutTaxRegistrationRequest,
-  BatchPutTaxRegistrationResponseContent as Schemas_BatchPutTaxRegistrationResponseContent,
-  CaseCreationLimitExceededException as Schemas_CaseCreationLimitExceededException,
-  ConflictException as Schemas_ConflictException,
-  DeleteSupplementalTaxRegistrationRequest as Schemas_DeleteSupplementalTaxRegistrationRequest,
-  DeleteTaxRegistrationRequest as Schemas_DeleteTaxRegistrationRequest,
-  GetTaxExemptionTypesRequest as Schemas_GetTaxExemptionTypesRequest,
-  GetTaxExemptionTypesResponseContent as Schemas_GetTaxExemptionTypesResponseContent,
-  GetTaxInheritanceRequest as Schemas_GetTaxInheritanceRequest,
-  GetTaxInheritanceResponseContent as Schemas_GetTaxInheritanceResponseContent,
-  GetTaxRegistrationDocumentRequest as Schemas_GetTaxRegistrationDocumentRequest,
-  GetTaxRegistrationDocumentResponseContent as Schemas_GetTaxRegistrationDocumentResponseContent,
-  GetTaxRegistrationRequest as Schemas_GetTaxRegistrationRequest,
-  GetTaxRegistrationResponseContent as Schemas_GetTaxRegistrationResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListSupplementalTaxRegistrationsRequest as Schemas_ListSupplementalTaxRegistrationsRequest,
-  ListSupplementalTaxRegistrationsResponseContent as Schemas_ListSupplementalTaxRegistrationsResponseContent,
-  ListTaxExemptionsRequest as Schemas_ListTaxExemptionsRequest,
-  ListTaxExemptionsResponseContent as Schemas_ListTaxExemptionsResponseContent,
-  ListTaxRegistrationsRequest as Schemas_ListTaxRegistrationsRequest,
-  ListTaxRegistrationsResponseContent as Schemas_ListTaxRegistrationsResponseContent,
-  PutSupplementalTaxRegistrationRequest as Schemas_PutSupplementalTaxRegistrationRequest,
-  PutSupplementalTaxRegistrationResponseContent as Schemas_PutSupplementalTaxRegistrationResponseContent,
-  PutTaxExemptionRequest as Schemas_PutTaxExemptionRequest,
-  PutTaxExemptionResponseContent as Schemas_PutTaxExemptionResponseContent,
-  PutTaxInheritanceRequest as Schemas_PutTaxInheritanceRequest,
-  PutTaxRegistrationRequest as Schemas_PutTaxRegistrationRequest,
-  PutTaxRegistrationResponseContent as Schemas_PutTaxRegistrationResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  AttachmentUploadException,
+  BatchDeleteTaxRegistrationRequest,
+  BatchDeleteTaxRegistrationResponseContent,
+  BatchGetTaxExemptionsRequest,
+  BatchGetTaxExemptionsResponseContent,
+  BatchPutTaxRegistrationRequest,
+  BatchPutTaxRegistrationResponseContent,
+  CaseCreationLimitExceededException,
+  ConflictException,
+  DeleteSupplementalTaxRegistrationRequest,
+  DeleteTaxRegistrationRequest,
+  GetTaxExemptionTypesRequest,
+  GetTaxExemptionTypesResponseContent,
+  GetTaxInheritanceRequest,
+  GetTaxInheritanceResponseContent,
+  GetTaxRegistrationDocumentRequest,
+  GetTaxRegistrationDocumentResponseContent,
+  GetTaxRegistrationRequest,
+  GetTaxRegistrationResponseContent,
+  InternalServerException,
+  ListSupplementalTaxRegistrationsRequest,
+  ListSupplementalTaxRegistrationsResponseContent,
+  ListTaxExemptionsRequest,
+  ListTaxExemptionsResponseContent,
+  ListTaxRegistrationsRequest,
+  ListTaxRegistrationsResponseContent,
+  PutSupplementalTaxRegistrationRequest,
+  PutSupplementalTaxRegistrationResponseContent,
+  PutTaxExemptionRequest,
+  PutTaxExemptionResponseContent,
+  PutTaxInheritanceRequest,
+  PutTaxRegistrationRequest,
+  PutTaxRegistrationResponseContent,
+  ResourceNotFoundException,
+  ValidationException,
 } from "./schemas.js";
 
 export const taxSettingsService: AwsServiceDefinition = {
@@ -295,43 +295,43 @@ export const taxSettingsService: AwsServiceDefinition = {
 const taxSettingsErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const taxSettingsErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const taxSettingsErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const taxSettingsErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const taxSettingsErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const taxSettingsErrorAttachmentUploadException = {
   name: "AttachmentUploadException",
   retryable: null,
-  schema: Schemas_AttachmentUploadException,
+  schema: AttachmentUploadException,
 };
 
 const taxSettingsErrorCaseCreationLimitExceededException = {
   name: "CaseCreationLimitExceededException",
   retryable: null,
-  schema: Schemas_CaseCreationLimitExceededException,
+  schema: CaseCreationLimitExceededException,
 };
 
 const batchDeleteTaxRegistrationOperation = () =>
@@ -343,12 +343,12 @@ const batchDeleteTaxRegistrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchDeleteTaxRegistrationRequest.mapFields(
-        FxStruct_pick(["accountIds"]),
+      payload: BatchDeleteTaxRegistrationRequest.mapFields(
+        pick(["accountIds"]),
       ),
     },
-    input: Schemas_BatchDeleteTaxRegistrationRequest,
-    output: Schemas_BatchDeleteTaxRegistrationResponseContent,
+    input: BatchDeleteTaxRegistrationRequest,
+    output: BatchDeleteTaxRegistrationResponseContent,
     errors: [
       taxSettingsErrorConflictException,
       taxSettingsErrorInternalServerException,
@@ -365,12 +365,10 @@ const batchGetTaxExemptionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchGetTaxExemptionsRequest.mapFields(
-        FxStruct_pick(["accountIds"]),
-      ),
+      payload: BatchGetTaxExemptionsRequest.mapFields(pick(["accountIds"])),
     },
-    input: Schemas_BatchGetTaxExemptionsRequest,
-    output: Schemas_BatchGetTaxExemptionsResponseContent,
+    input: BatchGetTaxExemptionsRequest,
+    output: BatchGetTaxExemptionsResponseContent,
     errors: [
       taxSettingsErrorInternalServerException,
       taxSettingsErrorResourceNotFoundException,
@@ -387,12 +385,12 @@ const batchPutTaxRegistrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchPutTaxRegistrationRequest.mapFields(
-        FxStruct_pick(["accountIds", "taxRegistrationEntry"]),
+      payload: BatchPutTaxRegistrationRequest.mapFields(
+        pick(["accountIds", "taxRegistrationEntry"]),
       ),
     },
-    input: Schemas_BatchPutTaxRegistrationRequest,
-    output: Schemas_BatchPutTaxRegistrationResponseContent,
+    input: BatchPutTaxRegistrationRequest,
+    output: BatchPutTaxRegistrationResponseContent,
     errors: [
       taxSettingsErrorConflictException,
       taxSettingsErrorInternalServerException,
@@ -409,12 +407,12 @@ const deleteSupplementalTaxRegistrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteSupplementalTaxRegistrationRequest.mapFields(
-        FxStruct_pick(["authorityId"]),
+      payload: DeleteSupplementalTaxRegistrationRequest.mapFields(
+        pick(["authorityId"]),
       ),
     },
-    input: Schemas_DeleteSupplementalTaxRegistrationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteSupplementalTaxRegistrationRequest,
+    output: Empty(200),
     errors: [
       taxSettingsErrorConflictException,
       taxSettingsErrorInternalServerException,
@@ -432,12 +430,10 @@ const deleteTaxRegistrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteTaxRegistrationRequest.mapFields(
-        FxStruct_pick(["accountId"]),
-      ),
+      payload: DeleteTaxRegistrationRequest.mapFields(pick(["accountId"])),
     },
-    input: Schemas_DeleteTaxRegistrationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteTaxRegistrationRequest,
+    output: Empty(200),
     errors: [
       taxSettingsErrorConflictException,
       taxSettingsErrorInternalServerException,
@@ -455,8 +451,8 @@ const getTaxExemptionTypesOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_GetTaxExemptionTypesRequest,
-    output: Schemas_GetTaxExemptionTypesResponseContent,
+    input: GetTaxExemptionTypesRequest,
+    output: GetTaxExemptionTypesResponseContent,
     errors: [
       taxSettingsErrorInternalServerException,
       taxSettingsErrorResourceNotFoundException,
@@ -473,8 +469,8 @@ const getTaxInheritanceOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_GetTaxInheritanceRequest,
-    output: Schemas_GetTaxInheritanceResponseContent,
+    input: GetTaxInheritanceRequest,
+    output: GetTaxInheritanceResponseContent,
     errors: [
       taxSettingsErrorInternalServerException,
       taxSettingsErrorResourceNotFoundException,
@@ -491,12 +487,10 @@ const getTaxRegistrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetTaxRegistrationRequest.mapFields(
-        FxStruct_pick(["accountId"]),
-      ),
+      payload: GetTaxRegistrationRequest.mapFields(pick(["accountId"])),
     },
-    input: Schemas_GetTaxRegistrationRequest,
-    output: Schemas_GetTaxRegistrationResponseContent,
+    input: GetTaxRegistrationRequest,
+    output: GetTaxRegistrationResponseContent,
     errors: [
       taxSettingsErrorInternalServerException,
       taxSettingsErrorResourceNotFoundException,
@@ -513,12 +507,12 @@ const getTaxRegistrationDocumentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetTaxRegistrationDocumentRequest.mapFields(
-        FxStruct_pick(["destinationS3Location", "taxDocumentMetadata"]),
+      payload: GetTaxRegistrationDocumentRequest.mapFields(
+        pick(["destinationS3Location", "taxDocumentMetadata"]),
       ),
     },
-    input: Schemas_GetTaxRegistrationDocumentRequest,
-    output: Schemas_GetTaxRegistrationDocumentResponseContent,
+    input: GetTaxRegistrationDocumentRequest,
+    output: GetTaxRegistrationDocumentResponseContent,
     errors: [
       taxSettingsErrorInternalServerException,
       taxSettingsErrorValidationException,
@@ -538,12 +532,12 @@ const listSupplementalTaxRegistrationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListSupplementalTaxRegistrationsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      payload: ListSupplementalTaxRegistrationsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListSupplementalTaxRegistrationsRequest,
-    output: Schemas_ListSupplementalTaxRegistrationsResponseContent,
+    input: ListSupplementalTaxRegistrationsRequest,
+    output: ListSupplementalTaxRegistrationsResponseContent,
     errors: [
       taxSettingsErrorInternalServerException,
       taxSettingsErrorResourceNotFoundException,
@@ -564,12 +558,12 @@ const listTaxExemptionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListTaxExemptionsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      payload: ListTaxExemptionsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListTaxExemptionsRequest,
-    output: Schemas_ListTaxExemptionsResponseContent,
+    input: ListTaxExemptionsRequest,
+    output: ListTaxExemptionsResponseContent,
     errors: [
       taxSettingsErrorInternalServerException,
       taxSettingsErrorResourceNotFoundException,
@@ -590,12 +584,12 @@ const listTaxRegistrationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListTaxRegistrationsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      payload: ListTaxRegistrationsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListTaxRegistrationsRequest,
-    output: Schemas_ListTaxRegistrationsResponseContent,
+    input: ListTaxRegistrationsRequest,
+    output: ListTaxRegistrationsResponseContent,
     errors: [
       taxSettingsErrorInternalServerException,
       taxSettingsErrorResourceNotFoundException,
@@ -612,12 +606,12 @@ const putSupplementalTaxRegistrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutSupplementalTaxRegistrationRequest.mapFields(
-        FxStruct_pick(["taxRegistrationEntry"]),
+      payload: PutSupplementalTaxRegistrationRequest.mapFields(
+        pick(["taxRegistrationEntry"]),
       ),
     },
-    input: Schemas_PutSupplementalTaxRegistrationRequest,
-    output: Schemas_PutSupplementalTaxRegistrationResponseContent,
+    input: PutSupplementalTaxRegistrationRequest,
+    output: PutSupplementalTaxRegistrationResponseContent,
     errors: [
       taxSettingsErrorConflictException,
       taxSettingsErrorInternalServerException,
@@ -634,8 +628,8 @@ const putTaxExemptionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutTaxExemptionRequest.mapFields(
-        FxStruct_pick([
+      payload: PutTaxExemptionRequest.mapFields(
+        pick([
           "exemptionCertificate",
           "accountIds",
           "authority",
@@ -643,8 +637,8 @@ const putTaxExemptionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_PutTaxExemptionRequest,
-    output: Schemas_PutTaxExemptionResponseContent,
+    input: PutTaxExemptionRequest,
+    output: PutTaxExemptionResponseContent,
     errors: [
       taxSettingsErrorAccessDeniedException,
       taxSettingsErrorAttachmentUploadException,
@@ -664,12 +658,10 @@ const putTaxInheritanceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutTaxInheritanceRequest.mapFields(
-        FxStruct_pick(["heritageStatus"]),
-      ),
+      payload: PutTaxInheritanceRequest.mapFields(pick(["heritageStatus"])),
     },
-    input: Schemas_PutTaxInheritanceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutTaxInheritanceRequest,
+    output: Empty(200),
     errors: [
       taxSettingsErrorConflictException,
       taxSettingsErrorInternalServerException,
@@ -687,12 +679,12 @@ const putTaxRegistrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutTaxRegistrationRequest.mapFields(
-        FxStruct_pick(["accountId", "taxRegistrationEntry"]),
+      payload: PutTaxRegistrationRequest.mapFields(
+        pick(["accountId", "taxRegistrationEntry"]),
       ),
     },
-    input: Schemas_PutTaxRegistrationRequest,
-    output: Schemas_PutTaxRegistrationResponseContent,
+    input: PutTaxRegistrationRequest,
+    output: PutTaxRegistrationResponseContent,
     errors: [
       taxSettingsErrorConflictException,
       taxSettingsErrorInternalServerException,
@@ -702,7 +694,7 @@ const putTaxRegistrationOperation = () =>
 
 /** Deletes tax registration for multiple accounts in batch. This can be used to delete tax registrations for up to five accounts in one batch. */
 export const makeBatchDeleteTaxRegistration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(
       batchDeleteTaxRegistrationOperation(),
     ),
@@ -710,19 +702,19 @@ export const makeBatchDeleteTaxRegistration = () =>
 
 /** Get the active tax exemptions for a given list of accounts. The IAM action is tax:GetExemptions. */
 export const makeBatchGetTaxExemptions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(batchGetTaxExemptionsOperation()),
   );
 
 /** Adds or updates tax registration for multiple accounts in batch. This can be used to add or update tax registrations for up to five accounts in one batch. You can't set a TRN if there's a pending TRN. You'll need to delete the pending TRN first. */
 export const makeBatchPutTaxRegistration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(batchPutTaxRegistrationOperation()),
   );
 
 /** Deletes a supplemental tax registration for a single account. Success means AWS accepted the request. */
 export const makeDeleteSupplementalTaxRegistration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(
       deleteSupplementalTaxRegistrationOperation(),
     ),
@@ -730,31 +722,31 @@ export const makeDeleteSupplementalTaxRegistration = () =>
 
 /** Deletes tax registration for a single account. Success means AWS accepted the request. */
 export const makeDeleteTaxRegistration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(deleteTaxRegistrationOperation()),
   );
 
 /** Get supported tax exemption types. The IAM action is tax:GetExemptions. */
 export const makeGetTaxExemptionTypes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(getTaxExemptionTypesOperation()),
   );
 
 /** The get account tax inheritance status. */
 export const makeGetTaxInheritance = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(getTaxInheritanceOperation()),
   );
 
 /** Retrieves tax registration for a single account. */
 export const makeGetTaxRegistration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(getTaxRegistrationOperation()),
   );
 
 /** Downloads your tax documents to the Amazon S3 bucket that you specify in your request. */
 export const makeGetTaxRegistrationDocument = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(
       getTaxRegistrationDocumentOperation(),
     ),
@@ -762,7 +754,7 @@ export const makeGetTaxRegistrationDocument = () =>
 
 /** Retrieves supplemental tax registrations for a single account. This call returns one page. Use listSupplementalTaxRegistrationsPages to read subsequent pages. */
 export const makeListSupplementalTaxRegistrations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(
       listSupplementalTaxRegistrationsOperation(),
     ),
@@ -770,19 +762,19 @@ export const makeListSupplementalTaxRegistrations = () =>
 
 /** Retrieves the tax exemption of accounts listed in a consolidated billing family. The IAM action is tax:GetExemptions. This call returns one page. Use listTaxExemptionsPages to read subsequent pages. */
 export const makeListTaxExemptions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(listTaxExemptionsOperation()),
   );
 
 /** Retrieves the tax registration of accounts listed in a consolidated billing family. This can be used to retrieve up to 100 accounts' tax registrations in one call (default 50). This call returns one page. Use listTaxRegistrationsPages to read subsequent pages. */
 export const makeListTaxRegistrations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(listTaxRegistrationsOperation()),
   );
 
 /** Stores supplemental tax registration for a single account. */
 export const makePutSupplementalTaxRegistration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(
       putSupplementalTaxRegistrationOperation(),
     ),
@@ -790,92 +782,87 @@ export const makePutSupplementalTaxRegistration = () =>
 
 /** Adds the tax exemption for a single account or all accounts listed in a consolidated billing family. The IAM action is tax:UpdateExemptions. */
 export const makePutTaxExemption = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(putTaxExemptionOperation()),
   );
 
 /** The updated tax inheritance status. Success means AWS accepted the request. */
 export const makePutTaxInheritance = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(putTaxInheritanceOperation()),
   );
 
 /** Adds or updates tax registration for a single account. You can't set a TRN if there's a pending TRN. You'll need to delete the pending TRN first. */
 export const makePutTaxRegistration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(taxSettingsService)(putTaxRegistrationOperation()),
   );
 
 /** The makeTaxSettingsClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeTaxSettingsClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(taxSettingsService);
-    const bindOperationPages = aws.bindOperationPages(taxSettingsService);
-    const listSupplementalTaxRegistrationsOperationDefinition =
-      listSupplementalTaxRegistrationsOperation();
-    const listTaxExemptionsOperationDefinition = listTaxExemptionsOperation();
-    const listTaxRegistrationsOperationDefinition =
-      listTaxRegistrationsOperation();
-    return {
-      /** Deletes tax registration for multiple accounts in batch. This can be used to delete tax registrations for up to five accounts in one batch. */
-      batchDeleteTaxRegistration: bindOperation(
-        batchDeleteTaxRegistrationOperation(),
-      ),
-      /** Get the active tax exemptions for a given list of accounts. The IAM action is tax:GetExemptions. */
-      batchGetTaxExemptions: bindOperation(batchGetTaxExemptionsOperation()),
-      /** Adds or updates tax registration for multiple accounts in batch. This can be used to add or update tax registrations for up to five accounts in one batch. You can't set a TRN if there's a pending TRN. You'll need to delete the pending TRN first. */
-      batchPutTaxRegistration: bindOperation(
-        batchPutTaxRegistrationOperation(),
-      ),
-      /** Deletes a supplemental tax registration for a single account. Success means AWS accepted the request. */
-      deleteSupplementalTaxRegistration: bindOperation(
-        deleteSupplementalTaxRegistrationOperation(),
-      ),
-      /** Deletes tax registration for a single account. Success means AWS accepted the request. */
-      deleteTaxRegistration: bindOperation(deleteTaxRegistrationOperation()),
-      /** Get supported tax exemption types. The IAM action is tax:GetExemptions. */
-      getTaxExemptionTypes: bindOperation(getTaxExemptionTypesOperation()),
-      /** The get account tax inheritance status. */
-      getTaxInheritance: bindOperation(getTaxInheritanceOperation()),
-      /** Retrieves tax registration for a single account. */
-      getTaxRegistration: bindOperation(getTaxRegistrationOperation()),
-      /** Downloads your tax documents to the Amazon S3 bucket that you specify in your request. */
-      getTaxRegistrationDocument: bindOperation(
-        getTaxRegistrationDocumentOperation(),
-      ),
-      /** Retrieves supplemental tax registrations for a single account. This call returns one page. Use listSupplementalTaxRegistrationsPages to read subsequent pages. */
-      listSupplementalTaxRegistrations: bindOperation(
-        listSupplementalTaxRegistrationsOperationDefinition,
-      ),
-      /** Retrieves the tax exemption of accounts listed in a consolidated billing family. The IAM action is tax:GetExemptions. This call returns one page. Use listTaxExemptionsPages to read subsequent pages. */
-      listTaxExemptions: bindOperation(listTaxExemptionsOperationDefinition),
-      /** Retrieves the tax registration of accounts listed in a consolidated billing family. This can be used to retrieve up to 100 accounts' tax registrations in one call (default 50). This call returns one page. Use listTaxRegistrationsPages to read subsequent pages. */
-      listTaxRegistrations: bindOperation(
-        listTaxRegistrationsOperationDefinition,
-      ),
-      /** Stores supplemental tax registration for a single account. */
-      putSupplementalTaxRegistration: bindOperation(
-        putSupplementalTaxRegistrationOperation(),
-      ),
-      /** Adds the tax exemption for a single account or all accounts listed in a consolidated billing family. The IAM action is tax:UpdateExemptions. */
-      putTaxExemption: bindOperation(putTaxExemptionOperation()),
-      /** The updated tax inheritance status. Success means AWS accepted the request. */
-      putTaxInheritance: bindOperation(putTaxInheritanceOperation()),
-      /** Adds or updates tax registration for a single account. You can't set a TRN if there's a pending TRN. You'll need to delete the pending TRN first. */
-      putTaxRegistration: bindOperation(putTaxRegistrationOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSupplementalTaxRegistrationsPages: bindOperationPages(
-        listSupplementalTaxRegistrationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTaxExemptionsPages: bindOperationPages(
-        listTaxExemptionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTaxRegistrationsPages: bindOperationPages(
-        listTaxRegistrationsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeTaxSettingsClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(taxSettingsService);
+  const bindOperationPages = aws.bindOperationPages(taxSettingsService);
+  const listSupplementalTaxRegistrationsOperationDefinition =
+    listSupplementalTaxRegistrationsOperation();
+  const listTaxExemptionsOperationDefinition = listTaxExemptionsOperation();
+  const listTaxRegistrationsOperationDefinition =
+    listTaxRegistrationsOperation();
+  return {
+    /** Deletes tax registration for multiple accounts in batch. This can be used to delete tax registrations for up to five accounts in one batch. */
+    batchDeleteTaxRegistration: bindOperation(
+      batchDeleteTaxRegistrationOperation(),
+    ),
+    /** Get the active tax exemptions for a given list of accounts. The IAM action is tax:GetExemptions. */
+    batchGetTaxExemptions: bindOperation(batchGetTaxExemptionsOperation()),
+    /** Adds or updates tax registration for multiple accounts in batch. This can be used to add or update tax registrations for up to five accounts in one batch. You can't set a TRN if there's a pending TRN. You'll need to delete the pending TRN first. */
+    batchPutTaxRegistration: bindOperation(batchPutTaxRegistrationOperation()),
+    /** Deletes a supplemental tax registration for a single account. Success means AWS accepted the request. */
+    deleteSupplementalTaxRegistration: bindOperation(
+      deleteSupplementalTaxRegistrationOperation(),
+    ),
+    /** Deletes tax registration for a single account. Success means AWS accepted the request. */
+    deleteTaxRegistration: bindOperation(deleteTaxRegistrationOperation()),
+    /** Get supported tax exemption types. The IAM action is tax:GetExemptions. */
+    getTaxExemptionTypes: bindOperation(getTaxExemptionTypesOperation()),
+    /** The get account tax inheritance status. */
+    getTaxInheritance: bindOperation(getTaxInheritanceOperation()),
+    /** Retrieves tax registration for a single account. */
+    getTaxRegistration: bindOperation(getTaxRegistrationOperation()),
+    /** Downloads your tax documents to the Amazon S3 bucket that you specify in your request. */
+    getTaxRegistrationDocument: bindOperation(
+      getTaxRegistrationDocumentOperation(),
+    ),
+    /** Retrieves supplemental tax registrations for a single account. This call returns one page. Use listSupplementalTaxRegistrationsPages to read subsequent pages. */
+    listSupplementalTaxRegistrations: bindOperation(
+      listSupplementalTaxRegistrationsOperationDefinition,
+    ),
+    /** Retrieves the tax exemption of accounts listed in a consolidated billing family. The IAM action is tax:GetExemptions. This call returns one page. Use listTaxExemptionsPages to read subsequent pages. */
+    listTaxExemptions: bindOperation(listTaxExemptionsOperationDefinition),
+    /** Retrieves the tax registration of accounts listed in a consolidated billing family. This can be used to retrieve up to 100 accounts' tax registrations in one call (default 50). This call returns one page. Use listTaxRegistrationsPages to read subsequent pages. */
+    listTaxRegistrations: bindOperation(
+      listTaxRegistrationsOperationDefinition,
+    ),
+    /** Stores supplemental tax registration for a single account. */
+    putSupplementalTaxRegistration: bindOperation(
+      putSupplementalTaxRegistrationOperation(),
+    ),
+    /** Adds the tax exemption for a single account or all accounts listed in a consolidated billing family. The IAM action is tax:UpdateExemptions. */
+    putTaxExemption: bindOperation(putTaxExemptionOperation()),
+    /** The updated tax inheritance status. Success means AWS accepted the request. */
+    putTaxInheritance: bindOperation(putTaxInheritanceOperation()),
+    /** Adds or updates tax registration for a single account. You can't set a TRN if there's a pending TRN. You'll need to delete the pending TRN first. */
+    putTaxRegistration: bindOperation(putTaxRegistrationOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSupplementalTaxRegistrationsPages: bindOperationPages(
+      listSupplementalTaxRegistrationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTaxExemptionsPages: bindOperationPages(
+      listTaxExemptionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTaxRegistrationsPages: bindOperationPages(
+      listTaxRegistrationsOperationDefinition,
+    ),
+  };
+});

@@ -3,32 +3,32 @@
 
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  Literal,
+  Never,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Literal as Schema_Literal,
-  Never as Schema_Never,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-zA-Z-]*:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$",
       "u",
@@ -37,11 +37,11 @@ const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\S+$", "u")),
+  isPattern(new globalThis.RegExp("^\\S+$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(-?(?:[1-9][0-9]*)?[0-9]{4})-(1[0-2]|0[1-9])-(3[0-1]|0[1-9]|[1-2][0-9])T(2[0-3]|[0-1][0-9]):([0-5][0-9]):([0-5][0-9])(\\.[0-9]+)?(Z|[+-](?:2[ 0-3]|[0-1][0-9]):[0-5][0-9])+$",
       "u",
@@ -50,21 +50,21 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\s\\S]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\s\\S]+$", "u")),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^lct-[a-zA-Z0-9]*$", "u")),
+  isPattern(new globalThis.RegExp("^lct-[a-zA-Z0-9]*$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Za-z0-9]{1,25}$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9]{1,25}$", "u")),
 );
 
 export const InvalidParameterValueException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Message: Schema_optionalKey(Schema_String),
+    Struct({
+      Message: optionalKey(Schema_String),
     }),
 );
 
@@ -97,9 +97,9 @@ export const ServerInternalException = InvalidParameterValueException;
 export type ServerInternalException = typeof ServerInternalException.Type;
 
 export const CheckInLicenseRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     LicenseConsumptionToken: Schema_String,
-    Beneficiary: Schema_optionalKey(Schema_String),
+    Beneficiary: optionalKey(Schema_String),
   }),
 );
 
@@ -114,9 +114,9 @@ export const ConflictException = InvalidParameterValueException;
 export type ConflictException = typeof ConflictException.Type;
 
 export const RedirectException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Location: Schema_optionalKey(Schema_String),
-    Message: Schema_optionalKey(Schema_String),
+  Struct({
+    Location: optionalKey(Schema_String),
+    Message: optionalKey(Schema_String),
   }),
 );
 
@@ -140,7 +140,7 @@ export type UnsupportedDigitalSignatureMethodException =
 
 export const CreateLicenseAssetGroupResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       LicenseAssetGroupArn: Schema_String,
       Status: Schema_String,
     }),
@@ -151,7 +151,7 @@ export type CreateLicenseAssetGroupResponse =
 
 export const CreateLicenseAssetRulesetResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       LicenseAssetRulesetArn: Schema_String,
     }),
   );
@@ -161,8 +161,8 @@ export type CreateLicenseAssetRulesetResponse =
 
 export const CreateLicenseConfigurationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LicenseConfigurationArn: Schema_optionalKey(Schema_String),
+    Struct({
+      LicenseConfigurationArn: optionalKey(Schema_String),
     }),
   );
 
@@ -171,8 +171,8 @@ export type CreateLicenseConfigurationResponse =
 
 export const CreateLicenseManagerReportGeneratorResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LicenseManagerReportGeneratorArn: Schema_optionalKey(Schema_String),
+    Struct({
+      LicenseManagerReportGeneratorArn: optionalKey(Schema_String),
     }),
   );
 
@@ -181,7 +181,7 @@ export type CreateLicenseManagerReportGeneratorResponse =
 
 export const DeleteLicenseConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       LicenseConfigurationArn: Schema_String,
     }),
   );
@@ -191,7 +191,7 @@ export type DeleteLicenseConfigurationRequest =
 
 export const DeleteLicenseManagerReportGeneratorRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       LicenseManagerReportGeneratorArn: Schema_String,
     }),
   );
@@ -200,7 +200,7 @@ export type DeleteLicenseManagerReportGeneratorRequest =
   typeof DeleteLicenseManagerReportGeneratorRequest.Type;
 
 export const DeleteTokenRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     TokenId: Schema_String,
   }),
 );
@@ -209,9 +209,9 @@ export type DeleteTokenRequest = typeof DeleteTokenRequest.Type;
 
 export const ExtendLicenseConsumptionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       LicenseConsumptionToken: Schema_String,
-      DryRun: Schema_optionalKey(Schema_Boolean.annotate({ default: false })),
+      DryRun: optionalKey(Schema_Boolean.annotate({ default: false })),
     }),
 );
 
@@ -230,20 +230,20 @@ export type GetLicenseManagerReportGeneratorRequest =
   typeof GetLicenseManagerReportGeneratorRequest.Type;
 
 export const GetServiceSettingsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(Schema_String, Schema_Never),
+  Schema_Record(Schema_String, Never),
 );
 
 export type GetServiceSettingsRequest = typeof GetServiceSettingsRequest.Type;
 
 export const ListAssetsForLicenseAssetGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       LicenseAssetGroupArn: Schema_String,
       AssetType: Schema_String,
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -252,12 +252,12 @@ export type ListAssetsForLicenseAssetGroupRequest =
 
 export const ListAssociationsForLicenseConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       LicenseConfigurationArn: Schema_String,
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -277,12 +277,12 @@ export type ListFailuresForLicenseConfigurationOperationsRequest =
 
 export const ListLicenseSpecificationsForResourceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ResourceArn: Schema_String,
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -290,16 +290,16 @@ export type ListLicenseSpecificationsForResourceRequest =
   typeof ListLicenseSpecificationsForResourceRequest.Type;
 
 export const FailedDependencyException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(Schema_String),
-    ErrorCode: Schema_optionalKey(Schema_String),
+  Struct({
+    Message: optionalKey(Schema_String),
+    ErrorCode: optionalKey(Schema_String),
   }),
 );
 
 export type FailedDependencyException = typeof FailedDependencyException.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Schema_String,
   }),
 );
@@ -307,7 +307,7 @@ export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Schema_String,
     TagKeys: Schema_Array(Schema_String),
   }),
@@ -337,8 +337,8 @@ export type LicenseUsageException = typeof LicenseUsageException.Type;
 
 export const Arn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(2048),
+    isMinCodePoints(0),
+    isMaxCodePoints(2048),
     schemaPattern.annotate({ identifier: "Arn" }),
   ),
 );
@@ -346,33 +346,31 @@ export const Arn = /* @__PURE__ */ initializeSchema(() =>
 export type Arn = typeof Arn.Type;
 
 export const GrantStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PENDING_WORKFLOW"),
-    Schema_Literal("PENDING_ACCEPT"),
-    Schema_Literal("REJECTED"),
-    Schema_Literal("ACTIVE"),
-    Schema_Literal("FAILED_WORKFLOW"),
-    Schema_Literal("DELETED"),
-    Schema_Literal("PENDING_DELETE"),
-    Schema_Literal("DISABLED"),
-    Schema_Literal("WORKFLOW_COMPLETED"),
+  Union([
+    Literal("PENDING_WORKFLOW"),
+    Literal("PENDING_ACCEPT"),
+    Literal("REJECTED"),
+    Literal("ACTIVE"),
+    Literal("FAILED_WORKFLOW"),
+    Literal("DELETED"),
+    Literal("PENDING_DELETE"),
+    Literal("DISABLED"),
+    Literal("WORKFLOW_COMPLETED"),
   ]).annotate({ identifier: "GrantStatus" }),
 );
 
 export type GrantStatus = typeof GrantStatus.Type;
 
 export const DigitalSignatureMethod = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("JWT_PS384").annotate({
-    identifier: "DigitalSignatureMethod",
-  }),
+  Literal("JWT_PS384").annotate({ identifier: "DigitalSignatureMethod" }),
 );
 
 export type DigitalSignatureMethod = typeof DigitalSignatureMethod.Type;
 
 export const Metadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(Schema_String),
-    Value: Schema_optionalKey(Schema_String),
+  Struct({
+    Name: optionalKey(Schema_String),
+    Value: optionalKey(Schema_String),
   }).annotate({ identifier: "Metadata" }),
 );
 
@@ -380,8 +378,8 @@ export type Metadata = typeof Metadata.Type;
 
 export const ClientToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(2048),
+    isMinCodePoints(0),
+    isMaxCodePoints(2048),
     schemaPattern_2.annotate({ identifier: "ClientToken" }),
   ),
 );
@@ -390,7 +388,7 @@ export type ClientToken = typeof ClientToken.Type;
 
 export const SignedToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(4096).annotate({ identifier: "SignedToken" }),
+    isMinCodePoints(4096).annotate({ identifier: "SignedToken" }),
   ),
 );
 
@@ -398,8 +396,8 @@ export type SignedToken = typeof SignedToken.Type;
 
 export const ISO8601DateTime = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(50),
+    isMinCodePoints(0),
+    isMaxCodePoints(50),
     schemaPattern_3.annotate({ identifier: "ISO8601DateTime" }),
   ),
 );
@@ -407,51 +405,49 @@ export const ISO8601DateTime = /* @__PURE__ */ initializeSchema(() =>
 export type ISO8601DateTime = typeof ISO8601DateTime.Type;
 
 export const CheckoutType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PROVISIONAL"),
-    Schema_Literal("PERPETUAL"),
-  ]).annotate({ identifier: "CheckoutType" }),
+  Union([Literal("PROVISIONAL"), Literal("PERPETUAL")]).annotate({
+    identifier: "CheckoutType",
+  }),
 );
 
 export type CheckoutType = typeof CheckoutType.Type;
 
 export const AllowedOperation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CreateGrant"),
-    Schema_Literal("CheckoutLicense"),
-    Schema_Literal("CheckoutBorrowLicense"),
-    Schema_Literal("CheckInLicense"),
-    Schema_Literal("ExtendConsumptionLicense"),
-    Schema_Literal("ListPurchasedLicenses"),
-    Schema_Literal("CreateToken"),
-    Schema_Literal("ListReceivedLicenses"),
+  Union([
+    Literal("CreateGrant"),
+    Literal("CheckoutLicense"),
+    Literal("CheckoutBorrowLicense"),
+    Literal("CheckInLicense"),
+    Literal("ExtendConsumptionLicense"),
+    Literal("ListPurchasedLicenses"),
+    Literal("CreateToken"),
+    Literal("ListReceivedLicenses"),
   ]).annotate({ identifier: "AllowedOperation" }),
 );
 
 export type AllowedOperation = typeof AllowedOperation.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_optionalKey(Schema_String),
-    Value: Schema_optionalKey(Schema_String),
+  Struct({
+    Key: optionalKey(Schema_String),
+    Value: optionalKey(Schema_String),
   }).annotate({ identifier: "Tag" }),
 );
 
 export type Tag = typeof Tag.Type;
 
 export const GrantType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("BuyerGrant"),
-    Schema_Literal("DelegateGrant"),
-  ]).annotate({ identifier: "GrantType" }),
+  Union([Literal("BuyerGrant"), Literal("DelegateGrant")]).annotate({
+    identifier: "GrantType",
+  }),
 );
 
 export type GrantType = typeof GrantType.Type;
 
 export const StatusReasonMessage = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(400),
+    isMinCodePoints(0),
+    isMaxCodePoints(400),
     schemaPattern_4.annotate({ identifier: "StatusReasonMessage" }),
   ),
 );
@@ -459,23 +455,23 @@ export const StatusReasonMessage = /* @__PURE__ */ initializeSchema(() =>
 export type StatusReasonMessage = typeof StatusReasonMessage.Type;
 
 export const Issuer = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String,
-    SignKey: Schema_optionalKey(Schema_String),
+    SignKey: optionalKey(Schema_String),
   }).annotate({ identifier: "Issuer" }),
 );
 
 export type Issuer = typeof Issuer.Type;
 
 export const LicenseStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("AVAILABLE"),
-    Schema_Literal("PENDING_AVAILABLE"),
-    Schema_Literal("DEACTIVATED"),
-    Schema_Literal("SUSPENDED"),
-    Schema_Literal("EXPIRED"),
-    Schema_Literal("PENDING_DELETE"),
-    Schema_Literal("DELETED"),
+  Union([
+    Literal("AVAILABLE"),
+    Literal("PENDING_AVAILABLE"),
+    Literal("DEACTIVATED"),
+    Literal("SUSPENDED"),
+    Literal("EXPIRED"),
+    Literal("PENDING_DELETE"),
+    Literal("DELETED"),
   ]).annotate({ identifier: "LicenseStatus" }),
 );
 
@@ -483,10 +479,8 @@ export type LicenseStatus = typeof LicenseStatus.Type;
 
 export const LicenseAssetResourceName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(128).annotate({
-      identifier: "LicenseAssetResourceName",
-    }),
+    isMinCodePoints(0),
+    isMaxCodePoints(128).annotate({ identifier: "LicenseAssetResourceName" }),
   ),
 );
 
@@ -495,8 +489,8 @@ export type LicenseAssetResourceName = typeof LicenseAssetResourceName.Type;
 export const LicenseAssetResourceDescription = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(1024).annotate({
+      isMinCodePoints(0),
+      isMaxCodePoints(1024).annotate({
         identifier: "LicenseAssetResourceDescription",
       }),
     ),
@@ -507,8 +501,8 @@ export type LicenseAssetResourceDescription =
 
 export const LicenseAssetGroupConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      UsageDimension: Schema_optionalKey(Schema_String),
+    Struct({
+      UsageDimension: optionalKey(Schema_String),
     }).annotate({ identifier: "LicenseAssetGroupConfiguration" }),
 );
 
@@ -516,7 +510,7 @@ export type LicenseAssetGroupConfiguration =
   typeof LicenseAssetGroupConfiguration.Type;
 
 export const LicenseAssetGroupProperty = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: Schema_String,
     Value: Schema_String,
   }).annotate({ identifier: "LicenseAssetGroupProperty" }),
@@ -525,11 +519,11 @@ export const LicenseAssetGroupProperty = /* @__PURE__ */ initializeSchema(() =>
 export type LicenseAssetGroupProperty = typeof LicenseAssetGroupProperty.Type;
 
 export const LicenseCountingType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("vCPU"),
-    Schema_Literal("Instance"),
-    Schema_Literal("Core"),
-    Schema_Literal("Socket"),
+  Union([
+    Literal("vCPU"),
+    Literal("Instance"),
+    Literal("Core"),
+    Literal("Socket"),
   ]).annotate({ identifier: "LicenseCountingType" }),
 );
 
@@ -537,8 +531,8 @@ export type LicenseCountingType = typeof LicenseCountingType.Type;
 
 export const LicenseConversionTaskId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(50),
+    isMinCodePoints(0),
+    isMaxCodePoints(50),
     schemaPattern_5.annotate({ identifier: "LicenseConversionTaskId" }),
   ),
 );
@@ -547,18 +541,18 @@ export type LicenseConversionTaskId = typeof LicenseConversionTaskId.Type;
 
 export const ReportGeneratorName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100).annotate({ identifier: "ReportGeneratorName" }),
+    isMinLength(1),
+    isMaxCodePoints(100).annotate({ identifier: "ReportGeneratorName" }),
   ),
 );
 
 export type ReportGeneratorName = typeof ReportGeneratorName.Type;
 
 export const ReportType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("LicenseConfigurationSummaryReport"),
-    Schema_Literal("LicenseConfigurationUsageReport"),
-    Schema_Literal("LicenseAssetGroupUsageReport"),
+  Union([
+    Literal("LicenseConfigurationSummaryReport"),
+    Literal("LicenseConfigurationUsageReport"),
+    Literal("LicenseAssetGroupUsageReport"),
   ]).annotate({ identifier: "ReportType" }),
 );
 
@@ -566,23 +560,23 @@ export type ReportType = typeof ReportType.Type;
 
 export const ClientRequestToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(36).annotate({ identifier: "ClientRequestToken" }),
+    isMinLength(1),
+    isMaxCodePoints(36).annotate({ identifier: "ClientRequestToken" }),
   ),
 );
 
 export type ClientRequestToken = typeof ClientRequestToken.Type;
 
 export const TokenType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("REFRESH_TOKEN").annotate({ identifier: "TokenType" }),
+  Literal("REFRESH_TOKEN").annotate({ identifier: "TokenType" }),
 );
 
 export type TokenType = typeof TokenType.Type;
 
 export const TokenString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(4096),
+    isMinCodePoints(0),
+    isMaxCodePoints(4096),
     schemaPattern_2.annotate({ identifier: "TokenString" }),
   ),
 );
@@ -590,28 +584,25 @@ export const TokenString = /* @__PURE__ */ initializeSchema(() =>
 export type TokenString = typeof TokenString.Type;
 
 export const LicenseDeletionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PENDING_DELETE"),
-    Schema_Literal("DELETED"),
-  ]).annotate({ identifier: "LicenseDeletionStatus" }),
+  Union([Literal("PENDING_DELETE"), Literal("DELETED")]).annotate({
+    identifier: "LicenseDeletionStatus",
+  }),
 );
 
 export type LicenseDeletionStatus = typeof LicenseDeletionStatus.Type;
 
 export const LicenseAssetGroupStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ACTIVE"),
-    Schema_Literal("DISABLED"),
-    Schema_Literal("DELETED"),
-  ]).annotate({ identifier: "LicenseAssetGroupStatus" }),
+  Union([Literal("ACTIVE"), Literal("DISABLED"), Literal("DELETED")]).annotate({
+    identifier: "LicenseAssetGroupStatus",
+  }),
 );
 
 export type LicenseAssetGroupStatus = typeof LicenseAssetGroupStatus.Type;
 
 export const AutomatedDiscoveryInformation = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      LastRunTime: Schema_optionalKey(
+    Struct({
+      LastRunTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "AutomatedDiscoveryInformation" }),
@@ -622,10 +613,10 @@ export type AutomatedDiscoveryInformation =
 
 export const LicenseConversionTaskStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("IN_PROGRESS"),
-      Schema_Literal("SUCCEEDED"),
-      Schema_Literal("FAILED"),
+    Union([
+      Literal("IN_PROGRESS"),
+      Literal("SUCCEEDED"),
+      Literal("FAILED"),
     ]).annotate({ identifier: "LicenseConversionTaskStatus" }),
 );
 
@@ -633,7 +624,7 @@ export type LicenseConversionTaskStatus =
   typeof LicenseConversionTaskStatus.Type;
 
 export const OrganizationConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     EnableIntegration: Schema_Boolean.annotate({ default: false }),
   }).annotate({ identifier: "OrganizationConfiguration" }),
 );
@@ -641,9 +632,9 @@ export const OrganizationConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type OrganizationConfiguration = typeof OrganizationConfiguration.Type;
 
 export const Asset = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AssetArn: Schema_optionalKey(Schema_String),
-    LatestAssetDiscoveryTime: Schema_optionalKey(
+  Struct({
+    AssetArn: optionalKey(Schema_String),
+    LatestAssetDiscoveryTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "Asset" }),
@@ -652,123 +643,120 @@ export const Asset = /* @__PURE__ */ initializeSchema(() =>
 export type Asset = typeof Asset.Type;
 
 export const Filter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(Schema_String),
-    Values: Schema_optionalKey(Schema_Array(Schema_String)),
+  Struct({
+    Name: optionalKey(Schema_String),
+    Values: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "Filter" }),
 );
 
 export type Filter = typeof Filter.Type;
 
 export const LicenseSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     LicenseConfigurationArn: Schema_String,
-    AmiAssociationScope: Schema_optionalKey(Schema_String),
+    AmiAssociationScope: optionalKey(Schema_String),
   }).annotate({ identifier: "LicenseSpecification" }),
 );
 
 export type LicenseSpecification = typeof LicenseSpecification.Type;
 
 export const LicenseConfigurationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("AVAILABLE"),
-    Schema_Literal("DISABLED"),
-  ]).annotate({ identifier: "LicenseConfigurationStatus" }),
+  Union([Literal("AVAILABLE"), Literal("DISABLED")]).annotate({
+    identifier: "LicenseConfigurationStatus",
+  }),
 );
 
 export type LicenseConfigurationStatus = typeof LicenseConfigurationStatus.Type;
 
 export const EntitlementDataUnit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Count"),
-    Schema_Literal("None"),
-    Schema_Literal("Seconds"),
-    Schema_Literal("Microseconds"),
-    Schema_Literal("Milliseconds"),
-    Schema_Literal("Bytes"),
-    Schema_Literal("Kilobytes"),
-    Schema_Literal("Megabytes"),
-    Schema_Literal("Gigabytes"),
-    Schema_Literal("Terabytes"),
-    Schema_Literal("Bits"),
-    Schema_Literal("Kilobits"),
-    Schema_Literal("Megabits"),
-    Schema_Literal("Gigabits"),
-    Schema_Literal("Terabits"),
-    Schema_Literal("Percent"),
-    Schema_Literal("Bytes/Second"),
-    Schema_Literal("Kilobytes/Second"),
-    Schema_Literal("Megabytes/Second"),
-    Schema_Literal("Gigabytes/Second"),
-    Schema_Literal("Terabytes/Second"),
-    Schema_Literal("Bits/Second"),
-    Schema_Literal("Kilobits/Second"),
-    Schema_Literal("Megabits/Second"),
-    Schema_Literal("Gigabits/Second"),
-    Schema_Literal("Terabits/Second"),
-    Schema_Literal("Count/Second"),
+  Union([
+    Literal("Count"),
+    Literal("None"),
+    Literal("Seconds"),
+    Literal("Microseconds"),
+    Literal("Milliseconds"),
+    Literal("Bytes"),
+    Literal("Kilobytes"),
+    Literal("Megabytes"),
+    Literal("Gigabytes"),
+    Literal("Terabytes"),
+    Literal("Bits"),
+    Literal("Kilobits"),
+    Literal("Megabits"),
+    Literal("Gigabits"),
+    Literal("Terabits"),
+    Literal("Percent"),
+    Literal("Bytes/Second"),
+    Literal("Kilobytes/Second"),
+    Literal("Megabytes/Second"),
+    Literal("Gigabytes/Second"),
+    Literal("Terabytes/Second"),
+    Literal("Bits/Second"),
+    Literal("Kilobits/Second"),
+    Literal("Megabits/Second"),
+    Literal("Gigabits/Second"),
+    Literal("Terabits/Second"),
+    Literal("Count/Second"),
   ]).annotate({ identifier: "EntitlementDataUnit" }),
 );
 
 export type EntitlementDataUnit = typeof EntitlementDataUnit.Type;
 
 export const ActivationOverrideBehavior = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DISTRIBUTED_GRANTS_ONLY"),
-    Schema_Literal("ALL_GRANTS_PERMITTED_BY_ISSUER"),
+  Union([
+    Literal("DISTRIBUTED_GRANTS_ONLY"),
+    Literal("ALL_GRANTS_PERMITTED_BY_ISSUER"),
   ]).annotate({ identifier: "ActivationOverrideBehavior" }),
 );
 
 export type ActivationOverrideBehavior = typeof ActivationOverrideBehavior.Type;
 
 export const EntitlementUnit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Count"),
-    Schema_Literal("None"),
-    Schema_Literal("Seconds"),
-    Schema_Literal("Microseconds"),
-    Schema_Literal("Milliseconds"),
-    Schema_Literal("Bytes"),
-    Schema_Literal("Kilobytes"),
-    Schema_Literal("Megabytes"),
-    Schema_Literal("Gigabytes"),
-    Schema_Literal("Terabytes"),
-    Schema_Literal("Bits"),
-    Schema_Literal("Kilobits"),
-    Schema_Literal("Megabits"),
-    Schema_Literal("Gigabits"),
-    Schema_Literal("Terabits"),
-    Schema_Literal("Percent"),
-    Schema_Literal("Bytes/Second"),
-    Schema_Literal("Kilobytes/Second"),
-    Schema_Literal("Megabytes/Second"),
-    Schema_Literal("Gigabytes/Second"),
-    Schema_Literal("Terabytes/Second"),
-    Schema_Literal("Bits/Second"),
-    Schema_Literal("Kilobits/Second"),
-    Schema_Literal("Megabits/Second"),
-    Schema_Literal("Gigabits/Second"),
-    Schema_Literal("Terabits/Second"),
-    Schema_Literal("Count/Second"),
+  Union([
+    Literal("Count"),
+    Literal("None"),
+    Literal("Seconds"),
+    Literal("Microseconds"),
+    Literal("Milliseconds"),
+    Literal("Bytes"),
+    Literal("Kilobytes"),
+    Literal("Megabytes"),
+    Literal("Gigabytes"),
+    Literal("Terabytes"),
+    Literal("Bits"),
+    Literal("Kilobits"),
+    Literal("Megabits"),
+    Literal("Gigabits"),
+    Literal("Terabits"),
+    Literal("Percent"),
+    Literal("Bytes/Second"),
+    Literal("Kilobytes/Second"),
+    Literal("Megabytes/Second"),
+    Literal("Gigabytes/Second"),
+    Literal("Terabytes/Second"),
+    Literal("Bits/Second"),
+    Literal("Kilobits/Second"),
+    Literal("Megabits/Second"),
+    Literal("Gigabits/Second"),
+    Literal("Terabits/Second"),
+    Literal("Count/Second"),
   ]).annotate({ identifier: "EntitlementUnit" }),
 );
 
 export type EntitlementUnit = typeof EntitlementUnit.Type;
 
 export const RenewType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("None"),
-    Schema_Literal("Weekly"),
-    Schema_Literal("Monthly"),
-  ]).annotate({ identifier: "RenewType" }),
+  Union([Literal("None"), Literal("Weekly"), Literal("Monthly")]).annotate({
+    identifier: "RenewType",
+  }),
 );
 
 export type RenewType = typeof RenewType.Type;
 
 export const ProvisionalConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     MaxTimeToLiveInMinutes: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
+      isInt(),
     ),
   }).annotate({ identifier: "ProvisionalConfiguration" }),
 );
@@ -776,10 +764,10 @@ export const ProvisionalConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type ProvisionalConfiguration = typeof ProvisionalConfiguration.Type;
 
 export const BorrowConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AllowEarlyCheckIn: Schema_Boolean,
     MaxTimeToLiveInMinutes: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
+      isInt(),
     ),
   }).annotate({ identifier: "BorrowConfiguration" }),
 );
@@ -787,11 +775,9 @@ export const BorrowConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type BorrowConfiguration = typeof BorrowConfiguration.Type;
 
 export const ProductInformationFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ProductInformationFilterName: Schema_String,
-    ProductInformationFilterValue: Schema_optionalKey(
-      Schema_Array(Schema_String),
-    ),
+    ProductInformationFilterValue: optionalKey(Schema_Array(Schema_String)),
     ProductInformationFilterComparator: Schema_String,
   }).annotate({ identifier: "ProductInformationFilter" }),
 );
@@ -800,50 +786,50 @@ export type ProductInformationFilter = typeof ProductInformationFilter.Type;
 
 export const UsageOperation = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(50).annotate({ identifier: "UsageOperation" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(50).annotate({ identifier: "UsageOperation" }),
   ),
 );
 
 export type UsageOperation = typeof UsageOperation.Type;
 
 export const ReportFrequencyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DAY"),
-    Schema_Literal("WEEK"),
-    Schema_Literal("MONTH"),
-    Schema_Literal("ONE_TIME"),
+  Union([
+    Literal("DAY"),
+    Literal("WEEK"),
+    Literal("MONTH"),
+    Literal("ONE_TIME"),
   ]).annotate({ identifier: "ReportFrequencyType" }),
 );
 
 export type ReportFrequencyType = typeof ReportFrequencyType.Type;
 
 export const IssuerDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(Schema_String),
-    SignKey: Schema_optionalKey(Schema_String),
-    KeyFingerprint: Schema_optionalKey(Schema_String),
+  Struct({
+    Name: optionalKey(Schema_String),
+    SignKey: optionalKey(Schema_String),
+    KeyFingerprint: optionalKey(Schema_String),
   }).annotate({ identifier: "IssuerDetails" }),
 );
 
 export type IssuerDetails = typeof IssuerDetails.Type;
 
 export const ResourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("EC2_INSTANCE"),
-    Schema_Literal("EC2_HOST"),
-    Schema_Literal("EC2_AMI"),
-    Schema_Literal("RDS"),
-    Schema_Literal("SYSTEMS_MANAGER_MANAGED_INSTANCE"),
+  Union([
+    Literal("EC2_INSTANCE"),
+    Literal("EC2_HOST"),
+    Literal("EC2_AMI"),
+    Literal("RDS"),
+    Literal("SYSTEMS_MANAGER_MANAGED_INSTANCE"),
   ]).annotate({ identifier: "ResourceType" }),
 );
 
 export type ResourceType = typeof ResourceType.Type;
 
 export const S3Location = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bucket: Schema_optionalKey(Schema_String),
-    keyPrefix: Schema_optionalKey(Schema_String),
+  Struct({
+    bucket: optionalKey(Schema_String),
+    keyPrefix: optionalKey(Schema_String),
   }).annotate({ identifier: "S3Location" }),
 );
 
@@ -851,8 +837,8 @@ export type S3Location = typeof S3Location.Type;
 
 export const CrossAccountDiscoveryServiceStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Message: Schema_optionalKey(Schema_String),
+    Struct({
+      Message: optionalKey(Schema_String),
     }).annotate({ identifier: "CrossAccountDiscoveryServiceStatus" }),
   );
 
@@ -860,11 +846,11 @@ export type CrossAccountDiscoveryServiceStatus =
   typeof CrossAccountDiscoveryServiceStatus.Type;
 
 export const InventoryFilterCondition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("EQUALS"),
-    Schema_Literal("NOT_EQUALS"),
-    Schema_Literal("BEGINS_WITH"),
-    Schema_Literal("CONTAINS"),
+  Union([
+    Literal("EQUALS"),
+    Literal("NOT_EQUALS"),
+    Literal("BEGINS_WITH"),
+    Literal("CONTAINS"),
   ]).annotate({ identifier: "InventoryFilterCondition" }),
 );
 
@@ -879,28 +865,28 @@ export const ProductCodeId = /* @__PURE__ */ initializeSchema(() =>
 export type ProductCodeId = typeof ProductCodeId.Type;
 
 export const ProductCodeType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("marketplace").annotate({ identifier: "ProductCodeType" }),
+  Literal("marketplace").annotate({ identifier: "ProductCodeType" }),
 );
 
 export type ProductCodeType = typeof ProductCodeType.Type;
 
 export const ReceivedStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PENDING_WORKFLOW"),
-    Schema_Literal("PENDING_ACCEPT"),
-    Schema_Literal("REJECTED"),
-    Schema_Literal("ACTIVE"),
-    Schema_Literal("FAILED_WORKFLOW"),
-    Schema_Literal("DELETED"),
-    Schema_Literal("DISABLED"),
-    Schema_Literal("WORKFLOW_COMPLETED"),
+  Union([
+    Literal("PENDING_WORKFLOW"),
+    Literal("PENDING_ACCEPT"),
+    Literal("REJECTED"),
+    Literal("ACTIVE"),
+    Literal("FAILED_WORKFLOW"),
+    Literal("DELETED"),
+    Literal("DISABLED"),
+    Literal("WORKFLOW_COMPLETED"),
   ]).annotate({ identifier: "ReceivedStatus" }),
 );
 
 export type ReceivedStatus = typeof ReceivedStatus.Type;
 
 export const MatchingRuleStatement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     KeyToMatch: Schema_String,
     Constraint: Schema_String,
     ValueToMatch: Schema_Array(Schema_String),
@@ -910,7 +896,7 @@ export const MatchingRuleStatement = /* @__PURE__ */ initializeSchema(() =>
 export type MatchingRuleStatement = typeof MatchingRuleStatement.Type;
 
 export const ScriptRuleStatement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     KeyToMatch: Schema_String,
     Script: Schema_String,
   }).annotate({ identifier: "ScriptRuleStatement" }),
@@ -919,15 +905,15 @@ export const ScriptRuleStatement = /* @__PURE__ */ initializeSchema(() =>
 export type ScriptRuleStatement = typeof ScriptRuleStatement.Type;
 
 export const RegionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Status: Schema_optionalKey(Schema_String),
+  Struct({
+    Status: optionalKey(Schema_String),
   }).annotate({ identifier: "RegionStatus" }),
 );
 
 export type RegionStatus = typeof RegionStatus.Type;
 
 export const AcceptGrantRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     GrantArn: Arn,
   }),
 );
@@ -935,7 +921,7 @@ export const AcceptGrantRequest = /* @__PURE__ */ initializeSchema(() =>
 export type AcceptGrantRequest = typeof AcceptGrantRequest.Type;
 
 export const DeleteLicenseRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     LicenseArn: Arn,
     SourceVersion: Schema_String,
   }),
@@ -945,7 +931,7 @@ export type DeleteLicenseRequest = typeof DeleteLicenseRequest.Type;
 
 export const DeleteLicenseAssetGroupRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       LicenseAssetGroupArn: Arn,
     }),
 );
@@ -955,7 +941,7 @@ export type DeleteLicenseAssetGroupRequest =
 
 export const DeleteLicenseAssetRulesetRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       LicenseAssetRulesetArn: Arn,
     }),
   );
@@ -964,18 +950,18 @@ export type DeleteLicenseAssetRulesetRequest =
   typeof DeleteLicenseAssetRulesetRequest.Type;
 
 export const GetGrantRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     GrantArn: Arn,
-    Version: Schema_optionalKey(Schema_String),
+    Version: optionalKey(Schema_String),
   }),
 );
 
 export type GetGrantRequest = typeof GetGrantRequest.Type;
 
 export const GetLicenseRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     LicenseArn: Arn,
-    Version: Schema_optionalKey(Schema_String),
+    Version: optionalKey(Schema_String),
   }),
 );
 
@@ -992,7 +978,7 @@ export type GetLicenseAssetRulesetRequest =
   typeof GetLicenseAssetRulesetRequest.Type;
 
 export const GetLicenseUsageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     LicenseArn: Arn,
   }),
 );
@@ -1000,16 +986,16 @@ export const GetLicenseUsageRequest = /* @__PURE__ */ initializeSchema(() =>
 export type GetLicenseUsageRequest = typeof GetLicenseUsageRequest.Type;
 
 export const ListLicenseVersionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     LicenseArn: Arn,
-    NextToken: Schema_optionalKey(Schema_String),
-    MaxResults: Schema_optionalKey(
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
@@ -1024,15 +1010,15 @@ export const RejectGrantRequest = AcceptGrantRequest;
 export type RejectGrantRequest = typeof RejectGrantRequest.Type;
 
 export const ReportContext = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    licenseConfigurationArns: Schema_optionalKey(
+  Struct({
+    licenseConfigurationArns: optionalKey(
       Schema_Array(Arn).annotate({ default: [] }),
     ),
-    licenseAssetGroupArns: Schema_optionalKey(Schema_Array(Arn)),
-    reportStartDate: Schema_optionalKey(
+    licenseAssetGroupArns: optionalKey(Schema_Array(Arn)),
+    reportStartDate: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    reportEndDate: Schema_optionalKey(
+    reportEndDate: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ReportContext" }),
@@ -1041,10 +1027,10 @@ export const ReportContext = /* @__PURE__ */ initializeSchema(() =>
 export type ReportContext = typeof ReportContext.Type;
 
 export const AcceptGrantResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    GrantArn: Schema_optionalKey(Arn),
-    Status: Schema_optionalKey(GrantStatus),
-    Version: Schema_optionalKey(Schema_String),
+  Struct({
+    GrantArn: optionalKey(Arn),
+    Status: optionalKey(GrantStatus),
+    Version: optionalKey(Schema_String),
   }),
 );
 
@@ -1067,17 +1053,14 @@ export const RejectGrantResponse = AcceptGrantResponse;
 export type RejectGrantResponse = typeof RejectGrantResponse.Type;
 
 export const CreateTokenRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     LicenseArn: Arn,
-    RoleArns: Schema_optionalKey(Schema_Array(Arn)),
-    ExpirationInDays: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    RoleArns: optionalKey(Schema_Array(Arn)),
+    ExpirationInDays: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    TokenProperties: Schema_optionalKey(
-      Schema_Array(Schema_String).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(3),
-      ),
+    TokenProperties: optionalKey(
+      Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(3)),
     ),
     ClientToken: ClientToken,
   }),
@@ -1087,9 +1070,9 @@ export type CreateTokenRequest = typeof CreateTokenRequest.Type;
 
 export const ExtendLicenseConsumptionResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LicenseConsumptionToken: Schema_optionalKey(Schema_String),
-      Expiration: Schema_optionalKey(ISO8601DateTime),
+    Struct({
+      LicenseConsumptionToken: optionalKey(Schema_String),
+      Expiration: optionalKey(ISO8601DateTime),
     }),
   );
 
@@ -1097,28 +1080,25 @@ export type ExtendLicenseConsumptionResponse =
   typeof ExtendLicenseConsumptionResponse.Type;
 
 export const DatetimeRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Begin: ISO8601DateTime,
-    End: Schema_optionalKey(ISO8601DateTime),
+    End: optionalKey(ISO8601DateTime),
   }).annotate({ identifier: "DatetimeRange" }),
 );
 
 export type DatetimeRange = typeof DatetimeRange.Type;
 
 export const TokenData = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TokenId: Schema_optionalKey(Schema_String),
-    TokenType: Schema_optionalKey(Schema_String),
-    LicenseArn: Schema_optionalKey(Schema_String),
-    ExpirationTime: Schema_optionalKey(ISO8601DateTime),
-    TokenProperties: Schema_optionalKey(
-      Schema_Array(Schema_String).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(3),
-      ),
+  Struct({
+    TokenId: optionalKey(Schema_String),
+    TokenType: optionalKey(Schema_String),
+    LicenseArn: optionalKey(Schema_String),
+    ExpirationTime: optionalKey(ISO8601DateTime),
+    TokenProperties: optionalKey(
+      Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(3)),
     ),
-    RoleArns: Schema_optionalKey(Schema_Array(Arn)),
-    Status: Schema_optionalKey(Schema_String),
+    RoleArns: optionalKey(Schema_Array(Arn)),
+    Status: optionalKey(Schema_String),
   }).annotate({ identifier: "TokenData" }),
 );
 
@@ -1126,8 +1106,8 @@ export type TokenData = typeof TokenData.Type;
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
+    Struct({
+      Tags: optionalKey(Schema_Array(Tag)),
     }),
 );
 
@@ -1135,7 +1115,7 @@ export type ListTagsForResourceResponse =
   typeof ListTagsForResourceResponse.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Schema_String,
     Tags: Schema_Array(Tag),
   }),
@@ -1144,9 +1124,9 @@ export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const DeleteGrantRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     GrantArn: Arn,
-    StatusReason: Schema_optionalKey(StatusReasonMessage),
+    StatusReason: optionalKey(StatusReasonMessage),
     Version: Schema_String,
   }),
 );
@@ -1154,10 +1134,10 @@ export const DeleteGrantRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteGrantRequest = typeof DeleteGrantRequest.Type;
 
 export const CreateLicenseResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LicenseArn: Schema_optionalKey(Arn),
-    Status: Schema_optionalKey(LicenseStatus),
-    Version: Schema_optionalKey(Schema_String),
+  Struct({
+    LicenseArn: optionalKey(Arn),
+    Status: optionalKey(LicenseStatus),
+    Version: optionalKey(Schema_String),
   }),
 );
 
@@ -1165,10 +1145,10 @@ export type CreateLicenseResponse = typeof CreateLicenseResponse.Type;
 
 export const CreateLicenseVersionResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      LicenseArn: Schema_optionalKey(Arn),
-      Version: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(LicenseStatus),
+    Struct({
+      LicenseArn: optionalKey(Arn),
+      Version: optionalKey(Schema_String),
+      Status: optionalKey(LicenseStatus),
     }),
 );
 
@@ -1177,15 +1157,15 @@ export type CreateLicenseVersionResponse =
 
 export const CreateLicenseAssetGroupRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Name: LicenseAssetResourceName,
-      Description: Schema_optionalKey(LicenseAssetResourceDescription),
+      Description: optionalKey(LicenseAssetResourceDescription),
       LicenseAssetGroupConfigurations: Schema_Array(
         LicenseAssetGroupConfiguration,
       ),
       AssociatedLicenseAssetRulesetARNs: Schema_Array(Arn),
-      Properties: Schema_optionalKey(Schema_Array(LicenseAssetGroupProperty)),
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
+      Properties: optionalKey(Schema_Array(LicenseAssetGroupProperty)),
+      Tags: optionalKey(Schema_Array(Tag)),
       ClientToken: Schema_String,
     }),
 );
@@ -1195,8 +1175,8 @@ export type CreateLicenseAssetGroupRequest =
 
 export const CreateLicenseConversionTaskForResourceResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LicenseConversionTaskId: Schema_optionalKey(LicenseConversionTaskId),
+    Struct({
+      LicenseConversionTaskId: optionalKey(LicenseConversionTaskId),
     }),
   );
 
@@ -1205,7 +1185,7 @@ export type CreateLicenseConversionTaskForResourceResponse =
 
 export const GetLicenseConversionTaskRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       LicenseConversionTaskId: LicenseConversionTaskId,
     }),
 );
@@ -1214,23 +1194,20 @@ export type GetLicenseConversionTaskRequest =
   typeof GetLicenseConversionTaskRequest.Type;
 
 export const CreateTokenResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TokenId: Schema_optionalKey(Schema_String),
-    TokenType: Schema_optionalKey(TokenType),
-    Token: Schema_optionalKey(TokenString),
+  Struct({
+    TokenId: optionalKey(Schema_String),
+    TokenType: optionalKey(TokenType),
+    Token: optionalKey(TokenString),
   }),
 );
 
 export type CreateTokenResponse = typeof CreateTokenResponse.Type;
 
 export const GetAccessTokenRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Token: TokenString,
-    TokenProperties: Schema_optionalKey(
-      Schema_Array(Schema_String).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(3),
-      ),
+    TokenProperties: optionalKey(
+      Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(3)),
     ),
   }),
 );
@@ -1238,17 +1215,17 @@ export const GetAccessTokenRequest = /* @__PURE__ */ initializeSchema(() =>
 export type GetAccessTokenRequest = typeof GetAccessTokenRequest.Type;
 
 export const GetAccessTokenResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AccessToken: Schema_optionalKey(TokenString),
+  Struct({
+    AccessToken: optionalKey(TokenString),
   }),
 );
 
 export type GetAccessTokenResponse = typeof GetAccessTokenResponse.Type;
 
 export const DeleteLicenseResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Status: Schema_optionalKey(LicenseDeletionStatus),
-    DeletionDate: Schema_optionalKey(ISO8601DateTime),
+  Struct({
+    Status: optionalKey(LicenseDeletionStatus),
+    DeletionDate: optionalKey(ISO8601DateTime),
   }),
 );
 
@@ -1256,7 +1233,7 @@ export type DeleteLicenseResponse = typeof DeleteLicenseResponse.Type;
 
 export const DeleteLicenseAssetGroupResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Status: LicenseAssetGroupStatus,
     }),
 );
@@ -1266,16 +1243,16 @@ export type DeleteLicenseAssetGroupResponse =
 
 export const UpdateLicenseAssetGroupRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Name: Schema_optionalKey(LicenseAssetResourceName),
-      Description: Schema_optionalKey(LicenseAssetResourceDescription),
-      LicenseAssetGroupConfigurations: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(LicenseAssetResourceName),
+      Description: optionalKey(LicenseAssetResourceDescription),
+      LicenseAssetGroupConfigurations: optionalKey(
         Schema_Array(LicenseAssetGroupConfiguration),
       ),
       AssociatedLicenseAssetRulesetARNs: Schema_Array(Arn),
-      Properties: Schema_optionalKey(Schema_Array(LicenseAssetGroupProperty)),
+      Properties: optionalKey(Schema_Array(LicenseAssetGroupProperty)),
       LicenseAssetGroupArn: Arn,
-      Status: Schema_optionalKey(LicenseAssetGroupStatus),
+      Status: optionalKey(LicenseAssetGroupStatus),
       ClientToken: Schema_String,
     }),
 );
@@ -1284,21 +1261,21 @@ export type UpdateLicenseAssetGroupRequest =
   typeof UpdateLicenseAssetGroupRequest.Type;
 
 export const LicenseAssetGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String,
-    Description: Schema_optionalKey(Schema_String),
-    LicenseAssetGroupConfigurations: Schema_optionalKey(
+    Description: optionalKey(Schema_String),
+    LicenseAssetGroupConfigurations: optionalKey(
       Schema_Array(LicenseAssetGroupConfiguration),
     ),
     AssociatedLicenseAssetRulesetARNs: Schema_Array(Arn),
-    Properties: Schema_optionalKey(Schema_Array(LicenseAssetGroupProperty)),
+    Properties: optionalKey(Schema_Array(LicenseAssetGroupProperty)),
     LicenseAssetGroupArn: Arn,
     Status: LicenseAssetGroupStatus,
-    StatusMessage: Schema_optionalKey(Schema_String),
-    LatestUsageAnalysisTime: Schema_optionalKey(
+    StatusMessage: optionalKey(Schema_String),
+    LatestUsageAnalysisTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LatestResourceDiscoveryTime: Schema_optionalKey(
+    LatestResourceDiscoveryTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "LicenseAssetGroup" }),
@@ -1308,14 +1285,12 @@ export type LicenseAssetGroup = typeof LicenseAssetGroup.Type;
 
 export const UpdateServiceSettingsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      S3BucketArn: Schema_optionalKey(Schema_String),
-      SnsTopicArn: Schema_optionalKey(Schema_String),
-      OrganizationConfiguration: Schema_optionalKey(OrganizationConfiguration),
-      EnableCrossAccountsDiscovery: Schema_optionalKey(Schema_Boolean),
-      EnabledDiscoverySourceRegions: Schema_optionalKey(
-        Schema_Array(Schema_String),
-      ),
+    Struct({
+      S3BucketArn: optionalKey(Schema_String),
+      SnsTopicArn: optionalKey(Schema_String),
+      OrganizationConfiguration: optionalKey(OrganizationConfiguration),
+      EnableCrossAccountsDiscovery: optionalKey(Schema_Boolean),
+      EnabledDiscoverySourceRegions: optionalKey(Schema_Array(Schema_String)),
     }),
 );
 
@@ -1324,9 +1299,9 @@ export type UpdateServiceSettingsRequest =
 
 export const ListAssetsForLicenseAssetGroupResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Assets: Schema_optionalKey(Schema_Array(Asset)),
-      NextToken: Schema_optionalKey(Schema_String),
+    Struct({
+      Assets: optionalKey(Schema_Array(Asset)),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -1335,17 +1310,17 @@ export type ListAssetsForLicenseAssetGroupResponse =
 
 export const ListDistributedGrantsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      GrantArns: Schema_optionalKey(Schema_Array(Arn)),
-      Filters: Schema_optionalKey(Schema_Array(Filter)),
-      NextToken: Schema_optionalKey(Schema_String),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      GrantArns: optionalKey(Schema_Array(Arn)),
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -1358,12 +1333,12 @@ export type ListDistributedGrantsRequest =
 
 export const ListLicenseAssetGroupsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Filters: Schema_optionalKey(Schema_Array(Filter)),
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Struct({
+      Filters: optionalKey(Schema_Array(Filter)),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -1372,15 +1347,15 @@ export type ListLicenseAssetGroupsRequest =
 
 export const ListLicenseAssetRulesetsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Filters: Schema_optionalKey(Schema_Array(Filter)),
-      ShowAWSManagedLicenseAssetRulesets: Schema_optionalKey(
+    Struct({
+      Filters: optionalKey(Schema_Array(Filter)),
+      ShowAWSManagedLicenseAssetRulesets: optionalKey(
         Schema_Boolean.annotate({ default: false }),
       ),
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -1389,13 +1364,13 @@ export type ListLicenseAssetRulesetsRequest =
 
 export const ListLicenseConfigurationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LicenseConfigurationArns: Schema_optionalKey(Schema_Array(Schema_String)),
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Struct({
+      LicenseConfigurationArns: optionalKey(Schema_Array(Schema_String)),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
-      Filters: Schema_optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
     }),
   );
 
@@ -1410,12 +1385,12 @@ export type ListLicenseConfigurationsForOrganizationRequest =
 
 export const ListLicenseConversionTasksRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(Schema_String),
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Struct({
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      Filters: Schema_optionalKey(Schema_Array(Filter)),
+      Filters: optionalKey(Schema_Array(Filter)),
     }),
   );
 
@@ -1424,16 +1399,16 @@ export type ListLicenseConversionTasksRequest =
 
 export const ListLicenseManagerReportGeneratorsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Filters: Schema_optionalKey(Schema_Array(Filter)),
-      NextToken: Schema_optionalKey(Schema_String),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -1445,17 +1420,17 @@ export type ListLicenseManagerReportGeneratorsRequest =
   typeof ListLicenseManagerReportGeneratorsRequest.Type;
 
 export const ListLicensesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LicenseArns: Schema_optionalKey(Schema_Array(Arn)),
-    Filters: Schema_optionalKey(Schema_Array(Filter)),
-    NextToken: Schema_optionalKey(Schema_String),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    LicenseArns: optionalKey(Schema_Array(Arn)),
+    Filters: optionalKey(Schema_Array(Filter)),
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
@@ -1471,17 +1446,17 @@ export type ListReceivedGrantsRequest = typeof ListReceivedGrantsRequest.Type;
 
 export const ListReceivedGrantsForOrganizationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       LicenseArn: Arn,
-      Filters: Schema_optionalKey(Schema_Array(Filter)),
-      NextToken: Schema_optionalKey(Schema_String),
-      MaxResults: Schema_optionalKey(
+      Filters: optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -1504,17 +1479,17 @@ export type ListReceivedLicensesForOrganizationRequest =
   typeof ListReceivedLicensesForOrganizationRequest.Type;
 
 export const ListTokensRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TokenIds: Schema_optionalKey(Schema_Array(Schema_String)),
-    Filters: Schema_optionalKey(Schema_Array(Filter)),
-    NextToken: Schema_optionalKey(Schema_String),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    TokenIds: optionalKey(Schema_Array(Schema_String)),
+    Filters: optionalKey(Schema_Array(Filter)),
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
@@ -1526,13 +1501,13 @@ export type ListTokensRequest = typeof ListTokensRequest.Type;
 
 export const ListUsageForLicenseConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       LicenseConfigurationArn: Schema_String,
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
-      Filters: Schema_optionalKey(Schema_Array(Filter)),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(Filter)),
     }),
   );
 
@@ -1541,11 +1516,9 @@ export type ListUsageForLicenseConfigurationRequest =
 
 export const ListLicenseSpecificationsForResourceResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LicenseSpecifications: Schema_optionalKey(
-        Schema_Array(LicenseSpecification),
-      ),
-      NextToken: Schema_optionalKey(Schema_String),
+    Struct({
+      LicenseSpecifications: optionalKey(Schema_Array(LicenseSpecification)),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -1554,12 +1527,10 @@ export type ListLicenseSpecificationsForResourceResponse =
 
 export const UpdateLicenseSpecificationsForResourceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ResourceArn: Schema_String,
-      AddLicenseSpecifications: Schema_optionalKey(
-        Schema_Array(LicenseSpecification),
-      ),
-      RemoveLicenseSpecifications: Schema_optionalKey(
+      AddLicenseSpecifications: optionalKey(Schema_Array(LicenseSpecification)),
+      RemoveLicenseSpecifications: optionalKey(
         Schema_Array(LicenseSpecification),
       ),
     }),
@@ -1569,9 +1540,9 @@ export type UpdateLicenseSpecificationsForResourceRequest =
   typeof UpdateLicenseSpecificationsForResourceRequest.Type;
 
 export const EntitlementData = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String,
-    Value: Schema_optionalKey(Schema_String),
+    Value: optionalKey(Schema_String),
     Unit: EntitlementDataUnit,
   }).annotate({ identifier: "EntitlementData" }),
 );
@@ -1579,10 +1550,10 @@ export const EntitlementData = /* @__PURE__ */ initializeSchema(() =>
 export type EntitlementData = typeof EntitlementData.Type;
 
 export const EntitlementUsage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String,
     ConsumedValue: Schema_String,
-    MaxCount: Schema_optionalKey(Schema_String),
+    MaxCount: optionalKey(Schema_String),
     Unit: EntitlementDataUnit,
   }).annotate({ identifier: "EntitlementUsage" }),
 );
@@ -1590,41 +1561,41 @@ export const EntitlementUsage = /* @__PURE__ */ initializeSchema(() =>
 export type EntitlementUsage = typeof EntitlementUsage.Type;
 
 export const Options = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ActivationOverrideBehavior: Schema_optionalKey(ActivationOverrideBehavior),
-    DesiredStatus: Schema_optionalKey(GrantStatus),
+  Struct({
+    ActivationOverrideBehavior: optionalKey(ActivationOverrideBehavior),
+    DesiredStatus: optionalKey(GrantStatus),
   }).annotate({ identifier: "Options" }),
 );
 
 export type Options = typeof Options.Type;
 
 export const Entitlement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String,
-    Value: Schema_optionalKey(Schema_String),
-    MaxCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    Value: optionalKey(Schema_String),
+    MaxCount: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    Overage: Schema_optionalKey(Schema_Boolean),
+    Overage: optionalKey(Schema_Boolean),
     Unit: EntitlementUnit,
-    AllowCheckIn: Schema_optionalKey(Schema_Boolean),
+    AllowCheckIn: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "Entitlement" }),
 );
 
 export type Entitlement = typeof Entitlement.Type;
 
 export const ConsumptionConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RenewType: Schema_optionalKey(RenewType),
-    ProvisionalConfiguration: Schema_optionalKey(ProvisionalConfiguration),
-    BorrowConfiguration: Schema_optionalKey(BorrowConfiguration),
+  Struct({
+    RenewType: optionalKey(RenewType),
+    ProvisionalConfiguration: optionalKey(ProvisionalConfiguration),
+    BorrowConfiguration: optionalKey(BorrowConfiguration),
   }).annotate({ identifier: "ConsumptionConfiguration" }),
 );
 
 export type ConsumptionConfiguration = typeof ConsumptionConfiguration.Type;
 
 export const ProductInformation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceType: Schema_String,
     ProductInformationFilterList: Schema_Array(ProductInformationFilter),
   }).annotate({ identifier: "ProductInformation" }),
@@ -1633,21 +1604,21 @@ export const ProductInformation = /* @__PURE__ */ initializeSchema(() =>
 export type ProductInformation = typeof ProductInformation.Type;
 
 export const ReportFrequency = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    value: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    value: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    period: Schema_optionalKey(ReportFrequencyType),
+    period: optionalKey(ReportFrequencyType),
   }).annotate({ identifier: "ReportFrequency" }),
 );
 
 export type ReportFrequency = typeof ReportFrequency.Type;
 
 export const ConsumedLicenseSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceType: Schema_optionalKey(ResourceType),
-    ConsumedLicenses: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+  Struct({
+    ResourceType: optionalKey(ResourceType),
+    ConsumedLicenses: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
   }).annotate({ identifier: "ConsumedLicenseSummary" }),
 );
@@ -1655,10 +1626,10 @@ export const ConsumedLicenseSummary = /* @__PURE__ */ initializeSchema(() =>
 export type ConsumedLicenseSummary = typeof ConsumedLicenseSummary.Type;
 
 export const ManagedResourceSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceType: Schema_optionalKey(ResourceType),
-    AssociationCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+  Struct({
+    ResourceType: optionalKey(ResourceType),
+    AssociationCount: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
   }).annotate({ identifier: "ManagedResourceSummary" }),
 );
@@ -1667,14 +1638,14 @@ export type ManagedResourceSummary = typeof ManagedResourceSummary.Type;
 
 export const LicenseConfigurationAssociation = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ResourceArn: Schema_optionalKey(Schema_String),
-      ResourceType: Schema_optionalKey(ResourceType),
-      ResourceOwnerId: Schema_optionalKey(Schema_String),
-      AssociationTime: Schema_optionalKey(
+    Struct({
+      ResourceArn: optionalKey(Schema_String),
+      ResourceType: optionalKey(ResourceType),
+      ResourceOwnerId: optionalKey(Schema_String),
+      AssociationTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      AmiAssociationScope: Schema_optionalKey(Schema_String),
+      AmiAssociationScope: optionalKey(Schema_String),
     }).annotate({ identifier: "LicenseConfigurationAssociation" }),
 );
 
@@ -1682,52 +1653,52 @@ export type LicenseConfigurationAssociation =
   typeof LicenseConfigurationAssociation.Type;
 
 export const LicenseOperationFailure = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceArn: Schema_optionalKey(Schema_String),
-    ResourceType: Schema_optionalKey(ResourceType),
-    ErrorMessage: Schema_optionalKey(Schema_String),
-    FailureTime: Schema_optionalKey(
+  Struct({
+    ResourceArn: optionalKey(Schema_String),
+    ResourceType: optionalKey(ResourceType),
+    ErrorMessage: optionalKey(Schema_String),
+    FailureTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    OperationName: Schema_optionalKey(Schema_String),
-    ResourceOwnerId: Schema_optionalKey(Schema_String),
-    OperationRequestedBy: Schema_optionalKey(Schema_String),
-    MetadataList: Schema_optionalKey(Schema_Array(Metadata)),
+    OperationName: optionalKey(Schema_String),
+    ResourceOwnerId: optionalKey(Schema_String),
+    OperationRequestedBy: optionalKey(Schema_String),
+    MetadataList: optionalKey(Schema_Array(Metadata)),
   }).annotate({ identifier: "LicenseOperationFailure" }),
 );
 
 export type LicenseOperationFailure = typeof LicenseOperationFailure.Type;
 
 export const ResourceInventory = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceId: Schema_optionalKey(Schema_String),
-    ResourceType: Schema_optionalKey(ResourceType),
-    ResourceArn: Schema_optionalKey(Schema_String),
-    Platform: Schema_optionalKey(Schema_String),
-    PlatformVersion: Schema_optionalKey(Schema_String),
-    ResourceOwningAccountId: Schema_optionalKey(Schema_String),
-    MarketplaceProductCodes: Schema_optionalKey(Schema_Array(Schema_String)),
-    UsageOperation: Schema_optionalKey(Schema_String),
-    AmiId: Schema_optionalKey(Schema_String),
-    HostId: Schema_optionalKey(Schema_String),
-    Region: Schema_optionalKey(Schema_String),
-    InstanceType: Schema_optionalKey(Schema_String),
+  Struct({
+    ResourceId: optionalKey(Schema_String),
+    ResourceType: optionalKey(ResourceType),
+    ResourceArn: optionalKey(Schema_String),
+    Platform: optionalKey(Schema_String),
+    PlatformVersion: optionalKey(Schema_String),
+    ResourceOwningAccountId: optionalKey(Schema_String),
+    MarketplaceProductCodes: optionalKey(Schema_Array(Schema_String)),
+    UsageOperation: optionalKey(Schema_String),
+    AmiId: optionalKey(Schema_String),
+    HostId: optionalKey(Schema_String),
+    Region: optionalKey(Schema_String),
+    InstanceType: optionalKey(Schema_String),
   }).annotate({ identifier: "ResourceInventory" }),
 );
 
 export type ResourceInventory = typeof ResourceInventory.Type;
 
 export const LicenseConfigurationUsage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceArn: Schema_optionalKey(Schema_String),
-    ResourceType: Schema_optionalKey(ResourceType),
-    ResourceStatus: Schema_optionalKey(Schema_String),
-    ResourceOwnerId: Schema_optionalKey(Schema_String),
-    AssociationTime: Schema_optionalKey(
+  Struct({
+    ResourceArn: optionalKey(Schema_String),
+    ResourceType: optionalKey(ResourceType),
+    ResourceStatus: optionalKey(Schema_String),
+    ResourceOwnerId: optionalKey(Schema_String),
+    AssociationTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ConsumedLicenses: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    ConsumedLicenses: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
   }).annotate({ identifier: "LicenseConfigurationUsage" }),
 );
@@ -1735,17 +1706,17 @@ export const LicenseConfigurationUsage = /* @__PURE__ */ initializeSchema(() =>
 export type LicenseConfigurationUsage = typeof LicenseConfigurationUsage.Type;
 
 export const InventoryFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String,
     Condition: InventoryFilterCondition,
-    Value: Schema_optionalKey(Schema_String),
+    Value: optionalKey(Schema_String),
   }).annotate({ identifier: "InventoryFilter" }),
 );
 
 export type InventoryFilter = typeof InventoryFilter.Type;
 
 export const ProductCodeListItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ProductCodeId: ProductCodeId,
     ProductCodeType: ProductCodeType,
   }).annotate({ identifier: "ProductCodeListItem" }),
@@ -1754,38 +1725,31 @@ export const ProductCodeListItem = /* @__PURE__ */ initializeSchema(() =>
 export type ProductCodeListItem = typeof ProductCodeListItem.Type;
 
 export const ReceivedMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ReceivedStatus: Schema_optionalKey(ReceivedStatus),
-    ReceivedStatusReason: Schema_optionalKey(StatusReasonMessage),
-    AllowedOperations: Schema_optionalKey(
-      Schema_Array(AllowedOperation).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(8),
-      ),
+  Struct({
+    ReceivedStatus: optionalKey(ReceivedStatus),
+    ReceivedStatusReason: optionalKey(StatusReasonMessage),
+    AllowedOperations: optionalKey(
+      Schema_Array(AllowedOperation).check(isMinLength(1), isMaxLength(8)),
     ),
-    GrantType: Schema_optionalKey(GrantType),
+    GrantType: optionalKey(GrantType),
   }).annotate({ identifier: "ReceivedMetadata" }),
 );
 
 export type ReceivedMetadata = typeof ReceivedMetadata.Type;
 
 export const AndRuleStatement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MatchingRuleStatements: Schema_optionalKey(
-      Schema_Array(MatchingRuleStatement),
-    ),
-    ScriptRuleStatements: Schema_optionalKey(Schema_Array(ScriptRuleStatement)),
+  Struct({
+    MatchingRuleStatements: optionalKey(Schema_Array(MatchingRuleStatement)),
+    ScriptRuleStatements: optionalKey(Schema_Array(ScriptRuleStatement)),
   }).annotate({ identifier: "AndRuleStatement" }),
 );
 
 export type AndRuleStatement = typeof AndRuleStatement.Type;
 
 export const OrRuleStatement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MatchingRuleStatements: Schema_optionalKey(
-      Schema_Array(MatchingRuleStatement),
-    ),
-    ScriptRuleStatements: Schema_optionalKey(Schema_Array(ScriptRuleStatement)),
+  Struct({
+    MatchingRuleStatements: optionalKey(Schema_Array(MatchingRuleStatement)),
+    ScriptRuleStatements: optionalKey(Schema_Array(ScriptRuleStatement)),
   }).annotate({ identifier: "OrRuleStatement" }),
 );
 
@@ -1793,7 +1757,7 @@ export type OrRuleStatement = typeof OrRuleStatement.Type;
 
 export const RegionStatusMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, RegionStatus).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "RegionStatusMap",
       expected: "an object with property names matching the schema",
     }),
@@ -1803,9 +1767,9 @@ export const RegionStatusMap = /* @__PURE__ */ initializeSchema(() =>
 export type RegionStatusMap = typeof RegionStatusMap.Type;
 
 export const ListTokensResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Tokens: Schema_optionalKey(Schema_Array(TokenData)),
-    NextToken: Schema_optionalKey(Schema_String),
+  Struct({
+    Tokens: optionalKey(Schema_Array(TokenData)),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -1813,7 +1777,7 @@ export type ListTokensResponse = typeof ListTokensResponse.Type;
 
 export const GetLicenseAssetGroupResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       LicenseAssetGroup: LicenseAssetGroup,
     }),
 );
@@ -1823,9 +1787,9 @@ export type GetLicenseAssetGroupResponse =
 
 export const ListLicenseAssetGroupsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      LicenseAssetGroups: Schema_optionalKey(Schema_Array(LicenseAssetGroup)),
-      NextToken: Schema_optionalKey(Schema_String),
+    Struct({
+      LicenseAssetGroups: optionalKey(Schema_Array(LicenseAssetGroup)),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -1834,12 +1798,12 @@ export type ListLicenseAssetGroupsResponse =
 
 export const CheckoutBorrowLicenseRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       LicenseArn: Arn,
       Entitlements: Schema_Array(EntitlementData),
       DigitalSignatureMethod: DigitalSignatureMethod,
-      NodeId: Schema_optionalKey(Schema_String),
-      CheckoutMetadata: Schema_optionalKey(Schema_Array(Metadata)),
+      NodeId: optionalKey(Schema_String),
+      CheckoutMetadata: optionalKey(Schema_Array(Metadata)),
       ClientToken: ClientToken,
     }),
 );
@@ -1849,15 +1813,15 @@ export type CheckoutBorrowLicenseRequest =
 
 export const CheckoutBorrowLicenseResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      LicenseArn: Schema_optionalKey(Arn),
-      LicenseConsumptionToken: Schema_optionalKey(Schema_String),
-      EntitlementsAllowed: Schema_optionalKey(Schema_Array(EntitlementData)),
-      NodeId: Schema_optionalKey(Schema_String),
-      SignedToken: Schema_optionalKey(SignedToken),
-      IssuedAt: Schema_optionalKey(ISO8601DateTime),
-      Expiration: Schema_optionalKey(ISO8601DateTime),
-      CheckoutMetadata: Schema_optionalKey(Schema_Array(Metadata)),
+    Struct({
+      LicenseArn: optionalKey(Arn),
+      LicenseConsumptionToken: optionalKey(Schema_String),
+      EntitlementsAllowed: optionalKey(Schema_Array(EntitlementData)),
+      NodeId: optionalKey(Schema_String),
+      SignedToken: optionalKey(SignedToken),
+      IssuedAt: optionalKey(ISO8601DateTime),
+      Expiration: optionalKey(ISO8601DateTime),
+      CheckoutMetadata: optionalKey(Schema_Array(Metadata)),
     }),
 );
 
@@ -1865,86 +1829,80 @@ export type CheckoutBorrowLicenseResponse =
   typeof CheckoutBorrowLicenseResponse.Type;
 
 export const CheckoutLicenseRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ProductSKU: Schema_String,
     CheckoutType: CheckoutType,
     KeyFingerprint: Schema_String,
     Entitlements: Schema_Array(EntitlementData),
     ClientToken: ClientToken,
-    Beneficiary: Schema_optionalKey(Schema_String),
-    NodeId: Schema_optionalKey(Schema_String),
+    Beneficiary: optionalKey(Schema_String),
+    NodeId: optionalKey(Schema_String),
   }),
 );
 
 export type CheckoutLicenseRequest = typeof CheckoutLicenseRequest.Type;
 
 export const CheckoutLicenseResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CheckoutType: Schema_optionalKey(CheckoutType),
-    LicenseConsumptionToken: Schema_optionalKey(Schema_String),
-    EntitlementsAllowed: Schema_optionalKey(Schema_Array(EntitlementData)),
-    SignedToken: Schema_optionalKey(SignedToken),
-    NodeId: Schema_optionalKey(Schema_String),
-    IssuedAt: Schema_optionalKey(ISO8601DateTime),
-    Expiration: Schema_optionalKey(ISO8601DateTime),
-    LicenseArn: Schema_optionalKey(Schema_String),
+  Struct({
+    CheckoutType: optionalKey(CheckoutType),
+    LicenseConsumptionToken: optionalKey(Schema_String),
+    EntitlementsAllowed: optionalKey(Schema_Array(EntitlementData)),
+    SignedToken: optionalKey(SignedToken),
+    NodeId: optionalKey(Schema_String),
+    IssuedAt: optionalKey(ISO8601DateTime),
+    Expiration: optionalKey(ISO8601DateTime),
+    LicenseArn: optionalKey(Schema_String),
   }),
 );
 
 export type CheckoutLicenseResponse = typeof CheckoutLicenseResponse.Type;
 
 export const LicenseUsage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EntitlementUsages: Schema_optionalKey(Schema_Array(EntitlementUsage)),
+  Struct({
+    EntitlementUsages: optionalKey(Schema_Array(EntitlementUsage)),
   }).annotate({ identifier: "LicenseUsage" }),
 );
 
 export type LicenseUsage = typeof LicenseUsage.Type;
 
 export const CreateGrantRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClientToken: ClientToken,
     GrantName: Schema_String,
     LicenseArn: Arn,
-    Principals: Schema_Array(Arn).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(1),
-    ),
+    Principals: Schema_Array(Arn).check(isMinLength(1), isMaxLength(1)),
     HomeRegion: Schema_String,
     AllowedOperations: Schema_Array(AllowedOperation).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(8),
+      isMinLength(1),
+      isMaxLength(8),
     ),
-    Tags: Schema_optionalKey(Schema_Array(Tag)),
-    GrantType: Schema_optionalKey(GrantType),
-    Options: Schema_optionalKey(Options),
+    Tags: optionalKey(Schema_Array(Tag)),
+    GrantType: optionalKey(GrantType),
+    Options: optionalKey(Options),
   }),
 );
 
 export type CreateGrantRequest = typeof CreateGrantRequest.Type;
 
 export const CreateGrantVersionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClientToken: ClientToken,
     GrantArn: Arn,
-    GrantName: Schema_optionalKey(Schema_String),
-    AllowedOperations: Schema_optionalKey(
-      Schema_Array(AllowedOperation).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(8),
-      ),
+    GrantName: optionalKey(Schema_String),
+    AllowedOperations: optionalKey(
+      Schema_Array(AllowedOperation).check(isMinLength(1), isMaxLength(8)),
     ),
-    Status: Schema_optionalKey(GrantStatus),
-    StatusReason: Schema_optionalKey(StatusReasonMessage),
-    SourceVersion: Schema_optionalKey(Schema_String),
-    Options: Schema_optionalKey(Options),
+    Status: optionalKey(GrantStatus),
+    StatusReason: optionalKey(StatusReasonMessage),
+    SourceVersion: optionalKey(Schema_String),
+    Options: optionalKey(Options),
   }),
 );
 
 export type CreateGrantVersionRequest = typeof CreateGrantVersionRequest.Type;
 
 export const Grant = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     GrantArn: Arn,
     GrantName: Schema_String,
     ParentArn: Arn,
@@ -1952,21 +1910,21 @@ export const Grant = /* @__PURE__ */ initializeSchema(() =>
     GranteePrincipalArn: Arn,
     HomeRegion: Schema_String,
     GrantStatus: GrantStatus,
-    StatusReason: Schema_optionalKey(StatusReasonMessage),
+    StatusReason: optionalKey(StatusReasonMessage),
     Version: Schema_String,
     GrantedOperations: Schema_Array(AllowedOperation).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(8),
+      isMinLength(1),
+      isMaxLength(8),
     ),
-    Options: Schema_optionalKey(Options),
-    GrantType: Schema_optionalKey(GrantType),
+    Options: optionalKey(Options),
+    GrantType: optionalKey(GrantType),
   }).annotate({ identifier: "Grant" }),
 );
 
 export type Grant = typeof Grant.Type;
 
 export const CreateLicenseRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     LicenseName: Schema_String,
     ProductName: Schema_String,
     ProductSKU: Schema_String,
@@ -1976,9 +1934,9 @@ export const CreateLicenseRequest = /* @__PURE__ */ initializeSchema(() =>
     Entitlements: Schema_Array(Entitlement),
     Beneficiary: Schema_String,
     ConsumptionConfiguration: ConsumptionConfiguration,
-    LicenseMetadata: Schema_optionalKey(Schema_Array(Metadata)),
+    LicenseMetadata: optionalKey(Schema_Array(Metadata)),
     ClientToken: ClientToken,
-    Tags: Schema_optionalKey(Schema_Array(Tag)),
+    Tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
@@ -1986,22 +1944,20 @@ export type CreateLicenseRequest = typeof CreateLicenseRequest.Type;
 
 export const CreateLicenseVersionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       LicenseArn: Arn,
       LicenseName: Schema_String,
       ProductName: Schema_String,
       Issuer: Issuer,
       HomeRegion: Schema_String,
       Validity: DatetimeRange,
-      LicenseMetadata: Schema_optionalKey(Schema_Array(Metadata)),
+      LicenseMetadata: optionalKey(Schema_Array(Metadata)),
       Entitlements: Schema_Array(Entitlement),
       ConsumptionConfiguration: ConsumptionConfiguration,
       Status: LicenseStatus,
       ClientToken: ClientToken,
-      SourceVersion: Schema_optionalKey(Schema_String),
-      ResetUsage: Schema_optionalKey(
-        Schema_Boolean.annotate({ default: false }),
-      ),
+      SourceVersion: optionalKey(Schema_String),
+      ResetUsage: optionalKey(Schema_Boolean.annotate({ default: false })),
     }),
 );
 
@@ -2009,21 +1965,21 @@ export type CreateLicenseVersionRequest =
   typeof CreateLicenseVersionRequest.Type;
 
 export const License = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LicenseArn: Schema_optionalKey(Arn),
-    LicenseName: Schema_optionalKey(Schema_String),
-    ProductName: Schema_optionalKey(Schema_String),
-    ProductSKU: Schema_optionalKey(Schema_String),
-    Issuer: Schema_optionalKey(IssuerDetails),
-    HomeRegion: Schema_optionalKey(Schema_String),
-    Status: Schema_optionalKey(LicenseStatus),
-    Validity: Schema_optionalKey(DatetimeRange),
-    Beneficiary: Schema_optionalKey(Schema_String),
-    Entitlements: Schema_optionalKey(Schema_Array(Entitlement)),
-    ConsumptionConfiguration: Schema_optionalKey(ConsumptionConfiguration),
-    LicenseMetadata: Schema_optionalKey(Schema_Array(Metadata)),
-    CreateTime: Schema_optionalKey(ISO8601DateTime),
-    Version: Schema_optionalKey(Schema_String),
+  Struct({
+    LicenseArn: optionalKey(Arn),
+    LicenseName: optionalKey(Schema_String),
+    ProductName: optionalKey(Schema_String),
+    ProductSKU: optionalKey(Schema_String),
+    Issuer: optionalKey(IssuerDetails),
+    HomeRegion: optionalKey(Schema_String),
+    Status: optionalKey(LicenseStatus),
+    Validity: optionalKey(DatetimeRange),
+    Beneficiary: optionalKey(Schema_String),
+    Entitlements: optionalKey(Schema_Array(Entitlement)),
+    ConsumptionConfiguration: optionalKey(ConsumptionConfiguration),
+    LicenseMetadata: optionalKey(Schema_Array(Metadata)),
+    CreateTime: optionalKey(ISO8601DateTime),
+    Version: optionalKey(Schema_String),
   }).annotate({ identifier: "License" }),
 );
 
@@ -2031,22 +1987,20 @@ export type License = typeof License.Type;
 
 export const CreateLicenseConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Name: Schema_String,
-      Description: Schema_optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
       LicenseCountingType: LicenseCountingType,
-      LicenseCount: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      LicenseCount: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(isInt()),
       ),
-      LicenseCountHardLimit: Schema_optionalKey(Schema_Boolean),
-      LicenseRules: Schema_optionalKey(Schema_Array(Schema_String)),
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
-      DisassociateWhenNotFound: Schema_optionalKey(Schema_Boolean),
-      ProductInformationList: Schema_optionalKey(
-        Schema_Array(ProductInformation),
-      ),
-      LicenseExpiry: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      LicenseCountHardLimit: optionalKey(Schema_Boolean),
+      LicenseRules: optionalKey(Schema_Array(Schema_String)),
+      Tags: optionalKey(Schema_Array(Tag)),
+      DisassociateWhenNotFound: optionalKey(Schema_Boolean),
+      ProductInformationList: optionalKey(Schema_Array(ProductInformation)),
+      LicenseExpiry: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(isInt()),
       ),
     }),
   );
@@ -2056,24 +2010,20 @@ export type CreateLicenseConfigurationRequest =
 
 export const UpdateLicenseConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       LicenseConfigurationArn: Schema_String,
-      LicenseConfigurationStatus: Schema_optionalKey(
-        LicenseConfigurationStatus,
+      LicenseConfigurationStatus: optionalKey(LicenseConfigurationStatus),
+      LicenseRules: optionalKey(Schema_Array(Schema_String)),
+      LicenseCount: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(isInt()),
       ),
-      LicenseRules: Schema_optionalKey(Schema_Array(Schema_String)),
-      LicenseCount: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
-      ),
-      LicenseCountHardLimit: Schema_optionalKey(Schema_Boolean),
-      Name: Schema_optionalKey(Schema_String),
-      Description: Schema_optionalKey(Schema_String),
-      ProductInformationList: Schema_optionalKey(
-        Schema_Array(ProductInformation),
-      ),
-      DisassociateWhenNotFound: Schema_optionalKey(Schema_Boolean),
-      LicenseExpiry: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      LicenseCountHardLimit: optionalKey(Schema_Boolean),
+      Name: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      ProductInformationList: optionalKey(Schema_Array(ProductInformation)),
+      DisassociateWhenNotFound: optionalKey(Schema_Boolean),
+      LicenseExpiry: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(isInt()),
       ),
     }),
   );
@@ -2083,14 +2033,14 @@ export type UpdateLicenseConfigurationRequest =
 
 export const CreateLicenseManagerReportGeneratorRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ReportGeneratorName: ReportGeneratorName,
       Type: Schema_Array(ReportType),
       ReportContext: ReportContext,
       ReportFrequency: ReportFrequency,
       ClientToken: ClientRequestToken,
-      Description: Schema_optionalKey(Schema_String),
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
+      Description: optionalKey(Schema_String),
+      Tags: optionalKey(Schema_Array(Tag)),
     }),
   );
 
@@ -2099,14 +2049,14 @@ export type CreateLicenseManagerReportGeneratorRequest =
 
 export const UpdateLicenseManagerReportGeneratorRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       LicenseManagerReportGeneratorArn: Schema_String,
       ReportGeneratorName: ReportGeneratorName,
       Type: Schema_Array(ReportType),
       ReportContext: ReportContext,
       ReportFrequency: ReportFrequency,
       ClientToken: ClientRequestToken,
-      Description: Schema_optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
     }),
   );
 
@@ -2114,20 +2064,20 @@ export type UpdateLicenseManagerReportGeneratorRequest =
   typeof UpdateLicenseManagerReportGeneratorRequest.Type;
 
 export const ReportGenerator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ReportGeneratorName: Schema_optionalKey(Schema_String),
-    ReportType: Schema_optionalKey(Schema_Array(ReportType)),
-    ReportContext: Schema_optionalKey(ReportContext),
-    ReportFrequency: Schema_optionalKey(ReportFrequency),
-    LicenseManagerReportGeneratorArn: Schema_optionalKey(Schema_String),
-    LastRunStatus: Schema_optionalKey(Schema_String),
-    LastRunFailureReason: Schema_optionalKey(Schema_String),
-    LastReportGenerationTime: Schema_optionalKey(Schema_String),
-    ReportCreatorAccount: Schema_optionalKey(Schema_String),
-    Description: Schema_optionalKey(Schema_String),
-    S3Location: Schema_optionalKey(S3Location),
-    CreateTime: Schema_optionalKey(Schema_String),
-    Tags: Schema_optionalKey(Schema_Array(Tag)),
+  Struct({
+    ReportGeneratorName: optionalKey(Schema_String),
+    ReportType: optionalKey(Schema_Array(ReportType)),
+    ReportContext: optionalKey(ReportContext),
+    ReportFrequency: optionalKey(ReportFrequency),
+    LicenseManagerReportGeneratorArn: optionalKey(Schema_String),
+    LastRunStatus: optionalKey(Schema_String),
+    LastRunFailureReason: optionalKey(Schema_String),
+    LastReportGenerationTime: optionalKey(Schema_String),
+    ReportCreatorAccount: optionalKey(Schema_String),
+    Description: optionalKey(Schema_String),
+    S3Location: optionalKey(S3Location),
+    CreateTime: optionalKey(Schema_String),
+    Tags: optionalKey(Schema_Array(Tag)),
   }).annotate({ identifier: "ReportGenerator" }),
 );
 
@@ -2135,38 +2085,34 @@ export type ReportGenerator = typeof ReportGenerator.Type;
 
 export const GetLicenseConfigurationResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      LicenseConfigurationId: Schema_optionalKey(Schema_String),
-      LicenseConfigurationArn: Schema_optionalKey(Schema_String),
-      Name: Schema_optionalKey(Schema_String),
-      Description: Schema_optionalKey(Schema_String),
-      LicenseCountingType: Schema_optionalKey(LicenseCountingType),
-      LicenseRules: Schema_optionalKey(Schema_Array(Schema_String)),
-      LicenseCount: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    Struct({
+      LicenseConfigurationId: optionalKey(Schema_String),
+      LicenseConfigurationArn: optionalKey(Schema_String),
+      Name: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      LicenseCountingType: optionalKey(LicenseCountingType),
+      LicenseRules: optionalKey(Schema_Array(Schema_String)),
+      LicenseCount: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(isInt()),
       ),
-      LicenseCountHardLimit: Schema_optionalKey(Schema_Boolean),
-      ConsumedLicenses: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      LicenseCountHardLimit: optionalKey(Schema_Boolean),
+      ConsumedLicenses: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(isInt()),
       ),
-      Status: Schema_optionalKey(Schema_String),
-      OwnerAccountId: Schema_optionalKey(Schema_String),
-      ConsumedLicenseSummaryList: Schema_optionalKey(
+      Status: optionalKey(Schema_String),
+      OwnerAccountId: optionalKey(Schema_String),
+      ConsumedLicenseSummaryList: optionalKey(
         Schema_Array(ConsumedLicenseSummary),
       ),
-      ManagedResourceSummaryList: Schema_optionalKey(
+      ManagedResourceSummaryList: optionalKey(
         Schema_Array(ManagedResourceSummary),
       ),
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
-      ProductInformationList: Schema_optionalKey(
-        Schema_Array(ProductInformation),
-      ),
-      AutomatedDiscoveryInformation: Schema_optionalKey(
-        AutomatedDiscoveryInformation,
-      ),
-      DisassociateWhenNotFound: Schema_optionalKey(Schema_Boolean),
-      LicenseExpiry: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      Tags: optionalKey(Schema_Array(Tag)),
+      ProductInformationList: optionalKey(Schema_Array(ProductInformation)),
+      AutomatedDiscoveryInformation: optionalKey(AutomatedDiscoveryInformation),
+      DisassociateWhenNotFound: optionalKey(Schema_Boolean),
+      LicenseExpiry: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(isInt()),
       ),
     }),
 );
@@ -2175,37 +2121,33 @@ export type GetLicenseConfigurationResponse =
   typeof GetLicenseConfigurationResponse.Type;
 
 export const LicenseConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LicenseConfigurationId: Schema_optionalKey(Schema_String),
-    LicenseConfigurationArn: Schema_optionalKey(Schema_String),
-    Name: Schema_optionalKey(Schema_String),
-    Description: Schema_optionalKey(Schema_String),
-    LicenseCountingType: Schema_optionalKey(LicenseCountingType),
-    LicenseRules: Schema_optionalKey(Schema_Array(Schema_String)),
-    LicenseCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+  Struct({
+    LicenseConfigurationId: optionalKey(Schema_String),
+    LicenseConfigurationArn: optionalKey(Schema_String),
+    Name: optionalKey(Schema_String),
+    Description: optionalKey(Schema_String),
+    LicenseCountingType: optionalKey(LicenseCountingType),
+    LicenseRules: optionalKey(Schema_Array(Schema_String)),
+    LicenseCount: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    LicenseCountHardLimit: Schema_optionalKey(Schema_Boolean),
-    DisassociateWhenNotFound: Schema_optionalKey(Schema_Boolean),
-    ConsumedLicenses: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    LicenseCountHardLimit: optionalKey(Schema_Boolean),
+    DisassociateWhenNotFound: optionalKey(Schema_Boolean),
+    ConsumedLicenses: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    Status: Schema_optionalKey(Schema_String),
-    OwnerAccountId: Schema_optionalKey(Schema_String),
-    ConsumedLicenseSummaryList: Schema_optionalKey(
+    Status: optionalKey(Schema_String),
+    OwnerAccountId: optionalKey(Schema_String),
+    ConsumedLicenseSummaryList: optionalKey(
       Schema_Array(ConsumedLicenseSummary),
     ),
-    ManagedResourceSummaryList: Schema_optionalKey(
+    ManagedResourceSummaryList: optionalKey(
       Schema_Array(ManagedResourceSummary),
     ),
-    ProductInformationList: Schema_optionalKey(
-      Schema_Array(ProductInformation),
-    ),
-    AutomatedDiscoveryInformation: Schema_optionalKey(
-      AutomatedDiscoveryInformation,
-    ),
-    LicenseExpiry: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    ProductInformationList: optionalKey(Schema_Array(ProductInformation)),
+    AutomatedDiscoveryInformation: optionalKey(AutomatedDiscoveryInformation),
+    LicenseExpiry: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
   }).annotate({ identifier: "LicenseConfiguration" }),
 );
@@ -2214,11 +2156,11 @@ export type LicenseConfiguration = typeof LicenseConfiguration.Type;
 
 export const ListAssociationsForLicenseConfigurationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LicenseConfigurationAssociations: Schema_optionalKey(
+    Struct({
+      LicenseConfigurationAssociations: optionalKey(
         Schema_Array(LicenseConfigurationAssociation),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -2227,11 +2169,11 @@ export type ListAssociationsForLicenseConfigurationResponse =
 
 export const ListFailuresForLicenseConfigurationOperationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LicenseOperationFailureList: Schema_optionalKey(
+    Struct({
+      LicenseOperationFailureList: optionalKey(
         Schema_Array(LicenseOperationFailure),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -2240,11 +2182,9 @@ export type ListFailuresForLicenseConfigurationOperationsResponse =
 
 export const ListResourceInventoryResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ResourceInventoryList: Schema_optionalKey(
-        Schema_Array(ResourceInventory),
-      ),
-      NextToken: Schema_optionalKey(Schema_String),
+    Struct({
+      ResourceInventoryList: optionalKey(Schema_Array(ResourceInventory)),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -2253,11 +2193,11 @@ export type ListResourceInventoryResponse =
 
 export const ListUsageForLicenseConfigurationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LicenseConfigurationUsageList: Schema_optionalKey(
+    Struct({
+      LicenseConfigurationUsageList: optionalKey(
         Schema_Array(LicenseConfigurationUsage),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -2266,12 +2206,12 @@ export type ListUsageForLicenseConfigurationResponse =
 
 export const ListResourceInventoryRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Struct({
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
-      Filters: Schema_optionalKey(Schema_Array(InventoryFilter)),
+      NextToken: optionalKey(Schema_String),
+      Filters: optionalKey(Schema_Array(InventoryFilter)),
     }),
 );
 
@@ -2279,31 +2219,31 @@ export type ListResourceInventoryRequest =
   typeof ListResourceInventoryRequest.Type;
 
 export const LicenseConversionContext = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    UsageOperation: Schema_optionalKey(UsageOperation),
-    ProductCodes: Schema_optionalKey(Schema_Array(ProductCodeListItem)),
+  Struct({
+    UsageOperation: optionalKey(UsageOperation),
+    ProductCodes: optionalKey(Schema_Array(ProductCodeListItem)),
   }).annotate({ identifier: "LicenseConversionContext" }),
 );
 
 export type LicenseConversionContext = typeof LicenseConversionContext.Type;
 
 export const GrantedLicense = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LicenseArn: Schema_optionalKey(Arn),
-    LicenseName: Schema_optionalKey(Schema_String),
-    ProductName: Schema_optionalKey(Schema_String),
-    ProductSKU: Schema_optionalKey(Schema_String),
-    Issuer: Schema_optionalKey(IssuerDetails),
-    HomeRegion: Schema_optionalKey(Schema_String),
-    Status: Schema_optionalKey(LicenseStatus),
-    Validity: Schema_optionalKey(DatetimeRange),
-    Beneficiary: Schema_optionalKey(Schema_String),
-    Entitlements: Schema_optionalKey(Schema_Array(Entitlement)),
-    ConsumptionConfiguration: Schema_optionalKey(ConsumptionConfiguration),
-    LicenseMetadata: Schema_optionalKey(Schema_Array(Metadata)),
-    CreateTime: Schema_optionalKey(ISO8601DateTime),
-    Version: Schema_optionalKey(Schema_String),
-    ReceivedMetadata: Schema_optionalKey(ReceivedMetadata),
+  Struct({
+    LicenseArn: optionalKey(Arn),
+    LicenseName: optionalKey(Schema_String),
+    ProductName: optionalKey(Schema_String),
+    ProductSKU: optionalKey(Schema_String),
+    Issuer: optionalKey(IssuerDetails),
+    HomeRegion: optionalKey(Schema_String),
+    Status: optionalKey(LicenseStatus),
+    Validity: optionalKey(DatetimeRange),
+    Beneficiary: optionalKey(Schema_String),
+    Entitlements: optionalKey(Schema_Array(Entitlement)),
+    ConsumptionConfiguration: optionalKey(ConsumptionConfiguration),
+    LicenseMetadata: optionalKey(Schema_Array(Metadata)),
+    CreateTime: optionalKey(ISO8601DateTime),
+    Version: optionalKey(Schema_String),
+    ReceivedMetadata: optionalKey(ReceivedMetadata),
   }).annotate({ identifier: "GrantedLicense" }),
 );
 
@@ -2311,10 +2251,10 @@ export type GrantedLicense = typeof GrantedLicense.Type;
 
 export const LicenseConfigurationRuleStatement =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AndRuleStatement: Schema_optionalKey(AndRuleStatement),
-      OrRuleStatement: Schema_optionalKey(OrRuleStatement),
-      MatchingRuleStatement: Schema_optionalKey(MatchingRuleStatement),
+    Struct({
+      AndRuleStatement: optionalKey(AndRuleStatement),
+      OrRuleStatement: optionalKey(OrRuleStatement),
+      MatchingRuleStatement: optionalKey(MatchingRuleStatement),
     }).annotate({ identifier: "LicenseConfigurationRuleStatement" }),
   );
 
@@ -2322,45 +2262,45 @@ export type LicenseConfigurationRuleStatement =
   typeof LicenseConfigurationRuleStatement.Type;
 
 export const LicenseRuleStatement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AndRuleStatement: Schema_optionalKey(AndRuleStatement),
-    OrRuleStatement: Schema_optionalKey(OrRuleStatement),
-    MatchingRuleStatement: Schema_optionalKey(MatchingRuleStatement),
+  Struct({
+    AndRuleStatement: optionalKey(AndRuleStatement),
+    OrRuleStatement: optionalKey(OrRuleStatement),
+    MatchingRuleStatement: optionalKey(MatchingRuleStatement),
   }).annotate({ identifier: "LicenseRuleStatement" }),
 );
 
 export type LicenseRuleStatement = typeof LicenseRuleStatement.Type;
 
 export const InstanceRuleStatement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AndRuleStatement: Schema_optionalKey(AndRuleStatement),
-    OrRuleStatement: Schema_optionalKey(OrRuleStatement),
-    MatchingRuleStatement: Schema_optionalKey(MatchingRuleStatement),
-    ScriptRuleStatement: Schema_optionalKey(ScriptRuleStatement),
+  Struct({
+    AndRuleStatement: optionalKey(AndRuleStatement),
+    OrRuleStatement: optionalKey(OrRuleStatement),
+    MatchingRuleStatement: optionalKey(MatchingRuleStatement),
+    ScriptRuleStatement: optionalKey(ScriptRuleStatement),
   }).annotate({ identifier: "InstanceRuleStatement" }),
 );
 
 export type InstanceRuleStatement = typeof InstanceRuleStatement.Type;
 
 export const CrossRegionDiscoveryStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(RegionStatusMap),
+  Struct({
+    Message: optionalKey(RegionStatusMap),
   }).annotate({ identifier: "CrossRegionDiscoveryStatus" }),
 );
 
 export type CrossRegionDiscoveryStatus = typeof CrossRegionDiscoveryStatus.Type;
 
 export const GetLicenseUsageResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LicenseUsage: Schema_optionalKey(LicenseUsage),
+  Struct({
+    LicenseUsage: optionalKey(LicenseUsage),
   }),
 );
 
 export type GetLicenseUsageResponse = typeof GetLicenseUsageResponse.Type;
 
 export const GetGrantResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Grant: Schema_optionalKey(Grant),
+  Struct({
+    Grant: optionalKey(Grant),
   }),
 );
 
@@ -2368,9 +2308,9 @@ export type GetGrantResponse = typeof GetGrantResponse.Type;
 
 export const ListDistributedGrantsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Grants: Schema_optionalKey(Schema_Array(Grant)),
-      NextToken: Schema_optionalKey(Schema_String),
+    Struct({
+      Grants: optionalKey(Schema_Array(Grant)),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -2388,8 +2328,8 @@ export type ListReceivedGrantsForOrganizationResponse =
   typeof ListReceivedGrantsForOrganizationResponse.Type;
 
 export const GetLicenseResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    License: Schema_optionalKey(License),
+  Struct({
+    License: optionalKey(License),
   }),
 );
 
@@ -2397,9 +2337,9 @@ export type GetLicenseResponse = typeof GetLicenseResponse.Type;
 
 export const ListLicenseVersionsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Licenses: Schema_optionalKey(Schema_Array(License)),
-      NextToken: Schema_optionalKey(Schema_String),
+    Struct({
+      Licenses: optionalKey(Schema_Array(License)),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -2412,8 +2352,8 @@ export type ListLicensesResponse = typeof ListLicensesResponse.Type;
 
 export const GetLicenseManagerReportGeneratorResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ReportGenerator: Schema_optionalKey(ReportGenerator),
+    Struct({
+      ReportGenerator: optionalKey(ReportGenerator),
     }),
   );
 
@@ -2422,9 +2362,9 @@ export type GetLicenseManagerReportGeneratorResponse =
 
 export const ListLicenseManagerReportGeneratorsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ReportGenerators: Schema_optionalKey(Schema_Array(ReportGenerator)),
-      NextToken: Schema_optionalKey(Schema_String),
+    Struct({
+      ReportGenerators: optionalKey(Schema_Array(ReportGenerator)),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -2433,11 +2373,9 @@ export type ListLicenseManagerReportGeneratorsResponse =
 
 export const ListLicenseConfigurationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LicenseConfigurations: Schema_optionalKey(
-        Schema_Array(LicenseConfiguration),
-      ),
-      NextToken: Schema_optionalKey(Schema_String),
+    Struct({
+      LicenseConfigurations: optionalKey(Schema_Array(LicenseConfiguration)),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -2452,7 +2390,7 @@ export type ListLicenseConfigurationsForOrganizationResponse =
 
 export const CreateLicenseConversionTaskForResourceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ResourceArn: Arn,
       SourceLicenseContext: LicenseConversionContext,
       DestinationLicenseContext: LicenseConversionContext,
@@ -2464,20 +2402,20 @@ export type CreateLicenseConversionTaskForResourceRequest =
 
 export const GetLicenseConversionTaskResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LicenseConversionTaskId: Schema_optionalKey(LicenseConversionTaskId),
-      ResourceArn: Schema_optionalKey(Schema_String),
-      SourceLicenseContext: Schema_optionalKey(LicenseConversionContext),
-      DestinationLicenseContext: Schema_optionalKey(LicenseConversionContext),
-      StatusMessage: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(LicenseConversionTaskStatus),
-      StartTime: Schema_optionalKey(
+    Struct({
+      LicenseConversionTaskId: optionalKey(LicenseConversionTaskId),
+      ResourceArn: optionalKey(Schema_String),
+      SourceLicenseContext: optionalKey(LicenseConversionContext),
+      DestinationLicenseContext: optionalKey(LicenseConversionContext),
+      StatusMessage: optionalKey(Schema_String),
+      Status: optionalKey(LicenseConversionTaskStatus),
+      StartTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      LicenseConversionTime: Schema_optionalKey(
+      LicenseConversionTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      EndTime: Schema_optionalKey(
+      EndTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
@@ -2487,20 +2425,20 @@ export type GetLicenseConversionTaskResponse =
   typeof GetLicenseConversionTaskResponse.Type;
 
 export const LicenseConversionTask = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LicenseConversionTaskId: Schema_optionalKey(LicenseConversionTaskId),
-    ResourceArn: Schema_optionalKey(Schema_String),
-    SourceLicenseContext: Schema_optionalKey(LicenseConversionContext),
-    DestinationLicenseContext: Schema_optionalKey(LicenseConversionContext),
-    Status: Schema_optionalKey(LicenseConversionTaskStatus),
-    StatusMessage: Schema_optionalKey(Schema_String),
-    StartTime: Schema_optionalKey(
+  Struct({
+    LicenseConversionTaskId: optionalKey(LicenseConversionTaskId),
+    ResourceArn: optionalKey(Schema_String),
+    SourceLicenseContext: optionalKey(LicenseConversionContext),
+    DestinationLicenseContext: optionalKey(LicenseConversionContext),
+    Status: optionalKey(LicenseConversionTaskStatus),
+    StatusMessage: optionalKey(Schema_String),
+    StartTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LicenseConversionTime: Schema_optionalKey(
+    LicenseConversionTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    EndTime: Schema_optionalKey(
+    EndTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "LicenseConversionTask" }),
@@ -2510,9 +2448,9 @@ export type LicenseConversionTask = typeof LicenseConversionTask.Type;
 
 export const ListReceivedLicensesResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Licenses: Schema_optionalKey(Schema_Array(GrantedLicense)),
-      NextToken: Schema_optionalKey(Schema_String),
+    Struct({
+      Licenses: optionalKey(Schema_Array(GrantedLicense)),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -2526,23 +2464,21 @@ export type ListReceivedLicensesForOrganizationResponse =
   typeof ListReceivedLicensesForOrganizationResponse.Type;
 
 export const RuleStatement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LicenseConfigurationRuleStatement: Schema_optionalKey(
+  Struct({
+    LicenseConfigurationRuleStatement: optionalKey(
       LicenseConfigurationRuleStatement,
     ),
-    LicenseRuleStatement: Schema_optionalKey(LicenseRuleStatement),
-    InstanceRuleStatement: Schema_optionalKey(InstanceRuleStatement),
+    LicenseRuleStatement: optionalKey(LicenseRuleStatement),
+    InstanceRuleStatement: optionalKey(InstanceRuleStatement),
   }).annotate({ identifier: "RuleStatement" }),
 );
 
 export type RuleStatement = typeof RuleStatement.Type;
 
 export const ServiceStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CrossAccountDiscovery: Schema_optionalKey(
-      CrossAccountDiscoveryServiceStatus,
-    ),
-    CrossRegionDiscovery: Schema_optionalKey(CrossRegionDiscoveryStatus),
+  Struct({
+    CrossAccountDiscovery: optionalKey(CrossAccountDiscoveryServiceStatus),
+    CrossRegionDiscovery: optionalKey(CrossRegionDiscoveryStatus),
   }).annotate({ identifier: "ServiceStatus" }),
 );
 
@@ -2550,11 +2486,9 @@ export type ServiceStatus = typeof ServiceStatus.Type;
 
 export const ListLicenseConversionTasksResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LicenseConversionTasks: Schema_optionalKey(
-        Schema_Array(LicenseConversionTask),
-      ),
-      NextToken: Schema_optionalKey(Schema_String),
+    Struct({
+      LicenseConversionTasks: optionalKey(Schema_Array(LicenseConversionTask)),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -2562,7 +2496,7 @@ export type ListLicenseConversionTasksResponse =
   typeof ListLicenseConversionTasksResponse.Type;
 
 export const LicenseAssetRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     RuleStatement: RuleStatement,
   }).annotate({ identifier: "LicenseAssetRule" }),
 );
@@ -2570,17 +2504,15 @@ export const LicenseAssetRule = /* @__PURE__ */ initializeSchema(() =>
 export type LicenseAssetRule = typeof LicenseAssetRule.Type;
 
 export const GetServiceSettingsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    S3BucketArn: Schema_optionalKey(Schema_String),
-    SnsTopicArn: Schema_optionalKey(Schema_String),
-    OrganizationConfiguration: Schema_optionalKey(OrganizationConfiguration),
-    EnableCrossAccountsDiscovery: Schema_optionalKey(Schema_Boolean),
-    LicenseManagerResourceShareArn: Schema_optionalKey(Schema_String),
-    CrossRegionDiscoveryHomeRegion: Schema_optionalKey(Schema_String),
-    CrossRegionDiscoverySourceRegions: Schema_optionalKey(
-      Schema_Array(Schema_String),
-    ),
-    ServiceStatus: Schema_optionalKey(ServiceStatus),
+  Struct({
+    S3BucketArn: optionalKey(Schema_String),
+    SnsTopicArn: optionalKey(Schema_String),
+    OrganizationConfiguration: optionalKey(OrganizationConfiguration),
+    EnableCrossAccountsDiscovery: optionalKey(Schema_Boolean),
+    LicenseManagerResourceShareArn: optionalKey(Schema_String),
+    CrossRegionDiscoveryHomeRegion: optionalKey(Schema_String),
+    CrossRegionDiscoverySourceRegions: optionalKey(Schema_Array(Schema_String)),
+    ServiceStatus: optionalKey(ServiceStatus),
   }),
 );
 
@@ -2588,11 +2520,11 @@ export type GetServiceSettingsResponse = typeof GetServiceSettingsResponse.Type;
 
 export const CreateLicenseAssetRulesetRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Name: LicenseAssetResourceName,
-      Description: Schema_optionalKey(LicenseAssetResourceDescription),
+      Description: optionalKey(LicenseAssetResourceDescription),
       Rules: Schema_Array(LicenseAssetRule),
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
+      Tags: optionalKey(Schema_Array(Tag)),
       ClientToken: Schema_String,
     }),
   );
@@ -2602,9 +2534,9 @@ export type CreateLicenseAssetRulesetRequest =
 
 export const UpdateLicenseAssetRulesetRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(LicenseAssetResourceName),
-      Description: Schema_optionalKey(LicenseAssetResourceDescription),
+    Struct({
+      Name: optionalKey(LicenseAssetResourceName),
+      Description: optionalKey(LicenseAssetResourceDescription),
       Rules: Schema_Array(LicenseAssetRule),
       LicenseAssetRulesetArn: Arn,
       ClientToken: Schema_String,
@@ -2615,9 +2547,9 @@ export type UpdateLicenseAssetRulesetRequest =
   typeof UpdateLicenseAssetRulesetRequest.Type;
 
 export const LicenseAssetRuleset = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String,
-    Description: Schema_optionalKey(Schema_String),
+    Description: optionalKey(Schema_String),
     Rules: Schema_Array(LicenseAssetRule),
     LicenseAssetRulesetArn: Arn,
   }).annotate({ identifier: "LicenseAssetRuleset" }),
@@ -2627,7 +2559,7 @@ export type LicenseAssetRuleset = typeof LicenseAssetRuleset.Type;
 
 export const GetLicenseAssetRulesetResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       LicenseAssetRuleset: LicenseAssetRuleset,
     }),
 );
@@ -2637,11 +2569,9 @@ export type GetLicenseAssetRulesetResponse =
 
 export const ListLicenseAssetRulesetsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LicenseAssetRulesets: Schema_optionalKey(
-        Schema_Array(LicenseAssetRuleset),
-      ),
-      NextToken: Schema_optionalKey(Schema_String),
+    Struct({
+      LicenseAssetRulesets: optionalKey(Schema_Array(LicenseAssetRuleset)),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 

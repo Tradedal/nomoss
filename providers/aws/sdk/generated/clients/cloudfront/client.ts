@@ -1,926 +1,1404 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
-import * as AwsXml from "@nomoss/aws-sdk/rest-xml-codecs";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as FxSchema from "effect/Schema";
-import * as FxSchemaGetter from "effect/SchemaGetter";
-import * as FxStruct from "effect/Struct";
-import * as Schemas from "./schemas.js";
+import {
+  awsRestXmlDocument,
+  awsRestXmlPayload,
+  awsRestXmlRequest,
+  readWrappedRestXmlErrorDocument,
+} from "@nomoss/aws-sdk/rest-xml-codecs";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
+import { map } from "effect/Effect";
+import {
+  asUint8Array,
+  Empty,
+  encodeToWithHeaders,
+} from "effect/http-api/HttpApiSchema";
+import {
+  decodeTo,
+  encodeKeys,
+  Uint8Array as FxSchema_Uint8Array,
+  toCodecStringTree,
+} from "effect/Schema";
+import { forbiddenEncoding, transform } from "effect/SchemaGetter";
+import { assign, pick, renameKeys } from "effect/Struct";
+import {
+  AccessDenied,
+  AssociateAliasRequest,
+  AssociateDistributionTenantWebACLRequest,
+  AssociateDistributionTenantWebACLResult,
+  AssociateDistributionWebACLRequest,
+  AssociateDistributionWebACLResult,
+  BatchTooLarge,
+  CachePolicyAlreadyExists,
+  CachePolicyInUse,
+  CannotChangeImmutablePublicKeyFields,
+  CannotDeleteEntityWhileInUse,
+  CannotUpdateEntityWhileInUse,
+  CloudFrontOriginAccessIdentityAlreadyExists,
+  CloudFrontOriginAccessIdentityInUse,
+  CNAMEAlreadyExists,
+  ContinuousDeploymentPolicyAlreadyExists,
+  ContinuousDeploymentPolicyInUse,
+  CopyDistributionRequest,
+  CopyDistributionResult,
+  CreateAnycastIpListRequest,
+  CreateAnycastIpListResult,
+  CreateCachePolicyRequest,
+  CreateCachePolicyResult,
+  CreateCloudFrontOriginAccessIdentityRequest,
+  CreateCloudFrontOriginAccessIdentityResult,
+  CreateConnectionFunctionRequest,
+  CreateConnectionFunctionResult,
+  CreateConnectionGroupRequest,
+  CreateConnectionGroupResult,
+  CreateContinuousDeploymentPolicyRequest,
+  CreateContinuousDeploymentPolicyResult,
+  CreateDistributionRequest,
+  CreateDistributionResult,
+  CreateDistributionTenantRequest,
+  CreateDistributionTenantResult,
+  CreateDistributionWithTagsRequest,
+  CreateDistributionWithTagsResult,
+  CreateFieldLevelEncryptionConfigRequest,
+  CreateFieldLevelEncryptionConfigResult,
+  CreateFieldLevelEncryptionProfileRequest,
+  CreateFieldLevelEncryptionProfileResult,
+  CreateFunctionRequest,
+  CreateFunctionResult,
+  CreateInvalidationForDistributionTenantRequest,
+  CreateInvalidationForDistributionTenantResult,
+  CreateInvalidationRequest,
+  CreateInvalidationResult,
+  CreateKeyGroupRequest,
+  CreateKeyGroupResult,
+  CreateKeyValueStoreRequest,
+  CreateKeyValueStoreResult,
+  CreateMonitoringSubscriptionRequest,
+  CreateMonitoringSubscriptionResult,
+  CreateOriginAccessControlRequest,
+  CreateOriginAccessControlResult,
+  CreateOriginRequestPolicyRequest,
+  CreateOriginRequestPolicyResult,
+  CreatePublicKeyRequest,
+  CreatePublicKeyResult,
+  CreateRealtimeLogConfigRequest,
+  CreateRealtimeLogConfigResult,
+  CreateResponseHeadersPolicyRequest,
+  CreateResponseHeadersPolicyResult,
+  CreateStreamingDistributionRequest,
+  CreateStreamingDistributionResult,
+  CreateStreamingDistributionWithTagsRequest,
+  CreateStreamingDistributionWithTagsResult,
+  CreateTrustStoreRequest,
+  CreateTrustStoreResult,
+  CreateVpcOriginRequest,
+  CreateVpcOriginResult,
+  DeleteAnycastIpListRequest,
+  DeleteCachePolicyRequest,
+  DeleteCloudFrontOriginAccessIdentityRequest,
+  DeleteConnectionFunctionRequest,
+  DeleteConnectionGroupRequest,
+  DeleteContinuousDeploymentPolicyRequest,
+  DeleteDistributionRequest,
+  DeleteDistributionTenantRequest,
+  DeleteFieldLevelEncryptionConfigRequest,
+  DeleteFieldLevelEncryptionProfileRequest,
+  DeleteFunctionRequest,
+  DeleteKeyGroupRequest,
+  DeleteKeyValueStoreRequest,
+  DeleteMonitoringSubscriptionRequest,
+  DeleteOriginAccessControlRequest,
+  DeleteOriginRequestPolicyRequest,
+  DeletePublicKeyRequest,
+  DeleteRealtimeLogConfigRequest,
+  DeleteResourcePolicyRequest,
+  DeleteResponseHeadersPolicyRequest,
+  DeleteStreamingDistributionRequest,
+  DeleteTrustStoreRequest,
+  DeleteVpcOriginRequest,
+  DeleteVpcOriginResult,
+  DescribeConnectionFunctionRequest,
+  DescribeConnectionFunctionResult,
+  DescribeFunctionRequest,
+  DescribeFunctionResult,
+  DescribeKeyValueStoreRequest,
+  DescribeKeyValueStoreResult,
+  DisassociateDistributionTenantWebACLRequest,
+  DisassociateDistributionTenantWebACLResult,
+  DisassociateDistributionWebACLRequest,
+  DisassociateDistributionWebACLResult,
+  DistributionAlreadyExists,
+  DistributionNotDisabled,
+  EntityAlreadyExists,
+  EntityLimitExceeded,
+  EntityNotFound,
+  EntitySizeLimitExceeded,
+  FieldLevelEncryptionConfigAlreadyExists,
+  FieldLevelEncryptionConfigInUse,
+  FieldLevelEncryptionProfileAlreadyExists,
+  FieldLevelEncryptionProfileInUse,
+  FieldLevelEncryptionProfileSizeExceeded,
+  FunctionAlreadyExists,
+  FunctionInUse,
+  FunctionSizeLimitExceeded,
+  GetAnycastIpListRequest,
+  GetAnycastIpListResult,
+  GetCachePolicyConfigRequest,
+  GetCachePolicyConfigResult,
+  GetCachePolicyRequest,
+  GetCachePolicyResult,
+  GetCloudFrontOriginAccessIdentityConfigRequest,
+  GetCloudFrontOriginAccessIdentityConfigResult,
+  GetCloudFrontOriginAccessIdentityRequest,
+  GetCloudFrontOriginAccessIdentityResult,
+  GetConnectionFunctionRequest,
+  GetConnectionFunctionResult,
+  GetConnectionGroupByRoutingEndpointRequest,
+  GetConnectionGroupByRoutingEndpointResult,
+  GetConnectionGroupRequest,
+  GetConnectionGroupResult,
+  GetContinuousDeploymentPolicyConfigRequest,
+  GetContinuousDeploymentPolicyConfigResult,
+  GetContinuousDeploymentPolicyRequest,
+  GetContinuousDeploymentPolicyResult,
+  GetDistributionConfigRequest,
+  GetDistributionConfigResult,
+  GetDistributionRequest,
+  GetDistributionResult,
+  GetDistributionTenantByDomainRequest,
+  GetDistributionTenantByDomainResult,
+  GetDistributionTenantRequest,
+  GetDistributionTenantResult,
+  GetFieldLevelEncryptionConfigRequest,
+  GetFieldLevelEncryptionConfigResult,
+  GetFieldLevelEncryptionProfileConfigRequest,
+  GetFieldLevelEncryptionProfileConfigResult,
+  GetFieldLevelEncryptionProfileRequest,
+  GetFieldLevelEncryptionProfileResult,
+  GetFieldLevelEncryptionRequest,
+  GetFieldLevelEncryptionResult,
+  GetFunctionRequest,
+  GetFunctionResult,
+  GetInvalidationForDistributionTenantRequest,
+  GetInvalidationForDistributionTenantResult,
+  GetInvalidationRequest,
+  GetInvalidationResult,
+  GetKeyGroupConfigRequest,
+  GetKeyGroupConfigResult,
+  GetKeyGroupRequest,
+  GetKeyGroupResult,
+  GetManagedCertificateDetailsRequest,
+  GetManagedCertificateDetailsResult,
+  GetMonitoringSubscriptionRequest,
+  GetMonitoringSubscriptionResult,
+  GetOriginAccessControlConfigRequest,
+  GetOriginAccessControlConfigResult,
+  GetOriginAccessControlRequest,
+  GetOriginAccessControlResult,
+  GetOriginRequestPolicyConfigRequest,
+  GetOriginRequestPolicyConfigResult,
+  GetOriginRequestPolicyRequest,
+  GetOriginRequestPolicyResult,
+  GetPublicKeyConfigRequest,
+  GetPublicKeyConfigResult,
+  GetPublicKeyRequest,
+  GetPublicKeyResult,
+  GetRealtimeLogConfigRequest,
+  GetRealtimeLogConfigResult,
+  GetResourcePolicyRequest,
+  GetResourcePolicyResult,
+  GetResponseHeadersPolicyConfigRequest,
+  GetResponseHeadersPolicyConfigResult,
+  GetResponseHeadersPolicyRequest,
+  GetResponseHeadersPolicyResult,
+  GetStreamingDistributionConfigRequest,
+  GetStreamingDistributionConfigResult,
+  GetStreamingDistributionRequest,
+  GetStreamingDistributionResult,
+  GetTrustStoreRequest,
+  GetTrustStoreResult,
+  GetVpcOriginRequest,
+  GetVpcOriginResult,
+  IllegalDelete,
+  IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior,
+  IllegalOriginAccessConfiguration,
+  IllegalUpdate,
+  InconsistentQuantities,
+  InvalidArgument,
+  InvalidAssociation,
+  InvalidDefaultRootObject,
+  InvalidDomainNameForOriginAccessControl,
+  InvalidErrorCode,
+  InvalidForwardCookies,
+  InvalidFunctionAssociation,
+  InvalidGeoRestrictionParameter,
+  InvalidHeadersForS3Origin,
+  InvalidIfMatchVersion,
+  InvalidLambdaFunctionAssociation,
+  InvalidLocationCode,
+  InvalidMinimumProtocolVersion,
+  InvalidOrigin,
+  InvalidOriginAccessControl,
+  InvalidOriginAccessIdentity,
+  InvalidOriginKeepaliveTimeout,
+  InvalidOriginReadTimeout,
+  InvalidProtocolSettings,
+  InvalidQueryStringParameters,
+  InvalidRelativePath,
+  InvalidRequiredProtocol,
+  InvalidResponseCode,
+  InvalidTagging,
+  InvalidTTLOrder,
+  InvalidViewerCertificate,
+  InvalidWebACLId,
+  KeyGroupAlreadyExists,
+  ListAnycastIpListsRequest,
+  ListAnycastIpListsResult,
+  ListCachePoliciesRequest,
+  ListCachePoliciesResult,
+  ListCloudFrontOriginAccessIdentitiesRequest,
+  ListCloudFrontOriginAccessIdentitiesResult,
+  ListConflictingAliasesRequest,
+  ListConflictingAliasesResult,
+  ListConnectionFunctionsRequest,
+  ListConnectionFunctionsResult,
+  ListConnectionGroupsRequest,
+  ListConnectionGroupsResult,
+  ListContinuousDeploymentPoliciesRequest,
+  ListContinuousDeploymentPoliciesResult,
+  ListDistributionsByAnycastIpListIdRequest,
+  ListDistributionsByAnycastIpListIdResult,
+  ListDistributionsByCachePolicyIdRequest,
+  ListDistributionsByCachePolicyIdResult,
+  ListDistributionsByConnectionFunctionRequest,
+  ListDistributionsByConnectionFunctionResult,
+  ListDistributionsByConnectionModeRequest,
+  ListDistributionsByConnectionModeResult,
+  ListDistributionsByKeyGroupRequest,
+  ListDistributionsByKeyGroupResult,
+  ListDistributionsByOriginRequestPolicyIdRequest,
+  ListDistributionsByOriginRequestPolicyIdResult,
+  ListDistributionsByOwnedResourceRequest,
+  ListDistributionsByOwnedResourceResult,
+  ListDistributionsByRealtimeLogConfigRequest,
+  ListDistributionsByRealtimeLogConfigResult,
+  ListDistributionsByResponseHeadersPolicyIdRequest,
+  ListDistributionsByResponseHeadersPolicyIdResult,
+  ListDistributionsByTrustStoreRequest,
+  ListDistributionsByTrustStoreResult,
+  ListDistributionsByVpcOriginIdRequest,
+  ListDistributionsByVpcOriginIdResult,
+  ListDistributionsByWebACLIdRequest,
+  ListDistributionsByWebACLIdResult,
+  ListDistributionsRequest,
+  ListDistributionsResult,
+  ListDistributionTenantsByCustomizationRequest,
+  ListDistributionTenantsByCustomizationResult,
+  ListDistributionTenantsRequest,
+  ListDistributionTenantsResult,
+  ListDomainConflictsRequest,
+  ListDomainConflictsResult,
+  ListFieldLevelEncryptionConfigsRequest,
+  ListFieldLevelEncryptionConfigsResult,
+  ListFieldLevelEncryptionProfilesRequest,
+  ListFieldLevelEncryptionProfilesResult,
+  ListFunctionsRequest,
+  ListFunctionsResult,
+  ListInvalidationsForDistributionTenantRequest,
+  ListInvalidationsForDistributionTenantResult,
+  ListInvalidationsRequest,
+  ListInvalidationsResult,
+  ListKeyGroupsRequest,
+  ListKeyGroupsResult,
+  ListKeyValueStoresRequest,
+  ListKeyValueStoresResult,
+  ListOriginAccessControlsRequest,
+  ListOriginAccessControlsResult,
+  ListOriginRequestPoliciesRequest,
+  ListOriginRequestPoliciesResult,
+  ListPublicKeysRequest,
+  ListPublicKeysResult,
+  ListRealtimeLogConfigsRequest,
+  ListRealtimeLogConfigsResult,
+  ListResponseHeadersPoliciesRequest,
+  ListResponseHeadersPoliciesResult,
+  ListStreamingDistributionsRequest,
+  ListStreamingDistributionsResult,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResult,
+  ListTrustStoresRequest,
+  ListTrustStoresResult,
+  ListVpcOriginsRequest,
+  ListVpcOriginsResult,
+  MissingBody,
+  MonitoringSubscriptionAlreadyExists,
+  NoSuchCachePolicy,
+  NoSuchCloudFrontOriginAccessIdentity,
+  NoSuchContinuousDeploymentPolicy,
+  NoSuchDistribution,
+  NoSuchFieldLevelEncryptionConfig,
+  NoSuchFieldLevelEncryptionProfile,
+  NoSuchFunctionExists,
+  NoSuchInvalidation,
+  NoSuchMonitoringSubscription,
+  NoSuchOrigin,
+  NoSuchOriginAccessControl,
+  NoSuchOriginRequestPolicy,
+  NoSuchPublicKey,
+  NoSuchRealtimeLogConfig,
+  NoSuchResource,
+  NoSuchResponseHeadersPolicy,
+  NoSuchStreamingDistribution,
+  OriginAccessControlAlreadyExists,
+  OriginAccessControlInUse,
+  OriginRequestPolicyAlreadyExists,
+  OriginRequestPolicyInUse,
+  PreconditionFailed,
+  PublicKeyAlreadyExists,
+  PublicKeyInUse,
+  PublishConnectionFunctionRequest,
+  PublishConnectionFunctionResult,
+  PublishFunctionRequest,
+  PublishFunctionResult,
+  PutResourcePolicyRequest,
+  PutResourcePolicyResult,
+  QueryArgProfileEmpty,
+  RealtimeLogConfigAlreadyExists,
+  RealtimeLogConfigInUse,
+  RealtimeLogConfigOwnerMismatch,
+  ResourceInUse,
+  ResourceNotDisabled,
+  ResponseHeadersPolicyAlreadyExists,
+  ResponseHeadersPolicyInUse,
+  StagingDistributionInUse,
+  StreamingDistributionAlreadyExists,
+  StreamingDistributionNotDisabled,
+  TagResourceRequest,
+  TestConnectionFunctionRequest,
+  TestConnectionFunctionResult,
+  TestFunctionFailed,
+  TestFunctionRequest,
+  TestFunctionResult,
+  TooLongCSPInResponseHeadersPolicy,
+  TooManyCacheBehaviors,
+  TooManyCachePolicies,
+  TooManyCertificates,
+  TooManyCloudFrontOriginAccessIdentities,
+  TooManyContinuousDeploymentPolicies,
+  TooManyCookieNamesInWhiteList,
+  TooManyCookiesInCachePolicy,
+  TooManyCookiesInOriginRequestPolicy,
+  TooManyCustomHeadersInResponseHeadersPolicy,
+  TooManyDistributionCNAMEs,
+  TooManyDistributions,
+  TooManyDistributionsAssociatedToCachePolicy,
+  TooManyDistributionsAssociatedToFieldLevelEncryptionConfig,
+  TooManyDistributionsAssociatedToKeyGroup,
+  TooManyDistributionsAssociatedToOriginAccessControl,
+  TooManyDistributionsAssociatedToOriginRequestPolicy,
+  TooManyDistributionsAssociatedToResponseHeadersPolicy,
+  TooManyDistributionsWithFunctionAssociations,
+  TooManyDistributionsWithLambdaAssociations,
+  TooManyDistributionsWithSingleFunctionARN,
+  TooManyFieldLevelEncryptionConfigs,
+  TooManyFieldLevelEncryptionContentTypeProfiles,
+  TooManyFieldLevelEncryptionEncryptionEntities,
+  TooManyFieldLevelEncryptionFieldPatterns,
+  TooManyFieldLevelEncryptionProfiles,
+  TooManyFieldLevelEncryptionQueryArgProfiles,
+  TooManyFunctionAssociations,
+  TooManyFunctions,
+  TooManyHeadersInCachePolicy,
+  TooManyHeadersInForwardedValues,
+  TooManyHeadersInOriginRequestPolicy,
+  TooManyInvalidationsInProgress,
+  TooManyKeyGroups,
+  TooManyKeyGroupsAssociatedToDistribution,
+  TooManyLambdaFunctionAssociations,
+  TooManyOriginAccessControls,
+  TooManyOriginCustomHeaders,
+  TooManyOriginGroupsPerDistribution,
+  TooManyOriginRequestPolicies,
+  TooManyOrigins,
+  TooManyPublicKeys,
+  TooManyPublicKeysInKeyGroup,
+  TooManyQueryStringParameters,
+  TooManyQueryStringsInCachePolicy,
+  TooManyQueryStringsInOriginRequestPolicy,
+  TooManyRealtimeLogConfigs,
+  TooManyRemoveHeadersInResponseHeadersPolicy,
+  TooManyResponseHeadersPolicies,
+  TooManyStreamingDistributionCNAMEs,
+  TooManyStreamingDistributions,
+  TooManyTrustedSigners,
+  TrustedKeyGroupDoesNotExist,
+  TrustedSignerDoesNotExist,
+  UnsupportedOperation,
+  UntagResourceRequest,
+  UpdateAnycastIpListRequest,
+  UpdateAnycastIpListResult,
+  UpdateCachePolicyRequest,
+  UpdateCachePolicyResult,
+  UpdateCloudFrontOriginAccessIdentityRequest,
+  UpdateCloudFrontOriginAccessIdentityResult,
+  UpdateConnectionFunctionRequest,
+  UpdateConnectionFunctionResult,
+  UpdateConnectionGroupRequest,
+  UpdateConnectionGroupResult,
+  UpdateContinuousDeploymentPolicyRequest,
+  UpdateContinuousDeploymentPolicyResult,
+  UpdateDistributionRequest,
+  UpdateDistributionResult,
+  UpdateDistributionTenantRequest,
+  UpdateDistributionTenantResult,
+  UpdateDistributionWithStagingConfigRequest,
+  UpdateDistributionWithStagingConfigResult,
+  UpdateDomainAssociationRequest,
+  UpdateDomainAssociationResult,
+  UpdateFieldLevelEncryptionConfigRequest,
+  UpdateFieldLevelEncryptionConfigResult,
+  UpdateFieldLevelEncryptionProfileRequest,
+  UpdateFieldLevelEncryptionProfileResult,
+  UpdateFunctionRequest,
+  UpdateFunctionResult,
+  UpdateKeyGroupRequest,
+  UpdateKeyGroupResult,
+  UpdateKeyValueStoreRequest,
+  UpdateKeyValueStoreResult,
+  UpdateOriginAccessControlRequest,
+  UpdateOriginAccessControlResult,
+  UpdateOriginRequestPolicyRequest,
+  UpdateOriginRequestPolicyResult,
+  UpdatePublicKeyRequest,
+  UpdatePublicKeyResult,
+  UpdateRealtimeLogConfigRequest,
+  UpdateRealtimeLogConfigResult,
+  UpdateResponseHeadersPolicyRequest,
+  UpdateResponseHeadersPolicyResult,
+  UpdateStreamingDistributionRequest,
+  UpdateStreamingDistributionResult,
+  UpdateTrustStoreRequest,
+  UpdateTrustStoreResult,
+  UpdateVpcOriginRequest,
+  UpdateVpcOriginResult,
+  VerifyDnsConfigurationRequest,
+  VerifyDnsConfigurationResult,
+} from "./schemas.js";
 import { cloudFrontService } from "./service.js";
 
 const cloudFrontErrorAccessDenied = {
   name: "AccessDenied",
   retryable: null,
-  schema: Schemas.AccessDenied,
+  schema: AccessDenied,
 };
 
 const cloudFrontErrorIllegalUpdate = {
   name: "IllegalUpdate",
   retryable: null,
-  schema: Schemas.IllegalUpdate,
+  schema: IllegalUpdate,
 };
 
 const cloudFrontErrorInvalidArgument = {
   name: "InvalidArgument",
   retryable: null,
-  schema: Schemas.InvalidArgument,
+  schema: InvalidArgument,
 };
 
 const cloudFrontErrorNoSuchDistribution = {
   name: "NoSuchDistribution",
   retryable: null,
-  schema: Schemas.NoSuchDistribution,
+  schema: NoSuchDistribution,
 };
 
 const cloudFrontErrorTooManyDistributionCNAMEs = {
   name: "TooManyDistributionCNAMEs",
   retryable: null,
-  schema: Schemas.TooManyDistributionCNAMEs,
+  schema: TooManyDistributionCNAMEs,
 };
 
 const cloudFrontErrorEntityLimitExceeded = {
   name: "EntityLimitExceeded",
   retryable: null,
-  schema: Schemas.EntityLimitExceeded,
+  schema: EntityLimitExceeded,
 };
 
 const cloudFrontErrorEntityNotFound = {
   name: "EntityNotFound",
   retryable: null,
-  schema: Schemas.EntityNotFound,
+  schema: EntityNotFound,
 };
 
 const cloudFrontErrorInvalidIfMatchVersion = {
   name: "InvalidIfMatchVersion",
   retryable: null,
-  schema: Schemas.InvalidIfMatchVersion,
+  schema: InvalidIfMatchVersion,
 };
 
 const cloudFrontErrorPreconditionFailed = {
   name: "PreconditionFailed",
   retryable: null,
-  schema: Schemas.PreconditionFailed,
+  schema: PreconditionFailed,
 };
 
 const cloudFrontErrorCNAMEAlreadyExists = {
   name: "CNAMEAlreadyExists",
   retryable: null,
-  schema: Schemas.CNAMEAlreadyExists,
+  schema: CNAMEAlreadyExists,
 };
 
 const cloudFrontErrorDistributionAlreadyExists = {
   name: "DistributionAlreadyExists",
   retryable: null,
-  schema: Schemas.DistributionAlreadyExists,
+  schema: DistributionAlreadyExists,
 };
 
 const cloudFrontErrorIllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior =
   {
     name: "IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior",
     retryable: null,
-    schema:
-      Schemas.IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior,
+    schema: IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior,
   };
 
 const cloudFrontErrorInconsistentQuantities = {
   name: "InconsistentQuantities",
   retryable: null,
-  schema: Schemas.InconsistentQuantities,
+  schema: InconsistentQuantities,
 };
 
 const cloudFrontErrorInvalidDefaultRootObject = {
   name: "InvalidDefaultRootObject",
   retryable: null,
-  schema: Schemas.InvalidDefaultRootObject,
+  schema: InvalidDefaultRootObject,
 };
 
 const cloudFrontErrorInvalidErrorCode = {
   name: "InvalidErrorCode",
   retryable: null,
-  schema: Schemas.InvalidErrorCode,
+  schema: InvalidErrorCode,
 };
 
 const cloudFrontErrorInvalidForwardCookies = {
   name: "InvalidForwardCookies",
   retryable: null,
-  schema: Schemas.InvalidForwardCookies,
+  schema: InvalidForwardCookies,
 };
 
 const cloudFrontErrorInvalidFunctionAssociation = {
   name: "InvalidFunctionAssociation",
   retryable: null,
-  schema: Schemas.InvalidFunctionAssociation,
+  schema: InvalidFunctionAssociation,
 };
 
 const cloudFrontErrorInvalidGeoRestrictionParameter = {
   name: "InvalidGeoRestrictionParameter",
   retryable: null,
-  schema: Schemas.InvalidGeoRestrictionParameter,
+  schema: InvalidGeoRestrictionParameter,
 };
 
 const cloudFrontErrorInvalidHeadersForS3Origin = {
   name: "InvalidHeadersForS3Origin",
   retryable: null,
-  schema: Schemas.InvalidHeadersForS3Origin,
+  schema: InvalidHeadersForS3Origin,
 };
 
 const cloudFrontErrorInvalidLambdaFunctionAssociation = {
   name: "InvalidLambdaFunctionAssociation",
   retryable: null,
-  schema: Schemas.InvalidLambdaFunctionAssociation,
+  schema: InvalidLambdaFunctionAssociation,
 };
 
 const cloudFrontErrorInvalidLocationCode = {
   name: "InvalidLocationCode",
   retryable: null,
-  schema: Schemas.InvalidLocationCode,
+  schema: InvalidLocationCode,
 };
 
 const cloudFrontErrorInvalidMinimumProtocolVersion = {
   name: "InvalidMinimumProtocolVersion",
   retryable: null,
-  schema: Schemas.InvalidMinimumProtocolVersion,
+  schema: InvalidMinimumProtocolVersion,
 };
 
 const cloudFrontErrorInvalidOrigin = {
   name: "InvalidOrigin",
   retryable: null,
-  schema: Schemas.InvalidOrigin,
+  schema: InvalidOrigin,
 };
 
 const cloudFrontErrorInvalidOriginAccessControl = {
   name: "InvalidOriginAccessControl",
   retryable: null,
-  schema: Schemas.InvalidOriginAccessControl,
+  schema: InvalidOriginAccessControl,
 };
 
 const cloudFrontErrorInvalidOriginAccessIdentity = {
   name: "InvalidOriginAccessIdentity",
   retryable: null,
-  schema: Schemas.InvalidOriginAccessIdentity,
+  schema: InvalidOriginAccessIdentity,
 };
 
 const cloudFrontErrorInvalidOriginKeepaliveTimeout = {
   name: "InvalidOriginKeepaliveTimeout",
   retryable: null,
-  schema: Schemas.InvalidOriginKeepaliveTimeout,
+  schema: InvalidOriginKeepaliveTimeout,
 };
 
 const cloudFrontErrorInvalidOriginReadTimeout = {
   name: "InvalidOriginReadTimeout",
   retryable: null,
-  schema: Schemas.InvalidOriginReadTimeout,
+  schema: InvalidOriginReadTimeout,
 };
 
 const cloudFrontErrorInvalidProtocolSettings = {
   name: "InvalidProtocolSettings",
   retryable: null,
-  schema: Schemas.InvalidProtocolSettings,
+  schema: InvalidProtocolSettings,
 };
 
 const cloudFrontErrorInvalidQueryStringParameters = {
   name: "InvalidQueryStringParameters",
   retryable: null,
-  schema: Schemas.InvalidQueryStringParameters,
+  schema: InvalidQueryStringParameters,
 };
 
 const cloudFrontErrorInvalidRelativePath = {
   name: "InvalidRelativePath",
   retryable: null,
-  schema: Schemas.InvalidRelativePath,
+  schema: InvalidRelativePath,
 };
 
 const cloudFrontErrorInvalidRequiredProtocol = {
   name: "InvalidRequiredProtocol",
   retryable: null,
-  schema: Schemas.InvalidRequiredProtocol,
+  schema: InvalidRequiredProtocol,
 };
 
 const cloudFrontErrorInvalidResponseCode = {
   name: "InvalidResponseCode",
   retryable: null,
-  schema: Schemas.InvalidResponseCode,
+  schema: InvalidResponseCode,
 };
 
 const cloudFrontErrorInvalidTTLOrder = {
   name: "InvalidTTLOrder",
   retryable: null,
-  schema: Schemas.InvalidTTLOrder,
+  schema: InvalidTTLOrder,
 };
 
 const cloudFrontErrorInvalidViewerCertificate = {
   name: "InvalidViewerCertificate",
   retryable: null,
-  schema: Schemas.InvalidViewerCertificate,
+  schema: InvalidViewerCertificate,
 };
 
 const cloudFrontErrorInvalidWebACLId = {
   name: "InvalidWebACLId",
   retryable: null,
-  schema: Schemas.InvalidWebACLId,
+  schema: InvalidWebACLId,
 };
 
 const cloudFrontErrorMissingBody = {
   name: "MissingBody",
   retryable: null,
-  schema: Schemas.MissingBody,
+  schema: MissingBody,
 };
 
 const cloudFrontErrorNoSuchCachePolicy = {
   name: "NoSuchCachePolicy",
   retryable: null,
-  schema: Schemas.NoSuchCachePolicy,
+  schema: NoSuchCachePolicy,
 };
 
 const cloudFrontErrorNoSuchFieldLevelEncryptionConfig = {
   name: "NoSuchFieldLevelEncryptionConfig",
   retryable: null,
-  schema: Schemas.NoSuchFieldLevelEncryptionConfig,
+  schema: NoSuchFieldLevelEncryptionConfig,
 };
 
 const cloudFrontErrorNoSuchOrigin = {
   name: "NoSuchOrigin",
   retryable: null,
-  schema: Schemas.NoSuchOrigin,
+  schema: NoSuchOrigin,
 };
 
 const cloudFrontErrorNoSuchOriginRequestPolicy = {
   name: "NoSuchOriginRequestPolicy",
   retryable: null,
-  schema: Schemas.NoSuchOriginRequestPolicy,
+  schema: NoSuchOriginRequestPolicy,
 };
 
 const cloudFrontErrorNoSuchRealtimeLogConfig = {
   name: "NoSuchRealtimeLogConfig",
   retryable: null,
-  schema: Schemas.NoSuchRealtimeLogConfig,
+  schema: NoSuchRealtimeLogConfig,
 };
 
 const cloudFrontErrorNoSuchResponseHeadersPolicy = {
   name: "NoSuchResponseHeadersPolicy",
   retryable: null,
-  schema: Schemas.NoSuchResponseHeadersPolicy,
+  schema: NoSuchResponseHeadersPolicy,
 };
 
 const cloudFrontErrorRealtimeLogConfigOwnerMismatch = {
   name: "RealtimeLogConfigOwnerMismatch",
   retryable: null,
-  schema: Schemas.RealtimeLogConfigOwnerMismatch,
+  schema: RealtimeLogConfigOwnerMismatch,
 };
 
 const cloudFrontErrorTooManyCacheBehaviors = {
   name: "TooManyCacheBehaviors",
   retryable: null,
-  schema: Schemas.TooManyCacheBehaviors,
+  schema: TooManyCacheBehaviors,
 };
 
 const cloudFrontErrorTooManyCertificates = {
   name: "TooManyCertificates",
   retryable: null,
-  schema: Schemas.TooManyCertificates,
+  schema: TooManyCertificates,
 };
 
 const cloudFrontErrorTooManyCookieNamesInWhiteList = {
   name: "TooManyCookieNamesInWhiteList",
   retryable: null,
-  schema: Schemas.TooManyCookieNamesInWhiteList,
+  schema: TooManyCookieNamesInWhiteList,
 };
 
 const cloudFrontErrorTooManyDistributions = {
   name: "TooManyDistributions",
   retryable: null,
-  schema: Schemas.TooManyDistributions,
+  schema: TooManyDistributions,
 };
 
 const cloudFrontErrorTooManyDistributionsAssociatedToCachePolicy = {
   name: "TooManyDistributionsAssociatedToCachePolicy",
   retryable: null,
-  schema: Schemas.TooManyDistributionsAssociatedToCachePolicy,
+  schema: TooManyDistributionsAssociatedToCachePolicy,
 };
 
 const cloudFrontErrorTooManyDistributionsAssociatedToFieldLevelEncryptionConfig =
   {
     name: "TooManyDistributionsAssociatedToFieldLevelEncryptionConfig",
     retryable: null,
-    schema: Schemas.TooManyDistributionsAssociatedToFieldLevelEncryptionConfig,
+    schema: TooManyDistributionsAssociatedToFieldLevelEncryptionConfig,
   };
 
 const cloudFrontErrorTooManyDistributionsAssociatedToKeyGroup = {
   name: "TooManyDistributionsAssociatedToKeyGroup",
   retryable: null,
-  schema: Schemas.TooManyDistributionsAssociatedToKeyGroup,
+  schema: TooManyDistributionsAssociatedToKeyGroup,
 };
 
 const cloudFrontErrorTooManyDistributionsAssociatedToOriginAccessControl = {
   name: "TooManyDistributionsAssociatedToOriginAccessControl",
   retryable: null,
-  schema: Schemas.TooManyDistributionsAssociatedToOriginAccessControl,
+  schema: TooManyDistributionsAssociatedToOriginAccessControl,
 };
 
 const cloudFrontErrorTooManyDistributionsAssociatedToOriginRequestPolicy = {
   name: "TooManyDistributionsAssociatedToOriginRequestPolicy",
   retryable: null,
-  schema: Schemas.TooManyDistributionsAssociatedToOriginRequestPolicy,
+  schema: TooManyDistributionsAssociatedToOriginRequestPolicy,
 };
 
 const cloudFrontErrorTooManyDistributionsAssociatedToResponseHeadersPolicy = {
   name: "TooManyDistributionsAssociatedToResponseHeadersPolicy",
   retryable: null,
-  schema: Schemas.TooManyDistributionsAssociatedToResponseHeadersPolicy,
+  schema: TooManyDistributionsAssociatedToResponseHeadersPolicy,
 };
 
 const cloudFrontErrorTooManyDistributionsWithFunctionAssociations = {
   name: "TooManyDistributionsWithFunctionAssociations",
   retryable: null,
-  schema: Schemas.TooManyDistributionsWithFunctionAssociations,
+  schema: TooManyDistributionsWithFunctionAssociations,
 };
 
 const cloudFrontErrorTooManyDistributionsWithLambdaAssociations = {
   name: "TooManyDistributionsWithLambdaAssociations",
   retryable: null,
-  schema: Schemas.TooManyDistributionsWithLambdaAssociations,
+  schema: TooManyDistributionsWithLambdaAssociations,
 };
 
 const cloudFrontErrorTooManyDistributionsWithSingleFunctionARN = {
   name: "TooManyDistributionsWithSingleFunctionARN",
   retryable: null,
-  schema: Schemas.TooManyDistributionsWithSingleFunctionARN,
+  schema: TooManyDistributionsWithSingleFunctionARN,
 };
 
 const cloudFrontErrorTooManyFunctionAssociations = {
   name: "TooManyFunctionAssociations",
   retryable: null,
-  schema: Schemas.TooManyFunctionAssociations,
+  schema: TooManyFunctionAssociations,
 };
 
 const cloudFrontErrorTooManyHeadersInForwardedValues = {
   name: "TooManyHeadersInForwardedValues",
   retryable: null,
-  schema: Schemas.TooManyHeadersInForwardedValues,
+  schema: TooManyHeadersInForwardedValues,
 };
 
 const cloudFrontErrorTooManyKeyGroupsAssociatedToDistribution = {
   name: "TooManyKeyGroupsAssociatedToDistribution",
   retryable: null,
-  schema: Schemas.TooManyKeyGroupsAssociatedToDistribution,
+  schema: TooManyKeyGroupsAssociatedToDistribution,
 };
 
 const cloudFrontErrorTooManyLambdaFunctionAssociations = {
   name: "TooManyLambdaFunctionAssociations",
   retryable: null,
-  schema: Schemas.TooManyLambdaFunctionAssociations,
+  schema: TooManyLambdaFunctionAssociations,
 };
 
 const cloudFrontErrorTooManyOriginCustomHeaders = {
   name: "TooManyOriginCustomHeaders",
   retryable: null,
-  schema: Schemas.TooManyOriginCustomHeaders,
+  schema: TooManyOriginCustomHeaders,
 };
 
 const cloudFrontErrorTooManyOriginGroupsPerDistribution = {
   name: "TooManyOriginGroupsPerDistribution",
   retryable: null,
-  schema: Schemas.TooManyOriginGroupsPerDistribution,
+  schema: TooManyOriginGroupsPerDistribution,
 };
 
 const cloudFrontErrorTooManyOrigins = {
   name: "TooManyOrigins",
   retryable: null,
-  schema: Schemas.TooManyOrigins,
+  schema: TooManyOrigins,
 };
 
 const cloudFrontErrorTooManyQueryStringParameters = {
   name: "TooManyQueryStringParameters",
   retryable: null,
-  schema: Schemas.TooManyQueryStringParameters,
+  schema: TooManyQueryStringParameters,
 };
 
 const cloudFrontErrorTooManyTrustedSigners = {
   name: "TooManyTrustedSigners",
   retryable: null,
-  schema: Schemas.TooManyTrustedSigners,
+  schema: TooManyTrustedSigners,
 };
 
 const cloudFrontErrorTrustedKeyGroupDoesNotExist = {
   name: "TrustedKeyGroupDoesNotExist",
   retryable: null,
-  schema: Schemas.TrustedKeyGroupDoesNotExist,
+  schema: TrustedKeyGroupDoesNotExist,
 };
 
 const cloudFrontErrorTrustedSignerDoesNotExist = {
   name: "TrustedSignerDoesNotExist",
   retryable: null,
-  schema: Schemas.TrustedSignerDoesNotExist,
+  schema: TrustedSignerDoesNotExist,
 };
 
 const cloudFrontErrorEntityAlreadyExists = {
   name: "EntityAlreadyExists",
   retryable: null,
-  schema: Schemas.EntityAlreadyExists,
+  schema: EntityAlreadyExists,
 };
 
 const cloudFrontErrorInvalidTagging = {
   name: "InvalidTagging",
   retryable: null,
-  schema: Schemas.InvalidTagging,
+  schema: InvalidTagging,
 };
 
 const cloudFrontErrorUnsupportedOperation = {
   name: "UnsupportedOperation",
   retryable: null,
-  schema: Schemas.UnsupportedOperation,
+  schema: UnsupportedOperation,
 };
 
 const cloudFrontErrorCachePolicyAlreadyExists = {
   name: "CachePolicyAlreadyExists",
   retryable: null,
-  schema: Schemas.CachePolicyAlreadyExists,
+  schema: CachePolicyAlreadyExists,
 };
 
 const cloudFrontErrorTooManyCachePolicies = {
   name: "TooManyCachePolicies",
   retryable: null,
-  schema: Schemas.TooManyCachePolicies,
+  schema: TooManyCachePolicies,
 };
 
 const cloudFrontErrorTooManyCookiesInCachePolicy = {
   name: "TooManyCookiesInCachePolicy",
   retryable: null,
-  schema: Schemas.TooManyCookiesInCachePolicy,
+  schema: TooManyCookiesInCachePolicy,
 };
 
 const cloudFrontErrorTooManyHeadersInCachePolicy = {
   name: "TooManyHeadersInCachePolicy",
   retryable: null,
-  schema: Schemas.TooManyHeadersInCachePolicy,
+  schema: TooManyHeadersInCachePolicy,
 };
 
 const cloudFrontErrorTooManyQueryStringsInCachePolicy = {
   name: "TooManyQueryStringsInCachePolicy",
   retryable: null,
-  schema: Schemas.TooManyQueryStringsInCachePolicy,
+  schema: TooManyQueryStringsInCachePolicy,
 };
 
 const cloudFrontErrorCloudFrontOriginAccessIdentityAlreadyExists = {
   name: "CloudFrontOriginAccessIdentityAlreadyExists",
   retryable: null,
-  schema: Schemas.CloudFrontOriginAccessIdentityAlreadyExists,
+  schema: CloudFrontOriginAccessIdentityAlreadyExists,
 };
 
 const cloudFrontErrorTooManyCloudFrontOriginAccessIdentities = {
   name: "TooManyCloudFrontOriginAccessIdentities",
   retryable: null,
-  schema: Schemas.TooManyCloudFrontOriginAccessIdentities,
+  schema: TooManyCloudFrontOriginAccessIdentities,
 };
 
 const cloudFrontErrorEntitySizeLimitExceeded = {
   name: "EntitySizeLimitExceeded",
   retryable: null,
-  schema: Schemas.EntitySizeLimitExceeded,
+  schema: EntitySizeLimitExceeded,
 };
 
 const cloudFrontErrorContinuousDeploymentPolicyAlreadyExists = {
   name: "ContinuousDeploymentPolicyAlreadyExists",
   retryable: null,
-  schema: Schemas.ContinuousDeploymentPolicyAlreadyExists,
+  schema: ContinuousDeploymentPolicyAlreadyExists,
 };
 
 const cloudFrontErrorStagingDistributionInUse = {
   name: "StagingDistributionInUse",
   retryable: null,
-  schema: Schemas.StagingDistributionInUse,
+  schema: StagingDistributionInUse,
 };
 
 const cloudFrontErrorTooManyContinuousDeploymentPolicies = {
   name: "TooManyContinuousDeploymentPolicies",
   retryable: null,
-  schema: Schemas.TooManyContinuousDeploymentPolicies,
+  schema: TooManyContinuousDeploymentPolicies,
 };
 
 const cloudFrontErrorContinuousDeploymentPolicyInUse = {
   name: "ContinuousDeploymentPolicyInUse",
   retryable: null,
-  schema: Schemas.ContinuousDeploymentPolicyInUse,
+  schema: ContinuousDeploymentPolicyInUse,
 };
 
 const cloudFrontErrorIllegalOriginAccessConfiguration = {
   name: "IllegalOriginAccessConfiguration",
   retryable: null,
-  schema: Schemas.IllegalOriginAccessConfiguration,
+  schema: IllegalOriginAccessConfiguration,
 };
 
 const cloudFrontErrorInvalidDomainNameForOriginAccessControl = {
   name: "InvalidDomainNameForOriginAccessControl",
   retryable: null,
-  schema: Schemas.InvalidDomainNameForOriginAccessControl,
+  schema: InvalidDomainNameForOriginAccessControl,
 };
 
 const cloudFrontErrorNoSuchContinuousDeploymentPolicy = {
   name: "NoSuchContinuousDeploymentPolicy",
   retryable: null,
-  schema: Schemas.NoSuchContinuousDeploymentPolicy,
+  schema: NoSuchContinuousDeploymentPolicy,
 };
 
 const cloudFrontErrorInvalidAssociation = {
   name: "InvalidAssociation",
   retryable: null,
-  schema: Schemas.InvalidAssociation,
+  schema: InvalidAssociation,
 };
 
 const cloudFrontErrorFieldLevelEncryptionConfigAlreadyExists = {
   name: "FieldLevelEncryptionConfigAlreadyExists",
   retryable: null,
-  schema: Schemas.FieldLevelEncryptionConfigAlreadyExists,
+  schema: FieldLevelEncryptionConfigAlreadyExists,
 };
 
 const cloudFrontErrorNoSuchFieldLevelEncryptionProfile = {
   name: "NoSuchFieldLevelEncryptionProfile",
   retryable: null,
-  schema: Schemas.NoSuchFieldLevelEncryptionProfile,
+  schema: NoSuchFieldLevelEncryptionProfile,
 };
 
 const cloudFrontErrorQueryArgProfileEmpty = {
   name: "QueryArgProfileEmpty",
   retryable: null,
-  schema: Schemas.QueryArgProfileEmpty,
+  schema: QueryArgProfileEmpty,
 };
 
 const cloudFrontErrorTooManyFieldLevelEncryptionConfigs = {
   name: "TooManyFieldLevelEncryptionConfigs",
   retryable: null,
-  schema: Schemas.TooManyFieldLevelEncryptionConfigs,
+  schema: TooManyFieldLevelEncryptionConfigs,
 };
 
 const cloudFrontErrorTooManyFieldLevelEncryptionContentTypeProfiles = {
   name: "TooManyFieldLevelEncryptionContentTypeProfiles",
   retryable: null,
-  schema: Schemas.TooManyFieldLevelEncryptionContentTypeProfiles,
+  schema: TooManyFieldLevelEncryptionContentTypeProfiles,
 };
 
 const cloudFrontErrorTooManyFieldLevelEncryptionQueryArgProfiles = {
   name: "TooManyFieldLevelEncryptionQueryArgProfiles",
   retryable: null,
-  schema: Schemas.TooManyFieldLevelEncryptionQueryArgProfiles,
+  schema: TooManyFieldLevelEncryptionQueryArgProfiles,
 };
 
 const cloudFrontErrorFieldLevelEncryptionProfileAlreadyExists = {
   name: "FieldLevelEncryptionProfileAlreadyExists",
   retryable: null,
-  schema: Schemas.FieldLevelEncryptionProfileAlreadyExists,
+  schema: FieldLevelEncryptionProfileAlreadyExists,
 };
 
 const cloudFrontErrorFieldLevelEncryptionProfileSizeExceeded = {
   name: "FieldLevelEncryptionProfileSizeExceeded",
   retryable: null,
-  schema: Schemas.FieldLevelEncryptionProfileSizeExceeded,
+  schema: FieldLevelEncryptionProfileSizeExceeded,
 };
 
 const cloudFrontErrorNoSuchPublicKey = {
   name: "NoSuchPublicKey",
   retryable: null,
-  schema: Schemas.NoSuchPublicKey,
+  schema: NoSuchPublicKey,
 };
 
 const cloudFrontErrorTooManyFieldLevelEncryptionEncryptionEntities = {
   name: "TooManyFieldLevelEncryptionEncryptionEntities",
   retryable: null,
-  schema: Schemas.TooManyFieldLevelEncryptionEncryptionEntities,
+  schema: TooManyFieldLevelEncryptionEncryptionEntities,
 };
 
 const cloudFrontErrorTooManyFieldLevelEncryptionFieldPatterns = {
   name: "TooManyFieldLevelEncryptionFieldPatterns",
   retryable: null,
-  schema: Schemas.TooManyFieldLevelEncryptionFieldPatterns,
+  schema: TooManyFieldLevelEncryptionFieldPatterns,
 };
 
 const cloudFrontErrorTooManyFieldLevelEncryptionProfiles = {
   name: "TooManyFieldLevelEncryptionProfiles",
   retryable: null,
-  schema: Schemas.TooManyFieldLevelEncryptionProfiles,
+  schema: TooManyFieldLevelEncryptionProfiles,
 };
 
 const cloudFrontErrorFunctionAlreadyExists = {
   name: "FunctionAlreadyExists",
   retryable: null,
-  schema: Schemas.FunctionAlreadyExists,
+  schema: FunctionAlreadyExists,
 };
 
 const cloudFrontErrorFunctionSizeLimitExceeded = {
   name: "FunctionSizeLimitExceeded",
   retryable: null,
-  schema: Schemas.FunctionSizeLimitExceeded,
+  schema: FunctionSizeLimitExceeded,
 };
 
 const cloudFrontErrorTooManyFunctions = {
   name: "TooManyFunctions",
   retryable: null,
-  schema: Schemas.TooManyFunctions,
+  schema: TooManyFunctions,
 };
 
 const cloudFrontErrorBatchTooLarge = {
   name: "BatchTooLarge",
   retryable: null,
-  schema: Schemas.BatchTooLarge,
+  schema: BatchTooLarge,
 };
 
 const cloudFrontErrorTooManyInvalidationsInProgress = {
   name: "TooManyInvalidationsInProgress",
   retryable: null,
-  schema: Schemas.TooManyInvalidationsInProgress,
+  schema: TooManyInvalidationsInProgress,
 };
 
 const cloudFrontErrorKeyGroupAlreadyExists = {
   name: "KeyGroupAlreadyExists",
   retryable: null,
-  schema: Schemas.KeyGroupAlreadyExists,
+  schema: KeyGroupAlreadyExists,
 };
 
 const cloudFrontErrorTooManyKeyGroups = {
   name: "TooManyKeyGroups",
   retryable: null,
-  schema: Schemas.TooManyKeyGroups,
+  schema: TooManyKeyGroups,
 };
 
 const cloudFrontErrorTooManyPublicKeysInKeyGroup = {
   name: "TooManyPublicKeysInKeyGroup",
   retryable: null,
-  schema: Schemas.TooManyPublicKeysInKeyGroup,
+  schema: TooManyPublicKeysInKeyGroup,
 };
 
 const cloudFrontErrorMonitoringSubscriptionAlreadyExists = {
   name: "MonitoringSubscriptionAlreadyExists",
   retryable: null,
-  schema: Schemas.MonitoringSubscriptionAlreadyExists,
+  schema: MonitoringSubscriptionAlreadyExists,
 };
 
 const cloudFrontErrorOriginAccessControlAlreadyExists = {
   name: "OriginAccessControlAlreadyExists",
   retryable: null,
-  schema: Schemas.OriginAccessControlAlreadyExists,
+  schema: OriginAccessControlAlreadyExists,
 };
 
 const cloudFrontErrorTooManyOriginAccessControls = {
   name: "TooManyOriginAccessControls",
   retryable: null,
-  schema: Schemas.TooManyOriginAccessControls,
+  schema: TooManyOriginAccessControls,
 };
 
 const cloudFrontErrorOriginRequestPolicyAlreadyExists = {
   name: "OriginRequestPolicyAlreadyExists",
   retryable: null,
-  schema: Schemas.OriginRequestPolicyAlreadyExists,
+  schema: OriginRequestPolicyAlreadyExists,
 };
 
 const cloudFrontErrorTooManyCookiesInOriginRequestPolicy = {
   name: "TooManyCookiesInOriginRequestPolicy",
   retryable: null,
-  schema: Schemas.TooManyCookiesInOriginRequestPolicy,
+  schema: TooManyCookiesInOriginRequestPolicy,
 };
 
 const cloudFrontErrorTooManyHeadersInOriginRequestPolicy = {
   name: "TooManyHeadersInOriginRequestPolicy",
   retryable: null,
-  schema: Schemas.TooManyHeadersInOriginRequestPolicy,
+  schema: TooManyHeadersInOriginRequestPolicy,
 };
 
 const cloudFrontErrorTooManyOriginRequestPolicies = {
   name: "TooManyOriginRequestPolicies",
   retryable: null,
-  schema: Schemas.TooManyOriginRequestPolicies,
+  schema: TooManyOriginRequestPolicies,
 };
 
 const cloudFrontErrorTooManyQueryStringsInOriginRequestPolicy = {
   name: "TooManyQueryStringsInOriginRequestPolicy",
   retryable: null,
-  schema: Schemas.TooManyQueryStringsInOriginRequestPolicy,
+  schema: TooManyQueryStringsInOriginRequestPolicy,
 };
 
 const cloudFrontErrorPublicKeyAlreadyExists = {
   name: "PublicKeyAlreadyExists",
   retryable: null,
-  schema: Schemas.PublicKeyAlreadyExists,
+  schema: PublicKeyAlreadyExists,
 };
 
 const cloudFrontErrorTooManyPublicKeys = {
   name: "TooManyPublicKeys",
   retryable: null,
-  schema: Schemas.TooManyPublicKeys,
+  schema: TooManyPublicKeys,
 };
 
 const cloudFrontErrorRealtimeLogConfigAlreadyExists = {
   name: "RealtimeLogConfigAlreadyExists",
   retryable: null,
-  schema: Schemas.RealtimeLogConfigAlreadyExists,
+  schema: RealtimeLogConfigAlreadyExists,
 };
 
 const cloudFrontErrorTooManyRealtimeLogConfigs = {
   name: "TooManyRealtimeLogConfigs",
   retryable: null,
-  schema: Schemas.TooManyRealtimeLogConfigs,
+  schema: TooManyRealtimeLogConfigs,
 };
 
 const cloudFrontErrorResponseHeadersPolicyAlreadyExists = {
   name: "ResponseHeadersPolicyAlreadyExists",
   retryable: null,
-  schema: Schemas.ResponseHeadersPolicyAlreadyExists,
+  schema: ResponseHeadersPolicyAlreadyExists,
 };
 
 const cloudFrontErrorTooLongCSPInResponseHeadersPolicy = {
   name: "TooLongCSPInResponseHeadersPolicy",
   retryable: null,
-  schema: Schemas.TooLongCSPInResponseHeadersPolicy,
+  schema: TooLongCSPInResponseHeadersPolicy,
 };
 
 const cloudFrontErrorTooManyCustomHeadersInResponseHeadersPolicy = {
   name: "TooManyCustomHeadersInResponseHeadersPolicy",
   retryable: null,
-  schema: Schemas.TooManyCustomHeadersInResponseHeadersPolicy,
+  schema: TooManyCustomHeadersInResponseHeadersPolicy,
 };
 
 const cloudFrontErrorTooManyRemoveHeadersInResponseHeadersPolicy = {
   name: "TooManyRemoveHeadersInResponseHeadersPolicy",
   retryable: null,
-  schema: Schemas.TooManyRemoveHeadersInResponseHeadersPolicy,
+  schema: TooManyRemoveHeadersInResponseHeadersPolicy,
 };
 
 const cloudFrontErrorTooManyResponseHeadersPolicies = {
   name: "TooManyResponseHeadersPolicies",
   retryable: null,
-  schema: Schemas.TooManyResponseHeadersPolicies,
+  schema: TooManyResponseHeadersPolicies,
 };
 
 const cloudFrontErrorStreamingDistributionAlreadyExists = {
   name: "StreamingDistributionAlreadyExists",
   retryable: null,
-  schema: Schemas.StreamingDistributionAlreadyExists,
+  schema: StreamingDistributionAlreadyExists,
 };
 
 const cloudFrontErrorTooManyStreamingDistributionCNAMEs = {
   name: "TooManyStreamingDistributionCNAMEs",
   retryable: null,
-  schema: Schemas.TooManyStreamingDistributionCNAMEs,
+  schema: TooManyStreamingDistributionCNAMEs,
 };
 
 const cloudFrontErrorTooManyStreamingDistributions = {
   name: "TooManyStreamingDistributions",
   retryable: null,
-  schema: Schemas.TooManyStreamingDistributions,
+  schema: TooManyStreamingDistributions,
 };
 
 const cloudFrontErrorCannotDeleteEntityWhileInUse = {
   name: "CannotDeleteEntityWhileInUse",
   retryable: null,
-  schema: Schemas.CannotDeleteEntityWhileInUse,
+  schema: CannotDeleteEntityWhileInUse,
 };
 
 const cloudFrontErrorIllegalDelete = {
   name: "IllegalDelete",
   retryable: null,
-  schema: Schemas.IllegalDelete,
+  schema: IllegalDelete,
 };
 
 const cloudFrontErrorCachePolicyInUse = {
   name: "CachePolicyInUse",
   retryable: null,
-  schema: Schemas.CachePolicyInUse,
+  schema: CachePolicyInUse,
 };
 
 const cloudFrontErrorCloudFrontOriginAccessIdentityInUse = {
   name: "CloudFrontOriginAccessIdentityInUse",
   retryable: null,
-  schema: Schemas.CloudFrontOriginAccessIdentityInUse,
+  schema: CloudFrontOriginAccessIdentityInUse,
 };
 
 const cloudFrontErrorNoSuchCloudFrontOriginAccessIdentity = {
   name: "NoSuchCloudFrontOriginAccessIdentity",
   retryable: null,
-  schema: Schemas.NoSuchCloudFrontOriginAccessIdentity,
+  schema: NoSuchCloudFrontOriginAccessIdentity,
 };
 
 const cloudFrontErrorResourceNotDisabled = {
   name: "ResourceNotDisabled",
   retryable: null,
-  schema: Schemas.ResourceNotDisabled,
+  schema: ResourceNotDisabled,
 };
 
 const cloudFrontErrorDistributionNotDisabled = {
   name: "DistributionNotDisabled",
   retryable: null,
-  schema: Schemas.DistributionNotDisabled,
+  schema: DistributionNotDisabled,
 };
 
 const cloudFrontErrorResourceInUse = {
   name: "ResourceInUse",
   retryable: null,
-  schema: Schemas.ResourceInUse,
+  schema: ResourceInUse,
 };
 
 const cloudFrontErrorFieldLevelEncryptionConfigInUse = {
   name: "FieldLevelEncryptionConfigInUse",
   retryable: null,
-  schema: Schemas.FieldLevelEncryptionConfigInUse,
+  schema: FieldLevelEncryptionConfigInUse,
 };
 
 const cloudFrontErrorFieldLevelEncryptionProfileInUse = {
   name: "FieldLevelEncryptionProfileInUse",
   retryable: null,
-  schema: Schemas.FieldLevelEncryptionProfileInUse,
+  schema: FieldLevelEncryptionProfileInUse,
 };
 
 const cloudFrontErrorFunctionInUse = {
   name: "FunctionInUse",
   retryable: null,
-  schema: Schemas.FunctionInUse,
+  schema: FunctionInUse,
 };
 
 const cloudFrontErrorNoSuchFunctionExists = {
   name: "NoSuchFunctionExists",
   retryable: null,
-  schema: Schemas.NoSuchFunctionExists,
+  schema: NoSuchFunctionExists,
 };
 
 const cloudFrontErrorNoSuchResource = {
   name: "NoSuchResource",
   retryable: null,
-  schema: Schemas.NoSuchResource,
+  schema: NoSuchResource,
 };
 
 const cloudFrontErrorNoSuchMonitoringSubscription = {
   name: "NoSuchMonitoringSubscription",
   retryable: null,
-  schema: Schemas.NoSuchMonitoringSubscription,
+  schema: NoSuchMonitoringSubscription,
 };
 
 const cloudFrontErrorNoSuchOriginAccessControl = {
   name: "NoSuchOriginAccessControl",
   retryable: null,
-  schema: Schemas.NoSuchOriginAccessControl,
+  schema: NoSuchOriginAccessControl,
 };
 
 const cloudFrontErrorOriginAccessControlInUse = {
   name: "OriginAccessControlInUse",
   retryable: null,
-  schema: Schemas.OriginAccessControlInUse,
+  schema: OriginAccessControlInUse,
 };
 
 const cloudFrontErrorOriginRequestPolicyInUse = {
   name: "OriginRequestPolicyInUse",
   retryable: null,
-  schema: Schemas.OriginRequestPolicyInUse,
+  schema: OriginRequestPolicyInUse,
 };
 
 const cloudFrontErrorPublicKeyInUse = {
   name: "PublicKeyInUse",
   retryable: null,
-  schema: Schemas.PublicKeyInUse,
+  schema: PublicKeyInUse,
 };
 
 const cloudFrontErrorRealtimeLogConfigInUse = {
   name: "RealtimeLogConfigInUse",
   retryable: null,
-  schema: Schemas.RealtimeLogConfigInUse,
+  schema: RealtimeLogConfigInUse,
 };
 
 const cloudFrontErrorResponseHeadersPolicyInUse = {
   name: "ResponseHeadersPolicyInUse",
   retryable: null,
-  schema: Schemas.ResponseHeadersPolicyInUse,
+  schema: ResponseHeadersPolicyInUse,
 };
 
 const cloudFrontErrorNoSuchStreamingDistribution = {
   name: "NoSuchStreamingDistribution",
   retryable: null,
-  schema: Schemas.NoSuchStreamingDistribution,
+  schema: NoSuchStreamingDistribution,
 };
 
 const cloudFrontErrorStreamingDistributionNotDisabled = {
   name: "StreamingDistributionNotDisabled",
   retryable: null,
-  schema: Schemas.StreamingDistributionNotDisabled,
+  schema: StreamingDistributionNotDisabled,
 };
 
 const cloudFrontErrorNoSuchInvalidation = {
   name: "NoSuchInvalidation",
   retryable: null,
-  schema: Schemas.NoSuchInvalidation,
+  schema: NoSuchInvalidation,
 };
 
 const cloudFrontErrorTestFunctionFailed = {
   name: "TestFunctionFailed",
   retryable: null,
-  schema: Schemas.TestFunctionFailed,
+  schema: TestFunctionFailed,
 };
 
 const cloudFrontErrorCannotChangeImmutablePublicKeyFields = {
   name: "CannotChangeImmutablePublicKeyFields",
   retryable: null,
-  schema: Schemas.CannotChangeImmutablePublicKeyFields,
+  schema: CannotChangeImmutablePublicKeyFields,
 };
 
 const cloudFrontErrorCannotUpdateEntityWhileInUse = {
   name: "CannotUpdateEntityWhileInUse",
   retryable: null,
-  schema: Schemas.CannotUpdateEntityWhileInUse,
+  schema: CannotUpdateEntityWhileInUse,
 };
 
 const associateAliasOperation = () =>
@@ -929,18 +1407,16 @@ const associateAliasOperation = () =>
     method: "PUT",
     path: "/2020-05-31/distribution/:TargetDistributionId/associate-alias",
     requestFields: {
-      params: Schemas.AssociateAliasRequest.mapFields(
-        FxStruct.pick(["TargetDistributionId"]),
-      ),
-      query: Schemas.AssociateAliasRequest.mapFields(FxStruct.pick(["Alias"])),
+      params: AssociateAliasRequest.mapFields(pick(["TargetDistributionId"])),
+      query: AssociateAliasRequest.mapFields(pick(["Alias"])),
     },
     restXml: {
       query: {},
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.AssociateAliasRequest,
-    output: HttpApiSchema.Empty(200),
+    input: AssociateAliasRequest,
+    output: Empty(200),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorIllegalUpdate,
@@ -948,7 +1424,7 @@ const associateAliasOperation = () =>
       cloudFrontErrorNoSuchDistribution,
       cloudFrontErrorTooManyDistributionCNAMEs,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const associateDistributionTenantWebACLOperation = () =>
@@ -957,23 +1433,17 @@ const associateDistributionTenantWebACLOperation = () =>
     method: "PUT",
     path: "/2020-05-31/distribution-tenant/:Id/associate-web-acl",
     requestFields: {
-      params: Schemas.AssociateDistributionTenantWebACLRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.AssociateDistributionTenantWebACLRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: AssociateDistributionTenantWebACLRequest.mapFields(pick(["Id"])),
+      headers: AssociateDistributionTenantWebACLRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.AssociateDistributionTenantWebACLRequest.mapFields(
-          FxStruct.pick(["WebACLArn"]),
-        ),
-        Schemas.AssociateDistributionTenantWebACLRequest.xmlFields([
-          "WebACLArn",
-        ]),
+      payload: awsRestXmlRequest(
+        AssociateDistributionTenantWebACLRequest.mapFields(pick(["WebACLArn"])),
+        AssociateDistributionTenantWebACLRequest.xmlFields(["WebACLArn"]),
         {
           name: "AssociateDistributionTenantWebACLRequest",
           namespace: {
@@ -988,34 +1458,34 @@ const associateDistributionTenantWebACLOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.AssociateDistributionTenantWebACLRequest,
-    output: Schemas.AssociateDistributionTenantWebACLResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: AssociateDistributionTenantWebACLRequest,
+    output: AssociateDistributionTenantWebACLResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "AssociateDistributionTenantWebACLResult",
-            Schemas.AssociateDistributionTenantWebACLResult.xmlFields([
+            AssociateDistributionTenantWebACLResult.xmlFields([
               "Id",
               "WebACLArn",
             ]),
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.AssociateDistributionTenantWebACLResult.fields.ETag,
+            etag: toCodecStringTree(
+              AssociateDistributionTenantWebACLResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Id", "WebACLArn"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Id", "WebACLArn"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -1030,7 +1500,7 @@ const associateDistributionTenantWebACLOperation = () =>
       cloudFrontErrorInvalidIfMatchVersion,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const associateDistributionWebACLOperation = () =>
@@ -1039,21 +1509,17 @@ const associateDistributionWebACLOperation = () =>
     method: "PUT",
     path: "/2020-05-31/distribution/:Id/associate-web-acl",
     requestFields: {
-      params: Schemas.AssociateDistributionWebACLRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.AssociateDistributionWebACLRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: AssociateDistributionWebACLRequest.mapFields(pick(["Id"])),
+      headers: AssociateDistributionWebACLRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.AssociateDistributionWebACLRequest.mapFields(
-          FxStruct.pick(["WebACLArn"]),
-        ),
-        Schemas.AssociateDistributionWebACLRequest.xmlFields(["WebACLArn"]),
+      payload: awsRestXmlRequest(
+        AssociateDistributionWebACLRequest.mapFields(pick(["WebACLArn"])),
+        AssociateDistributionWebACLRequest.xmlFields(["WebACLArn"]),
         {
           name: "AssociateDistributionWebACLRequest",
           namespace: {
@@ -1068,34 +1534,31 @@ const associateDistributionWebACLOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.AssociateDistributionWebACLRequest,
-    output: Schemas.AssociateDistributionWebACLResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: AssociateDistributionWebACLRequest,
+    output: AssociateDistributionWebACLResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "AssociateDistributionWebACLResult",
-            Schemas.AssociateDistributionWebACLResult.xmlFields([
-              "Id",
-              "WebACLArn",
-            ]),
+            AssociateDistributionWebACLResult.xmlFields(["Id", "WebACLArn"]),
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.AssociateDistributionWebACLResult.fields.ETag,
+            etag: toCodecStringTree(
+              AssociateDistributionWebACLResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Id", "WebACLArn"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Id", "WebACLArn"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -1110,7 +1573,7 @@ const associateDistributionWebACLOperation = () =>
       cloudFrontErrorInvalidIfMatchVersion,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const copyDistributionOperation = () =>
@@ -1119,24 +1582,19 @@ const copyDistributionOperation = () =>
     method: "POST",
     path: "/2020-05-31/distribution/:PrimaryDistributionId/copy",
     requestFields: {
-      params: Schemas.CopyDistributionRequest.mapFields(
-        FxStruct.pick(["PrimaryDistributionId"]),
+      params: CopyDistributionRequest.mapFields(
+        pick(["PrimaryDistributionId"]),
       ),
-      headers: Schemas.CopyDistributionRequest.mapFields(
-        FxStruct.pick(["Staging", "IfMatch"]),
+      headers: CopyDistributionRequest.mapFields(
+        pick(["Staging", "IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CopyDistributionRequest.mapFields(
-          FxStruct.pick(["Enabled", "CallerReference"]),
-        ),
-        Schemas.CopyDistributionRequest.xmlFields([
-          "Enabled",
-          "CallerReference",
-        ]),
+      payload: awsRestXmlRequest(
+        CopyDistributionRequest.mapFields(pick(["Enabled", "CallerReference"])),
+        CopyDistributionRequest.xmlFields(["Enabled", "CallerReference"]),
         {
           name: "CopyDistributionRequest",
           namespace: {
@@ -1151,39 +1609,33 @@ const copyDistributionOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CopyDistributionRequest,
-    output: Schemas.CopyDistributionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CopyDistributionRequest,
+    output: CopyDistributionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "Distribution",
             "Distribution",
-            Schemas.CopyDistributionResult.mapFields(
-              FxStruct.pick(["Distribution"]),
-            ),
+            CopyDistributionResult.mapFields(pick(["Distribution"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CopyDistributionResult.fields.ETag,
-            ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CopyDistributionResult.fields.Location,
-            ),
+            etag: toCodecStringTree(CopyDistributionResult.fields.ETag),
+            location: toCodecStringTree(CopyDistributionResult.fields.Location),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Distribution"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Distribution"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -1257,7 +1709,7 @@ const copyDistributionOperation = () =>
       cloudFrontErrorTrustedKeyGroupDoesNotExist,
       cloudFrontErrorTrustedSignerDoesNotExist,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createAnycastIpListOperation = () =>
@@ -1266,17 +1718,11 @@ const createAnycastIpListOperation = () =>
     method: "POST",
     path: "/2020-05-31/anycast-ip-list",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateAnycastIpListRequest.mapFields(
-          FxStruct.pick([
-            "IpAddressType",
-            "IpCount",
-            "IpamCidrConfigs",
-            "Tags",
-            "Name",
-          ]),
+      payload: awsRestXmlRequest(
+        CreateAnycastIpListRequest.mapFields(
+          pick(["IpAddressType", "IpCount", "IpamCidrConfigs", "Tags", "Name"]),
         ),
-        Schemas.CreateAnycastIpListRequest.xmlFields([
+        CreateAnycastIpListRequest.xmlFields([
           "IpAddressType",
           "IpCount",
           "IpamCidrConfigs",
@@ -1297,35 +1743,31 @@ const createAnycastIpListOperation = () =>
       successBody: "application/xml",
       status: 202,
     },
-    input: Schemas.CreateAnycastIpListRequest,
-    output: Schemas.CreateAnycastIpListResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateAnycastIpListRequest,
+    output: CreateAnycastIpListResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "AnycastIpList",
             "AnycastIpList",
-            Schemas.CreateAnycastIpListResult.mapFields(
-              FxStruct.pick(["AnycastIpList"]),
-            ),
+            CreateAnycastIpListResult.mapFields(pick(["AnycastIpList"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateAnycastIpListResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(CreateAnycastIpListResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["AnycastIpList"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["AnycastIpList"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -1340,7 +1782,7 @@ const createAnycastIpListOperation = () =>
       cloudFrontErrorInvalidTagging,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createCachePolicyOperation = () =>
@@ -1349,11 +1791,9 @@ const createCachePolicyOperation = () =>
     method: "POST",
     path: "/2020-05-31/cache-policy",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateCachePolicyRequest.mapFields(
-          FxStruct.pick(["CachePolicyConfig"]),
-        ),
-        Schemas.CreateCachePolicyRequest.fields.CachePolicyConfig,
+      payload: awsRestXmlRequest(
+        CreateCachePolicyRequest.mapFields(pick(["CachePolicyConfig"])),
+        CreateCachePolicyRequest.fields.CachePolicyConfig,
         {
           name: "CachePolicyConfig",
           namespace: {
@@ -1369,39 +1809,35 @@ const createCachePolicyOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateCachePolicyRequest,
-    output: Schemas.CreateCachePolicyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateCachePolicyRequest,
+    output: CreateCachePolicyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "CachePolicy",
             "CachePolicy",
-            Schemas.CreateCachePolicyResult.mapFields(
-              FxStruct.pick(["CachePolicy"]),
-            ),
+            CreateCachePolicyResult.mapFields(pick(["CachePolicy"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateCachePolicyResult.fields.ETag,
-            ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateCachePolicyResult.fields.Location,
+            etag: toCodecStringTree(CreateCachePolicyResult.fields.ETag),
+            location: toCodecStringTree(
+              CreateCachePolicyResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["CachePolicy"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["CachePolicy"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -1419,7 +1855,7 @@ const createCachePolicyOperation = () =>
       cloudFrontErrorTooManyHeadersInCachePolicy,
       cloudFrontErrorTooManyQueryStringsInCachePolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createCloudFrontOriginAccessIdentityOperation = () =>
@@ -1428,11 +1864,11 @@ const createCloudFrontOriginAccessIdentityOperation = () =>
     method: "POST",
     path: "/2020-05-31/origin-access-identity/cloudfront",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateCloudFrontOriginAccessIdentityRequest.mapFields(
-          FxStruct.pick(["CloudFrontOriginAccessIdentityConfig"]),
+      payload: awsRestXmlRequest(
+        CreateCloudFrontOriginAccessIdentityRequest.mapFields(
+          pick(["CloudFrontOriginAccessIdentityConfig"]),
         ),
-        Schemas.CreateCloudFrontOriginAccessIdentityRequest.fields
+        CreateCloudFrontOriginAccessIdentityRequest.fields
           .CloudFrontOriginAccessIdentityConfig,
         {
           name: "CloudFrontOriginAccessIdentityConfig",
@@ -1449,40 +1885,39 @@ const createCloudFrontOriginAccessIdentityOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateCloudFrontOriginAccessIdentityRequest,
-    output: Schemas.CreateCloudFrontOriginAccessIdentityResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateCloudFrontOriginAccessIdentityRequest,
+    output: CreateCloudFrontOriginAccessIdentityResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "CloudFrontOriginAccessIdentity",
             "CloudFrontOriginAccessIdentity",
-            Schemas.CreateCloudFrontOriginAccessIdentityResult.mapFields(
-              FxStruct.pick(["CloudFrontOriginAccessIdentity"]),
+            CreateCloudFrontOriginAccessIdentityResult.mapFields(
+              pick(["CloudFrontOriginAccessIdentity"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateCloudFrontOriginAccessIdentityResult.fields.ETag,
+            etag: toCodecStringTree(
+              CreateCloudFrontOriginAccessIdentityResult.fields.ETag,
             ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateCloudFrontOriginAccessIdentityResult.fields
-                .Location,
+            location: toCodecStringTree(
+              CreateCloudFrontOriginAccessIdentityResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["CloudFrontOriginAccessIdentity"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["CloudFrontOriginAccessIdentity"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -1497,7 +1932,7 @@ const createCloudFrontOriginAccessIdentityOperation = () =>
       cloudFrontErrorMissingBody,
       cloudFrontErrorTooManyCloudFrontOriginAccessIdentities,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createConnectionFunctionOperation = () =>
@@ -1506,16 +1941,16 @@ const createConnectionFunctionOperation = () =>
     method: "POST",
     path: "/2020-05-31/connection-function",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateConnectionFunctionRequest.mapFields(
-          FxStruct.pick([
+      payload: awsRestXmlRequest(
+        CreateConnectionFunctionRequest.mapFields(
+          pick([
             "ConnectionFunctionConfig",
             "ConnectionFunctionCode",
             "Tags",
             "Name",
           ]),
         ),
-        Schemas.CreateConnectionFunctionRequest.xmlFields([
+        CreateConnectionFunctionRequest.xmlFields([
           "ConnectionFunctionConfig",
           "ConnectionFunctionCode",
           "Tags",
@@ -1535,39 +1970,37 @@ const createConnectionFunctionOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateConnectionFunctionRequest,
-    output: Schemas.CreateConnectionFunctionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateConnectionFunctionRequest,
+    output: CreateConnectionFunctionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ConnectionFunctionSummary",
             "ConnectionFunctionSummary",
-            Schemas.CreateConnectionFunctionResult.mapFields(
-              FxStruct.pick(["ConnectionFunctionSummary"]),
+            CreateConnectionFunctionResult.mapFields(
+              pick(["ConnectionFunctionSummary"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateConnectionFunctionResult.fields.ETag,
-            ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateConnectionFunctionResult.fields.Location,
+            etag: toCodecStringTree(CreateConnectionFunctionResult.fields.ETag),
+            location: toCodecStringTree(
+              CreateConnectionFunctionResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ConnectionFunctionSummary"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ConnectionFunctionSummary"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -1584,7 +2017,7 @@ const createConnectionFunctionOperation = () =>
       cloudFrontErrorInvalidTagging,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createConnectionGroupOperation = () =>
@@ -1593,19 +2026,21 @@ const createConnectionGroupOperation = () =>
     method: "POST",
     path: "/2020-05-31/connection-group",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateConnectionGroupRequest.mapFields(
-          FxStruct.pick([
+      payload: awsRestXmlRequest(
+        CreateConnectionGroupRequest.mapFields(
+          pick([
             "Ipv6Enabled",
             "AnycastIpListId",
+            "ViewerFallback",
             "Enabled",
             "Tags",
             "Name",
           ]),
         ),
-        Schemas.CreateConnectionGroupRequest.xmlFields([
+        CreateConnectionGroupRequest.xmlFields([
           "Ipv6Enabled",
           "AnycastIpListId",
+          "ViewerFallback",
           "Enabled",
           "Tags",
           "Name",
@@ -1624,35 +2059,31 @@ const createConnectionGroupOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateConnectionGroupRequest,
-    output: Schemas.CreateConnectionGroupResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateConnectionGroupRequest,
+    output: CreateConnectionGroupResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ConnectionGroup",
             "ConnectionGroup",
-            Schemas.CreateConnectionGroupResult.mapFields(
-              FxStruct.pick(["ConnectionGroup"]),
-            ),
+            CreateConnectionGroupResult.mapFields(pick(["ConnectionGroup"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateConnectionGroupResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(CreateConnectionGroupResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ConnectionGroup"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ConnectionGroup"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -1667,7 +2098,7 @@ const createConnectionGroupOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorInvalidTagging,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createContinuousDeploymentPolicyOperation = () =>
@@ -1676,11 +2107,11 @@ const createContinuousDeploymentPolicyOperation = () =>
     method: "POST",
     path: "/2020-05-31/continuous-deployment-policy",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateContinuousDeploymentPolicyRequest.mapFields(
-          FxStruct.pick(["ContinuousDeploymentPolicyConfig"]),
+      payload: awsRestXmlRequest(
+        CreateContinuousDeploymentPolicyRequest.mapFields(
+          pick(["ContinuousDeploymentPolicyConfig"]),
         ),
-        Schemas.CreateContinuousDeploymentPolicyRequest.fields
+        CreateContinuousDeploymentPolicyRequest.fields
           .ContinuousDeploymentPolicyConfig,
         {
           name: "ContinuousDeploymentPolicyConfig",
@@ -1697,39 +2128,39 @@ const createContinuousDeploymentPolicyOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateContinuousDeploymentPolicyRequest,
-    output: Schemas.CreateContinuousDeploymentPolicyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateContinuousDeploymentPolicyRequest,
+    output: CreateContinuousDeploymentPolicyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ContinuousDeploymentPolicy",
             "ContinuousDeploymentPolicy",
-            Schemas.CreateContinuousDeploymentPolicyResult.mapFields(
-              FxStruct.pick(["ContinuousDeploymentPolicy"]),
+            CreateContinuousDeploymentPolicyResult.mapFields(
+              pick(["ContinuousDeploymentPolicy"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateContinuousDeploymentPolicyResult.fields.ETag,
+            etag: toCodecStringTree(
+              CreateContinuousDeploymentPolicyResult.fields.ETag,
             ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateContinuousDeploymentPolicyResult.fields.Location,
+            location: toCodecStringTree(
+              CreateContinuousDeploymentPolicyResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ContinuousDeploymentPolicy"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ContinuousDeploymentPolicy"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -1745,7 +2176,7 @@ const createContinuousDeploymentPolicyOperation = () =>
       cloudFrontErrorStagingDistributionInUse,
       cloudFrontErrorTooManyContinuousDeploymentPolicies,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createDistributionOperation = () =>
@@ -1754,11 +2185,9 @@ const createDistributionOperation = () =>
     method: "POST",
     path: "/2020-05-31/distribution",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateDistributionRequest.mapFields(
-          FxStruct.pick(["DistributionConfig"]),
-        ),
-        Schemas.CreateDistributionRequest.fields.DistributionConfig,
+      payload: awsRestXmlRequest(
+        CreateDistributionRequest.mapFields(pick(["DistributionConfig"])),
+        CreateDistributionRequest.fields.DistributionConfig,
         {
           name: "DistributionConfig",
           namespace: {
@@ -1774,39 +2203,35 @@ const createDistributionOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateDistributionRequest,
-    output: Schemas.CreateDistributionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateDistributionRequest,
+    output: CreateDistributionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "Distribution",
             "Distribution",
-            Schemas.CreateDistributionResult.mapFields(
-              FxStruct.pick(["Distribution"]),
-            ),
+            CreateDistributionResult.mapFields(pick(["Distribution"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateDistributionResult.fields.ETag,
-            ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateDistributionResult.fields.Location,
+            etag: toCodecStringTree(CreateDistributionResult.fields.ETag),
+            location: toCodecStringTree(
+              CreateDistributionResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Distribution"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Distribution"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -1883,7 +2308,7 @@ const createDistributionOperation = () =>
       cloudFrontErrorTrustedKeyGroupDoesNotExist,
       cloudFrontErrorTrustedSignerDoesNotExist,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createDistributionTenantOperation = () =>
@@ -1892,10 +2317,11 @@ const createDistributionTenantOperation = () =>
     method: "POST",
     path: "/2020-05-31/distribution-tenant",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateDistributionTenantRequest.mapFields(
-          FxStruct.pick([
+      payload: awsRestXmlRequest(
+        CreateDistributionTenantRequest.mapFields(
+          pick([
             "Domains",
+            "OnDomainTakeover",
             "Parameters",
             "Customizations",
             "ManagedCertificateRequest",
@@ -1906,8 +2332,9 @@ const createDistributionTenantOperation = () =>
             "Name",
           ]),
         ),
-        Schemas.CreateDistributionTenantRequest.xmlFields([
+        CreateDistributionTenantRequest.xmlFields([
           "Domains",
+          "OnDomainTakeover",
           "Parameters",
           "Customizations",
           "ManagedCertificateRequest",
@@ -1931,35 +2358,33 @@ const createDistributionTenantOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateDistributionTenantRequest,
-    output: Schemas.CreateDistributionTenantResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateDistributionTenantRequest,
+    output: CreateDistributionTenantResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "DistributionTenant",
             "DistributionTenant",
-            Schemas.CreateDistributionTenantResult.mapFields(
-              FxStruct.pick(["DistributionTenant"]),
+            CreateDistributionTenantResult.mapFields(
+              pick(["DistributionTenant"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateDistributionTenantResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(CreateDistributionTenantResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["DistributionTenant"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["DistributionTenant"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -1976,7 +2401,7 @@ const createDistributionTenantOperation = () =>
       cloudFrontErrorInvalidAssociation,
       cloudFrontErrorInvalidTagging,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createDistributionWithTagsOperation = () =>
@@ -1985,12 +2410,11 @@ const createDistributionWithTagsOperation = () =>
     method: "POST",
     path: "/2020-05-31/distribution",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateDistributionWithTagsRequest.mapFields(
-          FxStruct.pick(["DistributionConfigWithTags"]),
+      payload: awsRestXmlRequest(
+        CreateDistributionWithTagsRequest.mapFields(
+          pick(["DistributionConfigWithTags"]),
         ),
-        Schemas.CreateDistributionWithTagsRequest.fields
-          .DistributionConfigWithTags,
+        CreateDistributionWithTagsRequest.fields.DistributionConfigWithTags,
         {
           name: "DistributionConfigWithTags",
           namespace: {
@@ -2008,39 +2432,37 @@ const createDistributionWithTagsOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateDistributionWithTagsRequest,
-    output: Schemas.CreateDistributionWithTagsResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateDistributionWithTagsRequest,
+    output: CreateDistributionWithTagsResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "Distribution",
             "Distribution",
-            Schemas.CreateDistributionWithTagsResult.mapFields(
-              FxStruct.pick(["Distribution"]),
-            ),
+            CreateDistributionWithTagsResult.mapFields(pick(["Distribution"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateDistributionWithTagsResult.fields.ETag,
+            etag: toCodecStringTree(
+              CreateDistributionWithTagsResult.fields.ETag,
             ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateDistributionWithTagsResult.fields.Location,
+            location: toCodecStringTree(
+              CreateDistributionWithTagsResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Distribution"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Distribution"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -2117,7 +2539,7 @@ const createDistributionWithTagsOperation = () =>
       cloudFrontErrorTrustedKeyGroupDoesNotExist,
       cloudFrontErrorTrustedSignerDoesNotExist,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createFieldLevelEncryptionConfigOperation = () =>
@@ -2126,11 +2548,11 @@ const createFieldLevelEncryptionConfigOperation = () =>
     method: "POST",
     path: "/2020-05-31/field-level-encryption",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateFieldLevelEncryptionConfigRequest.mapFields(
-          FxStruct.pick(["FieldLevelEncryptionConfig"]),
+      payload: awsRestXmlRequest(
+        CreateFieldLevelEncryptionConfigRequest.mapFields(
+          pick(["FieldLevelEncryptionConfig"]),
         ),
-        Schemas.CreateFieldLevelEncryptionConfigRequest.fields
+        CreateFieldLevelEncryptionConfigRequest.fields
           .FieldLevelEncryptionConfig,
         {
           name: "FieldLevelEncryptionConfig",
@@ -2147,39 +2569,39 @@ const createFieldLevelEncryptionConfigOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateFieldLevelEncryptionConfigRequest,
-    output: Schemas.CreateFieldLevelEncryptionConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateFieldLevelEncryptionConfigRequest,
+    output: CreateFieldLevelEncryptionConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "FieldLevelEncryption",
             "FieldLevelEncryption",
-            Schemas.CreateFieldLevelEncryptionConfigResult.mapFields(
-              FxStruct.pick(["FieldLevelEncryption"]),
+            CreateFieldLevelEncryptionConfigResult.mapFields(
+              pick(["FieldLevelEncryption"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateFieldLevelEncryptionConfigResult.fields.ETag,
+            etag: toCodecStringTree(
+              CreateFieldLevelEncryptionConfigResult.fields.ETag,
             ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateFieldLevelEncryptionConfigResult.fields.Location,
+            location: toCodecStringTree(
+              CreateFieldLevelEncryptionConfigResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["FieldLevelEncryption"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["FieldLevelEncryption"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -2197,7 +2619,7 @@ const createFieldLevelEncryptionConfigOperation = () =>
       cloudFrontErrorTooManyFieldLevelEncryptionContentTypeProfiles,
       cloudFrontErrorTooManyFieldLevelEncryptionQueryArgProfiles,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createFieldLevelEncryptionProfileOperation = () =>
@@ -2206,11 +2628,11 @@ const createFieldLevelEncryptionProfileOperation = () =>
     method: "POST",
     path: "/2020-05-31/field-level-encryption-profile",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateFieldLevelEncryptionProfileRequest.mapFields(
-          FxStruct.pick(["FieldLevelEncryptionProfileConfig"]),
+      payload: awsRestXmlRequest(
+        CreateFieldLevelEncryptionProfileRequest.mapFields(
+          pick(["FieldLevelEncryptionProfileConfig"]),
         ),
-        Schemas.CreateFieldLevelEncryptionProfileRequest.fields
+        CreateFieldLevelEncryptionProfileRequest.fields
           .FieldLevelEncryptionProfileConfig,
         {
           name: "FieldLevelEncryptionProfileConfig",
@@ -2227,39 +2649,39 @@ const createFieldLevelEncryptionProfileOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateFieldLevelEncryptionProfileRequest,
-    output: Schemas.CreateFieldLevelEncryptionProfileResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateFieldLevelEncryptionProfileRequest,
+    output: CreateFieldLevelEncryptionProfileResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "FieldLevelEncryptionProfile",
             "FieldLevelEncryptionProfile",
-            Schemas.CreateFieldLevelEncryptionProfileResult.mapFields(
-              FxStruct.pick(["FieldLevelEncryptionProfile"]),
+            CreateFieldLevelEncryptionProfileResult.mapFields(
+              pick(["FieldLevelEncryptionProfile"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateFieldLevelEncryptionProfileResult.fields.ETag,
+            etag: toCodecStringTree(
+              CreateFieldLevelEncryptionProfileResult.fields.ETag,
             ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateFieldLevelEncryptionProfileResult.fields.Location,
+            location: toCodecStringTree(
+              CreateFieldLevelEncryptionProfileResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["FieldLevelEncryptionProfile"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["FieldLevelEncryptionProfile"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -2277,7 +2699,7 @@ const createFieldLevelEncryptionProfileOperation = () =>
       cloudFrontErrorTooManyFieldLevelEncryptionFieldPatterns,
       cloudFrontErrorTooManyFieldLevelEncryptionProfiles,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createFunctionOperation = () =>
@@ -2286,11 +2708,11 @@ const createFunctionOperation = () =>
     method: "POST",
     path: "/2020-05-31/function",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateFunctionRequest.mapFields(
-          FxStruct.pick(["FunctionConfig", "FunctionCode", "Tags", "Name"]),
+      payload: awsRestXmlRequest(
+        CreateFunctionRequest.mapFields(
+          pick(["FunctionConfig", "FunctionCode", "Tags", "Name"]),
         ),
-        Schemas.CreateFunctionRequest.xmlFields([
+        CreateFunctionRequest.xmlFields([
           "FunctionConfig",
           "FunctionCode",
           "Tags",
@@ -2310,39 +2732,33 @@ const createFunctionOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateFunctionRequest,
-    output: Schemas.CreateFunctionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateFunctionRequest,
+    output: CreateFunctionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "FunctionSummary",
             "FunctionSummary",
-            Schemas.CreateFunctionResult.mapFields(
-              FxStruct.pick(["FunctionSummary"]),
-            ),
+            CreateFunctionResult.mapFields(pick(["FunctionSummary"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateFunctionResult.fields.ETag,
-            ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateFunctionResult.fields.Location,
-            ),
+            etag: toCodecStringTree(CreateFunctionResult.fields.ETag),
+            location: toCodecStringTree(CreateFunctionResult.fields.Location),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["FunctionSummary"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["FunctionSummary"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -2357,7 +2773,7 @@ const createFunctionOperation = () =>
       cloudFrontErrorTooManyFunctions,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createInvalidationOperation = () =>
@@ -2366,14 +2782,10 @@ const createInvalidationOperation = () =>
     method: "POST",
     path: "/2020-05-31/distribution/:DistributionId/invalidation",
     requestFields: {
-      params: Schemas.CreateInvalidationRequest.mapFields(
-        FxStruct.pick(["DistributionId"]),
-      ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateInvalidationRequest.mapFields(
-          FxStruct.pick(["InvalidationBatch"]),
-        ),
-        Schemas.CreateInvalidationRequest.fields.InvalidationBatch,
+      params: CreateInvalidationRequest.mapFields(pick(["DistributionId"])),
+      payload: awsRestXmlRequest(
+        CreateInvalidationRequest.mapFields(pick(["InvalidationBatch"])),
+        CreateInvalidationRequest.fields.InvalidationBatch,
         {
           name: "InvalidationBatch",
           namespace: {
@@ -2389,35 +2801,33 @@ const createInvalidationOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateInvalidationRequest,
-    output: Schemas.CreateInvalidationResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateInvalidationRequest,
+    output: CreateInvalidationResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "Invalidation",
             "Invalidation",
-            Schemas.CreateInvalidationResult.mapFields(
-              FxStruct.pick(["Invalidation"]),
-            ),
+            CreateInvalidationResult.mapFields(pick(["Invalidation"])),
             false,
           ),
           headers: {
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateInvalidationResult.fields.Location,
+            location: toCodecStringTree(
+              CreateInvalidationResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Invalidation"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Invalidation"]),
+            headers: renameKeys(value, {
               Location: "location",
             }),
           }),
@@ -2433,7 +2843,7 @@ const createInvalidationOperation = () =>
       cloudFrontErrorNoSuchDistribution,
       cloudFrontErrorTooManyInvalidationsInProgress,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createInvalidationForDistributionTenantOperation = () =>
@@ -2442,15 +2852,14 @@ const createInvalidationForDistributionTenantOperation = () =>
     method: "POST",
     path: "/2020-05-31/distribution-tenant/:Id/invalidation",
     requestFields: {
-      params: Schemas.CreateInvalidationForDistributionTenantRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      params: CreateInvalidationForDistributionTenantRequest.mapFields(
+        pick(["Id"]),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateInvalidationForDistributionTenantRequest.mapFields(
-          FxStruct.pick(["InvalidationBatch"]),
+      payload: awsRestXmlRequest(
+        CreateInvalidationForDistributionTenantRequest.mapFields(
+          pick(["InvalidationBatch"]),
         ),
-        Schemas.CreateInvalidationForDistributionTenantRequest.fields
-          .InvalidationBatch,
+        CreateInvalidationForDistributionTenantRequest.fields.InvalidationBatch,
         {
           name: "InvalidationBatch",
           namespace: {
@@ -2466,36 +2875,35 @@ const createInvalidationForDistributionTenantOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateInvalidationForDistributionTenantRequest,
-    output: Schemas.CreateInvalidationForDistributionTenantResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateInvalidationForDistributionTenantRequest,
+    output: CreateInvalidationForDistributionTenantResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "Invalidation",
             "Invalidation",
-            Schemas.CreateInvalidationForDistributionTenantResult.mapFields(
-              FxStruct.pick(["Invalidation"]),
+            CreateInvalidationForDistributionTenantResult.mapFields(
+              pick(["Invalidation"]),
             ),
             false,
           ),
           headers: {
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateInvalidationForDistributionTenantResult.fields
-                .Location,
+            location: toCodecStringTree(
+              CreateInvalidationForDistributionTenantResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Invalidation"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Invalidation"]),
+            headers: renameKeys(value, {
               Location: "location",
             }),
           }),
@@ -2511,7 +2919,7 @@ const createInvalidationForDistributionTenantOperation = () =>
       cloudFrontErrorMissingBody,
       cloudFrontErrorTooManyInvalidationsInProgress,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createKeyGroupOperation = () =>
@@ -2520,11 +2928,9 @@ const createKeyGroupOperation = () =>
     method: "POST",
     path: "/2020-05-31/key-group",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateKeyGroupRequest.mapFields(
-          FxStruct.pick(["KeyGroupConfig"]),
-        ),
-        Schemas.CreateKeyGroupRequest.fields.KeyGroupConfig,
+      payload: awsRestXmlRequest(
+        CreateKeyGroupRequest.mapFields(pick(["KeyGroupConfig"])),
+        CreateKeyGroupRequest.fields.KeyGroupConfig,
         {
           name: "KeyGroupConfig",
           namespace: {
@@ -2540,37 +2946,33 @@ const createKeyGroupOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateKeyGroupRequest,
-    output: Schemas.CreateKeyGroupResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateKeyGroupRequest,
+    output: CreateKeyGroupResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "KeyGroup",
             "KeyGroup",
-            Schemas.CreateKeyGroupResult.mapFields(FxStruct.pick(["KeyGroup"])),
+            CreateKeyGroupResult.mapFields(pick(["KeyGroup"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateKeyGroupResult.fields.ETag,
-            ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateKeyGroupResult.fields.Location,
-            ),
+            etag: toCodecStringTree(CreateKeyGroupResult.fields.ETag),
+            location: toCodecStringTree(CreateKeyGroupResult.fields.Location),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["KeyGroup"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["KeyGroup"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -2584,7 +2986,7 @@ const createKeyGroupOperation = () =>
       cloudFrontErrorTooManyKeyGroups,
       cloudFrontErrorTooManyPublicKeysInKeyGroup,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createKeyValueStoreOperation = () =>
@@ -2593,11 +2995,11 @@ const createKeyValueStoreOperation = () =>
     method: "POST",
     path: "/2020-05-31/key-value-store",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateKeyValueStoreRequest.mapFields(
-          FxStruct.pick(["Comment", "ImportSource", "Tags", "Name"]),
+      payload: awsRestXmlRequest(
+        CreateKeyValueStoreRequest.mapFields(
+          pick(["Comment", "ImportSource", "Tags", "Name"]),
         ),
-        Schemas.CreateKeyValueStoreRequest.xmlFields([
+        CreateKeyValueStoreRequest.xmlFields([
           "Comment",
           "ImportSource",
           "Tags",
@@ -2617,39 +3019,35 @@ const createKeyValueStoreOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateKeyValueStoreRequest,
-    output: Schemas.CreateKeyValueStoreResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateKeyValueStoreRequest,
+    output: CreateKeyValueStoreResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "KeyValueStore",
             "KeyValueStore",
-            Schemas.CreateKeyValueStoreResult.mapFields(
-              FxStruct.pick(["KeyValueStore"]),
-            ),
+            CreateKeyValueStoreResult.mapFields(pick(["KeyValueStore"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateKeyValueStoreResult.fields.ETag,
-            ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateKeyValueStoreResult.fields.Location,
+            etag: toCodecStringTree(CreateKeyValueStoreResult.fields.ETag),
+            location: toCodecStringTree(
+              CreateKeyValueStoreResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["KeyValueStore"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["KeyValueStore"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -2665,7 +3063,7 @@ const createKeyValueStoreOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createMonitoringSubscriptionOperation = () =>
@@ -2674,15 +3072,14 @@ const createMonitoringSubscriptionOperation = () =>
     method: "POST",
     path: "/2020-05-31/distributions/:DistributionId/monitoring-subscription",
     requestFields: {
-      params: Schemas.CreateMonitoringSubscriptionRequest.mapFields(
-        FxStruct.pick(["DistributionId"]),
+      params: CreateMonitoringSubscriptionRequest.mapFields(
+        pick(["DistributionId"]),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateMonitoringSubscriptionRequest.mapFields(
-          FxStruct.pick(["MonitoringSubscription"]),
+      payload: awsRestXmlRequest(
+        CreateMonitoringSubscriptionRequest.mapFields(
+          pick(["MonitoringSubscription"]),
         ),
-        Schemas.CreateMonitoringSubscriptionRequest.fields
-          .MonitoringSubscription,
+        CreateMonitoringSubscriptionRequest.fields.MonitoringSubscription,
         {
           name: "MonitoringSubscription",
           namespace: {
@@ -2698,12 +3095,12 @@ const createMonitoringSubscriptionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.CreateMonitoringSubscriptionRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: CreateMonitoringSubscriptionRequest,
+    output: awsRestXmlPayload(
       "MonitoringSubscription",
       "MonitoringSubscription",
-      Schemas.CreateMonitoringSubscriptionResult.mapFields(
-        FxStruct.pick(["MonitoringSubscription"]),
+      CreateMonitoringSubscriptionResult.mapFields(
+        pick(["MonitoringSubscription"]),
       ),
       false,
     ),
@@ -2713,7 +3110,7 @@ const createMonitoringSubscriptionOperation = () =>
       cloudFrontErrorNoSuchDistribution,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createOriginAccessControlOperation = () =>
@@ -2722,12 +3119,11 @@ const createOriginAccessControlOperation = () =>
     method: "POST",
     path: "/2020-05-31/origin-access-control",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateOriginAccessControlRequest.mapFields(
-          FxStruct.pick(["OriginAccessControlConfig"]),
+      payload: awsRestXmlRequest(
+        CreateOriginAccessControlRequest.mapFields(
+          pick(["OriginAccessControlConfig"]),
         ),
-        Schemas.CreateOriginAccessControlRequest.fields
-          .OriginAccessControlConfig,
+        CreateOriginAccessControlRequest.fields.OriginAccessControlConfig,
         {
           name: "OriginAccessControlConfig",
           namespace: {
@@ -2743,39 +3139,39 @@ const createOriginAccessControlOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateOriginAccessControlRequest,
-    output: Schemas.CreateOriginAccessControlResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateOriginAccessControlRequest,
+    output: CreateOriginAccessControlResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "OriginAccessControl",
             "OriginAccessControl",
-            Schemas.CreateOriginAccessControlResult.mapFields(
-              FxStruct.pick(["OriginAccessControl"]),
+            CreateOriginAccessControlResult.mapFields(
+              pick(["OriginAccessControl"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateOriginAccessControlResult.fields.ETag,
+            etag: toCodecStringTree(
+              CreateOriginAccessControlResult.fields.ETag,
             ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateOriginAccessControlResult.fields.Location,
+            location: toCodecStringTree(
+              CreateOriginAccessControlResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["OriginAccessControl"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["OriginAccessControl"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -2788,7 +3184,7 @@ const createOriginAccessControlOperation = () =>
       cloudFrontErrorOriginAccessControlAlreadyExists,
       cloudFrontErrorTooManyOriginAccessControls,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createOriginRequestPolicyOperation = () =>
@@ -2797,12 +3193,11 @@ const createOriginRequestPolicyOperation = () =>
     method: "POST",
     path: "/2020-05-31/origin-request-policy",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateOriginRequestPolicyRequest.mapFields(
-          FxStruct.pick(["OriginRequestPolicyConfig"]),
+      payload: awsRestXmlRequest(
+        CreateOriginRequestPolicyRequest.mapFields(
+          pick(["OriginRequestPolicyConfig"]),
         ),
-        Schemas.CreateOriginRequestPolicyRequest.fields
-          .OriginRequestPolicyConfig,
+        CreateOriginRequestPolicyRequest.fields.OriginRequestPolicyConfig,
         {
           name: "OriginRequestPolicyConfig",
           namespace: {
@@ -2818,39 +3213,39 @@ const createOriginRequestPolicyOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateOriginRequestPolicyRequest,
-    output: Schemas.CreateOriginRequestPolicyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateOriginRequestPolicyRequest,
+    output: CreateOriginRequestPolicyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "OriginRequestPolicy",
             "OriginRequestPolicy",
-            Schemas.CreateOriginRequestPolicyResult.mapFields(
-              FxStruct.pick(["OriginRequestPolicy"]),
+            CreateOriginRequestPolicyResult.mapFields(
+              pick(["OriginRequestPolicy"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateOriginRequestPolicyResult.fields.ETag,
+            etag: toCodecStringTree(
+              CreateOriginRequestPolicyResult.fields.ETag,
             ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateOriginRequestPolicyResult.fields.Location,
+            location: toCodecStringTree(
+              CreateOriginRequestPolicyResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["OriginRequestPolicy"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["OriginRequestPolicy"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -2868,7 +3263,7 @@ const createOriginRequestPolicyOperation = () =>
       cloudFrontErrorTooManyOriginRequestPolicies,
       cloudFrontErrorTooManyQueryStringsInOriginRequestPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createPublicKeyOperation = () =>
@@ -2877,11 +3272,9 @@ const createPublicKeyOperation = () =>
     method: "POST",
     path: "/2020-05-31/public-key",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreatePublicKeyRequest.mapFields(
-          FxStruct.pick(["PublicKeyConfig"]),
-        ),
-        Schemas.CreatePublicKeyRequest.fields.PublicKeyConfig,
+      payload: awsRestXmlRequest(
+        CreatePublicKeyRequest.mapFields(pick(["PublicKeyConfig"])),
+        CreatePublicKeyRequest.fields.PublicKeyConfig,
         {
           name: "PublicKeyConfig",
           namespace: {
@@ -2897,39 +3290,33 @@ const createPublicKeyOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreatePublicKeyRequest,
-    output: Schemas.CreatePublicKeyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreatePublicKeyRequest,
+    output: CreatePublicKeyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "PublicKey",
             "PublicKey",
-            Schemas.CreatePublicKeyResult.mapFields(
-              FxStruct.pick(["PublicKey"]),
-            ),
+            CreatePublicKeyResult.mapFields(pick(["PublicKey"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreatePublicKeyResult.fields.ETag,
-            ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreatePublicKeyResult.fields.Location,
-            ),
+            etag: toCodecStringTree(CreatePublicKeyResult.fields.ETag),
+            location: toCodecStringTree(CreatePublicKeyResult.fields.Location),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["PublicKey"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["PublicKey"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -2942,7 +3329,7 @@ const createPublicKeyOperation = () =>
       cloudFrontErrorPublicKeyAlreadyExists,
       cloudFrontErrorTooManyPublicKeys,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createRealtimeLogConfigOperation = () =>
@@ -2951,11 +3338,11 @@ const createRealtimeLogConfigOperation = () =>
     method: "POST",
     path: "/2020-05-31/realtime-log-config",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateRealtimeLogConfigRequest.mapFields(
-          FxStruct.pick(["Fields", "EndPoints", "SamplingRate", "Name"]),
+      payload: awsRestXmlRequest(
+        CreateRealtimeLogConfigRequest.mapFields(
+          pick(["Fields", "EndPoints", "SamplingRate", "Name"]),
         ),
-        Schemas.CreateRealtimeLogConfigRequest.xmlFields([
+        CreateRealtimeLogConfigRequest.xmlFields([
           "Fields",
           "EndPoints",
           "SamplingRate",
@@ -2975,10 +3362,10 @@ const createRealtimeLogConfigOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateRealtimeLogConfigRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: CreateRealtimeLogConfigRequest,
+    output: awsRestXmlDocument(
       "CreateRealtimeLogConfigResult",
-      Schemas.CreateRealtimeLogConfigResult,
+      CreateRealtimeLogConfigResult,
     ),
     errors: [
       cloudFrontErrorAccessDenied,
@@ -2986,7 +3373,7 @@ const createRealtimeLogConfigOperation = () =>
       cloudFrontErrorRealtimeLogConfigAlreadyExists,
       cloudFrontErrorTooManyRealtimeLogConfigs,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createResponseHeadersPolicyOperation = () =>
@@ -2995,12 +3382,11 @@ const createResponseHeadersPolicyOperation = () =>
     method: "POST",
     path: "/2020-05-31/response-headers-policy",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateResponseHeadersPolicyRequest.mapFields(
-          FxStruct.pick(["ResponseHeadersPolicyConfig"]),
+      payload: awsRestXmlRequest(
+        CreateResponseHeadersPolicyRequest.mapFields(
+          pick(["ResponseHeadersPolicyConfig"]),
         ),
-        Schemas.CreateResponseHeadersPolicyRequest.fields
-          .ResponseHeadersPolicyConfig,
+        CreateResponseHeadersPolicyRequest.fields.ResponseHeadersPolicyConfig,
         {
           name: "ResponseHeadersPolicyConfig",
           namespace: {
@@ -3016,39 +3402,39 @@ const createResponseHeadersPolicyOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateResponseHeadersPolicyRequest,
-    output: Schemas.CreateResponseHeadersPolicyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateResponseHeadersPolicyRequest,
+    output: CreateResponseHeadersPolicyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ResponseHeadersPolicy",
             "ResponseHeadersPolicy",
-            Schemas.CreateResponseHeadersPolicyResult.mapFields(
-              FxStruct.pick(["ResponseHeadersPolicy"]),
+            CreateResponseHeadersPolicyResult.mapFields(
+              pick(["ResponseHeadersPolicy"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateResponseHeadersPolicyResult.fields.ETag,
+            etag: toCodecStringTree(
+              CreateResponseHeadersPolicyResult.fields.ETag,
             ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateResponseHeadersPolicyResult.fields.Location,
+            location: toCodecStringTree(
+              CreateResponseHeadersPolicyResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ResponseHeadersPolicy"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ResponseHeadersPolicy"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -3066,7 +3452,7 @@ const createResponseHeadersPolicyOperation = () =>
       cloudFrontErrorTooManyRemoveHeadersInResponseHeadersPolicy,
       cloudFrontErrorTooManyResponseHeadersPolicies,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createStreamingDistributionOperation = () =>
@@ -3075,12 +3461,11 @@ const createStreamingDistributionOperation = () =>
     method: "POST",
     path: "/2020-05-31/streaming-distribution",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateStreamingDistributionRequest.mapFields(
-          FxStruct.pick(["StreamingDistributionConfig"]),
+      payload: awsRestXmlRequest(
+        CreateStreamingDistributionRequest.mapFields(
+          pick(["StreamingDistributionConfig"]),
         ),
-        Schemas.CreateStreamingDistributionRequest.fields
-          .StreamingDistributionConfig,
+        CreateStreamingDistributionRequest.fields.StreamingDistributionConfig,
         {
           name: "StreamingDistributionConfig",
           namespace: {
@@ -3096,39 +3481,39 @@ const createStreamingDistributionOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateStreamingDistributionRequest,
-    output: Schemas.CreateStreamingDistributionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateStreamingDistributionRequest,
+    output: CreateStreamingDistributionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "StreamingDistribution",
             "StreamingDistribution",
-            Schemas.CreateStreamingDistributionResult.mapFields(
-              FxStruct.pick(["StreamingDistribution"]),
+            CreateStreamingDistributionResult.mapFields(
+              pick(["StreamingDistribution"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateStreamingDistributionResult.fields.ETag,
+            etag: toCodecStringTree(
+              CreateStreamingDistributionResult.fields.ETag,
             ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateStreamingDistributionResult.fields.Location,
+            location: toCodecStringTree(
+              CreateStreamingDistributionResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["StreamingDistribution"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["StreamingDistribution"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -3151,7 +3536,7 @@ const createStreamingDistributionOperation = () =>
       cloudFrontErrorTooManyTrustedSigners,
       cloudFrontErrorTrustedSignerDoesNotExist,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createStreamingDistributionWithTagsOperation = () =>
@@ -3160,11 +3545,11 @@ const createStreamingDistributionWithTagsOperation = () =>
     method: "POST",
     path: "/2020-05-31/streaming-distribution",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateStreamingDistributionWithTagsRequest.mapFields(
-          FxStruct.pick(["StreamingDistributionConfigWithTags"]),
+      payload: awsRestXmlRequest(
+        CreateStreamingDistributionWithTagsRequest.mapFields(
+          pick(["StreamingDistributionConfigWithTags"]),
         ),
-        Schemas.CreateStreamingDistributionWithTagsRequest.fields
+        CreateStreamingDistributionWithTagsRequest.fields
           .StreamingDistributionConfigWithTags,
         {
           name: "StreamingDistributionConfigWithTags",
@@ -3183,39 +3568,39 @@ const createStreamingDistributionWithTagsOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateStreamingDistributionWithTagsRequest,
-    output: Schemas.CreateStreamingDistributionWithTagsResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateStreamingDistributionWithTagsRequest,
+    output: CreateStreamingDistributionWithTagsResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "StreamingDistribution",
             "StreamingDistribution",
-            Schemas.CreateStreamingDistributionWithTagsResult.mapFields(
-              FxStruct.pick(["StreamingDistribution"]),
+            CreateStreamingDistributionWithTagsResult.mapFields(
+              pick(["StreamingDistribution"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateStreamingDistributionWithTagsResult.fields.ETag,
+            etag: toCodecStringTree(
+              CreateStreamingDistributionWithTagsResult.fields.ETag,
             ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateStreamingDistributionWithTagsResult.fields.Location,
+            location: toCodecStringTree(
+              CreateStreamingDistributionWithTagsResult.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["StreamingDistribution"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["StreamingDistribution"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -3239,7 +3624,7 @@ const createStreamingDistributionWithTagsOperation = () =>
       cloudFrontErrorTooManyTrustedSigners,
       cloudFrontErrorTrustedSignerDoesNotExist,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createTrustStoreOperation = () =>
@@ -3248,16 +3633,16 @@ const createTrustStoreOperation = () =>
     method: "POST",
     path: "/2020-05-31/trust-store",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateTrustStoreRequest.mapFields(
-          FxStruct.pick([
+      payload: awsRestXmlRequest(
+        CreateTrustStoreRequest.mapFields(
+          pick([
             "CaCertificatesBundleSource",
             "UseClientCertificateOCSPEndpoint",
             "Tags",
             "Name",
           ]),
         ),
-        Schemas.CreateTrustStoreRequest.xmlFields([
+        CreateTrustStoreRequest.xmlFields([
           "CaCertificatesBundleSource",
           "UseClientCertificateOCSPEndpoint",
           "Tags",
@@ -3277,35 +3662,31 @@ const createTrustStoreOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateTrustStoreRequest,
-    output: Schemas.CreateTrustStoreResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateTrustStoreRequest,
+    output: CreateTrustStoreResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "TrustStore",
             "TrustStore",
-            Schemas.CreateTrustStoreResult.mapFields(
-              FxStruct.pick(["TrustStore"]),
-            ),
+            CreateTrustStoreResult.mapFields(pick(["TrustStore"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateTrustStoreResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(CreateTrustStoreResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["TrustStore"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["TrustStore"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -3320,7 +3701,7 @@ const createTrustStoreOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorInvalidTagging,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createVpcOriginOperation = () =>
@@ -3329,14 +3710,11 @@ const createVpcOriginOperation = () =>
     method: "POST",
     path: "/2020-05-31/vpc-origin",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateVpcOriginRequest.mapFields(
-          FxStruct.pick(["VpcOriginEndpointConfig", "Tags"]),
+      payload: awsRestXmlRequest(
+        CreateVpcOriginRequest.mapFields(
+          pick(["VpcOriginEndpointConfig", "Tags"]),
         ),
-        Schemas.CreateVpcOriginRequest.xmlFields([
-          "VpcOriginEndpointConfig",
-          "Tags",
-        ]),
+        CreateVpcOriginRequest.xmlFields(["VpcOriginEndpointConfig", "Tags"]),
         {
           name: "CreateVpcOriginRequest",
           namespace: {
@@ -3351,39 +3729,33 @@ const createVpcOriginOperation = () =>
       successBody: "application/xml",
       status: 202,
     },
-    input: Schemas.CreateVpcOriginRequest,
-    output: Schemas.CreateVpcOriginResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateVpcOriginRequest,
+    output: CreateVpcOriginResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "VpcOrigin",
             "VpcOrigin",
-            Schemas.CreateVpcOriginResult.mapFields(
-              FxStruct.pick(["VpcOrigin"]),
-            ),
+            CreateVpcOriginResult.mapFields(pick(["VpcOrigin"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.CreateVpcOriginResult.fields.ETag,
-            ),
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateVpcOriginResult.fields.Location,
-            ),
+            etag: toCodecStringTree(CreateVpcOriginResult.fields.ETag),
+            location: toCodecStringTree(CreateVpcOriginResult.fields.Location),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["VpcOrigin"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["VpcOrigin"]),
+            headers: renameKeys(value, {
               ETag: "etag",
               Location: "location",
             }),
@@ -3400,7 +3772,7 @@ const createVpcOriginOperation = () =>
       cloudFrontErrorInvalidTagging,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteAnycastIpListOperation = () =>
@@ -3409,13 +3781,9 @@ const deleteAnycastIpListOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/anycast-ip-list/:Id",
     requestFields: {
-      params: Schemas.DeleteAnycastIpListRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.DeleteAnycastIpListRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteAnycastIpListRequest.mapFields(pick(["Id"])),
+      headers: DeleteAnycastIpListRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3425,8 +3793,8 @@ const deleteAnycastIpListOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteAnycastIpListRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteAnycastIpListRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorCannotDeleteEntityWhileInUse,
@@ -3437,7 +3805,7 @@ const deleteAnycastIpListOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteCachePolicyOperation = () =>
@@ -3446,11 +3814,9 @@ const deleteCachePolicyOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/cache-policy/:Id",
     requestFields: {
-      params: Schemas.DeleteCachePolicyRequest.mapFields(FxStruct.pick(["Id"])),
-      headers: Schemas.DeleteCachePolicyRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteCachePolicyRequest.mapFields(pick(["Id"])),
+      headers: DeleteCachePolicyRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3460,8 +3826,8 @@ const deleteCachePolicyOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteCachePolicyRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteCachePolicyRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorCachePolicyInUse,
@@ -3470,7 +3836,7 @@ const deleteCachePolicyOperation = () =>
       cloudFrontErrorNoSuchCachePolicy,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteCloudFrontOriginAccessIdentityOperation = () =>
@@ -3479,13 +3845,13 @@ const deleteCloudFrontOriginAccessIdentityOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/origin-access-identity/cloudfront/:Id",
     requestFields: {
-      params: Schemas.DeleteCloudFrontOriginAccessIdentityRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      params: DeleteCloudFrontOriginAccessIdentityRequest.mapFields(
+        pick(["Id"]),
       ),
-      headers: Schemas.DeleteCloudFrontOriginAccessIdentityRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      headers: DeleteCloudFrontOriginAccessIdentityRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3495,8 +3861,8 @@ const deleteCloudFrontOriginAccessIdentityOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteCloudFrontOriginAccessIdentityRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteCloudFrontOriginAccessIdentityRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorCloudFrontOriginAccessIdentityInUse,
@@ -3504,7 +3870,7 @@ const deleteCloudFrontOriginAccessIdentityOperation = () =>
       cloudFrontErrorNoSuchCloudFrontOriginAccessIdentity,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteConnectionFunctionOperation = () =>
@@ -3513,13 +3879,11 @@ const deleteConnectionFunctionOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/connection-function/:Id",
     requestFields: {
-      params: Schemas.DeleteConnectionFunctionRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.DeleteConnectionFunctionRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: DeleteConnectionFunctionRequest.mapFields(pick(["Id"])),
+      headers: DeleteConnectionFunctionRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3529,8 +3893,8 @@ const deleteConnectionFunctionOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteConnectionFunctionRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteConnectionFunctionRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorCannotDeleteEntityWhileInUse,
@@ -3540,7 +3904,7 @@ const deleteConnectionFunctionOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteConnectionGroupOperation = () =>
@@ -3549,13 +3913,9 @@ const deleteConnectionGroupOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/connection-group/:Id",
     requestFields: {
-      params: Schemas.DeleteConnectionGroupRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.DeleteConnectionGroupRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteConnectionGroupRequest.mapFields(pick(["Id"])),
+      headers: DeleteConnectionGroupRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3565,8 +3925,8 @@ const deleteConnectionGroupOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteConnectionGroupRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteConnectionGroupRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorCannotDeleteEntityWhileInUse,
@@ -3575,7 +3935,7 @@ const deleteConnectionGroupOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorResourceNotDisabled,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteContinuousDeploymentPolicyOperation = () =>
@@ -3584,13 +3944,11 @@ const deleteContinuousDeploymentPolicyOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/continuous-deployment-policy/:Id",
     requestFields: {
-      params: Schemas.DeleteContinuousDeploymentPolicyRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.DeleteContinuousDeploymentPolicyRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: DeleteContinuousDeploymentPolicyRequest.mapFields(pick(["Id"])),
+      headers: DeleteContinuousDeploymentPolicyRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3600,8 +3958,8 @@ const deleteContinuousDeploymentPolicyOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteContinuousDeploymentPolicyRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteContinuousDeploymentPolicyRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorContinuousDeploymentPolicyInUse,
@@ -3610,7 +3968,7 @@ const deleteContinuousDeploymentPolicyOperation = () =>
       cloudFrontErrorNoSuchContinuousDeploymentPolicy,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteDistributionOperation = () =>
@@ -3619,13 +3977,9 @@ const deleteDistributionOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/distribution/:Id",
     requestFields: {
-      params: Schemas.DeleteDistributionRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.DeleteDistributionRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteDistributionRequest.mapFields(pick(["Id"])),
+      headers: DeleteDistributionRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3635,8 +3989,8 @@ const deleteDistributionOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteDistributionRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteDistributionRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorDistributionNotDisabled,
@@ -3645,7 +3999,7 @@ const deleteDistributionOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorResourceInUse,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteDistributionTenantOperation = () =>
@@ -3654,13 +4008,11 @@ const deleteDistributionTenantOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/distribution-tenant/:Id",
     requestFields: {
-      params: Schemas.DeleteDistributionTenantRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.DeleteDistributionTenantRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: DeleteDistributionTenantRequest.mapFields(pick(["Id"])),
+      headers: DeleteDistributionTenantRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3670,8 +4022,8 @@ const deleteDistributionTenantOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteDistributionTenantRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteDistributionTenantRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorEntityNotFound,
@@ -3679,7 +4031,7 @@ const deleteDistributionTenantOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorResourceNotDisabled,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteFieldLevelEncryptionConfigOperation = () =>
@@ -3688,13 +4040,11 @@ const deleteFieldLevelEncryptionConfigOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/field-level-encryption/:Id",
     requestFields: {
-      params: Schemas.DeleteFieldLevelEncryptionConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.DeleteFieldLevelEncryptionConfigRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: DeleteFieldLevelEncryptionConfigRequest.mapFields(pick(["Id"])),
+      headers: DeleteFieldLevelEncryptionConfigRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3704,8 +4054,8 @@ const deleteFieldLevelEncryptionConfigOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteFieldLevelEncryptionConfigRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteFieldLevelEncryptionConfigRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorFieldLevelEncryptionConfigInUse,
@@ -3713,7 +4063,7 @@ const deleteFieldLevelEncryptionConfigOperation = () =>
       cloudFrontErrorNoSuchFieldLevelEncryptionConfig,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteFieldLevelEncryptionProfileOperation = () =>
@@ -3722,13 +4072,11 @@ const deleteFieldLevelEncryptionProfileOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/field-level-encryption-profile/:Id",
     requestFields: {
-      params: Schemas.DeleteFieldLevelEncryptionProfileRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.DeleteFieldLevelEncryptionProfileRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: DeleteFieldLevelEncryptionProfileRequest.mapFields(pick(["Id"])),
+      headers: DeleteFieldLevelEncryptionProfileRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3738,8 +4086,8 @@ const deleteFieldLevelEncryptionProfileOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteFieldLevelEncryptionProfileRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteFieldLevelEncryptionProfileRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorFieldLevelEncryptionProfileInUse,
@@ -3747,7 +4095,7 @@ const deleteFieldLevelEncryptionProfileOperation = () =>
       cloudFrontErrorNoSuchFieldLevelEncryptionProfile,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteFunctionOperation = () =>
@@ -3756,11 +4104,9 @@ const deleteFunctionOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/function/:Name",
     requestFields: {
-      params: Schemas.DeleteFunctionRequest.mapFields(FxStruct.pick(["Name"])),
-      headers: Schemas.DeleteFunctionRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteFunctionRequest.mapFields(pick(["Name"])),
+      headers: DeleteFunctionRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3770,8 +4116,8 @@ const deleteFunctionOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteFunctionRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteFunctionRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorFunctionInUse,
       cloudFrontErrorInvalidIfMatchVersion,
@@ -3779,7 +4125,7 @@ const deleteFunctionOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteKeyGroupOperation = () =>
@@ -3788,11 +4134,9 @@ const deleteKeyGroupOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/key-group/:Id",
     requestFields: {
-      params: Schemas.DeleteKeyGroupRequest.mapFields(FxStruct.pick(["Id"])),
-      headers: Schemas.DeleteKeyGroupRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteKeyGroupRequest.mapFields(pick(["Id"])),
+      headers: DeleteKeyGroupRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3802,15 +4146,15 @@ const deleteKeyGroupOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteKeyGroupRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteKeyGroupRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorInvalidIfMatchVersion,
       cloudFrontErrorNoSuchResource,
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorResourceInUse,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteKeyValueStoreOperation = () =>
@@ -3819,13 +4163,9 @@ const deleteKeyValueStoreOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/key-value-store/:Name",
     requestFields: {
-      params: Schemas.DeleteKeyValueStoreRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.DeleteKeyValueStoreRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteKeyValueStoreRequest.mapFields(pick(["Name"])),
+      headers: DeleteKeyValueStoreRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3835,8 +4175,8 @@ const deleteKeyValueStoreOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteKeyValueStoreRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteKeyValueStoreRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorCannotDeleteEntityWhileInUse,
@@ -3845,7 +4185,7 @@ const deleteKeyValueStoreOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteMonitoringSubscriptionOperation = () =>
@@ -3854,8 +4194,8 @@ const deleteMonitoringSubscriptionOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/distributions/:DistributionId/monitoring-subscription",
     requestFields: {
-      params: Schemas.DeleteMonitoringSubscriptionRequest.mapFields(
-        FxStruct.pick(["DistributionId"]),
+      params: DeleteMonitoringSubscriptionRequest.mapFields(
+        pick(["DistributionId"]),
       ),
     },
     restXml: {
@@ -3863,15 +4203,15 @@ const deleteMonitoringSubscriptionOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteMonitoringSubscriptionRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteMonitoringSubscriptionRequest,
+    output: Empty(200),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchDistribution,
       cloudFrontErrorNoSuchMonitoringSubscription,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteOriginAccessControlOperation = () =>
@@ -3880,13 +4220,11 @@ const deleteOriginAccessControlOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/origin-access-control/:Id",
     requestFields: {
-      params: Schemas.DeleteOriginAccessControlRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.DeleteOriginAccessControlRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: DeleteOriginAccessControlRequest.mapFields(pick(["Id"])),
+      headers: DeleteOriginAccessControlRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3896,8 +4234,8 @@ const deleteOriginAccessControlOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteOriginAccessControlRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteOriginAccessControlRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorInvalidIfMatchVersion,
@@ -3905,7 +4243,7 @@ const deleteOriginAccessControlOperation = () =>
       cloudFrontErrorOriginAccessControlInUse,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteOriginRequestPolicyOperation = () =>
@@ -3914,13 +4252,11 @@ const deleteOriginRequestPolicyOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/origin-request-policy/:Id",
     requestFields: {
-      params: Schemas.DeleteOriginRequestPolicyRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.DeleteOriginRequestPolicyRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: DeleteOriginRequestPolicyRequest.mapFields(pick(["Id"])),
+      headers: DeleteOriginRequestPolicyRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3930,8 +4266,8 @@ const deleteOriginRequestPolicyOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteOriginRequestPolicyRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteOriginRequestPolicyRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorIllegalDelete,
@@ -3940,7 +4276,7 @@ const deleteOriginRequestPolicyOperation = () =>
       cloudFrontErrorOriginRequestPolicyInUse,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deletePublicKeyOperation = () =>
@@ -3949,11 +4285,9 @@ const deletePublicKeyOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/public-key/:Id",
     requestFields: {
-      params: Schemas.DeletePublicKeyRequest.mapFields(FxStruct.pick(["Id"])),
-      headers: Schemas.DeletePublicKeyRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeletePublicKeyRequest.mapFields(pick(["Id"])),
+      headers: DeletePublicKeyRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -3963,8 +4297,8 @@ const deletePublicKeyOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeletePublicKeyRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeletePublicKeyRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorInvalidIfMatchVersion,
@@ -3972,7 +4306,7 @@ const deletePublicKeyOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorPublicKeyInUse,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteRealtimeLogConfigOperation = () =>
@@ -3981,11 +4315,9 @@ const deleteRealtimeLogConfigOperation = () =>
     method: "POST",
     path: "/2020-05-31/delete-realtime-log-config",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.DeleteRealtimeLogConfigRequest.mapFields(
-          FxStruct.pick(["ARN", "Name"]),
-        ),
-        Schemas.DeleteRealtimeLogConfigRequest.xmlFields(["ARN", "Name"]),
+      payload: awsRestXmlRequest(
+        DeleteRealtimeLogConfigRequest.mapFields(pick(["ARN", "Name"])),
+        DeleteRealtimeLogConfigRequest.xmlFields(["ARN", "Name"]),
         {
           name: "DeleteRealtimeLogConfigRequest",
           namespace: {
@@ -4000,15 +4332,15 @@ const deleteRealtimeLogConfigOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteRealtimeLogConfigRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteRealtimeLogConfigRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorNoSuchRealtimeLogConfig,
       cloudFrontErrorRealtimeLogConfigInUse,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteResourcePolicyOperation = () =>
@@ -4017,11 +4349,9 @@ const deleteResourcePolicyOperation = () =>
     method: "POST",
     path: "/2020-05-31/delete-resource-policy",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.DeleteResourcePolicyRequest.mapFields(
-          FxStruct.pick(["ResourceArn"]),
-        ),
-        Schemas.DeleteResourcePolicyRequest.xmlFields(["ResourceArn"]),
+      payload: awsRestXmlRequest(
+        DeleteResourcePolicyRequest.mapFields(pick(["ResourceArn"])),
+        DeleteResourcePolicyRequest.xmlFields(["ResourceArn"]),
         {
           name: "DeleteResourcePolicyRequest",
           namespace: {
@@ -4036,8 +4366,8 @@ const deleteResourcePolicyOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteResourcePolicyRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteResourcePolicyRequest,
+    output: Empty(200),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorEntityNotFound,
@@ -4046,7 +4376,7 @@ const deleteResourcePolicyOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteResponseHeadersPolicyOperation = () =>
@@ -4055,13 +4385,11 @@ const deleteResponseHeadersPolicyOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/response-headers-policy/:Id",
     requestFields: {
-      params: Schemas.DeleteResponseHeadersPolicyRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.DeleteResponseHeadersPolicyRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: DeleteResponseHeadersPolicyRequest.mapFields(pick(["Id"])),
+      headers: DeleteResponseHeadersPolicyRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -4071,8 +4399,8 @@ const deleteResponseHeadersPolicyOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteResponseHeadersPolicyRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteResponseHeadersPolicyRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorIllegalDelete,
@@ -4081,7 +4409,7 @@ const deleteResponseHeadersPolicyOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorResponseHeadersPolicyInUse,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteStreamingDistributionOperation = () =>
@@ -4090,13 +4418,11 @@ const deleteStreamingDistributionOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/streaming-distribution/:Id",
     requestFields: {
-      params: Schemas.DeleteStreamingDistributionRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.DeleteStreamingDistributionRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: DeleteStreamingDistributionRequest.mapFields(pick(["Id"])),
+      headers: DeleteStreamingDistributionRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -4106,8 +4432,8 @@ const deleteStreamingDistributionOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteStreamingDistributionRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteStreamingDistributionRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorInvalidIfMatchVersion,
@@ -4115,7 +4441,7 @@ const deleteStreamingDistributionOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorStreamingDistributionNotDisabled,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteTrustStoreOperation = () =>
@@ -4124,11 +4450,9 @@ const deleteTrustStoreOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/trust-store/:Id",
     requestFields: {
-      params: Schemas.DeleteTrustStoreRequest.mapFields(FxStruct.pick(["Id"])),
-      headers: Schemas.DeleteTrustStoreRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteTrustStoreRequest.mapFields(pick(["Id"])),
+      headers: DeleteTrustStoreRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -4138,8 +4462,8 @@ const deleteTrustStoreOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteTrustStoreRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteTrustStoreRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorCannotDeleteEntityWhileInUse,
@@ -4148,7 +4472,7 @@ const deleteTrustStoreOperation = () =>
       cloudFrontErrorInvalidIfMatchVersion,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteVpcOriginOperation = () =>
@@ -4157,11 +4481,9 @@ const deleteVpcOriginOperation = () =>
     method: "DELETE",
     path: "/2020-05-31/vpc-origin/:Id",
     requestFields: {
-      params: Schemas.DeleteVpcOriginRequest.mapFields(FxStruct.pick(["Id"])),
-      headers: Schemas.DeleteVpcOriginRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteVpcOriginRequest.mapFields(pick(["Id"])),
+      headers: DeleteVpcOriginRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -4171,35 +4493,31 @@ const deleteVpcOriginOperation = () =>
       successBody: "application/xml",
       status: 202,
     },
-    input: Schemas.DeleteVpcOriginRequest,
-    output: Schemas.DeleteVpcOriginResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: DeleteVpcOriginRequest,
+    output: DeleteVpcOriginResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "VpcOrigin",
             "VpcOrigin",
-            Schemas.DeleteVpcOriginResult.mapFields(
-              FxStruct.pick(["VpcOrigin"]),
-            ),
+            DeleteVpcOriginResult.mapFields(pick(["VpcOrigin"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.DeleteVpcOriginResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(DeleteVpcOriginResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["VpcOrigin"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["VpcOrigin"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -4216,7 +4534,7 @@ const deleteVpcOriginOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const describeConnectionFunctionOperation = () =>
@@ -4225,47 +4543,43 @@ const describeConnectionFunctionOperation = () =>
     method: "GET",
     path: "/2020-05-31/connection-function/:Identifier/describe",
     requestFields: {
-      params: Schemas.DescribeConnectionFunctionRequest.mapFields(
-        FxStruct.pick(["Identifier"]),
-      ),
-      query: Schemas.DescribeConnectionFunctionRequest.mapFields(
-        FxStruct.pick(["Stage"]),
-      ),
+      params: DescribeConnectionFunctionRequest.mapFields(pick(["Identifier"])),
+      query: DescribeConnectionFunctionRequest.mapFields(pick(["Stage"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.DescribeConnectionFunctionRequest,
-    output: Schemas.DescribeConnectionFunctionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: DescribeConnectionFunctionRequest,
+    output: DescribeConnectionFunctionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ConnectionFunctionSummary",
             "ConnectionFunctionSummary",
-            Schemas.DescribeConnectionFunctionResult.mapFields(
-              FxStruct.pick(["ConnectionFunctionSummary"]),
+            DescribeConnectionFunctionResult.mapFields(
+              pick(["ConnectionFunctionSummary"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.DescribeConnectionFunctionResult.fields.ETag,
+            etag: toCodecStringTree(
+              DescribeConnectionFunctionResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ConnectionFunctionSummary"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ConnectionFunctionSummary"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -4278,7 +4592,7 @@ const describeConnectionFunctionOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const describeFunctionOperation = () =>
@@ -4287,47 +4601,39 @@ const describeFunctionOperation = () =>
     method: "GET",
     path: "/2020-05-31/function/:Name/describe",
     requestFields: {
-      params: Schemas.DescribeFunctionRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      query: Schemas.DescribeFunctionRequest.mapFields(
-        FxStruct.pick(["Stage"]),
-      ),
+      params: DescribeFunctionRequest.mapFields(pick(["Name"])),
+      query: DescribeFunctionRequest.mapFields(pick(["Stage"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.DescribeFunctionRequest,
-    output: Schemas.DescribeFunctionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: DescribeFunctionRequest,
+    output: DescribeFunctionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "FunctionSummary",
             "FunctionSummary",
-            Schemas.DescribeFunctionResult.mapFields(
-              FxStruct.pick(["FunctionSummary"]),
-            ),
+            DescribeFunctionResult.mapFields(pick(["FunctionSummary"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.DescribeFunctionResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(DescribeFunctionResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["FunctionSummary"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["FunctionSummary"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -4338,7 +4644,7 @@ const describeFunctionOperation = () =>
       cloudFrontErrorNoSuchFunctionExists,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const describeKeyValueStoreOperation = () =>
@@ -4347,44 +4653,38 @@ const describeKeyValueStoreOperation = () =>
     method: "GET",
     path: "/2020-05-31/key-value-store/:Name",
     requestFields: {
-      params: Schemas.DescribeKeyValueStoreRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
+      params: DescribeKeyValueStoreRequest.mapFields(pick(["Name"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.DescribeKeyValueStoreRequest,
-    output: Schemas.DescribeKeyValueStoreResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: DescribeKeyValueStoreRequest,
+    output: DescribeKeyValueStoreResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "KeyValueStore",
             "KeyValueStore",
-            Schemas.DescribeKeyValueStoreResult.mapFields(
-              FxStruct.pick(["KeyValueStore"]),
-            ),
+            DescribeKeyValueStoreResult.mapFields(pick(["KeyValueStore"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.DescribeKeyValueStoreResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(DescribeKeyValueStoreResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["KeyValueStore"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["KeyValueStore"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -4397,7 +4697,7 @@ const describeKeyValueStoreOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const disassociateDistributionTenantWebACLOperation = () =>
@@ -4406,13 +4706,13 @@ const disassociateDistributionTenantWebACLOperation = () =>
     method: "PUT",
     path: "/2020-05-31/distribution-tenant/:Id/disassociate-web-acl",
     requestFields: {
-      params: Schemas.DisassociateDistributionTenantWebACLRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      params: DisassociateDistributionTenantWebACLRequest.mapFields(
+        pick(["Id"]),
       ),
-      headers: Schemas.DisassociateDistributionTenantWebACLRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      headers: DisassociateDistributionTenantWebACLRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -4422,33 +4722,31 @@ const disassociateDistributionTenantWebACLOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.DisassociateDistributionTenantWebACLRequest,
-    output: Schemas.DisassociateDistributionTenantWebACLResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: DisassociateDistributionTenantWebACLRequest,
+    output: DisassociateDistributionTenantWebACLResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "DisassociateDistributionTenantWebACLResult",
-            Schemas.DisassociateDistributionTenantWebACLResult.xmlFields([
-              "Id",
-            ]),
+            DisassociateDistributionTenantWebACLResult.xmlFields(["Id"]),
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.DisassociateDistributionTenantWebACLResult.fields.ETag,
+            etag: toCodecStringTree(
+              DisassociateDistributionTenantWebACLResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Id"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Id"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -4462,7 +4760,7 @@ const disassociateDistributionTenantWebACLOperation = () =>
       cloudFrontErrorInvalidIfMatchVersion,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const disassociateDistributionWebACLOperation = () =>
@@ -4471,13 +4769,11 @@ const disassociateDistributionWebACLOperation = () =>
     method: "PUT",
     path: "/2020-05-31/distribution/:Id/disassociate-web-acl",
     requestFields: {
-      params: Schemas.DisassociateDistributionWebACLRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.DisassociateDistributionWebACLRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: DisassociateDistributionWebACLRequest.mapFields(pick(["Id"])),
+      headers: DisassociateDistributionWebACLRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -4487,31 +4783,31 @@ const disassociateDistributionWebACLOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.DisassociateDistributionWebACLRequest,
-    output: Schemas.DisassociateDistributionWebACLResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: DisassociateDistributionWebACLRequest,
+    output: DisassociateDistributionWebACLResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "DisassociateDistributionWebACLResult",
-            Schemas.DisassociateDistributionWebACLResult.xmlFields(["Id"]),
+            DisassociateDistributionWebACLResult.xmlFields(["Id"]),
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.DisassociateDistributionWebACLResult.fields.ETag,
+            etag: toCodecStringTree(
+              DisassociateDistributionWebACLResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Id"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Id"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -4525,7 +4821,7 @@ const disassociateDistributionWebACLOperation = () =>
       cloudFrontErrorInvalidIfMatchVersion,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getAnycastIpListOperation = () =>
@@ -4534,42 +4830,38 @@ const getAnycastIpListOperation = () =>
     method: "GET",
     path: "/2020-05-31/anycast-ip-list/:Id",
     requestFields: {
-      params: Schemas.GetAnycastIpListRequest.mapFields(FxStruct.pick(["Id"])),
+      params: GetAnycastIpListRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetAnycastIpListRequest,
-    output: Schemas.GetAnycastIpListResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetAnycastIpListRequest,
+    output: GetAnycastIpListResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "AnycastIpList",
             "AnycastIpList",
-            Schemas.GetAnycastIpListResult.mapFields(
-              FxStruct.pick(["AnycastIpList"]),
-            ),
+            GetAnycastIpListResult.mapFields(pick(["AnycastIpList"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetAnycastIpListResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetAnycastIpListResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["AnycastIpList"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["AnycastIpList"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -4582,7 +4874,7 @@ const getAnycastIpListOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getCachePolicyOperation = () =>
@@ -4591,42 +4883,38 @@ const getCachePolicyOperation = () =>
     method: "GET",
     path: "/2020-05-31/cache-policy/:Id",
     requestFields: {
-      params: Schemas.GetCachePolicyRequest.mapFields(FxStruct.pick(["Id"])),
+      params: GetCachePolicyRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetCachePolicyRequest,
-    output: Schemas.GetCachePolicyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetCachePolicyRequest,
+    output: GetCachePolicyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "CachePolicy",
             "CachePolicy",
-            Schemas.GetCachePolicyResult.mapFields(
-              FxStruct.pick(["CachePolicy"]),
-            ),
+            GetCachePolicyResult.mapFields(pick(["CachePolicy"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetCachePolicyResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetCachePolicyResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["CachePolicy"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["CachePolicy"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -4634,7 +4922,7 @@ const getCachePolicyOperation = () =>
       ),
     ),
     errors: [cloudFrontErrorAccessDenied, cloudFrontErrorNoSuchCachePolicy],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getCachePolicyConfigOperation = () =>
@@ -4643,44 +4931,38 @@ const getCachePolicyConfigOperation = () =>
     method: "GET",
     path: "/2020-05-31/cache-policy/:Id/config",
     requestFields: {
-      params: Schemas.GetCachePolicyConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetCachePolicyConfigRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetCachePolicyConfigRequest,
-    output: Schemas.GetCachePolicyConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetCachePolicyConfigRequest,
+    output: GetCachePolicyConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "CachePolicyConfig",
             "CachePolicyConfig",
-            Schemas.GetCachePolicyConfigResult.mapFields(
-              FxStruct.pick(["CachePolicyConfig"]),
-            ),
+            GetCachePolicyConfigResult.mapFields(pick(["CachePolicyConfig"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetCachePolicyConfigResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetCachePolicyConfigResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["CachePolicyConfig"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["CachePolicyConfig"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -4688,7 +4970,7 @@ const getCachePolicyConfigOperation = () =>
       ),
     ),
     errors: [cloudFrontErrorAccessDenied, cloudFrontErrorNoSuchCachePolicy],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getCloudFrontOriginAccessIdentityOperation = () =>
@@ -4697,44 +4979,42 @@ const getCloudFrontOriginAccessIdentityOperation = () =>
     method: "GET",
     path: "/2020-05-31/origin-access-identity/cloudfront/:Id",
     requestFields: {
-      params: Schemas.GetCloudFrontOriginAccessIdentityRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetCloudFrontOriginAccessIdentityRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetCloudFrontOriginAccessIdentityRequest,
-    output: Schemas.GetCloudFrontOriginAccessIdentityResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetCloudFrontOriginAccessIdentityRequest,
+    output: GetCloudFrontOriginAccessIdentityResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "CloudFrontOriginAccessIdentity",
             "CloudFrontOriginAccessIdentity",
-            Schemas.GetCloudFrontOriginAccessIdentityResult.mapFields(
-              FxStruct.pick(["CloudFrontOriginAccessIdentity"]),
+            GetCloudFrontOriginAccessIdentityResult.mapFields(
+              pick(["CloudFrontOriginAccessIdentity"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetCloudFrontOriginAccessIdentityResult.fields.ETag,
+            etag: toCodecStringTree(
+              GetCloudFrontOriginAccessIdentityResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["CloudFrontOriginAccessIdentity"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["CloudFrontOriginAccessIdentity"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -4745,7 +5025,7 @@ const getCloudFrontOriginAccessIdentityOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchCloudFrontOriginAccessIdentity,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getCloudFrontOriginAccessIdentityConfigOperation = () =>
@@ -4754,8 +5034,8 @@ const getCloudFrontOriginAccessIdentityConfigOperation = () =>
     method: "GET",
     path: "/2020-05-31/origin-access-identity/cloudfront/:Id/config",
     requestFields: {
-      params: Schemas.GetCloudFrontOriginAccessIdentityConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      params: GetCloudFrontOriginAccessIdentityConfigRequest.mapFields(
+        pick(["Id"]),
       ),
     },
     restXml: {
@@ -4763,37 +5043,35 @@ const getCloudFrontOriginAccessIdentityConfigOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetCloudFrontOriginAccessIdentityConfigRequest,
-    output: Schemas.GetCloudFrontOriginAccessIdentityConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetCloudFrontOriginAccessIdentityConfigRequest,
+    output: GetCloudFrontOriginAccessIdentityConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "CloudFrontOriginAccessIdentityConfig",
             "CloudFrontOriginAccessIdentityConfig",
-            Schemas.GetCloudFrontOriginAccessIdentityConfigResult.mapFields(
-              FxStruct.pick(["CloudFrontOriginAccessIdentityConfig"]),
+            GetCloudFrontOriginAccessIdentityConfigResult.mapFields(
+              pick(["CloudFrontOriginAccessIdentityConfig"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetCloudFrontOriginAccessIdentityConfigResult.fields.ETag,
+            etag: toCodecStringTree(
+              GetCloudFrontOriginAccessIdentityConfigResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, [
-              "CloudFrontOriginAccessIdentityConfig",
-            ]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["CloudFrontOriginAccessIdentityConfig"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -4804,7 +5082,7 @@ const getCloudFrontOriginAccessIdentityConfigOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchCloudFrontOriginAccessIdentity,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getConnectionFunctionOperation = () =>
@@ -4813,59 +5091,51 @@ const getConnectionFunctionOperation = () =>
     method: "GET",
     path: "/2020-05-31/connection-function/:Identifier",
     requestFields: {
-      params: Schemas.GetConnectionFunctionRequest.mapFields(
-        FxStruct.pick(["Identifier"]),
-      ),
-      query: Schemas.GetConnectionFunctionRequest.mapFields(
-        FxStruct.pick(["Stage"]),
-      ),
+      params: GetConnectionFunctionRequest.mapFields(pick(["Identifier"])),
+      query: GetConnectionFunctionRequest.mapFields(pick(["Stage"])),
     },
     restXml: {
       query: {},
       successBody: "payload",
       status: 200,
     },
-    input: Schemas.GetConnectionFunctionRequest,
-    output: Schemas.GetConnectionFunctionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetConnectionFunctionRequest,
+    output: GetConnectionFunctionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: FxSchema.Uint8Array.pipe(
-            FxSchema.decodeTo(
-              Schemas.GetConnectionFunctionResult.mapFields(
-                FxStruct.pick(["ConnectionFunctionCode"]),
+          body: FxSchema_Uint8Array.pipe(
+            decodeTo(
+              GetConnectionFunctionResult.mapFields(
+                pick(["ConnectionFunctionCode"]),
               ),
               {
-                decode: FxSchemaGetter.transform((body) => ({
-                  ConnectionFunctionCode: body,
-                })),
-                encode: FxSchemaGetter.forbiddenEncoding,
+                decode: transform((body) => ({ ConnectionFunctionCode: body })),
+                encode: forbiddenEncoding,
               },
             ),
-            HttpApiSchema.asUint8Array({
+            asUint8Array({
               contentType: "application/octet-stream",
             }),
           ),
           headers: {
-            "content-type": FxSchema.toCodecStringTree(
-              Schemas.GetConnectionFunctionResult.fields.ContentType,
+            "content-type": toCodecStringTree(
+              GetConnectionFunctionResult.fields.ContentType,
             ),
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetConnectionFunctionResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetConnectionFunctionResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "content-type": "ContentType",
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ConnectionFunctionCode"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ConnectionFunctionCode"]),
+            headers: renameKeys(value, {
               ContentType: "content-type",
               ETag: "etag",
             }),
@@ -4878,7 +5148,7 @@ const getConnectionFunctionOperation = () =>
       cloudFrontErrorEntityNotFound,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getConnectionGroupOperation = () =>
@@ -4887,44 +5157,38 @@ const getConnectionGroupOperation = () =>
     method: "GET",
     path: "/2020-05-31/connection-group/:Identifier",
     requestFields: {
-      params: Schemas.GetConnectionGroupRequest.mapFields(
-        FxStruct.pick(["Identifier"]),
-      ),
+      params: GetConnectionGroupRequest.mapFields(pick(["Identifier"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetConnectionGroupRequest,
-    output: Schemas.GetConnectionGroupResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetConnectionGroupRequest,
+    output: GetConnectionGroupResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ConnectionGroup",
             "ConnectionGroup",
-            Schemas.GetConnectionGroupResult.mapFields(
-              FxStruct.pick(["ConnectionGroup"]),
-            ),
+            GetConnectionGroupResult.mapFields(pick(["ConnectionGroup"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetConnectionGroupResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetConnectionGroupResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ConnectionGroup"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ConnectionGroup"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -4932,7 +5196,7 @@ const getConnectionGroupOperation = () =>
       ),
     ),
     errors: [cloudFrontErrorAccessDenied, cloudFrontErrorEntityNotFound],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getConnectionGroupByRoutingEndpointOperation = () =>
@@ -4941,8 +5205,8 @@ const getConnectionGroupByRoutingEndpointOperation = () =>
     method: "GET",
     path: "/2020-05-31/connection-group",
     requestFields: {
-      query: Schemas.GetConnectionGroupByRoutingEndpointRequest.mapFields(
-        FxStruct.pick(["RoutingEndpoint"]),
+      query: GetConnectionGroupByRoutingEndpointRequest.mapFields(
+        pick(["RoutingEndpoint"]),
       ),
     },
     restXml: {
@@ -4950,35 +5214,35 @@ const getConnectionGroupByRoutingEndpointOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetConnectionGroupByRoutingEndpointRequest,
-    output: Schemas.GetConnectionGroupByRoutingEndpointResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetConnectionGroupByRoutingEndpointRequest,
+    output: GetConnectionGroupByRoutingEndpointResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ConnectionGroup",
             "ConnectionGroup",
-            Schemas.GetConnectionGroupByRoutingEndpointResult.mapFields(
-              FxStruct.pick(["ConnectionGroup"]),
+            GetConnectionGroupByRoutingEndpointResult.mapFields(
+              pick(["ConnectionGroup"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetConnectionGroupByRoutingEndpointResult.fields.ETag,
+            etag: toCodecStringTree(
+              GetConnectionGroupByRoutingEndpointResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ConnectionGroup"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ConnectionGroup"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -4986,7 +5250,7 @@ const getConnectionGroupByRoutingEndpointOperation = () =>
       ),
     ),
     errors: [cloudFrontErrorAccessDenied, cloudFrontErrorEntityNotFound],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getContinuousDeploymentPolicyOperation = () =>
@@ -4995,44 +5259,42 @@ const getContinuousDeploymentPolicyOperation = () =>
     method: "GET",
     path: "/2020-05-31/continuous-deployment-policy/:Id",
     requestFields: {
-      params: Schemas.GetContinuousDeploymentPolicyRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetContinuousDeploymentPolicyRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetContinuousDeploymentPolicyRequest,
-    output: Schemas.GetContinuousDeploymentPolicyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetContinuousDeploymentPolicyRequest,
+    output: GetContinuousDeploymentPolicyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ContinuousDeploymentPolicy",
             "ContinuousDeploymentPolicy",
-            Schemas.GetContinuousDeploymentPolicyResult.mapFields(
-              FxStruct.pick(["ContinuousDeploymentPolicy"]),
+            GetContinuousDeploymentPolicyResult.mapFields(
+              pick(["ContinuousDeploymentPolicy"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetContinuousDeploymentPolicyResult.fields.ETag,
+            etag: toCodecStringTree(
+              GetContinuousDeploymentPolicyResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ContinuousDeploymentPolicy"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ContinuousDeploymentPolicy"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -5043,7 +5305,7 @@ const getContinuousDeploymentPolicyOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchContinuousDeploymentPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getContinuousDeploymentPolicyConfigOperation = () =>
@@ -5052,8 +5314,8 @@ const getContinuousDeploymentPolicyConfigOperation = () =>
     method: "GET",
     path: "/2020-05-31/continuous-deployment-policy/:Id/config",
     requestFields: {
-      params: Schemas.GetContinuousDeploymentPolicyConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      params: GetContinuousDeploymentPolicyConfigRequest.mapFields(
+        pick(["Id"]),
       ),
     },
     restXml: {
@@ -5061,35 +5323,35 @@ const getContinuousDeploymentPolicyConfigOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetContinuousDeploymentPolicyConfigRequest,
-    output: Schemas.GetContinuousDeploymentPolicyConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetContinuousDeploymentPolicyConfigRequest,
+    output: GetContinuousDeploymentPolicyConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ContinuousDeploymentPolicyConfig",
             "ContinuousDeploymentPolicyConfig",
-            Schemas.GetContinuousDeploymentPolicyConfigResult.mapFields(
-              FxStruct.pick(["ContinuousDeploymentPolicyConfig"]),
+            GetContinuousDeploymentPolicyConfigResult.mapFields(
+              pick(["ContinuousDeploymentPolicyConfig"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetContinuousDeploymentPolicyConfigResult.fields.ETag,
+            etag: toCodecStringTree(
+              GetContinuousDeploymentPolicyConfigResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ContinuousDeploymentPolicyConfig"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ContinuousDeploymentPolicyConfig"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -5100,7 +5362,7 @@ const getContinuousDeploymentPolicyConfigOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchContinuousDeploymentPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getDistributionOperation = () =>
@@ -5109,42 +5371,38 @@ const getDistributionOperation = () =>
     method: "GET",
     path: "/2020-05-31/distribution/:Id",
     requestFields: {
-      params: Schemas.GetDistributionRequest.mapFields(FxStruct.pick(["Id"])),
+      params: GetDistributionRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetDistributionRequest,
-    output: Schemas.GetDistributionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetDistributionRequest,
+    output: GetDistributionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "Distribution",
             "Distribution",
-            Schemas.GetDistributionResult.mapFields(
-              FxStruct.pick(["Distribution"]),
-            ),
+            GetDistributionResult.mapFields(pick(["Distribution"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetDistributionResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetDistributionResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Distribution"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Distribution"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -5152,7 +5410,7 @@ const getDistributionOperation = () =>
       ),
     ),
     errors: [cloudFrontErrorAccessDenied, cloudFrontErrorNoSuchDistribution],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getDistributionConfigOperation = () =>
@@ -5161,44 +5419,38 @@ const getDistributionConfigOperation = () =>
     method: "GET",
     path: "/2020-05-31/distribution/:Id/config",
     requestFields: {
-      params: Schemas.GetDistributionConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetDistributionConfigRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetDistributionConfigRequest,
-    output: Schemas.GetDistributionConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetDistributionConfigRequest,
+    output: GetDistributionConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "DistributionConfig",
             "DistributionConfig",
-            Schemas.GetDistributionConfigResult.mapFields(
-              FxStruct.pick(["DistributionConfig"]),
-            ),
+            GetDistributionConfigResult.mapFields(pick(["DistributionConfig"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetDistributionConfigResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetDistributionConfigResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["DistributionConfig"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["DistributionConfig"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -5206,7 +5458,7 @@ const getDistributionConfigOperation = () =>
       ),
     ),
     errors: [cloudFrontErrorAccessDenied, cloudFrontErrorNoSuchDistribution],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getDistributionTenantOperation = () =>
@@ -5215,44 +5467,38 @@ const getDistributionTenantOperation = () =>
     method: "GET",
     path: "/2020-05-31/distribution-tenant/:Identifier",
     requestFields: {
-      params: Schemas.GetDistributionTenantRequest.mapFields(
-        FxStruct.pick(["Identifier"]),
-      ),
+      params: GetDistributionTenantRequest.mapFields(pick(["Identifier"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetDistributionTenantRequest,
-    output: Schemas.GetDistributionTenantResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetDistributionTenantRequest,
+    output: GetDistributionTenantResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "DistributionTenant",
             "DistributionTenant",
-            Schemas.GetDistributionTenantResult.mapFields(
-              FxStruct.pick(["DistributionTenant"]),
-            ),
+            GetDistributionTenantResult.mapFields(pick(["DistributionTenant"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetDistributionTenantResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetDistributionTenantResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["DistributionTenant"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["DistributionTenant"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -5260,7 +5506,7 @@ const getDistributionTenantOperation = () =>
       ),
     ),
     errors: [cloudFrontErrorAccessDenied, cloudFrontErrorEntityNotFound],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getDistributionTenantByDomainOperation = () =>
@@ -5269,10 +5515,10 @@ const getDistributionTenantByDomainOperation = () =>
     method: "GET",
     path: "/2020-05-31/distribution-tenant",
     requestFields: {
-      query: Schemas.GetDistributionTenantByDomainRequest.mapFields(
-        FxStruct.pick(["Domain"]),
+      query: GetDistributionTenantByDomainRequest.mapFields(
+        pick(["Domain"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           Domain: "domain",
         }),
       ),
@@ -5282,35 +5528,35 @@ const getDistributionTenantByDomainOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetDistributionTenantByDomainRequest,
-    output: Schemas.GetDistributionTenantByDomainResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetDistributionTenantByDomainRequest,
+    output: GetDistributionTenantByDomainResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "DistributionTenant",
             "DistributionTenant",
-            Schemas.GetDistributionTenantByDomainResult.mapFields(
-              FxStruct.pick(["DistributionTenant"]),
+            GetDistributionTenantByDomainResult.mapFields(
+              pick(["DistributionTenant"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetDistributionTenantByDomainResult.fields.ETag,
+            etag: toCodecStringTree(
+              GetDistributionTenantByDomainResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["DistributionTenant"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["DistributionTenant"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -5318,7 +5564,7 @@ const getDistributionTenantByDomainOperation = () =>
       ),
     ),
     errors: [cloudFrontErrorAccessDenied, cloudFrontErrorEntityNotFound],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getFieldLevelEncryptionOperation = () =>
@@ -5327,44 +5573,40 @@ const getFieldLevelEncryptionOperation = () =>
     method: "GET",
     path: "/2020-05-31/field-level-encryption/:Id",
     requestFields: {
-      params: Schemas.GetFieldLevelEncryptionRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetFieldLevelEncryptionRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetFieldLevelEncryptionRequest,
-    output: Schemas.GetFieldLevelEncryptionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetFieldLevelEncryptionRequest,
+    output: GetFieldLevelEncryptionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "FieldLevelEncryption",
             "FieldLevelEncryption",
-            Schemas.GetFieldLevelEncryptionResult.mapFields(
-              FxStruct.pick(["FieldLevelEncryption"]),
+            GetFieldLevelEncryptionResult.mapFields(
+              pick(["FieldLevelEncryption"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetFieldLevelEncryptionResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetFieldLevelEncryptionResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["FieldLevelEncryption"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["FieldLevelEncryption"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -5375,7 +5617,7 @@ const getFieldLevelEncryptionOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchFieldLevelEncryptionConfig,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getFieldLevelEncryptionConfigOperation = () =>
@@ -5384,44 +5626,42 @@ const getFieldLevelEncryptionConfigOperation = () =>
     method: "GET",
     path: "/2020-05-31/field-level-encryption/:Id/config",
     requestFields: {
-      params: Schemas.GetFieldLevelEncryptionConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetFieldLevelEncryptionConfigRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetFieldLevelEncryptionConfigRequest,
-    output: Schemas.GetFieldLevelEncryptionConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetFieldLevelEncryptionConfigRequest,
+    output: GetFieldLevelEncryptionConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "FieldLevelEncryptionConfig",
             "FieldLevelEncryptionConfig",
-            Schemas.GetFieldLevelEncryptionConfigResult.mapFields(
-              FxStruct.pick(["FieldLevelEncryptionConfig"]),
+            GetFieldLevelEncryptionConfigResult.mapFields(
+              pick(["FieldLevelEncryptionConfig"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetFieldLevelEncryptionConfigResult.fields.ETag,
+            etag: toCodecStringTree(
+              GetFieldLevelEncryptionConfigResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["FieldLevelEncryptionConfig"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["FieldLevelEncryptionConfig"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -5432,7 +5672,7 @@ const getFieldLevelEncryptionConfigOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchFieldLevelEncryptionConfig,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getFieldLevelEncryptionProfileOperation = () =>
@@ -5441,44 +5681,42 @@ const getFieldLevelEncryptionProfileOperation = () =>
     method: "GET",
     path: "/2020-05-31/field-level-encryption-profile/:Id",
     requestFields: {
-      params: Schemas.GetFieldLevelEncryptionProfileRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetFieldLevelEncryptionProfileRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetFieldLevelEncryptionProfileRequest,
-    output: Schemas.GetFieldLevelEncryptionProfileResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetFieldLevelEncryptionProfileRequest,
+    output: GetFieldLevelEncryptionProfileResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "FieldLevelEncryptionProfile",
             "FieldLevelEncryptionProfile",
-            Schemas.GetFieldLevelEncryptionProfileResult.mapFields(
-              FxStruct.pick(["FieldLevelEncryptionProfile"]),
+            GetFieldLevelEncryptionProfileResult.mapFields(
+              pick(["FieldLevelEncryptionProfile"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetFieldLevelEncryptionProfileResult.fields.ETag,
+            etag: toCodecStringTree(
+              GetFieldLevelEncryptionProfileResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["FieldLevelEncryptionProfile"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["FieldLevelEncryptionProfile"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -5489,7 +5727,7 @@ const getFieldLevelEncryptionProfileOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchFieldLevelEncryptionProfile,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getFieldLevelEncryptionProfileConfigOperation = () =>
@@ -5498,8 +5736,8 @@ const getFieldLevelEncryptionProfileConfigOperation = () =>
     method: "GET",
     path: "/2020-05-31/field-level-encryption-profile/:Id/config",
     requestFields: {
-      params: Schemas.GetFieldLevelEncryptionProfileConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      params: GetFieldLevelEncryptionProfileConfigRequest.mapFields(
+        pick(["Id"]),
       ),
     },
     restXml: {
@@ -5507,35 +5745,35 @@ const getFieldLevelEncryptionProfileConfigOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetFieldLevelEncryptionProfileConfigRequest,
-    output: Schemas.GetFieldLevelEncryptionProfileConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetFieldLevelEncryptionProfileConfigRequest,
+    output: GetFieldLevelEncryptionProfileConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "FieldLevelEncryptionProfileConfig",
             "FieldLevelEncryptionProfileConfig",
-            Schemas.GetFieldLevelEncryptionProfileConfigResult.mapFields(
-              FxStruct.pick(["FieldLevelEncryptionProfileConfig"]),
+            GetFieldLevelEncryptionProfileConfigResult.mapFields(
+              pick(["FieldLevelEncryptionProfileConfig"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetFieldLevelEncryptionProfileConfigResult.fields.ETag,
+            etag: toCodecStringTree(
+              GetFieldLevelEncryptionProfileConfigResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["FieldLevelEncryptionProfileConfig"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["FieldLevelEncryptionProfileConfig"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -5546,7 +5784,7 @@ const getFieldLevelEncryptionProfileConfigOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchFieldLevelEncryptionProfile,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getFunctionOperation = () =>
@@ -5555,55 +5793,46 @@ const getFunctionOperation = () =>
     method: "GET",
     path: "/2020-05-31/function/:Name",
     requestFields: {
-      params: Schemas.GetFunctionRequest.mapFields(FxStruct.pick(["Name"])),
-      query: Schemas.GetFunctionRequest.mapFields(FxStruct.pick(["Stage"])),
+      params: GetFunctionRequest.mapFields(pick(["Name"])),
+      query: GetFunctionRequest.mapFields(pick(["Stage"])),
     },
     restXml: {
       query: {},
       successBody: "payload",
       status: 200,
     },
-    input: Schemas.GetFunctionRequest,
-    output: Schemas.GetFunctionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetFunctionRequest,
+    output: GetFunctionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: FxSchema.Uint8Array.pipe(
-            FxSchema.decodeTo(
-              Schemas.GetFunctionResult.mapFields(
-                FxStruct.pick(["FunctionCode"]),
-              ),
-              {
-                decode: FxSchemaGetter.transform((body) => ({
-                  FunctionCode: body,
-                })),
-                encode: FxSchemaGetter.forbiddenEncoding,
-              },
-            ),
-            HttpApiSchema.asUint8Array({
+          body: FxSchema_Uint8Array.pipe(
+            decodeTo(GetFunctionResult.mapFields(pick(["FunctionCode"])), {
+              decode: transform((body) => ({ FunctionCode: body })),
+              encode: forbiddenEncoding,
+            }),
+            asUint8Array({
               contentType: "application/octet-stream",
             }),
           ),
           headers: {
-            "content-type": FxSchema.toCodecStringTree(
-              Schemas.GetFunctionResult.fields.ContentType,
+            "content-type": toCodecStringTree(
+              GetFunctionResult.fields.ContentType,
             ),
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetFunctionResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetFunctionResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "content-type": "ContentType",
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["FunctionCode"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["FunctionCode"]),
+            headers: renameKeys(value, {
               ContentType: "content-type",
               ETag: "etag",
             }),
@@ -5615,7 +5844,7 @@ const getFunctionOperation = () =>
       cloudFrontErrorNoSuchFunctionExists,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getInvalidationOperation = () =>
@@ -5624,20 +5853,18 @@ const getInvalidationOperation = () =>
     method: "GET",
     path: "/2020-05-31/distribution/:DistributionId/invalidation/:Id",
     requestFields: {
-      params: Schemas.GetInvalidationRequest.mapFields(
-        FxStruct.pick(["DistributionId", "Id"]),
-      ),
+      params: GetInvalidationRequest.mapFields(pick(["DistributionId", "Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetInvalidationRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetInvalidationRequest,
+    output: awsRestXmlPayload(
       "Invalidation",
       "Invalidation",
-      Schemas.GetInvalidationResult.mapFields(FxStruct.pick(["Invalidation"])),
+      GetInvalidationResult.mapFields(pick(["Invalidation"])),
       false,
     ),
     errors: [
@@ -5645,7 +5872,7 @@ const getInvalidationOperation = () =>
       cloudFrontErrorNoSuchDistribution,
       cloudFrontErrorNoSuchInvalidation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getInvalidationForDistributionTenantOperation = () =>
@@ -5654,8 +5881,8 @@ const getInvalidationForDistributionTenantOperation = () =>
     method: "GET",
     path: "/2020-05-31/distribution-tenant/:DistributionTenantId/invalidation/:Id",
     requestFields: {
-      params: Schemas.GetInvalidationForDistributionTenantRequest.mapFields(
-        FxStruct.pick(["DistributionTenantId", "Id"]),
+      params: GetInvalidationForDistributionTenantRequest.mapFields(
+        pick(["DistributionTenantId", "Id"]),
       ),
     },
     restXml: {
@@ -5663,12 +5890,12 @@ const getInvalidationForDistributionTenantOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetInvalidationForDistributionTenantRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetInvalidationForDistributionTenantRequest,
+    output: awsRestXmlPayload(
       "Invalidation",
       "Invalidation",
-      Schemas.GetInvalidationForDistributionTenantResult.mapFields(
-        FxStruct.pick(["Invalidation"]),
+      GetInvalidationForDistributionTenantResult.mapFields(
+        pick(["Invalidation"]),
       ),
       false,
     ),
@@ -5677,7 +5904,7 @@ const getInvalidationForDistributionTenantOperation = () =>
       cloudFrontErrorEntityNotFound,
       cloudFrontErrorNoSuchInvalidation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getKeyGroupOperation = () =>
@@ -5686,40 +5913,36 @@ const getKeyGroupOperation = () =>
     method: "GET",
     path: "/2020-05-31/key-group/:Id",
     requestFields: {
-      params: Schemas.GetKeyGroupRequest.mapFields(FxStruct.pick(["Id"])),
+      params: GetKeyGroupRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetKeyGroupRequest,
-    output: Schemas.GetKeyGroupResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetKeyGroupRequest,
+    output: GetKeyGroupResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "KeyGroup",
             "KeyGroup",
-            Schemas.GetKeyGroupResult.mapFields(FxStruct.pick(["KeyGroup"])),
+            GetKeyGroupResult.mapFields(pick(["KeyGroup"])),
             false,
           ),
-          headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetKeyGroupResult.fields.ETag,
-            ),
-          },
+          headers: { etag: toCodecStringTree(GetKeyGroupResult.fields.ETag) },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["KeyGroup"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["KeyGroup"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -5727,7 +5950,7 @@ const getKeyGroupOperation = () =>
       ),
     ),
     errors: [cloudFrontErrorNoSuchResource],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getKeyGroupConfigOperation = () =>
@@ -5736,42 +5959,38 @@ const getKeyGroupConfigOperation = () =>
     method: "GET",
     path: "/2020-05-31/key-group/:Id/config",
     requestFields: {
-      params: Schemas.GetKeyGroupConfigRequest.mapFields(FxStruct.pick(["Id"])),
+      params: GetKeyGroupConfigRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetKeyGroupConfigRequest,
-    output: Schemas.GetKeyGroupConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetKeyGroupConfigRequest,
+    output: GetKeyGroupConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "KeyGroupConfig",
             "KeyGroupConfig",
-            Schemas.GetKeyGroupConfigResult.mapFields(
-              FxStruct.pick(["KeyGroupConfig"]),
-            ),
+            GetKeyGroupConfigResult.mapFields(pick(["KeyGroupConfig"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetKeyGroupConfigResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetKeyGroupConfigResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["KeyGroupConfig"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["KeyGroupConfig"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -5779,7 +5998,7 @@ const getKeyGroupConfigOperation = () =>
       ),
     ),
     errors: [cloudFrontErrorNoSuchResource],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getManagedCertificateDetailsOperation = () =>
@@ -5788,8 +6007,8 @@ const getManagedCertificateDetailsOperation = () =>
     method: "GET",
     path: "/2020-05-31/managed-certificate/:Identifier",
     requestFields: {
-      params: Schemas.GetManagedCertificateDetailsRequest.mapFields(
-        FxStruct.pick(["Identifier"]),
+      params: GetManagedCertificateDetailsRequest.mapFields(
+        pick(["Identifier"]),
       ),
     },
     restXml: {
@@ -5797,17 +6016,17 @@ const getManagedCertificateDetailsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetManagedCertificateDetailsRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetManagedCertificateDetailsRequest,
+    output: awsRestXmlPayload(
       "ManagedCertificateDetails",
       "ManagedCertificateDetails",
-      Schemas.GetManagedCertificateDetailsResult.mapFields(
-        FxStruct.pick(["ManagedCertificateDetails"]),
+      GetManagedCertificateDetailsResult.mapFields(
+        pick(["ManagedCertificateDetails"]),
       ),
       false,
     ),
     errors: [cloudFrontErrorAccessDenied, cloudFrontErrorEntityNotFound],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getMonitoringSubscriptionOperation = () =>
@@ -5816,8 +6035,8 @@ const getMonitoringSubscriptionOperation = () =>
     method: "GET",
     path: "/2020-05-31/distributions/:DistributionId/monitoring-subscription",
     requestFields: {
-      params: Schemas.GetMonitoringSubscriptionRequest.mapFields(
-        FxStruct.pick(["DistributionId"]),
+      params: GetMonitoringSubscriptionRequest.mapFields(
+        pick(["DistributionId"]),
       ),
     },
     restXml: {
@@ -5825,12 +6044,12 @@ const getMonitoringSubscriptionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetMonitoringSubscriptionRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetMonitoringSubscriptionRequest,
+    output: awsRestXmlPayload(
       "MonitoringSubscription",
       "MonitoringSubscription",
-      Schemas.GetMonitoringSubscriptionResult.mapFields(
-        FxStruct.pick(["MonitoringSubscription"]),
+      GetMonitoringSubscriptionResult.mapFields(
+        pick(["MonitoringSubscription"]),
       ),
       false,
     ),
@@ -5840,7 +6059,7 @@ const getMonitoringSubscriptionOperation = () =>
       cloudFrontErrorNoSuchMonitoringSubscription,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getOriginAccessControlOperation = () =>
@@ -5849,44 +6068,40 @@ const getOriginAccessControlOperation = () =>
     method: "GET",
     path: "/2020-05-31/origin-access-control/:Id",
     requestFields: {
-      params: Schemas.GetOriginAccessControlRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetOriginAccessControlRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetOriginAccessControlRequest,
-    output: Schemas.GetOriginAccessControlResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetOriginAccessControlRequest,
+    output: GetOriginAccessControlResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "OriginAccessControl",
             "OriginAccessControl",
-            Schemas.GetOriginAccessControlResult.mapFields(
-              FxStruct.pick(["OriginAccessControl"]),
+            GetOriginAccessControlResult.mapFields(
+              pick(["OriginAccessControl"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetOriginAccessControlResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetOriginAccessControlResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["OriginAccessControl"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["OriginAccessControl"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -5897,7 +6112,7 @@ const getOriginAccessControlOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchOriginAccessControl,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getOriginAccessControlConfigOperation = () =>
@@ -5906,44 +6121,42 @@ const getOriginAccessControlConfigOperation = () =>
     method: "GET",
     path: "/2020-05-31/origin-access-control/:Id/config",
     requestFields: {
-      params: Schemas.GetOriginAccessControlConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetOriginAccessControlConfigRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetOriginAccessControlConfigRequest,
-    output: Schemas.GetOriginAccessControlConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetOriginAccessControlConfigRequest,
+    output: GetOriginAccessControlConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "OriginAccessControlConfig",
             "OriginAccessControlConfig",
-            Schemas.GetOriginAccessControlConfigResult.mapFields(
-              FxStruct.pick(["OriginAccessControlConfig"]),
+            GetOriginAccessControlConfigResult.mapFields(
+              pick(["OriginAccessControlConfig"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetOriginAccessControlConfigResult.fields.ETag,
+            etag: toCodecStringTree(
+              GetOriginAccessControlConfigResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["OriginAccessControlConfig"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["OriginAccessControlConfig"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -5954,7 +6167,7 @@ const getOriginAccessControlConfigOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchOriginAccessControl,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getOriginRequestPolicyOperation = () =>
@@ -5963,44 +6176,40 @@ const getOriginRequestPolicyOperation = () =>
     method: "GET",
     path: "/2020-05-31/origin-request-policy/:Id",
     requestFields: {
-      params: Schemas.GetOriginRequestPolicyRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetOriginRequestPolicyRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetOriginRequestPolicyRequest,
-    output: Schemas.GetOriginRequestPolicyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetOriginRequestPolicyRequest,
+    output: GetOriginRequestPolicyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "OriginRequestPolicy",
             "OriginRequestPolicy",
-            Schemas.GetOriginRequestPolicyResult.mapFields(
-              FxStruct.pick(["OriginRequestPolicy"]),
+            GetOriginRequestPolicyResult.mapFields(
+              pick(["OriginRequestPolicy"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetOriginRequestPolicyResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetOriginRequestPolicyResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["OriginRequestPolicy"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["OriginRequestPolicy"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -6011,7 +6220,7 @@ const getOriginRequestPolicyOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchOriginRequestPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getOriginRequestPolicyConfigOperation = () =>
@@ -6020,44 +6229,42 @@ const getOriginRequestPolicyConfigOperation = () =>
     method: "GET",
     path: "/2020-05-31/origin-request-policy/:Id/config",
     requestFields: {
-      params: Schemas.GetOriginRequestPolicyConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetOriginRequestPolicyConfigRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetOriginRequestPolicyConfigRequest,
-    output: Schemas.GetOriginRequestPolicyConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetOriginRequestPolicyConfigRequest,
+    output: GetOriginRequestPolicyConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "OriginRequestPolicyConfig",
             "OriginRequestPolicyConfig",
-            Schemas.GetOriginRequestPolicyConfigResult.mapFields(
-              FxStruct.pick(["OriginRequestPolicyConfig"]),
+            GetOriginRequestPolicyConfigResult.mapFields(
+              pick(["OriginRequestPolicyConfig"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetOriginRequestPolicyConfigResult.fields.ETag,
+            etag: toCodecStringTree(
+              GetOriginRequestPolicyConfigResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["OriginRequestPolicyConfig"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["OriginRequestPolicyConfig"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -6068,7 +6275,7 @@ const getOriginRequestPolicyConfigOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchOriginRequestPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getPublicKeyOperation = () =>
@@ -6077,40 +6284,36 @@ const getPublicKeyOperation = () =>
     method: "GET",
     path: "/2020-05-31/public-key/:Id",
     requestFields: {
-      params: Schemas.GetPublicKeyRequest.mapFields(FxStruct.pick(["Id"])),
+      params: GetPublicKeyRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetPublicKeyRequest,
-    output: Schemas.GetPublicKeyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetPublicKeyRequest,
+    output: GetPublicKeyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "PublicKey",
             "PublicKey",
-            Schemas.GetPublicKeyResult.mapFields(FxStruct.pick(["PublicKey"])),
+            GetPublicKeyResult.mapFields(pick(["PublicKey"])),
             false,
           ),
-          headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetPublicKeyResult.fields.ETag,
-            ),
-          },
+          headers: { etag: toCodecStringTree(GetPublicKeyResult.fields.ETag) },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["PublicKey"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["PublicKey"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -6118,7 +6321,7 @@ const getPublicKeyOperation = () =>
       ),
     ),
     errors: [cloudFrontErrorAccessDenied, cloudFrontErrorNoSuchPublicKey],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getPublicKeyConfigOperation = () =>
@@ -6127,44 +6330,38 @@ const getPublicKeyConfigOperation = () =>
     method: "GET",
     path: "/2020-05-31/public-key/:Id/config",
     requestFields: {
-      params: Schemas.GetPublicKeyConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetPublicKeyConfigRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetPublicKeyConfigRequest,
-    output: Schemas.GetPublicKeyConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetPublicKeyConfigRequest,
+    output: GetPublicKeyConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "PublicKeyConfig",
             "PublicKeyConfig",
-            Schemas.GetPublicKeyConfigResult.mapFields(
-              FxStruct.pick(["PublicKeyConfig"]),
-            ),
+            GetPublicKeyConfigResult.mapFields(pick(["PublicKeyConfig"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetPublicKeyConfigResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetPublicKeyConfigResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["PublicKeyConfig"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["PublicKeyConfig"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -6172,7 +6369,7 @@ const getPublicKeyConfigOperation = () =>
       ),
     ),
     errors: [cloudFrontErrorAccessDenied, cloudFrontErrorNoSuchPublicKey],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getRealtimeLogConfigOperation = () =>
@@ -6181,11 +6378,9 @@ const getRealtimeLogConfigOperation = () =>
     method: "POST",
     path: "/2020-05-31/get-realtime-log-config",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.GetRealtimeLogConfigRequest.mapFields(
-          FxStruct.pick(["ARN", "Name"]),
-        ),
-        Schemas.GetRealtimeLogConfigRequest.xmlFields(["ARN", "Name"]),
+      payload: awsRestXmlRequest(
+        GetRealtimeLogConfigRequest.mapFields(pick(["ARN", "Name"])),
+        GetRealtimeLogConfigRequest.xmlFields(["ARN", "Name"]),
         {
           name: "GetRealtimeLogConfigRequest",
           namespace: {
@@ -6200,17 +6395,17 @@ const getRealtimeLogConfigOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetRealtimeLogConfigRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetRealtimeLogConfigRequest,
+    output: awsRestXmlDocument(
       "GetRealtimeLogConfigResult",
-      Schemas.GetRealtimeLogConfigResult,
+      GetRealtimeLogConfigResult,
     ),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorNoSuchRealtimeLogConfig,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getResourcePolicyOperation = () =>
@@ -6219,11 +6414,9 @@ const getResourcePolicyOperation = () =>
     method: "POST",
     path: "/2020-05-31/get-resource-policy",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.GetResourcePolicyRequest.mapFields(
-          FxStruct.pick(["ResourceArn"]),
-        ),
-        Schemas.GetResourcePolicyRequest.xmlFields(["ResourceArn"]),
+      payload: awsRestXmlRequest(
+        GetResourcePolicyRequest.mapFields(pick(["ResourceArn"])),
+        GetResourcePolicyRequest.xmlFields(["ResourceArn"]),
         {
           name: "GetResourcePolicyRequest",
           namespace: {
@@ -6238,10 +6431,10 @@ const getResourcePolicyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetResourcePolicyRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetResourcePolicyRequest,
+    output: awsRestXmlDocument(
       "GetResourcePolicyResult",
-      Schemas.GetResourcePolicyResult,
+      GetResourcePolicyResult,
     ),
     errors: [
       cloudFrontErrorAccessDenied,
@@ -6249,7 +6442,7 @@ const getResourcePolicyOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getResponseHeadersPolicyOperation = () =>
@@ -6258,44 +6451,40 @@ const getResponseHeadersPolicyOperation = () =>
     method: "GET",
     path: "/2020-05-31/response-headers-policy/:Id",
     requestFields: {
-      params: Schemas.GetResponseHeadersPolicyRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetResponseHeadersPolicyRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetResponseHeadersPolicyRequest,
-    output: Schemas.GetResponseHeadersPolicyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetResponseHeadersPolicyRequest,
+    output: GetResponseHeadersPolicyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ResponseHeadersPolicy",
             "ResponseHeadersPolicy",
-            Schemas.GetResponseHeadersPolicyResult.mapFields(
-              FxStruct.pick(["ResponseHeadersPolicy"]),
+            GetResponseHeadersPolicyResult.mapFields(
+              pick(["ResponseHeadersPolicy"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetResponseHeadersPolicyResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetResponseHeadersPolicyResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ResponseHeadersPolicy"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ResponseHeadersPolicy"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -6306,7 +6495,7 @@ const getResponseHeadersPolicyOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchResponseHeadersPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getResponseHeadersPolicyConfigOperation = () =>
@@ -6315,44 +6504,42 @@ const getResponseHeadersPolicyConfigOperation = () =>
     method: "GET",
     path: "/2020-05-31/response-headers-policy/:Id/config",
     requestFields: {
-      params: Schemas.GetResponseHeadersPolicyConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetResponseHeadersPolicyConfigRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetResponseHeadersPolicyConfigRequest,
-    output: Schemas.GetResponseHeadersPolicyConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetResponseHeadersPolicyConfigRequest,
+    output: GetResponseHeadersPolicyConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ResponseHeadersPolicyConfig",
             "ResponseHeadersPolicyConfig",
-            Schemas.GetResponseHeadersPolicyConfigResult.mapFields(
-              FxStruct.pick(["ResponseHeadersPolicyConfig"]),
+            GetResponseHeadersPolicyConfigResult.mapFields(
+              pick(["ResponseHeadersPolicyConfig"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetResponseHeadersPolicyConfigResult.fields.ETag,
+            etag: toCodecStringTree(
+              GetResponseHeadersPolicyConfigResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ResponseHeadersPolicyConfig"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ResponseHeadersPolicyConfig"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -6363,7 +6550,7 @@ const getResponseHeadersPolicyConfigOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchResponseHeadersPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getStreamingDistributionOperation = () =>
@@ -6372,44 +6559,40 @@ const getStreamingDistributionOperation = () =>
     method: "GET",
     path: "/2020-05-31/streaming-distribution/:Id",
     requestFields: {
-      params: Schemas.GetStreamingDistributionRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetStreamingDistributionRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetStreamingDistributionRequest,
-    output: Schemas.GetStreamingDistributionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetStreamingDistributionRequest,
+    output: GetStreamingDistributionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "StreamingDistribution",
             "StreamingDistribution",
-            Schemas.GetStreamingDistributionResult.mapFields(
-              FxStruct.pick(["StreamingDistribution"]),
+            GetStreamingDistributionResult.mapFields(
+              pick(["StreamingDistribution"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetStreamingDistributionResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(GetStreamingDistributionResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["StreamingDistribution"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["StreamingDistribution"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -6420,7 +6603,7 @@ const getStreamingDistributionOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchStreamingDistribution,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getStreamingDistributionConfigOperation = () =>
@@ -6429,44 +6612,42 @@ const getStreamingDistributionConfigOperation = () =>
     method: "GET",
     path: "/2020-05-31/streaming-distribution/:Id/config",
     requestFields: {
-      params: Schemas.GetStreamingDistributionConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetStreamingDistributionConfigRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetStreamingDistributionConfigRequest,
-    output: Schemas.GetStreamingDistributionConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetStreamingDistributionConfigRequest,
+    output: GetStreamingDistributionConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "StreamingDistributionConfig",
             "StreamingDistributionConfig",
-            Schemas.GetStreamingDistributionConfigResult.mapFields(
-              FxStruct.pick(["StreamingDistributionConfig"]),
+            GetStreamingDistributionConfigResult.mapFields(
+              pick(["StreamingDistributionConfig"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetStreamingDistributionConfigResult.fields.ETag,
+            etag: toCodecStringTree(
+              GetStreamingDistributionConfigResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["StreamingDistributionConfig"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["StreamingDistributionConfig"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -6477,7 +6658,7 @@ const getStreamingDistributionConfigOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorNoSuchStreamingDistribution,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getTrustStoreOperation = () =>
@@ -6486,44 +6667,36 @@ const getTrustStoreOperation = () =>
     method: "GET",
     path: "/2020-05-31/trust-store/:Identifier",
     requestFields: {
-      params: Schemas.GetTrustStoreRequest.mapFields(
-        FxStruct.pick(["Identifier"]),
-      ),
+      params: GetTrustStoreRequest.mapFields(pick(["Identifier"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetTrustStoreRequest,
-    output: Schemas.GetTrustStoreResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetTrustStoreRequest,
+    output: GetTrustStoreResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "TrustStore",
             "TrustStore",
-            Schemas.GetTrustStoreResult.mapFields(
-              FxStruct.pick(["TrustStore"]),
-            ),
+            GetTrustStoreResult.mapFields(pick(["TrustStore"])),
             false,
           ),
-          headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetTrustStoreResult.fields.ETag,
-            ),
-          },
+          headers: { etag: toCodecStringTree(GetTrustStoreResult.fields.ETag) },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["TrustStore"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["TrustStore"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -6535,7 +6708,7 @@ const getTrustStoreOperation = () =>
       cloudFrontErrorEntityNotFound,
       cloudFrontErrorInvalidArgument,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getVpcOriginOperation = () =>
@@ -6544,40 +6717,36 @@ const getVpcOriginOperation = () =>
     method: "GET",
     path: "/2020-05-31/vpc-origin/:Id",
     requestFields: {
-      params: Schemas.GetVpcOriginRequest.mapFields(FxStruct.pick(["Id"])),
+      params: GetVpcOriginRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetVpcOriginRequest,
-    output: Schemas.GetVpcOriginResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetVpcOriginRequest,
+    output: GetVpcOriginResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "VpcOrigin",
             "VpcOrigin",
-            Schemas.GetVpcOriginResult.mapFields(FxStruct.pick(["VpcOrigin"])),
+            GetVpcOriginResult.mapFields(pick(["VpcOrigin"])),
             false,
           ),
-          headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.GetVpcOriginResult.fields.ETag,
-            ),
-          },
+          headers: { etag: toCodecStringTree(GetVpcOriginResult.fields.ETag) },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["VpcOrigin"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["VpcOrigin"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -6590,7 +6759,7 @@ const getVpcOriginOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listAnycastIpListsOperation = () =>
@@ -6599,22 +6768,18 @@ const listAnycastIpListsOperation = () =>
     method: "GET",
     path: "/2020-05-31/anycast-ip-list",
     requestFields: {
-      query: Schemas.ListAnycastIpListsRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
-      ),
+      query: ListAnycastIpListsRequest.mapFields(pick(["Marker", "MaxItems"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListAnycastIpListsRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListAnycastIpListsRequest,
+    output: awsRestXmlPayload(
       "AnycastIpListCollection",
       "AnycastIpLists",
-      Schemas.ListAnycastIpListsResult.mapFields(
-        FxStruct.pick(["AnycastIpLists"]),
-      ),
+      ListAnycastIpListsResult.mapFields(pick(["AnycastIpLists"])),
       false,
     ),
     errors: [
@@ -6623,7 +6788,7 @@ const listAnycastIpListsOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listCachePoliciesOperation = () =>
@@ -6632,8 +6797,8 @@ const listCachePoliciesOperation = () =>
     method: "GET",
     path: "/2020-05-31/cache-policy",
     requestFields: {
-      query: Schemas.ListCachePoliciesRequest.mapFields(
-        FxStruct.pick(["Type", "Marker", "MaxItems"]),
+      query: ListCachePoliciesRequest.mapFields(
+        pick(["Type", "Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -6641,13 +6806,11 @@ const listCachePoliciesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListCachePoliciesRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListCachePoliciesRequest,
+    output: awsRestXmlPayload(
       "CachePolicyList",
       "CachePolicyList",
-      Schemas.ListCachePoliciesResult.mapFields(
-        FxStruct.pick(["CachePolicyList"]),
-      ),
+      ListCachePoliciesResult.mapFields(pick(["CachePolicyList"])),
       false,
     ),
     errors: [
@@ -6655,7 +6818,7 @@ const listCachePoliciesOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorNoSuchCachePolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listCloudFrontOriginAccessIdentitiesOperation = () =>
@@ -6668,8 +6831,8 @@ const listCloudFrontOriginAccessIdentitiesOperation = () =>
       outputToken: "CloudFrontOriginAccessIdentityList.NextMarker",
     },
     requestFields: {
-      query: Schemas.ListCloudFrontOriginAccessIdentitiesRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListCloudFrontOriginAccessIdentitiesRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -6677,17 +6840,17 @@ const listCloudFrontOriginAccessIdentitiesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListCloudFrontOriginAccessIdentitiesRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListCloudFrontOriginAccessIdentitiesRequest,
+    output: awsRestXmlPayload(
       "CloudFrontOriginAccessIdentityList",
       "CloudFrontOriginAccessIdentityList",
-      Schemas.ListCloudFrontOriginAccessIdentitiesResult.mapFields(
-        FxStruct.pick(["CloudFrontOriginAccessIdentityList"]),
+      ListCloudFrontOriginAccessIdentitiesResult.mapFields(
+        pick(["CloudFrontOriginAccessIdentityList"]),
       ),
       false,
     ),
     errors: [cloudFrontErrorInvalidArgument],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listConflictingAliasesOperation = () =>
@@ -6696,8 +6859,8 @@ const listConflictingAliasesOperation = () =>
     method: "GET",
     path: "/2020-05-31/conflicting-alias",
     requestFields: {
-      query: Schemas.ListConflictingAliasesRequest.mapFields(
-        FxStruct.pick(["Alias", "DistributionId", "Marker", "MaxItems"]),
+      query: ListConflictingAliasesRequest.mapFields(
+        pick(["Alias", "DistributionId", "Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -6705,17 +6868,15 @@ const listConflictingAliasesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListConflictingAliasesRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListConflictingAliasesRequest,
+    output: awsRestXmlPayload(
       "ConflictingAliasesList",
       "ConflictingAliasesList",
-      Schemas.ListConflictingAliasesResult.mapFields(
-        FxStruct.pick(["ConflictingAliasesList"]),
-      ),
+      ListConflictingAliasesResult.mapFields(pick(["ConflictingAliasesList"])),
       false,
     ),
     errors: [cloudFrontErrorInvalidArgument, cloudFrontErrorNoSuchDistribution],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listConnectionFunctionsOperation = () =>
@@ -6728,11 +6889,11 @@ const listConnectionFunctionsOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.ListConnectionFunctionsRequest.mapFields(
-          FxStruct.pick(["Stage", "Marker", "MaxItems"]),
+      payload: awsRestXmlRequest(
+        ListConnectionFunctionsRequest.mapFields(
+          pick(["Stage", "Marker", "MaxItems"]),
         ),
-        Schemas.ListConnectionFunctionsRequest.xmlFields([
+        ListConnectionFunctionsRequest.xmlFields([
           "Stage",
           "Marker",
           "MaxItems",
@@ -6751,17 +6912,17 @@ const listConnectionFunctionsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListConnectionFunctionsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListConnectionFunctionsRequest,
+    output: awsRestXmlDocument(
       "ListConnectionFunctionsResult",
-      Schemas.ListConnectionFunctionsResult,
+      ListConnectionFunctionsResult,
     ),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listConnectionGroupsOperation = () =>
@@ -6774,11 +6935,11 @@ const listConnectionGroupsOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.ListConnectionGroupsRequest.mapFields(
-          FxStruct.pick(["AssociationFilter", "Marker", "MaxItems"]),
+      payload: awsRestXmlRequest(
+        ListConnectionGroupsRequest.mapFields(
+          pick(["AssociationFilter", "Marker", "MaxItems"]),
         ),
-        Schemas.ListConnectionGroupsRequest.xmlFields([
+        ListConnectionGroupsRequest.xmlFields([
           "AssociationFilter",
           "Marker",
           "MaxItems",
@@ -6797,17 +6958,17 @@ const listConnectionGroupsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListConnectionGroupsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListConnectionGroupsRequest,
+    output: awsRestXmlDocument(
       "ListConnectionGroupsResult",
-      Schemas.ListConnectionGroupsResult,
+      ListConnectionGroupsResult,
     ),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorEntityNotFound,
       cloudFrontErrorInvalidArgument,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listContinuousDeploymentPoliciesOperation = () =>
@@ -6816,8 +6977,8 @@ const listContinuousDeploymentPoliciesOperation = () =>
     method: "GET",
     path: "/2020-05-31/continuous-deployment-policy",
     requestFields: {
-      query: Schemas.ListContinuousDeploymentPoliciesRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListContinuousDeploymentPoliciesRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -6825,12 +6986,12 @@ const listContinuousDeploymentPoliciesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListContinuousDeploymentPoliciesRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListContinuousDeploymentPoliciesRequest,
+    output: awsRestXmlPayload(
       "ContinuousDeploymentPolicyList",
       "ContinuousDeploymentPolicyList",
-      Schemas.ListContinuousDeploymentPoliciesResult.mapFields(
-        FxStruct.pick(["ContinuousDeploymentPolicyList"]),
+      ListContinuousDeploymentPoliciesResult.mapFields(
+        pick(["ContinuousDeploymentPolicyList"]),
       ),
       false,
     ),
@@ -6839,7 +7000,7 @@ const listContinuousDeploymentPoliciesOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorNoSuchContinuousDeploymentPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionTenantsOperation = () =>
@@ -6852,11 +7013,11 @@ const listDistributionTenantsOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.ListDistributionTenantsRequest.mapFields(
-          FxStruct.pick(["AssociationFilter", "Marker", "MaxItems"]),
+      payload: awsRestXmlRequest(
+        ListDistributionTenantsRequest.mapFields(
+          pick(["AssociationFilter", "Marker", "MaxItems"]),
         ),
-        Schemas.ListDistributionTenantsRequest.xmlFields([
+        ListDistributionTenantsRequest.xmlFields([
           "AssociationFilter",
           "Marker",
           "MaxItems",
@@ -6875,17 +7036,17 @@ const listDistributionTenantsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionTenantsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListDistributionTenantsRequest,
+    output: awsRestXmlDocument(
       "ListDistributionTenantsResult",
-      Schemas.ListDistributionTenantsResult,
+      ListDistributionTenantsResult,
     ),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorEntityNotFound,
       cloudFrontErrorInvalidArgument,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionTenantsByCustomizationOperation = () =>
@@ -6898,11 +7059,11 @@ const listDistributionTenantsByCustomizationOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.ListDistributionTenantsByCustomizationRequest.mapFields(
-          FxStruct.pick(["Marker", "MaxItems", "WebACLArn", "CertificateArn"]),
+      payload: awsRestXmlRequest(
+        ListDistributionTenantsByCustomizationRequest.mapFields(
+          pick(["Marker", "MaxItems", "WebACLArn", "CertificateArn"]),
         ),
-        Schemas.ListDistributionTenantsByCustomizationRequest.xmlFields([
+        ListDistributionTenantsByCustomizationRequest.xmlFields([
           "Marker",
           "MaxItems",
           "WebACLArn",
@@ -6922,17 +7083,17 @@ const listDistributionTenantsByCustomizationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionTenantsByCustomizationRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListDistributionTenantsByCustomizationRequest,
+    output: awsRestXmlDocument(
       "ListDistributionTenantsByCustomizationResult",
-      Schemas.ListDistributionTenantsByCustomizationResult,
+      ListDistributionTenantsByCustomizationResult,
     ),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorEntityNotFound,
       cloudFrontErrorInvalidArgument,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionsOperation = () =>
@@ -6945,26 +7106,22 @@ const listDistributionsOperation = () =>
       outputToken: "DistributionList.NextMarker",
     },
     requestFields: {
-      query: Schemas.ListDistributionsRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
-      ),
+      query: ListDistributionsRequest.mapFields(pick(["Marker", "MaxItems"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionsRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListDistributionsRequest,
+    output: awsRestXmlPayload(
       "DistributionList",
       "DistributionList",
-      Schemas.ListDistributionsResult.mapFields(
-        FxStruct.pick(["DistributionList"]),
-      ),
+      ListDistributionsResult.mapFields(pick(["DistributionList"])),
       false,
     ),
     errors: [cloudFrontErrorInvalidArgument],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionsByAnycastIpListIdOperation = () =>
@@ -6973,11 +7130,11 @@ const listDistributionsByAnycastIpListIdOperation = () =>
     method: "GET",
     path: "/2020-05-31/distributionsByAnycastIpListId/:AnycastIpListId",
     requestFields: {
-      params: Schemas.ListDistributionsByAnycastIpListIdRequest.mapFields(
-        FxStruct.pick(["AnycastIpListId"]),
+      params: ListDistributionsByAnycastIpListIdRequest.mapFields(
+        pick(["AnycastIpListId"]),
       ),
-      query: Schemas.ListDistributionsByAnycastIpListIdRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListDistributionsByAnycastIpListIdRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -6985,12 +7142,12 @@ const listDistributionsByAnycastIpListIdOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionsByAnycastIpListIdRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListDistributionsByAnycastIpListIdRequest,
+    output: awsRestXmlPayload(
       "DistributionList",
       "DistributionList",
-      Schemas.ListDistributionsByAnycastIpListIdResult.mapFields(
-        FxStruct.pick(["DistributionList"]),
+      ListDistributionsByAnycastIpListIdResult.mapFields(
+        pick(["DistributionList"]),
       ),
       false,
     ),
@@ -7000,7 +7157,7 @@ const listDistributionsByAnycastIpListIdOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionsByCachePolicyIdOperation = () =>
@@ -7009,11 +7166,11 @@ const listDistributionsByCachePolicyIdOperation = () =>
     method: "GET",
     path: "/2020-05-31/distributionsByCachePolicyId/:CachePolicyId",
     requestFields: {
-      params: Schemas.ListDistributionsByCachePolicyIdRequest.mapFields(
-        FxStruct.pick(["CachePolicyId"]),
+      params: ListDistributionsByCachePolicyIdRequest.mapFields(
+        pick(["CachePolicyId"]),
       ),
-      query: Schemas.ListDistributionsByCachePolicyIdRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListDistributionsByCachePolicyIdRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7021,12 +7178,12 @@ const listDistributionsByCachePolicyIdOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionsByCachePolicyIdRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListDistributionsByCachePolicyIdRequest,
+    output: awsRestXmlPayload(
       "DistributionIdList",
       "DistributionIdList",
-      Schemas.ListDistributionsByCachePolicyIdResult.mapFields(
-        FxStruct.pick(["DistributionIdList"]),
+      ListDistributionsByCachePolicyIdResult.mapFields(
+        pick(["DistributionIdList"]),
       ),
       false,
     ),
@@ -7035,7 +7192,7 @@ const listDistributionsByCachePolicyIdOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorNoSuchCachePolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionsByConnectionFunctionOperation = () =>
@@ -7048,8 +7205,8 @@ const listDistributionsByConnectionFunctionOperation = () =>
       outputToken: "DistributionList.NextMarker",
     },
     requestFields: {
-      query: Schemas.ListDistributionsByConnectionFunctionRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems", "ConnectionFunctionIdentifier"]),
+      query: ListDistributionsByConnectionFunctionRequest.mapFields(
+        pick(["Marker", "MaxItems", "ConnectionFunctionIdentifier"]),
       ),
     },
     restXml: {
@@ -7057,12 +7214,12 @@ const listDistributionsByConnectionFunctionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionsByConnectionFunctionRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListDistributionsByConnectionFunctionRequest,
+    output: awsRestXmlPayload(
       "DistributionList",
       "DistributionList",
-      Schemas.ListDistributionsByConnectionFunctionResult.mapFields(
-        FxStruct.pick(["DistributionList"]),
+      ListDistributionsByConnectionFunctionResult.mapFields(
+        pick(["DistributionList"]),
       ),
       false,
     ),
@@ -7071,7 +7228,7 @@ const listDistributionsByConnectionFunctionOperation = () =>
       cloudFrontErrorEntityNotFound,
       cloudFrontErrorInvalidArgument,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionsByConnectionModeOperation = () =>
@@ -7084,11 +7241,11 @@ const listDistributionsByConnectionModeOperation = () =>
       outputToken: "DistributionList.NextMarker",
     },
     requestFields: {
-      params: Schemas.ListDistributionsByConnectionModeRequest.mapFields(
-        FxStruct.pick(["ConnectionMode"]),
+      params: ListDistributionsByConnectionModeRequest.mapFields(
+        pick(["ConnectionMode"]),
       ),
-      query: Schemas.ListDistributionsByConnectionModeRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListDistributionsByConnectionModeRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7096,17 +7253,17 @@ const listDistributionsByConnectionModeOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionsByConnectionModeRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListDistributionsByConnectionModeRequest,
+    output: awsRestXmlPayload(
       "DistributionList",
       "DistributionList",
-      Schemas.ListDistributionsByConnectionModeResult.mapFields(
-        FxStruct.pick(["DistributionList"]),
+      ListDistributionsByConnectionModeResult.mapFields(
+        pick(["DistributionList"]),
       ),
       false,
     ),
     errors: [cloudFrontErrorAccessDenied, cloudFrontErrorInvalidArgument],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionsByKeyGroupOperation = () =>
@@ -7115,11 +7272,11 @@ const listDistributionsByKeyGroupOperation = () =>
     method: "GET",
     path: "/2020-05-31/distributionsByKeyGroupId/:KeyGroupId",
     requestFields: {
-      params: Schemas.ListDistributionsByKeyGroupRequest.mapFields(
-        FxStruct.pick(["KeyGroupId"]),
+      params: ListDistributionsByKeyGroupRequest.mapFields(
+        pick(["KeyGroupId"]),
       ),
-      query: Schemas.ListDistributionsByKeyGroupRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListDistributionsByKeyGroupRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7127,17 +7284,15 @@ const listDistributionsByKeyGroupOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionsByKeyGroupRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListDistributionsByKeyGroupRequest,
+    output: awsRestXmlPayload(
       "DistributionIdList",
       "DistributionIdList",
-      Schemas.ListDistributionsByKeyGroupResult.mapFields(
-        FxStruct.pick(["DistributionIdList"]),
-      ),
+      ListDistributionsByKeyGroupResult.mapFields(pick(["DistributionIdList"])),
       false,
     ),
     errors: [cloudFrontErrorInvalidArgument, cloudFrontErrorNoSuchResource],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionsByOriginRequestPolicyIdOperation = () =>
@@ -7146,11 +7301,11 @@ const listDistributionsByOriginRequestPolicyIdOperation = () =>
     method: "GET",
     path: "/2020-05-31/distributionsByOriginRequestPolicyId/:OriginRequestPolicyId",
     requestFields: {
-      params: Schemas.ListDistributionsByOriginRequestPolicyIdRequest.mapFields(
-        FxStruct.pick(["OriginRequestPolicyId"]),
+      params: ListDistributionsByOriginRequestPolicyIdRequest.mapFields(
+        pick(["OriginRequestPolicyId"]),
       ),
-      query: Schemas.ListDistributionsByOriginRequestPolicyIdRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListDistributionsByOriginRequestPolicyIdRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7158,12 +7313,12 @@ const listDistributionsByOriginRequestPolicyIdOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionsByOriginRequestPolicyIdRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListDistributionsByOriginRequestPolicyIdRequest,
+    output: awsRestXmlPayload(
       "DistributionIdList",
       "DistributionIdList",
-      Schemas.ListDistributionsByOriginRequestPolicyIdResult.mapFields(
-        FxStruct.pick(["DistributionIdList"]),
+      ListDistributionsByOriginRequestPolicyIdResult.mapFields(
+        pick(["DistributionIdList"]),
       ),
       false,
     ),
@@ -7172,7 +7327,7 @@ const listDistributionsByOriginRequestPolicyIdOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorNoSuchOriginRequestPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionsByOwnedResourceOperation = () =>
@@ -7181,11 +7336,11 @@ const listDistributionsByOwnedResourceOperation = () =>
     method: "GET",
     path: "/2020-05-31/distributionsByOwnedResource/:ResourceArn",
     requestFields: {
-      params: Schemas.ListDistributionsByOwnedResourceRequest.mapFields(
-        FxStruct.pick(["ResourceArn"]),
+      params: ListDistributionsByOwnedResourceRequest.mapFields(
+        pick(["ResourceArn"]),
       ),
-      query: Schemas.ListDistributionsByOwnedResourceRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListDistributionsByOwnedResourceRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7193,12 +7348,12 @@ const listDistributionsByOwnedResourceOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionsByOwnedResourceRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListDistributionsByOwnedResourceRequest,
+    output: awsRestXmlPayload(
       "DistributionIdOwnerList",
       "DistributionList",
-      Schemas.ListDistributionsByOwnedResourceResult.mapFields(
-        FxStruct.pick(["DistributionList"]),
+      ListDistributionsByOwnedResourceResult.mapFields(
+        pick(["DistributionList"]),
       ),
       false,
     ),
@@ -7208,7 +7363,7 @@ const listDistributionsByOwnedResourceOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionsByRealtimeLogConfigOperation = () =>
@@ -7217,16 +7372,16 @@ const listDistributionsByRealtimeLogConfigOperation = () =>
     method: "POST",
     path: "/2020-05-31/distributionsByRealtimeLogConfig",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.ListDistributionsByRealtimeLogConfigRequest.mapFields(
-          FxStruct.pick([
+      payload: awsRestXmlRequest(
+        ListDistributionsByRealtimeLogConfigRequest.mapFields(
+          pick([
             "RealtimeLogConfigArn",
             "Marker",
             "MaxItems",
             "RealtimeLogConfigName",
           ]),
         ),
-        Schemas.ListDistributionsByRealtimeLogConfigRequest.xmlFields([
+        ListDistributionsByRealtimeLogConfigRequest.xmlFields([
           "RealtimeLogConfigArn",
           "Marker",
           "MaxItems",
@@ -7246,17 +7401,17 @@ const listDistributionsByRealtimeLogConfigOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionsByRealtimeLogConfigRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListDistributionsByRealtimeLogConfigRequest,
+    output: awsRestXmlPayload(
       "DistributionList",
       "DistributionList",
-      Schemas.ListDistributionsByRealtimeLogConfigResult.mapFields(
-        FxStruct.pick(["DistributionList"]),
+      ListDistributionsByRealtimeLogConfigResult.mapFields(
+        pick(["DistributionList"]),
       ),
       false,
     ),
     errors: [cloudFrontErrorInvalidArgument],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionsByResponseHeadersPolicyIdOperation = () =>
@@ -7265,26 +7420,24 @@ const listDistributionsByResponseHeadersPolicyIdOperation = () =>
     method: "GET",
     path: "/2020-05-31/distributionsByResponseHeadersPolicyId/:ResponseHeadersPolicyId",
     requestFields: {
-      params:
-        Schemas.ListDistributionsByResponseHeadersPolicyIdRequest.mapFields(
-          FxStruct.pick(["ResponseHeadersPolicyId"]),
-        ),
-      query:
-        Schemas.ListDistributionsByResponseHeadersPolicyIdRequest.mapFields(
-          FxStruct.pick(["Marker", "MaxItems"]),
-        ),
+      params: ListDistributionsByResponseHeadersPolicyIdRequest.mapFields(
+        pick(["ResponseHeadersPolicyId"]),
+      ),
+      query: ListDistributionsByResponseHeadersPolicyIdRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
+      ),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionsByResponseHeadersPolicyIdRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListDistributionsByResponseHeadersPolicyIdRequest,
+    output: awsRestXmlPayload(
       "DistributionIdList",
       "DistributionIdList",
-      Schemas.ListDistributionsByResponseHeadersPolicyIdResult.mapFields(
-        FxStruct.pick(["DistributionIdList"]),
+      ListDistributionsByResponseHeadersPolicyIdResult.mapFields(
+        pick(["DistributionIdList"]),
       ),
       false,
     ),
@@ -7293,7 +7446,7 @@ const listDistributionsByResponseHeadersPolicyIdOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorNoSuchResponseHeadersPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionsByTrustStoreOperation = () =>
@@ -7306,8 +7459,8 @@ const listDistributionsByTrustStoreOperation = () =>
       outputToken: "DistributionList.NextMarker",
     },
     requestFields: {
-      query: Schemas.ListDistributionsByTrustStoreRequest.mapFields(
-        FxStruct.pick(["TrustStoreIdentifier", "Marker", "MaxItems"]),
+      query: ListDistributionsByTrustStoreRequest.mapFields(
+        pick(["TrustStoreIdentifier", "Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7315,13 +7468,11 @@ const listDistributionsByTrustStoreOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionsByTrustStoreRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListDistributionsByTrustStoreRequest,
+    output: awsRestXmlPayload(
       "DistributionList",
       "DistributionList",
-      Schemas.ListDistributionsByTrustStoreResult.mapFields(
-        FxStruct.pick(["DistributionList"]),
-      ),
+      ListDistributionsByTrustStoreResult.mapFields(pick(["DistributionList"])),
       false,
     ),
     errors: [
@@ -7329,7 +7480,7 @@ const listDistributionsByTrustStoreOperation = () =>
       cloudFrontErrorEntityNotFound,
       cloudFrontErrorInvalidArgument,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionsByVpcOriginIdOperation = () =>
@@ -7338,11 +7489,11 @@ const listDistributionsByVpcOriginIdOperation = () =>
     method: "GET",
     path: "/2020-05-31/distributionsByVpcOriginId/:VpcOriginId",
     requestFields: {
-      params: Schemas.ListDistributionsByVpcOriginIdRequest.mapFields(
-        FxStruct.pick(["VpcOriginId"]),
+      params: ListDistributionsByVpcOriginIdRequest.mapFields(
+        pick(["VpcOriginId"]),
       ),
-      query: Schemas.ListDistributionsByVpcOriginIdRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListDistributionsByVpcOriginIdRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7350,12 +7501,12 @@ const listDistributionsByVpcOriginIdOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionsByVpcOriginIdRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListDistributionsByVpcOriginIdRequest,
+    output: awsRestXmlPayload(
       "DistributionIdList",
       "DistributionIdList",
-      Schemas.ListDistributionsByVpcOriginIdResult.mapFields(
-        FxStruct.pick(["DistributionIdList"]),
+      ListDistributionsByVpcOriginIdResult.mapFields(
+        pick(["DistributionIdList"]),
       ),
       false,
     ),
@@ -7365,7 +7516,7 @@ const listDistributionsByVpcOriginIdOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDistributionsByWebACLIdOperation = () =>
@@ -7374,11 +7525,9 @@ const listDistributionsByWebACLIdOperation = () =>
     method: "GET",
     path: "/2020-05-31/distributionsByWebACLId/:WebACLId",
     requestFields: {
-      params: Schemas.ListDistributionsByWebACLIdRequest.mapFields(
-        FxStruct.pick(["WebACLId"]),
-      ),
-      query: Schemas.ListDistributionsByWebACLIdRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      params: ListDistributionsByWebACLIdRequest.mapFields(pick(["WebACLId"])),
+      query: ListDistributionsByWebACLIdRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7386,17 +7535,15 @@ const listDistributionsByWebACLIdOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDistributionsByWebACLIdRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListDistributionsByWebACLIdRequest,
+    output: awsRestXmlPayload(
       "DistributionList",
       "DistributionList",
-      Schemas.ListDistributionsByWebACLIdResult.mapFields(
-        FxStruct.pick(["DistributionList"]),
-      ),
+      ListDistributionsByWebACLIdResult.mapFields(pick(["DistributionList"])),
       false,
     ),
     errors: [cloudFrontErrorInvalidArgument, cloudFrontErrorInvalidWebACLId],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listDomainConflictsOperation = () =>
@@ -7409,16 +7556,16 @@ const listDomainConflictsOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.ListDomainConflictsRequest.mapFields(
-          FxStruct.pick([
+      payload: awsRestXmlRequest(
+        ListDomainConflictsRequest.mapFields(
+          pick([
             "DomainControlValidationResource",
             "MaxItems",
             "Marker",
             "Domain",
           ]),
         ),
-        Schemas.ListDomainConflictsRequest.xmlFields([
+        ListDomainConflictsRequest.xmlFields([
           "DomainControlValidationResource",
           "MaxItems",
           "Marker",
@@ -7438,17 +7585,17 @@ const listDomainConflictsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDomainConflictsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListDomainConflictsRequest,
+    output: awsRestXmlDocument(
       "ListDomainConflictsResult",
-      Schemas.ListDomainConflictsResult,
+      ListDomainConflictsResult,
     ),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorEntityNotFound,
       cloudFrontErrorInvalidArgument,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listFieldLevelEncryptionConfigsOperation = () =>
@@ -7457,8 +7604,8 @@ const listFieldLevelEncryptionConfigsOperation = () =>
     method: "GET",
     path: "/2020-05-31/field-level-encryption",
     requestFields: {
-      query: Schemas.ListFieldLevelEncryptionConfigsRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListFieldLevelEncryptionConfigsRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7466,17 +7613,17 @@ const listFieldLevelEncryptionConfigsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListFieldLevelEncryptionConfigsRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListFieldLevelEncryptionConfigsRequest,
+    output: awsRestXmlPayload(
       "FieldLevelEncryptionList",
       "FieldLevelEncryptionList",
-      Schemas.ListFieldLevelEncryptionConfigsResult.mapFields(
-        FxStruct.pick(["FieldLevelEncryptionList"]),
+      ListFieldLevelEncryptionConfigsResult.mapFields(
+        pick(["FieldLevelEncryptionList"]),
       ),
       false,
     ),
     errors: [cloudFrontErrorInvalidArgument],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listFieldLevelEncryptionProfilesOperation = () =>
@@ -7485,8 +7632,8 @@ const listFieldLevelEncryptionProfilesOperation = () =>
     method: "GET",
     path: "/2020-05-31/field-level-encryption-profile",
     requestFields: {
-      query: Schemas.ListFieldLevelEncryptionProfilesRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListFieldLevelEncryptionProfilesRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7494,17 +7641,17 @@ const listFieldLevelEncryptionProfilesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListFieldLevelEncryptionProfilesRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListFieldLevelEncryptionProfilesRequest,
+    output: awsRestXmlPayload(
       "FieldLevelEncryptionProfileList",
       "FieldLevelEncryptionProfileList",
-      Schemas.ListFieldLevelEncryptionProfilesResult.mapFields(
-        FxStruct.pick(["FieldLevelEncryptionProfileList"]),
+      ListFieldLevelEncryptionProfilesResult.mapFields(
+        pick(["FieldLevelEncryptionProfileList"]),
       ),
       false,
     ),
     errors: [cloudFrontErrorInvalidArgument],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listFunctionsOperation = () =>
@@ -7513,8 +7660,8 @@ const listFunctionsOperation = () =>
     method: "GET",
     path: "/2020-05-31/function",
     requestFields: {
-      query: Schemas.ListFunctionsRequest.mapFields(
-        FxStruct.pick(["Stage", "Marker", "MaxItems"]),
+      query: ListFunctionsRequest.mapFields(
+        pick(["Stage", "Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7522,18 +7669,18 @@ const listFunctionsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListFunctionsRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListFunctionsRequest,
+    output: awsRestXmlPayload(
       "FunctionList",
       "FunctionList",
-      Schemas.ListFunctionsResult.mapFields(FxStruct.pick(["FunctionList"])),
+      ListFunctionsResult.mapFields(pick(["FunctionList"])),
       false,
     ),
     errors: [
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listInvalidationsOperation = () =>
@@ -7546,25 +7693,19 @@ const listInvalidationsOperation = () =>
       outputToken: "InvalidationList.NextMarker",
     },
     requestFields: {
-      params: Schemas.ListInvalidationsRequest.mapFields(
-        FxStruct.pick(["DistributionId"]),
-      ),
-      query: Schemas.ListInvalidationsRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
-      ),
+      params: ListInvalidationsRequest.mapFields(pick(["DistributionId"])),
+      query: ListInvalidationsRequest.mapFields(pick(["Marker", "MaxItems"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListInvalidationsRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListInvalidationsRequest,
+    output: awsRestXmlPayload(
       "InvalidationList",
       "InvalidationList",
-      Schemas.ListInvalidationsResult.mapFields(
-        FxStruct.pick(["InvalidationList"]),
-      ),
+      ListInvalidationsResult.mapFields(pick(["InvalidationList"])),
       false,
     ),
     errors: [
@@ -7572,7 +7713,7 @@ const listInvalidationsOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorNoSuchDistribution,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listInvalidationsForDistributionTenantOperation = () =>
@@ -7585,11 +7726,11 @@ const listInvalidationsForDistributionTenantOperation = () =>
       outputToken: "InvalidationList.NextMarker",
     },
     requestFields: {
-      params: Schemas.ListInvalidationsForDistributionTenantRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      params: ListInvalidationsForDistributionTenantRequest.mapFields(
+        pick(["Id"]),
       ),
-      query: Schemas.ListInvalidationsForDistributionTenantRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListInvalidationsForDistributionTenantRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7597,12 +7738,12 @@ const listInvalidationsForDistributionTenantOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListInvalidationsForDistributionTenantRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListInvalidationsForDistributionTenantRequest,
+    output: awsRestXmlPayload(
       "InvalidationList",
       "InvalidationList",
-      Schemas.ListInvalidationsForDistributionTenantResult.mapFields(
-        FxStruct.pick(["InvalidationList"]),
+      ListInvalidationsForDistributionTenantResult.mapFields(
+        pick(["InvalidationList"]),
       ),
       false,
     ),
@@ -7611,7 +7752,7 @@ const listInvalidationsForDistributionTenantOperation = () =>
       cloudFrontErrorEntityNotFound,
       cloudFrontErrorInvalidArgument,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listKeyGroupsOperation = () =>
@@ -7620,24 +7761,22 @@ const listKeyGroupsOperation = () =>
     method: "GET",
     path: "/2020-05-31/key-group",
     requestFields: {
-      query: Schemas.ListKeyGroupsRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
-      ),
+      query: ListKeyGroupsRequest.mapFields(pick(["Marker", "MaxItems"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListKeyGroupsRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListKeyGroupsRequest,
+    output: awsRestXmlPayload(
       "KeyGroupList",
       "KeyGroupList",
-      Schemas.ListKeyGroupsResult.mapFields(FxStruct.pick(["KeyGroupList"])),
+      ListKeyGroupsResult.mapFields(pick(["KeyGroupList"])),
       false,
     ),
     errors: [cloudFrontErrorInvalidArgument],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listKeyValueStoresOperation = () =>
@@ -7650,8 +7789,8 @@ const listKeyValueStoresOperation = () =>
       outputToken: "KeyValueStoreList.NextMarker",
     },
     requestFields: {
-      query: Schemas.ListKeyValueStoresRequest.mapFields(
-        FxStruct.pick(["Status", "Marker", "MaxItems"]),
+      query: ListKeyValueStoresRequest.mapFields(
+        pick(["Status", "Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7659,13 +7798,11 @@ const listKeyValueStoresOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListKeyValueStoresRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListKeyValueStoresRequest,
+    output: awsRestXmlPayload(
       "KeyValueStoreList",
       "KeyValueStoreList",
-      Schemas.ListKeyValueStoresResult.mapFields(
-        FxStruct.pick(["KeyValueStoreList"]),
-      ),
+      ListKeyValueStoresResult.mapFields(pick(["KeyValueStoreList"])),
       false,
     ),
     errors: [
@@ -7673,7 +7810,7 @@ const listKeyValueStoresOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listOriginAccessControlsOperation = () =>
@@ -7686,8 +7823,8 @@ const listOriginAccessControlsOperation = () =>
       outputToken: "OriginAccessControlList.NextMarker",
     },
     requestFields: {
-      query: Schemas.ListOriginAccessControlsRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListOriginAccessControlsRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7695,17 +7832,17 @@ const listOriginAccessControlsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListOriginAccessControlsRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListOriginAccessControlsRequest,
+    output: awsRestXmlPayload(
       "OriginAccessControlList",
       "OriginAccessControlList",
-      Schemas.ListOriginAccessControlsResult.mapFields(
-        FxStruct.pick(["OriginAccessControlList"]),
+      ListOriginAccessControlsResult.mapFields(
+        pick(["OriginAccessControlList"]),
       ),
       false,
     ),
     errors: [cloudFrontErrorInvalidArgument],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listOriginRequestPoliciesOperation = () =>
@@ -7714,8 +7851,8 @@ const listOriginRequestPoliciesOperation = () =>
     method: "GET",
     path: "/2020-05-31/origin-request-policy",
     requestFields: {
-      query: Schemas.ListOriginRequestPoliciesRequest.mapFields(
-        FxStruct.pick(["Type", "Marker", "MaxItems"]),
+      query: ListOriginRequestPoliciesRequest.mapFields(
+        pick(["Type", "Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7723,12 +7860,12 @@ const listOriginRequestPoliciesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListOriginRequestPoliciesRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListOriginRequestPoliciesRequest,
+    output: awsRestXmlPayload(
       "OriginRequestPolicyList",
       "OriginRequestPolicyList",
-      Schemas.ListOriginRequestPoliciesResult.mapFields(
-        FxStruct.pick(["OriginRequestPolicyList"]),
+      ListOriginRequestPoliciesResult.mapFields(
+        pick(["OriginRequestPolicyList"]),
       ),
       false,
     ),
@@ -7737,7 +7874,7 @@ const listOriginRequestPoliciesOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorNoSuchOriginRequestPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listPublicKeysOperation = () =>
@@ -7750,24 +7887,22 @@ const listPublicKeysOperation = () =>
       outputToken: "PublicKeyList.NextMarker",
     },
     requestFields: {
-      query: Schemas.ListPublicKeysRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
-      ),
+      query: ListPublicKeysRequest.mapFields(pick(["Marker", "MaxItems"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListPublicKeysRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListPublicKeysRequest,
+    output: awsRestXmlPayload(
       "PublicKeyList",
       "PublicKeyList",
-      Schemas.ListPublicKeysResult.mapFields(FxStruct.pick(["PublicKeyList"])),
+      ListPublicKeysResult.mapFields(pick(["PublicKeyList"])),
       false,
     ),
     errors: [cloudFrontErrorInvalidArgument],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listRealtimeLogConfigsOperation = () =>
@@ -7776,8 +7911,8 @@ const listRealtimeLogConfigsOperation = () =>
     method: "GET",
     path: "/2020-05-31/realtime-log-config",
     requestFields: {
-      query: Schemas.ListRealtimeLogConfigsRequest.mapFields(
-        FxStruct.pick(["MaxItems", "Marker"]),
+      query: ListRealtimeLogConfigsRequest.mapFields(
+        pick(["MaxItems", "Marker"]),
       ),
     },
     restXml: {
@@ -7785,13 +7920,11 @@ const listRealtimeLogConfigsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListRealtimeLogConfigsRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListRealtimeLogConfigsRequest,
+    output: awsRestXmlPayload(
       "RealtimeLogConfigs",
       "RealtimeLogConfigs",
-      Schemas.ListRealtimeLogConfigsResult.mapFields(
-        FxStruct.pick(["RealtimeLogConfigs"]),
-      ),
+      ListRealtimeLogConfigsResult.mapFields(pick(["RealtimeLogConfigs"])),
       false,
     ),
     errors: [
@@ -7799,7 +7932,7 @@ const listRealtimeLogConfigsOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorNoSuchRealtimeLogConfig,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listResponseHeadersPoliciesOperation = () =>
@@ -7808,8 +7941,8 @@ const listResponseHeadersPoliciesOperation = () =>
     method: "GET",
     path: "/2020-05-31/response-headers-policy",
     requestFields: {
-      query: Schemas.ListResponseHeadersPoliciesRequest.mapFields(
-        FxStruct.pick(["Type", "Marker", "MaxItems"]),
+      query: ListResponseHeadersPoliciesRequest.mapFields(
+        pick(["Type", "Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7817,12 +7950,12 @@ const listResponseHeadersPoliciesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListResponseHeadersPoliciesRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListResponseHeadersPoliciesRequest,
+    output: awsRestXmlPayload(
       "ResponseHeadersPolicyList",
       "ResponseHeadersPolicyList",
-      Schemas.ListResponseHeadersPoliciesResult.mapFields(
-        FxStruct.pick(["ResponseHeadersPolicyList"]),
+      ListResponseHeadersPoliciesResult.mapFields(
+        pick(["ResponseHeadersPolicyList"]),
       ),
       false,
     ),
@@ -7831,7 +7964,7 @@ const listResponseHeadersPoliciesOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorNoSuchResponseHeadersPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listStreamingDistributionsOperation = () =>
@@ -7844,8 +7977,8 @@ const listStreamingDistributionsOperation = () =>
       outputToken: "StreamingDistributionList.NextMarker",
     },
     requestFields: {
-      query: Schemas.ListStreamingDistributionsRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListStreamingDistributionsRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
     restXml: {
@@ -7853,17 +7986,17 @@ const listStreamingDistributionsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListStreamingDistributionsRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListStreamingDistributionsRequest,
+    output: awsRestXmlPayload(
       "StreamingDistributionList",
       "StreamingDistributionList",
-      Schemas.ListStreamingDistributionsResult.mapFields(
-        FxStruct.pick(["StreamingDistributionList"]),
+      ListStreamingDistributionsResult.mapFields(
+        pick(["StreamingDistributionList"]),
       ),
       false,
     ),
     errors: [cloudFrontErrorInvalidArgument],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listTagsForResourceOperation = () =>
@@ -7872,20 +8005,18 @@ const listTagsForResourceOperation = () =>
     method: "GET",
     path: "/2020-05-31/tagging",
     requestFields: {
-      query: Schemas.ListTagsForResourceRequest.mapFields(
-        FxStruct.pick(["Resource"]),
-      ),
+      query: ListTagsForResourceRequest.mapFields(pick(["Resource"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListTagsForResourceRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListTagsForResourceRequest,
+    output: awsRestXmlPayload(
       "Tags",
       "Tags",
-      Schemas.ListTagsForResourceResult.mapFields(FxStruct.pick(["Tags"])),
+      ListTagsForResourceResult.mapFields(pick(["Tags"])),
       false,
     ),
     errors: [
@@ -7894,7 +8025,7 @@ const listTagsForResourceOperation = () =>
       cloudFrontErrorInvalidTagging,
       cloudFrontErrorNoSuchResource,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listTrustStoresOperation = () =>
@@ -7907,11 +8038,9 @@ const listTrustStoresOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.ListTrustStoresRequest.mapFields(
-          FxStruct.pick(["Marker", "MaxItems"]),
-        ),
-        Schemas.ListTrustStoresRequest.xmlFields(["Marker", "MaxItems"]),
+      payload: awsRestXmlRequest(
+        ListTrustStoresRequest.mapFields(pick(["Marker", "MaxItems"])),
+        ListTrustStoresRequest.xmlFields(["Marker", "MaxItems"]),
         {
           name: "ListTrustStoresRequest",
           namespace: {
@@ -7926,17 +8055,14 @@ const listTrustStoresOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListTrustStoresRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "ListTrustStoresResult",
-      Schemas.ListTrustStoresResult,
-    ),
+    input: ListTrustStoresRequest,
+    output: awsRestXmlDocument("ListTrustStoresResult", ListTrustStoresResult),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorEntityNotFound,
       cloudFrontErrorInvalidArgument,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listVpcOriginsOperation = () =>
@@ -7945,20 +8071,18 @@ const listVpcOriginsOperation = () =>
     method: "GET",
     path: "/2020-05-31/vpc-origin",
     requestFields: {
-      query: Schemas.ListVpcOriginsRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
-      ),
+      query: ListVpcOriginsRequest.mapFields(pick(["Marker", "MaxItems"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListVpcOriginsRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: ListVpcOriginsRequest,
+    output: awsRestXmlPayload(
       "VpcOriginList",
       "VpcOriginList",
-      Schemas.ListVpcOriginsResult.mapFields(FxStruct.pick(["VpcOriginList"])),
+      ListVpcOriginsResult.mapFields(pick(["VpcOriginList"])),
       false,
     ),
     errors: [
@@ -7967,7 +8091,7 @@ const listVpcOriginsOperation = () =>
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const publishConnectionFunctionOperation = () =>
@@ -7976,13 +8100,11 @@ const publishConnectionFunctionOperation = () =>
     method: "POST",
     path: "/2020-05-31/connection-function/:Id/publish",
     requestFields: {
-      params: Schemas.PublishConnectionFunctionRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.PublishConnectionFunctionRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: PublishConnectionFunctionRequest.mapFields(pick(["Id"])),
+      headers: PublishConnectionFunctionRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -7992,12 +8114,12 @@ const publishConnectionFunctionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.PublishConnectionFunctionRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: PublishConnectionFunctionRequest,
+    output: awsRestXmlPayload(
       "ConnectionFunctionSummary",
       "ConnectionFunctionSummary",
-      Schemas.PublishConnectionFunctionResult.mapFields(
-        FxStruct.pick(["ConnectionFunctionSummary"]),
+      PublishConnectionFunctionResult.mapFields(
+        pick(["ConnectionFunctionSummary"]),
       ),
       false,
     ),
@@ -8009,7 +8131,7 @@ const publishConnectionFunctionOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const publishFunctionOperation = () =>
@@ -8018,11 +8140,9 @@ const publishFunctionOperation = () =>
     method: "POST",
     path: "/2020-05-31/function/:Name/publish",
     requestFields: {
-      params: Schemas.PublishFunctionRequest.mapFields(FxStruct.pick(["Name"])),
-      headers: Schemas.PublishFunctionRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: PublishFunctionRequest.mapFields(pick(["Name"])),
+      headers: PublishFunctionRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -8032,13 +8152,11 @@ const publishFunctionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.PublishFunctionRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: PublishFunctionRequest,
+    output: awsRestXmlPayload(
       "FunctionSummary",
       "FunctionSummary",
-      Schemas.PublishFunctionResult.mapFields(
-        FxStruct.pick(["FunctionSummary"]),
-      ),
+      PublishFunctionResult.mapFields(pick(["FunctionSummary"])),
       false,
     ),
     errors: [
@@ -8048,7 +8166,7 @@ const publishFunctionOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putResourcePolicyOperation = () =>
@@ -8057,14 +8175,11 @@ const putResourcePolicyOperation = () =>
     method: "POST",
     path: "/2020-05-31/put-resource-policy",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutResourcePolicyRequest.mapFields(
-          FxStruct.pick(["ResourceArn", "PolicyDocument"]),
+      payload: awsRestXmlRequest(
+        PutResourcePolicyRequest.mapFields(
+          pick(["ResourceArn", "PolicyDocument"]),
         ),
-        Schemas.PutResourcePolicyRequest.xmlFields([
-          "ResourceArn",
-          "PolicyDocument",
-        ]),
+        PutResourcePolicyRequest.xmlFields(["ResourceArn", "PolicyDocument"]),
         {
           name: "PutResourcePolicyRequest",
           namespace: {
@@ -8079,10 +8194,10 @@ const putResourcePolicyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.PutResourcePolicyRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: PutResourcePolicyRequest,
+    output: awsRestXmlDocument(
       "PutResourcePolicyResult",
-      Schemas.PutResourcePolicyResult,
+      PutResourcePolicyResult,
     ),
     errors: [
       cloudFrontErrorAccessDenied,
@@ -8092,7 +8207,7 @@ const putResourcePolicyOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const tagResourceOperation = () =>
@@ -8101,10 +8216,10 @@ const tagResourceOperation = () =>
     method: "POST",
     path: "/2020-05-31/tagging",
     requestFields: {
-      query: Schemas.TagResourceRequest.mapFields(FxStruct.pick(["Resource"])),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.TagResourceRequest.mapFields(FxStruct.pick(["Tags"])),
-        Schemas.TagResourceRequest.fields.Tags,
+      query: TagResourceRequest.mapFields(pick(["Resource"])),
+      payload: awsRestXmlRequest(
+        TagResourceRequest.mapFields(pick(["Tags"])),
+        TagResourceRequest.fields.Tags,
         {
           name: "Tags",
           namespace: {
@@ -8122,15 +8237,15 @@ const tagResourceOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.TagResourceRequest,
-    output: HttpApiSchema.Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorInvalidTagging,
       cloudFrontErrorNoSuchResource,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const testConnectionFunctionOperation = () =>
@@ -8139,24 +8254,17 @@ const testConnectionFunctionOperation = () =>
     method: "POST",
     path: "/2020-05-31/connection-function/:Id/test",
     requestFields: {
-      params: Schemas.TestConnectionFunctionRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.TestConnectionFunctionRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: TestConnectionFunctionRequest.mapFields(pick(["Id"])),
+      headers: TestConnectionFunctionRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.TestConnectionFunctionRequest.mapFields(
-          FxStruct.pick(["ConnectionObject", "Stage"]),
+      payload: awsRestXmlRequest(
+        TestConnectionFunctionRequest.mapFields(
+          pick(["ConnectionObject", "Stage"]),
         ),
-        Schemas.TestConnectionFunctionRequest.xmlFields([
-          "ConnectionObject",
-          "Stage",
-        ]),
+        TestConnectionFunctionRequest.xmlFields(["ConnectionObject", "Stage"]),
         {
           name: "TestConnectionFunctionRequest",
           namespace: {
@@ -8171,12 +8279,12 @@ const testConnectionFunctionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.TestConnectionFunctionRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: TestConnectionFunctionRequest,
+    output: awsRestXmlPayload(
       "ConnectionFunctionTestResult",
       "ConnectionFunctionTestResult",
-      Schemas.TestConnectionFunctionResult.mapFields(
-        FxStruct.pick(["ConnectionFunctionTestResult"]),
+      TestConnectionFunctionResult.mapFields(
+        pick(["ConnectionFunctionTestResult"]),
       ),
       false,
     ),
@@ -8188,7 +8296,7 @@ const testConnectionFunctionOperation = () =>
       cloudFrontErrorTestFunctionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const testFunctionOperation = () =>
@@ -8197,19 +8305,15 @@ const testFunctionOperation = () =>
     method: "POST",
     path: "/2020-05-31/function/:Name/test",
     requestFields: {
-      params: Schemas.TestFunctionRequest.mapFields(FxStruct.pick(["Name"])),
-      headers: Schemas.TestFunctionRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: TestFunctionRequest.mapFields(pick(["Name"])),
+      headers: TestFunctionRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.TestFunctionRequest.mapFields(
-          FxStruct.pick(["Stage", "EventObject"]),
-        ),
-        Schemas.TestFunctionRequest.xmlFields(["Stage", "EventObject"]),
+      payload: awsRestXmlRequest(
+        TestFunctionRequest.mapFields(pick(["Stage", "EventObject"])),
+        TestFunctionRequest.xmlFields(["Stage", "EventObject"]),
         {
           name: "TestFunctionRequest",
           namespace: {
@@ -8224,11 +8328,11 @@ const testFunctionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.TestFunctionRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: TestFunctionRequest,
+    output: awsRestXmlPayload(
       "TestResult",
       "TestResult",
-      Schemas.TestFunctionResult.mapFields(FxStruct.pick(["TestResult"])),
+      TestFunctionResult.mapFields(pick(["TestResult"])),
       false,
     ),
     errors: [
@@ -8238,7 +8342,7 @@ const testFunctionOperation = () =>
       cloudFrontErrorTestFunctionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const untagResourceOperation = () =>
@@ -8247,12 +8351,10 @@ const untagResourceOperation = () =>
     method: "POST",
     path: "/2020-05-31/tagging",
     requestFields: {
-      query: Schemas.UntagResourceRequest.mapFields(
-        FxStruct.pick(["Resource"]),
-      ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UntagResourceRequest.mapFields(FxStruct.pick(["TagKeys"])),
-        Schemas.UntagResourceRequest.fields.TagKeys,
+      query: UntagResourceRequest.mapFields(pick(["Resource"])),
+      payload: awsRestXmlRequest(
+        UntagResourceRequest.mapFields(pick(["TagKeys"])),
+        UntagResourceRequest.fields.TagKeys,
         {
           name: "TagKeys",
           namespace: {
@@ -8270,15 +8372,15 @@ const untagResourceOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.UntagResourceRequest,
-    output: HttpApiSchema.Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorInvalidTagging,
       cloudFrontErrorNoSuchResource,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateAnycastIpListOperation = () =>
@@ -8287,21 +8389,17 @@ const updateAnycastIpListOperation = () =>
     method: "PUT",
     path: "/2020-05-31/anycast-ip-list/:Id",
     requestFields: {
-      params: Schemas.UpdateAnycastIpListRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.UpdateAnycastIpListRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UpdateAnycastIpListRequest.mapFields(pick(["Id"])),
+      headers: UpdateAnycastIpListRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateAnycastIpListRequest.mapFields(
-          FxStruct.pick(["IpAddressType", "IpamCidrConfigs"]),
+      payload: awsRestXmlRequest(
+        UpdateAnycastIpListRequest.mapFields(
+          pick(["IpAddressType", "IpamCidrConfigs"]),
         ),
-        Schemas.UpdateAnycastIpListRequest.xmlFields([
+        UpdateAnycastIpListRequest.xmlFields([
           "IpAddressType",
           "IpamCidrConfigs",
         ]),
@@ -8319,35 +8417,31 @@ const updateAnycastIpListOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateAnycastIpListRequest,
-    output: Schemas.UpdateAnycastIpListResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateAnycastIpListRequest,
+    output: UpdateAnycastIpListResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "AnycastIpList",
             "AnycastIpList",
-            Schemas.UpdateAnycastIpListResult.mapFields(
-              FxStruct.pick(["AnycastIpList"]),
-            ),
+            UpdateAnycastIpListResult.mapFields(pick(["AnycastIpList"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateAnycastIpListResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(UpdateAnycastIpListResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["AnycastIpList"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["AnycastIpList"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -8362,7 +8456,7 @@ const updateAnycastIpListOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateCachePolicyOperation = () =>
@@ -8371,19 +8465,15 @@ const updateCachePolicyOperation = () =>
     method: "PUT",
     path: "/2020-05-31/cache-policy/:Id",
     requestFields: {
-      params: Schemas.UpdateCachePolicyRequest.mapFields(FxStruct.pick(["Id"])),
-      headers: Schemas.UpdateCachePolicyRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UpdateCachePolicyRequest.mapFields(pick(["Id"])),
+      headers: UpdateCachePolicyRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateCachePolicyRequest.mapFields(
-          FxStruct.pick(["CachePolicyConfig"]),
-        ),
-        Schemas.UpdateCachePolicyRequest.fields.CachePolicyConfig,
+      payload: awsRestXmlRequest(
+        UpdateCachePolicyRequest.mapFields(pick(["CachePolicyConfig"])),
+        UpdateCachePolicyRequest.fields.CachePolicyConfig,
         {
           name: "CachePolicyConfig",
           namespace: {
@@ -8399,35 +8489,31 @@ const updateCachePolicyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateCachePolicyRequest,
-    output: Schemas.UpdateCachePolicyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateCachePolicyRequest,
+    output: UpdateCachePolicyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "CachePolicy",
             "CachePolicy",
-            Schemas.UpdateCachePolicyResult.mapFields(
-              FxStruct.pick(["CachePolicy"]),
-            ),
+            UpdateCachePolicyResult.mapFields(pick(["CachePolicy"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateCachePolicyResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(UpdateCachePolicyResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["CachePolicy"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["CachePolicy"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -8447,7 +8533,7 @@ const updateCachePolicyOperation = () =>
       cloudFrontErrorTooManyHeadersInCachePolicy,
       cloudFrontErrorTooManyQueryStringsInCachePolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateCloudFrontOriginAccessIdentityOperation = () =>
@@ -8456,21 +8542,21 @@ const updateCloudFrontOriginAccessIdentityOperation = () =>
     method: "PUT",
     path: "/2020-05-31/origin-access-identity/cloudfront/:Id/config",
     requestFields: {
-      params: Schemas.UpdateCloudFrontOriginAccessIdentityRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      params: UpdateCloudFrontOriginAccessIdentityRequest.mapFields(
+        pick(["Id"]),
       ),
-      headers: Schemas.UpdateCloudFrontOriginAccessIdentityRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      headers: UpdateCloudFrontOriginAccessIdentityRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateCloudFrontOriginAccessIdentityRequest.mapFields(
-          FxStruct.pick(["CloudFrontOriginAccessIdentityConfig"]),
+      payload: awsRestXmlRequest(
+        UpdateCloudFrontOriginAccessIdentityRequest.mapFields(
+          pick(["CloudFrontOriginAccessIdentityConfig"]),
         ),
-        Schemas.UpdateCloudFrontOriginAccessIdentityRequest.fields
+        UpdateCloudFrontOriginAccessIdentityRequest.fields
           .CloudFrontOriginAccessIdentityConfig,
         {
           name: "CloudFrontOriginAccessIdentityConfig",
@@ -8487,35 +8573,35 @@ const updateCloudFrontOriginAccessIdentityOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateCloudFrontOriginAccessIdentityRequest,
-    output: Schemas.UpdateCloudFrontOriginAccessIdentityResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateCloudFrontOriginAccessIdentityRequest,
+    output: UpdateCloudFrontOriginAccessIdentityResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "CloudFrontOriginAccessIdentity",
             "CloudFrontOriginAccessIdentity",
-            Schemas.UpdateCloudFrontOriginAccessIdentityResult.mapFields(
-              FxStruct.pick(["CloudFrontOriginAccessIdentity"]),
+            UpdateCloudFrontOriginAccessIdentityResult.mapFields(
+              pick(["CloudFrontOriginAccessIdentity"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateCloudFrontOriginAccessIdentityResult.fields.ETag,
+            etag: toCodecStringTree(
+              UpdateCloudFrontOriginAccessIdentityResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["CloudFrontOriginAccessIdentity"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["CloudFrontOriginAccessIdentity"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -8532,7 +8618,7 @@ const updateCloudFrontOriginAccessIdentityOperation = () =>
       cloudFrontErrorNoSuchCloudFrontOriginAccessIdentity,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateConnectionFunctionOperation = () =>
@@ -8541,21 +8627,19 @@ const updateConnectionFunctionOperation = () =>
     method: "PUT",
     path: "/2020-05-31/connection-function/:Id",
     requestFields: {
-      params: Schemas.UpdateConnectionFunctionRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.UpdateConnectionFunctionRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: UpdateConnectionFunctionRequest.mapFields(pick(["Id"])),
+      headers: UpdateConnectionFunctionRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateConnectionFunctionRequest.mapFields(
-          FxStruct.pick(["ConnectionFunctionConfig", "ConnectionFunctionCode"]),
+      payload: awsRestXmlRequest(
+        UpdateConnectionFunctionRequest.mapFields(
+          pick(["ConnectionFunctionConfig", "ConnectionFunctionCode"]),
         ),
-        Schemas.UpdateConnectionFunctionRequest.xmlFields([
+        UpdateConnectionFunctionRequest.xmlFields([
           "ConnectionFunctionConfig",
           "ConnectionFunctionCode",
         ]),
@@ -8573,35 +8657,33 @@ const updateConnectionFunctionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateConnectionFunctionRequest,
-    output: Schemas.UpdateConnectionFunctionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateConnectionFunctionRequest,
+    output: UpdateConnectionFunctionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ConnectionFunctionSummary",
             "ConnectionFunctionSummary",
-            Schemas.UpdateConnectionFunctionResult.mapFields(
-              FxStruct.pick(["ConnectionFunctionSummary"]),
+            UpdateConnectionFunctionResult.mapFields(
+              pick(["ConnectionFunctionSummary"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateConnectionFunctionResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(UpdateConnectionFunctionResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ConnectionFunctionSummary"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ConnectionFunctionSummary"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -8617,7 +8699,7 @@ const updateConnectionFunctionOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateConnectionGroupOperation = () =>
@@ -8626,23 +8708,20 @@ const updateConnectionGroupOperation = () =>
     method: "PUT",
     path: "/2020-05-31/connection-group/:Id",
     requestFields: {
-      params: Schemas.UpdateConnectionGroupRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.UpdateConnectionGroupRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UpdateConnectionGroupRequest.mapFields(pick(["Id"])),
+      headers: UpdateConnectionGroupRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateConnectionGroupRequest.mapFields(
-          FxStruct.pick(["Ipv6Enabled", "AnycastIpListId", "Enabled"]),
+      payload: awsRestXmlRequest(
+        UpdateConnectionGroupRequest.mapFields(
+          pick(["Ipv6Enabled", "AnycastIpListId", "ViewerFallback", "Enabled"]),
         ),
-        Schemas.UpdateConnectionGroupRequest.xmlFields([
+        UpdateConnectionGroupRequest.xmlFields([
           "Ipv6Enabled",
           "AnycastIpListId",
+          "ViewerFallback",
           "Enabled",
         ]),
         {
@@ -8659,35 +8738,31 @@ const updateConnectionGroupOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateConnectionGroupRequest,
-    output: Schemas.UpdateConnectionGroupResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateConnectionGroupRequest,
+    output: UpdateConnectionGroupResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ConnectionGroup",
             "ConnectionGroup",
-            Schemas.UpdateConnectionGroupResult.mapFields(
-              FxStruct.pick(["ConnectionGroup"]),
-            ),
+            UpdateConnectionGroupResult.mapFields(pick(["ConnectionGroup"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateConnectionGroupResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(UpdateConnectionGroupResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ConnectionGroup"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ConnectionGroup"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -8704,7 +8779,7 @@ const updateConnectionGroupOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorResourceInUse,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateContinuousDeploymentPolicyOperation = () =>
@@ -8713,21 +8788,19 @@ const updateContinuousDeploymentPolicyOperation = () =>
     method: "PUT",
     path: "/2020-05-31/continuous-deployment-policy/:Id",
     requestFields: {
-      params: Schemas.UpdateContinuousDeploymentPolicyRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.UpdateContinuousDeploymentPolicyRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: UpdateContinuousDeploymentPolicyRequest.mapFields(pick(["Id"])),
+      headers: UpdateContinuousDeploymentPolicyRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateContinuousDeploymentPolicyRequest.mapFields(
-          FxStruct.pick(["ContinuousDeploymentPolicyConfig"]),
+      payload: awsRestXmlRequest(
+        UpdateContinuousDeploymentPolicyRequest.mapFields(
+          pick(["ContinuousDeploymentPolicyConfig"]),
         ),
-        Schemas.UpdateContinuousDeploymentPolicyRequest.fields
+        UpdateContinuousDeploymentPolicyRequest.fields
           .ContinuousDeploymentPolicyConfig,
         {
           name: "ContinuousDeploymentPolicyConfig",
@@ -8744,35 +8817,35 @@ const updateContinuousDeploymentPolicyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateContinuousDeploymentPolicyRequest,
-    output: Schemas.UpdateContinuousDeploymentPolicyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateContinuousDeploymentPolicyRequest,
+    output: UpdateContinuousDeploymentPolicyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ContinuousDeploymentPolicy",
             "ContinuousDeploymentPolicy",
-            Schemas.UpdateContinuousDeploymentPolicyResult.mapFields(
-              FxStruct.pick(["ContinuousDeploymentPolicy"]),
+            UpdateContinuousDeploymentPolicyResult.mapFields(
+              pick(["ContinuousDeploymentPolicy"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateContinuousDeploymentPolicyResult.fields.ETag,
+            etag: toCodecStringTree(
+              UpdateContinuousDeploymentPolicyResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ContinuousDeploymentPolicy"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ContinuousDeploymentPolicy"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -8788,7 +8861,7 @@ const updateContinuousDeploymentPolicyOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorStagingDistributionInUse,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateDistributionOperation = () =>
@@ -8797,21 +8870,15 @@ const updateDistributionOperation = () =>
     method: "PUT",
     path: "/2020-05-31/distribution/:Id/config",
     requestFields: {
-      params: Schemas.UpdateDistributionRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.UpdateDistributionRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UpdateDistributionRequest.mapFields(pick(["Id"])),
+      headers: UpdateDistributionRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateDistributionRequest.mapFields(
-          FxStruct.pick(["DistributionConfig"]),
-        ),
-        Schemas.UpdateDistributionRequest.fields.DistributionConfig,
+      payload: awsRestXmlRequest(
+        UpdateDistributionRequest.mapFields(pick(["DistributionConfig"])),
+        UpdateDistributionRequest.fields.DistributionConfig,
         {
           name: "DistributionConfig",
           namespace: {
@@ -8827,35 +8894,31 @@ const updateDistributionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateDistributionRequest,
-    output: Schemas.UpdateDistributionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateDistributionRequest,
+    output: UpdateDistributionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "Distribution",
             "Distribution",
-            Schemas.UpdateDistributionResult.mapFields(
-              FxStruct.pick(["Distribution"]),
-            ),
+            UpdateDistributionResult.mapFields(pick(["Distribution"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateDistributionResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(UpdateDistributionResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Distribution"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Distribution"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -8866,6 +8929,7 @@ const updateDistributionOperation = () =>
       cloudFrontErrorAccessDenied,
       cloudFrontErrorCNAMEAlreadyExists,
       cloudFrontErrorContinuousDeploymentPolicyInUse,
+      cloudFrontErrorEntityLimitExceeded,
       cloudFrontErrorEntityNotFound,
       cloudFrontErrorIllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior,
       cloudFrontErrorIllegalOriginAccessConfiguration,
@@ -8931,7 +8995,7 @@ const updateDistributionOperation = () =>
       cloudFrontErrorTrustedKeyGroupDoesNotExist,
       cloudFrontErrorTrustedSignerDoesNotExist,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateDistributionTenantOperation = () =>
@@ -8940,20 +9004,19 @@ const updateDistributionTenantOperation = () =>
     method: "PUT",
     path: "/2020-05-31/distribution-tenant/:Id",
     requestFields: {
-      params: Schemas.UpdateDistributionTenantRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.UpdateDistributionTenantRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: UpdateDistributionTenantRequest.mapFields(pick(["Id"])),
+      headers: UpdateDistributionTenantRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateDistributionTenantRequest.mapFields(
-          FxStruct.pick([
+      payload: awsRestXmlRequest(
+        UpdateDistributionTenantRequest.mapFields(
+          pick([
             "Domains",
+            "OnDomainTakeover",
             "Parameters",
             "Customizations",
             "ManagedCertificateRequest",
@@ -8962,8 +9025,9 @@ const updateDistributionTenantOperation = () =>
             "ConnectionGroupId",
           ]),
         ),
-        Schemas.UpdateDistributionTenantRequest.xmlFields([
+        UpdateDistributionTenantRequest.xmlFields([
           "Domains",
+          "OnDomainTakeover",
           "Parameters",
           "Customizations",
           "ManagedCertificateRequest",
@@ -8985,35 +9049,33 @@ const updateDistributionTenantOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateDistributionTenantRequest,
-    output: Schemas.UpdateDistributionTenantResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateDistributionTenantRequest,
+    output: UpdateDistributionTenantResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "DistributionTenant",
             "DistributionTenant",
-            Schemas.UpdateDistributionTenantResult.mapFields(
-              FxStruct.pick(["DistributionTenant"]),
+            UpdateDistributionTenantResult.mapFields(
+              pick(["DistributionTenant"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateDistributionTenantResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(UpdateDistributionTenantResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["DistributionTenant"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["DistributionTenant"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -9031,7 +9093,7 @@ const updateDistributionTenantOperation = () =>
       cloudFrontErrorInvalidIfMatchVersion,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateDistributionWithStagingConfigOperation = () =>
@@ -9040,16 +9102,16 @@ const updateDistributionWithStagingConfigOperation = () =>
     method: "PUT",
     path: "/2020-05-31/distribution/:Id/promote-staging-config",
     requestFields: {
-      params: Schemas.UpdateDistributionWithStagingConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      params: UpdateDistributionWithStagingConfigRequest.mapFields(
+        pick(["Id"]),
       ),
-      query: Schemas.UpdateDistributionWithStagingConfigRequest.mapFields(
-        FxStruct.pick(["StagingDistributionId"]),
+      query: UpdateDistributionWithStagingConfigRequest.mapFields(
+        pick(["StagingDistributionId"]),
       ),
-      headers: Schemas.UpdateDistributionWithStagingConfigRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      headers: UpdateDistributionWithStagingConfigRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
@@ -9059,35 +9121,35 @@ const updateDistributionWithStagingConfigOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateDistributionWithStagingConfigRequest,
-    output: Schemas.UpdateDistributionWithStagingConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateDistributionWithStagingConfigRequest,
+    output: UpdateDistributionWithStagingConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "Distribution",
             "Distribution",
-            Schemas.UpdateDistributionWithStagingConfigResult.mapFields(
-              FxStruct.pick(["Distribution"]),
+            UpdateDistributionWithStagingConfigResult.mapFields(
+              pick(["Distribution"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateDistributionWithStagingConfigResult.fields.ETag,
+            etag: toCodecStringTree(
+              UpdateDistributionWithStagingConfigResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Distribution"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Distribution"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -9159,7 +9221,7 @@ const updateDistributionWithStagingConfigOperation = () =>
       cloudFrontErrorTrustedKeyGroupDoesNotExist,
       cloudFrontErrorTrustedSignerDoesNotExist,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateDomainAssociationOperation = () =>
@@ -9168,21 +9230,16 @@ const updateDomainAssociationOperation = () =>
     method: "POST",
     path: "/2020-05-31/domain-association",
     requestFields: {
-      headers: Schemas.UpdateDomainAssociationRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      headers: UpdateDomainAssociationRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateDomainAssociationRequest.mapFields(
-          FxStruct.pick(["TargetResource", "Domain"]),
+      payload: awsRestXmlRequest(
+        UpdateDomainAssociationRequest.mapFields(
+          pick(["TargetResource", "Domain"]),
         ),
-        Schemas.UpdateDomainAssociationRequest.xmlFields([
-          "TargetResource",
-          "Domain",
-        ]),
+        UpdateDomainAssociationRequest.xmlFields(["TargetResource", "Domain"]),
         {
           name: "UpdateDomainAssociationRequest",
           namespace: {
@@ -9197,34 +9254,29 @@ const updateDomainAssociationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateDomainAssociationRequest,
-    output: Schemas.UpdateDomainAssociationResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateDomainAssociationRequest,
+    output: UpdateDomainAssociationResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "UpdateDomainAssociationResult",
-            Schemas.UpdateDomainAssociationResult.xmlFields([
-              "ResourceId",
-              "Domain",
-            ]),
+            UpdateDomainAssociationResult.xmlFields(["ResourceId", "Domain"]),
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateDomainAssociationResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(UpdateDomainAssociationResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ResourceId", "Domain"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ResourceId", "Domain"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -9233,13 +9285,15 @@ const updateDomainAssociationOperation = () =>
     ),
     errors: [
       cloudFrontErrorAccessDenied,
+      cloudFrontErrorEntityLimitExceeded,
       cloudFrontErrorEntityNotFound,
       cloudFrontErrorIllegalUpdate,
       cloudFrontErrorInvalidArgument,
+      cloudFrontErrorInvalidAssociation,
       cloudFrontErrorInvalidIfMatchVersion,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateFieldLevelEncryptionConfigOperation = () =>
@@ -9248,21 +9302,19 @@ const updateFieldLevelEncryptionConfigOperation = () =>
     method: "PUT",
     path: "/2020-05-31/field-level-encryption/:Id/config",
     requestFields: {
-      params: Schemas.UpdateFieldLevelEncryptionConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.UpdateFieldLevelEncryptionConfigRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: UpdateFieldLevelEncryptionConfigRequest.mapFields(pick(["Id"])),
+      headers: UpdateFieldLevelEncryptionConfigRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateFieldLevelEncryptionConfigRequest.mapFields(
-          FxStruct.pick(["FieldLevelEncryptionConfig"]),
+      payload: awsRestXmlRequest(
+        UpdateFieldLevelEncryptionConfigRequest.mapFields(
+          pick(["FieldLevelEncryptionConfig"]),
         ),
-        Schemas.UpdateFieldLevelEncryptionConfigRequest.fields
+        UpdateFieldLevelEncryptionConfigRequest.fields
           .FieldLevelEncryptionConfig,
         {
           name: "FieldLevelEncryptionConfig",
@@ -9279,35 +9331,35 @@ const updateFieldLevelEncryptionConfigOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateFieldLevelEncryptionConfigRequest,
-    output: Schemas.UpdateFieldLevelEncryptionConfigResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateFieldLevelEncryptionConfigRequest,
+    output: UpdateFieldLevelEncryptionConfigResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "FieldLevelEncryption",
             "FieldLevelEncryption",
-            Schemas.UpdateFieldLevelEncryptionConfigResult.mapFields(
-              FxStruct.pick(["FieldLevelEncryption"]),
+            UpdateFieldLevelEncryptionConfigResult.mapFields(
+              pick(["FieldLevelEncryption"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateFieldLevelEncryptionConfigResult.fields.ETag,
+            etag: toCodecStringTree(
+              UpdateFieldLevelEncryptionConfigResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["FieldLevelEncryption"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["FieldLevelEncryption"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -9327,7 +9379,7 @@ const updateFieldLevelEncryptionConfigOperation = () =>
       cloudFrontErrorTooManyFieldLevelEncryptionContentTypeProfiles,
       cloudFrontErrorTooManyFieldLevelEncryptionQueryArgProfiles,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateFieldLevelEncryptionProfileOperation = () =>
@@ -9336,21 +9388,19 @@ const updateFieldLevelEncryptionProfileOperation = () =>
     method: "PUT",
     path: "/2020-05-31/field-level-encryption-profile/:Id/config",
     requestFields: {
-      params: Schemas.UpdateFieldLevelEncryptionProfileRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.UpdateFieldLevelEncryptionProfileRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: UpdateFieldLevelEncryptionProfileRequest.mapFields(pick(["Id"])),
+      headers: UpdateFieldLevelEncryptionProfileRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateFieldLevelEncryptionProfileRequest.mapFields(
-          FxStruct.pick(["FieldLevelEncryptionProfileConfig"]),
+      payload: awsRestXmlRequest(
+        UpdateFieldLevelEncryptionProfileRequest.mapFields(
+          pick(["FieldLevelEncryptionProfileConfig"]),
         ),
-        Schemas.UpdateFieldLevelEncryptionProfileRequest.fields
+        UpdateFieldLevelEncryptionProfileRequest.fields
           .FieldLevelEncryptionProfileConfig,
         {
           name: "FieldLevelEncryptionProfileConfig",
@@ -9367,35 +9417,35 @@ const updateFieldLevelEncryptionProfileOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateFieldLevelEncryptionProfileRequest,
-    output: Schemas.UpdateFieldLevelEncryptionProfileResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateFieldLevelEncryptionProfileRequest,
+    output: UpdateFieldLevelEncryptionProfileResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "FieldLevelEncryptionProfile",
             "FieldLevelEncryptionProfile",
-            Schemas.UpdateFieldLevelEncryptionProfileResult.mapFields(
-              FxStruct.pick(["FieldLevelEncryptionProfile"]),
+            UpdateFieldLevelEncryptionProfileResult.mapFields(
+              pick(["FieldLevelEncryptionProfile"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateFieldLevelEncryptionProfileResult.fields.ETag,
+            etag: toCodecStringTree(
+              UpdateFieldLevelEncryptionProfileResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["FieldLevelEncryptionProfile"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["FieldLevelEncryptionProfile"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -9416,7 +9466,7 @@ const updateFieldLevelEncryptionProfileOperation = () =>
       cloudFrontErrorTooManyFieldLevelEncryptionEncryptionEntities,
       cloudFrontErrorTooManyFieldLevelEncryptionFieldPatterns,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateFunctionOperation = () =>
@@ -9425,22 +9475,17 @@ const updateFunctionOperation = () =>
     method: "PUT",
     path: "/2020-05-31/function/:Name",
     requestFields: {
-      params: Schemas.UpdateFunctionRequest.mapFields(FxStruct.pick(["Name"])),
-      headers: Schemas.UpdateFunctionRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UpdateFunctionRequest.mapFields(pick(["Name"])),
+      headers: UpdateFunctionRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateFunctionRequest.mapFields(
-          FxStruct.pick(["FunctionConfig", "FunctionCode"]),
+      payload: awsRestXmlRequest(
+        UpdateFunctionRequest.mapFields(
+          pick(["FunctionConfig", "FunctionCode"]),
         ),
-        Schemas.UpdateFunctionRequest.xmlFields([
-          "FunctionConfig",
-          "FunctionCode",
-        ]),
+        UpdateFunctionRequest.xmlFields(["FunctionConfig", "FunctionCode"]),
         {
           name: "UpdateFunctionRequest",
           namespace: {
@@ -9455,35 +9500,31 @@ const updateFunctionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateFunctionRequest,
-    output: Schemas.UpdateFunctionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateFunctionRequest,
+    output: UpdateFunctionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "FunctionSummary",
             "FunctionSummary",
-            Schemas.UpdateFunctionResult.mapFields(
-              FxStruct.pick(["FunctionSummary"]),
-            ),
+            UpdateFunctionResult.mapFields(pick(["FunctionSummary"])),
             false,
           ),
           headers: {
-            ettag: FxSchema.toCodecStringTree(
-              Schemas.UpdateFunctionResult.fields.ETag,
-            ),
+            ettag: toCodecStringTree(UpdateFunctionResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 ettag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["FunctionSummary"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["FunctionSummary"]),
+            headers: renameKeys(value, {
               ETag: "ettag",
             }),
           }),
@@ -9498,7 +9539,7 @@ const updateFunctionOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateKeyGroupOperation = () =>
@@ -9507,19 +9548,15 @@ const updateKeyGroupOperation = () =>
     method: "PUT",
     path: "/2020-05-31/key-group/:Id",
     requestFields: {
-      params: Schemas.UpdateKeyGroupRequest.mapFields(FxStruct.pick(["Id"])),
-      headers: Schemas.UpdateKeyGroupRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UpdateKeyGroupRequest.mapFields(pick(["Id"])),
+      headers: UpdateKeyGroupRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateKeyGroupRequest.mapFields(
-          FxStruct.pick(["KeyGroupConfig"]),
-        ),
-        Schemas.UpdateKeyGroupRequest.fields.KeyGroupConfig,
+      payload: awsRestXmlRequest(
+        UpdateKeyGroupRequest.mapFields(pick(["KeyGroupConfig"])),
+        UpdateKeyGroupRequest.fields.KeyGroupConfig,
         {
           name: "KeyGroupConfig",
           namespace: {
@@ -9535,33 +9572,31 @@ const updateKeyGroupOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateKeyGroupRequest,
-    output: Schemas.UpdateKeyGroupResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateKeyGroupRequest,
+    output: UpdateKeyGroupResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "KeyGroup",
             "KeyGroup",
-            Schemas.UpdateKeyGroupResult.mapFields(FxStruct.pick(["KeyGroup"])),
+            UpdateKeyGroupResult.mapFields(pick(["KeyGroup"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateKeyGroupResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(UpdateKeyGroupResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["KeyGroup"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["KeyGroup"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -9576,7 +9611,7 @@ const updateKeyGroupOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorTooManyPublicKeysInKeyGroup,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateKeyValueStoreOperation = () =>
@@ -9585,21 +9620,15 @@ const updateKeyValueStoreOperation = () =>
     method: "PUT",
     path: "/2020-05-31/key-value-store/:Name",
     requestFields: {
-      params: Schemas.UpdateKeyValueStoreRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.UpdateKeyValueStoreRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UpdateKeyValueStoreRequest.mapFields(pick(["Name"])),
+      headers: UpdateKeyValueStoreRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateKeyValueStoreRequest.mapFields(
-          FxStruct.pick(["Comment"]),
-        ),
-        Schemas.UpdateKeyValueStoreRequest.xmlFields(["Comment"]),
+      payload: awsRestXmlRequest(
+        UpdateKeyValueStoreRequest.mapFields(pick(["Comment"])),
+        UpdateKeyValueStoreRequest.xmlFields(["Comment"]),
         {
           name: "UpdateKeyValueStoreRequest",
           namespace: {
@@ -9614,35 +9643,31 @@ const updateKeyValueStoreOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateKeyValueStoreRequest,
-    output: Schemas.UpdateKeyValueStoreResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateKeyValueStoreRequest,
+    output: UpdateKeyValueStoreResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "KeyValueStore",
             "KeyValueStore",
-            Schemas.UpdateKeyValueStoreResult.mapFields(
-              FxStruct.pick(["KeyValueStore"]),
-            ),
+            UpdateKeyValueStoreResult.mapFields(pick(["KeyValueStore"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateKeyValueStoreResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(UpdateKeyValueStoreResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["KeyValueStore"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["KeyValueStore"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -9657,7 +9682,7 @@ const updateKeyValueStoreOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateOriginAccessControlOperation = () =>
@@ -9666,22 +9691,19 @@ const updateOriginAccessControlOperation = () =>
     method: "PUT",
     path: "/2020-05-31/origin-access-control/:Id/config",
     requestFields: {
-      params: Schemas.UpdateOriginAccessControlRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.UpdateOriginAccessControlRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: UpdateOriginAccessControlRequest.mapFields(pick(["Id"])),
+      headers: UpdateOriginAccessControlRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateOriginAccessControlRequest.mapFields(
-          FxStruct.pick(["OriginAccessControlConfig"]),
+      payload: awsRestXmlRequest(
+        UpdateOriginAccessControlRequest.mapFields(
+          pick(["OriginAccessControlConfig"]),
         ),
-        Schemas.UpdateOriginAccessControlRequest.fields
-          .OriginAccessControlConfig,
+        UpdateOriginAccessControlRequest.fields.OriginAccessControlConfig,
         {
           name: "OriginAccessControlConfig",
           namespace: {
@@ -9697,35 +9719,35 @@ const updateOriginAccessControlOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateOriginAccessControlRequest,
-    output: Schemas.UpdateOriginAccessControlResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateOriginAccessControlRequest,
+    output: UpdateOriginAccessControlResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "OriginAccessControl",
             "OriginAccessControl",
-            Schemas.UpdateOriginAccessControlResult.mapFields(
-              FxStruct.pick(["OriginAccessControl"]),
+            UpdateOriginAccessControlResult.mapFields(
+              pick(["OriginAccessControl"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateOriginAccessControlResult.fields.ETag,
+            etag: toCodecStringTree(
+              UpdateOriginAccessControlResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["OriginAccessControl"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["OriginAccessControl"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -9741,7 +9763,7 @@ const updateOriginAccessControlOperation = () =>
       cloudFrontErrorOriginAccessControlAlreadyExists,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateOriginRequestPolicyOperation = () =>
@@ -9750,22 +9772,19 @@ const updateOriginRequestPolicyOperation = () =>
     method: "PUT",
     path: "/2020-05-31/origin-request-policy/:Id",
     requestFields: {
-      params: Schemas.UpdateOriginRequestPolicyRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.UpdateOriginRequestPolicyRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: UpdateOriginRequestPolicyRequest.mapFields(pick(["Id"])),
+      headers: UpdateOriginRequestPolicyRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateOriginRequestPolicyRequest.mapFields(
-          FxStruct.pick(["OriginRequestPolicyConfig"]),
+      payload: awsRestXmlRequest(
+        UpdateOriginRequestPolicyRequest.mapFields(
+          pick(["OriginRequestPolicyConfig"]),
         ),
-        Schemas.UpdateOriginRequestPolicyRequest.fields
-          .OriginRequestPolicyConfig,
+        UpdateOriginRequestPolicyRequest.fields.OriginRequestPolicyConfig,
         {
           name: "OriginRequestPolicyConfig",
           namespace: {
@@ -9781,35 +9800,35 @@ const updateOriginRequestPolicyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateOriginRequestPolicyRequest,
-    output: Schemas.UpdateOriginRequestPolicyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateOriginRequestPolicyRequest,
+    output: UpdateOriginRequestPolicyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "OriginRequestPolicy",
             "OriginRequestPolicy",
-            Schemas.UpdateOriginRequestPolicyResult.mapFields(
-              FxStruct.pick(["OriginRequestPolicy"]),
+            UpdateOriginRequestPolicyResult.mapFields(
+              pick(["OriginRequestPolicy"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateOriginRequestPolicyResult.fields.ETag,
+            etag: toCodecStringTree(
+              UpdateOriginRequestPolicyResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["OriginRequestPolicy"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["OriginRequestPolicy"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -9829,7 +9848,7 @@ const updateOriginRequestPolicyOperation = () =>
       cloudFrontErrorTooManyHeadersInOriginRequestPolicy,
       cloudFrontErrorTooManyQueryStringsInOriginRequestPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updatePublicKeyOperation = () =>
@@ -9838,19 +9857,15 @@ const updatePublicKeyOperation = () =>
     method: "PUT",
     path: "/2020-05-31/public-key/:Id/config",
     requestFields: {
-      params: Schemas.UpdatePublicKeyRequest.mapFields(FxStruct.pick(["Id"])),
-      headers: Schemas.UpdatePublicKeyRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UpdatePublicKeyRequest.mapFields(pick(["Id"])),
+      headers: UpdatePublicKeyRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdatePublicKeyRequest.mapFields(
-          FxStruct.pick(["PublicKeyConfig"]),
-        ),
-        Schemas.UpdatePublicKeyRequest.fields.PublicKeyConfig,
+      payload: awsRestXmlRequest(
+        UpdatePublicKeyRequest.mapFields(pick(["PublicKeyConfig"])),
+        UpdatePublicKeyRequest.fields.PublicKeyConfig,
         {
           name: "PublicKeyConfig",
           namespace: {
@@ -9866,35 +9881,31 @@ const updatePublicKeyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdatePublicKeyRequest,
-    output: Schemas.UpdatePublicKeyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdatePublicKeyRequest,
+    output: UpdatePublicKeyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "PublicKey",
             "PublicKey",
-            Schemas.UpdatePublicKeyResult.mapFields(
-              FxStruct.pick(["PublicKey"]),
-            ),
+            UpdatePublicKeyResult.mapFields(pick(["PublicKey"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdatePublicKeyResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(UpdatePublicKeyResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["PublicKey"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["PublicKey"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -9910,7 +9921,7 @@ const updatePublicKeyOperation = () =>
       cloudFrontErrorNoSuchPublicKey,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateRealtimeLogConfigOperation = () =>
@@ -9919,11 +9930,11 @@ const updateRealtimeLogConfigOperation = () =>
     method: "PUT",
     path: "/2020-05-31/realtime-log-config",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateRealtimeLogConfigRequest.mapFields(
-          FxStruct.pick(["Fields", "EndPoints", "ARN", "SamplingRate", "Name"]),
+      payload: awsRestXmlRequest(
+        UpdateRealtimeLogConfigRequest.mapFields(
+          pick(["Fields", "EndPoints", "ARN", "SamplingRate", "Name"]),
         ),
-        Schemas.UpdateRealtimeLogConfigRequest.xmlFields([
+        UpdateRealtimeLogConfigRequest.xmlFields([
           "Fields",
           "EndPoints",
           "ARN",
@@ -9944,17 +9955,17 @@ const updateRealtimeLogConfigOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateRealtimeLogConfigRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: UpdateRealtimeLogConfigRequest,
+    output: awsRestXmlDocument(
       "UpdateRealtimeLogConfigResult",
-      Schemas.UpdateRealtimeLogConfigResult,
+      UpdateRealtimeLogConfigResult,
     ),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorInvalidArgument,
       cloudFrontErrorNoSuchRealtimeLogConfig,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateResponseHeadersPolicyOperation = () =>
@@ -9963,22 +9974,19 @@ const updateResponseHeadersPolicyOperation = () =>
     method: "PUT",
     path: "/2020-05-31/response-headers-policy/:Id",
     requestFields: {
-      params: Schemas.UpdateResponseHeadersPolicyRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.UpdateResponseHeadersPolicyRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: UpdateResponseHeadersPolicyRequest.mapFields(pick(["Id"])),
+      headers: UpdateResponseHeadersPolicyRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateResponseHeadersPolicyRequest.mapFields(
-          FxStruct.pick(["ResponseHeadersPolicyConfig"]),
+      payload: awsRestXmlRequest(
+        UpdateResponseHeadersPolicyRequest.mapFields(
+          pick(["ResponseHeadersPolicyConfig"]),
         ),
-        Schemas.UpdateResponseHeadersPolicyRequest.fields
-          .ResponseHeadersPolicyConfig,
+        UpdateResponseHeadersPolicyRequest.fields.ResponseHeadersPolicyConfig,
         {
           name: "ResponseHeadersPolicyConfig",
           namespace: {
@@ -9994,35 +10002,35 @@ const updateResponseHeadersPolicyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateResponseHeadersPolicyRequest,
-    output: Schemas.UpdateResponseHeadersPolicyResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateResponseHeadersPolicyRequest,
+    output: UpdateResponseHeadersPolicyResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "ResponseHeadersPolicy",
             "ResponseHeadersPolicy",
-            Schemas.UpdateResponseHeadersPolicyResult.mapFields(
-              FxStruct.pick(["ResponseHeadersPolicy"]),
+            UpdateResponseHeadersPolicyResult.mapFields(
+              pick(["ResponseHeadersPolicy"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateResponseHeadersPolicyResult.fields.ETag,
+            etag: toCodecStringTree(
+              UpdateResponseHeadersPolicyResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ResponseHeadersPolicy"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ResponseHeadersPolicy"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -10042,7 +10050,7 @@ const updateResponseHeadersPolicyOperation = () =>
       cloudFrontErrorTooManyCustomHeadersInResponseHeadersPolicy,
       cloudFrontErrorTooManyRemoveHeadersInResponseHeadersPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateStreamingDistributionOperation = () =>
@@ -10051,22 +10059,19 @@ const updateStreamingDistributionOperation = () =>
     method: "PUT",
     path: "/2020-05-31/streaming-distribution/:Id/config",
     requestFields: {
-      params: Schemas.UpdateStreamingDistributionRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      headers: Schemas.UpdateStreamingDistributionRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
+      params: UpdateStreamingDistributionRequest.mapFields(pick(["Id"])),
+      headers: UpdateStreamingDistributionRequest.mapFields(
+        pick(["IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateStreamingDistributionRequest.mapFields(
-          FxStruct.pick(["StreamingDistributionConfig"]),
+      payload: awsRestXmlRequest(
+        UpdateStreamingDistributionRequest.mapFields(
+          pick(["StreamingDistributionConfig"]),
         ),
-        Schemas.UpdateStreamingDistributionRequest.fields
-          .StreamingDistributionConfig,
+        UpdateStreamingDistributionRequest.fields.StreamingDistributionConfig,
         {
           name: "StreamingDistributionConfig",
           namespace: {
@@ -10082,35 +10087,35 @@ const updateStreamingDistributionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateStreamingDistributionRequest,
-    output: Schemas.UpdateStreamingDistributionResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateStreamingDistributionRequest,
+    output: UpdateStreamingDistributionResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "StreamingDistribution",
             "StreamingDistribution",
-            Schemas.UpdateStreamingDistributionResult.mapFields(
-              FxStruct.pick(["StreamingDistribution"]),
+            UpdateStreamingDistributionResult.mapFields(
+              pick(["StreamingDistribution"]),
             ),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateStreamingDistributionResult.fields.ETag,
+            etag: toCodecStringTree(
+              UpdateStreamingDistributionResult.fields.ETag,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["StreamingDistribution"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["StreamingDistribution"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -10133,7 +10138,7 @@ const updateStreamingDistributionOperation = () =>
       cloudFrontErrorTooManyTrustedSigners,
       cloudFrontErrorTrustedSignerDoesNotExist,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateTrustStoreOperation = () =>
@@ -10142,19 +10147,17 @@ const updateTrustStoreOperation = () =>
     method: "PUT",
     path: "/2020-05-31/trust-store/:Id",
     requestFields: {
-      params: Schemas.UpdateTrustStoreRequest.mapFields(FxStruct.pick(["Id"])),
-      headers: Schemas.UpdateTrustStoreRequest.mapFields(
-        FxStruct.pick(["UseClientCertificateOCSPEndpoint", "IfMatch"]),
+      params: UpdateTrustStoreRequest.mapFields(pick(["Id"])),
+      headers: UpdateTrustStoreRequest.mapFields(
+        pick(["UseClientCertificateOCSPEndpoint", "IfMatch"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateTrustStoreRequest.mapFields(
-          FxStruct.pick(["CaCertificatesBundleSource"]),
-        ),
-        Schemas.UpdateTrustStoreRequest.fields.CaCertificatesBundleSource,
+      payload: awsRestXmlRequest(
+        UpdateTrustStoreRequest.mapFields(pick(["CaCertificatesBundleSource"])),
+        UpdateTrustStoreRequest.fields.CaCertificatesBundleSource,
         {
           name: "CaCertificatesBundleSource",
           namespace: {
@@ -10170,35 +10173,31 @@ const updateTrustStoreOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateTrustStoreRequest,
-    output: Schemas.UpdateTrustStoreResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateTrustStoreRequest,
+    output: UpdateTrustStoreResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "TrustStore",
             "TrustStore",
-            Schemas.UpdateTrustStoreResult.mapFields(
-              FxStruct.pick(["TrustStore"]),
-            ),
+            UpdateTrustStoreResult.mapFields(pick(["TrustStore"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateTrustStoreResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(UpdateTrustStoreResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["TrustStore"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["TrustStore"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -10212,7 +10211,7 @@ const updateTrustStoreOperation = () =>
       cloudFrontErrorInvalidIfMatchVersion,
       cloudFrontErrorPreconditionFailed,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateVpcOriginOperation = () =>
@@ -10221,19 +10220,15 @@ const updateVpcOriginOperation = () =>
     method: "PUT",
     path: "/2020-05-31/vpc-origin/:Id",
     requestFields: {
-      params: Schemas.UpdateVpcOriginRequest.mapFields(FxStruct.pick(["Id"])),
-      headers: Schemas.UpdateVpcOriginRequest.mapFields(
-        FxStruct.pick(["IfMatch"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UpdateVpcOriginRequest.mapFields(pick(["Id"])),
+      headers: UpdateVpcOriginRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateVpcOriginRequest.mapFields(
-          FxStruct.pick(["VpcOriginEndpointConfig"]),
-        ),
-        Schemas.UpdateVpcOriginRequest.fields.VpcOriginEndpointConfig,
+      payload: awsRestXmlRequest(
+        UpdateVpcOriginRequest.mapFields(pick(["VpcOriginEndpointConfig"])),
+        UpdateVpcOriginRequest.fields.VpcOriginEndpointConfig,
         {
           name: "VpcOriginEndpointConfig",
           namespace: {
@@ -10249,35 +10244,31 @@ const updateVpcOriginOperation = () =>
       successBody: "application/xml",
       status: 202,
     },
-    input: Schemas.UpdateVpcOriginRequest,
-    output: Schemas.UpdateVpcOriginResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UpdateVpcOriginRequest,
+    output: UpdateVpcOriginResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "VpcOrigin",
             "VpcOrigin",
-            Schemas.UpdateVpcOriginResult.mapFields(
-              FxStruct.pick(["VpcOrigin"]),
-            ),
+            UpdateVpcOriginResult.mapFields(pick(["VpcOrigin"])),
             false,
           ),
           headers: {
-            etag: FxSchema.toCodecStringTree(
-              Schemas.UpdateVpcOriginResult.fields.ETag,
-            ),
+            etag: toCodecStringTree(UpdateVpcOriginResult.fields.ETag),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 etag: "ETag",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["VpcOrigin"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["VpcOrigin"]),
+            headers: renameKeys(value, {
               ETag: "etag",
             }),
           }),
@@ -10297,7 +10288,7 @@ const updateVpcOriginOperation = () =>
       cloudFrontErrorPreconditionFailed,
       cloudFrontErrorUnsupportedOperation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const verifyDnsConfigurationOperation = () =>
@@ -10306,14 +10297,9 @@ const verifyDnsConfigurationOperation = () =>
     method: "POST",
     path: "/2020-05-31/verify-dns-configuration",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.VerifyDnsConfigurationRequest.mapFields(
-          FxStruct.pick(["Identifier", "Domain"]),
-        ),
-        Schemas.VerifyDnsConfigurationRequest.xmlFields([
-          "Identifier",
-          "Domain",
-        ]),
+      payload: awsRestXmlRequest(
+        VerifyDnsConfigurationRequest.mapFields(pick(["Identifier", "Domain"])),
+        VerifyDnsConfigurationRequest.xmlFields(["Identifier", "Domain"]),
         {
           name: "VerifyDnsConfigurationRequest",
           namespace: {
@@ -10328,28 +10314,28 @@ const verifyDnsConfigurationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.VerifyDnsConfigurationRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: VerifyDnsConfigurationRequest,
+    output: awsRestXmlDocument(
       "VerifyDnsConfigurationResult",
-      Schemas.VerifyDnsConfigurationResult,
+      VerifyDnsConfigurationResult,
     ),
     errors: [
       cloudFrontErrorAccessDenied,
       cloudFrontErrorEntityNotFound,
       cloudFrontErrorInvalidArgument,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 /** The AssociateAlias API operation only supports standard distributions. To move domains between distribution tenants and/or standard distributions, we recommend that you use the UpdateDomainAssociation API operation instead. Success means AWS accepted the request. */
 export const makeAssociateAlias = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(associateAliasOperation()),
   );
 
 /** Associates the WAF web ACL with a distribution tenant. */
 export const makeAssociateDistributionTenantWebACL = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       associateDistributionTenantWebACLOperation(),
     ),
@@ -10357,7 +10343,7 @@ export const makeAssociateDistributionTenantWebACL = () =>
 
 /** Associates the WAF web ACL with a distribution. */
 export const makeAssociateDistributionWebACL = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       associateDistributionWebACLOperation(),
     ),
@@ -10365,25 +10351,25 @@ export const makeAssociateDistributionWebACL = () =>
 
 /** Creates a staging distribution using the configuration of the provided primary distribution. A staging distribution is a copy of an existing distribution (called the primary distribution) that you can use in a continuous deployment workflow. */
 export const makeCopyDistribution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(copyDistributionOperation()),
   );
 
 /** Creates an Anycast static IP list. */
 export const makeCreateAnycastIpList = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createAnycastIpListOperation()),
   );
 
 /** Creates a cache policy. */
 export const makeCreateCachePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createCachePolicyOperation()),
   );
 
 /** Creates a new origin access identity. If you're using Amazon S3 for your origin, you can use an origin access identity to require users to access your content using a CloudFront URL instead of the Amazon S3 URL. For more information about how to use origin access identities, see Serving Private Content through CloudFront in the Amazon CloudFront Developer Guide. */
 export const makeCreateCloudFrontOriginAccessIdentity = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       createCloudFrontOriginAccessIdentityOperation(),
     ),
@@ -10391,19 +10377,19 @@ export const makeCreateCloudFrontOriginAccessIdentity = () =>
 
 /** Creates a connection function. */
 export const makeCreateConnectionFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createConnectionFunctionOperation()),
   );
 
 /** Creates a connection group. */
 export const makeCreateConnectionGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createConnectionGroupOperation()),
   );
 
 /** Creates a continuous deployment policy that distributes traffic for a custom domain name to two different CloudFront distributions. */
 export const makeCreateContinuousDeploymentPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       createContinuousDeploymentPolicyOperation(),
     ),
@@ -10411,25 +10397,25 @@ export const makeCreateContinuousDeploymentPolicy = () =>
 
 /** Creates a CloudFront distribution. */
 export const makeCreateDistribution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createDistributionOperation()),
   );
 
 /** Creates a distribution tenant. */
 export const makeCreateDistributionTenant = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createDistributionTenantOperation()),
   );
 
 /** Create a new distribution with tags. This API operation requires the following IAM permissions: */
 export const makeCreateDistributionWithTags = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createDistributionWithTagsOperation()),
   );
 
 /** Create a new field-level encryption configuration. */
 export const makeCreateFieldLevelEncryptionConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       createFieldLevelEncryptionConfigOperation(),
     ),
@@ -10437,7 +10423,7 @@ export const makeCreateFieldLevelEncryptionConfig = () =>
 
 /** Create a field-level encryption profile. */
 export const makeCreateFieldLevelEncryptionProfile = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       createFieldLevelEncryptionProfileOperation(),
     ),
@@ -10445,19 +10431,19 @@ export const makeCreateFieldLevelEncryptionProfile = () =>
 
 /** Creates a CloudFront function. */
 export const makeCreateFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createFunctionOperation()),
   );
 
 /** Create a new invalidation. For more information, see Invalidating files in the Amazon CloudFront Developer Guide. */
 export const makeCreateInvalidation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createInvalidationOperation()),
   );
 
 /** Creates an invalidation for a distribution tenant. For more information, see Invalidating files in the Amazon CloudFront Developer Guide. */
 export const makeCreateInvalidationForDistributionTenant = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       createInvalidationForDistributionTenantOperation(),
     ),
@@ -10465,19 +10451,19 @@ export const makeCreateInvalidationForDistributionTenant = () =>
 
 /** Creates a key group that you can use with CloudFront signed URLs and signed cookies. */
 export const makeCreateKeyGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createKeyGroupOperation()),
   );
 
 /** Specifies the key value store resource to add to your account. In your account, the key value store names must be unique. You can also import key value store data in JSON format from an S3 bucket by providing a valid ImportSource that you own. */
 export const makeCreateKeyValueStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createKeyValueStoreOperation()),
   );
 
 /** Enables or disables additional Amazon CloudWatch metrics for the specified CloudFront distribution. The additional metrics incur an additional cost. */
 export const makeCreateMonitoringSubscription = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       createMonitoringSubscriptionOperation(),
     ),
@@ -10485,31 +10471,31 @@ export const makeCreateMonitoringSubscription = () =>
 
 /** Creates a new origin access control in CloudFront. After you create an origin access control, you can add it to an origin in a CloudFront distribution so that CloudFront sends authenticated (signed) requests to the origin. */
 export const makeCreateOriginAccessControl = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createOriginAccessControlOperation()),
   );
 
 /** Creates an origin request policy. */
 export const makeCreateOriginRequestPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createOriginRequestPolicyOperation()),
   );
 
 /** Uploads a public key to CloudFront that you can use with signed URLs and signed cookies, or with field-level encryption. */
 export const makeCreatePublicKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createPublicKeyOperation()),
   );
 
 /** Creates a real-time log configuration. */
 export const makeCreateRealtimeLogConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createRealtimeLogConfigOperation()),
   );
 
 /** Creates a response headers policy. */
 export const makeCreateResponseHeadersPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       createResponseHeadersPolicyOperation(),
     ),
@@ -10517,7 +10503,7 @@ export const makeCreateResponseHeadersPolicy = () =>
 
 /** This API is deprecated. Amazon CloudFront is deprecating real-time messaging protocol (RTMP) distributions on December 31, 2020. For more information, read the announcement on the Amazon CloudFront discussion forum. */
 export const makeCreateStreamingDistribution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       createStreamingDistributionOperation(),
     ),
@@ -10525,7 +10511,7 @@ export const makeCreateStreamingDistribution = () =>
 
 /** This API is deprecated. Amazon CloudFront is deprecating real-time messaging protocol (RTMP) distributions on December 31, 2020. For more information, read the announcement on the Amazon CloudFront discussion forum. */
 export const makeCreateStreamingDistributionWithTags = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       createStreamingDistributionWithTagsOperation(),
     ),
@@ -10533,31 +10519,31 @@ export const makeCreateStreamingDistributionWithTags = () =>
 
 /** Creates a trust store. */
 export const makeCreateTrustStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createTrustStoreOperation()),
   );
 
 /** Create an Amazon CloudFront VPC origin. */
 export const makeCreateVpcOrigin = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(createVpcOriginOperation()),
   );
 
 /** Deletes an Anycast static IP list. Success means AWS accepted the request. */
 export const makeDeleteAnycastIpList = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteAnycastIpListOperation()),
   );
 
 /** Deletes a cache policy. Success means AWS accepted the request. */
 export const makeDeleteCachePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteCachePolicyOperation()),
   );
 
 /** Delete an origin access identity. Success means AWS accepted the request. */
 export const makeDeleteCloudFrontOriginAccessIdentity = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       deleteCloudFrontOriginAccessIdentityOperation(),
     ),
@@ -10565,19 +10551,19 @@ export const makeDeleteCloudFrontOriginAccessIdentity = () =>
 
 /** Deletes a connection function. Success means AWS accepted the request. */
 export const makeDeleteConnectionFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteConnectionFunctionOperation()),
   );
 
 /** Deletes a connection group. Success means AWS accepted the request. */
 export const makeDeleteConnectionGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteConnectionGroupOperation()),
   );
 
 /** Deletes a continuous deployment policy. Success means AWS accepted the request. */
 export const makeDeleteContinuousDeploymentPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       deleteContinuousDeploymentPolicyOperation(),
     ),
@@ -10585,19 +10571,19 @@ export const makeDeleteContinuousDeploymentPolicy = () =>
 
 /** Delete a distribution. Success means AWS accepted the request. */
 export const makeDeleteDistribution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteDistributionOperation()),
   );
 
 /** Deletes a distribution tenant. If you use this API operation to delete a distribution tenant that is currently enabled, the request will fail. Success means AWS accepted the request. */
 export const makeDeleteDistributionTenant = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteDistributionTenantOperation()),
   );
 
 /** Remove a field-level encryption configuration. Success means AWS accepted the request. */
 export const makeDeleteFieldLevelEncryptionConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       deleteFieldLevelEncryptionConfigOperation(),
     ),
@@ -10605,7 +10591,7 @@ export const makeDeleteFieldLevelEncryptionConfig = () =>
 
 /** Remove a field-level encryption profile. Success means AWS accepted the request. */
 export const makeDeleteFieldLevelEncryptionProfile = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       deleteFieldLevelEncryptionProfileOperation(),
     ),
@@ -10613,25 +10599,25 @@ export const makeDeleteFieldLevelEncryptionProfile = () =>
 
 /** Deletes a CloudFront function. Success means AWS accepted the request. */
 export const makeDeleteFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteFunctionOperation()),
   );
 
 /** Deletes a key group. Success means AWS accepted the request. */
 export const makeDeleteKeyGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteKeyGroupOperation()),
   );
 
 /** Specifies the key value store to delete. Success means AWS accepted the request. */
 export const makeDeleteKeyValueStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteKeyValueStoreOperation()),
   );
 
 /** Disables additional CloudWatch metrics for the specified CloudFront distribution. */
 export const makeDeleteMonitoringSubscription = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       deleteMonitoringSubscriptionOperation(),
     ),
@@ -10639,37 +10625,37 @@ export const makeDeleteMonitoringSubscription = () =>
 
 /** Deletes a CloudFront origin access control. Success means AWS accepted the request. */
 export const makeDeleteOriginAccessControl = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteOriginAccessControlOperation()),
   );
 
 /** Deletes an origin request policy. Success means AWS accepted the request. */
 export const makeDeleteOriginRequestPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteOriginRequestPolicyOperation()),
   );
 
 /** Remove a public key you previously added to CloudFront. Success means AWS accepted the request. */
 export const makeDeletePublicKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deletePublicKeyOperation()),
   );
 
 /** Deletes a real-time log configuration. Success means AWS accepted the request. */
 export const makeDeleteRealtimeLogConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteRealtimeLogConfigOperation()),
   );
 
 /** Deletes the resource policy attached to the CloudFront resource. Success means AWS accepted the request. */
 export const makeDeleteResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteResourcePolicyOperation()),
   );
 
 /** Deletes a response headers policy. Success means AWS accepted the request. */
 export const makeDeleteResponseHeadersPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       deleteResponseHeadersPolicyOperation(),
     ),
@@ -10677,7 +10663,7 @@ export const makeDeleteResponseHeadersPolicy = () =>
 
 /** Delete a streaming distribution. To delete an RTMP distribution using the CloudFront API, perform the following steps. Success means AWS accepted the request. */
 export const makeDeleteStreamingDistribution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       deleteStreamingDistributionOperation(),
     ),
@@ -10685,37 +10671,37 @@ export const makeDeleteStreamingDistribution = () =>
 
 /** Deletes a trust store. Success means AWS accepted the request. */
 export const makeDeleteTrustStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteTrustStoreOperation()),
   );
 
 /** Delete an Amazon CloudFront VPC origin. */
 export const makeDeleteVpcOrigin = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(deleteVpcOriginOperation()),
   );
 
 /** Describes a connection function. */
 export const makeDescribeConnectionFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(describeConnectionFunctionOperation()),
   );
 
 /** Gets configuration information and metadata about a CloudFront function, but not the function's code. To get a function's code, use GetFunction. */
 export const makeDescribeFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(describeFunctionOperation()),
   );
 
 /** Specifies the key value store and its configuration. */
 export const makeDescribeKeyValueStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(describeKeyValueStoreOperation()),
   );
 
 /** Disassociates a distribution tenant from the WAF web ACL. */
 export const makeDisassociateDistributionTenantWebACL = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       disassociateDistributionTenantWebACLOperation(),
     ),
@@ -10723,7 +10709,7 @@ export const makeDisassociateDistributionTenantWebACL = () =>
 
 /** Disassociates a distribution from the WAF web ACL. */
 export const makeDisassociateDistributionWebACL = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       disassociateDistributionWebACLOperation(),
     ),
@@ -10731,25 +10717,25 @@ export const makeDisassociateDistributionWebACL = () =>
 
 /** Gets an Anycast static IP list. */
 export const makeGetAnycastIpList = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getAnycastIpListOperation()),
   );
 
 /** Gets a cache policy, including the following metadata: */
 export const makeGetCachePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getCachePolicyOperation()),
   );
 
 /** Gets a cache policy configuration. */
 export const makeGetCachePolicyConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getCachePolicyConfigOperation()),
   );
 
 /** Get the information about an origin access identity. */
 export const makeGetCloudFrontOriginAccessIdentity = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getCloudFrontOriginAccessIdentityOperation(),
     ),
@@ -10757,7 +10743,7 @@ export const makeGetCloudFrontOriginAccessIdentity = () =>
 
 /** Get the configuration information about an origin access identity. */
 export const makeGetCloudFrontOriginAccessIdentityConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getCloudFrontOriginAccessIdentityConfigOperation(),
     ),
@@ -10765,19 +10751,19 @@ export const makeGetCloudFrontOriginAccessIdentityConfig = () =>
 
 /** Gets a connection function. */
 export const makeGetConnectionFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getConnectionFunctionOperation()),
   );
 
 /** Gets information about a connection group. */
 export const makeGetConnectionGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getConnectionGroupOperation()),
   );
 
 /** Gets information about a connection group by using the endpoint that you specify. */
 export const makeGetConnectionGroupByRoutingEndpoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getConnectionGroupByRoutingEndpointOperation(),
     ),
@@ -10785,7 +10771,7 @@ export const makeGetConnectionGroupByRoutingEndpoint = () =>
 
 /** Gets a continuous deployment policy, including metadata (the policy's identifier and the date and time when the policy was last modified). */
 export const makeGetContinuousDeploymentPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getContinuousDeploymentPolicyOperation(),
     ),
@@ -10793,7 +10779,7 @@ export const makeGetContinuousDeploymentPolicy = () =>
 
 /** Gets configuration information about a continuous deployment policy. */
 export const makeGetContinuousDeploymentPolicyConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getContinuousDeploymentPolicyConfigOperation(),
     ),
@@ -10801,25 +10787,25 @@ export const makeGetContinuousDeploymentPolicyConfig = () =>
 
 /** Get the information about a distribution. */
 export const makeGetDistribution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getDistributionOperation()),
   );
 
 /** Get the configuration information about a distribution. */
 export const makeGetDistributionConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getDistributionConfigOperation()),
   );
 
 /** Gets information about a distribution tenant. */
 export const makeGetDistributionTenant = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getDistributionTenantOperation()),
   );
 
 /** Gets information about a distribution tenant by the associated domain. */
 export const makeGetDistributionTenantByDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getDistributionTenantByDomainOperation(),
     ),
@@ -10827,13 +10813,13 @@ export const makeGetDistributionTenantByDomain = () =>
 
 /** Get the field-level encryption configuration information. */
 export const makeGetFieldLevelEncryption = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getFieldLevelEncryptionOperation()),
   );
 
 /** Get the field-level encryption configuration information. */
 export const makeGetFieldLevelEncryptionConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getFieldLevelEncryptionConfigOperation(),
     ),
@@ -10841,7 +10827,7 @@ export const makeGetFieldLevelEncryptionConfig = () =>
 
 /** Get the field-level encryption profile information. */
 export const makeGetFieldLevelEncryptionProfile = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getFieldLevelEncryptionProfileOperation(),
     ),
@@ -10849,7 +10835,7 @@ export const makeGetFieldLevelEncryptionProfile = () =>
 
 /** Get the field-level encryption profile configuration information. */
 export const makeGetFieldLevelEncryptionProfileConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getFieldLevelEncryptionProfileConfigOperation(),
     ),
@@ -10857,19 +10843,19 @@ export const makeGetFieldLevelEncryptionProfileConfig = () =>
 
 /** Gets the code of a CloudFront function. To get configuration information and metadata about a function, use DescribeFunction. */
 export const makeGetFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getFunctionOperation()),
   );
 
 /** Get the information about an invalidation. */
 export const makeGetInvalidation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getInvalidationOperation()),
   );
 
 /** Gets information about a specific invalidation for a distribution tenant. */
 export const makeGetInvalidationForDistributionTenant = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getInvalidationForDistributionTenantOperation(),
     ),
@@ -10877,19 +10863,19 @@ export const makeGetInvalidationForDistributionTenant = () =>
 
 /** Gets a key group, including the date and time when the key group was last modified. */
 export const makeGetKeyGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getKeyGroupOperation()),
   );
 
 /** Gets a key group configuration. */
 export const makeGetKeyGroupConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getKeyGroupConfigOperation()),
   );
 
 /** Gets details about the CloudFront managed ACM certificate. */
 export const makeGetManagedCertificateDetails = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getManagedCertificateDetailsOperation(),
     ),
@@ -10897,19 +10883,19 @@ export const makeGetManagedCertificateDetails = () =>
 
 /** Gets information about whether additional CloudWatch metrics are enabled for the specified CloudFront distribution. */
 export const makeGetMonitoringSubscription = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getMonitoringSubscriptionOperation()),
   );
 
 /** Gets a CloudFront origin access control, including its unique identifier. */
 export const makeGetOriginAccessControl = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getOriginAccessControlOperation()),
   );
 
 /** Gets a CloudFront origin access control configuration. */
 export const makeGetOriginAccessControlConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getOriginAccessControlConfigOperation(),
     ),
@@ -10917,13 +10903,13 @@ export const makeGetOriginAccessControlConfig = () =>
 
 /** Gets an origin request policy, including the following metadata: */
 export const makeGetOriginRequestPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getOriginRequestPolicyOperation()),
   );
 
 /** Gets an origin request policy configuration. */
 export const makeGetOriginRequestPolicyConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getOriginRequestPolicyConfigOperation(),
     ),
@@ -10931,37 +10917,37 @@ export const makeGetOriginRequestPolicyConfig = () =>
 
 /** Gets a public key. */
 export const makeGetPublicKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getPublicKeyOperation()),
   );
 
 /** Gets a public key configuration. */
 export const makeGetPublicKeyConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getPublicKeyConfigOperation()),
   );
 
 /** Gets a real-time log configuration. */
 export const makeGetRealtimeLogConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getRealtimeLogConfigOperation()),
   );
 
 /** Retrieves the resource policy for the specified CloudFront resource that you own and have shared. */
 export const makeGetResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getResourcePolicyOperation()),
   );
 
 /** Gets a response headers policy, including metadata (the policy's identifier and the date and time when the policy was last modified). */
 export const makeGetResponseHeadersPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getResponseHeadersPolicyOperation()),
   );
 
 /** Gets a response headers policy configuration. */
 export const makeGetResponseHeadersPolicyConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getResponseHeadersPolicyConfigOperation(),
     ),
@@ -10969,13 +10955,13 @@ export const makeGetResponseHeadersPolicyConfig = () =>
 
 /** Gets information about a specified RTMP distribution, including the distribution configuration. */
 export const makeGetStreamingDistribution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getStreamingDistributionOperation()),
   );
 
 /** Get the configuration information about a streaming distribution. */
 export const makeGetStreamingDistributionConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       getStreamingDistributionConfigOperation(),
     ),
@@ -10983,31 +10969,31 @@ export const makeGetStreamingDistributionConfig = () =>
 
 /** Gets a trust store. */
 export const makeGetTrustStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getTrustStoreOperation()),
   );
 
 /** Get the details of an Amazon CloudFront VPC origin. */
 export const makeGetVpcOrigin = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(getVpcOriginOperation()),
   );
 
 /** Lists your Anycast static IP lists. */
 export const makeListAnycastIpLists = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listAnycastIpListsOperation()),
   );
 
 /** Gets a list of cache policies. */
 export const makeListCachePolicies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listCachePoliciesOperation()),
   );
 
 /** Lists origin access identities. This call returns one page. Use listCloudFrontOriginAccessIdentitiesPages to read subsequent pages. */
 export const makeListCloudFrontOriginAccessIdentities = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listCloudFrontOriginAccessIdentitiesOperation(),
     ),
@@ -11015,25 +11001,25 @@ export const makeListCloudFrontOriginAccessIdentities = () =>
 
 /** The ListConflictingAliases API operation only supports standard distributions. To list domain conflicts for both standard distributions and distribution tenants, we recommend that you use the ListDomainConflicts API operation instead. */
 export const makeListConflictingAliases = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listConflictingAliasesOperation()),
   );
 
 /** Lists connection functions. This call returns one page. Use listConnectionFunctionsPages to read subsequent pages. */
 export const makeListConnectionFunctions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listConnectionFunctionsOperation()),
   );
 
 /** Lists the connection groups in your Amazon Web Services account. This call returns one page. Use listConnectionGroupsPages to read subsequent pages. */
 export const makeListConnectionGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listConnectionGroupsOperation()),
   );
 
 /** Gets a list of the continuous deployment policies in your Amazon Web Services account. */
 export const makeListContinuousDeploymentPolicies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listContinuousDeploymentPoliciesOperation(),
     ),
@@ -11041,13 +11027,13 @@ export const makeListContinuousDeploymentPolicies = () =>
 
 /** Lists the distribution tenants in your Amazon Web Services account. This call returns one page. Use listDistributionTenantsPages to read subsequent pages. */
 export const makeListDistributionTenants = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listDistributionTenantsOperation()),
   );
 
 /** Lists distribution tenants by the customization that you specify. This call returns one page. Use listDistributionTenantsByCustomizationPages to read subsequent pages. */
 export const makeListDistributionTenantsByCustomization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listDistributionTenantsByCustomizationOperation(),
     ),
@@ -11055,13 +11041,13 @@ export const makeListDistributionTenantsByCustomization = () =>
 
 /** List CloudFront distributions. This call returns one page. Use listDistributionsPages to read subsequent pages. */
 export const makeListDistributions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listDistributionsOperation()),
   );
 
 /** Lists the distributions in your account that are associated with the specified AnycastIpListId. */
 export const makeListDistributionsByAnycastIpListId = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listDistributionsByAnycastIpListIdOperation(),
     ),
@@ -11069,7 +11055,7 @@ export const makeListDistributionsByAnycastIpListId = () =>
 
 /** Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified cache policy. */
 export const makeListDistributionsByCachePolicyId = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listDistributionsByCachePolicyIdOperation(),
     ),
@@ -11077,7 +11063,7 @@ export const makeListDistributionsByCachePolicyId = () =>
 
 /** Lists distributions by connection function. This call returns one page. Use listDistributionsByConnectionFunctionPages to read subsequent pages. */
 export const makeListDistributionsByConnectionFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listDistributionsByConnectionFunctionOperation(),
     ),
@@ -11085,7 +11071,7 @@ export const makeListDistributionsByConnectionFunction = () =>
 
 /** Lists the distributions by the connection mode that you specify. This call returns one page. Use listDistributionsByConnectionModePages to read subsequent pages. */
 export const makeListDistributionsByConnectionMode = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listDistributionsByConnectionModeOperation(),
     ),
@@ -11093,7 +11079,7 @@ export const makeListDistributionsByConnectionMode = () =>
 
 /** Gets a list of distribution IDs for distributions that have a cache behavior that references the specified key group. */
 export const makeListDistributionsByKeyGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listDistributionsByKeyGroupOperation(),
     ),
@@ -11101,7 +11087,7 @@ export const makeListDistributionsByKeyGroup = () =>
 
 /** Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified origin request policy. */
 export const makeListDistributionsByOriginRequestPolicyId = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listDistributionsByOriginRequestPolicyIdOperation(),
     ),
@@ -11109,7 +11095,7 @@ export const makeListDistributionsByOriginRequestPolicyId = () =>
 
 /** Lists the CloudFront distributions that are associated with the specified resource that you own. */
 export const makeListDistributionsByOwnedResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listDistributionsByOwnedResourceOperation(),
     ),
@@ -11117,7 +11103,7 @@ export const makeListDistributionsByOwnedResource = () =>
 
 /** Gets a list of distributions that have a cache behavior that's associated with the specified real-time log configuration. */
 export const makeListDistributionsByRealtimeLogConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listDistributionsByRealtimeLogConfigOperation(),
     ),
@@ -11125,7 +11111,7 @@ export const makeListDistributionsByRealtimeLogConfig = () =>
 
 /** Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified response headers policy. */
 export const makeListDistributionsByResponseHeadersPolicyId = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listDistributionsByResponseHeadersPolicyIdOperation(),
     ),
@@ -11133,7 +11119,7 @@ export const makeListDistributionsByResponseHeadersPolicyId = () =>
 
 /** Lists distributions by trust store. This call returns one page. Use listDistributionsByTrustStorePages to read subsequent pages. */
 export const makeListDistributionsByTrustStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listDistributionsByTrustStoreOperation(),
     ),
@@ -11141,7 +11127,7 @@ export const makeListDistributionsByTrustStore = () =>
 
 /** List CloudFront distributions by their VPC origin ID. */
 export const makeListDistributionsByVpcOriginId = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listDistributionsByVpcOriginIdOperation(),
     ),
@@ -11149,7 +11135,7 @@ export const makeListDistributionsByVpcOriginId = () =>
 
 /** List the distributions that are associated with a specified WAF web ACL. */
 export const makeListDistributionsByWebACLId = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listDistributionsByWebACLIdOperation(),
     ),
@@ -11157,13 +11143,13 @@ export const makeListDistributionsByWebACLId = () =>
 
 /** We recommend that you use the ListDomainConflicts API operation to check for domain conflicts, as it supports both standard distributions and distribution tenants. ListConflictingAliases performs similar checks but only supports standard distributions. This call returns one page. Use listDomainConflictsPages to read subsequent pages. */
 export const makeListDomainConflicts = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listDomainConflictsOperation()),
   );
 
 /** List all field-level encryption configurations that have been created in CloudFront for this account. */
 export const makeListFieldLevelEncryptionConfigs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listFieldLevelEncryptionConfigsOperation(),
     ),
@@ -11171,7 +11157,7 @@ export const makeListFieldLevelEncryptionConfigs = () =>
 
 /** Request a list of field-level encryption profiles that have been created in CloudFront for this account. */
 export const makeListFieldLevelEncryptionProfiles = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listFieldLevelEncryptionProfilesOperation(),
     ),
@@ -11179,19 +11165,19 @@ export const makeListFieldLevelEncryptionProfiles = () =>
 
 /** Gets a list of all CloudFront functions in your Amazon Web Services account. */
 export const makeListFunctions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listFunctionsOperation()),
   );
 
 /** Lists invalidation batches. This call returns one page. Use listInvalidationsPages to read subsequent pages. */
 export const makeListInvalidations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listInvalidationsOperation()),
   );
 
 /** Lists the invalidations for a distribution tenant. This call returns one page. Use listInvalidationsForDistributionTenantPages to read subsequent pages. */
 export const makeListInvalidationsForDistributionTenant = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listInvalidationsForDistributionTenantOperation(),
     ),
@@ -11199,43 +11185,43 @@ export const makeListInvalidationsForDistributionTenant = () =>
 
 /** Gets a list of key groups. */
 export const makeListKeyGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listKeyGroupsOperation()),
   );
 
 /** Specifies the key value stores to list. This call returns one page. Use listKeyValueStoresPages to read subsequent pages. */
 export const makeListKeyValueStores = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listKeyValueStoresOperation()),
   );
 
 /** Gets the list of CloudFront origin access controls (OACs) in this Amazon Web Services account. This call returns one page. Use listOriginAccessControlsPages to read subsequent pages. */
 export const makeListOriginAccessControls = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listOriginAccessControlsOperation()),
   );
 
 /** Gets a list of origin request policies. */
 export const makeListOriginRequestPolicies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listOriginRequestPoliciesOperation()),
   );
 
 /** List all public keys that have been added to CloudFront for this account. This call returns one page. Use listPublicKeysPages to read subsequent pages. */
 export const makeListPublicKeys = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listPublicKeysOperation()),
   );
 
 /** Gets a list of real-time log configurations. */
 export const makeListRealtimeLogConfigs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listRealtimeLogConfigsOperation()),
   );
 
 /** Gets a list of response headers policies. */
 export const makeListResponseHeadersPolicies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       listResponseHeadersPoliciesOperation(),
     ),
@@ -11243,85 +11229,85 @@ export const makeListResponseHeadersPolicies = () =>
 
 /** List streaming distributions. This call returns one page. Use listStreamingDistributionsPages to read subsequent pages. */
 export const makeListStreamingDistributions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listStreamingDistributionsOperation()),
   );
 
 /** List tags for a CloudFront resource. For more information, see Tagging a distribution in the Amazon CloudFront Developer Guide. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listTagsForResourceOperation()),
   );
 
 /** Lists trust stores. This call returns one page. Use listTrustStoresPages to read subsequent pages. */
 export const makeListTrustStores = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listTrustStoresOperation()),
   );
 
 /** List the CloudFront VPC origins in your account. */
 export const makeListVpcOrigins = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(listVpcOriginsOperation()),
   );
 
 /** Publishes a connection function. */
 export const makePublishConnectionFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(publishConnectionFunctionOperation()),
   );
 
 /** Publishes a CloudFront function by copying the function code from the DEVELOPMENT stage to LIVE. This automatically updates all cache behaviors that are using this function to use the newly published copy in the LIVE stage. */
 export const makePublishFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(publishFunctionOperation()),
   );
 
 /** Creates a resource control policy for a given CloudFront resource. */
 export const makePutResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(putResourcePolicyOperation()),
   );
 
 /** Add tags to a CloudFront resource. For more information, see Tagging a distribution in the Amazon CloudFront Developer Guide. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(tagResourceOperation()),
   );
 
 /** Tests a connection function. */
 export const makeTestConnectionFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(testConnectionFunctionOperation()),
   );
 
 /** Tests a CloudFront function. */
 export const makeTestFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(testFunctionOperation()),
   );
 
 /** Remove tags from a CloudFront resource. For more information, see Tagging a distribution in the Amazon CloudFront Developer Guide. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(untagResourceOperation()),
   );
 
 /** Updates an Anycast static IP list. */
 export const makeUpdateAnycastIpList = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateAnycastIpListOperation()),
   );
 
 /** Updates a cache policy configuration. */
 export const makeUpdateCachePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateCachePolicyOperation()),
   );
 
 /** Update an origin access identity. */
 export const makeUpdateCloudFrontOriginAccessIdentity = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       updateCloudFrontOriginAccessIdentityOperation(),
     ),
@@ -11329,19 +11315,19 @@ export const makeUpdateCloudFrontOriginAccessIdentity = () =>
 
 /** Updates a connection function. */
 export const makeUpdateConnectionFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateConnectionFunctionOperation()),
   );
 
 /** Updates a connection group. */
 export const makeUpdateConnectionGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateConnectionGroupOperation()),
   );
 
 /** Updates a continuous deployment policy. You can update a continuous deployment policy to enable or disable it, to change the percentage of traffic that it sends to the staging distribution, or to change the staging distribution that it sends traffic to. */
 export const makeUpdateContinuousDeploymentPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       updateContinuousDeploymentPolicyOperation(),
     ),
@@ -11349,19 +11335,19 @@ export const makeUpdateContinuousDeploymentPolicy = () =>
 
 /** Updates the configuration for a CloudFront distribution. */
 export const makeUpdateDistribution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateDistributionOperation()),
   );
 
 /** Updates a distribution tenant. */
 export const makeUpdateDistributionTenant = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateDistributionTenantOperation()),
   );
 
 /** Copies the staging distribution's configuration to its corresponding primary distribution. The primary distribution retains its Aliases (also known as alternate domain names or CNAMEs) and ContinuousDeploymentPolicyId value, but otherwise its configuration is overwritten to match the staging distribution. */
 export const makeUpdateDistributionWithStagingConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       updateDistributionWithStagingConfigOperation(),
     ),
@@ -11369,13 +11355,13 @@ export const makeUpdateDistributionWithStagingConfig = () =>
 
 /** We recommend that you use the UpdateDomainAssociation API operation to move a domain association, as it supports both standard distributions and distribution tenants. AssociateAlias performs similar checks but only supports standard distributions. */
 export const makeUpdateDomainAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateDomainAssociationOperation()),
   );
 
 /** Update a field-level encryption configuration. */
 export const makeUpdateFieldLevelEncryptionConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       updateFieldLevelEncryptionConfigOperation(),
     ),
@@ -11383,7 +11369,7 @@ export const makeUpdateFieldLevelEncryptionConfig = () =>
 
 /** Update a field-level encryption profile. */
 export const makeUpdateFieldLevelEncryptionProfile = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       updateFieldLevelEncryptionProfileOperation(),
     ),
@@ -11391,49 +11377,49 @@ export const makeUpdateFieldLevelEncryptionProfile = () =>
 
 /** Updates a CloudFront function. */
 export const makeUpdateFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateFunctionOperation()),
   );
 
 /** Updates a key group. */
 export const makeUpdateKeyGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateKeyGroupOperation()),
   );
 
 /** Specifies the key value store to update. */
 export const makeUpdateKeyValueStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateKeyValueStoreOperation()),
   );
 
 /** Updates a CloudFront origin access control. */
 export const makeUpdateOriginAccessControl = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateOriginAccessControlOperation()),
   );
 
 /** Updates an origin request policy configuration. */
 export const makeUpdateOriginRequestPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateOriginRequestPolicyOperation()),
   );
 
 /** Update public key information. Note that the only value you can change is the comment. */
 export const makeUpdatePublicKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updatePublicKeyOperation()),
   );
 
 /** Updates a real-time log configuration. */
 export const makeUpdateRealtimeLogConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateRealtimeLogConfigOperation()),
   );
 
 /** Updates a response headers policy. */
 export const makeUpdateResponseHeadersPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       updateResponseHeadersPolicyOperation(),
     ),
@@ -11441,7 +11427,7 @@ export const makeUpdateResponseHeadersPolicy = () =>
 
 /** Update a streaming distribution. */
 export const makeUpdateStreamingDistribution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(
       updateStreamingDistributionOperation(),
     ),
@@ -11449,642 +11435,624 @@ export const makeUpdateStreamingDistribution = () =>
 
 /** Updates a trust store. */
 export const makeUpdateTrustStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateTrustStoreOperation()),
   );
 
 /** Update an Amazon CloudFront VPC origin in your account. */
 export const makeUpdateVpcOrigin = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(updateVpcOriginOperation()),
   );
 
 /** Verify the DNS configuration for your domain names. This API operation checks whether your domain name points to the correct routing endpoint of the connection group, such as d111111abcdef8.cloudfront.net. You can use this API operation to troubleshoot and resolve DNS configuration issues. */
 export const makeVerifyDnsConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontService)(verifyDnsConfigurationOperation()),
   );
 
 /** The makeCloudFrontClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeCloudFrontClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(cloudFrontService);
-    const bindOperationPages = aws.bindOperationPages(cloudFrontService);
-    const listCloudFrontOriginAccessIdentitiesOperationDefinition =
-      listCloudFrontOriginAccessIdentitiesOperation();
-    const listConnectionFunctionsOperationDefinition =
-      listConnectionFunctionsOperation();
-    const listConnectionGroupsOperationDefinition =
-      listConnectionGroupsOperation();
-    const listDistributionTenantsOperationDefinition =
-      listDistributionTenantsOperation();
-    const listDistributionTenantsByCustomizationOperationDefinition =
-      listDistributionTenantsByCustomizationOperation();
-    const listDistributionsOperationDefinition = listDistributionsOperation();
-    const listDistributionsByConnectionFunctionOperationDefinition =
-      listDistributionsByConnectionFunctionOperation();
-    const listDistributionsByConnectionModeOperationDefinition =
-      listDistributionsByConnectionModeOperation();
-    const listDistributionsByTrustStoreOperationDefinition =
-      listDistributionsByTrustStoreOperation();
-    const listDomainConflictsOperationDefinition =
-      listDomainConflictsOperation();
-    const listInvalidationsOperationDefinition = listInvalidationsOperation();
-    const listInvalidationsForDistributionTenantOperationDefinition =
-      listInvalidationsForDistributionTenantOperation();
-    const listKeyValueStoresOperationDefinition = listKeyValueStoresOperation();
-    const listOriginAccessControlsOperationDefinition =
-      listOriginAccessControlsOperation();
-    const listPublicKeysOperationDefinition = listPublicKeysOperation();
-    const listStreamingDistributionsOperationDefinition =
-      listStreamingDistributionsOperation();
-    const listTrustStoresOperationDefinition = listTrustStoresOperation();
-    return {
-      /** The AssociateAlias API operation only supports standard distributions. To move domains between distribution tenants and/or standard distributions, we recommend that you use the UpdateDomainAssociation API operation instead. Success means AWS accepted the request. */
-      associateAlias: bindOperation(associateAliasOperation()),
-      /** Associates the WAF web ACL with a distribution tenant. */
-      associateDistributionTenantWebACL: bindOperation(
-        associateDistributionTenantWebACLOperation(),
-      ),
-      /** Associates the WAF web ACL with a distribution. */
-      associateDistributionWebACL: bindOperation(
-        associateDistributionWebACLOperation(),
-      ),
-      /** Creates a staging distribution using the configuration of the provided primary distribution. A staging distribution is a copy of an existing distribution (called the primary distribution) that you can use in a continuous deployment workflow. */
-      copyDistribution: bindOperation(copyDistributionOperation()),
-      /** Creates an Anycast static IP list. */
-      createAnycastIpList: bindOperation(createAnycastIpListOperation()),
-      /** Creates a cache policy. */
-      createCachePolicy: bindOperation(createCachePolicyOperation()),
-      /** Creates a new origin access identity. If you're using Amazon S3 for your origin, you can use an origin access identity to require users to access your content using a CloudFront URL instead of the Amazon S3 URL. For more information about how to use origin access identities, see Serving Private Content through CloudFront in the Amazon CloudFront Developer Guide. */
-      createCloudFrontOriginAccessIdentity: bindOperation(
-        createCloudFrontOriginAccessIdentityOperation(),
-      ),
-      /** Creates a connection function. */
-      createConnectionFunction: bindOperation(
-        createConnectionFunctionOperation(),
-      ),
-      /** Creates a connection group. */
-      createConnectionGroup: bindOperation(createConnectionGroupOperation()),
-      /** Creates a continuous deployment policy that distributes traffic for a custom domain name to two different CloudFront distributions. */
-      createContinuousDeploymentPolicy: bindOperation(
-        createContinuousDeploymentPolicyOperation(),
-      ),
-      /** Creates a CloudFront distribution. */
-      createDistribution: bindOperation(createDistributionOperation()),
-      /** Creates a distribution tenant. */
-      createDistributionTenant: bindOperation(
-        createDistributionTenantOperation(),
-      ),
-      /** Create a new distribution with tags. This API operation requires the following IAM permissions: */
-      createDistributionWithTags: bindOperation(
-        createDistributionWithTagsOperation(),
-      ),
-      /** Create a new field-level encryption configuration. */
-      createFieldLevelEncryptionConfig: bindOperation(
-        createFieldLevelEncryptionConfigOperation(),
-      ),
-      /** Create a field-level encryption profile. */
-      createFieldLevelEncryptionProfile: bindOperation(
-        createFieldLevelEncryptionProfileOperation(),
-      ),
-      /** Creates a CloudFront function. */
-      createFunction: bindOperation(createFunctionOperation()),
-      /** Create a new invalidation. For more information, see Invalidating files in the Amazon CloudFront Developer Guide. */
-      createInvalidation: bindOperation(createInvalidationOperation()),
-      /** Creates an invalidation for a distribution tenant. For more information, see Invalidating files in the Amazon CloudFront Developer Guide. */
-      createInvalidationForDistributionTenant: bindOperation(
-        createInvalidationForDistributionTenantOperation(),
-      ),
-      /** Creates a key group that you can use with CloudFront signed URLs and signed cookies. */
-      createKeyGroup: bindOperation(createKeyGroupOperation()),
-      /** Specifies the key value store resource to add to your account. In your account, the key value store names must be unique. You can also import key value store data in JSON format from an S3 bucket by providing a valid ImportSource that you own. */
-      createKeyValueStore: bindOperation(createKeyValueStoreOperation()),
-      /** Enables or disables additional Amazon CloudWatch metrics for the specified CloudFront distribution. The additional metrics incur an additional cost. */
-      createMonitoringSubscription: bindOperation(
-        createMonitoringSubscriptionOperation(),
-      ),
-      /** Creates a new origin access control in CloudFront. After you create an origin access control, you can add it to an origin in a CloudFront distribution so that CloudFront sends authenticated (signed) requests to the origin. */
-      createOriginAccessControl: bindOperation(
-        createOriginAccessControlOperation(),
-      ),
-      /** Creates an origin request policy. */
-      createOriginRequestPolicy: bindOperation(
-        createOriginRequestPolicyOperation(),
-      ),
-      /** Uploads a public key to CloudFront that you can use with signed URLs and signed cookies, or with field-level encryption. */
-      createPublicKey: bindOperation(createPublicKeyOperation()),
-      /** Creates a real-time log configuration. */
-      createRealtimeLogConfig: bindOperation(
-        createRealtimeLogConfigOperation(),
-      ),
-      /** Creates a response headers policy. */
-      createResponseHeadersPolicy: bindOperation(
-        createResponseHeadersPolicyOperation(),
-      ),
-      /** This API is deprecated. Amazon CloudFront is deprecating real-time messaging protocol (RTMP) distributions on December 31, 2020. For more information, read the announcement on the Amazon CloudFront discussion forum. */
-      createStreamingDistribution: bindOperation(
-        createStreamingDistributionOperation(),
-      ),
-      /** This API is deprecated. Amazon CloudFront is deprecating real-time messaging protocol (RTMP) distributions on December 31, 2020. For more information, read the announcement on the Amazon CloudFront discussion forum. */
-      createStreamingDistributionWithTags: bindOperation(
-        createStreamingDistributionWithTagsOperation(),
-      ),
-      /** Creates a trust store. */
-      createTrustStore: bindOperation(createTrustStoreOperation()),
-      /** Create an Amazon CloudFront VPC origin. */
-      createVpcOrigin: bindOperation(createVpcOriginOperation()),
-      /** Deletes an Anycast static IP list. Success means AWS accepted the request. */
-      deleteAnycastIpList: bindOperation(deleteAnycastIpListOperation()),
-      /** Deletes a cache policy. Success means AWS accepted the request. */
-      deleteCachePolicy: bindOperation(deleteCachePolicyOperation()),
-      /** Delete an origin access identity. Success means AWS accepted the request. */
-      deleteCloudFrontOriginAccessIdentity: bindOperation(
-        deleteCloudFrontOriginAccessIdentityOperation(),
-      ),
-      /** Deletes a connection function. Success means AWS accepted the request. */
-      deleteConnectionFunction: bindOperation(
-        deleteConnectionFunctionOperation(),
-      ),
-      /** Deletes a connection group. Success means AWS accepted the request. */
-      deleteConnectionGroup: bindOperation(deleteConnectionGroupOperation()),
-      /** Deletes a continuous deployment policy. Success means AWS accepted the request. */
-      deleteContinuousDeploymentPolicy: bindOperation(
-        deleteContinuousDeploymentPolicyOperation(),
-      ),
-      /** Delete a distribution. Success means AWS accepted the request. */
-      deleteDistribution: bindOperation(deleteDistributionOperation()),
-      /** Deletes a distribution tenant. If you use this API operation to delete a distribution tenant that is currently enabled, the request will fail. Success means AWS accepted the request. */
-      deleteDistributionTenant: bindOperation(
-        deleteDistributionTenantOperation(),
-      ),
-      /** Remove a field-level encryption configuration. Success means AWS accepted the request. */
-      deleteFieldLevelEncryptionConfig: bindOperation(
-        deleteFieldLevelEncryptionConfigOperation(),
-      ),
-      /** Remove a field-level encryption profile. Success means AWS accepted the request. */
-      deleteFieldLevelEncryptionProfile: bindOperation(
-        deleteFieldLevelEncryptionProfileOperation(),
-      ),
-      /** Deletes a CloudFront function. Success means AWS accepted the request. */
-      deleteFunction: bindOperation(deleteFunctionOperation()),
-      /** Deletes a key group. Success means AWS accepted the request. */
-      deleteKeyGroup: bindOperation(deleteKeyGroupOperation()),
-      /** Specifies the key value store to delete. Success means AWS accepted the request. */
-      deleteKeyValueStore: bindOperation(deleteKeyValueStoreOperation()),
-      /** Disables additional CloudWatch metrics for the specified CloudFront distribution. */
-      deleteMonitoringSubscription: bindOperation(
-        deleteMonitoringSubscriptionOperation(),
-      ),
-      /** Deletes a CloudFront origin access control. Success means AWS accepted the request. */
-      deleteOriginAccessControl: bindOperation(
-        deleteOriginAccessControlOperation(),
-      ),
-      /** Deletes an origin request policy. Success means AWS accepted the request. */
-      deleteOriginRequestPolicy: bindOperation(
-        deleteOriginRequestPolicyOperation(),
-      ),
-      /** Remove a public key you previously added to CloudFront. Success means AWS accepted the request. */
-      deletePublicKey: bindOperation(deletePublicKeyOperation()),
-      /** Deletes a real-time log configuration. Success means AWS accepted the request. */
-      deleteRealtimeLogConfig: bindOperation(
-        deleteRealtimeLogConfigOperation(),
-      ),
-      /** Deletes the resource policy attached to the CloudFront resource. Success means AWS accepted the request. */
-      deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
-      /** Deletes a response headers policy. Success means AWS accepted the request. */
-      deleteResponseHeadersPolicy: bindOperation(
-        deleteResponseHeadersPolicyOperation(),
-      ),
-      /** Delete a streaming distribution. To delete an RTMP distribution using the CloudFront API, perform the following steps. Success means AWS accepted the request. */
-      deleteStreamingDistribution: bindOperation(
-        deleteStreamingDistributionOperation(),
-      ),
-      /** Deletes a trust store. Success means AWS accepted the request. */
-      deleteTrustStore: bindOperation(deleteTrustStoreOperation()),
-      /** Delete an Amazon CloudFront VPC origin. */
-      deleteVpcOrigin: bindOperation(deleteVpcOriginOperation()),
-      /** Describes a connection function. */
-      describeConnectionFunction: bindOperation(
-        describeConnectionFunctionOperation(),
-      ),
-      /** Gets configuration information and metadata about a CloudFront function, but not the function's code. To get a function's code, use GetFunction. */
-      describeFunction: bindOperation(describeFunctionOperation()),
-      /** Specifies the key value store and its configuration. */
-      describeKeyValueStore: bindOperation(describeKeyValueStoreOperation()),
-      /** Disassociates a distribution tenant from the WAF web ACL. */
-      disassociateDistributionTenantWebACL: bindOperation(
-        disassociateDistributionTenantWebACLOperation(),
-      ),
-      /** Disassociates a distribution from the WAF web ACL. */
-      disassociateDistributionWebACL: bindOperation(
-        disassociateDistributionWebACLOperation(),
-      ),
-      /** Gets an Anycast static IP list. */
-      getAnycastIpList: bindOperation(getAnycastIpListOperation()),
-      /** Gets a cache policy, including the following metadata: */
-      getCachePolicy: bindOperation(getCachePolicyOperation()),
-      /** Gets a cache policy configuration. */
-      getCachePolicyConfig: bindOperation(getCachePolicyConfigOperation()),
-      /** Get the information about an origin access identity. */
-      getCloudFrontOriginAccessIdentity: bindOperation(
-        getCloudFrontOriginAccessIdentityOperation(),
-      ),
-      /** Get the configuration information about an origin access identity. */
-      getCloudFrontOriginAccessIdentityConfig: bindOperation(
-        getCloudFrontOriginAccessIdentityConfigOperation(),
-      ),
-      /** Gets a connection function. */
-      getConnectionFunction: bindOperation(getConnectionFunctionOperation()),
-      /** Gets information about a connection group. */
-      getConnectionGroup: bindOperation(getConnectionGroupOperation()),
-      /** Gets information about a connection group by using the endpoint that you specify. */
-      getConnectionGroupByRoutingEndpoint: bindOperation(
-        getConnectionGroupByRoutingEndpointOperation(),
-      ),
-      /** Gets a continuous deployment policy, including metadata (the policy's identifier and the date and time when the policy was last modified). */
-      getContinuousDeploymentPolicy: bindOperation(
-        getContinuousDeploymentPolicyOperation(),
-      ),
-      /** Gets configuration information about a continuous deployment policy. */
-      getContinuousDeploymentPolicyConfig: bindOperation(
-        getContinuousDeploymentPolicyConfigOperation(),
-      ),
-      /** Get the information about a distribution. */
-      getDistribution: bindOperation(getDistributionOperation()),
-      /** Get the configuration information about a distribution. */
-      getDistributionConfig: bindOperation(getDistributionConfigOperation()),
-      /** Gets information about a distribution tenant. */
-      getDistributionTenant: bindOperation(getDistributionTenantOperation()),
-      /** Gets information about a distribution tenant by the associated domain. */
-      getDistributionTenantByDomain: bindOperation(
-        getDistributionTenantByDomainOperation(),
-      ),
-      /** Get the field-level encryption configuration information. */
-      getFieldLevelEncryption: bindOperation(
-        getFieldLevelEncryptionOperation(),
-      ),
-      /** Get the field-level encryption configuration information. */
-      getFieldLevelEncryptionConfig: bindOperation(
-        getFieldLevelEncryptionConfigOperation(),
-      ),
-      /** Get the field-level encryption profile information. */
-      getFieldLevelEncryptionProfile: bindOperation(
-        getFieldLevelEncryptionProfileOperation(),
-      ),
-      /** Get the field-level encryption profile configuration information. */
-      getFieldLevelEncryptionProfileConfig: bindOperation(
-        getFieldLevelEncryptionProfileConfigOperation(),
-      ),
-      /** Gets the code of a CloudFront function. To get configuration information and metadata about a function, use DescribeFunction. */
-      getFunction: bindOperation(getFunctionOperation()),
-      /** Get the information about an invalidation. */
-      getInvalidation: bindOperation(getInvalidationOperation()),
-      /** Gets information about a specific invalidation for a distribution tenant. */
-      getInvalidationForDistributionTenant: bindOperation(
-        getInvalidationForDistributionTenantOperation(),
-      ),
-      /** Gets a key group, including the date and time when the key group was last modified. */
-      getKeyGroup: bindOperation(getKeyGroupOperation()),
-      /** Gets a key group configuration. */
-      getKeyGroupConfig: bindOperation(getKeyGroupConfigOperation()),
-      /** Gets details about the CloudFront managed ACM certificate. */
-      getManagedCertificateDetails: bindOperation(
-        getManagedCertificateDetailsOperation(),
-      ),
-      /** Gets information about whether additional CloudWatch metrics are enabled for the specified CloudFront distribution. */
-      getMonitoringSubscription: bindOperation(
-        getMonitoringSubscriptionOperation(),
-      ),
-      /** Gets a CloudFront origin access control, including its unique identifier. */
-      getOriginAccessControl: bindOperation(getOriginAccessControlOperation()),
-      /** Gets a CloudFront origin access control configuration. */
-      getOriginAccessControlConfig: bindOperation(
-        getOriginAccessControlConfigOperation(),
-      ),
-      /** Gets an origin request policy, including the following metadata: */
-      getOriginRequestPolicy: bindOperation(getOriginRequestPolicyOperation()),
-      /** Gets an origin request policy configuration. */
-      getOriginRequestPolicyConfig: bindOperation(
-        getOriginRequestPolicyConfigOperation(),
-      ),
-      /** Gets a public key. */
-      getPublicKey: bindOperation(getPublicKeyOperation()),
-      /** Gets a public key configuration. */
-      getPublicKeyConfig: bindOperation(getPublicKeyConfigOperation()),
-      /** Gets a real-time log configuration. */
-      getRealtimeLogConfig: bindOperation(getRealtimeLogConfigOperation()),
-      /** Retrieves the resource policy for the specified CloudFront resource that you own and have shared. */
-      getResourcePolicy: bindOperation(getResourcePolicyOperation()),
-      /** Gets a response headers policy, including metadata (the policy's identifier and the date and time when the policy was last modified). */
-      getResponseHeadersPolicy: bindOperation(
-        getResponseHeadersPolicyOperation(),
-      ),
-      /** Gets a response headers policy configuration. */
-      getResponseHeadersPolicyConfig: bindOperation(
-        getResponseHeadersPolicyConfigOperation(),
-      ),
-      /** Gets information about a specified RTMP distribution, including the distribution configuration. */
-      getStreamingDistribution: bindOperation(
-        getStreamingDistributionOperation(),
-      ),
-      /** Get the configuration information about a streaming distribution. */
-      getStreamingDistributionConfig: bindOperation(
-        getStreamingDistributionConfigOperation(),
-      ),
-      /** Gets a trust store. */
-      getTrustStore: bindOperation(getTrustStoreOperation()),
-      /** Get the details of an Amazon CloudFront VPC origin. */
-      getVpcOrigin: bindOperation(getVpcOriginOperation()),
-      /** Lists your Anycast static IP lists. */
-      listAnycastIpLists: bindOperation(listAnycastIpListsOperation()),
-      /** Gets a list of cache policies. */
-      listCachePolicies: bindOperation(listCachePoliciesOperation()),
-      /** Lists origin access identities. This call returns one page. Use listCloudFrontOriginAccessIdentitiesPages to read subsequent pages. */
-      listCloudFrontOriginAccessIdentities: bindOperation(
-        listCloudFrontOriginAccessIdentitiesOperationDefinition,
-      ),
-      /** The ListConflictingAliases API operation only supports standard distributions. To list domain conflicts for both standard distributions and distribution tenants, we recommend that you use the ListDomainConflicts API operation instead. */
-      listConflictingAliases: bindOperation(listConflictingAliasesOperation()),
-      /** Lists connection functions. This call returns one page. Use listConnectionFunctionsPages to read subsequent pages. */
-      listConnectionFunctions: bindOperation(
-        listConnectionFunctionsOperationDefinition,
-      ),
-      /** Lists the connection groups in your Amazon Web Services account. This call returns one page. Use listConnectionGroupsPages to read subsequent pages. */
-      listConnectionGroups: bindOperation(
-        listConnectionGroupsOperationDefinition,
-      ),
-      /** Gets a list of the continuous deployment policies in your Amazon Web Services account. */
-      listContinuousDeploymentPolicies: bindOperation(
-        listContinuousDeploymentPoliciesOperation(),
-      ),
-      /** Lists the distribution tenants in your Amazon Web Services account. This call returns one page. Use listDistributionTenantsPages to read subsequent pages. */
-      listDistributionTenants: bindOperation(
-        listDistributionTenantsOperationDefinition,
-      ),
-      /** Lists distribution tenants by the customization that you specify. This call returns one page. Use listDistributionTenantsByCustomizationPages to read subsequent pages. */
-      listDistributionTenantsByCustomization: bindOperation(
-        listDistributionTenantsByCustomizationOperationDefinition,
-      ),
-      /** List CloudFront distributions. This call returns one page. Use listDistributionsPages to read subsequent pages. */
-      listDistributions: bindOperation(listDistributionsOperationDefinition),
-      /** Lists the distributions in your account that are associated with the specified AnycastIpListId. */
-      listDistributionsByAnycastIpListId: bindOperation(
-        listDistributionsByAnycastIpListIdOperation(),
-      ),
-      /** Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified cache policy. */
-      listDistributionsByCachePolicyId: bindOperation(
-        listDistributionsByCachePolicyIdOperation(),
-      ),
-      /** Lists distributions by connection function. This call returns one page. Use listDistributionsByConnectionFunctionPages to read subsequent pages. */
-      listDistributionsByConnectionFunction: bindOperation(
-        listDistributionsByConnectionFunctionOperationDefinition,
-      ),
-      /** Lists the distributions by the connection mode that you specify. This call returns one page. Use listDistributionsByConnectionModePages to read subsequent pages. */
-      listDistributionsByConnectionMode: bindOperation(
-        listDistributionsByConnectionModeOperationDefinition,
-      ),
-      /** Gets a list of distribution IDs for distributions that have a cache behavior that references the specified key group. */
-      listDistributionsByKeyGroup: bindOperation(
-        listDistributionsByKeyGroupOperation(),
-      ),
-      /** Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified origin request policy. */
-      listDistributionsByOriginRequestPolicyId: bindOperation(
-        listDistributionsByOriginRequestPolicyIdOperation(),
-      ),
-      /** Lists the CloudFront distributions that are associated with the specified resource that you own. */
-      listDistributionsByOwnedResource: bindOperation(
-        listDistributionsByOwnedResourceOperation(),
-      ),
-      /** Gets a list of distributions that have a cache behavior that's associated with the specified real-time log configuration. */
-      listDistributionsByRealtimeLogConfig: bindOperation(
-        listDistributionsByRealtimeLogConfigOperation(),
-      ),
-      /** Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified response headers policy. */
-      listDistributionsByResponseHeadersPolicyId: bindOperation(
-        listDistributionsByResponseHeadersPolicyIdOperation(),
-      ),
-      /** Lists distributions by trust store. This call returns one page. Use listDistributionsByTrustStorePages to read subsequent pages. */
-      listDistributionsByTrustStore: bindOperation(
-        listDistributionsByTrustStoreOperationDefinition,
-      ),
-      /** List CloudFront distributions by their VPC origin ID. */
-      listDistributionsByVpcOriginId: bindOperation(
-        listDistributionsByVpcOriginIdOperation(),
-      ),
-      /** List the distributions that are associated with a specified WAF web ACL. */
-      listDistributionsByWebACLId: bindOperation(
-        listDistributionsByWebACLIdOperation(),
-      ),
-      /** We recommend that you use the ListDomainConflicts API operation to check for domain conflicts, as it supports both standard distributions and distribution tenants. ListConflictingAliases performs similar checks but only supports standard distributions. This call returns one page. Use listDomainConflictsPages to read subsequent pages. */
-      listDomainConflicts: bindOperation(
-        listDomainConflictsOperationDefinition,
-      ),
-      /** List all field-level encryption configurations that have been created in CloudFront for this account. */
-      listFieldLevelEncryptionConfigs: bindOperation(
-        listFieldLevelEncryptionConfigsOperation(),
-      ),
-      /** Request a list of field-level encryption profiles that have been created in CloudFront for this account. */
-      listFieldLevelEncryptionProfiles: bindOperation(
-        listFieldLevelEncryptionProfilesOperation(),
-      ),
-      /** Gets a list of all CloudFront functions in your Amazon Web Services account. */
-      listFunctions: bindOperation(listFunctionsOperation()),
-      /** Lists invalidation batches. This call returns one page. Use listInvalidationsPages to read subsequent pages. */
-      listInvalidations: bindOperation(listInvalidationsOperationDefinition),
-      /** Lists the invalidations for a distribution tenant. This call returns one page. Use listInvalidationsForDistributionTenantPages to read subsequent pages. */
-      listInvalidationsForDistributionTenant: bindOperation(
-        listInvalidationsForDistributionTenantOperationDefinition,
-      ),
-      /** Gets a list of key groups. */
-      listKeyGroups: bindOperation(listKeyGroupsOperation()),
-      /** Specifies the key value stores to list. This call returns one page. Use listKeyValueStoresPages to read subsequent pages. */
-      listKeyValueStores: bindOperation(listKeyValueStoresOperationDefinition),
-      /** Gets the list of CloudFront origin access controls (OACs) in this Amazon Web Services account. This call returns one page. Use listOriginAccessControlsPages to read subsequent pages. */
-      listOriginAccessControls: bindOperation(
-        listOriginAccessControlsOperationDefinition,
-      ),
-      /** Gets a list of origin request policies. */
-      listOriginRequestPolicies: bindOperation(
-        listOriginRequestPoliciesOperation(),
-      ),
-      /** List all public keys that have been added to CloudFront for this account. This call returns one page. Use listPublicKeysPages to read subsequent pages. */
-      listPublicKeys: bindOperation(listPublicKeysOperationDefinition),
-      /** Gets a list of real-time log configurations. */
-      listRealtimeLogConfigs: bindOperation(listRealtimeLogConfigsOperation()),
-      /** Gets a list of response headers policies. */
-      listResponseHeadersPolicies: bindOperation(
-        listResponseHeadersPoliciesOperation(),
-      ),
-      /** List streaming distributions. This call returns one page. Use listStreamingDistributionsPages to read subsequent pages. */
-      listStreamingDistributions: bindOperation(
-        listStreamingDistributionsOperationDefinition,
-      ),
-      /** List tags for a CloudFront resource. For more information, see Tagging a distribution in the Amazon CloudFront Developer Guide. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Lists trust stores. This call returns one page. Use listTrustStoresPages to read subsequent pages. */
-      listTrustStores: bindOperation(listTrustStoresOperationDefinition),
-      /** List the CloudFront VPC origins in your account. */
-      listVpcOrigins: bindOperation(listVpcOriginsOperation()),
-      /** Publishes a connection function. */
-      publishConnectionFunction: bindOperation(
-        publishConnectionFunctionOperation(),
-      ),
-      /** Publishes a CloudFront function by copying the function code from the DEVELOPMENT stage to LIVE. This automatically updates all cache behaviors that are using this function to use the newly published copy in the LIVE stage. */
-      publishFunction: bindOperation(publishFunctionOperation()),
-      /** Creates a resource control policy for a given CloudFront resource. */
-      putResourcePolicy: bindOperation(putResourcePolicyOperation()),
-      /** Add tags to a CloudFront resource. For more information, see Tagging a distribution in the Amazon CloudFront Developer Guide. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Tests a connection function. */
-      testConnectionFunction: bindOperation(testConnectionFunctionOperation()),
-      /** Tests a CloudFront function. */
-      testFunction: bindOperation(testFunctionOperation()),
-      /** Remove tags from a CloudFront resource. For more information, see Tagging a distribution in the Amazon CloudFront Developer Guide. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates an Anycast static IP list. */
-      updateAnycastIpList: bindOperation(updateAnycastIpListOperation()),
-      /** Updates a cache policy configuration. */
-      updateCachePolicy: bindOperation(updateCachePolicyOperation()),
-      /** Update an origin access identity. */
-      updateCloudFrontOriginAccessIdentity: bindOperation(
-        updateCloudFrontOriginAccessIdentityOperation(),
-      ),
-      /** Updates a connection function. */
-      updateConnectionFunction: bindOperation(
-        updateConnectionFunctionOperation(),
-      ),
-      /** Updates a connection group. */
-      updateConnectionGroup: bindOperation(updateConnectionGroupOperation()),
-      /** Updates a continuous deployment policy. You can update a continuous deployment policy to enable or disable it, to change the percentage of traffic that it sends to the staging distribution, or to change the staging distribution that it sends traffic to. */
-      updateContinuousDeploymentPolicy: bindOperation(
-        updateContinuousDeploymentPolicyOperation(),
-      ),
-      /** Updates the configuration for a CloudFront distribution. */
-      updateDistribution: bindOperation(updateDistributionOperation()),
-      /** Updates a distribution tenant. */
-      updateDistributionTenant: bindOperation(
-        updateDistributionTenantOperation(),
-      ),
-      /** Copies the staging distribution's configuration to its corresponding primary distribution. The primary distribution retains its Aliases (also known as alternate domain names or CNAMEs) and ContinuousDeploymentPolicyId value, but otherwise its configuration is overwritten to match the staging distribution. */
-      updateDistributionWithStagingConfig: bindOperation(
-        updateDistributionWithStagingConfigOperation(),
-      ),
-      /** We recommend that you use the UpdateDomainAssociation API operation to move a domain association, as it supports both standard distributions and distribution tenants. AssociateAlias performs similar checks but only supports standard distributions. */
-      updateDomainAssociation: bindOperation(
-        updateDomainAssociationOperation(),
-      ),
-      /** Update a field-level encryption configuration. */
-      updateFieldLevelEncryptionConfig: bindOperation(
-        updateFieldLevelEncryptionConfigOperation(),
-      ),
-      /** Update a field-level encryption profile. */
-      updateFieldLevelEncryptionProfile: bindOperation(
-        updateFieldLevelEncryptionProfileOperation(),
-      ),
-      /** Updates a CloudFront function. */
-      updateFunction: bindOperation(updateFunctionOperation()),
-      /** Updates a key group. */
-      updateKeyGroup: bindOperation(updateKeyGroupOperation()),
-      /** Specifies the key value store to update. */
-      updateKeyValueStore: bindOperation(updateKeyValueStoreOperation()),
-      /** Updates a CloudFront origin access control. */
-      updateOriginAccessControl: bindOperation(
-        updateOriginAccessControlOperation(),
-      ),
-      /** Updates an origin request policy configuration. */
-      updateOriginRequestPolicy: bindOperation(
-        updateOriginRequestPolicyOperation(),
-      ),
-      /** Update public key information. Note that the only value you can change is the comment. */
-      updatePublicKey: bindOperation(updatePublicKeyOperation()),
-      /** Updates a real-time log configuration. */
-      updateRealtimeLogConfig: bindOperation(
-        updateRealtimeLogConfigOperation(),
-      ),
-      /** Updates a response headers policy. */
-      updateResponseHeadersPolicy: bindOperation(
-        updateResponseHeadersPolicyOperation(),
-      ),
-      /** Update a streaming distribution. */
-      updateStreamingDistribution: bindOperation(
-        updateStreamingDistributionOperation(),
-      ),
-      /** Updates a trust store. */
-      updateTrustStore: bindOperation(updateTrustStoreOperation()),
-      /** Update an Amazon CloudFront VPC origin in your account. */
-      updateVpcOrigin: bindOperation(updateVpcOriginOperation()),
-      /** Verify the DNS configuration for your domain names. This API operation checks whether your domain name points to the correct routing endpoint of the connection group, such as d111111abcdef8.cloudfront.net. You can use this API operation to troubleshoot and resolve DNS configuration issues. */
-      verifyDnsConfiguration: bindOperation(verifyDnsConfigurationOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCloudFrontOriginAccessIdentitiesPages: bindOperationPages(
-        listCloudFrontOriginAccessIdentitiesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConnectionFunctionsPages: bindOperationPages(
-        listConnectionFunctionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConnectionGroupsPages: bindOperationPages(
-        listConnectionGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDistributionTenantsPages: bindOperationPages(
-        listDistributionTenantsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDistributionTenantsByCustomizationPages: bindOperationPages(
-        listDistributionTenantsByCustomizationOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDistributionsPages: bindOperationPages(
-        listDistributionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDistributionsByConnectionFunctionPages: bindOperationPages(
-        listDistributionsByConnectionFunctionOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDistributionsByConnectionModePages: bindOperationPages(
-        listDistributionsByConnectionModeOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDistributionsByTrustStorePages: bindOperationPages(
-        listDistributionsByTrustStoreOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDomainConflictsPages: bindOperationPages(
-        listDomainConflictsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listInvalidationsPages: bindOperationPages(
-        listInvalidationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listInvalidationsForDistributionTenantPages: bindOperationPages(
-        listInvalidationsForDistributionTenantOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listKeyValueStoresPages: bindOperationPages(
-        listKeyValueStoresOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listOriginAccessControlsPages: bindOperationPages(
-        listOriginAccessControlsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listPublicKeysPages: bindOperationPages(
-        listPublicKeysOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listStreamingDistributionsPages: bindOperationPages(
-        listStreamingDistributionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTrustStoresPages: bindOperationPages(
-        listTrustStoresOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeCloudFrontClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(cloudFrontService);
+  const bindOperationPages = aws.bindOperationPages(cloudFrontService);
+  const listCloudFrontOriginAccessIdentitiesOperationDefinition =
+    listCloudFrontOriginAccessIdentitiesOperation();
+  const listConnectionFunctionsOperationDefinition =
+    listConnectionFunctionsOperation();
+  const listConnectionGroupsOperationDefinition =
+    listConnectionGroupsOperation();
+  const listDistributionTenantsOperationDefinition =
+    listDistributionTenantsOperation();
+  const listDistributionTenantsByCustomizationOperationDefinition =
+    listDistributionTenantsByCustomizationOperation();
+  const listDistributionsOperationDefinition = listDistributionsOperation();
+  const listDistributionsByConnectionFunctionOperationDefinition =
+    listDistributionsByConnectionFunctionOperation();
+  const listDistributionsByConnectionModeOperationDefinition =
+    listDistributionsByConnectionModeOperation();
+  const listDistributionsByTrustStoreOperationDefinition =
+    listDistributionsByTrustStoreOperation();
+  const listDomainConflictsOperationDefinition = listDomainConflictsOperation();
+  const listInvalidationsOperationDefinition = listInvalidationsOperation();
+  const listInvalidationsForDistributionTenantOperationDefinition =
+    listInvalidationsForDistributionTenantOperation();
+  const listKeyValueStoresOperationDefinition = listKeyValueStoresOperation();
+  const listOriginAccessControlsOperationDefinition =
+    listOriginAccessControlsOperation();
+  const listPublicKeysOperationDefinition = listPublicKeysOperation();
+  const listStreamingDistributionsOperationDefinition =
+    listStreamingDistributionsOperation();
+  const listTrustStoresOperationDefinition = listTrustStoresOperation();
+  return {
+    /** The AssociateAlias API operation only supports standard distributions. To move domains between distribution tenants and/or standard distributions, we recommend that you use the UpdateDomainAssociation API operation instead. Success means AWS accepted the request. */
+    associateAlias: bindOperation(associateAliasOperation()),
+    /** Associates the WAF web ACL with a distribution tenant. */
+    associateDistributionTenantWebACL: bindOperation(
+      associateDistributionTenantWebACLOperation(),
+    ),
+    /** Associates the WAF web ACL with a distribution. */
+    associateDistributionWebACL: bindOperation(
+      associateDistributionWebACLOperation(),
+    ),
+    /** Creates a staging distribution using the configuration of the provided primary distribution. A staging distribution is a copy of an existing distribution (called the primary distribution) that you can use in a continuous deployment workflow. */
+    copyDistribution: bindOperation(copyDistributionOperation()),
+    /** Creates an Anycast static IP list. */
+    createAnycastIpList: bindOperation(createAnycastIpListOperation()),
+    /** Creates a cache policy. */
+    createCachePolicy: bindOperation(createCachePolicyOperation()),
+    /** Creates a new origin access identity. If you're using Amazon S3 for your origin, you can use an origin access identity to require users to access your content using a CloudFront URL instead of the Amazon S3 URL. For more information about how to use origin access identities, see Serving Private Content through CloudFront in the Amazon CloudFront Developer Guide. */
+    createCloudFrontOriginAccessIdentity: bindOperation(
+      createCloudFrontOriginAccessIdentityOperation(),
+    ),
+    /** Creates a connection function. */
+    createConnectionFunction: bindOperation(
+      createConnectionFunctionOperation(),
+    ),
+    /** Creates a connection group. */
+    createConnectionGroup: bindOperation(createConnectionGroupOperation()),
+    /** Creates a continuous deployment policy that distributes traffic for a custom domain name to two different CloudFront distributions. */
+    createContinuousDeploymentPolicy: bindOperation(
+      createContinuousDeploymentPolicyOperation(),
+    ),
+    /** Creates a CloudFront distribution. */
+    createDistribution: bindOperation(createDistributionOperation()),
+    /** Creates a distribution tenant. */
+    createDistributionTenant: bindOperation(
+      createDistributionTenantOperation(),
+    ),
+    /** Create a new distribution with tags. This API operation requires the following IAM permissions: */
+    createDistributionWithTags: bindOperation(
+      createDistributionWithTagsOperation(),
+    ),
+    /** Create a new field-level encryption configuration. */
+    createFieldLevelEncryptionConfig: bindOperation(
+      createFieldLevelEncryptionConfigOperation(),
+    ),
+    /** Create a field-level encryption profile. */
+    createFieldLevelEncryptionProfile: bindOperation(
+      createFieldLevelEncryptionProfileOperation(),
+    ),
+    /** Creates a CloudFront function. */
+    createFunction: bindOperation(createFunctionOperation()),
+    /** Create a new invalidation. For more information, see Invalidating files in the Amazon CloudFront Developer Guide. */
+    createInvalidation: bindOperation(createInvalidationOperation()),
+    /** Creates an invalidation for a distribution tenant. For more information, see Invalidating files in the Amazon CloudFront Developer Guide. */
+    createInvalidationForDistributionTenant: bindOperation(
+      createInvalidationForDistributionTenantOperation(),
+    ),
+    /** Creates a key group that you can use with CloudFront signed URLs and signed cookies. */
+    createKeyGroup: bindOperation(createKeyGroupOperation()),
+    /** Specifies the key value store resource to add to your account. In your account, the key value store names must be unique. You can also import key value store data in JSON format from an S3 bucket by providing a valid ImportSource that you own. */
+    createKeyValueStore: bindOperation(createKeyValueStoreOperation()),
+    /** Enables or disables additional Amazon CloudWatch metrics for the specified CloudFront distribution. The additional metrics incur an additional cost. */
+    createMonitoringSubscription: bindOperation(
+      createMonitoringSubscriptionOperation(),
+    ),
+    /** Creates a new origin access control in CloudFront. After you create an origin access control, you can add it to an origin in a CloudFront distribution so that CloudFront sends authenticated (signed) requests to the origin. */
+    createOriginAccessControl: bindOperation(
+      createOriginAccessControlOperation(),
+    ),
+    /** Creates an origin request policy. */
+    createOriginRequestPolicy: bindOperation(
+      createOriginRequestPolicyOperation(),
+    ),
+    /** Uploads a public key to CloudFront that you can use with signed URLs and signed cookies, or with field-level encryption. */
+    createPublicKey: bindOperation(createPublicKeyOperation()),
+    /** Creates a real-time log configuration. */
+    createRealtimeLogConfig: bindOperation(createRealtimeLogConfigOperation()),
+    /** Creates a response headers policy. */
+    createResponseHeadersPolicy: bindOperation(
+      createResponseHeadersPolicyOperation(),
+    ),
+    /** This API is deprecated. Amazon CloudFront is deprecating real-time messaging protocol (RTMP) distributions on December 31, 2020. For more information, read the announcement on the Amazon CloudFront discussion forum. */
+    createStreamingDistribution: bindOperation(
+      createStreamingDistributionOperation(),
+    ),
+    /** This API is deprecated. Amazon CloudFront is deprecating real-time messaging protocol (RTMP) distributions on December 31, 2020. For more information, read the announcement on the Amazon CloudFront discussion forum. */
+    createStreamingDistributionWithTags: bindOperation(
+      createStreamingDistributionWithTagsOperation(),
+    ),
+    /** Creates a trust store. */
+    createTrustStore: bindOperation(createTrustStoreOperation()),
+    /** Create an Amazon CloudFront VPC origin. */
+    createVpcOrigin: bindOperation(createVpcOriginOperation()),
+    /** Deletes an Anycast static IP list. Success means AWS accepted the request. */
+    deleteAnycastIpList: bindOperation(deleteAnycastIpListOperation()),
+    /** Deletes a cache policy. Success means AWS accepted the request. */
+    deleteCachePolicy: bindOperation(deleteCachePolicyOperation()),
+    /** Delete an origin access identity. Success means AWS accepted the request. */
+    deleteCloudFrontOriginAccessIdentity: bindOperation(
+      deleteCloudFrontOriginAccessIdentityOperation(),
+    ),
+    /** Deletes a connection function. Success means AWS accepted the request. */
+    deleteConnectionFunction: bindOperation(
+      deleteConnectionFunctionOperation(),
+    ),
+    /** Deletes a connection group. Success means AWS accepted the request. */
+    deleteConnectionGroup: bindOperation(deleteConnectionGroupOperation()),
+    /** Deletes a continuous deployment policy. Success means AWS accepted the request. */
+    deleteContinuousDeploymentPolicy: bindOperation(
+      deleteContinuousDeploymentPolicyOperation(),
+    ),
+    /** Delete a distribution. Success means AWS accepted the request. */
+    deleteDistribution: bindOperation(deleteDistributionOperation()),
+    /** Deletes a distribution tenant. If you use this API operation to delete a distribution tenant that is currently enabled, the request will fail. Success means AWS accepted the request. */
+    deleteDistributionTenant: bindOperation(
+      deleteDistributionTenantOperation(),
+    ),
+    /** Remove a field-level encryption configuration. Success means AWS accepted the request. */
+    deleteFieldLevelEncryptionConfig: bindOperation(
+      deleteFieldLevelEncryptionConfigOperation(),
+    ),
+    /** Remove a field-level encryption profile. Success means AWS accepted the request. */
+    deleteFieldLevelEncryptionProfile: bindOperation(
+      deleteFieldLevelEncryptionProfileOperation(),
+    ),
+    /** Deletes a CloudFront function. Success means AWS accepted the request. */
+    deleteFunction: bindOperation(deleteFunctionOperation()),
+    /** Deletes a key group. Success means AWS accepted the request. */
+    deleteKeyGroup: bindOperation(deleteKeyGroupOperation()),
+    /** Specifies the key value store to delete. Success means AWS accepted the request. */
+    deleteKeyValueStore: bindOperation(deleteKeyValueStoreOperation()),
+    /** Disables additional CloudWatch metrics for the specified CloudFront distribution. */
+    deleteMonitoringSubscription: bindOperation(
+      deleteMonitoringSubscriptionOperation(),
+    ),
+    /** Deletes a CloudFront origin access control. Success means AWS accepted the request. */
+    deleteOriginAccessControl: bindOperation(
+      deleteOriginAccessControlOperation(),
+    ),
+    /** Deletes an origin request policy. Success means AWS accepted the request. */
+    deleteOriginRequestPolicy: bindOperation(
+      deleteOriginRequestPolicyOperation(),
+    ),
+    /** Remove a public key you previously added to CloudFront. Success means AWS accepted the request. */
+    deletePublicKey: bindOperation(deletePublicKeyOperation()),
+    /** Deletes a real-time log configuration. Success means AWS accepted the request. */
+    deleteRealtimeLogConfig: bindOperation(deleteRealtimeLogConfigOperation()),
+    /** Deletes the resource policy attached to the CloudFront resource. Success means AWS accepted the request. */
+    deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
+    /** Deletes a response headers policy. Success means AWS accepted the request. */
+    deleteResponseHeadersPolicy: bindOperation(
+      deleteResponseHeadersPolicyOperation(),
+    ),
+    /** Delete a streaming distribution. To delete an RTMP distribution using the CloudFront API, perform the following steps. Success means AWS accepted the request. */
+    deleteStreamingDistribution: bindOperation(
+      deleteStreamingDistributionOperation(),
+    ),
+    /** Deletes a trust store. Success means AWS accepted the request. */
+    deleteTrustStore: bindOperation(deleteTrustStoreOperation()),
+    /** Delete an Amazon CloudFront VPC origin. */
+    deleteVpcOrigin: bindOperation(deleteVpcOriginOperation()),
+    /** Describes a connection function. */
+    describeConnectionFunction: bindOperation(
+      describeConnectionFunctionOperation(),
+    ),
+    /** Gets configuration information and metadata about a CloudFront function, but not the function's code. To get a function's code, use GetFunction. */
+    describeFunction: bindOperation(describeFunctionOperation()),
+    /** Specifies the key value store and its configuration. */
+    describeKeyValueStore: bindOperation(describeKeyValueStoreOperation()),
+    /** Disassociates a distribution tenant from the WAF web ACL. */
+    disassociateDistributionTenantWebACL: bindOperation(
+      disassociateDistributionTenantWebACLOperation(),
+    ),
+    /** Disassociates a distribution from the WAF web ACL. */
+    disassociateDistributionWebACL: bindOperation(
+      disassociateDistributionWebACLOperation(),
+    ),
+    /** Gets an Anycast static IP list. */
+    getAnycastIpList: bindOperation(getAnycastIpListOperation()),
+    /** Gets a cache policy, including the following metadata: */
+    getCachePolicy: bindOperation(getCachePolicyOperation()),
+    /** Gets a cache policy configuration. */
+    getCachePolicyConfig: bindOperation(getCachePolicyConfigOperation()),
+    /** Get the information about an origin access identity. */
+    getCloudFrontOriginAccessIdentity: bindOperation(
+      getCloudFrontOriginAccessIdentityOperation(),
+    ),
+    /** Get the configuration information about an origin access identity. */
+    getCloudFrontOriginAccessIdentityConfig: bindOperation(
+      getCloudFrontOriginAccessIdentityConfigOperation(),
+    ),
+    /** Gets a connection function. */
+    getConnectionFunction: bindOperation(getConnectionFunctionOperation()),
+    /** Gets information about a connection group. */
+    getConnectionGroup: bindOperation(getConnectionGroupOperation()),
+    /** Gets information about a connection group by using the endpoint that you specify. */
+    getConnectionGroupByRoutingEndpoint: bindOperation(
+      getConnectionGroupByRoutingEndpointOperation(),
+    ),
+    /** Gets a continuous deployment policy, including metadata (the policy's identifier and the date and time when the policy was last modified). */
+    getContinuousDeploymentPolicy: bindOperation(
+      getContinuousDeploymentPolicyOperation(),
+    ),
+    /** Gets configuration information about a continuous deployment policy. */
+    getContinuousDeploymentPolicyConfig: bindOperation(
+      getContinuousDeploymentPolicyConfigOperation(),
+    ),
+    /** Get the information about a distribution. */
+    getDistribution: bindOperation(getDistributionOperation()),
+    /** Get the configuration information about a distribution. */
+    getDistributionConfig: bindOperation(getDistributionConfigOperation()),
+    /** Gets information about a distribution tenant. */
+    getDistributionTenant: bindOperation(getDistributionTenantOperation()),
+    /** Gets information about a distribution tenant by the associated domain. */
+    getDistributionTenantByDomain: bindOperation(
+      getDistributionTenantByDomainOperation(),
+    ),
+    /** Get the field-level encryption configuration information. */
+    getFieldLevelEncryption: bindOperation(getFieldLevelEncryptionOperation()),
+    /** Get the field-level encryption configuration information. */
+    getFieldLevelEncryptionConfig: bindOperation(
+      getFieldLevelEncryptionConfigOperation(),
+    ),
+    /** Get the field-level encryption profile information. */
+    getFieldLevelEncryptionProfile: bindOperation(
+      getFieldLevelEncryptionProfileOperation(),
+    ),
+    /** Get the field-level encryption profile configuration information. */
+    getFieldLevelEncryptionProfileConfig: bindOperation(
+      getFieldLevelEncryptionProfileConfigOperation(),
+    ),
+    /** Gets the code of a CloudFront function. To get configuration information and metadata about a function, use DescribeFunction. */
+    getFunction: bindOperation(getFunctionOperation()),
+    /** Get the information about an invalidation. */
+    getInvalidation: bindOperation(getInvalidationOperation()),
+    /** Gets information about a specific invalidation for a distribution tenant. */
+    getInvalidationForDistributionTenant: bindOperation(
+      getInvalidationForDistributionTenantOperation(),
+    ),
+    /** Gets a key group, including the date and time when the key group was last modified. */
+    getKeyGroup: bindOperation(getKeyGroupOperation()),
+    /** Gets a key group configuration. */
+    getKeyGroupConfig: bindOperation(getKeyGroupConfigOperation()),
+    /** Gets details about the CloudFront managed ACM certificate. */
+    getManagedCertificateDetails: bindOperation(
+      getManagedCertificateDetailsOperation(),
+    ),
+    /** Gets information about whether additional CloudWatch metrics are enabled for the specified CloudFront distribution. */
+    getMonitoringSubscription: bindOperation(
+      getMonitoringSubscriptionOperation(),
+    ),
+    /** Gets a CloudFront origin access control, including its unique identifier. */
+    getOriginAccessControl: bindOperation(getOriginAccessControlOperation()),
+    /** Gets a CloudFront origin access control configuration. */
+    getOriginAccessControlConfig: bindOperation(
+      getOriginAccessControlConfigOperation(),
+    ),
+    /** Gets an origin request policy, including the following metadata: */
+    getOriginRequestPolicy: bindOperation(getOriginRequestPolicyOperation()),
+    /** Gets an origin request policy configuration. */
+    getOriginRequestPolicyConfig: bindOperation(
+      getOriginRequestPolicyConfigOperation(),
+    ),
+    /** Gets a public key. */
+    getPublicKey: bindOperation(getPublicKeyOperation()),
+    /** Gets a public key configuration. */
+    getPublicKeyConfig: bindOperation(getPublicKeyConfigOperation()),
+    /** Gets a real-time log configuration. */
+    getRealtimeLogConfig: bindOperation(getRealtimeLogConfigOperation()),
+    /** Retrieves the resource policy for the specified CloudFront resource that you own and have shared. */
+    getResourcePolicy: bindOperation(getResourcePolicyOperation()),
+    /** Gets a response headers policy, including metadata (the policy's identifier and the date and time when the policy was last modified). */
+    getResponseHeadersPolicy: bindOperation(
+      getResponseHeadersPolicyOperation(),
+    ),
+    /** Gets a response headers policy configuration. */
+    getResponseHeadersPolicyConfig: bindOperation(
+      getResponseHeadersPolicyConfigOperation(),
+    ),
+    /** Gets information about a specified RTMP distribution, including the distribution configuration. */
+    getStreamingDistribution: bindOperation(
+      getStreamingDistributionOperation(),
+    ),
+    /** Get the configuration information about a streaming distribution. */
+    getStreamingDistributionConfig: bindOperation(
+      getStreamingDistributionConfigOperation(),
+    ),
+    /** Gets a trust store. */
+    getTrustStore: bindOperation(getTrustStoreOperation()),
+    /** Get the details of an Amazon CloudFront VPC origin. */
+    getVpcOrigin: bindOperation(getVpcOriginOperation()),
+    /** Lists your Anycast static IP lists. */
+    listAnycastIpLists: bindOperation(listAnycastIpListsOperation()),
+    /** Gets a list of cache policies. */
+    listCachePolicies: bindOperation(listCachePoliciesOperation()),
+    /** Lists origin access identities. This call returns one page. Use listCloudFrontOriginAccessIdentitiesPages to read subsequent pages. */
+    listCloudFrontOriginAccessIdentities: bindOperation(
+      listCloudFrontOriginAccessIdentitiesOperationDefinition,
+    ),
+    /** The ListConflictingAliases API operation only supports standard distributions. To list domain conflicts for both standard distributions and distribution tenants, we recommend that you use the ListDomainConflicts API operation instead. */
+    listConflictingAliases: bindOperation(listConflictingAliasesOperation()),
+    /** Lists connection functions. This call returns one page. Use listConnectionFunctionsPages to read subsequent pages. */
+    listConnectionFunctions: bindOperation(
+      listConnectionFunctionsOperationDefinition,
+    ),
+    /** Lists the connection groups in your Amazon Web Services account. This call returns one page. Use listConnectionGroupsPages to read subsequent pages. */
+    listConnectionGroups: bindOperation(
+      listConnectionGroupsOperationDefinition,
+    ),
+    /** Gets a list of the continuous deployment policies in your Amazon Web Services account. */
+    listContinuousDeploymentPolicies: bindOperation(
+      listContinuousDeploymentPoliciesOperation(),
+    ),
+    /** Lists the distribution tenants in your Amazon Web Services account. This call returns one page. Use listDistributionTenantsPages to read subsequent pages. */
+    listDistributionTenants: bindOperation(
+      listDistributionTenantsOperationDefinition,
+    ),
+    /** Lists distribution tenants by the customization that you specify. This call returns one page. Use listDistributionTenantsByCustomizationPages to read subsequent pages. */
+    listDistributionTenantsByCustomization: bindOperation(
+      listDistributionTenantsByCustomizationOperationDefinition,
+    ),
+    /** List CloudFront distributions. This call returns one page. Use listDistributionsPages to read subsequent pages. */
+    listDistributions: bindOperation(listDistributionsOperationDefinition),
+    /** Lists the distributions in your account that are associated with the specified AnycastIpListId. */
+    listDistributionsByAnycastIpListId: bindOperation(
+      listDistributionsByAnycastIpListIdOperation(),
+    ),
+    /** Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified cache policy. */
+    listDistributionsByCachePolicyId: bindOperation(
+      listDistributionsByCachePolicyIdOperation(),
+    ),
+    /** Lists distributions by connection function. This call returns one page. Use listDistributionsByConnectionFunctionPages to read subsequent pages. */
+    listDistributionsByConnectionFunction: bindOperation(
+      listDistributionsByConnectionFunctionOperationDefinition,
+    ),
+    /** Lists the distributions by the connection mode that you specify. This call returns one page. Use listDistributionsByConnectionModePages to read subsequent pages. */
+    listDistributionsByConnectionMode: bindOperation(
+      listDistributionsByConnectionModeOperationDefinition,
+    ),
+    /** Gets a list of distribution IDs for distributions that have a cache behavior that references the specified key group. */
+    listDistributionsByKeyGroup: bindOperation(
+      listDistributionsByKeyGroupOperation(),
+    ),
+    /** Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified origin request policy. */
+    listDistributionsByOriginRequestPolicyId: bindOperation(
+      listDistributionsByOriginRequestPolicyIdOperation(),
+    ),
+    /** Lists the CloudFront distributions that are associated with the specified resource that you own. */
+    listDistributionsByOwnedResource: bindOperation(
+      listDistributionsByOwnedResourceOperation(),
+    ),
+    /** Gets a list of distributions that have a cache behavior that's associated with the specified real-time log configuration. */
+    listDistributionsByRealtimeLogConfig: bindOperation(
+      listDistributionsByRealtimeLogConfigOperation(),
+    ),
+    /** Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified response headers policy. */
+    listDistributionsByResponseHeadersPolicyId: bindOperation(
+      listDistributionsByResponseHeadersPolicyIdOperation(),
+    ),
+    /** Lists distributions by trust store. This call returns one page. Use listDistributionsByTrustStorePages to read subsequent pages. */
+    listDistributionsByTrustStore: bindOperation(
+      listDistributionsByTrustStoreOperationDefinition,
+    ),
+    /** List CloudFront distributions by their VPC origin ID. */
+    listDistributionsByVpcOriginId: bindOperation(
+      listDistributionsByVpcOriginIdOperation(),
+    ),
+    /** List the distributions that are associated with a specified WAF web ACL. */
+    listDistributionsByWebACLId: bindOperation(
+      listDistributionsByWebACLIdOperation(),
+    ),
+    /** We recommend that you use the ListDomainConflicts API operation to check for domain conflicts, as it supports both standard distributions and distribution tenants. ListConflictingAliases performs similar checks but only supports standard distributions. This call returns one page. Use listDomainConflictsPages to read subsequent pages. */
+    listDomainConflicts: bindOperation(listDomainConflictsOperationDefinition),
+    /** List all field-level encryption configurations that have been created in CloudFront for this account. */
+    listFieldLevelEncryptionConfigs: bindOperation(
+      listFieldLevelEncryptionConfigsOperation(),
+    ),
+    /** Request a list of field-level encryption profiles that have been created in CloudFront for this account. */
+    listFieldLevelEncryptionProfiles: bindOperation(
+      listFieldLevelEncryptionProfilesOperation(),
+    ),
+    /** Gets a list of all CloudFront functions in your Amazon Web Services account. */
+    listFunctions: bindOperation(listFunctionsOperation()),
+    /** Lists invalidation batches. This call returns one page. Use listInvalidationsPages to read subsequent pages. */
+    listInvalidations: bindOperation(listInvalidationsOperationDefinition),
+    /** Lists the invalidations for a distribution tenant. This call returns one page. Use listInvalidationsForDistributionTenantPages to read subsequent pages. */
+    listInvalidationsForDistributionTenant: bindOperation(
+      listInvalidationsForDistributionTenantOperationDefinition,
+    ),
+    /** Gets a list of key groups. */
+    listKeyGroups: bindOperation(listKeyGroupsOperation()),
+    /** Specifies the key value stores to list. This call returns one page. Use listKeyValueStoresPages to read subsequent pages. */
+    listKeyValueStores: bindOperation(listKeyValueStoresOperationDefinition),
+    /** Gets the list of CloudFront origin access controls (OACs) in this Amazon Web Services account. This call returns one page. Use listOriginAccessControlsPages to read subsequent pages. */
+    listOriginAccessControls: bindOperation(
+      listOriginAccessControlsOperationDefinition,
+    ),
+    /** Gets a list of origin request policies. */
+    listOriginRequestPolicies: bindOperation(
+      listOriginRequestPoliciesOperation(),
+    ),
+    /** List all public keys that have been added to CloudFront for this account. This call returns one page. Use listPublicKeysPages to read subsequent pages. */
+    listPublicKeys: bindOperation(listPublicKeysOperationDefinition),
+    /** Gets a list of real-time log configurations. */
+    listRealtimeLogConfigs: bindOperation(listRealtimeLogConfigsOperation()),
+    /** Gets a list of response headers policies. */
+    listResponseHeadersPolicies: bindOperation(
+      listResponseHeadersPoliciesOperation(),
+    ),
+    /** List streaming distributions. This call returns one page. Use listStreamingDistributionsPages to read subsequent pages. */
+    listStreamingDistributions: bindOperation(
+      listStreamingDistributionsOperationDefinition,
+    ),
+    /** List tags for a CloudFront resource. For more information, see Tagging a distribution in the Amazon CloudFront Developer Guide. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Lists trust stores. This call returns one page. Use listTrustStoresPages to read subsequent pages. */
+    listTrustStores: bindOperation(listTrustStoresOperationDefinition),
+    /** List the CloudFront VPC origins in your account. */
+    listVpcOrigins: bindOperation(listVpcOriginsOperation()),
+    /** Publishes a connection function. */
+    publishConnectionFunction: bindOperation(
+      publishConnectionFunctionOperation(),
+    ),
+    /** Publishes a CloudFront function by copying the function code from the DEVELOPMENT stage to LIVE. This automatically updates all cache behaviors that are using this function to use the newly published copy in the LIVE stage. */
+    publishFunction: bindOperation(publishFunctionOperation()),
+    /** Creates a resource control policy for a given CloudFront resource. */
+    putResourcePolicy: bindOperation(putResourcePolicyOperation()),
+    /** Add tags to a CloudFront resource. For more information, see Tagging a distribution in the Amazon CloudFront Developer Guide. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Tests a connection function. */
+    testConnectionFunction: bindOperation(testConnectionFunctionOperation()),
+    /** Tests a CloudFront function. */
+    testFunction: bindOperation(testFunctionOperation()),
+    /** Remove tags from a CloudFront resource. For more information, see Tagging a distribution in the Amazon CloudFront Developer Guide. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates an Anycast static IP list. */
+    updateAnycastIpList: bindOperation(updateAnycastIpListOperation()),
+    /** Updates a cache policy configuration. */
+    updateCachePolicy: bindOperation(updateCachePolicyOperation()),
+    /** Update an origin access identity. */
+    updateCloudFrontOriginAccessIdentity: bindOperation(
+      updateCloudFrontOriginAccessIdentityOperation(),
+    ),
+    /** Updates a connection function. */
+    updateConnectionFunction: bindOperation(
+      updateConnectionFunctionOperation(),
+    ),
+    /** Updates a connection group. */
+    updateConnectionGroup: bindOperation(updateConnectionGroupOperation()),
+    /** Updates a continuous deployment policy. You can update a continuous deployment policy to enable or disable it, to change the percentage of traffic that it sends to the staging distribution, or to change the staging distribution that it sends traffic to. */
+    updateContinuousDeploymentPolicy: bindOperation(
+      updateContinuousDeploymentPolicyOperation(),
+    ),
+    /** Updates the configuration for a CloudFront distribution. */
+    updateDistribution: bindOperation(updateDistributionOperation()),
+    /** Updates a distribution tenant. */
+    updateDistributionTenant: bindOperation(
+      updateDistributionTenantOperation(),
+    ),
+    /** Copies the staging distribution's configuration to its corresponding primary distribution. The primary distribution retains its Aliases (also known as alternate domain names or CNAMEs) and ContinuousDeploymentPolicyId value, but otherwise its configuration is overwritten to match the staging distribution. */
+    updateDistributionWithStagingConfig: bindOperation(
+      updateDistributionWithStagingConfigOperation(),
+    ),
+    /** We recommend that you use the UpdateDomainAssociation API operation to move a domain association, as it supports both standard distributions and distribution tenants. AssociateAlias performs similar checks but only supports standard distributions. */
+    updateDomainAssociation: bindOperation(updateDomainAssociationOperation()),
+    /** Update a field-level encryption configuration. */
+    updateFieldLevelEncryptionConfig: bindOperation(
+      updateFieldLevelEncryptionConfigOperation(),
+    ),
+    /** Update a field-level encryption profile. */
+    updateFieldLevelEncryptionProfile: bindOperation(
+      updateFieldLevelEncryptionProfileOperation(),
+    ),
+    /** Updates a CloudFront function. */
+    updateFunction: bindOperation(updateFunctionOperation()),
+    /** Updates a key group. */
+    updateKeyGroup: bindOperation(updateKeyGroupOperation()),
+    /** Specifies the key value store to update. */
+    updateKeyValueStore: bindOperation(updateKeyValueStoreOperation()),
+    /** Updates a CloudFront origin access control. */
+    updateOriginAccessControl: bindOperation(
+      updateOriginAccessControlOperation(),
+    ),
+    /** Updates an origin request policy configuration. */
+    updateOriginRequestPolicy: bindOperation(
+      updateOriginRequestPolicyOperation(),
+    ),
+    /** Update public key information. Note that the only value you can change is the comment. */
+    updatePublicKey: bindOperation(updatePublicKeyOperation()),
+    /** Updates a real-time log configuration. */
+    updateRealtimeLogConfig: bindOperation(updateRealtimeLogConfigOperation()),
+    /** Updates a response headers policy. */
+    updateResponseHeadersPolicy: bindOperation(
+      updateResponseHeadersPolicyOperation(),
+    ),
+    /** Update a streaming distribution. */
+    updateStreamingDistribution: bindOperation(
+      updateStreamingDistributionOperation(),
+    ),
+    /** Updates a trust store. */
+    updateTrustStore: bindOperation(updateTrustStoreOperation()),
+    /** Update an Amazon CloudFront VPC origin in your account. */
+    updateVpcOrigin: bindOperation(updateVpcOriginOperation()),
+    /** Verify the DNS configuration for your domain names. This API operation checks whether your domain name points to the correct routing endpoint of the connection group, such as d111111abcdef8.cloudfront.net. You can use this API operation to troubleshoot and resolve DNS configuration issues. */
+    verifyDnsConfiguration: bindOperation(verifyDnsConfigurationOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCloudFrontOriginAccessIdentitiesPages: bindOperationPages(
+      listCloudFrontOriginAccessIdentitiesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConnectionFunctionsPages: bindOperationPages(
+      listConnectionFunctionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConnectionGroupsPages: bindOperationPages(
+      listConnectionGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDistributionTenantsPages: bindOperationPages(
+      listDistributionTenantsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDistributionTenantsByCustomizationPages: bindOperationPages(
+      listDistributionTenantsByCustomizationOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDistributionsPages: bindOperationPages(
+      listDistributionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDistributionsByConnectionFunctionPages: bindOperationPages(
+      listDistributionsByConnectionFunctionOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDistributionsByConnectionModePages: bindOperationPages(
+      listDistributionsByConnectionModeOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDistributionsByTrustStorePages: bindOperationPages(
+      listDistributionsByTrustStoreOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDomainConflictsPages: bindOperationPages(
+      listDomainConflictsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listInvalidationsPages: bindOperationPages(
+      listInvalidationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listInvalidationsForDistributionTenantPages: bindOperationPages(
+      listInvalidationsForDistributionTenantOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listKeyValueStoresPages: bindOperationPages(
+      listKeyValueStoresOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listOriginAccessControlsPages: bindOperationPages(
+      listOriginAccessControlsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPublicKeysPages: bindOperationPages(listPublicKeysOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listStreamingDistributionsPages: bindOperationPages(
+      listStreamingDistributionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTrustStoresPages: bindOperationPages(
+      listTrustStoresOperationDefinition,
+    ),
+  };
+});

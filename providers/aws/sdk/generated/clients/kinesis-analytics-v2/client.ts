@@ -4,83 +4,99 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AddApplicationCloudWatchLoggingOptionRequest as Schemas_AddApplicationCloudWatchLoggingOptionRequest,
-  AddApplicationCloudWatchLoggingOptionResponse as Schemas_AddApplicationCloudWatchLoggingOptionResponse,
-  AddApplicationInputProcessingConfigurationRequest as Schemas_AddApplicationInputProcessingConfigurationRequest,
-  AddApplicationInputProcessingConfigurationResponse as Schemas_AddApplicationInputProcessingConfigurationResponse,
-  AddApplicationInputRequest as Schemas_AddApplicationInputRequest,
-  AddApplicationInputResponse as Schemas_AddApplicationInputResponse,
-  AddApplicationOutputRequest as Schemas_AddApplicationOutputRequest,
-  AddApplicationOutputResponse as Schemas_AddApplicationOutputResponse,
-  AddApplicationReferenceDataSourceRequest as Schemas_AddApplicationReferenceDataSourceRequest,
-  AddApplicationReferenceDataSourceResponse as Schemas_AddApplicationReferenceDataSourceResponse,
-  AddApplicationVpcConfigurationRequest as Schemas_AddApplicationVpcConfigurationRequest,
-  AddApplicationVpcConfigurationResponse as Schemas_AddApplicationVpcConfigurationResponse,
-  CodeValidationException as Schemas_CodeValidationException,
-  ConcurrentModificationException as Schemas_ConcurrentModificationException,
-  CreateApplicationPresignedUrlRequest as Schemas_CreateApplicationPresignedUrlRequest,
-  CreateApplicationPresignedUrlResponse as Schemas_CreateApplicationPresignedUrlResponse,
-  CreateApplicationRequest as Schemas_CreateApplicationRequest,
-  CreateApplicationResponse as Schemas_CreateApplicationResponse,
-  CreateApplicationSnapshotRequest as Schemas_CreateApplicationSnapshotRequest,
-  DeleteApplicationCloudWatchLoggingOptionRequest as Schemas_DeleteApplicationCloudWatchLoggingOptionRequest,
-  DeleteApplicationCloudWatchLoggingOptionResponse as Schemas_DeleteApplicationCloudWatchLoggingOptionResponse,
-  DeleteApplicationInputProcessingConfigurationRequest as Schemas_DeleteApplicationInputProcessingConfigurationRequest,
-  DeleteApplicationInputProcessingConfigurationResponse as Schemas_DeleteApplicationInputProcessingConfigurationResponse,
-  DeleteApplicationOutputRequest as Schemas_DeleteApplicationOutputRequest,
-  DeleteApplicationOutputResponse as Schemas_DeleteApplicationOutputResponse,
-  DeleteApplicationReferenceDataSourceRequest as Schemas_DeleteApplicationReferenceDataSourceRequest,
-  DeleteApplicationReferenceDataSourceResponse as Schemas_DeleteApplicationReferenceDataSourceResponse,
-  DeleteApplicationRequest as Schemas_DeleteApplicationRequest,
-  DeleteApplicationSnapshotRequest as Schemas_DeleteApplicationSnapshotRequest,
-  DeleteApplicationVpcConfigurationRequest as Schemas_DeleteApplicationVpcConfigurationRequest,
-  DeleteApplicationVpcConfigurationResponse as Schemas_DeleteApplicationVpcConfigurationResponse,
-  DescribeApplicationOperationRequest as Schemas_DescribeApplicationOperationRequest,
-  DescribeApplicationOperationResponse as Schemas_DescribeApplicationOperationResponse,
-  DescribeApplicationRequest as Schemas_DescribeApplicationRequest,
-  DescribeApplicationResponse as Schemas_DescribeApplicationResponse,
-  DescribeApplicationSnapshotRequest as Schemas_DescribeApplicationSnapshotRequest,
-  DescribeApplicationSnapshotResponse as Schemas_DescribeApplicationSnapshotResponse,
-  DescribeApplicationVersionRequest as Schemas_DescribeApplicationVersionRequest,
-  DescribeApplicationVersionResponse as Schemas_DescribeApplicationVersionResponse,
-  DiscoverInputSchemaRequest as Schemas_DiscoverInputSchemaRequest,
-  DiscoverInputSchemaResponse as Schemas_DiscoverInputSchemaResponse,
-  InvalidApplicationConfigurationException as Schemas_InvalidApplicationConfigurationException,
-  InvalidArgumentException as Schemas_InvalidArgumentException,
-  InvalidRequestException as Schemas_InvalidRequestException,
-  LimitExceededException as Schemas_LimitExceededException,
-  ListApplicationOperationsRequest as Schemas_ListApplicationOperationsRequest,
-  ListApplicationOperationsResponse as Schemas_ListApplicationOperationsResponse,
-  ListApplicationSnapshotsRequest as Schemas_ListApplicationSnapshotsRequest,
-  ListApplicationSnapshotsResponse as Schemas_ListApplicationSnapshotsResponse,
-  ListApplicationsRequest as Schemas_ListApplicationsRequest,
-  ListApplicationsResponse as Schemas_ListApplicationsResponse,
-  ListApplicationVersionsRequest as Schemas_ListApplicationVersionsRequest,
-  ListApplicationVersionsResponse as Schemas_ListApplicationVersionsResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  ResourceInUseException as Schemas_ResourceInUseException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ResourceProvisionedThroughputExceededException as Schemas_ResourceProvisionedThroughputExceededException,
-  RollbackApplicationRequest as Schemas_RollbackApplicationRequest,
-  RollbackApplicationResponse as Schemas_RollbackApplicationResponse,
-  ServiceUnavailableException as Schemas_ServiceUnavailableException,
-  StartApplicationRequest as Schemas_StartApplicationRequest,
-  StartApplicationResponse as Schemas_StartApplicationResponse,
-  StopApplicationRequest as Schemas_StopApplicationRequest,
-  StopApplicationResponse as Schemas_StopApplicationResponse,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TooManyTagsException as Schemas_TooManyTagsException,
-  UnableToDetectSchemaException as Schemas_UnableToDetectSchemaException,
-  UnsupportedOperationException as Schemas_UnsupportedOperationException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateApplicationMaintenanceConfigurationRequest as Schemas_UpdateApplicationMaintenanceConfigurationRequest,
-  UpdateApplicationMaintenanceConfigurationResponse as Schemas_UpdateApplicationMaintenanceConfigurationResponse,
-  UpdateApplicationRequest as Schemas_UpdateApplicationRequest,
-  UpdateApplicationResponse as Schemas_UpdateApplicationResponse,
+  AddApplicationCloudWatchLoggingOptionRequest,
+  AddApplicationCloudWatchLoggingOptionResponse,
+  AddApplicationInputProcessingConfigurationRequest,
+  AddApplicationInputProcessingConfigurationResponse,
+  AddApplicationInputRequest,
+  AddApplicationInputResponse,
+  AddApplicationOutputRequest,
+  AddApplicationOutputResponse,
+  AddApplicationReferenceDataSourceRequest,
+  AddApplicationReferenceDataSourceResponse,
+  AddApplicationVpcConfigurationRequest,
+  AddApplicationVpcConfigurationResponse,
+  CodeValidationException,
+  ConcurrentModificationException,
+  CreateApplicationPresignedUrlRequest,
+  CreateApplicationPresignedUrlResponse,
+  CreateApplicationRequest,
+  CreateApplicationResponse,
+  CreateApplicationSnapshotRequest,
+  CreateSnapshotRequest,
+  CreateSnapshotResponse,
+  DeleteApplicationCloudWatchLoggingOptionRequest,
+  DeleteApplicationCloudWatchLoggingOptionResponse,
+  DeleteApplicationInputProcessingConfigurationRequest,
+  DeleteApplicationInputProcessingConfigurationResponse,
+  DeleteApplicationOutputRequest,
+  DeleteApplicationOutputResponse,
+  DeleteApplicationReferenceDataSourceRequest,
+  DeleteApplicationReferenceDataSourceResponse,
+  DeleteApplicationRequest,
+  DeleteApplicationSnapshotRequest,
+  DeleteApplicationVpcConfigurationRequest,
+  DeleteApplicationVpcConfigurationResponse,
+  DeleteSnapshotRequest,
+  DeleteSnapshotResponse,
+  DescribeApplicationOperationRequest,
+  DescribeApplicationOperationResponse,
+  DescribeApplicationRequest,
+  DescribeApplicationResponse,
+  DescribeApplicationSnapshotRequest,
+  DescribeApplicationSnapshotResponse,
+  DescribeApplicationVersionRequest,
+  DescribeApplicationVersionResponse,
+  DescribeSnapshotOperationRequest,
+  DescribeSnapshotOperationResponse,
+  DescribeSnapshotRequest,
+  DescribeSnapshotResponse,
+  DiscoverInputSchemaRequest,
+  DiscoverInputSchemaResponse,
+  ExportSnapshotRequest,
+  ExportSnapshotResponse,
+  ImportSnapshotRequest,
+  ImportSnapshotResponse,
+  InvalidApplicationConfigurationException,
+  InvalidArgumentException,
+  InvalidRequestException,
+  LimitExceededException,
+  ListApplicationOperationsRequest,
+  ListApplicationOperationsResponse,
+  ListApplicationSnapshotsRequest,
+  ListApplicationSnapshotsResponse,
+  ListApplicationsRequest,
+  ListApplicationsResponse,
+  ListApplicationVersionsRequest,
+  ListApplicationVersionsResponse,
+  ListSnapshotOperationsRequest,
+  ListSnapshotOperationsResponse,
+  ListSnapshotsRequest,
+  ListSnapshotsResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ResourceInUseException,
+  ResourceNotFoundException,
+  ResourceProvisionedThroughputExceededException,
+  RollbackApplicationRequest,
+  RollbackApplicationResponse,
+  ServiceUnavailableException,
+  StartApplicationRequest,
+  StartApplicationResponse,
+  StopApplicationRequest,
+  StopApplicationResponse,
+  TagResourceRequest,
+  TooManyTagsException,
+  UnableToDetectSchemaException,
+  UnsupportedOperationException,
+  UntagResourceRequest,
+  UpdateApplicationMaintenanceConfigurationRequest,
+  UpdateApplicationMaintenanceConfigurationResponse,
+  UpdateApplicationRequest,
+  UpdateApplicationResponse,
 } from "./schemas.js";
 
 export const kinesisAnalyticsV2Service: AwsServiceDefinition = {
@@ -213,79 +229,79 @@ export const kinesisAnalyticsV2Service: AwsServiceDefinition = {
 const kinesisAnalyticsV2ErrorInvalidApplicationConfigurationException = {
   name: "InvalidApplicationConfigurationException",
   retryable: null,
-  schema: Schemas_InvalidApplicationConfigurationException,
+  schema: InvalidApplicationConfigurationException,
 };
 
 const kinesisAnalyticsV2ErrorInvalidArgumentException = {
   name: "InvalidArgumentException",
   retryable: null,
-  schema: Schemas_InvalidArgumentException,
+  schema: InvalidArgumentException,
 };
 
 const kinesisAnalyticsV2ErrorInvalidRequestException = {
   name: "InvalidRequestException",
   retryable: null,
-  schema: Schemas_InvalidRequestException,
+  schema: InvalidRequestException,
 };
 
 const kinesisAnalyticsV2ErrorResourceInUseException = {
   name: "ResourceInUseException",
   retryable: null,
-  schema: Schemas_ResourceInUseException,
+  schema: ResourceInUseException,
 };
 
 const kinesisAnalyticsV2ErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const kinesisAnalyticsV2ErrorConcurrentModificationException = {
   name: "ConcurrentModificationException",
   retryable: null,
-  schema: Schemas_ConcurrentModificationException,
+  schema: ConcurrentModificationException,
 };
 
 const kinesisAnalyticsV2ErrorCodeValidationException = {
   name: "CodeValidationException",
   retryable: null,
-  schema: Schemas_CodeValidationException,
+  schema: CodeValidationException,
 };
 
 const kinesisAnalyticsV2ErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas_LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const kinesisAnalyticsV2ErrorTooManyTagsException = {
   name: "TooManyTagsException",
   retryable: null,
-  schema: Schemas_TooManyTagsException,
+  schema: TooManyTagsException,
 };
 
 const kinesisAnalyticsV2ErrorUnsupportedOperationException = {
   name: "UnsupportedOperationException",
   retryable: null,
-  schema: Schemas_UnsupportedOperationException,
+  schema: UnsupportedOperationException,
 };
 
 const kinesisAnalyticsV2ErrorResourceProvisionedThroughputExceededException = {
   name: "ResourceProvisionedThroughputExceededException",
   retryable: null,
-  schema: Schemas_ResourceProvisionedThroughputExceededException,
+  schema: ResourceProvisionedThroughputExceededException,
 };
 
 const kinesisAnalyticsV2ErrorUnableToDetectSchemaException = {
   name: "UnableToDetectSchemaException",
   retryable: null,
-  schema: Schemas_UnableToDetectSchemaException,
+  schema: UnableToDetectSchemaException,
 };
 
 const kinesisAnalyticsV2ErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: null,
-  schema: Schemas_ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const addApplicationCloudWatchLoggingOptionOperation = () =>
@@ -299,14 +315,14 @@ const addApplicationCloudWatchLoggingOptionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddApplicationCloudWatchLoggingOptionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AddApplicationCloudWatchLoggingOptionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddApplicationCloudWatchLoggingOptionRequest,
-    output: Schemas_AddApplicationCloudWatchLoggingOptionResponse,
+    input: AddApplicationCloudWatchLoggingOptionRequest,
+    output: AddApplicationCloudWatchLoggingOptionResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidApplicationConfigurationException,
       kinesisAnalyticsV2ErrorInvalidArgumentException,
@@ -327,14 +343,14 @@ const addApplicationInputOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddApplicationInputRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AddApplicationInputRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddApplicationInputRequest,
-    output: Schemas_AddApplicationInputResponse,
+    input: AddApplicationInputRequest,
+    output: AddApplicationInputResponse,
     errors: [
       kinesisAnalyticsV2ErrorCodeValidationException,
       kinesisAnalyticsV2ErrorInvalidArgumentException,
@@ -356,14 +372,14 @@ const addApplicationInputProcessingConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddApplicationInputProcessingConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AddApplicationInputProcessingConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddApplicationInputProcessingConfigurationRequest,
-    output: Schemas_AddApplicationInputProcessingConfigurationResponse,
+    input: AddApplicationInputProcessingConfigurationRequest,
+    output: AddApplicationInputProcessingConfigurationResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorInvalidRequestException,
@@ -383,14 +399,14 @@ const addApplicationOutputOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddApplicationOutputRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AddApplicationOutputRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddApplicationOutputRequest,
-    output: Schemas_AddApplicationOutputResponse,
+    input: AddApplicationOutputRequest,
+    output: AddApplicationOutputResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorInvalidRequestException,
@@ -411,14 +427,14 @@ const addApplicationReferenceDataSourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddApplicationReferenceDataSourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AddApplicationReferenceDataSourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddApplicationReferenceDataSourceRequest,
-    output: Schemas_AddApplicationReferenceDataSourceResponse,
+    input: AddApplicationReferenceDataSourceRequest,
+    output: AddApplicationReferenceDataSourceResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorInvalidRequestException,
@@ -439,14 +455,14 @@ const addApplicationVpcConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddApplicationVpcConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AddApplicationVpcConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddApplicationVpcConfigurationRequest,
-    output: Schemas_AddApplicationVpcConfigurationResponse,
+    input: AddApplicationVpcConfigurationRequest,
+    output: AddApplicationVpcConfigurationResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidApplicationConfigurationException,
       kinesisAnalyticsV2ErrorInvalidArgumentException,
@@ -466,14 +482,14 @@ const createApplicationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateApplicationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateApplicationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateApplicationRequest,
-    output: Schemas_CreateApplicationResponse,
+    input: CreateApplicationRequest,
+    output: CreateApplicationResponse,
     errors: [
       kinesisAnalyticsV2ErrorCodeValidationException,
       kinesisAnalyticsV2ErrorInvalidArgumentException,
@@ -496,14 +512,14 @@ const createApplicationPresignedUrlOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateApplicationPresignedUrlRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateApplicationPresignedUrlRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateApplicationPresignedUrlRequest,
-    output: Schemas_CreateApplicationPresignedUrlResponse,
+    input: CreateApplicationPresignedUrlRequest,
+    output: CreateApplicationPresignedUrlResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorResourceInUseException,
@@ -521,13 +537,13 @@ const createApplicationSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateApplicationSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateApplicationSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateApplicationSnapshotRequest,
+    input: CreateApplicationSnapshotRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kinesisAnalyticsV2ErrorInvalidApplicationConfigurationException,
@@ -537,6 +553,35 @@ const createApplicationSnapshotOperation = () =>
       kinesisAnalyticsV2ErrorResourceInUseException,
       kinesisAnalyticsV2ErrorResourceNotFoundException,
       kinesisAnalyticsV2ErrorUnsupportedOperationException,
+    ],
+  }) as const;
+
+const createSnapshotOperation = () =>
+  ({
+    name: "CreateSnapshot",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "KinesisAnalytics_20180523.CreateSnapshot",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: CreateSnapshotRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CreateSnapshotRequest,
+    output: CreateSnapshotResponse,
+    errors: [
+      kinesisAnalyticsV2ErrorInvalidApplicationConfigurationException,
+      kinesisAnalyticsV2ErrorInvalidArgumentException,
+      kinesisAnalyticsV2ErrorLimitExceededException,
+      kinesisAnalyticsV2ErrorResourceInUseException,
+      kinesisAnalyticsV2ErrorTooManyTagsException,
+      kinesisAnalyticsV2ErrorUnsupportedOperationException,
+      kinesisAnalyticsV2ErrorConcurrentModificationException,
     ],
   }) as const;
 
@@ -550,13 +595,13 @@ const deleteApplicationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteApplicationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteApplicationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteApplicationRequest,
+    input: DeleteApplicationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kinesisAnalyticsV2ErrorInvalidApplicationConfigurationException,
@@ -579,14 +624,14 @@ const deleteApplicationCloudWatchLoggingOptionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteApplicationCloudWatchLoggingOptionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteApplicationCloudWatchLoggingOptionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteApplicationCloudWatchLoggingOptionRequest,
-    output: Schemas_DeleteApplicationCloudWatchLoggingOptionResponse,
+    input: DeleteApplicationCloudWatchLoggingOptionRequest,
+    output: DeleteApplicationCloudWatchLoggingOptionResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidApplicationConfigurationException,
       kinesisAnalyticsV2ErrorInvalidArgumentException,
@@ -608,15 +653,14 @@ const deleteApplicationInputProcessingConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload:
-        Schemas_DeleteApplicationInputProcessingConfigurationRequest.pipe(
-          HttpApiSchema_asJson({
-            contentType: "application/x-amz-json-1.1",
-          }),
-        ),
+      payload: DeleteApplicationInputProcessingConfigurationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
     },
-    input: Schemas_DeleteApplicationInputProcessingConfigurationRequest,
-    output: Schemas_DeleteApplicationInputProcessingConfigurationResponse,
+    input: DeleteApplicationInputProcessingConfigurationRequest,
+    output: DeleteApplicationInputProcessingConfigurationResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorInvalidRequestException,
@@ -636,14 +680,14 @@ const deleteApplicationOutputOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteApplicationOutputRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteApplicationOutputRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteApplicationOutputRequest,
-    output: Schemas_DeleteApplicationOutputResponse,
+    input: DeleteApplicationOutputRequest,
+    output: DeleteApplicationOutputResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorInvalidRequestException,
@@ -664,14 +708,14 @@ const deleteApplicationReferenceDataSourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteApplicationReferenceDataSourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteApplicationReferenceDataSourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteApplicationReferenceDataSourceRequest,
-    output: Schemas_DeleteApplicationReferenceDataSourceResponse,
+    input: DeleteApplicationReferenceDataSourceRequest,
+    output: DeleteApplicationReferenceDataSourceResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorInvalidRequestException,
@@ -691,13 +735,13 @@ const deleteApplicationSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteApplicationSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteApplicationSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteApplicationSnapshotRequest,
+    input: DeleteApplicationSnapshotRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
@@ -720,19 +764,46 @@ const deleteApplicationVpcConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteApplicationVpcConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteApplicationVpcConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteApplicationVpcConfigurationRequest,
-    output: Schemas_DeleteApplicationVpcConfigurationResponse,
+    input: DeleteApplicationVpcConfigurationRequest,
+    output: DeleteApplicationVpcConfigurationResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidApplicationConfigurationException,
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorResourceInUseException,
       kinesisAnalyticsV2ErrorResourceNotFoundException,
+      kinesisAnalyticsV2ErrorConcurrentModificationException,
+    ],
+  }) as const;
+
+const deleteSnapshotOperation = () =>
+  ({
+    name: "DeleteSnapshot",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "KinesisAnalytics_20180523.DeleteSnapshot",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DeleteSnapshotRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DeleteSnapshotRequest,
+    output: DeleteSnapshotResponse,
+    errors: [
+      kinesisAnalyticsV2ErrorInvalidArgumentException,
+      kinesisAnalyticsV2ErrorResourceInUseException,
+      kinesisAnalyticsV2ErrorResourceNotFoundException,
+      kinesisAnalyticsV2ErrorUnsupportedOperationException,
       kinesisAnalyticsV2ErrorConcurrentModificationException,
     ],
   }) as const;
@@ -747,14 +818,14 @@ const describeApplicationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeApplicationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeApplicationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeApplicationRequest,
-    output: Schemas_DescribeApplicationResponse,
+    input: DescribeApplicationRequest,
+    output: DescribeApplicationResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorInvalidRequestException,
@@ -772,14 +843,14 @@ const describeApplicationOperationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeApplicationOperationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeApplicationOperationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeApplicationOperationRequest,
-    output: Schemas_DescribeApplicationOperationResponse,
+    input: DescribeApplicationOperationRequest,
+    output: DescribeApplicationOperationResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorResourceNotFoundException,
@@ -797,14 +868,14 @@ const describeApplicationSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeApplicationSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeApplicationSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeApplicationSnapshotRequest,
-    output: Schemas_DescribeApplicationSnapshotResponse,
+    input: DescribeApplicationSnapshotRequest,
+    output: DescribeApplicationSnapshotResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorResourceNotFoundException,
@@ -822,14 +893,64 @@ const describeApplicationVersionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeApplicationVersionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeApplicationVersionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeApplicationVersionRequest,
-    output: Schemas_DescribeApplicationVersionResponse,
+    input: DescribeApplicationVersionRequest,
+    output: DescribeApplicationVersionResponse,
+    errors: [
+      kinesisAnalyticsV2ErrorInvalidArgumentException,
+      kinesisAnalyticsV2ErrorResourceNotFoundException,
+      kinesisAnalyticsV2ErrorUnsupportedOperationException,
+    ],
+  }) as const;
+
+const describeSnapshotOperation = () =>
+  ({
+    name: "DescribeSnapshot",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "KinesisAnalytics_20180523.DescribeSnapshot",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DescribeSnapshotRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DescribeSnapshotRequest,
+    output: DescribeSnapshotResponse,
+    errors: [
+      kinesisAnalyticsV2ErrorInvalidArgumentException,
+      kinesisAnalyticsV2ErrorResourceNotFoundException,
+      kinesisAnalyticsV2ErrorUnsupportedOperationException,
+    ],
+  }) as const;
+
+const describeSnapshotOperationOperation = () =>
+  ({
+    name: "DescribeSnapshotOperation",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "KinesisAnalytics_20180523.DescribeSnapshotOperation",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DescribeSnapshotOperationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DescribeSnapshotOperationRequest,
+    output: DescribeSnapshotOperationResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorResourceNotFoundException,
@@ -847,14 +968,14 @@ const discoverInputSchemaOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DiscoverInputSchemaRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DiscoverInputSchemaRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DiscoverInputSchemaRequest,
-    output: Schemas_DiscoverInputSchemaResponse,
+    input: DiscoverInputSchemaRequest,
+    output: DiscoverInputSchemaResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorInvalidRequestException,
@@ -862,6 +983,62 @@ const discoverInputSchemaOperation = () =>
       kinesisAnalyticsV2ErrorUnableToDetectSchemaException,
       kinesisAnalyticsV2ErrorUnsupportedOperationException,
       kinesisAnalyticsV2ErrorServiceUnavailableException,
+    ],
+  }) as const;
+
+const exportSnapshotOperation = () =>
+  ({
+    name: "ExportSnapshot",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "KinesisAnalytics_20180523.ExportSnapshot",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: ExportSnapshotRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ExportSnapshotRequest,
+    output: ExportSnapshotResponse,
+    errors: [
+      kinesisAnalyticsV2ErrorInvalidArgumentException,
+      kinesisAnalyticsV2ErrorLimitExceededException,
+      kinesisAnalyticsV2ErrorResourceInUseException,
+      kinesisAnalyticsV2ErrorResourceNotFoundException,
+      kinesisAnalyticsV2ErrorUnsupportedOperationException,
+      kinesisAnalyticsV2ErrorConcurrentModificationException,
+    ],
+  }) as const;
+
+const importSnapshotOperation = () =>
+  ({
+    name: "ImportSnapshot",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "KinesisAnalytics_20180523.ImportSnapshot",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: ImportSnapshotRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ImportSnapshotRequest,
+    output: ImportSnapshotResponse,
+    errors: [
+      kinesisAnalyticsV2ErrorInvalidArgumentException,
+      kinesisAnalyticsV2ErrorLimitExceededException,
+      kinesisAnalyticsV2ErrorResourceInUseException,
+      kinesisAnalyticsV2ErrorTooManyTagsException,
+      kinesisAnalyticsV2ErrorUnsupportedOperationException,
+      kinesisAnalyticsV2ErrorConcurrentModificationException,
     ],
   }) as const;
 
@@ -879,14 +1056,14 @@ const listApplicationOperationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListApplicationOperationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListApplicationOperationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListApplicationOperationsRequest,
-    output: Schemas_ListApplicationOperationsResponse,
+    input: ListApplicationOperationsRequest,
+    output: ListApplicationOperationsResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorResourceNotFoundException,
@@ -908,14 +1085,14 @@ const listApplicationSnapshotsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListApplicationSnapshotsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListApplicationSnapshotsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListApplicationSnapshotsRequest,
-    output: Schemas_ListApplicationSnapshotsResponse,
+    input: ListApplicationSnapshotsRequest,
+    output: ListApplicationSnapshotsResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorUnsupportedOperationException,
@@ -936,14 +1113,14 @@ const listApplicationVersionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListApplicationVersionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListApplicationVersionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListApplicationVersionsRequest,
-    output: Schemas_ListApplicationVersionsResponse,
+    input: ListApplicationVersionsRequest,
+    output: ListApplicationVersionsResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorResourceNotFoundException,
@@ -965,15 +1142,72 @@ const listApplicationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListApplicationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListApplicationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListApplicationsRequest,
-    output: Schemas_ListApplicationsResponse,
+    input: ListApplicationsRequest,
+    output: ListApplicationsResponse,
     errors: [kinesisAnalyticsV2ErrorInvalidRequestException],
+  }) as const;
+
+const listSnapshotOperationsOperation = () =>
+  ({
+    name: "ListSnapshotOperations",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "KinesisAnalytics_20180523.ListSnapshotOperations",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListSnapshotOperationsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListSnapshotOperationsRequest,
+    output: ListSnapshotOperationsResponse,
+    errors: [
+      kinesisAnalyticsV2ErrorInvalidArgumentException,
+      kinesisAnalyticsV2ErrorResourceNotFoundException,
+      kinesisAnalyticsV2ErrorUnsupportedOperationException,
+    ],
+  }) as const;
+
+const listSnapshotsOperation = () =>
+  ({
+    name: "ListSnapshots",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "KinesisAnalytics_20180523.ListSnapshots",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListSnapshotsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListSnapshotsRequest,
+    output: ListSnapshotsResponse,
+    errors: [
+      kinesisAnalyticsV2ErrorInvalidArgumentException,
+      kinesisAnalyticsV2ErrorUnsupportedOperationException,
+    ],
   }) as const;
 
 const listTagsForResourceOperation = () =>
@@ -986,14 +1220,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorResourceNotFoundException,
@@ -1011,14 +1245,14 @@ const rollbackApplicationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RollbackApplicationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RollbackApplicationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RollbackApplicationRequest,
-    output: Schemas_RollbackApplicationResponse,
+    input: RollbackApplicationRequest,
+    output: RollbackApplicationResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorInvalidRequestException,
@@ -1039,20 +1273,21 @@ const startApplicationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartApplicationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartApplicationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartApplicationRequest,
-    output: Schemas_StartApplicationResponse,
+    input: StartApplicationRequest,
+    output: StartApplicationResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidApplicationConfigurationException,
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorInvalidRequestException,
       kinesisAnalyticsV2ErrorResourceInUseException,
       kinesisAnalyticsV2ErrorResourceNotFoundException,
+      kinesisAnalyticsV2ErrorUnsupportedOperationException,
     ],
   }) as const;
 
@@ -1066,14 +1301,14 @@ const stopApplicationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopApplicationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopApplicationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopApplicationRequest,
-    output: Schemas_StopApplicationResponse,
+    input: StopApplicationRequest,
+    output: StopApplicationResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidApplicationConfigurationException,
       kinesisAnalyticsV2ErrorInvalidArgumentException,
@@ -1094,13 +1329,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
@@ -1121,13 +1356,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
@@ -1148,14 +1383,14 @@ const updateApplicationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateApplicationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateApplicationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateApplicationRequest,
-    output: Schemas_UpdateApplicationResponse,
+    input: UpdateApplicationRequest,
+    output: UpdateApplicationResponse,
     errors: [
       kinesisAnalyticsV2ErrorCodeValidationException,
       kinesisAnalyticsV2ErrorInvalidApplicationConfigurationException,
@@ -1164,6 +1399,7 @@ const updateApplicationOperation = () =>
       kinesisAnalyticsV2ErrorLimitExceededException,
       kinesisAnalyticsV2ErrorResourceInUseException,
       kinesisAnalyticsV2ErrorResourceNotFoundException,
+      kinesisAnalyticsV2ErrorUnsupportedOperationException,
       kinesisAnalyticsV2ErrorConcurrentModificationException,
     ],
   }) as const;
@@ -1179,14 +1415,14 @@ const updateApplicationMaintenanceConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateApplicationMaintenanceConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateApplicationMaintenanceConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateApplicationMaintenanceConfigurationRequest,
-    output: Schemas_UpdateApplicationMaintenanceConfigurationResponse,
+    input: UpdateApplicationMaintenanceConfigurationRequest,
+    output: UpdateApplicationMaintenanceConfigurationResponse,
     errors: [
       kinesisAnalyticsV2ErrorInvalidArgumentException,
       kinesisAnalyticsV2ErrorResourceInUseException,
@@ -1198,7 +1434,7 @@ const updateApplicationMaintenanceConfigurationOperation = () =>
 
 /** Adds an Amazon CloudWatch log stream to monitor application configuration errors. */
 export const makeAddApplicationCloudWatchLoggingOption = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       addApplicationCloudWatchLoggingOptionOperation(),
     ),
@@ -1206,7 +1442,7 @@ export const makeAddApplicationCloudWatchLoggingOption = () =>
 
 /** Adds a streaming source to your SQL-based Kinesis Data Analytics application. */
 export const makeAddApplicationInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       addApplicationInputOperation(),
     ),
@@ -1214,7 +1450,7 @@ export const makeAddApplicationInput = () =>
 
 /** Adds an InputProcessingConfiguration to a SQL-based Kinesis Data Analytics application. An input processor pre-processes records on the input stream before the application's SQL code executes. Currently, the only input processor available is Amazon Lambda. */
 export const makeAddApplicationInputProcessingConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       addApplicationInputProcessingConfigurationOperation(),
     ),
@@ -1222,7 +1458,7 @@ export const makeAddApplicationInputProcessingConfiguration = () =>
 
 /** Adds an external destination to your SQL-based Kinesis Data Analytics application. */
 export const makeAddApplicationOutput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       addApplicationOutputOperation(),
     ),
@@ -1230,7 +1466,7 @@ export const makeAddApplicationOutput = () =>
 
 /** Adds a reference data source to an existing SQL-based Kinesis Data Analytics application. */
 export const makeAddApplicationReferenceDataSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       addApplicationReferenceDataSourceOperation(),
     ),
@@ -1238,7 +1474,7 @@ export const makeAddApplicationReferenceDataSource = () =>
 
 /** Adds a Virtual Private Cloud (VPC) configuration to the application. Applications can use VPCs to store and access resources securely. */
 export const makeAddApplicationVpcConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       addApplicationVpcConfigurationOperation(),
     ),
@@ -1246,13 +1482,13 @@ export const makeAddApplicationVpcConfiguration = () =>
 
 /** Creates a Managed Service for Apache Flink application. For information about creating a Managed Service for Apache Flink application, see Creating an Application. */
 export const makeCreateApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(createApplicationOperation()),
   );
 
 /** Creates and returns a URL that you can use to connect to an application's extension. */
 export const makeCreateApplicationPresignedUrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       createApplicationPresignedUrlOperation(),
     ),
@@ -1260,21 +1496,27 @@ export const makeCreateApplicationPresignedUrl = () =>
 
 /** Creates a snapshot of the application's state data. Success means AWS accepted the request. */
 export const makeCreateApplicationSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       createApplicationSnapshotOperation(),
     ),
   );
 
+/** Creates an enhanced snapshot of the state data of a running Managed Service for Apache Flink application. The application must be in the RUNNING status, use Apache Flink version 1.20 or later, and use the ENHANCED_SNAPSHOTS snapshot mode. */
+export const makeCreateSnapshot = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kinesisAnalyticsV2Service)(createSnapshotOperation()),
+  );
+
 /** Deletes the specified application. Managed Service for Apache Flink halts application execution and deletes the application. Success means AWS accepted the request. */
 export const makeDeleteApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(deleteApplicationOperation()),
   );
 
 /** Deletes an Amazon CloudWatch log stream from an SQL-based Kinesis Data Analytics application. */
 export const makeDeleteApplicationCloudWatchLoggingOption = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       deleteApplicationCloudWatchLoggingOptionOperation(),
     ),
@@ -1282,7 +1524,7 @@ export const makeDeleteApplicationCloudWatchLoggingOption = () =>
 
 /** Deletes an InputProcessingConfiguration from an input. */
 export const makeDeleteApplicationInputProcessingConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       deleteApplicationInputProcessingConfigurationOperation(),
     ),
@@ -1290,7 +1532,7 @@ export const makeDeleteApplicationInputProcessingConfiguration = () =>
 
 /** Deletes the output destination configuration from your SQL-based Kinesis Data Analytics application's configuration. Kinesis Data Analytics will no longer write data from the corresponding in-application stream to the external output destination. */
 export const makeDeleteApplicationOutput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       deleteApplicationOutputOperation(),
     ),
@@ -1298,7 +1540,7 @@ export const makeDeleteApplicationOutput = () =>
 
 /** Deletes a reference data source configuration from the specified SQL-based Kinesis Data Analytics application's configuration. */
 export const makeDeleteApplicationReferenceDataSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       deleteApplicationReferenceDataSourceOperation(),
     ),
@@ -1306,7 +1548,7 @@ export const makeDeleteApplicationReferenceDataSource = () =>
 
 /** Deletes a snapshot of application state. Success means AWS accepted the request. */
 export const makeDeleteApplicationSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       deleteApplicationSnapshotOperation(),
     ),
@@ -1314,15 +1556,21 @@ export const makeDeleteApplicationSnapshot = () =>
 
 /** Removes a VPC configuration from a Managed Service for Apache Flink application. */
 export const makeDeleteApplicationVpcConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       deleteApplicationVpcConfigurationOperation(),
     ),
   );
 
+/** Deletes an enhanced snapshot. Snapshots are not scoped to an application, so you can delete a snapshot independently of the application that it was created from. */
+export const makeDeleteSnapshot = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kinesisAnalyticsV2Service)(deleteSnapshotOperation()),
+  );
+
 /** Returns information about a specific Managed Service for Apache Flink application. */
 export const makeDescribeApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       describeApplicationOperation(),
     ),
@@ -1330,7 +1578,7 @@ export const makeDescribeApplication = () =>
 
 /** Provides a detailed description of a specified application operation. To see a list of all the operations of an application, invoke the ListApplicationOperations operation. */
 export const makeDescribeApplicationOperation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       describeApplicationOperationOperation(),
     ),
@@ -1338,7 +1586,7 @@ export const makeDescribeApplicationOperation = () =>
 
 /** Returns information about a snapshot of application state data. */
 export const makeDescribeApplicationSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       describeApplicationSnapshotOperation(),
     ),
@@ -1346,23 +1594,49 @@ export const makeDescribeApplicationSnapshot = () =>
 
 /** Provides a detailed description of a specified version of the application. To see a list of all the versions of an application, invoke the ListApplicationVersions operation. */
 export const makeDescribeApplicationVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       describeApplicationVersionOperation(),
     ),
   );
 
+/** Returns information about an enhanced snapshot. To see a list of the snapshots in your account, use ListSnapshots. */
+export const makeDescribeSnapshot = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kinesisAnalyticsV2Service)(describeSnapshotOperation()),
+  );
+
+/** Provides a detailed description of a specified operation that was performed on an enhanced snapshot. To see a list of the operations of a snapshot, use ListSnapshotOperations. */
+export const makeDescribeSnapshotOperation = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kinesisAnalyticsV2Service)(
+      describeSnapshotOperationOperation(),
+    ),
+  );
+
 /** Infers a schema for a SQL-based Kinesis Data Analytics application by evaluating sample records on the specified streaming source (Kinesis data stream or Kinesis Data Firehose delivery stream) or Amazon S3 object. In the response, the operation returns the inferred schema and also the sample records that the operation used to infer the schema. */
 export const makeDiscoverInputSchema = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       discoverInputSchemaOperation(),
     ),
   );
 
+/** Exports the data of an enhanced snapshot to an Amazon S3 location. Managed Service for Apache Flink assumes the IAM role that you specify in ExportDestinationConfiguration to write the snapshot data. The snapshot must be in the READY status. */
+export const makeExportSnapshot = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kinesisAnalyticsV2Service)(exportSnapshotOperation()),
+  );
+
+/** Imports an Apache Flink savepoint from an Amazon S3 location as an enhanced snapshot. Managed Service for Apache Flink assumes the IAM role that you specify in ImportSourceConfiguration to read the savepoint data. */
+export const makeImportSnapshot = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kinesisAnalyticsV2Service)(importSnapshotOperation()),
+  );
+
 /** Lists all the operations performed for the specified application such as UpdateApplication, StartApplication etc. The response also includes a summary of the operation. This call returns one page. Use listApplicationOperationsPages to read subsequent pages. */
 export const makeListApplicationOperations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       listApplicationOperationsOperation(),
     ),
@@ -1370,7 +1644,7 @@ export const makeListApplicationOperations = () =>
 
 /** Lists information about the current application snapshots. This call returns one page. Use listApplicationSnapshotsPages to read subsequent pages. */
 export const makeListApplicationSnapshots = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       listApplicationSnapshotsOperation(),
     ),
@@ -1378,7 +1652,7 @@ export const makeListApplicationSnapshots = () =>
 
 /** Lists all the versions for the specified application, including versions that were rolled back. The response also includes a summary of the configuration associated with each version. This call returns one page. Use listApplicationVersionsPages to read subsequent pages. */
 export const makeListApplicationVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       listApplicationVersionsOperation(),
     ),
@@ -1386,13 +1660,27 @@ export const makeListApplicationVersions = () =>
 
 /** Returns a list of Managed Service for Apache Flink applications in your account. For each application, the response includes the application name, Amazon Resource Name (ARN), and status. This call returns one page. Use listApplicationsPages to read subsequent pages. */
 export const makeListApplications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(listApplicationsOperation()),
+  );
+
+/** Lists the operations that were performed on the specified enhanced snapshot, such as CreateSnapshot, ImportSnapshot, and ExportSnapshot. The response includes a summary of each operation. This call returns one page. Use listSnapshotOperationsPages to read subsequent pages. */
+export const makeListSnapshotOperations = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kinesisAnalyticsV2Service)(
+      listSnapshotOperationsOperation(),
+    ),
+  );
+
+/** Lists the enhanced snapshots in your account. Snapshots are not scoped to an application. To list the snapshots that were created from a specific application, use the SourceApplicationName parameter. This call returns one page. Use listSnapshotsPages to read subsequent pages. */
+export const makeListSnapshots = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kinesisAnalyticsV2Service)(listSnapshotsOperation()),
   );
 
 /** Retrieves the list of key-value tags assigned to the application. For more information, see Using Tagging. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       listTagsForResourceOperation(),
     ),
@@ -1400,7 +1688,7 @@ export const makeListTagsForResource = () =>
 
 /** Reverts the application to the previous running version. You can roll back an application if you suspect it is stuck in a transient status or in the running status. */
 export const makeRollbackApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       rollbackApplicationOperation(),
     ),
@@ -1408,44 +1696,44 @@ export const makeRollbackApplication = () =>
 
 /** Starts the specified Managed Service for Apache Flink application. After creating an application, you must exclusively call this operation to start your application. */
 export const makeStartApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(startApplicationOperation()),
   );
 
 /** Stops the application from processing data. You can stop an application only if it is in the running status, unless you set the Force parameter to true. */
 export const makeStopApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(stopApplicationOperation()),
   );
 
 /** Adds one or more key-value tags to a Managed Service for Apache Flink application. Note that the maximum number of application tags includes system tags. The maximum number of user-defined application tags is 50. For more information, see Using Tagging. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(tagResourceOperation()),
   );
 
 /** Removes one or more tags from a Managed Service for Apache Flink application. For more information, see Using Tagging. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(untagResourceOperation()),
   );
 
 /** Updates an existing Managed Service for Apache Flink application. Using this operation, you can update application code, input configuration, and output configuration. */
 export const makeUpdateApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(updateApplicationOperation()),
   );
 
 /** Updates the maintenance configuration of the Managed Service for Apache Flink application. */
 export const makeUpdateApplicationMaintenanceConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kinesisAnalyticsV2Service)(
       updateApplicationMaintenanceConfigurationOperation(),
     ),
   );
 
 /** The makeKinesisAnalyticsV2Client Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeKinesisAnalyticsV2Client = /* @__PURE__ */ FxEffect_map(
+export const makeKinesisAnalyticsV2Client = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(kinesisAnalyticsV2Service);
@@ -1459,6 +1747,9 @@ export const makeKinesisAnalyticsV2Client = /* @__PURE__ */ FxEffect_map(
     const listApplicationVersionsOperationDefinition =
       listApplicationVersionsOperation();
     const listApplicationsOperationDefinition = listApplicationsOperation();
+    const listSnapshotOperationsOperationDefinition =
+      listSnapshotOperationsOperation();
+    const listSnapshotsOperationDefinition = listSnapshotsOperation();
     return {
       /** Adds an Amazon CloudWatch log stream to monitor application configuration errors. */
       addApplicationCloudWatchLoggingOption: bindOperation(
@@ -1490,6 +1781,8 @@ export const makeKinesisAnalyticsV2Client = /* @__PURE__ */ FxEffect_map(
       createApplicationSnapshot: bindOperation(
         createApplicationSnapshotOperation(),
       ),
+      /** Creates an enhanced snapshot of the state data of a running Managed Service for Apache Flink application. The application must be in the RUNNING status, use Apache Flink version 1.20 or later, and use the ENHANCED_SNAPSHOTS snapshot mode. */
+      createSnapshot: bindOperation(createSnapshotOperation()),
       /** Deletes the specified application. Managed Service for Apache Flink halts application execution and deletes the application. Success means AWS accepted the request. */
       deleteApplication: bindOperation(deleteApplicationOperation()),
       /** Deletes an Amazon CloudWatch log stream from an SQL-based Kinesis Data Analytics application. */
@@ -1516,6 +1809,8 @@ export const makeKinesisAnalyticsV2Client = /* @__PURE__ */ FxEffect_map(
       deleteApplicationVpcConfiguration: bindOperation(
         deleteApplicationVpcConfigurationOperation(),
       ),
+      /** Deletes an enhanced snapshot. Snapshots are not scoped to an application, so you can delete a snapshot independently of the application that it was created from. */
+      deleteSnapshot: bindOperation(deleteSnapshotOperation()),
       /** Returns information about a specific Managed Service for Apache Flink application. */
       describeApplication: bindOperation(describeApplicationOperation()),
       /** Provides a detailed description of a specified application operation. To see a list of all the operations of an application, invoke the ListApplicationOperations operation. */
@@ -1530,8 +1825,18 @@ export const makeKinesisAnalyticsV2Client = /* @__PURE__ */ FxEffect_map(
       describeApplicationVersion: bindOperation(
         describeApplicationVersionOperation(),
       ),
+      /** Returns information about an enhanced snapshot. To see a list of the snapshots in your account, use ListSnapshots. */
+      describeSnapshot: bindOperation(describeSnapshotOperation()),
+      /** Provides a detailed description of a specified operation that was performed on an enhanced snapshot. To see a list of the operations of a snapshot, use ListSnapshotOperations. */
+      describeSnapshotOperation: bindOperation(
+        describeSnapshotOperationOperation(),
+      ),
       /** Infers a schema for a SQL-based Kinesis Data Analytics application by evaluating sample records on the specified streaming source (Kinesis data stream or Kinesis Data Firehose delivery stream) or Amazon S3 object. In the response, the operation returns the inferred schema and also the sample records that the operation used to infer the schema. */
       discoverInputSchema: bindOperation(discoverInputSchemaOperation()),
+      /** Exports the data of an enhanced snapshot to an Amazon S3 location. Managed Service for Apache Flink assumes the IAM role that you specify in ExportDestinationConfiguration to write the snapshot data. The snapshot must be in the READY status. */
+      exportSnapshot: bindOperation(exportSnapshotOperation()),
+      /** Imports an Apache Flink savepoint from an Amazon S3 location as an enhanced snapshot. Managed Service for Apache Flink assumes the IAM role that you specify in ImportSourceConfiguration to read the savepoint data. */
+      importSnapshot: bindOperation(importSnapshotOperation()),
       /** Lists all the operations performed for the specified application such as UpdateApplication, StartApplication etc. The response also includes a summary of the operation. This call returns one page. Use listApplicationOperationsPages to read subsequent pages. */
       listApplicationOperations: bindOperation(
         listApplicationOperationsOperationDefinition,
@@ -1546,6 +1851,12 @@ export const makeKinesisAnalyticsV2Client = /* @__PURE__ */ FxEffect_map(
       ),
       /** Returns a list of Managed Service for Apache Flink applications in your account. For each application, the response includes the application name, Amazon Resource Name (ARN), and status. This call returns one page. Use listApplicationsPages to read subsequent pages. */
       listApplications: bindOperation(listApplicationsOperationDefinition),
+      /** Lists the operations that were performed on the specified enhanced snapshot, such as CreateSnapshot, ImportSnapshot, and ExportSnapshot. The response includes a summary of each operation. This call returns one page. Use listSnapshotOperationsPages to read subsequent pages. */
+      listSnapshotOperations: bindOperation(
+        listSnapshotOperationsOperationDefinition,
+      ),
+      /** Lists the enhanced snapshots in your account. Snapshots are not scoped to an application. To list the snapshots that were created from a specific application, use the SourceApplicationName parameter. This call returns one page. Use listSnapshotsPages to read subsequent pages. */
+      listSnapshots: bindOperation(listSnapshotsOperationDefinition),
       /** Retrieves the list of key-value tags assigned to the application. For more information, see Using Tagging. */
       listTagsForResource: bindOperation(listTagsForResourceOperation()),
       /** Reverts the application to the previous running version. You can roll back an application if you suspect it is stuck in a transient status or in the running status. */
@@ -1580,6 +1891,12 @@ export const makeKinesisAnalyticsV2Client = /* @__PURE__ */ FxEffect_map(
       listApplicationsPages: bindOperationPages(
         listApplicationsOperationDefinition,
       ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listSnapshotOperationsPages: bindOperationPages(
+        listSnapshotOperationsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listSnapshotsPages: bindOperationPages(listSnapshotsOperationDefinition),
     };
   },
 );

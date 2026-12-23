@@ -2,20 +2,45 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
 import { apply } from "effect/Function";
-import * as Schema from "effect/Schema";
+import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  Literal,
+  Never,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  Record as Schema_Record,
+  String as Schema_String,
+  Struct,
+  suspend,
+  Union,
+} from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^h-[0-9a-z]{8,32}$", "u")),
+  isPattern(new globalThis.RegExp("^h-[0-9a-z]{8,32}$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^p-[0-9a-zA-Z_]{8,128}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9]*$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(new globalThis.RegExp("^p-[0-9a-zA-Z_]{8,128}$", "u")),
+);
+
+const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(r-[0-9a-z]{4,32})|(\\d{12})|(ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$",
       "u",
@@ -23,26 +48,24 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
-);
-
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[\\u0020-\\u007E]+$", "u")),
+  isPattern(new globalThis.RegExp("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]{1,64}$", "u")),
+  isPattern(new globalThis.RegExp("^[\\u0020-\\u007E]+$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(new globalThis.RegExp("^[\\w+=,.@-]{1,64}$", "u")),
+);
+
+const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(r-[0-9a-z]{4,32})|(ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$",
       "u",
@@ -50,38 +73,36 @@ const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")),
-);
-
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]*$", "u")),
+  isPattern(new globalThis.RegExp("^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$", "u")),
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^car-[a-z0-9]{8,32}$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w+=,.@-]*$", "u")),
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^rt-[0-9a-z]{8,32}$", "u")),
+  isPattern(new globalThis.RegExp("^car-[a-z0-9]{8,32}$", "u")),
 );
 
 const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^r-[0-9a-z]{4,32}$", "u")),
+  isPattern(new globalThis.RegExp("^rt-[0-9a-z]{8,32}$", "u")),
 );
 
 const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[ -~]+$", "u")),
+  isPattern(new globalThis.RegExp("^r-[0-9a-z]{4,32}$", "u")),
 );
 
 const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(new globalThis.RegExp("^[ -~]+$", "u")),
+);
+
+const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(o-[a-z0-9]{10,32}\\/r-[0-9a-z]{4,32}(\\/ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})*(\\/\\d{12})*)\\/$",
       "u",
@@ -89,8 +110,8 @@ const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(\\d{12})|(ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$",
       "u",
@@ -98,8 +119,8 @@ const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(r-[0-9a-z]{4,32})|(\\d{12})|(ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})|(^p-[0-9a-zA-Z_]{8,128})|(^rp-[0-9a-zA-Z_]{4,128})|(^rt-[0-9a-zA-Z_]{8,32})$",
       "u",
@@ -107,14 +128,16 @@ const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-  ),
+const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(h-[0-9a-z]{8,32})$", "u")),
 );
 
-const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u")),
+);
+
+const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws:organizations::\\d{12}:handshake\\/o-[a-z0-9]{10,32}\\/[a-z_]{1,32}\\/h-[0-9a-z]{8,32}$",
       "u",
@@ -122,12 +145,12 @@ const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^o-[a-z0-9]{10,32}$", "u")),
+const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^o-[a-z0-9]{10,32}$", "u")),
 );
 
-const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws:organizations::\\d{12}:organization\\/o-[a-z0-9]{10,32}$",
       "u",
@@ -135,8 +158,8 @@ const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+const schemaPattern_25 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws:organizations::\\d{12}:account\\/o-[a-z0-9]{10,32}\\/\\d{12}$",
       "u",
@@ -144,8 +167,8 @@ const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+const schemaPattern_26 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws:organizations::\\d{12}:ou\\/o-[a-z0-9]{10,32}\\/ou-[0-9a-z]{4,32}-[0-9a-z]{8,32}$",
       "u",
@@ -153,8 +176,8 @@ const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_25 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:[a-z0-9][a-z0-9-.]{0,62}:organizations::\\d{12}:transfer\\/o-[a-z0-9]{10,32}\\/(billing)\\/(inbound|outbound)\\/rt-[0-9a-z]{8,32}$",
       "u",
@@ -162,8 +185,8 @@ const schemaPattern_25 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_26 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+const schemaPattern_28 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws:organizations::\\d{12}:root\\/o-[a-z0-9]{10,32}\\/r-[0-9a-z]{4,32}$",
       "u",
@@ -171,8 +194,8 @@ const schemaPattern_26 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+const schemaPattern_29 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(arn:aws:organizations::\\d{12}:policy\\/o-[a-z0-9]{10,32}\\/[0-9a-z_]+\\/p-[0-9a-z]{10,32})|(arn:aws:organizations::aws:policy\\/[0-9a-z_]+\\/p-[0-9a-zA-Z_]{10,128})$",
       "u",
@@ -180,18 +203,16 @@ const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_28 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^arn:aws:organizations::.+:.+$", "u"),
-  ),
-);
-
-const schemaPattern_29 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^rp-[0-9a-zA-Z_]{4,128}$", "u")),
-);
-
 const schemaPattern_30 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(new globalThis.RegExp("^arn:aws:organizations::.+:.+$", "u")),
+);
+
+const schemaPattern_31 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^rp-[0-9a-zA-Z_]{4,128}$", "u")),
+);
+
+const schemaPattern_32 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:[a-z0-9][a-z0-9-.]{0,62}:organizations::\\d{12}:resourcepolicy\\/o-[a-z0-9]{10,32}\\/rp-[0-9a-zA-Z_]{4,128}$",
       "u",
@@ -200,366 +221,400 @@ const schemaPattern_30 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.optionalKey(Schema.String),
+  Struct({
+    Message: optionalKey(Schema_String),
   }),
 );
 
 export type AccessDeniedException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const AWSOrganizationsNotInUseException = AccessDeniedException;
 
 export type AWSOrganizationsNotInUseException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const HandshakeNotFoundException = AccessDeniedException;
 
 export type HandshakeNotFoundException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const ConcurrentModificationException = AccessDeniedException;
 
 export type ConcurrentModificationException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const HandshakeAlreadyInStateException = AccessDeniedException;
 
 export type HandshakeAlreadyInStateException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const InvalidHandshakeTransitionException = AccessDeniedException;
 
 export type InvalidHandshakeTransitionException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const MasterCannotLeaveOrganizationException = AccessDeniedException;
 
 export type MasterCannotLeaveOrganizationException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const TooManyRequestsException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Type: Schema.optionalKey(Schema.String),
-    Message: Schema.optionalKey(Schema.String),
+  Struct({
+    Type: optionalKey(Schema_String),
+    Message: optionalKey(Schema_String),
   }),
 );
 
 export type TooManyRequestsException = {
-  readonly Type?: typeof Schema.String.Type;
-  readonly Message?: typeof Schema.String.Type;
+  readonly Type?: typeof Schema_String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const ServiceException = AccessDeniedException;
 
 export type ServiceException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const PolicyChangesInProgressException = AccessDeniedException;
 
 export type PolicyChangesInProgressException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const UnsupportedAPIEndpointException = AccessDeniedException;
 
 export type UnsupportedAPIEndpointException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const PolicyNotFoundException = AccessDeniedException;
 
 export type PolicyNotFoundException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const TargetNotFoundException = AccessDeniedException;
 
 export type TargetNotFoundException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const DuplicatePolicyAttachmentException = AccessDeniedException;
 
 export type DuplicatePolicyAttachmentException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const PolicyTypeNotEnabledException = AccessDeniedException;
 
 export type PolicyTypeNotEnabledException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const AccountNotFoundException = AccessDeniedException;
 
 export type AccountNotFoundException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const AccountAlreadyClosedException = AccessDeniedException;
 
 export type AccountAlreadyClosedException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const ConflictException = AccessDeniedException;
 
 export type ConflictException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const FinalizingOrganizationException = AccessDeniedException;
 
 export type FinalizingOrganizationException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const AlreadyInOrganizationException = AccessDeniedException;
 
 export type AlreadyInOrganizationException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const ParentNotFoundException = AccessDeniedException;
 
 export type ParentNotFoundException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const DuplicateOrganizationalUnitException = AccessDeniedException;
 
 export type DuplicateOrganizationalUnitException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const MalformedPolicyDocumentException = AccessDeniedException;
 
 export type MalformedPolicyDocumentException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const DuplicatePolicyException = AccessDeniedException;
 
 export type DuplicatePolicyException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const PolicyTypeNotAvailableForOrganizationException =
   AccessDeniedException;
 
 export type PolicyTypeNotAvailableForOrganizationException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const Unit = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.Never),
+  Schema_Record(Schema_String, Never),
 );
 
 export type Unit = Readonly<
-  Record<typeof Schema.String.Type, typeof Schema.Never.Type>
+  Record<typeof Schema_String.Type, typeof Never.Type>
 >;
 
 export const OrganizationNotEmptyException = AccessDeniedException;
 
 export type OrganizationNotEmptyException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const OrganizationalUnitNotFoundException = AccessDeniedException;
 
 export type OrganizationalUnitNotFoundException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const OrganizationalUnitNotEmptyException = AccessDeniedException;
 
 export type OrganizationalUnitNotEmptyException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const PolicyInUseException = AccessDeniedException;
 
 export type PolicyInUseException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const ResourcePolicyNotFoundException = AccessDeniedException;
 
 export type ResourcePolicyNotFoundException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const AccountNotRegisteredException = AccessDeniedException;
 
 export type AccountNotRegisteredException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const CreateAccountStatusNotFoundException = AccessDeniedException;
 
 export type CreateAccountStatusNotFoundException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const EffectivePolicyNotFoundException = AccessDeniedException;
 
 export type EffectivePolicyNotFoundException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const ResponsibilityTransferNotFoundException = AccessDeniedException;
 
 export type ResponsibilityTransferNotFoundException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const PolicyNotAttachedException = AccessDeniedException;
 
 export type PolicyNotAttachedException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const RootNotFoundException = AccessDeniedException;
 
 export type RootNotFoundException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const EnableAllFeaturesRequest = Unit;
 
 export type EnableAllFeaturesRequest = Readonly<
-  Record<typeof Schema.String.Type, typeof Schema.Never.Type>
+  Record<typeof Schema_String.Type, typeof Never.Type>
 >;
 
 export const PolicyTypeAlreadyEnabledException = AccessDeniedException;
 
 export type PolicyTypeAlreadyEnabledException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const AccountOwnerNotVerifiedException = AccessDeniedException;
 
 export type AccountOwnerNotVerifiedException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const DuplicateHandshakeException = AccessDeniedException;
 
 export type DuplicateHandshakeException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const ChildNotFoundException = AccessDeniedException;
 
 export type ChildNotFoundException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const DestinationParentNotFoundException = AccessDeniedException;
 
 export type DestinationParentNotFoundException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const SourceParentNotFoundException = AccessDeniedException;
 
 export type SourceParentNotFoundException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const DuplicateAccountException = AccessDeniedException;
 
 export type DuplicateAccountException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const AccountAlreadyRegisteredException = AccessDeniedException;
 
 export type AccountAlreadyRegisteredException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
+};
+
+export const ResendOneTimePasscodeResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      PasscodesRemaining: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
+      ),
+    }),
+);
+
+export type ResendOneTimePasscodeResponse = {
+  readonly PasscodesRemaining?: typeof Schema_Number.Type;
+};
+
+export const OneTimePasscodeResendCooldownException =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Message: optionalKey(Schema_String),
+      NextPasscodeAvailableAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    }),
+  );
+
+export type OneTimePasscodeResendCooldownException = {
+  readonly Message?: typeof Schema_String.Type;
+  readonly NextPasscodeAvailableAt?: typeof Schema_Number.Type;
 };
 
 export const InvalidResponsibilityTransferTransitionException =
   AccessDeniedException;
 
 export type InvalidResponsibilityTransferTransitionException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const ResponsibilityTransferAlreadyInStatusException =
   AccessDeniedException;
 
 export type ResponsibilityTransferAlreadyInStatusException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const HandshakeId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(34).annotate({
-      expected: "a string with at most 34 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(34),
     schemaPattern.annotate({ identifier: "HandshakeId" }),
   ),
 );
 
-export type HandshakeId = typeof Schema.String.Type;
+export type HandshakeId = typeof Schema_String.Type;
+
+export const OneTimePasscode = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ format: "password" }).check(
+    isMinCodePoints(0),
+    isMaxCodePoints(20),
+    schemaPattern_2.annotate({ identifier: "OneTimePasscode" }),
+  ),
+);
+
+export type OneTimePasscode = typeof Schema_String.Type;
 
 export const InvalidInputExceptionReason = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("INVALID_PARTY_TYPE_TARGET"),
-      Schema.Literal("INVALID_SYNTAX_ORGANIZATION_ARN"),
-      Schema.Literal("INVALID_SYNTAX_POLICY_ID"),
-      Schema.Literal("INVALID_ENUM"),
-      Schema.Literal("INVALID_ENUM_POLICY_TYPE"),
-      Schema.Literal("INVALID_LIST_MEMBER"),
-      Schema.Literal("MAX_LENGTH_EXCEEDED"),
-      Schema.Literal("MAX_VALUE_EXCEEDED"),
-      Schema.Literal("MIN_LENGTH_EXCEEDED"),
-      Schema.Literal("MIN_VALUE_EXCEEDED"),
-      Schema.Literal("IMMUTABLE_POLICY"),
-      Schema.Literal("INVALID_PATTERN"),
-      Schema.Literal("INVALID_PATTERN_TARGET_ID"),
-      Schema.Literal("INPUT_REQUIRED"),
-      Schema.Literal("INVALID_NEXT_TOKEN"),
-      Schema.Literal("MAX_LIMIT_EXCEEDED_FILTER"),
-      Schema.Literal("MOVING_ACCOUNT_BETWEEN_DIFFERENT_ROOTS"),
-      Schema.Literal("INVALID_FULL_NAME_TARGET"),
-      Schema.Literal("UNRECOGNIZED_SERVICE_PRINCIPAL"),
-      Schema.Literal("INVALID_ROLE_NAME"),
-      Schema.Literal("INVALID_SYSTEM_TAGS_PARAMETER"),
-      Schema.Literal("DUPLICATE_TAG_KEY"),
-      Schema.Literal("TARGET_NOT_SUPPORTED"),
-      Schema.Literal("INVALID_EMAIL_ADDRESS_TARGET"),
-      Schema.Literal("INVALID_RESOURCE_POLICY_JSON"),
-      Schema.Literal("INVALID_PRINCIPAL"),
-      Schema.Literal("UNSUPPORTED_ACTION_IN_RESOURCE_POLICY"),
-      Schema.Literal("UNSUPPORTED_POLICY_TYPE_IN_RESOURCE_POLICY"),
-      Schema.Literal("UNSUPPORTED_RESOURCE_IN_RESOURCE_POLICY"),
-      Schema.Literal("NON_DETACHABLE_POLICY"),
-      Schema.Literal("CALLER_REQUIRED_FIELD_MISSING"),
-      Schema.Literal("UNSUPPORTED_ACTION_IN_RESPONSIBILITY_TRANSFER"),
-      Schema.Literal("START_DATE_NOT_BEGINNING_OF_MONTH"),
-      Schema.Literal("START_DATE_NOT_BEGINNING_OF_DAY"),
-      Schema.Literal("START_DATE_TOO_EARLY"),
-      Schema.Literal("START_DATE_TOO_LATE"),
-      Schema.Literal("INVALID_START_DATE"),
-      Schema.Literal("END_DATE_NOT_END_OF_MONTH"),
-      Schema.Literal("END_DATE_TOO_EARLY"),
-      Schema.Literal("END_DATE_TOO_LATE"),
-      Schema.Literal("INVALID_END_DATE"),
+    Union([
+      Literal("INVALID_PARTY_TYPE_TARGET"),
+      Literal("INVALID_SYNTAX_ORGANIZATION_ARN"),
+      Literal("INVALID_SYNTAX_POLICY_ID"),
+      Literal("INVALID_ENUM"),
+      Literal("INVALID_ENUM_POLICY_TYPE"),
+      Literal("INVALID_LIST_MEMBER"),
+      Literal("MAX_LENGTH_EXCEEDED"),
+      Literal("MAX_VALUE_EXCEEDED"),
+      Literal("MIN_LENGTH_EXCEEDED"),
+      Literal("MIN_VALUE_EXCEEDED"),
+      Literal("IMMUTABLE_POLICY"),
+      Literal("INVALID_PATTERN"),
+      Literal("INVALID_PATTERN_TARGET_ID"),
+      Literal("INPUT_REQUIRED"),
+      Literal("INVALID_NEXT_TOKEN"),
+      Literal("MAX_LIMIT_EXCEEDED_FILTER"),
+      Literal("MOVING_ACCOUNT_BETWEEN_DIFFERENT_ROOTS"),
+      Literal("INVALID_FULL_NAME_TARGET"),
+      Literal("UNRECOGNIZED_SERVICE_PRINCIPAL"),
+      Literal("INVALID_ROLE_NAME"),
+      Literal("INVALID_SYSTEM_TAGS_PARAMETER"),
+      Literal("DUPLICATE_TAG_KEY"),
+      Literal("TARGET_NOT_SUPPORTED"),
+      Literal("INVALID_EMAIL_ADDRESS_TARGET"),
+      Literal("INVALID_RESOURCE_POLICY_JSON"),
+      Literal("INVALID_PRINCIPAL"),
+      Literal("UNSUPPORTED_ACTION_IN_RESOURCE_POLICY"),
+      Literal("UNSUPPORTED_POLICY_TYPE_IN_RESOURCE_POLICY"),
+      Literal("UNSUPPORTED_RESOURCE_IN_RESOURCE_POLICY"),
+      Literal("NON_DETACHABLE_POLICY"),
+      Literal("CALLER_REQUIRED_FIELD_MISSING"),
+      Literal("UNSUPPORTED_ACTION_IN_RESPONSIBILITY_TRANSFER"),
+      Literal("START_DATE_NOT_BEGINNING_OF_MONTH"),
+      Literal("START_DATE_NOT_BEGINNING_OF_DAY"),
+      Literal("START_DATE_TOO_EARLY"),
+      Literal("START_DATE_TOO_LATE"),
+      Literal("INVALID_START_DATE"),
+      Literal("END_DATE_NOT_END_OF_MONTH"),
+      Literal("END_DATE_TOO_EARLY"),
+      Literal("END_DATE_TOO_LATE"),
+      Literal("INVALID_END_DATE"),
     ]).annotate({ identifier: "InvalidInputExceptionReason" }),
 );
 
@@ -608,7 +663,7 @@ export type InvalidInputExceptionReason =
 
 export const AccessDeniedForDependencyExceptionReason =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Literal("ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE").annotate({
+    Literal("ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE").annotate({
       identifier: "AccessDeniedForDependencyExceptionReason",
     }),
   );
@@ -618,57 +673,62 @@ export type AccessDeniedForDependencyExceptionReason =
 
 export const ConstraintViolationExceptionReason =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("ACCOUNT_NUMBER_LIMIT_EXCEEDED"),
-      Schema.Literal("HANDSHAKE_RATE_LIMIT_EXCEEDED"),
-      Schema.Literal("OU_NUMBER_LIMIT_EXCEEDED"),
-      Schema.Literal("OU_DEPTH_LIMIT_EXCEEDED"),
-      Schema.Literal("POLICY_NUMBER_LIMIT_EXCEEDED"),
-      Schema.Literal("POLICY_CONTENT_LIMIT_EXCEEDED"),
-      Schema.Literal("MAX_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED"),
-      Schema.Literal("MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED"),
-      Schema.Literal("ACCOUNT_CANNOT_LEAVE_ORGANIZATION"),
-      Schema.Literal("ACCOUNT_CANNOT_LEAVE_WITHOUT_EULA"),
-      Schema.Literal("ACCOUNT_CANNOT_LEAVE_WITHOUT_PHONE_VERIFICATION"),
-      Schema.Literal("MASTER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED"),
-      Schema.Literal("MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED"),
-      Schema.Literal("ACCOUNT_CREATION_RATE_LIMIT_EXCEEDED"),
-      Schema.Literal("MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE"),
-      Schema.Literal("MASTER_ACCOUNT_MISSING_CONTACT_INFO"),
-      Schema.Literal("MASTER_ACCOUNT_NOT_GOVCLOUD_ENABLED"),
-      Schema.Literal("ORGANIZATION_NOT_IN_ALL_FEATURES_MODE"),
-      Schema.Literal("CREATE_ORGANIZATION_IN_BILLING_MODE_UNSUPPORTED_REGION"),
-      Schema.Literal("EMAIL_VERIFICATION_CODE_EXPIRED"),
-      Schema.Literal("WAIT_PERIOD_ACTIVE"),
-      Schema.Literal("MAX_TAG_LIMIT_EXCEEDED"),
-      Schema.Literal("TAG_POLICY_VIOLATION"),
-      Schema.Literal("MAX_DELEGATED_ADMINISTRATORS_FOR_SERVICE_LIMIT_EXCEEDED"),
-      Schema.Literal("CANNOT_REGISTER_MASTER_AS_DELEGATED_ADMINISTRATOR"),
-      Schema.Literal("CANNOT_REMOVE_DELEGATED_ADMINISTRATOR_FROM_ORG"),
-      Schema.Literal("DELEGATED_ADMINISTRATOR_EXISTS_FOR_THIS_SERVICE"),
-      Schema.Literal("POLICY_TYPE_ENABLED_FOR_THIS_SERVICE"),
-      Schema.Literal("MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE"),
-      Schema.Literal("CANNOT_CLOSE_MANAGEMENT_ACCOUNT"),
-      Schema.Literal("CLOSE_ACCOUNT_QUOTA_EXCEEDED"),
-      Schema.Literal("CLOSE_ACCOUNT_REQUESTS_LIMIT_EXCEEDED"),
-      Schema.Literal("SERVICE_ACCESS_NOT_ENABLED"),
-      Schema.Literal("INVALID_PAYMENT_INSTRUMENT"),
-      Schema.Literal("ACCOUNT_CREATION_NOT_COMPLETE"),
-      Schema.Literal(
-        "CANNOT_REGISTER_SUSPENDED_ACCOUNT_AS_DELEGATED_ADMINISTRATOR",
-      ),
-      Schema.Literal("ALL_FEATURES_MIGRATION_ORGANIZATION_SIZE_LIMIT_EXCEEDED"),
-      Schema.Literal("RESPONSIBILITY_TRANSFER_MAX_LEVEL_VIOLATION"),
-      Schema.Literal("RESPONSIBILITY_TRANSFER_MAX_INBOUND_QUOTA_VIOLATION"),
-      Schema.Literal("RESPONSIBILITY_TRANSFER_MAX_OUTBOUND_QUOTA_VIOLATION"),
-      Schema.Literal("RESPONSIBILITY_TRANSFER_MAX_TRANSFERS_QUOTA_VIOLATION"),
-      Schema.Literal("ACTIVE_RESPONSIBILITY_TRANSFER_PROCESS"),
-      Schema.Literal("TRANSFER_RESPONSIBILITY_TARGET_DELETION_IN_PROGRESS"),
-      Schema.Literal("TRANSFER_RESPONSIBILITY_SOURCE_DELETION_IN_PROGRESS"),
-      Schema.Literal("UNSUPPORTED_PRICING"),
-      Schema.Literal("UNMET_BILLING_PREREQUISITE"),
-      Schema.Literal("ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY"),
-      Schema.Literal("TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED"),
+    Union([
+      Literal("ACCOUNT_NUMBER_LIMIT_EXCEEDED"),
+      Literal("HANDSHAKE_RATE_LIMIT_EXCEEDED"),
+      Literal("OU_NUMBER_LIMIT_EXCEEDED"),
+      Literal("OU_DEPTH_LIMIT_EXCEEDED"),
+      Literal("POLICY_NUMBER_LIMIT_EXCEEDED"),
+      Literal("POLICY_CONTENT_LIMIT_EXCEEDED"),
+      Literal("MAX_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED"),
+      Literal("MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED"),
+      Literal("ACCOUNT_CANNOT_LEAVE_ORGANIZATION"),
+      Literal("ACCOUNT_CANNOT_LEAVE_WITHOUT_EULA"),
+      Literal("ACCOUNT_CANNOT_LEAVE_WITHOUT_PHONE_VERIFICATION"),
+      Literal("MASTER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED"),
+      Literal("MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED"),
+      Literal("ACCOUNT_CREATION_RATE_LIMIT_EXCEEDED"),
+      Literal("MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE"),
+      Literal("MASTER_ACCOUNT_MISSING_CONTACT_INFO"),
+      Literal("MASTER_ACCOUNT_NOT_GOVCLOUD_ENABLED"),
+      Literal("ORGANIZATION_NOT_IN_ALL_FEATURES_MODE"),
+      Literal("CREATE_ORGANIZATION_IN_BILLING_MODE_UNSUPPORTED_REGION"),
+      Literal("EMAIL_VERIFICATION_CODE_EXPIRED"),
+      Literal("WAIT_PERIOD_ACTIVE"),
+      Literal("MAX_TAG_LIMIT_EXCEEDED"),
+      Literal("TAG_POLICY_VIOLATION"),
+      Literal("MAX_DELEGATED_ADMINISTRATORS_FOR_SERVICE_LIMIT_EXCEEDED"),
+      Literal("CANNOT_REGISTER_MASTER_AS_DELEGATED_ADMINISTRATOR"),
+      Literal("CANNOT_REMOVE_DELEGATED_ADMINISTRATOR_FROM_ORG"),
+      Literal("DELEGATED_ADMINISTRATOR_EXISTS_FOR_THIS_SERVICE"),
+      Literal("POLICY_TYPE_ENABLED_FOR_THIS_SERVICE"),
+      Literal("MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE"),
+      Literal("CANNOT_CLOSE_MANAGEMENT_ACCOUNT"),
+      Literal("CLOSE_ACCOUNT_QUOTA_EXCEEDED"),
+      Literal("CLOSE_ACCOUNT_REQUESTS_LIMIT_EXCEEDED"),
+      Literal("SERVICE_ACCESS_NOT_ENABLED"),
+      Literal("INVALID_PAYMENT_INSTRUMENT"),
+      Literal("ACCOUNT_CREATION_NOT_COMPLETE"),
+      Literal("CANNOT_REGISTER_SUSPENDED_ACCOUNT_AS_DELEGATED_ADMINISTRATOR"),
+      Literal("ALL_FEATURES_MIGRATION_ORGANIZATION_SIZE_LIMIT_EXCEEDED"),
+      Literal("RESPONSIBILITY_TRANSFER_MAX_LEVEL_VIOLATION"),
+      Literal("RESPONSIBILITY_TRANSFER_MAX_INBOUND_QUOTA_VIOLATION"),
+      Literal("RESPONSIBILITY_TRANSFER_MAX_OUTBOUND_QUOTA_VIOLATION"),
+      Literal("RESPONSIBILITY_TRANSFER_MAX_TRANSFERS_QUOTA_VIOLATION"),
+      Literal("ACTIVE_RESPONSIBILITY_TRANSFER_PROCESS"),
+      Literal("TRANSFER_RESPONSIBILITY_TARGET_DELETION_IN_PROGRESS"),
+      Literal("TRANSFER_RESPONSIBILITY_SOURCE_DELETION_IN_PROGRESS"),
+      Literal("UNSUPPORTED_PRICING"),
+      Literal("UNMET_BILLING_PREREQUISITE"),
+      Literal("ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY"),
+      Literal("TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED"),
+      Literal("ONE_TIME_PASSCODE_NOT_APPLICABLE"),
+      Literal("ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED"),
+      Literal("INVALID_RESOURCE_STATE"),
+      Literal("ONE_TIME_PASSCODE_REQUIRED"),
+      Literal("ONE_TIME_PASSCODE_INVALID"),
+      Literal("ONE_TIME_PASSCODE_EXPIRED"),
+      Literal("ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED"),
     ]).annotate({ identifier: "ConstraintViolationExceptionReason" }),
   );
 
@@ -720,27 +780,34 @@ export type ConstraintViolationExceptionReason =
   | "UNSUPPORTED_PRICING"
   | "UNMET_BILLING_PREREQUISITE"
   | "ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY"
-  | "TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED";
+  | "TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED"
+  | "ONE_TIME_PASSCODE_NOT_APPLICABLE"
+  | "ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED"
+  | "INVALID_RESOURCE_STATE"
+  | "ONE_TIME_PASSCODE_REQUIRED"
+  | "ONE_TIME_PASSCODE_INVALID"
+  | "ONE_TIME_PASSCODE_EXPIRED"
+  | "ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED";
 
 export const HandshakeConstraintViolationExceptionReason =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("ACCOUNT_NUMBER_LIMIT_EXCEEDED"),
-      Schema.Literal("HANDSHAKE_RATE_LIMIT_EXCEEDED"),
-      Schema.Literal("ALREADY_IN_AN_ORGANIZATION"),
-      Schema.Literal("ORGANIZATION_ALREADY_HAS_ALL_FEATURES"),
-      Schema.Literal("ORGANIZATION_IS_ALREADY_PENDING_ALL_FEATURES_MIGRATION"),
-      Schema.Literal("INVITE_DISABLED_DURING_ENABLE_ALL_FEATURES"),
-      Schema.Literal("PAYMENT_INSTRUMENT_REQUIRED"),
-      Schema.Literal("ORGANIZATION_FROM_DIFFERENT_SELLER_OF_RECORD"),
-      Schema.Literal("ORGANIZATION_MEMBERSHIP_CHANGE_RATE_LIMIT_EXCEEDED"),
-      Schema.Literal("MANAGEMENT_ACCOUNT_EMAIL_NOT_VERIFIED"),
-      Schema.Literal("RESPONSIBILITY_TRANSFER_ALREADY_EXISTS"),
-      Schema.Literal("SOURCE_AND_TARGET_CANNOT_MATCH"),
-      Schema.Literal("UNUSED_PREPAYMENT_BALANCE"),
-      Schema.Literal("LEGACY_PERMISSIONS_STILL_IN_USE"),
-      Schema.Literal("PAST_DUE_INVOICE"),
-      Schema.Literal("TARGET_ACCOUNT_VALIDATION_FAILURE"),
+    Union([
+      Literal("ACCOUNT_NUMBER_LIMIT_EXCEEDED"),
+      Literal("HANDSHAKE_RATE_LIMIT_EXCEEDED"),
+      Literal("ALREADY_IN_AN_ORGANIZATION"),
+      Literal("ORGANIZATION_ALREADY_HAS_ALL_FEATURES"),
+      Literal("ORGANIZATION_IS_ALREADY_PENDING_ALL_FEATURES_MIGRATION"),
+      Literal("INVITE_DISABLED_DURING_ENABLE_ALL_FEATURES"),
+      Literal("PAYMENT_INSTRUMENT_REQUIRED"),
+      Literal("ORGANIZATION_FROM_DIFFERENT_SELLER_OF_RECORD"),
+      Literal("ORGANIZATION_MEMBERSHIP_CHANGE_RATE_LIMIT_EXCEEDED"),
+      Literal("MANAGEMENT_ACCOUNT_EMAIL_NOT_VERIFIED"),
+      Literal("RESPONSIBILITY_TRANSFER_ALREADY_EXISTS"),
+      Literal("SOURCE_AND_TARGET_CANNOT_MATCH"),
+      Literal("UNUSED_PREPAYMENT_BALANCE"),
+      Literal("LEGACY_PERMISSIONS_STILL_IN_USE"),
+      Literal("PAST_DUE_INVOICE"),
+      Literal("TARGET_ACCOUNT_VALIDATION_FAILURE"),
     ]).annotate({ identifier: "HandshakeConstraintViolationExceptionReason" }),
   );
 
@@ -763,91 +830,67 @@ export type HandshakeConstraintViolationExceptionReason =
   | "TARGET_ACCOUNT_VALIDATION_FAILURE";
 
 export const PolicyId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(130).annotate({
-      expected: "a string with at most 130 code points",
-    }),
-    schemaPattern_2.annotate({ identifier: "PolicyId" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(130),
+    schemaPattern_3.annotate({ identifier: "PolicyId" }),
   ),
 );
 
-export type PolicyId = typeof Schema.String.Type;
+export type PolicyId = typeof Schema_String.Type;
 
 export const PolicyTargetId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(100).annotate({
-      expected: "a string with at most 100 code points",
-    }),
-    schemaPattern_3.annotate({ identifier: "PolicyTargetId" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(100),
+    schemaPattern_4.annotate({ identifier: "PolicyTargetId" }),
   ),
 );
 
-export type PolicyTargetId = typeof Schema.String.Type;
+export type PolicyTargetId = typeof Schema_String.Type;
 
 export const AccountId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(12).annotate({
-      expected: "a string with at most 12 code points",
-    }),
-    schemaPattern_4.annotate({ identifier: "AccountId" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(12),
+    schemaPattern_5.annotate({ identifier: "AccountId" }),
   ),
 );
 
-export type AccountId = typeof Schema.String.Type;
+export type AccountId = typeof Schema_String.Type;
 
 export const Email = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ format: "password" }).check(
-    Schema.isMinCodePoints(6).annotate({
-      expected: "a string with at least 6 code points",
-    }),
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-    schemaPattern_5.annotate({ identifier: "Email" }),
+  Schema_String.annotate({ format: "password" }).check(
+    isMinCodePoints(6),
+    isMaxCodePoints(64),
+    schemaPattern_6.annotate({ identifier: "Email" }),
   ),
 );
 
-export type Email = typeof Schema.String.Type;
+export type Email = typeof Schema_String.Type;
 
 export const CreateAccountName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ format: "password" }).check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(50).annotate({
-      expected: "a string with at most 50 code points",
-    }),
-    schemaPattern_6.annotate({ identifier: "CreateAccountName" }),
+  Schema_String.annotate({ format: "password" }).check(
+    isMinLength(1),
+    isMaxCodePoints(50),
+    schemaPattern_7.annotate({ identifier: "CreateAccountName" }),
   ),
 );
 
-export type CreateAccountName = typeof Schema.String.Type;
+export type CreateAccountName = typeof Schema_String.Type;
 
 export const RoleName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-    schemaPattern_7.annotate({ identifier: "RoleName" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(64),
+    schemaPattern_8.annotate({ identifier: "RoleName" }),
   ),
 );
 
-export type RoleName = typeof Schema.String.Type;
+export type RoleName = typeof Schema_String.Type;
 
 export const IAMUserAccessToBilling = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("ALLOW"), Schema.Literal("DENY")]).annotate({
+  Union([Literal("ALLOW"), Literal("DENY")]).annotate({
     identifier: "IAMUserAccessToBilling",
   }),
 );
@@ -855,97 +898,79 @@ export const IAMUserAccessToBilling = /* @__PURE__ */ initializeSchema(() =>
 export type IAMUserAccessToBilling = "ALLOW" | "DENY";
 
 export const OrganizationFeatureSet = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ALL"),
-    Schema.Literal("CONSOLIDATED_BILLING"),
-  ]).annotate({ identifier: "OrganizationFeatureSet" }),
+  Union([Literal("ALL"), Literal("CONSOLIDATED_BILLING")]).annotate({
+    identifier: "OrganizationFeatureSet",
+  }),
 );
 
 export type OrganizationFeatureSet = "ALL" | "CONSOLIDATED_BILLING";
 
 export const ParentId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(100).annotate({
-      expected: "a string with at most 100 code points",
-    }),
-    schemaPattern_8.annotate({ identifier: "ParentId" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(100),
+    schemaPattern_9.annotate({ identifier: "ParentId" }),
   ),
 );
 
-export type ParentId = typeof Schema.String.Type;
+export type ParentId = typeof Schema_String.Type;
 
 export const OrganizationalUnitName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-    schemaPattern_9.annotate({ identifier: "OrganizationalUnitName" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_10.annotate({ identifier: "OrganizationalUnitName" }),
   ),
 );
 
-export type OrganizationalUnitName = typeof Schema.String.Type;
+export type OrganizationalUnitName = typeof Schema_String.Type;
 
 export const PolicyContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    schemaPattern_9.annotate({ identifier: "PolicyContent" }),
+  Schema_String.check(
+    isMinLength(1),
+    schemaPattern_10.annotate({ identifier: "PolicyContent" }),
   ),
 );
 
-export type PolicyContent = typeof Schema.String.Type;
+export type PolicyContent = typeof Schema_String.Type;
 
 export const PolicyDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(512).annotate({
-      expected: "a string with at most 512 code points",
-    }),
-    schemaPattern_9.annotate({ identifier: "PolicyDescription" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(512),
+    schemaPattern_10.annotate({ identifier: "PolicyDescription" }),
   ),
 );
 
-export type PolicyDescription = typeof Schema.String.Type;
+export type PolicyDescription = typeof Schema_String.Type;
 
 export const PolicyName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-    schemaPattern_9.annotate({ identifier: "PolicyName" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_10.annotate({ identifier: "PolicyName" }),
   ),
 );
 
-export type PolicyName = typeof Schema.String.Type;
+export type PolicyName = typeof Schema_String.Type;
 
 export const PolicyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("SERVICE_CONTROL_POLICY"),
-    Schema.Literal("RESOURCE_CONTROL_POLICY"),
-    Schema.Literal("TAG_POLICY"),
-    Schema.Literal("BACKUP_POLICY"),
-    Schema.Literal("AISERVICES_OPT_OUT_POLICY"),
-    Schema.Literal("CHATBOT_POLICY"),
-    Schema.Literal("DECLARATIVE_POLICY_EC2"),
-    Schema.Literal("SECURITYHUB_POLICY"),
-    Schema.Literal("INSPECTOR_POLICY"),
-    Schema.Literal("UPGRADE_ROLLOUT_POLICY"),
-    Schema.Literal("BEDROCK_POLICY"),
-    Schema.Literal("S3_POLICY"),
-    Schema.Literal("NETWORK_SECURITY_DIRECTOR_POLICY"),
-    Schema.Literal("GUARDDUTY_POLICY"),
+  Union([
+    Literal("SERVICE_CONTROL_POLICY"),
+    Literal("RESOURCE_CONTROL_POLICY"),
+    Literal("TAG_POLICY"),
+    Literal("BACKUP_POLICY"),
+    Literal("AISERVICES_OPT_OUT_POLICY"),
+    Literal("CHATBOT_POLICY"),
+    Literal("DECLARATIVE_POLICY_EC2"),
+    Literal("SECURITYHUB_POLICY"),
+    Literal("SECURITYHUB_CSPM_POLICY"),
+    Literal("INSPECTOR_POLICY"),
+    Literal("UPGRADE_ROLLOUT_POLICY"),
+    Literal("BEDROCK_POLICY"),
+    Literal("S3_POLICY"),
+    Literal("NETWORK_SECURITY_DIRECTOR_POLICY"),
+    Literal("GUARDDUTY_POLICY"),
   ]).annotate({ identifier: "PolicyType" }),
 );
 
@@ -958,6 +983,7 @@ export type PolicyType =
   | "CHATBOT_POLICY"
   | "DECLARATIVE_POLICY_EC2"
   | "SECURITYHUB_POLICY"
+  | "SECURITYHUB_CSPM_POLICY"
   | "INSPECTOR_POLICY"
   | "UPGRADE_ROLLOUT_POLICY"
   | "BEDROCK_POLICY"
@@ -966,61 +992,50 @@ export type PolicyType =
   | "GUARDDUTY_POLICY";
 
 export const OrganizationalUnitId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(68).annotate({
-      expected: "a string with at most 68 code points",
-    }),
-    schemaPattern_10.annotate({ identifier: "OrganizationalUnitId" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(68),
+    schemaPattern_11.annotate({ identifier: "OrganizationalUnitId" }),
   ),
 );
 
-export type OrganizationalUnitId = typeof Schema.String.Type;
+export type OrganizationalUnitId = typeof Schema_String.Type;
 
 export const ServicePrincipal = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-    schemaPattern_11.annotate({ identifier: "ServicePrincipal" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_12.annotate({ identifier: "ServicePrincipal" }),
   ),
 );
 
-export type ServicePrincipal = typeof Schema.String.Type;
+export type ServicePrincipal = typeof Schema_String.Type;
 
 export const CreateAccountRequestId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(36).annotate({
-      expected: "a string with at most 36 code points",
-    }),
-    schemaPattern_12.annotate({ identifier: "CreateAccountRequestId" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(36),
+    schemaPattern_13.annotate({ identifier: "CreateAccountRequestId" }),
   ),
 );
 
-export type CreateAccountRequestId = typeof Schema.String.Type;
+export type CreateAccountRequestId = typeof Schema_String.Type;
 
 export const EffectivePolicyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("TAG_POLICY"),
-    Schema.Literal("BACKUP_POLICY"),
-    Schema.Literal("AISERVICES_OPT_OUT_POLICY"),
-    Schema.Literal("CHATBOT_POLICY"),
-    Schema.Literal("DECLARATIVE_POLICY_EC2"),
-    Schema.Literal("SECURITYHUB_POLICY"),
-    Schema.Literal("INSPECTOR_POLICY"),
-    Schema.Literal("UPGRADE_ROLLOUT_POLICY"),
-    Schema.Literal("BEDROCK_POLICY"),
-    Schema.Literal("S3_POLICY"),
-    Schema.Literal("NETWORK_SECURITY_DIRECTOR_POLICY"),
-    Schema.Literal("GUARDDUTY_POLICY"),
+  Union([
+    Literal("TAG_POLICY"),
+    Literal("BACKUP_POLICY"),
+    Literal("AISERVICES_OPT_OUT_POLICY"),
+    Literal("CHATBOT_POLICY"),
+    Literal("DECLARATIVE_POLICY_EC2"),
+    Literal("SECURITYHUB_POLICY"),
+    Literal("SECURITYHUB_CSPM_POLICY"),
+    Literal("INSPECTOR_POLICY"),
+    Literal("UPGRADE_ROLLOUT_POLICY"),
+    Literal("BEDROCK_POLICY"),
+    Literal("S3_POLICY"),
+    Literal("NETWORK_SECURITY_DIRECTOR_POLICY"),
+    Literal("GUARDDUTY_POLICY"),
   ]).annotate({ identifier: "EffectivePolicyType" }),
 );
 
@@ -1031,6 +1046,7 @@ export type EffectivePolicyType =
   | "CHATBOT_POLICY"
   | "DECLARATIVE_POLICY_EC2"
   | "SECURITYHUB_POLICY"
+  | "SECURITYHUB_CSPM_POLICY"
   | "INSPECTOR_POLICY"
   | "UPGRADE_ROLLOUT_POLICY"
   | "BEDROCK_POLICY"
@@ -1039,174 +1055,149 @@ export type EffectivePolicyType =
   | "GUARDDUTY_POLICY";
 
 export const ResponsibilityTransferId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    schemaPattern_13.annotate({ identifier: "ResponsibilityTransferId" }),
+  Schema_String.check(
+    schemaPattern_14.annotate({ identifier: "ResponsibilityTransferId" }),
   ),
 );
 
-export type ResponsibilityTransferId = typeof Schema.String.Type;
+export type ResponsibilityTransferId = typeof Schema_String.Type;
 
 export const RootId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(34).annotate({
-      expected: "a string with at most 34 code points",
-    }),
-    schemaPattern_14.annotate({ identifier: "RootId" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(34),
+    schemaPattern_15.annotate({ identifier: "RootId" }),
   ),
 );
 
-export type RootId = typeof Schema.String.Type;
+export type RootId = typeof Schema_String.Type;
 
 export const HandshakeNotes = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ format: "password" }).check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      expected: "a string with at most 1024 code points",
-    }),
-    schemaPattern_9.annotate({ identifier: "HandshakeNotes" }),
+  Schema_String.annotate({ format: "password" }).check(
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
+    schemaPattern_10.annotate({ identifier: "HandshakeNotes" }),
   ),
 );
 
-export type HandshakeNotes = typeof Schema.String.Type;
+export type HandshakeNotes = typeof Schema_String.Type;
 
 export const ResponsibilityTransferType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("BILLING").annotate({
-    identifier: "ResponsibilityTransferType",
-  }),
+  Literal("BILLING").annotate({ identifier: "ResponsibilityTransferType" }),
 );
 
 export type ResponsibilityTransferType = "BILLING";
 
 export const ResponsibilityTransferName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ format: "password" }).check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-    schemaPattern_15.annotate({ identifier: "ResponsibilityTransferName" }),
+  Schema_String.annotate({ format: "password" }).check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_16.annotate({ identifier: "ResponsibilityTransferName" }),
   ),
 );
 
-export type ResponsibilityTransferName = typeof Schema.String.Type;
+export type ResponsibilityTransferName = typeof Schema_String.Type;
 
 export const NextToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(100000).annotate({
-      expected: "a string with at most 100000 code points",
-    }),
-    schemaPattern_9.annotate({ identifier: "NextToken" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(100000),
+    schemaPattern_10.annotate({ identifier: "NextToken" }),
   ),
 );
 
-export type NextToken = typeof Schema.String.Type;
+export type NextToken = typeof Schema_String.Type;
 
 export const ChildType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACCOUNT"),
-    Schema.Literal("ORGANIZATIONAL_UNIT"),
-  ]).annotate({ identifier: "ChildType" }),
+  Union([Literal("ACCOUNT"), Literal("ORGANIZATIONAL_UNIT")]).annotate({
+    identifier: "ChildType",
+  }),
 );
 
 export type ChildType = "ACCOUNT" | "ORGANIZATIONAL_UNIT";
 
 export const CreateAccountState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("IN_PROGRESS"),
-    Schema.Literal("SUCCEEDED"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("IN_PROGRESS"),
+    Literal("SUCCEEDED"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "CreateAccountState" }),
 );
 
 export type CreateAccountState = "IN_PROGRESS" | "SUCCEEDED" | "FAILED";
 
 export const Path = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(schemaPattern_16.annotate({ identifier: "Path" })),
+  Schema_String.check(schemaPattern_17.annotate({ identifier: "Path" })),
 );
 
-export type Path = typeof Schema.String.Type;
+export type Path = typeof Schema_String.Type;
 
 export const ChildId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(100).annotate({
-      expected: "a string with at most 100 code points",
-    }),
-    schemaPattern_17.annotate({ identifier: "ChildId" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(100),
+    schemaPattern_18.annotate({ identifier: "ChildId" }),
   ),
 );
 
-export type ChildId = typeof Schema.String.Type;
+export type ChildId = typeof Schema_String.Type;
 
 export const TaggableResourceId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(130).annotate({
-      expected: "a string with at most 130 code points",
-    }),
-    schemaPattern_18.annotate({ identifier: "TaggableResourceId" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(130),
+    schemaPattern_19.annotate({ identifier: "TaggableResourceId" }),
   ),
 );
 
-export type TaggableResourceId = typeof Schema.String.Type;
+export type TaggableResourceId = typeof Schema_String.Type;
 
 export const ResourcePolicyContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(40000).annotate({
-      expected: "a string with at most 40000 code points",
-    }),
-    schemaPattern_9.annotate({ identifier: "ResourcePolicyContent" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(40000),
+    schemaPattern_10.annotate({ identifier: "ResourcePolicyContent" }),
   ),
 );
 
-export type ResourcePolicyContent = typeof Schema.String.Type;
+export type ResourcePolicyContent = typeof Schema_String.Type;
+
+export const OneTimePasscodeResourceId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(34),
+    schemaPattern_20.annotate({ identifier: "OneTimePasscodeResourceId" }),
+  ),
+);
+
+export type OneTimePasscodeResourceId = typeof Schema_String.Type;
 
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-    schemaPattern_19.annotate({ identifier: "TagKey" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_21.annotate({ identifier: "TagKey" }),
   ),
 );
 
-export type TagKey = typeof Schema.String.Type;
+export type TagKey = typeof Schema_String.Type;
 
 export const HandshakeArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    schemaPattern_20.annotate({ identifier: "HandshakeArn" }),
+  Schema_String.check(
+    schemaPattern_22.annotate({ identifier: "HandshakeArn" }),
   ),
 );
 
-export type HandshakeArn = typeof Schema.String.Type;
+export type HandshakeArn = typeof Schema_String.Type;
 
 export const HandshakeState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("REQUESTED"),
-    Schema.Literal("OPEN"),
-    Schema.Literal("CANCELED"),
-    Schema.Literal("ACCEPTED"),
-    Schema.Literal("DECLINED"),
-    Schema.Literal("EXPIRED"),
+  Union([
+    Literal("REQUESTED"),
+    Literal("OPEN"),
+    Literal("CANCELED"),
+    Literal("ACCEPTED"),
+    Literal("DECLINED"),
+    Literal("EXPIRED"),
   ]).annotate({ identifier: "HandshakeState" }),
 );
 
@@ -1219,12 +1210,12 @@ export type HandshakeState =
   | "EXPIRED";
 
 export const ActionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("INVITE"),
-    Schema.Literal("ENABLE_ALL_FEATURES"),
-    Schema.Literal("APPROVE_ALL_FEATURES"),
-    Schema.Literal("ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE"),
-    Schema.Literal("TRANSFER_RESPONSIBILITY"),
+  Union([
+    Literal("INVITE"),
+    Literal("ENABLE_ALL_FEATURES"),
+    Literal("APPROVE_ALL_FEATURES"),
+    Literal("ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE"),
+    Literal("TRANSFER_RESPONSIBILITY"),
   ]).annotate({ identifier: "ActionType" }),
 );
 
@@ -1236,36 +1227,32 @@ export type ActionType =
   | "TRANSFER_RESPONSIBILITY";
 
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-    schemaPattern_19.annotate({ identifier: "TagValue" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
+    schemaPattern_21.annotate({ identifier: "TagValue" }),
   ),
 );
 
-export type TagValue = typeof Schema.String.Type;
+export type TagValue = typeof Schema_String.Type;
 
 export const CreateAccountFailureReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACCOUNT_LIMIT_EXCEEDED"),
-    Schema.Literal("EMAIL_ALREADY_EXISTS"),
-    Schema.Literal("INVALID_ADDRESS"),
-    Schema.Literal("INVALID_EMAIL"),
-    Schema.Literal("CONCURRENT_ACCOUNT_MODIFICATION"),
-    Schema.Literal("INTERNAL_FAILURE"),
-    Schema.Literal("GOVCLOUD_ACCOUNT_ALREADY_EXISTS"),
-    Schema.Literal("MISSING_BUSINESS_VALIDATION"),
-    Schema.Literal("FAILED_BUSINESS_VALIDATION"),
-    Schema.Literal("PENDING_BUSINESS_VALIDATION"),
-    Schema.Literal("INVALID_IDENTITY_FOR_BUSINESS_VALIDATION"),
-    Schema.Literal("UNKNOWN_BUSINESS_VALIDATION"),
-    Schema.Literal("MISSING_PAYMENT_INSTRUMENT"),
-    Schema.Literal("INVALID_PAYMENT_INSTRUMENT"),
-    Schema.Literal("UPDATE_EXISTING_RESOURCE_POLICY_WITH_TAGS_NOT_SUPPORTED"),
+  Union([
+    Literal("ACCOUNT_LIMIT_EXCEEDED"),
+    Literal("EMAIL_ALREADY_EXISTS"),
+    Literal("INVALID_ADDRESS"),
+    Literal("INVALID_EMAIL"),
+    Literal("CONCURRENT_ACCOUNT_MODIFICATION"),
+    Literal("INTERNAL_FAILURE"),
+    Literal("GOVCLOUD_ACCOUNT_ALREADY_EXISTS"),
+    Literal("MISSING_BUSINESS_VALIDATION"),
+    Literal("FAILED_BUSINESS_VALIDATION"),
+    Literal("PENDING_BUSINESS_VALIDATION"),
+    Literal("INVALID_IDENTITY_FOR_BUSINESS_VALIDATION"),
+    Literal("UNKNOWN_BUSINESS_VALIDATION"),
+    Literal("MISSING_PAYMENT_INSTRUMENT"),
+    Literal("INVALID_PAYMENT_INSTRUMENT"),
+    Literal("UPDATE_EXISTING_RESOURCE_POLICY_WITH_TAGS_NOT_SUPPORTED"),
   ]).annotate({ identifier: "CreateAccountFailureReason" }),
 );
 
@@ -1287,66 +1274,62 @@ export type CreateAccountFailureReason =
   | "UPDATE_EXISTING_RESOURCE_POLICY_WITH_TAGS_NOT_SUPPORTED";
 
 export const OrganizationId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    schemaPattern_21.annotate({ identifier: "OrganizationId" }),
+  Schema_String.check(
+    schemaPattern_23.annotate({ identifier: "OrganizationId" }),
   ),
 );
 
-export type OrganizationId = typeof Schema.String.Type;
+export type OrganizationId = typeof Schema_String.Type;
 
 export const OrganizationArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    schemaPattern_22.annotate({ identifier: "OrganizationArn" }),
+  Schema_String.check(
+    schemaPattern_24.annotate({ identifier: "OrganizationArn" }),
   ),
 );
 
-export type OrganizationArn = typeof Schema.String.Type;
+export type OrganizationArn = typeof Schema_String.Type;
 
 export const AccountArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(schemaPattern_23.annotate({ identifier: "AccountArn" })),
+  Schema_String.check(schemaPattern_25.annotate({ identifier: "AccountArn" })),
 );
 
-export type AccountArn = typeof Schema.String.Type;
+export type AccountArn = typeof Schema_String.Type;
 
 export const OrganizationalUnitArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    schemaPattern_24.annotate({ identifier: "OrganizationalUnitArn" }),
+  Schema_String.check(
+    schemaPattern_26.annotate({ identifier: "OrganizationalUnitArn" }),
   ),
 );
 
-export type OrganizationalUnitArn = typeof Schema.String.Type;
+export type OrganizationalUnitArn = typeof Schema_String.Type;
 
 export const AccountName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ format: "password" }).check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-    schemaPattern_9.annotate({ identifier: "AccountName" }),
+  Schema_String.annotate({ format: "password" }).check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_10.annotate({ identifier: "AccountName" }),
   ),
 );
 
-export type AccountName = typeof Schema.String.Type;
+export type AccountName = typeof Schema_String.Type;
 
 export const AccountStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("SUSPENDED"),
-    Schema.Literal("PENDING_CLOSURE"),
+  Union([
+    Literal("ACTIVE"),
+    Literal("SUSPENDED"),
+    Literal("PENDING_CLOSURE"),
   ]).annotate({ identifier: "AccountStatus" }),
 );
 
 export type AccountStatus = "ACTIVE" | "SUSPENDED" | "PENDING_CLOSURE";
 
 export const AccountState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PENDING_ACTIVATION"),
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("SUSPENDED"),
-    Schema.Literal("PENDING_CLOSURE"),
-    Schema.Literal("CLOSED"),
+  Union([
+    Literal("PENDING_ACTIVATION"),
+    Literal("ACTIVE"),
+    Literal("SUSPENDED"),
+    Literal("PENDING_CLOSURE"),
+    Literal("CLOSED"),
   ]).annotate({ identifier: "AccountState" }),
 );
 
@@ -1358,30 +1341,30 @@ export type AccountState =
   | "CLOSED";
 
 export const AccountJoinedMethod = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("INVITED"), Schema.Literal("CREATED")]).annotate(
-    { identifier: "AccountJoinedMethod" },
-  ),
+  Union([Literal("INVITED"), Literal("CREATED")]).annotate({
+    identifier: "AccountJoinedMethod",
+  }),
 );
 
 export type AccountJoinedMethod = "INVITED" | "CREATED";
 
 export const ResponsibilityTransferArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    schemaPattern_25.annotate({ identifier: "ResponsibilityTransferArn" }),
+  Schema_String.check(
+    schemaPattern_27.annotate({ identifier: "ResponsibilityTransferArn" }),
   ),
 );
 
-export type ResponsibilityTransferArn = typeof Schema.String.Type;
+export type ResponsibilityTransferArn = typeof Schema_String.Type;
 
 export const ResponsibilityTransferStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("REQUESTED"),
-      Schema.Literal("DECLINED"),
-      Schema.Literal("CANCELED"),
-      Schema.Literal("EXPIRED"),
-      Schema.Literal("ACCEPTED"),
-      Schema.Literal("WITHDRAWN"),
+    Union([
+      Literal("REQUESTED"),
+      Literal("DECLINED"),
+      Literal("CANCELED"),
+      Literal("EXPIRED"),
+      Literal("ACCEPTED"),
+      Literal("WITHDRAWN"),
     ]).annotate({ identifier: "ResponsibilityTransferStatus" }),
 );
 
@@ -1394,110 +1377,96 @@ export type ResponsibilityTransferStatus =
   | "WITHDRAWN";
 
 export const RootArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(schemaPattern_26.annotate({ identifier: "RootArn" })),
+  Schema_String.check(schemaPattern_28.annotate({ identifier: "RootArn" })),
 );
 
-export type RootArn = typeof Schema.String.Type;
+export type RootArn = typeof Schema_String.Type;
 
 export const RootName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "RootName",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "RootName" }),
   ),
 );
 
-export type RootName = typeof Schema.String.Type;
+export type RootName = typeof Schema_String.Type;
 
 export const HandshakePartyId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ format: "password" }).check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-    schemaPattern_9.annotate({ identifier: "HandshakePartyId" }),
+  Schema_String.annotate({ format: "password" }).check(
+    isMinLength(1),
+    isMaxCodePoints(64),
+    schemaPattern_10.annotate({ identifier: "HandshakePartyId" }),
   ),
 );
 
-export type HandshakePartyId = typeof Schema.String.Type;
+export type HandshakePartyId = typeof Schema_String.Type;
 
 export const HandshakePartyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACCOUNT"),
-    Schema.Literal("ORGANIZATION"),
-    Schema.Literal("EMAIL"),
+  Union([
+    Literal("ACCOUNT"),
+    Literal("ORGANIZATION"),
+    Literal("EMAIL"),
   ]).annotate({ identifier: "HandshakePartyType" }),
 );
 
 export type HandshakePartyType = "ACCOUNT" | "ORGANIZATION" | "EMAIL";
 
 export const ParentType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ROOT"),
-    Schema.Literal("ORGANIZATIONAL_UNIT"),
-  ]).annotate({ identifier: "ParentType" }),
+  Union([Literal("ROOT"), Literal("ORGANIZATIONAL_UNIT")]).annotate({
+    identifier: "ParentType",
+  }),
 );
 
 export type ParentType = "ROOT" | "ORGANIZATIONAL_UNIT";
 
 export const PolicyArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(schemaPattern_27.annotate({ identifier: "PolicyArn" })),
+  Schema_String.check(schemaPattern_29.annotate({ identifier: "PolicyArn" })),
 );
 
-export type PolicyArn = typeof Schema.String.Type;
+export type PolicyArn = typeof Schema_String.Type;
 
 export const GenericArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(schemaPattern_28.annotate({ identifier: "GenericArn" })),
+  Schema_String.check(schemaPattern_30.annotate({ identifier: "GenericArn" })),
 );
 
-export type GenericArn = typeof Schema.String.Type;
+export type GenericArn = typeof Schema_String.Type;
 
 export const TargetName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "TargetName",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "TargetName" }),
   ),
 );
 
-export type TargetName = typeof Schema.String.Type;
+export type TargetName = typeof Schema_String.Type;
 
 export const TargetType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACCOUNT"),
-    Schema.Literal("ORGANIZATIONAL_UNIT"),
-    Schema.Literal("ROOT"),
+  Union([
+    Literal("ACCOUNT"),
+    Literal("ORGANIZATIONAL_UNIT"),
+    Literal("ROOT"),
   ]).annotate({ identifier: "TargetType" }),
 );
 
 export type TargetType = "ACCOUNT" | "ORGANIZATIONAL_UNIT" | "ROOT";
 
 export const HandshakeResourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACCOUNT"),
-    Schema.Literal("ORGANIZATION"),
-    Schema.Literal("ORGANIZATION_FEATURE_SET"),
-    Schema.Literal("EMAIL"),
-    Schema.Literal("MASTER_EMAIL"),
-    Schema.Literal("MASTER_NAME"),
-    Schema.Literal("NOTES"),
-    Schema.Literal("PARENT_HANDSHAKE"),
-    Schema.Literal("RESPONSIBILITY_TRANSFER"),
-    Schema.Literal("TRANSFER_START_TIMESTAMP"),
-    Schema.Literal("TRANSFER_TYPE"),
-    Schema.Literal("MANAGEMENT_ACCOUNT"),
-    Schema.Literal("MANAGEMENT_EMAIL"),
-    Schema.Literal("MANAGEMENT_NAME"),
+  Union([
+    Literal("ACCOUNT"),
+    Literal("ORGANIZATION"),
+    Literal("ORGANIZATION_FEATURE_SET"),
+    Literal("EMAIL"),
+    Literal("MASTER_EMAIL"),
+    Literal("MASTER_NAME"),
+    Literal("NOTES"),
+    Literal("PARENT_HANDSHAKE"),
+    Literal("RESPONSIBILITY_TRANSFER"),
+    Literal("TRANSFER_START_TIMESTAMP"),
+    Literal("TRANSFER_TYPE"),
+    Literal("MANAGEMENT_ACCOUNT"),
+    Literal("MANAGEMENT_EMAIL"),
+    Literal("MANAGEMENT_NAME"),
+    Literal("VERIFICATION_METHOD"),
   ]).annotate({ identifier: "HandshakeResourceType" }),
 );
 
@@ -1515,121 +1484,124 @@ export type HandshakeResourceType =
   | "TRANSFER_TYPE"
   | "MANAGEMENT_ACCOUNT"
   | "MANAGEMENT_EMAIL"
-  | "MANAGEMENT_NAME";
+  | "MANAGEMENT_NAME"
+  | "VERIFICATION_METHOD";
 
 export const PolicyTypeStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLED"),
-    Schema.Literal("PENDING_ENABLE"),
-    Schema.Literal("PENDING_DISABLE"),
+  Union([
+    Literal("ENABLED"),
+    Literal("PENDING_ENABLE"),
+    Literal("PENDING_DISABLE"),
   ]).annotate({ identifier: "PolicyTypeStatus" }),
 );
 
 export type PolicyTypeStatus = "ENABLED" | "PENDING_ENABLE" | "PENDING_DISABLE";
 
 export const ResourcePolicyId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(131).annotate({
-      expected: "a string with at most 131 code points",
-    }),
-    schemaPattern_29.annotate({ identifier: "ResourcePolicyId" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(131),
+    schemaPattern_31.annotate({ identifier: "ResourcePolicyId" }),
   ),
 );
 
-export type ResourcePolicyId = typeof Schema.String.Type;
+export type ResourcePolicyId = typeof Schema_String.Type;
 
 export const ResourcePolicyArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    schemaPattern_30.annotate({ identifier: "ResourcePolicyArn" }),
+  Schema_String.check(
+    schemaPattern_32.annotate({ identifier: "ResourcePolicyArn" }),
   ),
 );
 
-export type ResourcePolicyArn = typeof Schema.String.Type;
+export type ResourcePolicyArn = typeof Schema_String.Type;
 
-export const AcceptHandshakeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+export const CancelHandshakeRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
     HandshakeId: HandshakeId,
   }),
 );
-
-export type AcceptHandshakeRequest = {
-  readonly HandshakeId: HandshakeId;
-};
-
-export const CancelHandshakeRequest = AcceptHandshakeRequest;
 
 export type CancelHandshakeRequest = {
   readonly HandshakeId: HandshakeId;
 };
 
-export const DeclineHandshakeRequest = AcceptHandshakeRequest;
+export const DeclineHandshakeRequest = CancelHandshakeRequest;
 
 export type DeclineHandshakeRequest = {
   readonly HandshakeId: HandshakeId;
 };
 
-export const DescribeHandshakeRequest = AcceptHandshakeRequest;
+export const DescribeHandshakeRequest = CancelHandshakeRequest;
 
 export type DescribeHandshakeRequest = {
   readonly HandshakeId: HandshakeId;
 };
 
+export const AcceptHandshakeRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    HandshakeId: HandshakeId,
+    OneTimePasscode: optionalKey(OneTimePasscode),
+  }),
+);
+
+export type AcceptHandshakeRequest = {
+  readonly HandshakeId: HandshakeId;
+  readonly OneTimePasscode?: OneTimePasscode;
+};
+
 export const InvalidInputException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.optionalKey(Schema.String),
-    Reason: Schema.optionalKey(InvalidInputExceptionReason),
+  Struct({
+    Message: optionalKey(Schema_String),
+    Reason: optionalKey(InvalidInputExceptionReason),
   }),
 );
 
 export type InvalidInputException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
   readonly Reason?: InvalidInputExceptionReason;
 };
 
 export const AccessDeniedForDependencyException =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Message: Schema.optionalKey(Schema.String),
-      Reason: Schema.optionalKey(AccessDeniedForDependencyExceptionReason),
+    Struct({
+      Message: optionalKey(Schema_String),
+      Reason: optionalKey(AccessDeniedForDependencyExceptionReason),
     }),
   );
 
 export type AccessDeniedForDependencyException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
   readonly Reason?: AccessDeniedForDependencyExceptionReason;
 };
 
 export const ConstraintViolationException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Message: Schema.optionalKey(Schema.String),
-      Reason: Schema.optionalKey(ConstraintViolationExceptionReason),
+    Struct({
+      Message: optionalKey(Schema_String),
+      Reason: optionalKey(ConstraintViolationExceptionReason),
     }),
 );
 
 export type ConstraintViolationException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
   readonly Reason?: ConstraintViolationExceptionReason;
 };
 
 export const HandshakeConstraintViolationException =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Message: Schema.optionalKey(Schema.String),
-      Reason: Schema.optionalKey(HandshakeConstraintViolationExceptionReason),
+    Struct({
+      Message: optionalKey(Schema_String),
+      Reason: optionalKey(HandshakeConstraintViolationExceptionReason),
     }),
   );
 
 export type HandshakeConstraintViolationException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
   readonly Reason?: HandshakeConstraintViolationExceptionReason;
 };
 
 export const DeletePolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     PolicyId: PolicyId,
   }),
 );
@@ -1646,23 +1618,23 @@ export type DescribePolicyRequest = {
 
 export const EffectivePolicyValidationError = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ErrorCode: Schema.optionalKey(Schema.String),
-      ErrorMessage: Schema.optionalKey(Schema.String),
-      PathToError: Schema.optionalKey(Schema.String),
-      ContributingPolicies: Schema.optionalKey(Schema.Array(PolicyId)),
+    Struct({
+      ErrorCode: optionalKey(Schema_String),
+      ErrorMessage: optionalKey(Schema_String),
+      PathToError: optionalKey(Schema_String),
+      ContributingPolicies: optionalKey(Schema_Array(PolicyId)),
     }).annotate({ identifier: "EffectivePolicyValidationError" }),
 );
 
 export type EffectivePolicyValidationError = {
-  readonly ErrorCode?: typeof Schema.String.Type;
-  readonly ErrorMessage?: typeof Schema.String.Type;
-  readonly PathToError?: typeof Schema.String.Type;
+  readonly ErrorCode?: typeof Schema_String.Type;
+  readonly ErrorMessage?: typeof Schema_String.Type;
+  readonly PathToError?: typeof Schema_String.Type;
   readonly ContributingPolicies?: ReadonlyArray<PolicyId>;
 };
 
 export const AttachPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     PolicyId: PolicyId,
     TargetId: PolicyTargetId,
   }),
@@ -1681,7 +1653,7 @@ export type DetachPolicyRequest = {
 };
 
 export const CloseAccountRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AccountId: AccountId,
   }),
 );
@@ -1703,9 +1675,9 @@ export type RemoveAccountFromOrganizationRequest = {
 };
 
 export const TransferParticipant = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ManagementAccountId: Schema.optionalKey(AccountId),
-    ManagementAccountEmail: Schema.optionalKey(Email),
+  Struct({
+    ManagementAccountId: optionalKey(AccountId),
+    ManagementAccountEmail: optionalKey(Email),
   }).annotate({ identifier: "TransferParticipant" }),
 );
 
@@ -1715,8 +1687,8 @@ export type TransferParticipant = {
 };
 
 export const CreateOrganizationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FeatureSet: Schema.optionalKey(OrganizationFeatureSet),
+  Struct({
+    FeatureSet: optionalKey(OrganizationFeatureSet),
   }),
 );
 
@@ -1725,7 +1697,7 @@ export type CreateOrganizationRequest = {
 };
 
 export const MoveAccountRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AccountId: AccountId,
     SourceParentId: ParentId,
     DestinationParentId: ParentId,
@@ -1739,11 +1711,11 @@ export type MoveAccountRequest = {
 };
 
 export const UpdatePolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     PolicyId: PolicyId,
-    Name: Schema.optionalKey(PolicyName),
-    Description: Schema.optionalKey(PolicyDescription),
-    Content: Schema.optionalKey(PolicyContent),
+    Name: optionalKey(PolicyName),
+    Description: optionalKey(PolicyDescription),
+    Content: optionalKey(PolicyContent),
   }),
 );
 
@@ -1756,7 +1728,7 @@ export type UpdatePolicyRequest = {
 
 export const DeleteOrganizationalUnitRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       OrganizationalUnitId: OrganizationalUnitId,
     }),
 );
@@ -1774,9 +1746,9 @@ export type DescribeOrganizationalUnitRequest = {
 
 export const UpdateOrganizationalUnitRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       OrganizationalUnitId: OrganizationalUnitId,
-      Name: Schema.optionalKey(OrganizationalUnitName),
+      Name: optionalKey(OrganizationalUnitName),
     }),
 );
 
@@ -1787,7 +1759,7 @@ export type UpdateOrganizationalUnitRequest = {
 
 export const DeregisterDelegatedAdministratorRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       AccountId: AccountId,
       ServicePrincipal: ServicePrincipal,
     }),
@@ -1800,7 +1772,7 @@ export type DeregisterDelegatedAdministratorRequest = {
 
 export const DisableAWSServiceAccessRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ServicePrincipal: ServicePrincipal,
     }),
 );
@@ -1824,40 +1796,36 @@ export type RegisterDelegatedAdministratorRequest = {
 };
 
 export const EnabledServicePrincipal = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ServicePrincipal: Schema.optionalKey(ServicePrincipal),
-    DateEnabled: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    ServicePrincipal: optionalKey(ServicePrincipal),
+    DateEnabled: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "EnabledServicePrincipal" }),
 );
 
 export type EnabledServicePrincipal = {
   readonly ServicePrincipal?: ServicePrincipal;
-  readonly DateEnabled?: typeof Schema.Number.Type;
+  readonly DateEnabled?: typeof Schema_Number.Type;
 };
 
 export const DelegatedService = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ServicePrincipal: Schema.optionalKey(ServicePrincipal),
-    DelegationEnabledDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    ServicePrincipal: optionalKey(ServicePrincipal),
+    DelegationEnabledDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "DelegatedService" }),
 );
 
 export type DelegatedService = {
   readonly ServicePrincipal?: ServicePrincipal;
-  readonly DelegationEnabledDate?: typeof Schema.Number.Type;
+  readonly DelegationEnabledDate?: typeof Schema_Number.Type;
 };
 
 export const DescribeCreateAccountStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       CreateAccountRequestId: CreateAccountRequestId,
     }),
   );
@@ -1868,9 +1836,9 @@ export type DescribeCreateAccountStatusRequest = {
 
 export const DescribeEffectivePolicyRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       PolicyType: EffectivePolicyType,
-      TargetId: Schema.optionalKey(PolicyTargetId),
+      TargetId: optionalKey(PolicyTargetId),
     }),
 );
 
@@ -1880,28 +1848,26 @@ export type DescribeEffectivePolicyRequest = {
 };
 
 export const EffectivePolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    PolicyContent: Schema.optionalKey(PolicyContent),
-    LastUpdatedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    PolicyContent: optionalKey(PolicyContent),
+    LastUpdatedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    TargetId: Schema.optionalKey(PolicyTargetId),
-    PolicyType: Schema.optionalKey(EffectivePolicyType),
+    TargetId: optionalKey(PolicyTargetId),
+    PolicyType: optionalKey(EffectivePolicyType),
   }).annotate({ identifier: "EffectivePolicy" }),
 );
 
 export type EffectivePolicy = {
   readonly PolicyContent?: PolicyContent;
-  readonly LastUpdatedTimestamp?: typeof Schema.Number.Type;
+  readonly LastUpdatedTimestamp?: typeof Schema_Number.Type;
   readonly TargetId?: PolicyTargetId;
   readonly PolicyType?: EffectivePolicyType;
 };
 
 export const DescribeResponsibilityTransferRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       Id: ResponsibilityTransferId,
     }),
   );
@@ -1912,23 +1878,21 @@ export type DescribeResponsibilityTransferRequest = {
 
 export const TerminateResponsibilityTransferRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       Id: ResponsibilityTransferId,
-      EndTimestamp: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      EndTimestamp: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
   );
 
 export type TerminateResponsibilityTransferRequest = {
   readonly Id: ResponsibilityTransferId;
-  readonly EndTimestamp?: typeof Schema.Number.Type;
+  readonly EndTimestamp?: typeof Schema_Number.Type;
 };
 
 export const DisablePolicyTypeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     RootId: RootId,
     PolicyType: PolicyType,
   }),
@@ -1948,7 +1912,7 @@ export type EnablePolicyTypeRequest = {
 
 export const UpdateResponsibilityTransferRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       Id: ResponsibilityTransferId,
       Name: ResponsibilityTransferName,
     }),
@@ -1961,15 +1925,15 @@ export type UpdateResponsibilityTransferRequest = {
 
 export const ListAWSServiceAccessForOrganizationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(NextToken),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      NextToken: optionalKey(NextToken),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
@@ -1979,28 +1943,28 @@ export const ListAWSServiceAccessForOrganizationRequest =
 
 export type ListAWSServiceAccessForOrganizationRequest = {
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListAccountsRequest = ListAWSServiceAccessForOrganizationRequest;
 
 export type ListAccountsRequest = {
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListAccountsForParentRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ParentId: ParentId,
-      NextToken: Schema.optionalKey(NextToken),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      NextToken: optionalKey(NextToken),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
@@ -2011,21 +1975,21 @@ export const ListAccountsForParentRequest = /* @__PURE__ */ initializeSchema(
 export type ListAccountsForParentRequest = {
   readonly ParentId: ParentId;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListAccountsWithInvalidEffectivePolicyRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       PolicyType: EffectivePolicyType,
-      NextToken: Schema.optionalKey(NextToken),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      NextToken: optionalKey(NextToken),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
@@ -2036,21 +2000,21 @@ export const ListAccountsWithInvalidEffectivePolicyRequest =
 export type ListAccountsWithInvalidEffectivePolicyRequest = {
   readonly PolicyType: EffectivePolicyType;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListDelegatedAdministratorsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ServicePrincipal: Schema.optionalKey(ServicePrincipal),
-      NextToken: Schema.optionalKey(NextToken),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      ServicePrincipal: optionalKey(ServicePrincipal),
+      NextToken: optionalKey(NextToken),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
@@ -2061,21 +2025,21 @@ export const ListDelegatedAdministratorsRequest =
 export type ListDelegatedAdministratorsRequest = {
   readonly ServicePrincipal?: ServicePrincipal;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListDelegatedServicesForAccountRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       AccountId: AccountId,
-      NextToken: Schema.optionalKey(NextToken),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      NextToken: optionalKey(NextToken),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
@@ -2086,22 +2050,22 @@ export const ListDelegatedServicesForAccountRequest =
 export type ListDelegatedServicesForAccountRequest = {
   readonly AccountId: AccountId;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListEffectivePolicyValidationErrorsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       AccountId: AccountId,
       PolicyType: EffectivePolicyType,
-      NextToken: Schema.optionalKey(NextToken),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      NextToken: optionalKey(NextToken),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
@@ -2113,22 +2077,22 @@ export type ListEffectivePolicyValidationErrorsRequest = {
   readonly AccountId: AccountId;
   readonly PolicyType: EffectivePolicyType;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListInboundResponsibilityTransfersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       Type: ResponsibilityTransferType,
-      Id: Schema.optionalKey(ResponsibilityTransferId),
-      NextToken: Schema.optionalKey(NextToken),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      Id: optionalKey(ResponsibilityTransferId),
+      NextToken: optionalKey(NextToken),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
@@ -2140,7 +2104,7 @@ export type ListInboundResponsibilityTransfersRequest = {
   readonly Type: ResponsibilityTransferType;
   readonly Id?: ResponsibilityTransferId;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListOrganizationalUnitsForParentRequest =
@@ -2149,21 +2113,21 @@ export const ListOrganizationalUnitsForParentRequest =
 export type ListOrganizationalUnitsForParentRequest = {
   readonly ParentId: ParentId;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListOutboundResponsibilityTransfersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       Type: ResponsibilityTransferType,
-      NextToken: Schema.optionalKey(NextToken),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      NextToken: optionalKey(NextToken),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
@@ -2174,20 +2138,20 @@ export const ListOutboundResponsibilityTransfersRequest =
 export type ListOutboundResponsibilityTransfersRequest = {
   readonly Type: ResponsibilityTransferType;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListPoliciesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Filter: PolicyType,
-    NextToken: Schema.optionalKey(NextToken),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    NextToken: optionalKey(NextToken),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(20).annotate({
+        isLessThanOrEqualTo(20).annotate({
           expected: "a value less than or equal to 20",
         }),
       ),
@@ -2198,22 +2162,22 @@ export const ListPoliciesRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListPoliciesRequest = {
   readonly Filter: PolicyType;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListPoliciesForTargetRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       TargetId: PolicyTargetId,
       Filter: PolicyType,
-      NextToken: Schema.optionalKey(NextToken),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      NextToken: optionalKey(NextToken),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
@@ -2225,28 +2189,28 @@ export type ListPoliciesForTargetRequest = {
   readonly TargetId: PolicyTargetId;
   readonly Filter: PolicyType;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListRootsRequest = ListAWSServiceAccessForOrganizationRequest;
 
 export type ListRootsRequest = {
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListTargetsForPolicyRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       PolicyId: PolicyId,
-      NextToken: Schema.optionalKey(NextToken),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      NextToken: optionalKey(NextToken),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
@@ -2257,21 +2221,21 @@ export const ListTargetsForPolicyRequest = /* @__PURE__ */ initializeSchema(
 export type ListTargetsForPolicyRequest = {
   readonly PolicyId: PolicyId;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListChildrenRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ParentId: ParentId,
     ChildType: ChildType,
-    NextToken: Schema.optionalKey(NextToken),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    NextToken: optionalKey(NextToken),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(20).annotate({
+        isLessThanOrEqualTo(20).annotate({
           expected: "a value less than or equal to 20",
         }),
       ),
@@ -2283,21 +2247,21 @@ export type ListChildrenRequest = {
   readonly ParentId: ParentId;
   readonly ChildType: ChildType;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListCreateAccountStatusRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      States: Schema.optionalKey(Schema.Array(CreateAccountState)),
-      NextToken: Schema.optionalKey(NextToken),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      States: optionalKey(Schema_Array(CreateAccountState)),
+      NextToken: optionalKey(NextToken),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
@@ -2308,20 +2272,20 @@ export const ListCreateAccountStatusRequest = /* @__PURE__ */ initializeSchema(
 export type ListCreateAccountStatusRequest = {
   readonly States?: ReadonlyArray<CreateAccountState>;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListParentsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ChildId: ChildId,
-    NextToken: Schema.optionalKey(NextToken),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    NextToken: optionalKey(NextToken),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(20).annotate({
+        isLessThanOrEqualTo(20).annotate({
           expected: "a value less than or equal to 20",
         }),
       ),
@@ -2332,13 +2296,13 @@ export const ListParentsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListParentsRequest = {
   readonly ChildId: ChildId;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const Child = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Id: Schema.optionalKey(ChildId),
-    Type: Schema.optionalKey(ChildType),
+  Struct({
+    Id: optionalKey(ChildId),
+    Type: optionalKey(ChildType),
   }).annotate({ identifier: "Child" }),
 );
 
@@ -2348,9 +2312,9 @@ export type Child = {
 };
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceId: TaggableResourceId,
-    NextToken: Schema.optionalKey(NextToken),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
@@ -2359,10 +2323,21 @@ export type ListTagsForResourceRequest = {
   readonly NextToken?: NextToken;
 };
 
+export const ResendOneTimePasscodeRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ResourceId: OneTimePasscodeResourceId,
+    }),
+);
+
+export type ResendOneTimePasscodeRequest = {
+  readonly ResourceId: OneTimePasscodeResourceId;
+};
+
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceId: TaggableResourceId,
-    TagKeys: Schema.Array(TagKey),
+    TagKeys: Schema_Array(TagKey),
   }),
 );
 
@@ -2372,9 +2347,9 @@ export type UntagResourceRequest = {
 };
 
 export const HandshakeFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ActionType: Schema.optionalKey(ActionType),
-    ParentHandshakeId: Schema.optionalKey(HandshakeId),
+  Struct({
+    ActionType: optionalKey(ActionType),
+    ParentHandshakeId: optionalKey(HandshakeId),
   }).annotate({ identifier: "HandshakeFilter" }),
 );
 
@@ -2384,7 +2359,7 @@ export type HandshakeFilter = {
 };
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Key: TagKey,
     Value: TagValue,
   }).annotate({ identifier: "Tag" }),
@@ -2396,23 +2371,19 @@ export type Tag = {
 };
 
 export const CreateAccountStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Id: Schema.optionalKey(CreateAccountRequestId),
-    AccountName: Schema.optionalKey(CreateAccountName),
-    State: Schema.optionalKey(CreateAccountState),
-    RequestedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    Id: optionalKey(CreateAccountRequestId),
+    AccountName: optionalKey(CreateAccountName),
+    State: optionalKey(CreateAccountState),
+    RequestedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CompletedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    CompletedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    AccountId: Schema.optionalKey(AccountId),
-    GovCloudAccountId: Schema.optionalKey(AccountId),
-    FailureReason: Schema.optionalKey(CreateAccountFailureReason),
+    AccountId: optionalKey(AccountId),
+    GovCloudAccountId: optionalKey(AccountId),
+    FailureReason: optionalKey(CreateAccountFailureReason),
   }).annotate({ identifier: "CreateAccountStatus" }),
 );
 
@@ -2420,19 +2391,19 @@ export type CreateAccountStatus = {
   readonly Id?: CreateAccountRequestId;
   readonly AccountName?: CreateAccountName;
   readonly State?: CreateAccountState;
-  readonly RequestedTimestamp?: typeof Schema.Number.Type;
-  readonly CompletedTimestamp?: typeof Schema.Number.Type;
+  readonly RequestedTimestamp?: typeof Schema_Number.Type;
+  readonly CompletedTimestamp?: typeof Schema_Number.Type;
   readonly AccountId?: AccountId;
   readonly GovCloudAccountId?: AccountId;
   readonly FailureReason?: CreateAccountFailureReason;
 };
 
 export const OrganizationalUnit = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Id: Schema.optionalKey(OrganizationalUnitId),
-    Arn: Schema.optionalKey(OrganizationalUnitArn),
-    Name: Schema.optionalKey(OrganizationalUnitName),
-    Path: Schema.optionalKey(Path),
+  Struct({
+    Id: optionalKey(OrganizationalUnitId),
+    Arn: optionalKey(OrganizationalUnitArn),
+    Name: optionalKey(OrganizationalUnitName),
+    Path: optionalKey(Path),
   }).annotate({ identifier: "OrganizationalUnit" }),
 );
 
@@ -2444,19 +2415,17 @@ export type OrganizationalUnit = {
 };
 
 export const Account = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Id: Schema.optionalKey(AccountId),
-    Arn: Schema.optionalKey(AccountArn),
-    Email: Schema.optionalKey(Email),
-    Name: Schema.optionalKey(AccountName),
-    Status: Schema.optionalKey(AccountStatus),
-    State: Schema.optionalKey(AccountState),
-    Paths: Schema.optionalKey(Schema.Array(Path)),
-    JoinedMethod: Schema.optionalKey(AccountJoinedMethod),
-    JoinedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    Id: optionalKey(AccountId),
+    Arn: optionalKey(AccountArn),
+    Email: optionalKey(Email),
+    Name: optionalKey(AccountName),
+    Status: optionalKey(AccountStatus),
+    State: optionalKey(AccountState),
+    Paths: optionalKey(Schema_Array(Path)),
+    JoinedMethod: optionalKey(AccountJoinedMethod),
+    JoinedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "Account" }),
 );
@@ -2470,27 +2439,23 @@ export type Account = {
   readonly State?: AccountState;
   readonly Paths?: ReadonlyArray<Path>;
   readonly JoinedMethod?: AccountJoinedMethod;
-  readonly JoinedTimestamp?: typeof Schema.Number.Type;
+  readonly JoinedTimestamp?: typeof Schema_Number.Type;
 };
 
 export const DelegatedAdministrator = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Id: Schema.optionalKey(AccountId),
-    Arn: Schema.optionalKey(AccountArn),
-    Email: Schema.optionalKey(Email),
-    Name: Schema.optionalKey(AccountName),
-    Status: Schema.optionalKey(AccountStatus),
-    State: Schema.optionalKey(AccountState),
-    JoinedMethod: Schema.optionalKey(AccountJoinedMethod),
-    JoinedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    Id: optionalKey(AccountId),
+    Arn: optionalKey(AccountArn),
+    Email: optionalKey(Email),
+    Name: optionalKey(AccountName),
+    Status: optionalKey(AccountStatus),
+    State: optionalKey(AccountState),
+    JoinedMethod: optionalKey(AccountJoinedMethod),
+    JoinedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    DelegationEnabledDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    DelegationEnabledDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "DelegatedAdministrator" }),
 );
@@ -2503,12 +2468,12 @@ export type DelegatedAdministrator = {
   readonly Status?: AccountStatus;
   readonly State?: AccountState;
   readonly JoinedMethod?: AccountJoinedMethod;
-  readonly JoinedTimestamp?: typeof Schema.Number.Type;
-  readonly DelegationEnabledDate?: typeof Schema.Number.Type;
+  readonly JoinedTimestamp?: typeof Schema_Number.Type;
+  readonly DelegationEnabledDate?: typeof Schema_Number.Type;
 };
 
 export const HandshakeParty = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Id: HandshakePartyId,
     Type: HandshakePartyType,
   }).annotate({ identifier: "HandshakeParty" }),
@@ -2520,9 +2485,9 @@ export type HandshakeParty = {
 };
 
 export const Parent = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Id: Schema.optionalKey(ParentId),
-    Type: Schema.optionalKey(ParentType),
+  Struct({
+    Id: optionalKey(ParentId),
+    Type: optionalKey(ParentType),
   }).annotate({ identifier: "Parent" }),
 );
 
@@ -2532,13 +2497,13 @@ export type Parent = {
 };
 
 export const PolicySummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Id: Schema.optionalKey(PolicyId),
-    Arn: Schema.optionalKey(PolicyArn),
-    Name: Schema.optionalKey(PolicyName),
-    Description: Schema.optionalKey(PolicyDescription),
-    Type: Schema.optionalKey(PolicyType),
-    AwsManaged: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  Struct({
+    Id: optionalKey(PolicyId),
+    Arn: optionalKey(PolicyArn),
+    Name: optionalKey(PolicyName),
+    Description: optionalKey(PolicyDescription),
+    Type: optionalKey(PolicyType),
+    AwsManaged: optionalKey(Schema_Boolean.annotate({ default: false })),
   }).annotate({ identifier: "PolicySummary" }),
 );
 
@@ -2548,15 +2513,15 @@ export type PolicySummary = {
   readonly Name?: PolicyName;
   readonly Description?: PolicyDescription;
   readonly Type?: PolicyType;
-  readonly AwsManaged?: typeof Schema.Boolean.Type;
+  readonly AwsManaged?: typeof Schema_Boolean.Type;
 };
 
 export const PolicyTargetSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TargetId: Schema.optionalKey(PolicyTargetId),
-    Arn: Schema.optionalKey(GenericArn),
-    Name: Schema.optionalKey(TargetName),
-    Type: Schema.optionalKey(TargetType),
+  Struct({
+    TargetId: optionalKey(PolicyTargetId),
+    Arn: optionalKey(GenericArn),
+    Name: optionalKey(TargetName),
+    Type: optionalKey(TargetType),
   }).annotate({ identifier: "PolicyTargetSummary" }),
 );
 
@@ -2567,31 +2532,29 @@ export type PolicyTargetSummary = {
   readonly Type?: TargetType;
 };
 
-export const HandshakeResource: Schema.Codec<HandshakeResource> =
+export const HandshakeResource: Codec<HandshakeResource> =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Value: Schema.optionalKey(Schema.String.annotate({ format: "password" })),
-      Type: Schema.optionalKey(HandshakeResourceType),
-      Resources: Schema.optionalKey(
-        Schema.Array(
-          Schema.suspend(
-            (): Schema.Codec<HandshakeResource> => HandshakeResource,
-          ),
+    Struct({
+      Value: optionalKey(Schema_String.annotate({ format: "password" })),
+      Type: optionalKey(HandshakeResourceType),
+      Resources: optionalKey(
+        Schema_Array(
+          suspend((): Codec<HandshakeResource> => HandshakeResource),
         ),
       ),
     }).annotate({ identifier: "HandshakeResource" }),
   );
 
 export type HandshakeResource = {
-  readonly Value?: typeof Schema.String.Type;
+  readonly Value?: typeof Schema_String.Type;
   readonly Type?: HandshakeResourceType;
   readonly Resources?: ReadonlyArray<HandshakeResource>;
 };
 
 export const PolicyTypeSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Type: Schema.optionalKey(PolicyType),
-    Status: Schema.optionalKey(PolicyTypeStatus),
+  Struct({
+    Type: optionalKey(PolicyType),
+    Status: optionalKey(PolicyTypeStatus),
   }).annotate({ identifier: "PolicyTypeSummary" }),
 );
 
@@ -2601,9 +2564,9 @@ export type PolicyTypeSummary = {
 };
 
 export const ResourcePolicySummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Id: Schema.optionalKey(ResourcePolicyId),
-    Arn: Schema.optionalKey(ResourcePolicyArn),
+  Struct({
+    Id: optionalKey(ResourcePolicyId),
+    Arn: optionalKey(ResourcePolicyArn),
   }).annotate({ identifier: "ResourcePolicySummary" }),
 );
 
@@ -2614,18 +2577,16 @@ export type ResourcePolicySummary = {
 
 export const ListEffectivePolicyValidationErrorsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AccountId: Schema.optionalKey(AccountId),
-      PolicyType: Schema.optionalKey(EffectivePolicyType),
-      Path: Schema.optionalKey(Path),
-      EvaluationTimestamp: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      AccountId: optionalKey(AccountId),
+      PolicyType: optionalKey(EffectivePolicyType),
+      Path: optionalKey(Path),
+      EvaluationTimestamp: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      NextToken: Schema.optionalKey(NextToken),
-      EffectivePolicyValidationErrors: Schema.optionalKey(
-        Schema.Array(EffectivePolicyValidationError),
+      NextToken: optionalKey(NextToken),
+      EffectivePolicyValidationErrors: optionalKey(
+        Schema_Array(EffectivePolicyValidationError),
       ),
     }),
   );
@@ -2634,31 +2595,27 @@ export type ListEffectivePolicyValidationErrorsResponse = {
   readonly AccountId?: AccountId;
   readonly PolicyType?: EffectivePolicyType;
   readonly Path?: Path;
-  readonly EvaluationTimestamp?: typeof Schema.Number.Type;
+  readonly EvaluationTimestamp?: typeof Schema_Number.Type;
   readonly NextToken?: NextToken;
   readonly EffectivePolicyValidationErrors?: ReadonlyArray<EffectivePolicyValidationError>;
 };
 
 export const ResponsibilityTransfer = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Arn: Schema.optionalKey(ResponsibilityTransferArn),
-    Name: Schema.optionalKey(ResponsibilityTransferName),
-    Id: Schema.optionalKey(ResponsibilityTransferId),
-    Type: Schema.optionalKey(ResponsibilityTransferType),
-    Status: Schema.optionalKey(ResponsibilityTransferStatus),
-    Source: Schema.optionalKey(TransferParticipant),
-    Target: Schema.optionalKey(TransferParticipant),
-    StartTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    Arn: optionalKey(ResponsibilityTransferArn),
+    Name: optionalKey(ResponsibilityTransferName),
+    Id: optionalKey(ResponsibilityTransferId),
+    Type: optionalKey(ResponsibilityTransferType),
+    Status: optionalKey(ResponsibilityTransferStatus),
+    Source: optionalKey(TransferParticipant),
+    Target: optionalKey(TransferParticipant),
+    StartTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    EndTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    EndTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ActiveHandshakeId: Schema.optionalKey(HandshakeId),
+    ActiveHandshakeId: optionalKey(HandshakeId),
   }).annotate({ identifier: "ResponsibilityTransfer" }),
 );
 
@@ -2670,18 +2627,18 @@ export type ResponsibilityTransfer = {
   readonly Status?: ResponsibilityTransferStatus;
   readonly Source?: TransferParticipant;
   readonly Target?: TransferParticipant;
-  readonly StartTimestamp?: typeof Schema.Number.Type;
-  readonly EndTimestamp?: typeof Schema.Number.Type;
+  readonly StartTimestamp?: typeof Schema_Number.Type;
+  readonly EndTimestamp?: typeof Schema_Number.Type;
   readonly ActiveHandshakeId?: HandshakeId;
 };
 
 export const ListAWSServiceAccessForOrganizationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      EnabledServicePrincipals: Schema.optionalKey(
-        Schema.Array(EnabledServicePrincipal),
+    Struct({
+      EnabledServicePrincipals: optionalKey(
+        Schema_Array(EnabledServicePrincipal),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
@@ -2692,9 +2649,9 @@ export type ListAWSServiceAccessForOrganizationResponse = {
 
 export const ListDelegatedServicesForAccountResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DelegatedServices: Schema.optionalKey(Schema.Array(DelegatedService)),
-      NextToken: Schema.optionalKey(NextToken),
+    Struct({
+      DelegatedServices: optionalKey(Schema_Array(DelegatedService)),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
@@ -2705,8 +2662,8 @@ export type ListDelegatedServicesForAccountResponse = {
 
 export const DescribeEffectivePolicyResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      EffectivePolicy: Schema.optionalKey(EffectivePolicy),
+    Struct({
+      EffectivePolicy: optionalKey(EffectivePolicy),
     }),
 );
 
@@ -2715,9 +2672,9 @@ export type DescribeEffectivePolicyResponse = {
 };
 
 export const ListChildrenResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Children: Schema.optionalKey(Schema.Array(Child)),
-    NextToken: Schema.optionalKey(NextToken),
+  Struct({
+    Children: optionalKey(Schema_Array(Child)),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
@@ -2728,16 +2685,16 @@ export type ListChildrenResponse = {
 
 export const ListHandshakesForAccountRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Filter: Schema.optionalKey(HandshakeFilter),
-      NextToken: Schema.optionalKey(NextToken),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      Filter: optionalKey(HandshakeFilter),
+      NextToken: optionalKey(NextToken),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
@@ -2748,7 +2705,7 @@ export const ListHandshakesForAccountRequest = /* @__PURE__ */ initializeSchema(
 export type ListHandshakesForAccountRequest = {
   readonly Filter?: HandshakeFilter;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListHandshakesForOrganizationRequest =
@@ -2757,16 +2714,16 @@ export const ListHandshakesForOrganizationRequest =
 export type ListHandshakesForOrganizationRequest = {
   readonly Filter?: HandshakeFilter;
   readonly NextToken?: NextToken;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const CreateAccountRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Email: Email,
     AccountName: CreateAccountName,
-    RoleName: Schema.optionalKey(RoleName),
-    IamUserAccessToBilling: Schema.optionalKey(IAMUserAccessToBilling),
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
+    RoleName: optionalKey(RoleName),
+    IamUserAccessToBilling: optionalKey(IAMUserAccessToBilling),
+    Tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
@@ -2790,10 +2747,10 @@ export type CreateGovCloudAccountRequest = {
 
 export const CreateOrganizationalUnitRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ParentId: ParentId,
       Name: OrganizationalUnitName,
-      Tags: Schema.optionalKey(Schema.Array(Tag)),
+      Tags: optionalKey(Schema_Array(Tag)),
     }),
 );
 
@@ -2804,12 +2761,12 @@ export type CreateOrganizationalUnitRequest = {
 };
 
 export const CreatePolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Content: PolicyContent,
     Description: PolicyDescription,
     Name: PolicyName,
     Type: PolicyType,
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
+    Tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
@@ -2823,9 +2780,9 @@ export type CreatePolicyRequest = {
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Tags: Schema.optionalKey(Schema.Array(Tag)),
-      NextToken: Schema.optionalKey(NextToken),
+    Struct({
+      Tags: optionalKey(Schema_Array(Tag)),
+      NextToken: optionalKey(NextToken),
     }),
 );
 
@@ -2835,9 +2792,9 @@ export type ListTagsForResourceResponse = {
 };
 
 export const PutResourcePolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Content: ResourcePolicyContent,
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
+    Tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
@@ -2847,9 +2804,9 @@ export type PutResourcePolicyRequest = {
 };
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceId: TaggableResourceId,
-    Tags: Schema.Array(Tag),
+    Tags: Schema_Array(Tag),
   }),
 );
 
@@ -2859,8 +2816,8 @@ export type TagResourceRequest = {
 };
 
 export const CreateAccountResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CreateAccountStatus: Schema.optionalKey(CreateAccountStatus),
+  Struct({
+    CreateAccountStatus: optionalKey(CreateAccountStatus),
   }),
 );
 
@@ -2882,11 +2839,9 @@ export type DescribeCreateAccountStatusResponse = {
 
 export const ListCreateAccountStatusResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CreateAccountStatuses: Schema.optionalKey(
-        Schema.Array(CreateAccountStatus),
-      ),
-      NextToken: Schema.optionalKey(NextToken),
+    Struct({
+      CreateAccountStatuses: optionalKey(Schema_Array(CreateAccountStatus)),
+      NextToken: optionalKey(NextToken),
     }),
 );
 
@@ -2897,8 +2852,8 @@ export type ListCreateAccountStatusResponse = {
 
 export const CreateOrganizationalUnitResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationalUnit: Schema.optionalKey(OrganizationalUnit),
+    Struct({
+      OrganizationalUnit: optionalKey(OrganizationalUnit),
     }),
   );
 
@@ -2915,9 +2870,9 @@ export type DescribeOrganizationalUnitResponse = {
 
 export const ListOrganizationalUnitsForParentResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationalUnits: Schema.optionalKey(Schema.Array(OrganizationalUnit)),
-      NextToken: Schema.optionalKey(NextToken),
+    Struct({
+      OrganizationalUnits: optionalKey(Schema_Array(OrganizationalUnit)),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
@@ -2934,8 +2889,8 @@ export type UpdateOrganizationalUnitResponse = {
 };
 
 export const DescribeAccountResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Account: Schema.optionalKey(Account),
+  Struct({
+    Account: optionalKey(Account),
   }),
 );
 
@@ -2944,9 +2899,9 @@ export type DescribeAccountResponse = {
 };
 
 export const ListAccountsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Accounts: Schema.optionalKey(Schema.Array(Account)),
-    NextToken: Schema.optionalKey(NextToken),
+  Struct({
+    Accounts: optionalKey(Schema_Array(Account)),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
@@ -2964,10 +2919,10 @@ export type ListAccountsForParentResponse = {
 
 export const ListAccountsWithInvalidEffectivePolicyResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Accounts: Schema.optionalKey(Schema.Array(Account)),
-      PolicyType: Schema.optionalKey(EffectivePolicyType),
-      NextToken: Schema.optionalKey(NextToken),
+    Struct({
+      Accounts: optionalKey(Schema_Array(Account)),
+      PolicyType: optionalKey(EffectivePolicyType),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
@@ -2979,11 +2934,11 @@ export type ListAccountsWithInvalidEffectivePolicyResponse = {
 
 export const ListDelegatedAdministratorsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DelegatedAdministrators: Schema.optionalKey(
-        Schema.Array(DelegatedAdministrator),
+    Struct({
+      DelegatedAdministrators: optionalKey(
+        Schema_Array(DelegatedAdministrator),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
@@ -2994,10 +2949,10 @@ export type ListDelegatedAdministratorsResponse = {
 
 export const InviteAccountToOrganizationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       Target: HandshakeParty,
-      Notes: Schema.optionalKey(HandshakeNotes),
-      Tags: Schema.optionalKey(Schema.Array(Tag)),
+      Notes: optionalKey(HandshakeNotes),
+      Tags: optionalKey(Schema_Array(Tag)),
     }),
   );
 
@@ -3009,15 +2964,15 @@ export type InviteAccountToOrganizationRequest = {
 
 export const InviteOrganizationToTransferResponsibilityRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       Type: ResponsibilityTransferType,
       Target: HandshakeParty,
-      Notes: Schema.optionalKey(HandshakeNotes),
-      StartTimestamp: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      Notes: optionalKey(HandshakeNotes),
+      StartTimestamp: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
       SourceName: ResponsibilityTransferName,
-      Tags: Schema.optionalKey(Schema.Array(Tag)),
+      Tags: optionalKey(Schema_Array(Tag)),
     }),
   );
 
@@ -3025,15 +2980,15 @@ export type InviteOrganizationToTransferResponsibilityRequest = {
   readonly Type: ResponsibilityTransferType;
   readonly Target: HandshakeParty;
   readonly Notes?: HandshakeNotes;
-  readonly StartTimestamp: typeof Schema.Number.Type;
+  readonly StartTimestamp: typeof Schema_Number.Type;
   readonly SourceName: ResponsibilityTransferName;
   readonly Tags?: ReadonlyArray<Tag>;
 };
 
 export const ListParentsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Parents: Schema.optionalKey(Schema.Array(Parent)),
-    NextToken: Schema.optionalKey(NextToken),
+  Struct({
+    Parents: optionalKey(Schema_Array(Parent)),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
@@ -3043,9 +2998,9 @@ export type ListParentsResponse = {
 };
 
 export const ListPoliciesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Policies: Schema.optionalKey(Schema.Array(PolicySummary)),
-    NextToken: Schema.optionalKey(NextToken),
+  Struct({
+    Policies: optionalKey(Schema_Array(PolicySummary)),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
@@ -3062,9 +3017,9 @@ export type ListPoliciesForTargetResponse = {
 };
 
 export const Policy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    PolicySummary: Schema.optionalKey(PolicySummary),
-    Content: Schema.optionalKey(PolicyContent),
+  Struct({
+    PolicySummary: optionalKey(PolicySummary),
+    Content: optionalKey(PolicyContent),
   }).annotate({ identifier: "Policy" }),
 );
 
@@ -3075,9 +3030,9 @@ export type Policy = {
 
 export const ListTargetsForPolicyResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Targets: Schema.optionalKey(Schema.Array(PolicyTargetSummary)),
-      NextToken: Schema.optionalKey(NextToken),
+    Struct({
+      Targets: optionalKey(Schema_Array(PolicyTargetSummary)),
+      NextToken: optionalKey(NextToken),
     }),
 );
 
@@ -3087,23 +3042,19 @@ export type ListTargetsForPolicyResponse = {
 };
 
 export const Handshake = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Id: Schema.optionalKey(HandshakeId),
-    Arn: Schema.optionalKey(HandshakeArn),
-    Parties: Schema.optionalKey(Schema.Array(HandshakeParty)),
-    State: Schema.optionalKey(HandshakeState),
-    RequestedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    Id: optionalKey(HandshakeId),
+    Arn: optionalKey(HandshakeArn),
+    Parties: optionalKey(Schema_Array(HandshakeParty)),
+    State: optionalKey(HandshakeState),
+    RequestedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ExpirationTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    ExpirationTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Action: Schema.optionalKey(ActionType),
-    Resources: Schema.optionalKey(Schema.Array(HandshakeResource)),
+    Action: optionalKey(ActionType),
+    Resources: optionalKey(Schema_Array(HandshakeResource)),
   }).annotate({ identifier: "Handshake" }),
 );
 
@@ -3112,21 +3063,21 @@ export type Handshake = {
   readonly Arn?: HandshakeArn;
   readonly Parties?: ReadonlyArray<HandshakeParty>;
   readonly State?: HandshakeState;
-  readonly RequestedTimestamp?: typeof Schema.Number.Type;
-  readonly ExpirationTimestamp?: typeof Schema.Number.Type;
+  readonly RequestedTimestamp?: typeof Schema_Number.Type;
+  readonly ExpirationTimestamp?: typeof Schema_Number.Type;
   readonly Action?: ActionType;
   readonly Resources?: ReadonlyArray<HandshakeResource>;
 };
 
 export const Organization = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Id: Schema.optionalKey(OrganizationId),
-    Arn: Schema.optionalKey(OrganizationArn),
-    FeatureSet: Schema.optionalKey(OrganizationFeatureSet),
-    MasterAccountArn: Schema.optionalKey(AccountArn),
-    MasterAccountId: Schema.optionalKey(AccountId),
-    MasterAccountEmail: Schema.optionalKey(Email),
-    AvailablePolicyTypes: Schema.optionalKey(Schema.Array(PolicyTypeSummary)),
+  Struct({
+    Id: optionalKey(OrganizationId),
+    Arn: optionalKey(OrganizationArn),
+    FeatureSet: optionalKey(OrganizationFeatureSet),
+    MasterAccountArn: optionalKey(AccountArn),
+    MasterAccountId: optionalKey(AccountId),
+    MasterAccountEmail: optionalKey(Email),
+    AvailablePolicyTypes: optionalKey(Schema_Array(PolicyTypeSummary)),
   }).annotate({ identifier: "Organization" }),
 );
 
@@ -3141,11 +3092,11 @@ export type Organization = {
 };
 
 export const Root = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Id: Schema.optionalKey(RootId),
-    Arn: Schema.optionalKey(RootArn),
-    Name: Schema.optionalKey(RootName),
-    PolicyTypes: Schema.optionalKey(Schema.Array(PolicyTypeSummary)),
+  Struct({
+    Id: optionalKey(RootId),
+    Arn: optionalKey(RootArn),
+    Name: optionalKey(RootName),
+    PolicyTypes: optionalKey(Schema_Array(PolicyTypeSummary)),
   }).annotate({ identifier: "Root" }),
 );
 
@@ -3157,9 +3108,9 @@ export type Root = {
 };
 
 export const ResourcePolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourcePolicySummary: Schema.optionalKey(ResourcePolicySummary),
-    Content: Schema.optionalKey(ResourcePolicyContent),
+  Struct({
+    ResourcePolicySummary: optionalKey(ResourcePolicySummary),
+    Content: optionalKey(ResourcePolicyContent),
   }).annotate({ identifier: "ResourcePolicy" }),
 );
 
@@ -3170,8 +3121,8 @@ export type ResourcePolicy = {
 
 export const DescribeResponsibilityTransferResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResponsibilityTransfer: Schema.optionalKey(ResponsibilityTransfer),
+    Struct({
+      ResponsibilityTransfer: optionalKey(ResponsibilityTransfer),
     }),
   );
 
@@ -3181,11 +3132,11 @@ export type DescribeResponsibilityTransferResponse = {
 
 export const ListInboundResponsibilityTransfersResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResponsibilityTransfers: Schema.optionalKey(
-        Schema.Array(ResponsibilityTransfer),
+    Struct({
+      ResponsibilityTransfers: optionalKey(
+        Schema_Array(ResponsibilityTransfer),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
@@ -3217,8 +3168,8 @@ export type UpdateResponsibilityTransferResponse = {
 };
 
 export const CreatePolicyResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Policy: Schema.optionalKey(Policy),
+  Struct({
+    Policy: optionalKey(Policy),
   }),
 );
 
@@ -3239,8 +3190,8 @@ export type UpdatePolicyResponse = {
 };
 
 export const AcceptHandshakeResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Handshake: Schema.optionalKey(Handshake),
+  Struct({
+    Handshake: optionalKey(Handshake),
   }),
 );
 
@@ -3287,9 +3238,9 @@ export type InviteOrganizationToTransferResponsibilityResponse = {
 
 export const ListHandshakesForAccountResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Handshakes: Schema.optionalKey(Schema.Array(Handshake)),
-      NextToken: Schema.optionalKey(NextToken),
+    Struct({
+      Handshakes: optionalKey(Schema_Array(Handshake)),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
@@ -3307,8 +3258,8 @@ export type ListHandshakesForOrganizationResponse = {
 };
 
 export const CreateOrganizationResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Organization: Schema.optionalKey(Organization),
+  Struct({
+    Organization: optionalKey(Organization),
   }),
 );
 
@@ -3323,8 +3274,8 @@ export type DescribeOrganizationResponse = {
 };
 
 export const DisablePolicyTypeResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Root: Schema.optionalKey(Root),
+  Struct({
+    Root: optionalKey(Root),
   }),
 );
 
@@ -3339,9 +3290,9 @@ export type EnablePolicyTypeResponse = {
 };
 
 export const ListRootsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Roots: Schema.optionalKey(Schema.Array(Root)),
-    NextToken: Schema.optionalKey(NextToken),
+  Struct({
+    Roots: optionalKey(Schema_Array(Root)),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
@@ -3352,8 +3303,8 @@ export type ListRootsResponse = {
 
 export const DescribeResourcePolicyResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ResourcePolicy: Schema.optionalKey(ResourcePolicy),
+    Struct({
+      ResourcePolicy: optionalKey(ResourcePolicy),
     }),
 );
 

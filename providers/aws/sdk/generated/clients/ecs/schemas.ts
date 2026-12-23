@@ -2,25 +2,45 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
 import { apply } from "effect/Function";
-import * as Schema from "effect/Schema";
+import {
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  isUnique,
+  Json,
+  Literal,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  Record as Schema_Record,
+  String as Schema_String,
+  Struct,
+  Union,
+} from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\.\\*\\-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\.\\*\\-]+$", "u")),
 );
 
 export const AssociateGatewayWithClusterRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      gateway: Schema.String,
-      cluster: Schema.String,
+    Struct({
+      gateway: Schema_String,
+      cluster: Schema_String,
     }),
   );
 
@@ -28,8 +48,8 @@ export type AssociateGatewayWithClusterRequest =
   typeof AssociateGatewayWithClusterRequest.Type;
 
 export const ClientException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    message: Schema.optionalKey(Schema.String),
+  Struct({
+    message: optionalKey(Schema_String),
   }),
 );
 
@@ -62,8 +82,8 @@ export type ServerException = typeof ServerException.Type;
 
 export const ContinueServiceDeploymentResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      serviceDeploymentArn: Schema.optionalKey(Schema.String),
+    Struct({
+      serviceDeploymentArn: optionalKey(Schema_String),
     }),
   );
 
@@ -110,9 +130,9 @@ export type TargetNotFoundException = typeof TargetNotFoundException.Type;
 
 export const DeleteCapacityProviderRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      capacityProvider: Schema.String,
-      cluster: Schema.optionalKey(Schema.String),
+    Struct({
+      capacityProvider: Schema_String,
+      cluster: optionalKey(Schema_String),
     }),
 );
 
@@ -120,8 +140,8 @@ export type DeleteCapacityProviderRequest =
   typeof DeleteCapacityProviderRequest.Type;
 
 export const DeleteClusterRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.String,
+  Struct({
+    cluster: Schema_String,
   }),
 );
 
@@ -148,8 +168,8 @@ export type ClusterContainsTasksException =
   typeof ClusterContainsTasksException.Type;
 
 export const DeleteDaemonRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    daemonArn: Schema.String,
+  Struct({
+    daemonArn: Schema_String,
   }),
 );
 
@@ -165,8 +185,8 @@ export type DaemonNotFoundException = typeof DaemonNotFoundException.Type;
 
 export const DeleteDaemonTaskDefinitionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      daemonTaskDefinition: Schema.String,
+    Struct({
+      daemonTaskDefinition: Schema_String,
     }),
   );
 
@@ -175,8 +195,8 @@ export type DeleteDaemonTaskDefinitionRequest =
 
 export const DeleteDaemonTaskDefinitionResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      daemonTaskDefinitionArn: Schema.optionalKey(Schema.String),
+    Struct({
+      daemonTaskDefinitionArn: optionalKey(Schema_String),
     }),
   );
 
@@ -185,8 +205,8 @@ export type DeleteDaemonTaskDefinitionResponse =
 
 export const DeleteExpressGatewayServiceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      serviceArn: Schema.String,
+    Struct({
+      serviceArn: Schema_String,
     }),
   );
 
@@ -194,18 +214,18 @@ export type DeleteExpressGatewayServiceRequest =
   typeof DeleteExpressGatewayServiceRequest.Type;
 
 export const DeleteGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    gateway: Schema.String,
+  Struct({
+    gateway: Schema_String,
   }),
 );
 
 export type DeleteGatewayRequest = typeof DeleteGatewayRequest.Type;
 
 export const DeleteServiceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.optionalKey(Schema.String),
-    service: Schema.String,
-    force: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    cluster: optionalKey(Schema_String),
+    service: Schema_String,
+    force: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -213,8 +233,8 @@ export type DeleteServiceRequest = typeof DeleteServiceRequest.Type;
 
 export const DeleteTaskDefinitionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      taskDefinitions: Schema.Array(Schema.String),
+    Struct({
+      taskDefinitions: Schema_Array(Schema_String),
     }),
 );
 
@@ -222,11 +242,11 @@ export type DeleteTaskDefinitionsRequest =
   typeof DeleteTaskDefinitionsRequest.Type;
 
 export const DeleteTaskSetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.String,
-    service: Schema.String,
-    taskSet: Schema.String,
-    force: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    cluster: Schema_String,
+    service: Schema_String,
+    taskSet: Schema_String,
+    force: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -238,10 +258,10 @@ export type TaskSetNotFoundException = typeof TaskSetNotFoundException.Type;
 
 export const DeregisterContainerInstanceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      cluster: Schema.optionalKey(Schema.String),
-      containerInstance: Schema.String,
-      force: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      cluster: optionalKey(Schema_String),
+      containerInstance: Schema_String,
+      force: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -250,8 +270,8 @@ export type DeregisterContainerInstanceRequest =
 
 export const DeregisterTaskDefinitionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      taskDefinition: Schema.String,
+    Struct({
+      taskDefinition: Schema_String,
     }),
 );
 
@@ -264,8 +284,8 @@ export type DescribeDaemonRequest = typeof DescribeDaemonRequest.Type;
 
 export const DescribeDaemonDeploymentsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      daemonDeploymentArns: Schema.Array(Schema.String),
+    Struct({
+      daemonDeploymentArns: Schema_Array(Schema_String),
     }),
   );
 
@@ -274,8 +294,8 @@ export type DescribeDaemonDeploymentsRequest =
 
 export const DescribeDaemonRevisionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      daemonRevisionArns: Schema.Array(Schema.String),
+    Struct({
+      daemonRevisionArns: Schema_Array(Schema_String),
     }),
 );
 
@@ -298,14 +318,12 @@ export type DescribeGatewayRequest = typeof DescribeGatewayRequest.Type;
 
 export const DescribeGatewayResourcesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      gateway: Schema.String,
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      gateway: Schema_String,
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -314,8 +332,8 @@ export type DescribeGatewayResourcesRequest =
 
 export const DescribeGatewayRouteRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      gatewayRouteArn: Schema.String,
+    Struct({
+      gatewayRouteArn: Schema_String,
     }),
 );
 
@@ -324,8 +342,8 @@ export type DescribeGatewayRouteRequest =
 
 export const DescribeServiceDeploymentsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      serviceDeploymentArns: Schema.Array(Schema.String),
+    Struct({
+      serviceDeploymentArns: Schema_Array(Schema_String),
     }),
   );
 
@@ -334,8 +352,8 @@ export type DescribeServiceDeploymentsRequest =
 
 export const DescribeServiceRevisionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      serviceRevisionArns: Schema.Array(Schema.String),
+    Struct({
+      serviceRevisionArns: Schema_Array(Schema_String),
     }),
 );
 
@@ -350,9 +368,9 @@ export type DisassociateGatewayFromClusterRequest =
 
 export const DiscoverPollEndpointRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      containerInstance: Schema.optionalKey(Schema.String),
-      cluster: Schema.optionalKey(Schema.String),
+    Struct({
+      containerInstance: optionalKey(Schema_String),
+      cluster: optionalKey(Schema_String),
     }),
 );
 
@@ -361,10 +379,10 @@ export type DiscoverPollEndpointRequest =
 
 export const DiscoverPollEndpointResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      endpoint: Schema.optionalKey(Schema.String),
-      telemetryEndpoint: Schema.optionalKey(Schema.String),
-      serviceConnectEndpoint: Schema.optionalKey(Schema.String),
+    Struct({
+      endpoint: optionalKey(Schema_String),
+      telemetryEndpoint: optionalKey(Schema_String),
+      serviceConnectEndpoint: optionalKey(Schema_String),
     }),
 );
 
@@ -372,12 +390,12 @@ export type DiscoverPollEndpointResponse =
   typeof DiscoverPollEndpointResponse.Type;
 
 export const ExecuteCommandRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.optionalKey(Schema.String),
-    container: Schema.optionalKey(Schema.String),
-    command: Schema.String,
-    interactive: Schema.Boolean.annotate({ default: false }),
-    task: Schema.String,
+  Struct({
+    cluster: optionalKey(Schema_String),
+    container: optionalKey(Schema_String),
+    command: Schema_String,
+    interactive: Schema_Boolean.annotate({ default: false }),
+    task: Schema_String,
   }),
 );
 
@@ -389,21 +407,19 @@ export type TargetNotConnectedException =
   typeof TargetNotConnectedException.Type;
 
 export const GetTaskProtectionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.String,
-    tasks: Schema.optionalKey(Schema.Array(Schema.String)),
+  Struct({
+    cluster: Schema_String,
+    tasks: optionalKey(Schema_Array(Schema_String)),
   }),
 );
 
 export type GetTaskProtectionRequest = typeof GetTaskProtectionRequest.Type;
 
 export const ListClustersRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    nextToken: Schema.optionalKey(Schema.String),
-    maxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    nextToken: optionalKey(Schema_String),
+    maxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }),
 );
@@ -411,9 +427,9 @@ export const ListClustersRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListClustersRequest = typeof ListClustersRequest.Type;
 
 export const ListClustersResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterArns: Schema.optionalKey(Schema.Array(Schema.String)),
-    nextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    clusterArns: optionalKey(Schema_Array(Schema_String)),
+    nextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -421,9 +437,9 @@ export type ListClustersResponse = typeof ListClustersResponse.Type;
 
 export const ListContainerInstancesResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      containerInstanceArns: Schema.optionalKey(Schema.Array(Schema.String)),
-      nextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      containerInstanceArns: optionalKey(Schema_Array(Schema_String)),
+      nextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -431,24 +447,22 @@ export type ListContainerInstancesResponse =
   typeof ListContainerInstancesResponse.Type;
 
 export const ListDaemonsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterArn: Schema.optionalKey(Schema.String),
-    capacityProviderArns: Schema.optionalKey(Schema.Array(Schema.String)),
-    maxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    clusterArn: optionalKey(Schema_String),
+    capacityProviderArns: optionalKey(Schema_Array(Schema_String)),
+    maxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    nextToken: Schema.optionalKey(Schema.String),
+    nextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListDaemonsRequest = typeof ListDaemonsRequest.Type;
 
 export const ListServicesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    serviceArns: Schema.optionalKey(Schema.Array(Schema.String)),
-    nextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    serviceArns: optionalKey(Schema_Array(Schema_String)),
+    nextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -456,13 +470,11 @@ export type ListServicesResponse = typeof ListServicesResponse.Type;
 
 export const ListServicesByNamespaceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      namespace: Schema.String,
-      nextToken: Schema.optionalKey(Schema.String),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      namespace: Schema_String,
+      nextToken: optionalKey(Schema_String),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }),
 );
@@ -476,8 +488,8 @@ export type ListServicesByNamespaceResponse =
   typeof ListServicesByNamespaceResponse.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceArn: Schema.String,
+  Struct({
+    resourceArn: Schema_String,
   }),
 );
 
@@ -485,9 +497,9 @@ export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
 
 export const ListTaskDefinitionFamiliesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      families: Schema.optionalKey(Schema.Array(Schema.String)),
-      nextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      families: optionalKey(Schema_Array(Schema_String)),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -496,9 +508,9 @@ export type ListTaskDefinitionFamiliesResponse =
 
 export const ListTaskDefinitionsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      taskDefinitionArns: Schema.optionalKey(Schema.Array(Schema.String)),
-      nextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      taskDefinitionArns: optionalKey(Schema_Array(Schema_String)),
+      nextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -506,9 +518,9 @@ export type ListTaskDefinitionsResponse =
   typeof ListTaskDefinitionsResponse.Type;
 
 export const ListTasksResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    taskArns: Schema.optionalKey(Schema.Array(Schema.String)),
-    nextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    taskArns: optionalKey(Schema_Array(Schema_String)),
+    nextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -534,9 +546,9 @@ export const BlockedException = ClientException;
 export type BlockedException = typeof BlockedException.Type;
 
 export const ConflictException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    message: Schema.optionalKey(Schema.String),
+  Struct({
+    resourceIds: optionalKey(Schema_Array(Schema_String)),
+    message: optionalKey(Schema_String),
   }),
 );
 
@@ -548,10 +560,10 @@ export type StopServiceDeploymentResponse =
   typeof StopServiceDeploymentResponse.Type;
 
 export const StopTaskRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.optionalKey(Schema.String),
-    task: Schema.String,
-    reason: Schema.optionalKey(Schema.String),
+  Struct({
+    cluster: optionalKey(Schema_String),
+    task: Schema_String,
+    reason: optionalKey(Schema_String),
   }),
 );
 
@@ -559,8 +571,8 @@ export type StopTaskRequest = typeof StopTaskRequest.Type;
 
 export const SubmitAttachmentStateChangesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      acknowledgment: Schema.optionalKey(Schema.String),
+    Struct({
+      acknowledgment: optionalKey(Schema_String),
     }),
   );
 
@@ -581,9 +593,9 @@ export type SubmitTaskStateChangeResponse =
 
 export const UpdateContainerAgentRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      cluster: Schema.optionalKey(Schema.String),
-      containerInstance: Schema.String,
+    Struct({
+      cluster: optionalKey(Schema_String),
+      containerInstance: Schema_String,
     }),
 );
 
@@ -600,10 +612,10 @@ export type NoUpdateAvailableException = typeof NoUpdateAvailableException.Type;
 
 export const UpdateServicePrimaryTaskSetRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      cluster: Schema.String,
-      service: Schema.String,
-      primaryTaskSet: Schema.String,
+    Struct({
+      cluster: Schema_String,
+      service: Schema_String,
+      primaryTaskSet: Schema_String,
     }),
   );
 
@@ -612,14 +624,12 @@ export type UpdateServicePrimaryTaskSetRequest =
 
 export const UpdateTaskProtectionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      cluster: Schema.String,
-      tasks: Schema.Array(Schema.String),
-      protectionEnabled: Schema.Boolean.annotate({ default: false }),
-      expiresInMinutes: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      cluster: Schema_String,
+      tasks: Schema_Array(Schema_String),
+      protectionEnabled: Schema_Boolean.annotate({ default: false }),
+      expiresInMinutes: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }),
 );
@@ -629,10 +639,10 @@ export type UpdateTaskProtectionRequest =
 
 export const GatewayClusterAssociationStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("ACTIVE"),
-      Schema.Literal("DISASSOCIATING"),
-      Schema.Literal("INACTIVE"),
+    Union([
+      Literal("ACTIVE"),
+      Literal("DISASSOCIATING"),
+      Literal("INACTIVE"),
     ]).annotate({ identifier: "GatewayClusterAssociationStatus" }),
 );
 
@@ -641,10 +651,9 @@ export type GatewayClusterAssociationStatus =
 
 export const DeploymentLifecycleHookAction = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("ROLLBACK"),
-      Schema.Literal("CONTINUE"),
-    ]).annotate({ identifier: "DeploymentLifecycleHookAction" }),
+    Union([Literal("ROLLBACK"), Literal("CONTINUE")]).annotate({
+      identifier: "DeploymentLifecycleHookAction",
+    }),
 );
 
 export type DeploymentLifecycleHookAction =
@@ -652,26 +661,26 @@ export type DeploymentLifecycleHookAction =
 
 export const CapacityProviderStrategyItem = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      capacityProvider: Schema.String,
-      weight: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      capacityProvider: Schema_String,
+      weight: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      base: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      base: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100000).annotate({
+          isLessThanOrEqualTo(100000).annotate({
             expected: "a value less than or equal to 100000",
           }),
         ),
@@ -684,8 +693,8 @@ export type CapacityProviderStrategyItem =
 
 export const ClusterServiceConnectDefaultsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      namespace: Schema.String,
+    Struct({
+      namespace: Schema_String,
     }).annotate({ identifier: "ClusterServiceConnectDefaultsRequest" }),
   );
 
@@ -693,7 +702,7 @@ export type ClusterServiceConnectDefaultsRequest =
   typeof ClusterServiceConnectDefaultsRequest.Type;
 
 export const DaemonPropagateTags = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("DAEMON"), Schema.Literal("NONE")]).annotate({
+  Union([Literal("DAEMON"), Literal("NONE")]).annotate({
     identifier: "DaemonPropagateTags",
   }),
 );
@@ -701,19 +710,18 @@ export const DaemonPropagateTags = /* @__PURE__ */ initializeSchema(() =>
 export type DaemonPropagateTags = typeof DaemonPropagateTags.Type;
 
 export const DaemonStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("DELETE_IN_PROGRESS"),
-  ]).annotate({ identifier: "DaemonStatus" }),
+  Union([Literal("ACTIVE"), Literal("DELETE_IN_PROGRESS")]).annotate({
+    identifier: "DaemonStatus",
+  }),
 );
 
 export type DaemonStatus = typeof DaemonStatus.Type;
 
 export const ExpressGatewayServiceNetworkConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      securityGroups: Schema.optionalKey(Schema.Array(Schema.String)),
-      subnets: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      securityGroups: optionalKey(Schema_Array(Schema_String)),
+      subnets: optionalKey(Schema_Array(Schema_String)),
     }).annotate({ identifier: "ExpressGatewayServiceNetworkConfiguration" }),
   );
 
@@ -721,7 +729,7 @@ export type ExpressGatewayServiceNetworkConfiguration =
   typeof ExpressGatewayServiceNetworkConfiguration.Type;
 
 export const ExpressCpuArchitecture = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("X86_64"), Schema.Literal("ARM64")]).annotate({
+  Union([Literal("X86_64"), Literal("ARM64")]).annotate({
     identifier: "ExpressCpuArchitecture",
   }),
 );
@@ -729,7 +737,7 @@ export const ExpressCpuArchitecture = /* @__PURE__ */ initializeSchema(() =>
 export type ExpressCpuArchitecture = typeof ExpressCpuArchitecture.Type;
 
 export const PropagateGatewayTags = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("NONE"), Schema.Literal("GATEWAY")]).annotate({
+  Union([Literal("NONE"), Literal("GATEWAY")]).annotate({
     identifier: "PropagateGatewayTags",
   }),
 );
@@ -737,12 +745,12 @@ export const PropagateGatewayTags = /* @__PURE__ */ initializeSchema(() =>
 export type PropagateGatewayTags = typeof PropagateGatewayTags.Type;
 
 export const GatewayStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("UPDATE_IN_PROGRESS"),
-    Schema.Literal("UPDATE_COMPLETE"),
-    Schema.Literal("UPDATE_FAILED"),
-    Schema.Literal("DELETED"),
+  Union([
+    Literal("ACTIVE"),
+    Literal("UPDATE_IN_PROGRESS"),
+    Literal("UPDATE_COMPLETE"),
+    Literal("UPDATE_FAILED"),
+    Literal("DELETED"),
   ]).annotate({ identifier: "GatewayStatus" }),
 );
 
@@ -750,28 +758,23 @@ export type GatewayStatus = typeof GatewayStatus.Type;
 
 export const AvailabilityZoneRebalancing = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("ENABLED"),
-      Schema.Literal("DISABLED"),
-    ]).annotate({ identifier: "AvailabilityZoneRebalancing" }),
+    Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+      identifier: "AvailabilityZoneRebalancing",
+    }),
 );
 
 export type AvailabilityZoneRebalancing =
   typeof AvailabilityZoneRebalancing.Type;
 
 export const ServiceRegistry = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryArn: Schema.optionalKey(Schema.String),
-    port: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    registryArn: optionalKey(Schema_String),
+    port: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    containerName: Schema.optionalKey(Schema.String),
-    containerPort: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    containerName: optionalKey(Schema_String),
+    containerPort: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "ServiceRegistry" }),
 );
@@ -779,18 +782,18 @@ export const ServiceRegistry = /* @__PURE__ */ initializeSchema(() =>
 export type ServiceRegistry = typeof ServiceRegistry.Type;
 
 export const LaunchType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("EC2"),
-    Schema.Literal("FARGATE"),
-    Schema.Literal("EXTERNAL"),
-    Schema.Literal("MANAGED_INSTANCES"),
+  Union([
+    Literal("EC2"),
+    Literal("FARGATE"),
+    Literal("EXTERNAL"),
+    Literal("MANAGED_INSTANCES"),
   ]).annotate({ identifier: "LaunchType" }),
 );
 
 export type LaunchType = typeof LaunchType.Type;
 
 export const SchedulingStrategy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("REPLICA"), Schema.Literal("DAEMON")]).annotate({
+  Union([Literal("REPLICA"), Literal("DAEMON")]).annotate({
     identifier: "SchedulingStrategy",
   }),
 );
@@ -798,126 +801,117 @@ export const SchedulingStrategy = /* @__PURE__ */ initializeSchema(() =>
 export type SchedulingStrategy = typeof SchedulingStrategy.Type;
 
 export const PropagateTags = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("TASK_DEFINITION"),
-    Schema.Literal("SERVICE"),
-    Schema.Literal("NONE"),
+  Union([
+    Literal("TASK_DEFINITION"),
+    Literal("SERVICE"),
+    Literal("NONE"),
   ]).annotate({ identifier: "PropagateTags" }),
 );
 
 export type PropagateTags = typeof PropagateTags.Type;
 
 export const SettingName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("serviceLongArnFormat"),
-    Schema.Literal("taskLongArnFormat"),
-    Schema.Literal("containerInstanceLongArnFormat"),
-    Schema.Literal("awsvpcTrunking"),
-    Schema.Literal("containerInsights"),
-    Schema.Literal("fargateFIPSMode"),
-    Schema.Literal("tagResourceAuthorization"),
-    Schema.Literal("fargateTaskRetirementWaitPeriod"),
-    Schema.Literal("guardDutyActivate"),
-    Schema.Literal("defaultLogDriverMode"),
-    Schema.Literal("fargateEventWindows"),
+  Union([
+    Literal("serviceLongArnFormat"),
+    Literal("taskLongArnFormat"),
+    Literal("containerInstanceLongArnFormat"),
+    Literal("awsvpcTrunking"),
+    Literal("containerInsights"),
+    Literal("fargateFIPSMode"),
+    Literal("tagResourceAuthorization"),
+    Literal("fargateTaskRetirementWaitPeriod"),
+    Literal("guardDutyActivate"),
+    Literal("defaultLogDriverMode"),
+    Literal("fargateEventWindows"),
   ]).annotate({ identifier: "SettingName" }),
 );
 
 export type SettingName = typeof SettingName.Type;
 
 export const Failure = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(Schema.String),
-    reason: Schema.optionalKey(Schema.String),
-    detail: Schema.optionalKey(Schema.String),
+  Struct({
+    arn: optionalKey(Schema_String),
+    reason: optionalKey(Schema_String),
+    detail: optionalKey(Schema_String),
   }).annotate({ identifier: "Failure" }),
 );
 
 export type Failure = typeof Failure.Type;
 
 export const CapacityProviderField = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("TAGS").annotate({ identifier: "CapacityProviderField" }),
+  Literal("TAGS").annotate({ identifier: "CapacityProviderField" }),
 );
 
 export type CapacityProviderField = typeof CapacityProviderField.Type;
 
 export const ClusterField = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ATTACHMENTS"),
-    Schema.Literal("CONFIGURATIONS"),
-    Schema.Literal("SETTINGS"),
-    Schema.Literal("STATISTICS"),
-    Schema.Literal("TAGS"),
+  Union([
+    Literal("ATTACHMENTS"),
+    Literal("CONFIGURATIONS"),
+    Literal("SETTINGS"),
+    Literal("STATISTICS"),
+    Literal("TAGS"),
   ]).annotate({ identifier: "ClusterField" }),
 );
 
 export type ClusterField = typeof ClusterField.Type;
 
 export const ContainerInstanceField = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("TAGS"),
-    Schema.Literal("CONTAINER_INSTANCE_HEALTH"),
-  ]).annotate({ identifier: "ContainerInstanceField" }),
+  Union([Literal("TAGS"), Literal("CONTAINER_INSTANCE_HEALTH")]).annotate({
+    identifier: "ContainerInstanceField",
+  }),
 );
 
 export type ContainerInstanceField = typeof ContainerInstanceField.Type;
 
 export const ExpressGatewayServiceInclude = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Literal("TAGS").annotate({
-      identifier: "ExpressGatewayServiceInclude",
-    }),
+    Literal("TAGS").annotate({ identifier: "ExpressGatewayServiceInclude" }),
 );
 
 export type ExpressGatewayServiceInclude =
   typeof ExpressGatewayServiceInclude.Type;
 
 export const ServiceField = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("TAGS").annotate({ identifier: "ServiceField" }),
+  Literal("TAGS").annotate({ identifier: "ServiceField" }),
 );
 
 export type ServiceField = typeof ServiceField.Type;
 
 export const TaskDefinitionField = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("TAGS").annotate({ identifier: "TaskDefinitionField" }),
+  Literal("TAGS").annotate({ identifier: "TaskDefinitionField" }),
 );
 
 export type TaskDefinitionField = typeof TaskDefinitionField.Type;
 
 export const TaskSetField = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("TAGS").annotate({ identifier: "TaskSetField" }),
+  Literal("TAGS").annotate({ identifier: "TaskSetField" }),
 );
 
 export type TaskSetField = typeof TaskSetField.Type;
 
 export const TaskField = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("TAGS").annotate({ identifier: "TaskField" }),
+  Literal("TAGS").annotate({ identifier: "TaskField" }),
 );
 
 export type TaskField = typeof TaskField.Type;
 
 export const Session = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    sessionId: Schema.optionalKey(Schema.String),
-    streamUrl: Schema.optionalKey(Schema.String),
-    tokenValue: Schema.optionalKey(
-      Schema.String.annotate({ format: "password" }),
-    ),
+  Struct({
+    sessionId: optionalKey(Schema_String),
+    streamUrl: optionalKey(Schema_String),
+    tokenValue: optionalKey(Schema_String.annotate({ format: "password" })),
   }).annotate({ identifier: "Session" }),
 );
 
 export type Session = typeof Session.Type;
 
 export const ProtectedTask = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    taskArn: Schema.optionalKey(Schema.String),
-    protectionEnabled: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
-    ),
-    expirationDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    taskArn: optionalKey(Schema_String),
+    protectionEnabled: optionalKey(Schema_Boolean.annotate({ default: false })),
+    expirationDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ProtectedTask" }),
 );
@@ -925,49 +919,45 @@ export const ProtectedTask = /* @__PURE__ */ initializeSchema(() =>
 export type ProtectedTask = typeof ProtectedTask.Type;
 
 export const TargetType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("container-instance").annotate({ identifier: "TargetType" }),
+  Literal("container-instance").annotate({ identifier: "TargetType" }),
 );
 
 export type TargetType = typeof TargetType.Type;
 
 export const ContainerInstanceStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("DRAINING"),
-    Schema.Literal("REGISTERING"),
-    Schema.Literal("DEREGISTERING"),
-    Schema.Literal("REGISTRATION_FAILED"),
+  Union([
+    Literal("ACTIVE"),
+    Literal("DRAINING"),
+    Literal("REGISTERING"),
+    Literal("DEREGISTERING"),
+    Literal("REGISTRATION_FAILED"),
   ]).annotate({ identifier: "ContainerInstanceStatus" }),
 );
 
 export type ContainerInstanceStatus = typeof ContainerInstanceStatus.Type;
 
 export const DaemonDeploymentStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PENDING"),
-    Schema.Literal("SUCCESSFUL"),
-    Schema.Literal("STOPPED"),
-    Schema.Literal("STOP_REQUESTED"),
-    Schema.Literal("IN_PROGRESS"),
-    Schema.Literal("ROLLBACK_IN_PROGRESS"),
-    Schema.Literal("ROLLBACK_SUCCESSFUL"),
-    Schema.Literal("ROLLBACK_FAILED"),
+  Union([
+    Literal("PENDING"),
+    Literal("SUCCESSFUL"),
+    Literal("STOPPED"),
+    Literal("STOP_REQUESTED"),
+    Literal("IN_PROGRESS"),
+    Literal("ROLLBACK_IN_PROGRESS"),
+    Literal("ROLLBACK_SUCCESSFUL"),
+    Literal("ROLLBACK_FAILED"),
   ]).annotate({ identifier: "DaemonDeploymentStatus" }),
 );
 
 export type DaemonDeploymentStatus = typeof DaemonDeploymentStatus.Type;
 
 export const CreatedAt = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    before: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    before: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    after: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    after: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "CreatedAt" }),
 );
@@ -976,7 +966,7 @@ export type CreatedAt = typeof CreatedAt.Type;
 
 export const DaemonTaskDefinitionRevisionFilter =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Literal("LAST_REGISTERED").annotate({
+    Literal("LAST_REGISTERED").annotate({
       identifier: "DaemonTaskDefinitionRevisionFilter",
     }),
   );
@@ -986,10 +976,10 @@ export type DaemonTaskDefinitionRevisionFilter =
 
 export const DaemonTaskDefinitionStatusFilter =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("ACTIVE"),
-      Schema.Literal("DELETE_IN_PROGRESS"),
-      Schema.Literal("ALL"),
+    Union([
+      Literal("ACTIVE"),
+      Literal("DELETE_IN_PROGRESS"),
+      Literal("ALL"),
     ]).annotate({ identifier: "DaemonTaskDefinitionStatusFilter" }),
   );
 
@@ -997,7 +987,7 @@ export type DaemonTaskDefinitionStatusFilter =
   typeof DaemonTaskDefinitionStatusFilter.Type;
 
 export const SortOrder = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("ASC"), Schema.Literal("DESC")]).annotate({
+  Union([Literal("ASC"), Literal("DESC")]).annotate({
     identifier: "SortOrder",
   }),
 );
@@ -1005,37 +995,37 @@ export const SortOrder = /* @__PURE__ */ initializeSchema(() =>
 export type SortOrder = typeof SortOrder.Type;
 
 export const GatewayRouteStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("CREATE_IN_PROGRESS"),
-    Schema.Literal("CREATE_FAILED"),
-    Schema.Literal("UPDATE_IN_PROGRESS"),
-    Schema.Literal("UPDATE_FAILED"),
-    Schema.Literal("DELETE_IN_PROGRESS"),
-    Schema.Literal("DELETE_FAILED"),
+  Union([
+    Literal("ACTIVE"),
+    Literal("CREATE_IN_PROGRESS"),
+    Literal("CREATE_FAILED"),
+    Literal("UPDATE_IN_PROGRESS"),
+    Literal("UPDATE_FAILED"),
+    Literal("DELETE_IN_PROGRESS"),
+    Literal("DELETE_FAILED"),
   ]).annotate({ identifier: "GatewayRouteStatus" }),
 );
 
 export type GatewayRouteStatus = typeof GatewayRouteStatus.Type;
 
 export const ServiceDeploymentStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PENDING"),
-    Schema.Literal("SUCCESSFUL"),
-    Schema.Literal("STOPPED"),
-    Schema.Literal("STOP_REQUESTED"),
-    Schema.Literal("IN_PROGRESS"),
-    Schema.Literal("ROLLBACK_REQUESTED"),
-    Schema.Literal("ROLLBACK_IN_PROGRESS"),
-    Schema.Literal("ROLLBACK_SUCCESSFUL"),
-    Schema.Literal("ROLLBACK_FAILED"),
+  Union([
+    Literal("PENDING"),
+    Literal("SUCCESSFUL"),
+    Literal("STOPPED"),
+    Literal("STOP_REQUESTED"),
+    Literal("IN_PROGRESS"),
+    Literal("ROLLBACK_REQUESTED"),
+    Literal("ROLLBACK_IN_PROGRESS"),
+    Literal("ROLLBACK_SUCCESSFUL"),
+    Literal("ROLLBACK_FAILED"),
   ]).annotate({ identifier: "ServiceDeploymentStatus" }),
 );
 
 export type ServiceDeploymentStatus = typeof ServiceDeploymentStatus.Type;
 
 export const ResourceManagementType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("CUSTOMER"), Schema.Literal("ECS")]).annotate({
+  Union([Literal("CUSTOMER"), Literal("ECS")]).annotate({
     identifier: "ResourceManagementType",
   }),
 );
@@ -1043,72 +1033,64 @@ export const ResourceManagementType = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceManagementType = typeof ResourceManagementType.Type;
 
 export const TaskDefinitionFamilyStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("INACTIVE"),
-    Schema.Literal("ALL"),
-  ]).annotate({ identifier: "TaskDefinitionFamilyStatus" }),
+  Union([Literal("ACTIVE"), Literal("INACTIVE"), Literal("ALL")]).annotate({
+    identifier: "TaskDefinitionFamilyStatus",
+  }),
 );
 
 export type TaskDefinitionFamilyStatus = typeof TaskDefinitionFamilyStatus.Type;
 
 export const TaskDefinitionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("INACTIVE"),
-    Schema.Literal("DELETE_IN_PROGRESS"),
+  Union([
+    Literal("ACTIVE"),
+    Literal("INACTIVE"),
+    Literal("DELETE_IN_PROGRESS"),
   ]).annotate({ identifier: "TaskDefinitionStatus" }),
 );
 
 export type TaskDefinitionStatus = typeof TaskDefinitionStatus.Type;
 
 export const DesiredStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("RUNNING"),
-    Schema.Literal("PENDING"),
-    Schema.Literal("STOPPED"),
-  ]).annotate({ identifier: "DesiredStatus" }),
+  Union([Literal("RUNNING"), Literal("PENDING"), Literal("STOPPED")]).annotate({
+    identifier: "DesiredStatus",
+  }),
 );
 
 export type DesiredStatus = typeof DesiredStatus.Type;
 
 export const Resource = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(Schema.String),
-    type: Schema.optionalKey(Schema.String),
-    doubleValue: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double", default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    name: optionalKey(Schema_String),
+    type: optionalKey(Schema_String),
+    doubleValue: optionalKey(
+      Schema_Number.annotate({ format: "double", default: 0 }).check(
+        Schema_isFinite(),
       ),
     ),
-    longValue: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    longValue: optionalKey(
+      Schema_Number.annotate({ format: "int64", default: 0 }).check(isInt()),
     ),
-    integerValue: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    integerValue: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    stringSetValue: Schema.optionalKey(Schema.Array(Schema.String)),
+    stringSetValue: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "Resource" }),
 );
 
 export type Resource = typeof Resource.Type;
 
 export const VersionInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    agentVersion: Schema.optionalKey(Schema.String),
-    agentHash: Schema.optionalKey(Schema.String),
-    dockerVersion: Schema.optionalKey(Schema.String),
+  Struct({
+    agentVersion: optionalKey(Schema_String),
+    agentHash: optionalKey(Schema_String),
+    dockerVersion: optionalKey(Schema_String),
   }).annotate({ identifier: "VersionInfo" }),
 );
 
 export type VersionInfo = typeof VersionInfo.Type;
 
 export const DaemonPidMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("none"), Schema.Literal("shared")]).annotate({
+  Union([Literal("none"), Literal("shared")]).annotate({
     identifier: "DaemonPidMode",
   }),
 );
@@ -1116,7 +1098,7 @@ export const DaemonPidMode = /* @__PURE__ */ initializeSchema(() =>
 export type DaemonPidMode = typeof DaemonPidMode.Type;
 
 export const DaemonIpcMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("none"), Schema.Literal("shared")]).annotate({
+  Union([Literal("none"), Literal("shared")]).annotate({
     identifier: "DaemonIpcMode",
   }),
 );
@@ -1124,58 +1106,54 @@ export const DaemonIpcMode = /* @__PURE__ */ initializeSchema(() =>
 export type DaemonIpcMode = typeof DaemonIpcMode.Type;
 
 export const NetworkMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("bridge"),
-    Schema.Literal("host"),
-    Schema.Literal("awsvpc"),
-    Schema.Literal("none"),
+  Union([
+    Literal("bridge"),
+    Literal("host"),
+    Literal("awsvpc"),
+    Literal("none"),
   ]).annotate({ identifier: "NetworkMode" }),
 );
 
 export type NetworkMode = typeof NetworkMode.Type;
 
 export const Compatibility = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("EC2"),
-    Schema.Literal("FARGATE"),
-    Schema.Literal("EXTERNAL"),
-    Schema.Literal("MANAGED_INSTANCES"),
+  Union([
+    Literal("EC2"),
+    Literal("FARGATE"),
+    Literal("EXTERNAL"),
+    Literal("MANAGED_INSTANCES"),
   ]).annotate({ identifier: "Compatibility" }),
 );
 
 export type Compatibility = typeof Compatibility.Type;
 
 export const PidMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("host"), Schema.Literal("task")]).annotate({
-    identifier: "PidMode",
-  }),
+  Union([Literal("host"), Literal("task")]).annotate({ identifier: "PidMode" }),
 );
 
 export type PidMode = typeof PidMode.Type;
 
 export const IpcMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("host"),
-    Schema.Literal("task"),
-    Schema.Literal("none"),
-  ]).annotate({ identifier: "IpcMode" }),
+  Union([Literal("host"), Literal("task"), Literal("none")]).annotate({
+    identifier: "IpcMode",
+  }),
 );
 
 export type IpcMode = typeof IpcMode.Type;
 
 export const InferenceAccelerator = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    deviceName: Schema.String,
-    deviceType: Schema.String,
+  Struct({
+    deviceName: Schema_String,
+    deviceType: Schema_String,
   }).annotate({ identifier: "InferenceAccelerator" }),
 );
 
 export type InferenceAccelerator = typeof InferenceAccelerator.Type;
 
 export const EphemeralStorage = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    sizeInGiB: Schema.Number.annotate({ format: "int32", default: 0 }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+  Struct({
+    sizeInGiB: Schema_Number.annotate({ format: "int32", default: 0 }).check(
+      isInt(),
     ),
   }).annotate({ identifier: "EphemeralStorage" }),
 );
@@ -1184,32 +1162,27 @@ export type EphemeralStorage = typeof EphemeralStorage.Type;
 
 export const StopServiceDeploymentStopType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("ABORT"),
-      Schema.Literal("ROLLBACK"),
-    ]).annotate({ identifier: "StopServiceDeploymentStopType" }),
+    Union([Literal("ABORT"), Literal("ROLLBACK")]).annotate({
+      identifier: "StopServiceDeploymentStopType",
+    }),
 );
 
 export type StopServiceDeploymentStopType =
   typeof StopServiceDeploymentStopType.Type;
 
 export const AttachmentStateChange = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    attachmentArn: Schema.String,
-    status: Schema.String,
+  Struct({
+    attachmentArn: Schema_String,
+    status: Schema_String,
   }).annotate({ identifier: "AttachmentStateChange" }),
 );
 
 export type AttachmentStateChange = typeof AttachmentStateChange.Type;
 
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern.annotate({ identifier: "TagKey" }),
   ),
 );
@@ -1218,39 +1191,34 @@ export type TagKey = typeof TagKey.Type;
 
 export const ManagedTerminationProtection = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("ENABLED"),
-      Schema.Literal("DISABLED"),
-    ]).annotate({ identifier: "ManagedTerminationProtection" }),
+    Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+      identifier: "ManagedTerminationProtection",
+    }),
 );
 
 export type ManagedTerminationProtection =
   typeof ManagedTerminationProtection.Type;
 
 export const ManagedDraining = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLED"),
-    Schema.Literal("DISABLED"),
-  ]).annotate({ identifier: "ManagedDraining" }),
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "ManagedDraining",
+  }),
 );
 
 export type ManagedDraining = typeof ManagedDraining.Type;
 
 export const PropagateMITags = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CAPACITY_PROVIDER"),
-    Schema.Literal("NONE"),
-  ]).annotate({ identifier: "PropagateMITags" }),
+  Union([Literal("CAPACITY_PROVIDER"), Literal("NONE")]).annotate({
+    identifier: "PropagateMITags",
+  }),
 );
 
 export type PropagateMITags = typeof PropagateMITags.Type;
 
 export const InfrastructureOptimization = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    scaleInAfter: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    scaleInAfter: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "InfrastructureOptimization" }),
 );
@@ -1258,13 +1226,9 @@ export const InfrastructureOptimization = /* @__PURE__ */ initializeSchema(() =>
 export type InfrastructureOptimization = typeof InfrastructureOptimization.Type;
 
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern.annotate({ identifier: "TagValue" }),
   ),
 );
@@ -1272,11 +1236,11 @@ export const TagValue = /* @__PURE__ */ initializeSchema(() =>
 export type TagValue = typeof TagValue.Type;
 
 export const CapacityProviderStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PROVISIONING"),
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("DEPROVISIONING"),
-    Schema.Literal("INACTIVE"),
+  Union([
+    Literal("PROVISIONING"),
+    Literal("ACTIVE"),
+    Literal("DEPROVISIONING"),
+    Literal("INACTIVE"),
   ]).annotate({ identifier: "CapacityProviderStatus" }),
 );
 
@@ -1284,16 +1248,16 @@ export type CapacityProviderStatus = typeof CapacityProviderStatus.Type;
 
 export const CapacityProviderUpdateStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("CREATE_IN_PROGRESS"),
-      Schema.Literal("CREATE_COMPLETE"),
-      Schema.Literal("CREATE_FAILED"),
-      Schema.Literal("DELETE_IN_PROGRESS"),
-      Schema.Literal("DELETE_COMPLETE"),
-      Schema.Literal("DELETE_FAILED"),
-      Schema.Literal("UPDATE_IN_PROGRESS"),
-      Schema.Literal("UPDATE_COMPLETE"),
-      Schema.Literal("UPDATE_FAILED"),
+    Union([
+      Literal("CREATE_IN_PROGRESS"),
+      Literal("CREATE_COMPLETE"),
+      Literal("CREATE_FAILED"),
+      Literal("DELETE_IN_PROGRESS"),
+      Literal("DELETE_COMPLETE"),
+      Literal("DELETE_FAILED"),
+      Literal("UPDATE_IN_PROGRESS"),
+      Literal("UPDATE_COMPLETE"),
+      Literal("UPDATE_FAILED"),
     ]).annotate({ identifier: "CapacityProviderUpdateStatus" }),
 );
 
@@ -1301,29 +1265,27 @@ export type CapacityProviderUpdateStatus =
   typeof CapacityProviderUpdateStatus.Type;
 
 export const CapacityProviderType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("EC2_AUTOSCALING"),
-    Schema.Literal("MANAGED_INSTANCES"),
-    Schema.Literal("FARGATE"),
-    Schema.Literal("FARGATE_SPOT"),
+  Union([
+    Literal("EC2_AUTOSCALING"),
+    Literal("MANAGED_INSTANCES"),
+    Literal("FARGATE"),
+    Literal("FARGATE_SPOT"),
   ]).annotate({ identifier: "CapacityProviderType" }),
 );
 
 export type CapacityProviderType = typeof CapacityProviderType.Type;
 
 export const ClusterSettingName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("containerInsights").annotate({
-    identifier: "ClusterSettingName",
-  }),
+  Literal("containerInsights").annotate({ identifier: "ClusterSettingName" }),
 );
 
 export type ClusterSettingName = typeof ClusterSettingName.Type;
 
 export const ManagedStorageConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      kmsKeyId: Schema.optionalKey(Schema.String),
-      fargateEphemeralStorageKmsKeyId: Schema.optionalKey(Schema.String),
+    Struct({
+      kmsKeyId: optionalKey(Schema_String),
+      fargateEphemeralStorageKmsKeyId: optionalKey(Schema_String),
     }).annotate({ identifier: "ManagedStorageConfiguration" }),
 );
 
@@ -1331,9 +1293,9 @@ export type ManagedStorageConfiguration =
   typeof ManagedStorageConfiguration.Type;
 
 export const KeyValuePair = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(Schema.String),
-    value: Schema.optionalKey(Schema.String),
+  Struct({
+    name: optionalKey(Schema_String),
+    value: optionalKey(Schema_String),
   }).annotate({ identifier: "KeyValuePair" }),
 );
 
@@ -1341,8 +1303,8 @@ export type KeyValuePair = typeof KeyValuePair.Type;
 
 export const ClusterServiceConnectDefaults = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      namespace: Schema.optionalKey(Schema.String),
+    Struct({
+      namespace: optionalKey(Schema_String),
     }).annotate({ identifier: "ClusterServiceConnectDefaults" }),
 );
 
@@ -1350,9 +1312,9 @@ export type ClusterServiceConnectDefaults =
   typeof ClusterServiceConnectDefaults.Type;
 
 export const DaemonAlarmConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    alarmNames: Schema.optionalKey(Schema.Array(Schema.String)),
-    enable: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  Struct({
+    alarmNames: optionalKey(Schema_Array(Schema_String)),
+    enable: optionalKey(Schema_Boolean.annotate({ default: false })),
   }).annotate({ identifier: "DaemonAlarmConfiguration" }),
 );
 
@@ -1360,9 +1322,9 @@ export type DaemonAlarmConfiguration = typeof DaemonAlarmConfiguration.Type;
 
 export const ExpressGatewayServiceAwsLogsConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      logGroup: Schema.String,
-      logStreamPrefix: Schema.String,
+    Struct({
+      logGroup: Schema_String,
+      logStreamPrefix: Schema_String,
     }).annotate({ identifier: "ExpressGatewayServiceAwsLogsConfiguration" }),
   );
 
@@ -1371,8 +1333,8 @@ export type ExpressGatewayServiceAwsLogsConfiguration =
 
 export const ExpressGatewayRepositoryCredentials =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      credentialsParameter: Schema.optionalKey(Schema.String),
+    Struct({
+      credentialsParameter: optionalKey(Schema_String),
     }).annotate({ identifier: "ExpressGatewayRepositoryCredentials" }),
   );
 
@@ -1380,9 +1342,9 @@ export type ExpressGatewayRepositoryCredentials =
   typeof ExpressGatewayRepositoryCredentials.Type;
 
 export const Secret = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String,
-    valueFrom: Schema.String,
+  Struct({
+    name: Schema_String,
+    valueFrom: Schema_String,
   }).annotate({ identifier: "Secret" }),
 );
 
@@ -1390,10 +1352,10 @@ export type Secret = typeof Secret.Type;
 
 export const ExpressGatewayServiceScalingMetric =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("AVERAGE_CPU"),
-      Schema.Literal("AVERAGE_MEMORY"),
-      Schema.Literal("REQUEST_COUNT_PER_TARGET"),
+    Union([
+      Literal("AVERAGE_CPU"),
+      Literal("AVERAGE_MEMORY"),
+      Literal("REQUEST_COUNT_PER_TARGET"),
     ]).annotate({ identifier: "ExpressGatewayServiceScalingMetric" }),
   );
 
@@ -1401,48 +1363,44 @@ export type ExpressGatewayServiceScalingMetric =
   typeof ExpressGatewayServiceScalingMetric.Type;
 
 export const AdvancedConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    alternateTargetGroupArn: Schema.optionalKey(Schema.String),
-    productionListenerRule: Schema.optionalKey(Schema.String),
-    testListenerRule: Schema.optionalKey(Schema.String),
-    roleArn: Schema.optionalKey(Schema.String),
+  Struct({
+    alternateTargetGroupArn: optionalKey(Schema_String),
+    productionListenerRule: optionalKey(Schema_String),
+    testListenerRule: optionalKey(Schema_String),
+    roleArn: optionalKey(Schema_String),
   }).annotate({ identifier: "AdvancedConfiguration" }),
 );
 
 export type AdvancedConfiguration = typeof AdvancedConfiguration.Type;
 
 export const DeploymentAlarms = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    alarmNames: Schema.Array(Schema.String),
-    rollback: Schema.Boolean.annotate({ default: false }),
-    enable: Schema.Boolean.annotate({ default: false }),
+  Struct({
+    alarmNames: Schema_Array(Schema_String),
+    rollback: Schema_Boolean.annotate({ default: false }),
+    enable: Schema_Boolean.annotate({ default: false }),
   }).annotate({ identifier: "DeploymentAlarms" }),
 );
 
 export type DeploymentAlarms = typeof DeploymentAlarms.Type;
 
 export const DeploymentStrategy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ROLLING"),
-    Schema.Literal("BLUE_GREEN"),
-    Schema.Literal("LINEAR"),
-    Schema.Literal("CANARY"),
+  Union([
+    Literal("ROLLING"),
+    Literal("BLUE_GREEN"),
+    Literal("LINEAR"),
+    Literal("CANARY"),
   ]).annotate({ identifier: "DeploymentStrategy" }),
 );
 
 export type DeploymentStrategy = typeof DeploymentStrategy.Type;
 
 export const LinearConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    stepPercent: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    stepPercent: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    stepBakeTimeInMinutes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    stepBakeTimeInMinutes: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "LinearConfiguration" }),
 );
@@ -1450,16 +1408,12 @@ export const LinearConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type LinearConfiguration = typeof LinearConfiguration.Type;
 
 export const CanaryConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    canaryPercent: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    canaryPercent: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    canaryBakeTimeInMinutes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    canaryBakeTimeInMinutes: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "CanaryConfiguration" }),
 );
@@ -1467,55 +1421,68 @@ export const CanaryConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type CanaryConfiguration = typeof CanaryConfiguration.Type;
 
 export const PlacementConstraintType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("distinctInstance"),
-    Schema.Literal("memberOf"),
-  ]).annotate({ identifier: "PlacementConstraintType" }),
+  Union([Literal("distinctInstance"), Literal("memberOf")]).annotate({
+    identifier: "PlacementConstraintType",
+  }),
 );
 
 export type PlacementConstraintType = typeof PlacementConstraintType.Type;
 
 export const PlacementStrategyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("random"),
-    Schema.Literal("spread"),
-    Schema.Literal("binpack"),
-  ]).annotate({ identifier: "PlacementStrategyType" }),
+  Union([Literal("random"), Literal("spread"), Literal("binpack")]).annotate({
+    identifier: "PlacementStrategyType",
+  }),
 );
 
 export type PlacementStrategyType = typeof PlacementStrategyType.Type;
 
 export const DeploymentControllerType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ECS"),
-    Schema.Literal("CODE_DEPLOY"),
-    Schema.Literal("EXTERNAL"),
-  ]).annotate({ identifier: "DeploymentControllerType" }),
+  Union([Literal("ECS"), Literal("CODE_DEPLOY"), Literal("EXTERNAL")]).annotate(
+    { identifier: "DeploymentControllerType" },
+  ),
 );
 
 export type DeploymentControllerType = typeof DeploymentControllerType.Type;
 
 export const VpcLatticeAdvancedConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      alternateTargetGroupArn: Schema.optionalKey(Schema.String),
-      productionListenerRule: Schema.optionalKey(Schema.String),
-      testListenerRule: Schema.optionalKey(Schema.String),
+    Struct({
+      alternateTargetGroupArn: optionalKey(Schema_String),
+      productionListenerRule: optionalKey(Schema_String),
+      testListenerRule: optionalKey(Schema_String),
     }).annotate({ identifier: "VpcLatticeAdvancedConfiguration" }),
 );
 
 export type VpcLatticeAdvancedConfiguration =
   typeof VpcLatticeAdvancedConfiguration.Type;
 
-export const ServiceEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    id: Schema.optionalKey(Schema.String),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+export const GatewayConnectorDeregistrationDelay =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      timeoutSeconds: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+          isLessThanOrEqualTo(3600).annotate({
+            expected: "a value less than or equal to 3600",
+          }),
+        ),
       ),
+    }).annotate({ identifier: "GatewayConnectorDeregistrationDelay" }),
+  );
+
+export type GatewayConnectorDeregistrationDelay =
+  typeof GatewayConnectorDeregistrationDelay.Type;
+
+export const ServiceEvent = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    id: optionalKey(Schema_String),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    message: Schema.optionalKey(Schema.String),
+    message: optionalKey(Schema_String),
   }).annotate({ identifier: "ServiceEvent" }),
 );
 
@@ -1523,22 +1490,16 @@ export type ServiceEvent = typeof ServiceEvent.Type;
 
 export const ServiceCurrentRevisionSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      arn: Schema.optionalKey(Schema.String),
-      requestedTaskCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      arn: optionalKey(Schema_String),
+      requestedTaskCount: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
       ),
-      runningTaskCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      runningTaskCount: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
       ),
-      pendingTaskCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      pendingTaskCount: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
       ),
     }).annotate({ identifier: "ServiceCurrentRevisionSummary" }),
 );
@@ -1547,87 +1508,83 @@ export type ServiceCurrentRevisionSummary =
   typeof ServiceCurrentRevisionSummary.Type;
 
 export const ScaleUnit = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("PERCENT").annotate({ identifier: "ScaleUnit" }),
+  Literal("PERCENT").annotate({ identifier: "ScaleUnit" }),
 );
 
 export type ScaleUnit = typeof ScaleUnit.Type;
 
 export const StabilityStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("STEADY_STATE"),
-    Schema.Literal("STABILIZING"),
-  ]).annotate({ identifier: "StabilityStatus" }),
+  Union([Literal("STEADY_STATE"), Literal("STABILIZING")]).annotate({
+    identifier: "StabilityStatus",
+  }),
 );
 
 export type StabilityStatus = typeof StabilityStatus.Type;
 
 export const DeploymentEphemeralStorage = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    kmsKeyId: Schema.optionalKey(Schema.String),
+  Struct({
+    kmsKeyId: optionalKey(Schema_String),
   }).annotate({ identifier: "DeploymentEphemeralStorage" }),
 );
 
 export type DeploymentEphemeralStorage = typeof DeploymentEphemeralStorage.Type;
 
 export const SettingType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("user"),
-    Schema.Literal("aws_managed"),
-  ]).annotate({ identifier: "SettingType" }),
+  Union([Literal("user"), Literal("aws_managed")]).annotate({
+    identifier: "SettingType",
+  }),
 );
 
 export type SettingType = typeof SettingType.Type;
 
 export const AgentUpdateStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PENDING"),
-    Schema.Literal("STAGING"),
-    Schema.Literal("STAGED"),
-    Schema.Literal("UPDATING"),
-    Schema.Literal("UPDATED"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("PENDING"),
+    Literal("STAGING"),
+    Literal("STAGED"),
+    Literal("UPDATING"),
+    Literal("UPDATED"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "AgentUpdateStatus" }),
 );
 
 export type AgentUpdateStatus = typeof AgentUpdateStatus.Type;
 
 export const DaemonRollback = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    reason: Schema.optionalKey(Schema.String),
-    startedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    reason: optionalKey(Schema_String),
+    startedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    rollbackTargetDaemonRevisionArn: Schema.optionalKey(Schema.String),
-    rollbackCapacityProviders: Schema.optionalKey(Schema.Array(Schema.String)),
+    rollbackTargetDaemonRevisionArn: optionalKey(Schema_String),
+    rollbackCapacityProviders: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "DaemonRollback" }),
 );
 
 export type DaemonRollback = typeof DaemonRollback.Type;
 
 export const DaemonContainerImage = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    containerName: Schema.optionalKey(Schema.String),
-    imageDigest: Schema.optionalKey(Schema.String),
-    image: Schema.optionalKey(Schema.String),
+  Struct({
+    containerName: optionalKey(Schema_String),
+    imageDigest: optionalKey(Schema_String),
+    image: optionalKey(Schema_String),
   }).annotate({ identifier: "DaemonContainerImage" }),
 );
 
 export type DaemonContainerImage = typeof DaemonContainerImage.Type;
 
 export const DaemonTaskDefinitionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("DELETE_IN_PROGRESS"),
-    Schema.Literal("DELETED"),
+  Union([
+    Literal("ACTIVE"),
+    Literal("DELETE_IN_PROGRESS"),
+    Literal("DELETED"),
   ]).annotate({ identifier: "DaemonTaskDefinitionStatus" }),
 );
 
 export type DaemonTaskDefinitionStatus = typeof DaemonTaskDefinitionStatus.Type;
 
 export const AccessType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("PUBLIC"), Schema.Literal("PRIVATE")]).annotate({
+  Union([Literal("PUBLIC"), Literal("PRIVATE")]).annotate({
     identifier: "AccessType",
   }),
 );
@@ -1635,32 +1592,22 @@ export const AccessType = /* @__PURE__ */ initializeSchema(() =>
 export type AccessType = typeof AccessType.Type;
 
 export const ServiceRevisionSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(Schema.String),
-    requestedTaskCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    arn: optionalKey(Schema_String),
+    requestedTaskCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    runningTaskCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    runningTaskCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    pendingTaskCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    pendingTaskCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    requestedTestTrafficWeight: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    requestedTestTrafficWeight: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    requestedProductionTrafficWeight: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    requestedProductionTrafficWeight: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ServiceRevisionSummary" }),
 );
@@ -1669,17 +1616,17 @@ export type ServiceRevisionSummary = typeof ServiceRevisionSummary.Type;
 
 export const ServiceDeploymentLifecycleStage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("RECONCILE_SERVICE"),
-      Schema.Literal("PRE_SCALE_UP"),
-      Schema.Literal("SCALE_UP"),
-      Schema.Literal("POST_SCALE_UP"),
-      Schema.Literal("TEST_TRAFFIC_SHIFT"),
-      Schema.Literal("POST_TEST_TRAFFIC_SHIFT"),
-      Schema.Literal("PRODUCTION_TRAFFIC_SHIFT"),
-      Schema.Literal("POST_PRODUCTION_TRAFFIC_SHIFT"),
-      Schema.Literal("BAKE_TIME"),
-      Schema.Literal("CLEAN_UP"),
+    Union([
+      Literal("RECONCILE_SERVICE"),
+      Literal("PRE_SCALE_UP"),
+      Literal("SCALE_UP"),
+      Literal("POST_SCALE_UP"),
+      Literal("TEST_TRAFFIC_SHIFT"),
+      Literal("POST_TEST_TRAFFIC_SHIFT"),
+      Literal("PRODUCTION_TRAFFIC_SHIFT"),
+      Literal("POST_PRODUCTION_TRAFFIC_SHIFT"),
+      Literal("BAKE_TIME"),
+      Literal("CLEAN_UP"),
     ]).annotate({ identifier: "ServiceDeploymentLifecycleStage" }),
 );
 
@@ -1687,114 +1634,100 @@ export type ServiceDeploymentLifecycleStage =
   typeof ServiceDeploymentLifecycleStage.Type;
 
 export const Rollback = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    reason: Schema.optionalKey(Schema.String),
-    startedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    reason: optionalKey(Schema_String),
+    startedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    serviceRevisionArn: Schema.optionalKey(Schema.String),
+    serviceRevisionArn: optionalKey(Schema_String),
   }).annotate({ identifier: "Rollback" }),
 );
 
 export type Rollback = typeof Rollback.Type;
 
 export const ContainerImage = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    containerName: Schema.optionalKey(Schema.String),
-    imageDigest: Schema.optionalKey(Schema.String),
-    image: Schema.optionalKey(Schema.String),
+  Struct({
+    containerName: optionalKey(Schema_String),
+    imageDigest: optionalKey(Schema_String),
+    image: optionalKey(Schema_String),
   }).annotate({ identifier: "ContainerImage" }),
 );
 
 export type ContainerImage = typeof ContainerImage.Type;
 
 export const Connectivity = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CONNECTED"),
-    Schema.Literal("DISCONNECTED"),
-  ]).annotate({ identifier: "Connectivity" }),
+  Union([Literal("CONNECTED"), Literal("DISCONNECTED")]).annotate({
+    identifier: "Connectivity",
+  }),
 );
 
 export type Connectivity = typeof Connectivity.Type;
 
 export const HealthStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("HEALTHY"),
-    Schema.Literal("UNHEALTHY"),
-    Schema.Literal("UNKNOWN"),
+  Union([
+    Literal("HEALTHY"),
+    Literal("UNHEALTHY"),
+    Literal("UNKNOWN"),
   ]).annotate({ identifier: "HealthStatus" }),
 );
 
 export type HealthStatus = typeof HealthStatus.Type;
 
 export const TaskStopCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("TaskFailedToStart"),
-    Schema.Literal("EssentialContainerExited"),
-    Schema.Literal("UserInitiated"),
-    Schema.Literal("ServiceSchedulerInitiated"),
-    Schema.Literal("SpotInterruption"),
-    Schema.Literal("TerminationNotice"),
-    Schema.Literal("InfrastructureHealth"),
+  Union([
+    Literal("TaskFailedToStart"),
+    Literal("EssentialContainerExited"),
+    Literal("UserInitiated"),
+    Literal("ServiceSchedulerInitiated"),
+    Literal("SpotInterruption"),
+    Literal("TerminationNotice"),
+    Literal("InfrastructureHealth"),
   ]).annotate({ identifier: "TaskStopCode" }),
 );
 
 export type TaskStopCode = typeof TaskStopCode.Type;
 
 export const TaskEphemeralStorage = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    sizeInGiB: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    sizeInGiB: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    kmsKeyId: Schema.optionalKey(Schema.String),
+    kmsKeyId: optionalKey(Schema_String),
   }).annotate({ identifier: "TaskEphemeralStorage" }),
 );
 
 export type TaskEphemeralStorage = typeof TaskEphemeralStorage.Type;
 
 export const PlatformDeviceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("GPU"),
-    Schema.Literal("NEURON_DEVICE"),
-  ]).annotate({ identifier: "PlatformDeviceType" }),
+  Union([Literal("GPU"), Literal("NEURON_DEVICE")]).annotate({
+    identifier: "PlatformDeviceType",
+  }),
 );
 
 export type PlatformDeviceType = typeof PlatformDeviceType.Type;
 
 export const RepositoryCredentials = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    credentialsParameter: Schema.String,
+  Struct({
+    credentialsParameter: Schema_String,
   }).annotate({ identifier: "RepositoryCredentials", format: "password" }),
 );
 
 export type RepositoryCredentials = typeof RepositoryCredentials.Type;
 
 export const HealthCheck = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    command: Schema.Array(Schema.String),
-    interval: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    command: Schema_Array(Schema_String),
+    interval: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    timeout: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    timeout: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    retries: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    retries: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    startPeriod: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    startPeriod: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "HealthCheck" }),
 );
@@ -1802,38 +1735,32 @@ export const HealthCheck = /* @__PURE__ */ initializeSchema(() =>
 export type HealthCheck = typeof HealthCheck.Type;
 
 export const MountPoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    sourceVolume: Schema.optionalKey(Schema.String),
-    containerPath: Schema.optionalKey(Schema.String),
-    readOnly: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    sourceVolume: optionalKey(Schema_String),
+    containerPath: optionalKey(Schema_String),
+    readOnly: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "MountPoint" }),
 );
 
 export type MountPoint = typeof MountPoint.Type;
 
 export const SystemControl = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    namespace: Schema.optionalKey(Schema.String),
-    value: Schema.optionalKey(Schema.String),
+  Struct({
+    namespace: optionalKey(Schema_String),
+    value: optionalKey(Schema_String),
   }).annotate({ identifier: "SystemControl" }),
 );
 
 export type SystemControl = typeof SystemControl.Type;
 
 export const ContainerRestartPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    enabled: Schema.Boolean,
-    ignoredExitCodes: Schema.optionalKey(
-      Schema.Array(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
-      ),
+  Struct({
+    enabled: Schema_Boolean,
+    ignoredExitCodes: optionalKey(
+      Schema_Array(Schema_Number.annotate({ format: "int32" }).check(isInt())),
     ),
-    restartAttemptPeriod: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    restartAttemptPeriod: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "ContainerRestartPolicy" }),
 );
@@ -1841,43 +1768,42 @@ export const ContainerRestartPolicy = /* @__PURE__ */ initializeSchema(() =>
 export type ContainerRestartPolicy = typeof ContainerRestartPolicy.Type;
 
 export const HostVolumeProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    sourcePath: Schema.optionalKey(Schema.String),
+  Struct({
+    sourcePath: optionalKey(Schema_String),
   }).annotate({ identifier: "HostVolumeProperties" }),
 );
 
 export type HostVolumeProperties = typeof HostVolumeProperties.Type;
 
 export const VolumeFrom = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    sourceContainer: Schema.optionalKey(Schema.String),
-    readOnly: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    sourceContainer: optionalKey(Schema_String),
+    readOnly: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "VolumeFrom" }),
 );
 
 export type VolumeFrom = typeof VolumeFrom.Type;
 
 export const VersionConsistency = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("enabled"),
-    Schema.Literal("disabled"),
-  ]).annotate({ identifier: "VersionConsistency" }),
+  Union([Literal("enabled"), Literal("disabled")]).annotate({
+    identifier: "VersionConsistency",
+  }),
 );
 
 export type VersionConsistency = typeof VersionConsistency.Type;
 
 export const HostEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    hostname: Schema.String,
-    ipAddress: Schema.String,
+  Struct({
+    hostname: Schema_String,
+    ipAddress: Schema_String,
   }).annotate({ identifier: "HostEntry" }),
 );
 
 export type HostEntry = typeof HostEntry.Type;
 
 export const DockerLabelsMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "DockerLabelsMap",
       expected: "an object with property names matching the schema",
     }),
@@ -1887,15 +1813,13 @@ export const DockerLabelsMap = /* @__PURE__ */ initializeSchema(() =>
 export type DockerLabelsMap = typeof DockerLabelsMap.Type;
 
 export const S3FilesVolumeConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    fileSystemArn: Schema.String,
-    rootDirectory: Schema.optionalKey(Schema.String),
-    transitEncryptionPort: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    fileSystemArn: Schema_String,
+    rootDirectory: optionalKey(Schema_String),
+    transitEncryptionPort: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    accessPointArn: Schema.optionalKey(Schema.String),
+    accessPointArn: optionalKey(Schema_String),
   }).annotate({ identifier: "S3FilesVolumeConfiguration" }),
 );
 
@@ -1903,7 +1827,7 @@ export type S3FilesVolumeConfiguration = typeof S3FilesVolumeConfiguration.Type;
 
 export const TaskDefinitionPlacementConstraintType =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Literal("memberOf").annotate({
+    Literal("memberOf").annotate({
       identifier: "TaskDefinitionPlacementConstraintType",
     }),
   );
@@ -1912,13 +1836,13 @@ export type TaskDefinitionPlacementConstraintType =
   typeof TaskDefinitionPlacementConstraintType.Type;
 
 export const ProxyConfigurationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("APPMESH").annotate({ identifier: "ProxyConfigurationType" }),
+  Literal("APPMESH").annotate({ identifier: "ProxyConfigurationType" }),
 );
 
 export type ProxyConfigurationType = typeof ProxyConfigurationType.Type;
 
 export const CPUArchitecture = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("X86_64"), Schema.Literal("ARM64")]).annotate({
+  Union([Literal("X86_64"), Literal("ARM64")]).annotate({
     identifier: "CPUArchitecture",
   }),
 );
@@ -1926,27 +1850,37 @@ export const CPUArchitecture = /* @__PURE__ */ initializeSchema(() =>
 export type CPUArchitecture = typeof CPUArchitecture.Type;
 
 export const OSFamily = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("WINDOWS_SERVER_2019_FULL"),
-    Schema.Literal("WINDOWS_SERVER_2019_CORE"),
-    Schema.Literal("WINDOWS_SERVER_2016_FULL"),
-    Schema.Literal("WINDOWS_SERVER_2004_CORE"),
-    Schema.Literal("WINDOWS_SERVER_2022_CORE"),
-    Schema.Literal("WINDOWS_SERVER_2022_FULL"),
-    Schema.Literal("WINDOWS_SERVER_2025_CORE"),
-    Schema.Literal("WINDOWS_SERVER_2025_FULL"),
-    Schema.Literal("WINDOWS_SERVER_20H2_CORE"),
-    Schema.Literal("LINUX"),
+  Union([
+    Literal("WINDOWS_SERVER_2019_FULL"),
+    Literal("WINDOWS_SERVER_2019_CORE"),
+    Literal("WINDOWS_SERVER_2016_FULL"),
+    Literal("WINDOWS_SERVER_2004_CORE"),
+    Literal("WINDOWS_SERVER_2022_CORE"),
+    Literal("WINDOWS_SERVER_2022_FULL"),
+    Literal("WINDOWS_SERVER_2025_CORE"),
+    Literal("WINDOWS_SERVER_2025_FULL"),
+    Literal("WINDOWS_SERVER_20H2_CORE"),
+    Literal("LINUX"),
   ]).annotate({ identifier: "OSFamily" }),
 );
 
 export type OSFamily = typeof OSFamily.Type;
 
+export const IsolationMode = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("SHARED"),
+    Literal("ISOLATED_SANDBOX"),
+    Literal("CONFIDENTIAL_SANDBOX"),
+  ]).annotate({ identifier: "IsolationMode" }),
+);
+
+export type IsolationMode = typeof IsolationMode.Type;
+
 export const InferenceAcceleratorOverride = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      deviceName: Schema.optionalKey(Schema.String),
-      deviceType: Schema.optionalKey(Schema.String),
+    Struct({
+      deviceName: optionalKey(Schema_String),
+      deviceType: optionalKey(Schema_String),
     }).annotate({ identifier: "InferenceAcceleratorOverride" }),
 );
 
@@ -1954,7 +1888,7 @@ export type InferenceAcceleratorOverride =
   typeof InferenceAcceleratorOverride.Type;
 
 export const TransportProtocol = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("tcp"), Schema.Literal("udp")]).annotate({
+  Union([Literal("tcp"), Literal("udp")]).annotate({
     identifier: "TransportProtocol",
   }),
 );
@@ -1962,27 +1896,24 @@ export const TransportProtocol = /* @__PURE__ */ initializeSchema(() =>
 export type TransportProtocol = typeof TransportProtocol.Type;
 
 export const ManagedAgentName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("ExecuteCommandAgent").annotate({
-    identifier: "ManagedAgentName",
-  }),
+  Literal("ExecuteCommandAgent").annotate({ identifier: "ManagedAgentName" }),
 );
 
 export type ManagedAgentName = typeof ManagedAgentName.Type;
 
 export const ManagedScalingStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLED"),
-    Schema.Literal("DISABLED"),
-  ]).annotate({ identifier: "ManagedScalingStatus" }),
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "ManagedScalingStatus",
+  }),
 );
 
 export type ManagedScalingStatus = typeof ManagedScalingStatus.Type;
 
 export const ManagedInstancesNetworkConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      subnets: Schema.optionalKey(Schema.Array(Schema.String)),
-      securityGroups: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      subnets: optionalKey(Schema_Array(Schema_String)),
+      securityGroups: optionalKey(Schema_Array(Schema_String)),
     }).annotate({ identifier: "ManagedInstancesNetworkConfiguration" }),
   );
 
@@ -1991,11 +1922,28 @@ export type ManagedInstancesNetworkConfiguration =
 
 export const ManagedInstancesStorageConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      storageSizeGiB: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      storageSizeGiB: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(10).annotate({
+            expected: "a value greater than or equal to 10",
+          }),
+        ),
+      ),
+      volumeType: optionalKey(Schema_String),
+      iops: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
+      ),
+      throughputMiBps: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
@@ -2008,10 +1956,8 @@ export type ManagedInstancesStorageConfiguration =
 
 export const ManagedInstancesLocalStorageConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      useLocalStorage: Schema.optionalKey(
-        Schema.Boolean.annotate({ default: false }),
-      ),
+    Struct({
+      useLocalStorage: optionalKey(Schema_Boolean.annotate({ default: false })),
     }).annotate({ identifier: "ManagedInstancesLocalStorageConfiguration" }),
   );
 
@@ -2020,56 +1966,50 @@ export type ManagedInstancesLocalStorageConfiguration =
 
 export const ManagedInstancesMonitoringOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("BASIC"),
-      Schema.Literal("DETAILED"),
-    ]).annotate({ identifier: "ManagedInstancesMonitoringOptions" }),
+    Union([Literal("BASIC"), Literal("DETAILED")]).annotate({
+      identifier: "ManagedInstancesMonitoringOptions",
+    }),
   );
 
 export type ManagedInstancesMonitoringOptions =
   typeof ManagedInstancesMonitoringOptions.Type;
 
 export const CapacityOptionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ON_DEMAND"),
-    Schema.Literal("SPOT"),
-    Schema.Literal("RESERVED"),
-  ]).annotate({ identifier: "CapacityOptionType" }),
+  Union([Literal("ON_DEMAND"), Literal("SPOT"), Literal("RESERVED")]).annotate({
+    identifier: "CapacityOptionType",
+  }),
 );
 
 export type CapacityOptionType = typeof CapacityOptionType.Type;
 
 export const AutoRepairActionsStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLED"),
-    Schema.Literal("DISABLED"),
-  ]).annotate({ identifier: "AutoRepairActionsStatus" }),
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "AutoRepairActionsStatus",
+  }),
 );
 
 export type AutoRepairActionsStatus = typeof AutoRepairActionsStatus.Type;
 
 export const ExecuteCommandLogging = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("NONE"),
-    Schema.Literal("DEFAULT"),
-    Schema.Literal("OVERRIDE"),
-  ]).annotate({ identifier: "ExecuteCommandLogging" }),
+  Union([Literal("NONE"), Literal("DEFAULT"), Literal("OVERRIDE")]).annotate({
+    identifier: "ExecuteCommandLogging",
+  }),
 );
 
 export type ExecuteCommandLogging = typeof ExecuteCommandLogging.Type;
 
 export const ExecuteCommandLogConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      cloudWatchLogGroupName: Schema.optionalKey(Schema.String),
-      cloudWatchEncryptionEnabled: Schema.optionalKey(
-        Schema.Boolean.annotate({ default: false }),
+    Struct({
+      cloudWatchLogGroupName: optionalKey(Schema_String),
+      cloudWatchEncryptionEnabled: optionalKey(
+        Schema_Boolean.annotate({ default: false }),
       ),
-      s3BucketName: Schema.optionalKey(Schema.String),
-      s3EncryptionEnabled: Schema.optionalKey(
-        Schema.Boolean.annotate({ default: false }),
+      s3BucketName: optionalKey(Schema_String),
+      s3EncryptionEnabled: optionalKey(
+        Schema_Boolean.annotate({ default: false }),
       ),
-      s3KeyPrefix: Schema.optionalKey(Schema.String),
+      s3KeyPrefix: optionalKey(Schema_String),
     }).annotate({ identifier: "ExecuteCommandLogConfiguration" }),
 );
 
@@ -2078,10 +2018,10 @@ export type ExecuteCommandLogConfiguration =
 
 export const ExpressGatewayServiceStatusCode = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("ACTIVE"),
-      Schema.Literal("DRAINING"),
-      Schema.Literal("INACTIVE"),
+    Union([
+      Literal("ACTIVE"),
+      Literal("DRAINING"),
+      Literal("INACTIVE"),
     ]).annotate({ identifier: "ExpressGatewayServiceStatusCode" }),
 );
 
@@ -2089,16 +2029,15 @@ export type ExpressGatewayServiceStatusCode =
   typeof ExpressGatewayServiceStatusCode.Type;
 
 export const GatewayElbScheme = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("internet-facing"),
-    Schema.Literal("internal"),
-  ]).annotate({ identifier: "GatewayElbScheme" }),
+  Union([Literal("internet-facing"), Literal("internal")]).annotate({
+    identifier: "GatewayElbScheme",
+  }),
 );
 
 export type GatewayElbScheme = typeof GatewayElbScheme.Type;
 
 export const GatewayAlbProtocol = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("HTTP"), Schema.Literal("HTTPS")]).annotate({
+  Union([Literal("HTTP"), Literal("HTTPS")]).annotate({
     identifier: "GatewayAlbProtocol",
   }),
 );
@@ -2107,10 +2046,10 @@ export type GatewayAlbProtocol = typeof GatewayAlbProtocol.Type;
 
 export const GatewayAlbDesyncMitigationMode = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("monitor"),
-      Schema.Literal("defensive"),
-      Schema.Literal("strictest"),
+    Union([
+      Literal("monitor"),
+      Literal("defensive"),
+      Literal("strictest"),
     ]).annotate({ identifier: "GatewayAlbDesyncMitigationMode" }),
 );
 
@@ -2119,10 +2058,9 @@ export type GatewayAlbDesyncMitigationMode =
 
 export const DeploymentLifecycleHookTargetType =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("AWS_LAMBDA"),
-      Schema.Literal("PAUSE"),
-    ]).annotate({ identifier: "DeploymentLifecycleHookTargetType" }),
+    Union([Literal("AWS_LAMBDA"), Literal("PAUSE")]).annotate({
+      identifier: "DeploymentLifecycleHookTargetType",
+    }),
   );
 
 export type DeploymentLifecycleHookTargetType =
@@ -2130,15 +2068,15 @@ export type DeploymentLifecycleHookTargetType =
 
 export const DeploymentLifecycleHookStage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("RECONCILE_SERVICE"),
-      Schema.Literal("PRE_SCALE_UP"),
-      Schema.Literal("POST_SCALE_UP"),
-      Schema.Literal("TEST_TRAFFIC_SHIFT"),
-      Schema.Literal("POST_TEST_TRAFFIC_SHIFT"),
-      Schema.Literal("PRE_PRODUCTION_TRAFFIC_SHIFT"),
-      Schema.Literal("PRODUCTION_TRAFFIC_SHIFT"),
-      Schema.Literal("POST_PRODUCTION_TRAFFIC_SHIFT"),
+    Union([
+      Literal("RECONCILE_SERVICE"),
+      Literal("PRE_SCALE_UP"),
+      Literal("POST_SCALE_UP"),
+      Literal("TEST_TRAFFIC_SHIFT"),
+      Literal("POST_TEST_TRAFFIC_SHIFT"),
+      Literal("PRE_PRODUCTION_TRAFFIC_SHIFT"),
+      Literal("PRODUCTION_TRAFFIC_SHIFT"),
+      Literal("POST_PRODUCTION_TRAFFIC_SHIFT"),
     ]).annotate({ identifier: "DeploymentLifecycleHookStage" }),
 );
 
@@ -2146,43 +2084,41 @@ export type DeploymentLifecycleHookStage =
   typeof DeploymentLifecycleHookStage.Type;
 
 export const ServiceRevisionCleanup = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("BLOCKING"),
-    Schema.Literal("DEFERRED"),
-  ]).annotate({ identifier: "ServiceRevisionCleanup" }),
+  Union([Literal("BLOCKING"), Literal("DEFERRED")]).annotate({
+    identifier: "ServiceRevisionCleanup",
+  }),
 );
 
 export type ServiceRevisionCleanup = typeof ServiceRevisionCleanup.Type;
 
 export const AssignPublicIp = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLED"),
-    Schema.Literal("DISABLED"),
-  ]).annotate({ identifier: "AssignPublicIp" }),
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "AssignPublicIp",
+  }),
 );
 
 export type AssignPublicIp = typeof AssignPublicIp.Type;
 
 export const TimeoutConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    idleTimeoutSeconds: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    idleTimeoutSeconds: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    perRequestTimeoutSeconds: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    perRequestTimeoutSeconds: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
@@ -2193,23 +2129,23 @@ export const TimeoutConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type TimeoutConfiguration = typeof TimeoutConfiguration.Type;
 
 export const LogDriver = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("json-file"),
-    Schema.Literal("syslog"),
-    Schema.Literal("journald"),
-    Schema.Literal("gelf"),
-    Schema.Literal("fluentd"),
-    Schema.Literal("awslogs"),
-    Schema.Literal("splunk"),
-    Schema.Literal("awsfirelens"),
+  Union([
+    Literal("json-file"),
+    Literal("syslog"),
+    Literal("journald"),
+    Literal("gelf"),
+    Literal("fluentd"),
+    Literal("awslogs"),
+    Literal("splunk"),
+    Literal("awsfirelens"),
   ]).annotate({ identifier: "LogDriver" }),
 );
 
 export type LogDriver = typeof LogDriver.Type;
 
 export const LogConfigurationOptionsMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "LogConfigurationOptionsMap",
       expected: "an object with property names matching the schema",
     }),
@@ -2220,7 +2156,7 @@ export type LogConfigurationOptionsMap = typeof LogConfigurationOptionsMap.Type;
 
 export const ServiceConnectAccessLoggingFormat =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([Schema.Literal("TEXT"), Schema.Literal("JSON")]).annotate({
+    Union([Literal("TEXT"), Literal("JSON")]).annotate({
       identifier: "ServiceConnectAccessLoggingFormat",
     }),
   );
@@ -2230,10 +2166,9 @@ export type ServiceConnectAccessLoggingFormat =
 
 export const ServiceConnectIncludeQueryParameters =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("DISABLED"),
-      Schema.Literal("ENABLED"),
-    ]).annotate({ identifier: "ServiceConnectIncludeQueryParameters" }),
+    Union([Literal("DISABLED"), Literal("ENABLED")]).annotate({
+      identifier: "ServiceConnectIncludeQueryParameters",
+    }),
   );
 
 export type ServiceConnectIncludeQueryParameters =
@@ -2241,7 +2176,7 @@ export type ServiceConnectIncludeQueryParameters =
 
 export const ServiceConnectContainerLogLevel = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([Schema.Literal("debug"), Schema.Literal("info")]).annotate({
+    Union([Literal("debug"), Literal("info")]).annotate({
       identifier: "ServiceConnectContainerLogLevel",
     }),
 );
@@ -2250,11 +2185,11 @@ export type ServiceConnectContainerLogLevel =
   typeof ServiceConnectContainerLogLevel.Type;
 
 export const TaskFilesystemType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ext3"),
-    Schema.Literal("ext4"),
-    Schema.Literal("xfs"),
-    Schema.Literal("ntfs"),
+  Union([
+    Literal("ext3"),
+    Literal("ext4"),
+    Literal("xfs"),
+    Literal("ntfs"),
   ]).annotate({ identifier: "TaskFilesystemType" }),
 );
 
@@ -2262,7 +2197,7 @@ export type TaskFilesystemType = typeof TaskFilesystemType.Type;
 
 export const GatewayConnectorHealthCheckProtocol =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([Schema.Literal("HTTP"), Schema.Literal("HTTPS")]).annotate({
+    Union([Literal("HTTP"), Literal("HTTPS")]).annotate({
       identifier: "GatewayConnectorHealthCheckProtocol",
     }),
   );
@@ -2272,9 +2207,9 @@ export type GatewayConnectorHealthCheckProtocol =
 
 export const GatewayConnectorHealthCheckMatcher =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      httpCode: Schema.optionalKey(Schema.String),
-      grpcCode: Schema.optionalKey(Schema.String),
+    Struct({
+      httpCode: optionalKey(Schema_String),
+      grpcCode: optionalKey(Schema_String),
     }).annotate({ identifier: "GatewayConnectorHealthCheckMatcher" }),
   );
 
@@ -2282,24 +2217,19 @@ export type GatewayConnectorHealthCheckMatcher =
   typeof GatewayConnectorHealthCheckMatcher.Type;
 
 export const MetricName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "MetricName",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "MetricName" }),
   ),
 );
 
 export type MetricName = typeof MetricName.Type;
 
 export const DeploymentRolloutState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("COMPLETED"),
-    Schema.Literal("FAILED"),
-    Schema.Literal("IN_PROGRESS"),
+  Union([
+    Literal("COMPLETED"),
+    Literal("FAILED"),
+    Literal("IN_PROGRESS"),
   ]).annotate({ identifier: "DeploymentRolloutState" }),
 );
 
@@ -2307,9 +2237,9 @@ export type DeploymentRolloutState = typeof DeploymentRolloutState.Type;
 
 export const ServiceConnectServiceResource = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      discoveryName: Schema.optionalKey(Schema.String),
-      discoveryArn: Schema.optionalKey(Schema.String),
+    Struct({
+      discoveryName: optionalKey(Schema_String),
+      discoveryArn: optionalKey(Schema_String),
     }).annotate({ identifier: "ServiceConnectServiceResource" }),
 );
 
@@ -2317,38 +2247,34 @@ export type ServiceConnectServiceResource =
   typeof ServiceConnectServiceResource.Type;
 
 export const InstanceHealthCheckState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("OK"),
-    Schema.Literal("IMPAIRED"),
-    Schema.Literal("INSUFFICIENT_DATA"),
-    Schema.Literal("INITIALIZING"),
+  Union([
+    Literal("OK"),
+    Literal("IMPAIRED"),
+    Literal("INSUFFICIENT_DATA"),
+    Literal("INITIALIZING"),
   ]).annotate({ identifier: "InstanceHealthCheckState" }),
 );
 
 export type InstanceHealthCheckState = typeof InstanceHealthCheckState.Type;
 
 export const GpuSharingMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("IDLE"),
-    Schema.Literal("NVIDIA_MPS"),
-    Schema.Literal("DEDICATED"),
+  Union([
+    Literal("IDLE"),
+    Literal("NVIDIA_MPS"),
+    Literal("DEDICATED"),
   ]).annotate({ identifier: "GpuSharingMode" }),
 );
 
 export type GpuSharingMode = typeof GpuSharingMode.Type;
 
 export const DaemonCapacityProvider = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(Schema.String),
-    runningCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    arn: optionalKey(Schema_String),
+    runningCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    withoutDaemonCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    withoutDaemonCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
   }).annotate({ identifier: "DaemonCapacityProvider" }),
 );
@@ -2357,22 +2283,16 @@ export type DaemonCapacityProvider = typeof DaemonCapacityProvider.Type;
 
 export const DaemonDeploymentCapacityProvider =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      arn: Schema.optionalKey(Schema.String),
-      runningInstanceCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      arn: optionalKey(Schema_String),
+      runningInstanceCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      withoutDaemonInstanceCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      withoutDaemonInstanceCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      drainingInstanceCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      drainingInstanceCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }).annotate({ identifier: "DaemonDeploymentCapacityProvider" }),
   );
@@ -2382,11 +2302,11 @@ export type DaemonDeploymentCapacityProvider =
 
 export const DaemonDeploymentRollbackMonitorsStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("TRIGGERED"),
-      Schema.Literal("MONITORING"),
-      Schema.Literal("MONITORING_COMPLETE"),
-      Schema.Literal("DISABLED"),
+    Union([
+      Literal("TRIGGERED"),
+      Literal("MONITORING"),
+      Literal("MONITORING_COMPLETE"),
+      Literal("DISABLED"),
     ]).annotate({ identifier: "DaemonDeploymentRollbackMonitorsStatus" }),
   );
 
@@ -2394,21 +2314,21 @@ export type DaemonDeploymentRollbackMonitorsStatus =
   typeof DaemonDeploymentRollbackMonitorsStatus.Type;
 
 export const GatewayOperationError = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    operation: Schema.optionalKey(Schema.String),
-    code: Schema.optionalKey(Schema.String),
-    message: Schema.optionalKey(Schema.String),
+  Struct({
+    operation: optionalKey(Schema_String),
+    code: optionalKey(Schema_String),
+    message: optionalKey(Schema_String),
   }).annotate({ identifier: "GatewayOperationError" }),
 );
 
 export type GatewayOperationError = typeof GatewayOperationError.Type;
 
 export const ElbGatewayResources = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    loadBalancerArn: Schema.optionalKey(Schema.String),
-    listenerArn: Schema.optionalKey(Schema.String),
-    securityGroup: Schema.optionalKey(Schema.String),
-    gatewayRouteArns: Schema.optionalKey(Schema.Array(Schema.String)),
+  Struct({
+    loadBalancerArn: optionalKey(Schema_String),
+    listenerArn: optionalKey(Schema_String),
+    securityGroup: optionalKey(Schema_String),
+    gatewayRouteArns: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "ElbGatewayResources" }),
 );
 
@@ -2416,12 +2336,12 @@ export type ElbGatewayResources = typeof ElbGatewayResources.Type;
 
 export const DeploymentLifecycleHookStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("AWAITING_ACTION"),
-      Schema.Literal("IN_PROGRESS"),
-      Schema.Literal("SUCCEEDED"),
-      Schema.Literal("FAILED"),
-      Schema.Literal("TIMED_OUT"),
+    Union([
+      Literal("AWAITING_ACTION"),
+      Literal("IN_PROGRESS"),
+      Literal("SUCCEEDED"),
+      Literal("FAILED"),
+      Literal("TIMED_OUT"),
     ]).annotate({ identifier: "DeploymentLifecycleHookStatus" }),
 );
 
@@ -2430,11 +2350,11 @@ export type DeploymentLifecycleHookStatus =
 
 export const ServiceDeploymentRollbackMonitorsStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("TRIGGERED"),
-      Schema.Literal("MONITORING"),
-      Schema.Literal("MONITORING_COMPLETE"),
-      Schema.Literal("DISABLED"),
+    Union([
+      Literal("TRIGGERED"),
+      Literal("MONITORING"),
+      Literal("MONITORING_COMPLETE"),
+      Literal("DISABLED"),
     ]).annotate({ identifier: "ServiceDeploymentRollbackMonitorsStatus" }),
   );
 
@@ -2443,9 +2363,9 @@ export type ServiceDeploymentRollbackMonitorsStatus =
 
 export const ServiceRevisionLoadBalancer = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      targetGroupArn: Schema.optionalKey(Schema.String),
-      productionListenerRule: Schema.optionalKey(Schema.String),
+    Struct({
+      targetGroupArn: optionalKey(Schema_String),
+      productionListenerRule: optionalKey(Schema_String),
     }).annotate({ identifier: "ServiceRevisionLoadBalancer" }),
 );
 
@@ -2454,9 +2374,9 @@ export type ServiceRevisionLoadBalancer =
 
 export const ServiceRevisionVpcLatticeConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      targetGroupArn: Schema.optionalKey(Schema.String),
-      productionListenerRule: Schema.optionalKey(Schema.String),
+    Struct({
+      targetGroupArn: optionalKey(Schema_String),
+      productionListenerRule: optionalKey(Schema_String),
     }).annotate({ identifier: "ServiceRevisionVpcLatticeConfiguration" }),
   );
 
@@ -2464,42 +2384,47 @@ export type ServiceRevisionVpcLatticeConfiguration =
   typeof ServiceRevisionVpcLatticeConfiguration.Type;
 
 export const RuntimePlatformOverride = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cpuArchitecture: Schema.optionalKey(Schema.String),
+  Struct({
+    cpuArchitecture: optionalKey(Schema_String),
   }).annotate({ identifier: "RuntimePlatformOverride" }),
 );
 
 export type RuntimePlatformOverride = typeof RuntimePlatformOverride.Type;
 
 export const NetworkInterface = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    attachmentId: Schema.optionalKey(Schema.String),
-    privateIpv4Address: Schema.optionalKey(Schema.String),
-    ipv6Address: Schema.optionalKey(Schema.String),
+  Struct({
+    attachmentId: optionalKey(Schema_String),
+    privateIpv4Address: optionalKey(Schema_String),
+    ipv6Address: optionalKey(Schema_String),
   }).annotate({ identifier: "NetworkInterface" }),
 );
 
 export type NetworkInterface = typeof NetworkInterface.Type;
 
+export const AttestationPolicyStatus = /* @__PURE__ */ initializeSchema(() =>
+  Literal("CONFIGURED").annotate({ identifier: "AttestationPolicyStatus" }),
+);
+
+export type AttestationPolicyStatus = typeof AttestationPolicyStatus.Type;
+
 export const EnvironmentFileType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("s3").annotate({ identifier: "EnvironmentFileType" }),
+  Literal("s3").annotate({ identifier: "EnvironmentFileType" }),
 );
 
 export type EnvironmentFileType = typeof EnvironmentFileType.Type;
 
 export const FirelensConfigurationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("fluentd"),
-    Schema.Literal("fluentbit"),
-  ]).annotate({ identifier: "FirelensConfigurationType" }),
+  Union([Literal("fluentd"), Literal("fluentbit")]).annotate({
+    identifier: "FirelensConfigurationType",
+  }),
 );
 
 export type FirelensConfigurationType = typeof FirelensConfigurationType.Type;
 
 export const FirelensConfigurationOptionsMap = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Record(Schema.String, Schema.String).check(
-      Schema.isPropertyNames(Schema.String).annotate({
+    Schema_Record(Schema_String, Schema_String).check(
+      isPropertyNames(Schema_String).annotate({
         identifier: "FirelensConfigurationOptionsMap",
         expected: "an object with property names matching the schema",
       }),
@@ -2510,90 +2435,86 @@ export type FirelensConfigurationOptionsMap =
   typeof FirelensConfigurationOptionsMap.Type;
 
 export const UlimitName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("core"),
-    Schema.Literal("cpu"),
-    Schema.Literal("data"),
-    Schema.Literal("fsize"),
-    Schema.Literal("locks"),
-    Schema.Literal("memlock"),
-    Schema.Literal("msgqueue"),
-    Schema.Literal("nice"),
-    Schema.Literal("nofile"),
-    Schema.Literal("nproc"),
-    Schema.Literal("rss"),
-    Schema.Literal("rtprio"),
-    Schema.Literal("rttime"),
-    Schema.Literal("sigpending"),
-    Schema.Literal("stack"),
+  Union([
+    Literal("core"),
+    Literal("cpu"),
+    Literal("data"),
+    Literal("fsize"),
+    Literal("locks"),
+    Literal("memlock"),
+    Literal("msgqueue"),
+    Literal("nice"),
+    Literal("nofile"),
+    Literal("nproc"),
+    Literal("rss"),
+    Literal("rtprio"),
+    Literal("rttime"),
+    Literal("sigpending"),
+    Literal("stack"),
   ]).annotate({ identifier: "UlimitName" }),
 );
 
 export type UlimitName = typeof UlimitName.Type;
 
 export const KernelCapabilities = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    add: Schema.optionalKey(Schema.Array(Schema.String)),
-    drop: Schema.optionalKey(Schema.Array(Schema.String)),
+  Struct({
+    add: optionalKey(Schema_Array(Schema_String)),
+    drop: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "KernelCapabilities" }),
 );
 
 export type KernelCapabilities = typeof KernelCapabilities.Type;
 
 export const Tmpfs = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    containerPath: Schema.String,
-    size: Schema.Number.annotate({ format: "int32", default: 0 }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+  Struct({
+    containerPath: Schema_String,
+    size: Schema_Number.annotate({ format: "int32", default: 0 }).check(
+      isInt(),
     ),
-    mountOptions: Schema.optionalKey(Schema.Array(Schema.String)),
+    mountOptions: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "Tmpfs" }),
 );
 
 export type Tmpfs = typeof Tmpfs.Type;
 
 export const ContainerCondition = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("START"),
-    Schema.Literal("COMPLETE"),
-    Schema.Literal("SUCCESS"),
-    Schema.Literal("HEALTHY"),
+  Union([
+    Literal("START"),
+    Literal("COMPLETE"),
+    Literal("SUCCESS"),
+    Literal("HEALTHY"),
   ]).annotate({ identifier: "ContainerCondition" }),
 );
 
 export type ContainerCondition = typeof ContainerCondition.Type;
 
 export const ApplicationProtocol = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("http"),
-    Schema.Literal("http2"),
-    Schema.Literal("grpc"),
-  ]).annotate({ identifier: "ApplicationProtocol" }),
+  Union([Literal("http"), Literal("http2"), Literal("grpc")]).annotate({
+    identifier: "ApplicationProtocol",
+  }),
 );
 
 export type ApplicationProtocol = typeof ApplicationProtocol.Type;
 
 export const ResourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("GPU"),
-    Schema.Literal("InferenceAccelerator"),
-    Schema.Literal("NeuronDevice"),
+  Union([
+    Literal("GPU"),
+    Literal("InferenceAccelerator"),
+    Literal("NeuronDevice"),
   ]).annotate({ identifier: "ResourceType" }),
 );
 
 export type ResourceType = typeof ResourceType.Type;
 
 export const Scope = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("task"), Schema.Literal("shared")]).annotate({
-    identifier: "Scope",
-  }),
+  Union([Literal("task"), Literal("shared")]).annotate({ identifier: "Scope" }),
 );
 
 export type Scope = typeof Scope.Type;
 
 export const StringMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "StringMap",
       expected: "an object with property names matching the schema",
     }),
@@ -2603,19 +2524,18 @@ export const StringMap = /* @__PURE__ */ initializeSchema(() =>
 export type StringMap = typeof StringMap.Type;
 
 export const EFSTransitEncryption = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLED"),
-    Schema.Literal("DISABLED"),
-  ]).annotate({ identifier: "EFSTransitEncryption" }),
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "EFSTransitEncryption",
+  }),
 );
 
 export type EFSTransitEncryption = typeof EFSTransitEncryption.Type;
 
 export const FSxWindowsFileServerAuthorizationConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      credentialsParameter: Schema.String,
-      domain: Schema.String,
+    Struct({
+      credentialsParameter: Schema_String,
+      domain: Schema_String,
     }).annotate({ identifier: "FSxWindowsFileServerAuthorizationConfig" }),
   );
 
@@ -2624,8 +2544,8 @@ export type FSxWindowsFileServerAuthorizationConfig =
 
 export const TaskManagedEBSVolumeTerminationPolicy =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      deleteOnTermination: Schema.Boolean,
+    Struct({
+      deleteOnTermination: Schema_Boolean,
     }).annotate({ identifier: "TaskManagedEBSVolumeTerminationPolicy" }),
   );
 
@@ -2634,8 +2554,8 @@ export type TaskManagedEBSVolumeTerminationPolicy =
 
 export const UpdateGatewayNetworkConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      inboundSecurityGroup: Schema.optionalKey(Schema.String),
+    Struct({
+      inboundSecurityGroup: optionalKey(Schema_String),
     }).annotate({ identifier: "UpdateGatewayNetworkConfiguration" }),
   );
 
@@ -2643,14 +2563,10 @@ export type UpdateGatewayNetworkConfiguration =
   typeof UpdateGatewayNetworkConfiguration.Type;
 
 export const VCpuCountRangeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    min: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-    max: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    min: Schema_Number.annotate({ format: "int32" }).check(isInt()),
+    max: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "VCpuCountRangeRequest" }),
 );
@@ -2658,14 +2574,10 @@ export const VCpuCountRangeRequest = /* @__PURE__ */ initializeSchema(() =>
 export type VCpuCountRangeRequest = typeof VCpuCountRangeRequest.Type;
 
 export const MemoryMiBRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    min: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-    max: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    min: Schema_Number.annotate({ format: "int32" }).check(isInt()),
+    max: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "MemoryMiBRequest" }),
 );
@@ -2673,26 +2585,22 @@ export const MemoryMiBRequest = /* @__PURE__ */ initializeSchema(() =>
 export type MemoryMiBRequest = typeof MemoryMiBRequest.Type;
 
 export const CpuManufacturer = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("intel"),
-    Schema.Literal("amd"),
-    Schema.Literal("amazon-web-services"),
+  Union([
+    Literal("intel"),
+    Literal("amd"),
+    Literal("amazon-web-services"),
   ]).annotate({ identifier: "CpuManufacturer" }),
 );
 
 export type CpuManufacturer = typeof CpuManufacturer.Type;
 
 export const MemoryGiBPerVCpuRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    min: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    min: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    max: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    max: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "MemoryGiBPerVCpuRequest" }),
 );
@@ -2700,13 +2608,9 @@ export const MemoryGiBPerVCpuRequest = /* @__PURE__ */ initializeSchema(() =>
 export type MemoryGiBPerVCpuRequest = typeof MemoryGiBPerVCpuRequest.Type;
 
 export const ExcludedInstanceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(30).annotate({
-      expected: "a string with at most 30 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(30),
     schemaPattern_2.annotate({ identifier: "ExcludedInstanceType" }),
   ),
 );
@@ -2714,29 +2618,28 @@ export const ExcludedInstanceType = /* @__PURE__ */ initializeSchema(() =>
 export type ExcludedInstanceType = typeof ExcludedInstanceType.Type;
 
 export const InstanceGeneration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("current"),
-    Schema.Literal("previous"),
-  ]).annotate({ identifier: "InstanceGeneration" }),
+  Union([Literal("current"), Literal("previous")]).annotate({
+    identifier: "InstanceGeneration",
+  }),
 );
 
 export type InstanceGeneration = typeof InstanceGeneration.Type;
 
 export const BareMetal = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("included"),
-    Schema.Literal("required"),
-    Schema.Literal("excluded"),
+  Union([
+    Literal("included"),
+    Literal("required"),
+    Literal("excluded"),
   ]).annotate({ identifier: "BareMetal" }),
 );
 
 export type BareMetal = typeof BareMetal.Type;
 
 export const BurstablePerformance = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("included"),
-    Schema.Literal("required"),
-    Schema.Literal("excluded"),
+  Union([
+    Literal("included"),
+    Literal("required"),
+    Literal("excluded"),
   ]).annotate({ identifier: "BurstablePerformance" }),
 );
 
@@ -2744,16 +2647,12 @@ export type BurstablePerformance = typeof BurstablePerformance.Type;
 
 export const NetworkInterfaceCountRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      min: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      min: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      max: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      max: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }).annotate({ identifier: "NetworkInterfaceCountRequest" }),
 );
@@ -2762,17 +2661,17 @@ export type NetworkInterfaceCountRequest =
   typeof NetworkInterfaceCountRequest.Type;
 
 export const LocalStorage = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("included"),
-    Schema.Literal("required"),
-    Schema.Literal("excluded"),
+  Union([
+    Literal("included"),
+    Literal("required"),
+    Literal("excluded"),
   ]).annotate({ identifier: "LocalStorage" }),
 );
 
 export type LocalStorage = typeof LocalStorage.Type;
 
 export const LocalStorageType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("hdd"), Schema.Literal("ssd")]).annotate({
+  Union([Literal("hdd"), Literal("ssd")]).annotate({
     identifier: "LocalStorageType",
   }),
 );
@@ -2780,16 +2679,12 @@ export const LocalStorageType = /* @__PURE__ */ initializeSchema(() =>
 export type LocalStorageType = typeof LocalStorageType.Type;
 
 export const TotalLocalStorageGBRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    min: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    min: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    max: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    max: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "TotalLocalStorageGBRequest" }),
 );
@@ -2798,16 +2693,12 @@ export type TotalLocalStorageGBRequest = typeof TotalLocalStorageGBRequest.Type;
 
 export const BaselineEbsBandwidthMbpsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      min: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      min: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      max: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      max: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }).annotate({ identifier: "BaselineEbsBandwidthMbpsRequest" }),
 );
@@ -2816,26 +2707,20 @@ export type BaselineEbsBandwidthMbpsRequest =
   typeof BaselineEbsBandwidthMbpsRequest.Type;
 
 export const AcceleratorType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("gpu"),
-    Schema.Literal("fpga"),
-    Schema.Literal("inference"),
-  ]).annotate({ identifier: "AcceleratorType" }),
+  Union([Literal("gpu"), Literal("fpga"), Literal("inference")]).annotate({
+    identifier: "AcceleratorType",
+  }),
 );
 
 export type AcceleratorType = typeof AcceleratorType.Type;
 
 export const AcceleratorCountRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    min: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    min: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    max: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    max: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "AcceleratorCountRequest" }),
 );
@@ -2843,31 +2728,33 @@ export const AcceleratorCountRequest = /* @__PURE__ */ initializeSchema(() =>
 export type AcceleratorCountRequest = typeof AcceleratorCountRequest.Type;
 
 export const AcceleratorManufacturer = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("amazon-web-services"),
-    Schema.Literal("amd"),
-    Schema.Literal("nvidia"),
-    Schema.Literal("xilinx"),
-    Schema.Literal("habana"),
+  Union([
+    Literal("amazon-web-services"),
+    Literal("amd"),
+    Literal("nvidia"),
+    Literal("xilinx"),
+    Literal("habana"),
   ]).annotate({ identifier: "AcceleratorManufacturer" }),
 );
 
 export type AcceleratorManufacturer = typeof AcceleratorManufacturer.Type;
 
 export const AcceleratorName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("a100"),
-    Schema.Literal("inferentia"),
-    Schema.Literal("k520"),
-    Schema.Literal("k80"),
-    Schema.Literal("m60"),
-    Schema.Literal("radeon-pro-v520"),
-    Schema.Literal("t4"),
-    Schema.Literal("vu9p"),
-    Schema.Literal("v100"),
-    Schema.Literal("a10g"),
-    Schema.Literal("h100"),
-    Schema.Literal("t4g"),
+  Union([
+    Literal("a100"),
+    Literal("inferentia"),
+    Literal("k520"),
+    Literal("k80"),
+    Literal("m60"),
+    Literal("radeon-pro-v520"),
+    Literal("t4"),
+    Literal("vu9p"),
+    Literal("v100"),
+    Literal("a10g"),
+    Literal("h100"),
+    Literal("t4g"),
+    Literal("l40s"),
+    Literal("l4"),
   ]).annotate({ identifier: "AcceleratorName" }),
 );
 
@@ -2875,16 +2762,12 @@ export type AcceleratorName = typeof AcceleratorName.Type;
 
 export const AcceleratorTotalMemoryMiBRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      min: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      min: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      max: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      max: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }).annotate({ identifier: "AcceleratorTotalMemoryMiBRequest" }),
   );
@@ -2894,16 +2777,12 @@ export type AcceleratorTotalMemoryMiBRequest =
 
 export const NetworkBandwidthGbpsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      min: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      min: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      max: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      max: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "NetworkBandwidthGbpsRequest" }),
 );
@@ -2912,13 +2791,9 @@ export type NetworkBandwidthGbpsRequest =
   typeof NetworkBandwidthGbpsRequest.Type;
 
 export const AllowedInstanceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(30).annotate({
-      expected: "a string with at most 30 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(30),
     schemaPattern_2.annotate({ identifier: "AllowedInstanceType" }),
   ),
 );
@@ -2927,10 +2802,10 @@ export type AllowedInstanceType = typeof AllowedInstanceType.Type;
 
 export const CapacityReservationPreference = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("RESERVATIONS_ONLY"),
-      Schema.Literal("RESERVATIONS_FIRST"),
-      Schema.Literal("RESERVATIONS_EXCLUDED"),
+    Union([
+      Literal("RESERVATIONS_ONLY"),
+      Literal("RESERVATIONS_FIRST"),
+      Literal("RESERVATIONS_EXCLUDED"),
     ]).annotate({ identifier: "CapacityReservationPreference" }),
 );
 
@@ -2938,29 +2813,29 @@ export type CapacityReservationPreference =
   typeof CapacityReservationPreference.Type;
 
 export const GatewayElbIpAddressType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ipv4"),
-    Schema.Literal("dualstack"),
-    Schema.Literal("dualstack-without-public-ipv4"),
+  Union([
+    Literal("ipv4"),
+    Literal("dualstack"),
+    Literal("dualstack-without-public-ipv4"),
   ]).annotate({ identifier: "GatewayElbIpAddressType" }),
 );
 
 export type GatewayElbIpAddressType = typeof GatewayElbIpAddressType.Type;
 
 export const GatewayTestTrafficHeader = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String,
-    values: Schema.Array(Schema.String),
+  Struct({
+    name: Schema_String,
+    values: Schema_Array(Schema_String),
   }).annotate({ identifier: "GatewayTestTrafficHeader" }),
 );
 
 export type GatewayTestTrafficHeader = typeof GatewayTestTrafficHeader.Type;
 
 export const ThresholdType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("COUNT"),
-    Schema.Literal("BOUNDED_PERCENT"),
-    Schema.Literal("UNBOUNDED_PERCENT"),
+  Union([
+    Literal("COUNT"),
+    Literal("BOUNDED_PERCENT"),
+    Literal("UNBOUNDED_PERCENT"),
   ]).annotate({ identifier: "ThresholdType" }),
 );
 
@@ -2968,8 +2843,8 @@ export type ThresholdType = typeof ThresholdType.Type;
 
 export const ServiceConnectTlsCertificateAuthority =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      awsPcaAuthorityArn: Schema.optionalKey(Schema.String),
+    Struct({
+      awsPcaAuthorityArn: optionalKey(Schema_String),
     }).annotate({ identifier: "ServiceConnectTlsCertificateAuthority" }),
   );
 
@@ -2977,17 +2852,17 @@ export type ServiceConnectTlsCertificateAuthority =
   typeof ServiceConnectTlsCertificateAuthority.Type;
 
 export const EBSResourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("volume").annotate({ identifier: "EBSResourceType" }),
+  Literal("volume").annotate({ identifier: "EBSResourceType" }),
 );
 
 export type EBSResourceType = typeof EBSResourceType.Type;
 
 export const InstanceHealthCheckType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CONTAINER_RUNTIME"),
-    Schema.Literal("ACCELERATED_COMPUTE"),
-    Schema.Literal("DAEMON"),
-    Schema.Literal("AGENT_CONNECTIVITY"),
+  Union([
+    Literal("CONTAINER_RUNTIME"),
+    Literal("ACCELERATED_COMPUTE"),
+    Literal("DAEMON"),
+    Literal("AGENT_CONNECTIVITY"),
   ]).annotate({ identifier: "InstanceHealthCheckType" }),
 );
 
@@ -2995,9 +2870,9 @@ export type InstanceHealthCheckType = typeof InstanceHealthCheckType.Type;
 
 export const GatewayRouteLoadBalancerSecurityGroup =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      arn: Schema.optionalKey(Schema.String),
-      ruleArns: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      arn: optionalKey(Schema_String),
+      ruleArns: optionalKey(Schema_Array(Schema_String)),
     }).annotate({ identifier: "GatewayRouteLoadBalancerSecurityGroup" }),
   );
 
@@ -3005,32 +2880,32 @@ export type GatewayRouteLoadBalancerSecurityGroup =
   typeof GatewayRouteLoadBalancerSecurityGroup.Type;
 
 export const ManagedResourceStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PROVISIONING"),
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("DEPROVISIONING"),
-    Schema.Literal("DELETED"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("PROVISIONING"),
+    Literal("ACTIVE"),
+    Literal("DEPROVISIONING"),
+    Literal("DELETED"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "ManagedResourceStatus" }),
 );
 
 export type ManagedResourceStatus = typeof ManagedResourceStatus.Type;
 
 export const NvidiaMpsAllocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    memory: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    memory: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
-    maxComputePercent: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    maxComputePercent: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
@@ -3041,29 +2916,26 @@ export const NvidiaMpsAllocation = /* @__PURE__ */ initializeSchema(() =>
 export type NvidiaMpsAllocation = typeof NvidiaMpsAllocation.Type;
 
 export const DeviceCgroupPermission = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("read"),
-    Schema.Literal("write"),
-    Schema.Literal("mknod"),
-  ]).annotate({ identifier: "DeviceCgroupPermission" }),
+  Union([Literal("read"), Literal("write"), Literal("mknod")]).annotate({
+    identifier: "DeviceCgroupPermission",
+  }),
 );
 
 export type DeviceCgroupPermission = typeof DeviceCgroupPermission.Type;
 
 export const EFSAuthorizationConfigIAM = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLED"),
-    Schema.Literal("DISABLED"),
-  ]).annotate({ identifier: "EFSAuthorizationConfigIAM" }),
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "EFSAuthorizationConfigIAM",
+  }),
 );
 
 export type EFSAuthorizationConfigIAM = typeof EFSAuthorizationConfigIAM.Type;
 
 export const GatewayElbAccessLogS3Destination =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      bucket: Schema.String,
-      prefix: Schema.optionalKey(Schema.String),
+    Struct({
+      bucket: Schema_String,
+      prefix: optionalKey(Schema_String),
     }).annotate({ identifier: "GatewayElbAccessLogS3Destination" }),
   );
 
@@ -3072,17 +2944,15 @@ export type GatewayElbAccessLogS3Destination =
 
 export const GatewayConnectionAlbResources = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      acmCertificateArn: Schema.optionalKey(Schema.String),
-      loadBalancerArn: Schema.optionalKey(Schema.String),
-      loadBalancerSecurityGroupArns: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      listenerArn: Schema.optionalKey(Schema.String),
-      listenerRuleArn: Schema.optionalKey(Schema.String),
-      testListenerRuleArn: Schema.optionalKey(Schema.String),
-      targetGroupArn: Schema.optionalKey(Schema.String),
-      alternateTargetGroupArn: Schema.optionalKey(Schema.String),
+    Struct({
+      acmCertificateArn: optionalKey(Schema_String),
+      loadBalancerArn: optionalKey(Schema_String),
+      loadBalancerSecurityGroupArns: optionalKey(Schema_Array(Schema_String)),
+      listenerArn: optionalKey(Schema_String),
+      listenerRuleArn: optionalKey(Schema_String),
+      testListenerRuleArn: optionalKey(Schema_String),
+      targetGroupArn: optionalKey(Schema_String),
+      alternateTargetGroupArn: optionalKey(Schema_String),
     }).annotate({ identifier: "GatewayConnectionAlbResources" }),
 );
 
@@ -3091,8 +2961,8 @@ export type GatewayConnectionAlbResources =
 
 export const ServiceConnectTestTrafficHeaderMatchRules =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      exact: Schema.String,
+    Struct({
+      exact: Schema_String,
     }).annotate({ identifier: "ServiceConnectTestTrafficHeaderMatchRules" }),
   );
 
@@ -3101,10 +2971,10 @@ export type ServiceConnectTestTrafficHeaderMatchRules =
 
 export const AssociateGatewayWithClusterResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      gatewayArn: Schema.optionalKey(Schema.String),
-      clusterArn: Schema.optionalKey(Schema.String),
-      status: Schema.optionalKey(GatewayClusterAssociationStatus),
+    Struct({
+      gatewayArn: optionalKey(Schema_String),
+      clusterArn: optionalKey(Schema_String),
+      status: optionalKey(GatewayClusterAssociationStatus),
     }),
   );
 
@@ -3119,25 +2989,19 @@ export type DisassociateGatewayFromClusterResponse =
 
 export const ListGatewayClusterAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      gateway: Schema.optionalKey(Schema.String),
-      cluster: Schema.optionalKey(Schema.String),
-      status: Schema.optionalKey(
-        Schema.Array(GatewayClusterAssociationStatus).check(
-          Schema.isMaxLength(3).annotate({
-            expected: "a value with a length of at most 3",
-          }),
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
+    Struct({
+      gateway: optionalKey(Schema_String),
+      cluster: optionalKey(Schema_String),
+      status: optionalKey(
+        Schema_Array(GatewayClusterAssociationStatus).check(
+          isMaxLength(3),
+          isUnique().annotate({ expected: "an array with unique items" }),
         ),
       ),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3146,10 +3010,10 @@ export type ListGatewayClusterAssociationsRequest =
 
 export const GatewayClusterAssociationSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      gatewayArn: Schema.optionalKey(Schema.String),
-      clusterArn: Schema.optionalKey(Schema.String),
-      status: Schema.optionalKey(GatewayClusterAssociationStatus),
+    Struct({
+      gatewayArn: optionalKey(Schema_String),
+      clusterArn: optionalKey(Schema_String),
+      status: optionalKey(GatewayClusterAssociationStatus),
     }).annotate({ identifier: "GatewayClusterAssociationSummary" }),
   );
 
@@ -3158,10 +3022,10 @@ export type GatewayClusterAssociationSummary =
 
 export const ContinueServiceDeploymentRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      serviceDeploymentArn: Schema.String,
-      hookId: Schema.String,
-      action: Schema.optionalKey(DeploymentLifecycleHookAction),
+    Struct({
+      serviceDeploymentArn: Schema_String,
+      hookId: Schema_String,
+      action: optionalKey(DeploymentLifecycleHookAction),
     }),
   );
 
@@ -3170,19 +3034,19 @@ export type ContinueServiceDeploymentRequest =
 
 export const DeploymentLifecycleHookTimeoutConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      timeoutInMinutes: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      timeoutInMinutes: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(20160).annotate({
+          isLessThanOrEqualTo(20160).annotate({
             expected: "a value less than or equal to 20160",
           }),
         ),
       ),
-      action: Schema.optionalKey(DeploymentLifecycleHookAction),
+      action: optionalKey(DeploymentLifecycleHookAction),
     }).annotate({ identifier: "DeploymentLifecycleHookTimeoutConfiguration" }),
   );
 
@@ -3191,10 +3055,10 @@ export type DeploymentLifecycleHookTimeoutConfiguration =
 
 export const PutClusterCapacityProvidersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      cluster: Schema.String,
-      capacityProviders: Schema.Array(Schema.String),
-      defaultCapacityProviderStrategy: Schema.Array(
+    Struct({
+      cluster: Schema_String,
+      capacityProviders: Schema_Array(Schema_String),
+      defaultCapacityProviderStrategy: Schema_Array(
         CapacityProviderStrategyItem,
       ),
     }),
@@ -3204,35 +3068,29 @@ export type PutClusterCapacityProvidersRequest =
   typeof PutClusterCapacityProvidersRequest.Type;
 
 export const CreateDaemonResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    daemonArn: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(DaemonStatus),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    daemonArn: optionalKey(Schema_String),
+    status: optionalKey(DaemonStatus),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    deploymentArn: Schema.optionalKey(Schema.String),
+    deploymentArn: optionalKey(Schema_String),
   }),
 );
 
 export type CreateDaemonResponse = typeof CreateDaemonResponse.Type;
 
 export const DeleteDaemonResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    daemonArn: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(DaemonStatus),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    daemonArn: optionalKey(Schema_String),
+    status: optionalKey(DaemonStatus),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    updatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    updatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    deploymentArn: Schema.optionalKey(Schema.String),
+    deploymentArn: optionalKey(Schema_String),
   }),
 );
 
@@ -3243,18 +3101,14 @@ export const UpdateDaemonResponse = DeleteDaemonResponse;
 export type UpdateDaemonResponse = typeof UpdateDaemonResponse.Type;
 
 export const DaemonSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    daemonArn: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(DaemonStatus),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    daemonArn: optionalKey(Schema_String),
+    status: optionalKey(DaemonStatus),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    updatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    updatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "DaemonSummary" }),
 );
@@ -3262,10 +3116,10 @@ export const DaemonSummary = /* @__PURE__ */ initializeSchema(() =>
 export type DaemonSummary = typeof DaemonSummary.Type;
 
 export const CreateGatewayResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    gatewayArn: Schema.optionalKey(Schema.String),
-    name: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(GatewayStatus),
+  Struct({
+    gatewayArn: optionalKey(Schema_String),
+    name: optionalKey(Schema_String),
+    status: optionalKey(GatewayStatus),
   }),
 );
 
@@ -3276,22 +3130,18 @@ export const DeleteGatewayResponse = CreateGatewayResponse;
 export type DeleteGatewayResponse = typeof DeleteGatewayResponse.Type;
 
 export const ListGatewaysRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    names: Schema.optionalKey(Schema.Array(Schema.String)),
-    status: Schema.optionalKey(
-      Schema.Array(GatewayStatus).check(
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  Struct({
+    names: optionalKey(Schema_Array(Schema_String)),
+    status: optionalKey(
+      Schema_Array(GatewayStatus).check(
+        isMaxLength(5),
+        isUnique().annotate({ expected: "an array with unique items" }),
       ),
     ),
-    maxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    maxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    nextToken: Schema.optionalKey(Schema.String),
+    nextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -3302,14 +3152,12 @@ export const UpdateGatewayResponse = CreateGatewayResponse;
 export type UpdateGatewayResponse = typeof UpdateGatewayResponse.Type;
 
 export const GatewaySummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    gatewayArn: Schema.optionalKey(Schema.String),
-    name: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(GatewayStatus),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    gatewayArn: optionalKey(Schema_String),
+    name: optionalKey(Schema_String),
+    status: optionalKey(GatewayStatus),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "GatewaySummary" }),
 );
@@ -3318,9 +3166,9 @@ export type GatewaySummary = typeof GatewaySummary.Type;
 
 export const DeleteAccountSettingRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       name: SettingName,
-      principalArn: Schema.optionalKey(Schema.String),
+      principalArn: optionalKey(Schema_String),
     }),
 );
 
@@ -3328,18 +3176,14 @@ export type DeleteAccountSettingRequest =
   typeof DeleteAccountSettingRequest.Type;
 
 export const ListAccountSettingsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(SettingName),
-    value: Schema.optionalKey(Schema.String),
-    principalArn: Schema.optionalKey(Schema.String),
-    effectiveSettings: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
-    ),
-    nextToken: Schema.optionalKey(Schema.String),
-    maxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    name: optionalKey(SettingName),
+    value: optionalKey(Schema_String),
+    principalArn: optionalKey(Schema_String),
+    effectiveSettings: optionalKey(Schema_Boolean.annotate({ default: false })),
+    nextToken: optionalKey(Schema_String),
+    maxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
   }),
 );
@@ -3347,10 +3191,10 @@ export const ListAccountSettingsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListAccountSettingsRequest = typeof ListAccountSettingsRequest.Type;
 
 export const PutAccountSettingRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     name: SettingName,
-    value: Schema.String,
-    principalArn: Schema.optionalKey(Schema.String),
+    value: Schema_String,
+    principalArn: optionalKey(Schema_String),
   }),
 );
 
@@ -3358,9 +3202,9 @@ export type PutAccountSettingRequest = typeof PutAccountSettingRequest.Type;
 
 export const PutAccountSettingDefaultRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       name: SettingName,
-      value: Schema.String,
+      value: Schema_String,
     }),
 );
 
@@ -3369,16 +3213,14 @@ export type PutAccountSettingDefaultRequest =
 
 export const DescribeCapacityProvidersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      capacityProviders: Schema.optionalKey(Schema.Array(Schema.String)),
-      cluster: Schema.optionalKey(Schema.String),
-      include: Schema.optionalKey(Schema.Array(CapacityProviderField)),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      capacityProviders: optionalKey(Schema_Array(Schema_String)),
+      cluster: optionalKey(Schema_String),
+      include: optionalKey(Schema_Array(CapacityProviderField)),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3386,9 +3228,9 @@ export type DescribeCapacityProvidersRequest =
   typeof DescribeCapacityProvidersRequest.Type;
 
 export const DescribeClustersRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusters: Schema.optionalKey(Schema.Array(Schema.String)),
-    include: Schema.optionalKey(Schema.Array(ClusterField)),
+  Struct({
+    clusters: optionalKey(Schema_Array(Schema_String)),
+    include: optionalKey(Schema_Array(ClusterField)),
   }),
 );
 
@@ -3396,10 +3238,10 @@ export type DescribeClustersRequest = typeof DescribeClustersRequest.Type;
 
 export const DescribeContainerInstancesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      cluster: Schema.optionalKey(Schema.String),
-      containerInstances: Schema.Array(Schema.String),
-      include: Schema.optionalKey(Schema.Array(ContainerInstanceField)),
+    Struct({
+      cluster: optionalKey(Schema_String),
+      containerInstances: Schema_Array(Schema_String),
+      include: optionalKey(Schema_Array(ContainerInstanceField)),
     }),
   );
 
@@ -3408,9 +3250,9 @@ export type DescribeContainerInstancesRequest =
 
 export const DescribeExpressGatewayServiceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      serviceArn: Schema.String,
-      include: Schema.optionalKey(Schema.Array(ExpressGatewayServiceInclude)),
+    Struct({
+      serviceArn: Schema_String,
+      include: optionalKey(Schema_Array(ExpressGatewayServiceInclude)),
     }),
   );
 
@@ -3418,10 +3260,10 @@ export type DescribeExpressGatewayServiceRequest =
   typeof DescribeExpressGatewayServiceRequest.Type;
 
 export const DescribeServicesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.optionalKey(Schema.String),
-    services: Schema.Array(Schema.String),
-    include: Schema.optionalKey(Schema.Array(ServiceField)),
+  Struct({
+    cluster: optionalKey(Schema_String),
+    services: Schema_Array(Schema_String),
+    include: optionalKey(Schema_Array(ServiceField)),
   }),
 );
 
@@ -3429,9 +3271,9 @@ export type DescribeServicesRequest = typeof DescribeServicesRequest.Type;
 
 export const DescribeTaskDefinitionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      taskDefinition: Schema.String,
-      include: Schema.optionalKey(Schema.Array(TaskDefinitionField)),
+    Struct({
+      taskDefinition: Schema_String,
+      include: optionalKey(Schema_Array(TaskDefinitionField)),
     }),
 );
 
@@ -3439,45 +3281,43 @@ export type DescribeTaskDefinitionRequest =
   typeof DescribeTaskDefinitionRequest.Type;
 
 export const DescribeTaskSetsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.String,
-    service: Schema.String,
-    taskSets: Schema.optionalKey(Schema.Array(Schema.String)),
-    include: Schema.optionalKey(Schema.Array(TaskSetField)),
+  Struct({
+    cluster: Schema_String,
+    service: Schema_String,
+    taskSets: optionalKey(Schema_Array(Schema_String)),
+    include: optionalKey(Schema_Array(TaskSetField)),
   }),
 );
 
 export type DescribeTaskSetsRequest = typeof DescribeTaskSetsRequest.Type;
 
 export const DescribeTasksRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.optionalKey(Schema.String),
-    tasks: Schema.Array(Schema.String),
-    include: Schema.optionalKey(Schema.Array(TaskField)),
+  Struct({
+    cluster: optionalKey(Schema_String),
+    tasks: Schema_Array(Schema_String),
+    include: optionalKey(Schema_Array(TaskField)),
   }),
 );
 
 export type DescribeTasksRequest = typeof DescribeTasksRequest.Type;
 
 export const ExecuteCommandResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterArn: Schema.optionalKey(Schema.String),
-    containerArn: Schema.optionalKey(Schema.String),
-    containerName: Schema.optionalKey(Schema.String),
-    interactive: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
-    ),
-    session: Schema.optionalKey(Session),
-    taskArn: Schema.optionalKey(Schema.String),
+  Struct({
+    clusterArn: optionalKey(Schema_String),
+    containerArn: optionalKey(Schema_String),
+    containerName: optionalKey(Schema_String),
+    interactive: optionalKey(Schema_Boolean.annotate({ default: false })),
+    session: optionalKey(Session),
+    taskArn: optionalKey(Schema_String),
   }),
 );
 
 export type ExecuteCommandResponse = typeof ExecuteCommandResponse.Type;
 
 export const GetTaskProtectionResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    protectedTasks: Schema.optionalKey(Schema.Array(ProtectedTask)),
-    failures: Schema.optionalKey(Schema.Array(Failure)),
+  Struct({
+    protectedTasks: optionalKey(Schema_Array(ProtectedTask)),
+    failures: optionalKey(Schema_Array(Failure)),
   }),
 );
 
@@ -3489,16 +3329,14 @@ export type UpdateTaskProtectionResponse =
   typeof UpdateTaskProtectionResponse.Type;
 
 export const ListAttributesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.optionalKey(Schema.String),
+  Struct({
+    cluster: optionalKey(Schema_String),
     targetType: TargetType,
-    attributeName: Schema.optionalKey(Schema.String),
-    attributeValue: Schema.optionalKey(Schema.String),
-    nextToken: Schema.optionalKey(Schema.String),
-    maxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    attributeName: optionalKey(Schema_String),
+    attributeValue: optionalKey(Schema_String),
+    nextToken: optionalKey(Schema_String),
+    maxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }),
 );
@@ -3506,11 +3344,11 @@ export const ListAttributesRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListAttributesRequest = typeof ListAttributesRequest.Type;
 
 export const Attribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String,
-    value: Schema.optionalKey(Schema.String),
-    targetType: Schema.optionalKey(TargetType),
-    targetId: Schema.optionalKey(Schema.String),
+  Struct({
+    name: Schema_String,
+    value: optionalKey(Schema_String),
+    targetType: optionalKey(TargetType),
+    targetId: optionalKey(Schema_String),
   }).annotate({ identifier: "Attribute" }),
 );
 
@@ -3518,16 +3356,14 @@ export type Attribute = typeof Attribute.Type;
 
 export const ListContainerInstancesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      cluster: Schema.optionalKey(Schema.String),
-      filter: Schema.optionalKey(Schema.String),
-      nextToken: Schema.optionalKey(Schema.String),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      cluster: optionalKey(Schema_String),
+      filter: optionalKey(Schema_String),
+      nextToken: optionalKey(Schema_String),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      status: Schema.optionalKey(ContainerInstanceStatus),
+      status: optionalKey(ContainerInstanceStatus),
     }),
 );
 
@@ -3536,9 +3372,9 @@ export type ListContainerInstancesRequest =
 
 export const UpdateContainerInstancesStateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      cluster: Schema.optionalKey(Schema.String),
-      containerInstances: Schema.Array(Schema.String),
+    Struct({
+      cluster: optionalKey(Schema_String),
+      containerInstances: Schema_Array(Schema_String),
       status: ContainerInstanceStatus,
     }),
   );
@@ -3547,32 +3383,24 @@ export type UpdateContainerInstancesStateRequest =
   typeof UpdateContainerInstancesStateRequest.Type;
 
 export const DaemonDeploymentSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    daemonDeploymentArn: Schema.optionalKey(Schema.String),
-    daemonArn: Schema.optionalKey(Schema.String),
-    clusterArn: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(DaemonDeploymentStatus),
-    statusReason: Schema.optionalKey(Schema.String),
-    targetDaemonRevisionArn: Schema.optionalKey(Schema.String),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    daemonDeploymentArn: optionalKey(Schema_String),
+    daemonArn: optionalKey(Schema_String),
+    clusterArn: optionalKey(Schema_String),
+    status: optionalKey(DaemonDeploymentStatus),
+    statusReason: optionalKey(Schema_String),
+    targetDaemonRevisionArn: optionalKey(Schema_String),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    startedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    startedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    stoppedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    stoppedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    finishedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    finishedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "DaemonDeploymentSummary" }),
 );
@@ -3581,16 +3409,14 @@ export type DaemonDeploymentSummary = typeof DaemonDeploymentSummary.Type;
 
 export const ListDaemonDeploymentsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      daemonArn: Schema.String,
-      status: Schema.optionalKey(Schema.Array(DaemonDeploymentStatus)),
-      createdAt: Schema.optionalKey(CreatedAt),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      daemonArn: Schema_String,
+      status: optionalKey(Schema_Array(DaemonDeploymentStatus)),
+      createdAt: optionalKey(CreatedAt),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -3599,17 +3425,15 @@ export type ListDaemonDeploymentsRequest =
 
 export const ListDaemonTaskDefinitionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      familyPrefix: Schema.optionalKey(Schema.String),
-      family: Schema.optionalKey(Schema.String),
-      revision: Schema.optionalKey(DaemonTaskDefinitionRevisionFilter),
-      status: Schema.optionalKey(DaemonTaskDefinitionStatusFilter),
-      sort: Schema.optionalKey(SortOrder),
-      nextToken: Schema.optionalKey(Schema.String),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      familyPrefix: optionalKey(Schema_String),
+      family: optionalKey(Schema_String),
+      revision: optionalKey(DaemonTaskDefinitionRevisionFilter),
+      status: optionalKey(DaemonTaskDefinitionStatusFilter),
+      sort: optionalKey(SortOrder),
+      nextToken: optionalKey(Schema_String),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }),
   );
@@ -3618,38 +3442,34 @@ export type ListDaemonTaskDefinitionsRequest =
   typeof ListDaemonTaskDefinitionsRequest.Type;
 
 export const ListGatewayRoutesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    gateway: Schema.optionalKey(Schema.String),
-    cluster: Schema.optionalKey(Schema.String),
-    service: Schema.optionalKey(Schema.String),
-    serviceContainerPortName: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(
-      Schema.Array(GatewayRouteStatus).check(
-        Schema.isMaxLength(7).annotate({
-          expected: "a value with a length of at most 7",
-        }),
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  Struct({
+    gateway: optionalKey(Schema_String),
+    cluster: optionalKey(Schema_String),
+    service: optionalKey(Schema_String),
+    serviceContainerPortName: optionalKey(Schema_String),
+    status: optionalKey(
+      Schema_Array(GatewayRouteStatus).check(
+        isMaxLength(7),
+        isUnique().annotate({ expected: "an array with unique items" }),
       ),
     ),
-    maxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    maxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    nextToken: Schema.optionalKey(Schema.String),
+    nextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListGatewayRoutesRequest = typeof ListGatewayRoutesRequest.Type;
 
 export const GatewayRouteSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    gatewayRouteArn: Schema.optionalKey(Schema.String),
-    gatewayArn: Schema.optionalKey(Schema.String),
-    clusterArn: Schema.optionalKey(Schema.String),
-    serviceArn: Schema.optionalKey(Schema.String),
-    serviceContainerPortName: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(GatewayRouteStatus),
+  Struct({
+    gatewayRouteArn: optionalKey(Schema_String),
+    gatewayArn: optionalKey(Schema_String),
+    clusterArn: optionalKey(Schema_String),
+    serviceArn: optionalKey(Schema_String),
+    serviceContainerPortName: optionalKey(Schema_String),
+    status: optionalKey(GatewayRouteStatus),
   }).annotate({ identifier: "GatewayRouteSummary" }),
 );
 
@@ -3657,16 +3477,14 @@ export type GatewayRouteSummary = typeof GatewayRouteSummary.Type;
 
 export const ListServiceDeploymentsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      service: Schema.String,
-      cluster: Schema.optionalKey(Schema.String),
-      status: Schema.optionalKey(Schema.Array(ServiceDeploymentStatus)),
-      createdAt: Schema.optionalKey(CreatedAt),
-      nextToken: Schema.optionalKey(Schema.String),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      service: Schema_String,
+      cluster: optionalKey(Schema_String),
+      status: optionalKey(Schema_Array(ServiceDeploymentStatus)),
+      createdAt: optionalKey(CreatedAt),
+      nextToken: optionalKey(Schema_String),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }),
 );
@@ -3675,45 +3493,37 @@ export type ListServiceDeploymentsRequest =
   typeof ListServiceDeploymentsRequest.Type;
 
 export const ServiceDeploymentBrief = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    serviceDeploymentArn: Schema.optionalKey(Schema.String),
-    serviceArn: Schema.optionalKey(Schema.String),
-    clusterArn: Schema.optionalKey(Schema.String),
-    startedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    serviceDeploymentArn: optionalKey(Schema_String),
+    serviceArn: optionalKey(Schema_String),
+    clusterArn: optionalKey(Schema_String),
+    startedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    finishedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    finishedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    targetServiceRevisionArn: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(ServiceDeploymentStatus),
-    statusReason: Schema.optionalKey(Schema.String),
+    targetServiceRevisionArn: optionalKey(Schema_String),
+    status: optionalKey(ServiceDeploymentStatus),
+    statusReason: optionalKey(Schema_String),
   }).annotate({ identifier: "ServiceDeploymentBrief" }),
 );
 
 export type ServiceDeploymentBrief = typeof ServiceDeploymentBrief.Type;
 
 export const ListServicesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.optionalKey(Schema.String),
-    nextToken: Schema.optionalKey(Schema.String),
-    maxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    cluster: optionalKey(Schema_String),
+    nextToken: optionalKey(Schema_String),
+    maxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    launchType: Schema.optionalKey(LaunchType),
-    schedulingStrategy: Schema.optionalKey(SchedulingStrategy),
-    resourceManagementType: Schema.optionalKey(ResourceManagementType),
+    launchType: optionalKey(LaunchType),
+    schedulingStrategy: optionalKey(SchedulingStrategy),
+    resourceManagementType: optionalKey(ResourceManagementType),
   }),
 );
 
@@ -3721,14 +3531,12 @@ export type ListServicesRequest = typeof ListServicesRequest.Type;
 
 export const ListTaskDefinitionFamiliesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      familyPrefix: Schema.optionalKey(Schema.String),
-      status: Schema.optionalKey(TaskDefinitionFamilyStatus),
-      nextToken: Schema.optionalKey(Schema.String),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      familyPrefix: optionalKey(Schema_String),
+      status: optionalKey(TaskDefinitionFamilyStatus),
+      nextToken: optionalKey(Schema_String),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }),
   );
@@ -3737,15 +3545,13 @@ export type ListTaskDefinitionFamiliesRequest =
   typeof ListTaskDefinitionFamiliesRequest.Type;
 
 export const ListTaskDefinitionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    familyPrefix: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(TaskDefinitionStatus),
-    sort: Schema.optionalKey(SortOrder),
-    nextToken: Schema.optionalKey(Schema.String),
-    maxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    familyPrefix: optionalKey(Schema_String),
+    status: optionalKey(TaskDefinitionStatus),
+    sort: optionalKey(SortOrder),
+    nextToken: optionalKey(Schema_String),
+    maxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }),
 );
@@ -3753,21 +3559,19 @@ export const ListTaskDefinitionsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListTaskDefinitionsRequest = typeof ListTaskDefinitionsRequest.Type;
 
 export const ListTasksRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.optionalKey(Schema.String),
-    containerInstance: Schema.optionalKey(Schema.String),
-    family: Schema.optionalKey(Schema.String),
-    nextToken: Schema.optionalKey(Schema.String),
-    maxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    cluster: optionalKey(Schema_String),
+    containerInstance: optionalKey(Schema_String),
+    family: optionalKey(Schema_String),
+    nextToken: optionalKey(Schema_String),
+    maxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    startedBy: Schema.optionalKey(Schema.String),
-    serviceName: Schema.optionalKey(Schema.String),
-    desiredStatus: Schema.optionalKey(DesiredStatus),
-    launchType: Schema.optionalKey(LaunchType),
-    daemonName: Schema.optionalKey(Schema.String),
+    startedBy: optionalKey(Schema_String),
+    serviceName: optionalKey(Schema_String),
+    desiredStatus: optionalKey(DesiredStatus),
+    launchType: optionalKey(LaunchType),
+    daemonName: optionalKey(Schema_String),
   }),
 );
 
@@ -3775,9 +3579,9 @@ export type ListTasksRequest = typeof ListTasksRequest.Type;
 
 export const StopServiceDeploymentRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      serviceDeploymentArn: Schema.String,
-      stopType: Schema.optionalKey(StopServiceDeploymentStopType),
+    Struct({
+      serviceDeploymentArn: Schema_String,
+      stopType: optionalKey(StopServiceDeploymentStopType),
     }),
 );
 
@@ -3786,9 +3590,9 @@ export type StopServiceDeploymentRequest =
 
 export const SubmitAttachmentStateChangesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      cluster: Schema.optionalKey(Schema.String),
-      attachments: Schema.Array(AttachmentStateChange),
+    Struct({
+      cluster: optionalKey(Schema_String),
+      attachments: Schema_Array(AttachmentStateChange),
     }),
   );
 
@@ -3796,38 +3600,38 @@ export type SubmitAttachmentStateChangesRequest =
   typeof SubmitAttachmentStateChangesRequest.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceArn: Schema.String,
-    tagKeys: Schema.Array(TagKey),
+  Struct({
+    resourceArn: Schema_String,
+    tagKeys: Schema_Array(TagKey),
   }),
 );
 
 export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    key: Schema.optionalKey(TagKey),
-    value: Schema.optionalKey(TagValue),
+  Struct({
+    key: optionalKey(TagKey),
+    value: optionalKey(TagValue),
   }).annotate({ identifier: "Tag" }),
 );
 
 export type Tag = typeof Tag.Type;
 
 export const ClusterSetting = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(ClusterSettingName),
-    value: Schema.optionalKey(Schema.String),
+  Struct({
+    name: optionalKey(ClusterSettingName),
+    value: optionalKey(Schema_String),
   }).annotate({ identifier: "ClusterSetting" }),
 );
 
 export type ClusterSetting = typeof ClusterSetting.Type;
 
 export const Attachment = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    id: Schema.optionalKey(Schema.String),
-    type: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(Schema.String),
-    details: Schema.optionalKey(Schema.Array(KeyValuePair)),
+  Struct({
+    id: optionalKey(Schema_String),
+    type: optionalKey(Schema_String),
+    status: optionalKey(Schema_String),
+    details: optionalKey(Schema_Array(KeyValuePair)),
   }).annotate({ identifier: "Attachment" }),
 );
 
@@ -3835,23 +3639,21 @@ export type Attachment = typeof Attachment.Type;
 
 export const DaemonDeploymentConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      drainPercent: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      drainPercent: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      alarms: Schema.optionalKey(DaemonAlarmConfiguration),
-      bakeTimeInMinutes: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      alarms: optionalKey(DaemonAlarmConfiguration),
+      bakeTimeInMinutes: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
       ),
     }).annotate({ identifier: "DaemonDeploymentConfiguration" }),
 );
@@ -3860,24 +3662,20 @@ export type DaemonDeploymentConfiguration =
   typeof DaemonDeploymentConfiguration.Type;
 
 export const ExpressGatewayContainer = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    image: Schema.String,
-    containerPort: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    image: Schema_String,
+    containerPort: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    awsLogsConfiguration: Schema.optionalKey(
+    awsLogsConfiguration: optionalKey(
       ExpressGatewayServiceAwsLogsConfiguration,
     ),
-    repositoryCredentials: Schema.optionalKey(
-      ExpressGatewayRepositoryCredentials,
+    repositoryCredentials: optionalKey(ExpressGatewayRepositoryCredentials),
+    command: optionalKey(Schema_Array(Schema_String)),
+    environment: optionalKey(
+      Schema_Array(KeyValuePair).annotate({ format: "password" }),
     ),
-    command: Schema.optionalKey(Schema.Array(Schema.String)),
-    environment: Schema.optionalKey(
-      Schema.Array(KeyValuePair).annotate({ format: "password" }),
-    ),
-    secrets: Schema.optionalKey(Schema.Array(Secret)),
+    secrets: optionalKey(Schema_Array(Secret)),
   }).annotate({ identifier: "ExpressGatewayContainer" }),
 );
 
@@ -3885,22 +3683,16 @@ export type ExpressGatewayContainer = typeof ExpressGatewayContainer.Type;
 
 export const ExpressGatewayScalingTarget = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      minTaskCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      minTaskCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      maxTaskCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      maxTaskCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      autoScalingMetric: Schema.optionalKey(ExpressGatewayServiceScalingMetric),
-      autoScalingTargetValue: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      autoScalingMetric: optionalKey(ExpressGatewayServiceScalingMetric),
+      autoScalingTargetValue: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }).annotate({ identifier: "ExpressGatewayScalingTarget" }),
 );
@@ -3909,41 +3701,39 @@ export type ExpressGatewayScalingTarget =
   typeof ExpressGatewayScalingTarget.Type;
 
 export const LoadBalancer = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    targetGroupArn: Schema.optionalKey(Schema.String),
-    loadBalancerName: Schema.optionalKey(Schema.String),
-    containerName: Schema.optionalKey(Schema.String),
-    containerPort: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    targetGroupArn: optionalKey(Schema_String),
+    loadBalancerName: optionalKey(Schema_String),
+    containerName: optionalKey(Schema_String),
+    containerPort: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    advancedConfiguration: Schema.optionalKey(AdvancedConfiguration),
+    advancedConfiguration: optionalKey(AdvancedConfiguration),
   }).annotate({ identifier: "LoadBalancer" }),
 );
 
 export type LoadBalancer = typeof LoadBalancer.Type;
 
 export const PlacementConstraint = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    type: Schema.optionalKey(PlacementConstraintType),
-    expression: Schema.optionalKey(Schema.String),
+  Struct({
+    type: optionalKey(PlacementConstraintType),
+    expression: optionalKey(Schema_String),
   }).annotate({ identifier: "PlacementConstraint" }),
 );
 
 export type PlacementConstraint = typeof PlacementConstraint.Type;
 
 export const PlacementStrategy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    type: Schema.optionalKey(PlacementStrategyType),
-    field: Schema.optionalKey(Schema.String),
+  Struct({
+    type: optionalKey(PlacementStrategyType),
+    field: optionalKey(Schema_String),
   }).annotate({ identifier: "PlacementStrategy" }),
 );
 
 export type PlacementStrategy = typeof PlacementStrategy.Type;
 
 export const DeploymentController = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     type: DeploymentControllerType,
   }).annotate({ identifier: "DeploymentController" }),
 );
@@ -3951,56 +3741,54 @@ export const DeploymentController = /* @__PURE__ */ initializeSchema(() =>
 export type DeploymentController = typeof DeploymentController.Type;
 
 export const VpcLatticeConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    roleArn: Schema.String,
-    targetGroupArn: Schema.String,
-    portName: Schema.String,
-    advancedConfiguration: Schema.optionalKey(VpcLatticeAdvancedConfiguration),
+  Struct({
+    roleArn: Schema_String,
+    targetGroupArn: Schema_String,
+    portName: Schema_String,
+    advancedConfiguration: optionalKey(VpcLatticeAdvancedConfiguration),
   }).annotate({ identifier: "VpcLatticeConfiguration" }),
 );
 
 export type VpcLatticeConfiguration = typeof VpcLatticeConfiguration.Type;
 
 export const Scale = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    value: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double", default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    value: optionalKey(
+      Schema_Number.annotate({ format: "double", default: 0 }).check(
+        Schema_isFinite(),
       ),
     ),
-    unit: Schema.optionalKey(ScaleUnit),
+    unit: optionalKey(ScaleUnit),
   }).annotate({ identifier: "Scale" }),
 );
 
 export type Scale = typeof Scale.Type;
 
 export const Setting = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(SettingName),
-    value: Schema.optionalKey(Schema.String),
-    principalArn: Schema.optionalKey(Schema.String),
-    type: Schema.optionalKey(SettingType),
+  Struct({
+    name: optionalKey(SettingName),
+    value: optionalKey(Schema_String),
+    principalArn: optionalKey(Schema_String),
+    type: optionalKey(SettingType),
   }).annotate({ identifier: "Setting" }),
 );
 
 export type Setting = typeof Setting.Type;
 
 export const DaemonRevision = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    daemonRevisionArn: Schema.optionalKey(Schema.String),
-    clusterArn: Schema.optionalKey(Schema.String),
-    daemonArn: Schema.optionalKey(Schema.String),
-    daemonTaskDefinitionArn: Schema.optionalKey(Schema.String),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    daemonRevisionArn: optionalKey(Schema_String),
+    clusterArn: optionalKey(Schema_String),
+    daemonArn: optionalKey(Schema_String),
+    daemonTaskDefinitionArn: optionalKey(Schema_String),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    containerImages: Schema.optionalKey(Schema.Array(DaemonContainerImage)),
-    propagateTags: Schema.optionalKey(DaemonPropagateTags),
-    enableECSManagedTags: Schema.optionalKey(Schema.Boolean),
-    enableExecuteCommand: Schema.optionalKey(Schema.Boolean),
-    critical: Schema.optionalKey(Schema.Boolean),
+    containerImages: optionalKey(Schema_Array(DaemonContainerImage)),
+    propagateTags: optionalKey(DaemonPropagateTags),
+    enableECSManagedTags: optionalKey(Schema_Boolean),
+    enableExecuteCommand: optionalKey(Schema_Boolean),
+    critical: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "DaemonRevision" }),
 );
 
@@ -4008,20 +3796,16 @@ export type DaemonRevision = typeof DaemonRevision.Type;
 
 export const DaemonTaskDefinitionSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      arn: Schema.optionalKey(Schema.String),
-      registeredAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      arn: optionalKey(Schema_String),
+      registeredAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      registeredBy: Schema.optionalKey(Schema.String),
-      deleteRequestedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      registeredBy: optionalKey(Schema_String),
+      deleteRequestedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      status: Schema.optionalKey(DaemonTaskDefinitionStatus),
+      status: optionalKey(DaemonTaskDefinitionStatus),
     }).annotate({ identifier: "DaemonTaskDefinitionSummary" }),
 );
 
@@ -4029,13 +3813,11 @@ export type DaemonTaskDefinitionSummary =
   typeof DaemonTaskDefinitionSummary.Type;
 
 export const GatewayConnectorFilters = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    accessTypes: Schema.optionalKey(
-      Schema.Array(AccessType).check(
-        Schema.isMaxLength(2).annotate({
-          expected: "a value with a length of at most 2",
-        }),
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  Struct({
+    accessTypes: optionalKey(
+      Schema_Array(AccessType).check(
+        isMaxLength(2),
+        isUnique().annotate({ expected: "an array with unique items" }),
       ),
     ),
   }).annotate({ identifier: "GatewayConnectorFilters" }),
@@ -4044,37 +3826,28 @@ export const GatewayConnectorFilters = /* @__PURE__ */ initializeSchema(() =>
 export type GatewayConnectorFilters = typeof GatewayConnectorFilters.Type;
 
 export const IngressPathSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     accessType: AccessType,
-    endpoint: Schema.String,
+    endpoint: Schema_String,
   }).annotate({ identifier: "IngressPathSummary" }),
 );
 
 export type IngressPathSummary = typeof IngressPathSummary.Type;
 
 export const PlatformDevice = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    id: Schema.String,
+  Struct({
+    id: Schema_String,
     type: PlatformDeviceType,
   }).annotate({ identifier: "PlatformDevice" }),
 );
 
 export type PlatformDevice = typeof PlatformDevice.Type;
 
-export const DaemonVolume = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(Schema.String),
-    host: Schema.optionalKey(HostVolumeProperties),
-  }).annotate({ identifier: "DaemonVolume" }),
-);
-
-export type DaemonVolume = typeof DaemonVolume.Type;
-
 export const TaskDefinitionPlacementConstraint =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      type: Schema.optionalKey(TaskDefinitionPlacementConstraintType),
-      expression: Schema.optionalKey(Schema.String),
+    Struct({
+      type: optionalKey(TaskDefinitionPlacementConstraintType),
+      expression: optionalKey(Schema_String),
     }).annotate({ identifier: "TaskDefinitionPlacementConstraint" }),
   );
 
@@ -4082,114 +3855,119 @@ export type TaskDefinitionPlacementConstraint =
   typeof TaskDefinitionPlacementConstraint.Type;
 
 export const ProxyConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    type: Schema.optionalKey(ProxyConfigurationType),
-    containerName: Schema.String,
-    properties: Schema.optionalKey(Schema.Array(KeyValuePair)),
+  Struct({
+    type: optionalKey(ProxyConfigurationType),
+    containerName: Schema_String,
+    properties: optionalKey(Schema_Array(KeyValuePair)),
   }).annotate({ identifier: "ProxyConfiguration" }),
 );
 
 export type ProxyConfiguration = typeof ProxyConfiguration.Type;
 
 export const RuntimePlatform = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cpuArchitecture: Schema.optionalKey(CPUArchitecture),
-    operatingSystemFamily: Schema.optionalKey(OSFamily),
+  Struct({
+    cpuArchitecture: optionalKey(CPUArchitecture),
+    operatingSystemFamily: optionalKey(OSFamily),
   }).annotate({ identifier: "RuntimePlatform" }),
 );
 
 export type RuntimePlatform = typeof RuntimePlatform.Type;
 
+export const TrustedExecutionConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      isolationMode: IsolationMode,
+      attestationPolicy: optionalKey(Schema_String),
+    }).annotate({ identifier: "TrustedExecutionConfiguration" }),
+);
+
+export type TrustedExecutionConfiguration =
+  typeof TrustedExecutionConfiguration.Type;
+
 export const NetworkBinding = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    bindIP: Schema.optionalKey(Schema.String),
-    containerPort: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    bindIP: optionalKey(Schema_String),
+    containerPort: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    hostPort: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    hostPort: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    protocol: Schema.optionalKey(TransportProtocol),
-    containerPortRange: Schema.optionalKey(Schema.String),
-    hostPortRange: Schema.optionalKey(Schema.String),
+    protocol: optionalKey(TransportProtocol),
+    containerPortRange: optionalKey(Schema_String),
+    hostPortRange: optionalKey(Schema_String),
   }).annotate({ identifier: "NetworkBinding" }),
 );
 
 export type NetworkBinding = typeof NetworkBinding.Type;
 
 export const ManagedAgentStateChange = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    containerName: Schema.String,
+  Struct({
+    containerName: Schema_String,
     managedAgentName: ManagedAgentName,
-    status: Schema.String,
-    reason: Schema.optionalKey(Schema.String),
+    status: Schema_String,
+    reason: optionalKey(Schema_String),
   }).annotate({ identifier: "ManagedAgentStateChange" }),
 );
 
 export type ManagedAgentStateChange = typeof ManagedAgentStateChange.Type;
 
 export const ManagedAgent = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    lastStartedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    lastStartedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    name: Schema.optionalKey(ManagedAgentName),
-    reason: Schema.optionalKey(Schema.String),
-    lastStatus: Schema.optionalKey(Schema.String),
+    name: optionalKey(ManagedAgentName),
+    reason: optionalKey(Schema_String),
+    lastStatus: optionalKey(Schema_String),
   }).annotate({ identifier: "ManagedAgent" }),
 );
 
 export type ManagedAgent = typeof ManagedAgent.Type;
 
 export const ManagedScaling = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    status: Schema.optionalKey(ManagedScalingStatus),
-    targetCapacity: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    status: optionalKey(ManagedScalingStatus),
+    targetCapacity: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    minimumScalingStepSize: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    minimumScalingStepSize: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(10000).annotate({
+        isLessThanOrEqualTo(10000).annotate({
           expected: "a value less than or equal to 10000",
         }),
       ),
     ),
-    maximumScalingStepSize: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    maximumScalingStepSize: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(10000).annotate({
+        isLessThanOrEqualTo(10000).annotate({
           expected: "a value less than or equal to 10000",
         }),
       ),
     ),
-    instanceWarmupPeriod: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    instanceWarmupPeriod: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(10000).annotate({
+        isLessThanOrEqualTo(10000).annotate({
           expected: "a value less than or equal to 10000",
         }),
       ),
@@ -4200,8 +3978,8 @@ export const ManagedScaling = /* @__PURE__ */ initializeSchema(() =>
 export type ManagedScaling = typeof ManagedScaling.Type;
 
 export const AutoRepairConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    actionsStatus: Schema.optionalKey(AutoRepairActionsStatus),
+  Struct({
+    actionsStatus: optionalKey(AutoRepairActionsStatus),
   }).annotate({ identifier: "AutoRepairConfiguration" }),
 );
 
@@ -4209,10 +3987,10 @@ export type AutoRepairConfiguration = typeof AutoRepairConfiguration.Type;
 
 export const ExecuteCommandConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      kmsKeyId: Schema.optionalKey(Schema.String),
-      logging: Schema.optionalKey(ExecuteCommandLogging),
-      logConfiguration: Schema.optionalKey(ExecuteCommandLogConfiguration),
+    Struct({
+      kmsKeyId: optionalKey(Schema_String),
+      logging: optionalKey(ExecuteCommandLogging),
+      logConfiguration: optionalKey(ExecuteCommandLogConfiguration),
     }).annotate({ identifier: "ExecuteCommandConfiguration" }),
 );
 
@@ -4221,9 +3999,9 @@ export type ExecuteCommandConfiguration =
 
 export const ExpressGatewayServiceStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      statusCode: Schema.optionalKey(ExpressGatewayServiceStatusCode),
-      statusReason: Schema.optionalKey(Schema.String),
+    Struct({
+      statusCode: optionalKey(ExpressGatewayServiceStatusCode),
+      statusReason: optionalKey(Schema_String),
     }).annotate({ identifier: "ExpressGatewayServiceStatus" }),
 );
 
@@ -4232,20 +4010,20 @@ export type ExpressGatewayServiceStatus =
 
 export const DeploymentEarlySuccessCriteria = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      enable: Schema.Boolean.annotate({ default: false }),
-      healthyPercent: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      enable: Schema_Boolean.annotate({ default: false }),
+      healthyPercent: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      sourceServiceRevisionCleanup: Schema.optionalKey(ServiceRevisionCleanup),
+      sourceServiceRevisionCleanup: optionalKey(ServiceRevisionCleanup),
     }).annotate({ identifier: "DeploymentEarlySuccessCriteria" }),
 );
 
@@ -4253,20 +4031,30 @@ export type DeploymentEarlySuccessCriteria =
   typeof DeploymentEarlySuccessCriteria.Type;
 
 export const AwsVpcConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    subnets: Schema.Array(Schema.String),
-    securityGroups: Schema.optionalKey(Schema.Array(Schema.String)),
-    assignPublicIp: Schema.optionalKey(AssignPublicIp),
+  Struct({
+    subnets: Schema_Array(Schema_String),
+    securityGroups: optionalKey(Schema_Array(Schema_String)),
+    assignPublicIp: optionalKey(AssignPublicIp),
   }).annotate({ identifier: "AwsVpcConfiguration" }),
 );
 
 export type AwsVpcConfiguration = typeof AwsVpcConfiguration.Type;
 
+export const LogDriverVolumeConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      driver: LogDriver,
+    }).annotate({ identifier: "LogDriverVolumeConfiguration" }),
+);
+
+export type LogDriverVolumeConfiguration =
+  typeof LogDriverVolumeConfiguration.Type;
+
 export const LogConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     logDriver: LogDriver,
-    options: Schema.optionalKey(LogConfigurationOptionsMap),
-    secretOptions: Schema.optionalKey(Schema.Array(Secret)),
+    options: optionalKey(LogConfigurationOptionsMap),
+    secretOptions: optionalKey(Schema_Array(Secret)),
   }).annotate({ identifier: "LogConfiguration" }),
 );
 
@@ -4274,11 +4062,9 @@ export type LogConfiguration = typeof LogConfiguration.Type;
 
 export const ServiceConnectAccessLogConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       format: ServiceConnectAccessLoggingFormat,
-      includeQueryParameters: Schema.optionalKey(
-        ServiceConnectIncludeQueryParameters,
-      ),
+      includeQueryParameters: optionalKey(ServiceConnectIncludeQueryParameters),
     }).annotate({ identifier: "ServiceConnectAccessLogConfiguration" }),
   );
 
@@ -4287,9 +4073,9 @@ export type ServiceConnectAccessLogConfiguration =
 
 export const ServiceConnectContainerConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union(
+    Union(
       [
-        Schema.Struct({
+        Struct({
           logLevel: ServiceConnectContainerLogLevel,
         }).annotate({ title: "logLevel" }),
       ],
@@ -4304,37 +4090,25 @@ export type ServiceConnectContainerConfiguration =
 
 export const GatewayConnectorHealthCheck = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      healthCheckProtocol: Schema.optionalKey(
-        GatewayConnectorHealthCheckProtocol,
+    Struct({
+      healthCheckProtocol: optionalKey(GatewayConnectorHealthCheckProtocol),
+      healthCheckPort: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      healthCheckPort: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      healthCheckPath: optionalKey(Schema_String),
+      healthCheckTimeoutSeconds: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      healthCheckPath: Schema.optionalKey(Schema.String),
-      healthCheckTimeoutSeconds: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      healthCheckIntervalSeconds: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      healthCheckIntervalSeconds: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      healthyThresholdCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      healthyThresholdCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      unhealthyThresholdCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      unhealthyThresholdCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
-      ),
-      matcher: Schema.optionalKey(GatewayConnectorHealthCheckMatcher),
+      matcher: optionalKey(GatewayConnectorHealthCheckMatcher),
     }).annotate({ identifier: "GatewayConnectorHealthCheck" }),
 );
 
@@ -4342,21 +4116,14 @@ export type GatewayConnectorHealthCheck =
   typeof GatewayConnectorHealthCheck.Type;
 
 export const MetricConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    metricNames: Schema.Array(MetricName).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(5).annotate({
-        expected: "a value with a length of at most 5",
-      }),
-    ),
-    resolutionSeconds: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(20).annotate({
+  Struct({
+    metricNames: Schema_Array(MetricName).check(isMinLength(1), isMaxLength(5)),
+    resolutionSeconds: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(20).annotate({
         expected: "a value greater than or equal to 20",
       }),
-      Schema.isLessThanOrEqualTo(60).annotate({
+      isLessThanOrEqualTo(60).annotate({
         expected: "a value less than or equal to 60",
       }),
     ),
@@ -4366,23 +4133,17 @@ export const MetricConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type MetricConfiguration = typeof MetricConfiguration.Type;
 
 export const GpuDevice = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    gpuId: Schema.optionalKey(Schema.String),
-    sharingMode: Schema.optionalKey(GpuSharingMode),
-    totalMemoryInMiB: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    gpuId: optionalKey(Schema_String),
+    sharingMode: optionalKey(GpuSharingMode),
+    totalMemoryInMiB: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    remainingMemoryInMiB: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    remainingMemoryInMiB: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    containerCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    containerCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "GpuDevice" }),
 );
@@ -4390,18 +4151,14 @@ export const GpuDevice = /* @__PURE__ */ initializeSchema(() =>
 export type GpuDevice = typeof GpuDevice.Type;
 
 export const DaemonRevisionDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(Schema.String),
-    capacityProviders: Schema.optionalKey(Schema.Array(DaemonCapacityProvider)),
-    totalRunningCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    arn: optionalKey(Schema_String),
+    capacityProviders: optionalKey(Schema_Array(DaemonCapacityProvider)),
+    totalRunningCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    totalWithoutDaemonCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    totalWithoutDaemonCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
   }).annotate({ identifier: "DaemonRevisionDetail" }),
 );
@@ -4410,25 +4167,19 @@ export type DaemonRevisionDetail = typeof DaemonRevisionDetail.Type;
 
 export const DaemonDeploymentRevisionDetail = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      arn: Schema.optionalKey(Schema.String),
-      capacityProviders: Schema.optionalKey(
-        Schema.Array(DaemonDeploymentCapacityProvider),
+    Struct({
+      arn: optionalKey(Schema_String),
+      capacityProviders: optionalKey(
+        Schema_Array(DaemonDeploymentCapacityProvider),
       ),
-      totalRunningInstanceCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      totalRunningInstanceCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      totalWithoutDaemonInstanceCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      totalWithoutDaemonInstanceCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      totalDrainingInstanceCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      totalDrainingInstanceCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }).annotate({ identifier: "DaemonDeploymentRevisionDetail" }),
 );
@@ -4437,17 +4188,13 @@ export type DaemonDeploymentRevisionDetail =
   typeof DaemonDeploymentRevisionDetail.Type;
 
 export const DaemonCircuitBreaker = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    failureCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    failureCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    status: Schema.optionalKey(DaemonDeploymentRollbackMonitorsStatus),
-    threshold: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    status: optionalKey(DaemonDeploymentRollbackMonitorsStatus),
+    threshold: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
   }).annotate({ identifier: "DaemonCircuitBreaker" }),
 );
@@ -4455,24 +4202,20 @@ export const DaemonCircuitBreaker = /* @__PURE__ */ initializeSchema(() =>
 export type DaemonCircuitBreaker = typeof DaemonCircuitBreaker.Type;
 
 export const DaemonDeploymentAlarms = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    status: Schema.optionalKey(DaemonDeploymentRollbackMonitorsStatus),
-    alarmNames: Schema.optionalKey(Schema.Array(Schema.String)),
-    triggeredAlarmNames: Schema.optionalKey(Schema.Array(Schema.String)),
+  Struct({
+    status: optionalKey(DaemonDeploymentRollbackMonitorsStatus),
+    alarmNames: optionalKey(Schema_Array(Schema_String)),
+    triggeredAlarmNames: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "DaemonDeploymentAlarms" }),
 );
 
 export type DaemonDeploymentAlarms = typeof DaemonDeploymentAlarms.Type;
 
 export const GatewayResourceFailure = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(Schema.String),
-    errors: Schema.optionalKey(
-      Schema.Array(GatewayOperationError).check(
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+  Struct({
+    arn: optionalKey(Schema_String),
+    errors: optionalKey(
+      Schema_Array(GatewayOperationError).check(isMaxLength(5)),
     ),
   }).annotate({ identifier: "GatewayResourceFailure" }),
 );
@@ -4481,13 +4224,11 @@ export type GatewayResourceFailure = typeof GatewayResourceFailure.Type;
 
 export const GatewayInfrastructureResources = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union(
+    Union(
       [
-        Schema.Struct({
-          hostSharedAlb: Schema.Array(ElbGatewayResources).check(
-            Schema.isMaxLength(20).annotate({
-              expected: "a value with a length of at most 20",
-            }),
+        Struct({
+          hostSharedAlb: Schema_Array(ElbGatewayResources).check(
+            isMaxLength(20),
           ),
         }).annotate({ title: "hostSharedAlb" }),
       ],
@@ -4502,17 +4243,15 @@ export type GatewayInfrastructureResources =
 
 export const DeploymentLifecycleHookDetail = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      hookId: Schema.optionalKey(Schema.String),
-      targetType: Schema.optionalKey(DeploymentLifecycleHookTargetType),
-      targetArn: Schema.optionalKey(Schema.String),
-      status: Schema.optionalKey(DeploymentLifecycleHookStatus),
-      expiresAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      hookId: optionalKey(Schema_String),
+      targetType: optionalKey(DeploymentLifecycleHookTargetType),
+      targetArn: optionalKey(Schema_String),
+      status: optionalKey(DeploymentLifecycleHookStatus),
+      expiresAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      timeoutAction: Schema.optionalKey(DeploymentLifecycleHookAction),
+      timeoutAction: optionalKey(DeploymentLifecycleHookAction),
     }).annotate({ identifier: "DeploymentLifecycleHookDetail" }),
 );
 
@@ -4521,17 +4260,13 @@ export type DeploymentLifecycleHookDetail =
 
 export const ServiceDeploymentCircuitBreaker = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      status: Schema.optionalKey(ServiceDeploymentRollbackMonitorsStatus),
-      failureCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      status: optionalKey(ServiceDeploymentRollbackMonitorsStatus),
+      failureCount: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
       ),
-      threshold: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      threshold: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
       ),
     }).annotate({ identifier: "ServiceDeploymentCircuitBreaker" }),
 );
@@ -4540,22 +4275,20 @@ export type ServiceDeploymentCircuitBreaker =
   typeof ServiceDeploymentCircuitBreaker.Type;
 
 export const ServiceDeploymentAlarms = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    status: Schema.optionalKey(ServiceDeploymentRollbackMonitorsStatus),
-    alarmNames: Schema.optionalKey(Schema.Array(Schema.String)),
-    triggeredAlarmNames: Schema.optionalKey(Schema.Array(Schema.String)),
+  Struct({
+    status: optionalKey(ServiceDeploymentRollbackMonitorsStatus),
+    alarmNames: optionalKey(Schema_Array(Schema_String)),
+    triggeredAlarmNames: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "ServiceDeploymentAlarms" }),
 );
 
 export type ServiceDeploymentAlarms = typeof ServiceDeploymentAlarms.Type;
 
 export const ResolvedConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    loadBalancers: Schema.optionalKey(
-      Schema.Array(ServiceRevisionLoadBalancer),
-    ),
-    vpcLatticeConfigurations: Schema.optionalKey(
-      Schema.Array(ServiceRevisionVpcLatticeConfiguration),
+  Struct({
+    loadBalancers: optionalKey(Schema_Array(ServiceRevisionLoadBalancer)),
+    vpcLatticeConfigurations: optionalKey(
+      Schema_Array(ServiceRevisionVpcLatticeConfiguration),
     ),
   }).annotate({ identifier: "ResolvedConfiguration" }),
 );
@@ -4563,16 +4296,25 @@ export const ResolvedConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type ResolvedConfiguration = typeof ResolvedConfiguration.Type;
 
 export const ServiceRevisionOverrides = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    runtimePlatform: Schema.optionalKey(RuntimePlatformOverride),
+  Struct({
+    runtimePlatform: optionalKey(RuntimePlatformOverride),
   }).annotate({ identifier: "ServiceRevisionOverrides" }),
 );
 
 export type ServiceRevisionOverrides = typeof ServiceRevisionOverrides.Type;
 
+export const TrustedExecutionSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    isolationMode: IsolationMode,
+    attestationPolicyStatus: optionalKey(AttestationPolicyStatus),
+  }).annotate({ identifier: "TrustedExecutionSummary" }),
+);
+
+export type TrustedExecutionSummary = typeof TrustedExecutionSummary.Type;
+
 export const EnvironmentFile = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    value: Schema.String,
+  Struct({
+    value: Schema_String,
     type: EnvironmentFileType,
   }).annotate({ identifier: "EnvironmentFile" }),
 );
@@ -4580,22 +4322,22 @@ export const EnvironmentFile = /* @__PURE__ */ initializeSchema(() =>
 export type EnvironmentFile = typeof EnvironmentFile.Type;
 
 export const FirelensConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     type: FirelensConfigurationType,
-    options: Schema.optionalKey(FirelensConfigurationOptionsMap),
+    options: optionalKey(FirelensConfigurationOptionsMap),
   }).annotate({ identifier: "FirelensConfiguration" }),
 );
 
 export type FirelensConfiguration = typeof FirelensConfiguration.Type;
 
 export const Ulimit = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     name: UlimitName,
-    softLimit: Schema.Number.annotate({ format: "int32", default: 0 }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+    softLimit: Schema_Number.annotate({ format: "int32", default: 0 }).check(
+      isInt(),
     ),
-    hardLimit: Schema.Number.annotate({ format: "int32", default: 0 }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+    hardLimit: Schema_Number.annotate({ format: "int32", default: 0 }).check(
+      isInt(),
     ),
   }).annotate({ identifier: "Ulimit" }),
 );
@@ -4603,8 +4345,8 @@ export const Ulimit = /* @__PURE__ */ initializeSchema(() =>
 export type Ulimit = typeof Ulimit.Type;
 
 export const ContainerDependency = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    containerName: Schema.String,
+  Struct({
+    containerName: Schema_String,
     condition: ContainerCondition,
   }).annotate({ identifier: "ContainerDependency" }),
 );
@@ -4612,33 +4354,29 @@ export const ContainerDependency = /* @__PURE__ */ initializeSchema(() =>
 export type ContainerDependency = typeof ContainerDependency.Type;
 
 export const PortMapping = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    containerPort: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    containerPort: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    hostPort: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    hostPort: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    protocol: Schema.optionalKey(TransportProtocol),
-    name: Schema.optionalKey(Schema.String),
-    appProtocol: Schema.optionalKey(ApplicationProtocol),
-    containerPortRange: Schema.optionalKey(Schema.String),
+    protocol: optionalKey(TransportProtocol),
+    name: optionalKey(Schema_String),
+    appProtocol: optionalKey(ApplicationProtocol),
+    containerPortRange: optionalKey(Schema_String),
   }).annotate({ identifier: "PortMapping" }),
 );
 
 export type PortMapping = typeof PortMapping.Type;
 
 export const DockerVolumeConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    scope: Schema.optionalKey(Scope),
-    autoprovision: Schema.optionalKey(Schema.Boolean),
-    driver: Schema.optionalKey(Schema.String),
-    driverOpts: Schema.optionalKey(StringMap),
-    labels: Schema.optionalKey(StringMap),
+  Struct({
+    scope: optionalKey(Scope),
+    autoprovision: optionalKey(Schema_Boolean),
+    driver: optionalKey(Schema_String),
+    driverOpts: optionalKey(StringMap),
+    labels: optionalKey(StringMap),
   }).annotate({ identifier: "DockerVolumeConfiguration" }),
 );
 
@@ -4646,9 +4384,9 @@ export type DockerVolumeConfiguration = typeof DockerVolumeConfiguration.Type;
 
 export const FSxWindowsFileServerVolumeConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      fileSystemId: Schema.String,
-      rootDirectory: Schema.String,
+    Struct({
+      fileSystemId: Schema_String,
+      rootDirectory: Schema_String,
       authorizationConfig: FSxWindowsFileServerAuthorizationConfig,
     }).annotate({ identifier: "FSxWindowsFileServerVolumeConfiguration" }),
   );
@@ -4658,66 +4396,48 @@ export type FSxWindowsFileServerVolumeConfiguration =
 
 export const InstanceRequirementsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       vCpuCount: VCpuCountRangeRequest,
       memoryMiB: MemoryMiBRequest,
-      cpuManufacturers: Schema.optionalKey(Schema.Array(CpuManufacturer)),
-      memoryGiBPerVCpu: Schema.optionalKey(MemoryGiBPerVCpuRequest),
-      excludedInstanceTypes: Schema.optionalKey(
-        Schema.Array(ExcludedInstanceType).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(400).annotate({
-            expected: "a value with a length of at most 400",
-          }),
+      cpuManufacturers: optionalKey(Schema_Array(CpuManufacturer)),
+      memoryGiBPerVCpu: optionalKey(MemoryGiBPerVCpuRequest),
+      excludedInstanceTypes: optionalKey(
+        Schema_Array(ExcludedInstanceType).check(
+          isMinLength(0),
+          isMaxLength(400),
         ),
       ),
-      instanceGenerations: Schema.optionalKey(Schema.Array(InstanceGeneration)),
-      spotMaxPricePercentageOverLowestPrice: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
+      instanceGenerations: optionalKey(Schema_Array(InstanceGeneration)),
+      spotMaxPricePercentageOverLowestPrice: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
+      ),
+      onDemandMaxPricePercentageOverLowestPrice: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
+      ),
+      bareMetal: optionalKey(BareMetal),
+      burstablePerformance: optionalKey(BurstablePerformance),
+      requireHibernateSupport: optionalKey(Schema_Boolean),
+      networkInterfaceCount: optionalKey(NetworkInterfaceCountRequest),
+      localStorage: optionalKey(LocalStorage),
+      localStorageTypes: optionalKey(Schema_Array(LocalStorageType)),
+      totalLocalStorageGB: optionalKey(TotalLocalStorageGBRequest),
+      baselineEbsBandwidthMbps: optionalKey(BaselineEbsBandwidthMbpsRequest),
+      acceleratorTypes: optionalKey(Schema_Array(AcceleratorType)),
+      acceleratorCount: optionalKey(AcceleratorCountRequest),
+      acceleratorManufacturers: optionalKey(
+        Schema_Array(AcceleratorManufacturer),
+      ),
+      acceleratorNames: optionalKey(Schema_Array(AcceleratorName)),
+      acceleratorTotalMemoryMiB: optionalKey(AcceleratorTotalMemoryMiBRequest),
+      networkBandwidthGbps: optionalKey(NetworkBandwidthGbpsRequest),
+      allowedInstanceTypes: optionalKey(
+        Schema_Array(AllowedInstanceType).check(
+          isMinLength(0),
+          isMaxLength(400),
         ),
       ),
-      onDemandMaxPricePercentageOverLowestPrice: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
-      ),
-      bareMetal: Schema.optionalKey(BareMetal),
-      burstablePerformance: Schema.optionalKey(BurstablePerformance),
-      requireHibernateSupport: Schema.optionalKey(Schema.Boolean),
-      networkInterfaceCount: Schema.optionalKey(NetworkInterfaceCountRequest),
-      localStorage: Schema.optionalKey(LocalStorage),
-      localStorageTypes: Schema.optionalKey(Schema.Array(LocalStorageType)),
-      totalLocalStorageGB: Schema.optionalKey(TotalLocalStorageGBRequest),
-      baselineEbsBandwidthMbps: Schema.optionalKey(
-        BaselineEbsBandwidthMbpsRequest,
-      ),
-      acceleratorTypes: Schema.optionalKey(Schema.Array(AcceleratorType)),
-      acceleratorCount: Schema.optionalKey(AcceleratorCountRequest),
-      acceleratorManufacturers: Schema.optionalKey(
-        Schema.Array(AcceleratorManufacturer),
-      ),
-      acceleratorNames: Schema.optionalKey(Schema.Array(AcceleratorName)),
-      acceleratorTotalMemoryMiB: Schema.optionalKey(
-        AcceleratorTotalMemoryMiBRequest,
-      ),
-      networkBandwidthGbps: Schema.optionalKey(NetworkBandwidthGbpsRequest),
-      allowedInstanceTypes: Schema.optionalKey(
-        Schema.Array(AllowedInstanceType).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(400).annotate({
-            expected: "a value with a length of at most 400",
-          }),
-        ),
-      ),
-      maxSpotPriceAsPercentageOfOptimalOnDemandPrice: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      maxSpotPriceAsPercentageOfOptimalOnDemandPrice: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }).annotate({ identifier: "InstanceRequirementsRequest" }),
 );
@@ -4726,9 +4446,9 @@ export type InstanceRequirementsRequest =
   typeof InstanceRequirementsRequest.Type;
 
 export const CapacityReservationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    reservationGroupArn: Schema.optionalKey(Schema.String),
-    reservationPreference: Schema.optionalKey(CapacityReservationPreference),
+  Struct({
+    reservationGroupArn: optionalKey(Schema_String),
+    reservationPreference: optionalKey(CapacityReservationPreference),
   }).annotate({ identifier: "CapacityReservationRequest" }),
 );
 
@@ -4736,10 +4456,10 @@ export type CapacityReservationRequest = typeof CapacityReservationRequest.Type;
 
 export const GatewayElbNetworkConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      inboundSecurityGroup: Schema.optionalKey(Schema.String),
-      subnets: Schema.optionalKey(Schema.Array(Schema.String)),
-      ipAddressType: Schema.optionalKey(GatewayElbIpAddressType),
+    Struct({
+      inboundSecurityGroup: optionalKey(Schema_String),
+      subnets: optionalKey(Schema_Array(Schema_String)),
+      ipAddressType: optionalKey(GatewayElbIpAddressType),
     }).annotate({ identifier: "GatewayElbNetworkConfiguration" }),
 );
 
@@ -4747,18 +4467,18 @@ export type GatewayElbNetworkConfiguration =
   typeof GatewayElbNetworkConfiguration.Type;
 
 export const GatewayAlbTestTrafficRules = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    header: Schema.optionalKey(GatewayTestTrafficHeader),
+  Struct({
+    header: optionalKey(GatewayTestTrafficHeader),
   }).annotate({ identifier: "GatewayAlbTestTrafficRules" }),
 );
 
 export type GatewayAlbTestTrafficRules = typeof GatewayAlbTestTrafficRules.Type;
 
 export const ThresholdConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     type: ThresholdType,
-    value: Schema.Number.annotate({ format: "int32", default: 0 }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+    value: Schema_Number.annotate({ format: "int32", default: 0 }).check(
+      isInt(),
     ),
   }).annotate({ identifier: "ThresholdConfiguration" }),
 );
@@ -4767,10 +4487,10 @@ export type ThresholdConfiguration = typeof ThresholdConfiguration.Type;
 
 export const ServiceConnectTlsConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       issuerCertificateAuthority: ServiceConnectTlsCertificateAuthority,
-      kmsKey: Schema.optionalKey(Schema.String),
-      roleArn: Schema.optionalKey(Schema.String),
+      kmsKey: optionalKey(Schema_String),
+      roleArn: optionalKey(Schema_String),
     }).annotate({ identifier: "ServiceConnectTlsConfiguration" }),
 );
 
@@ -4778,19 +4498,15 @@ export type ServiceConnectTlsConfiguration =
   typeof ServiceConnectTlsConfiguration.Type;
 
 export const InstanceHealthCheckResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    type: Schema.optionalKey(InstanceHealthCheckType),
-    status: Schema.optionalKey(InstanceHealthCheckState),
-    statusReason: Schema.optionalKey(Schema.String),
-    lastUpdated: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    type: optionalKey(InstanceHealthCheckType),
+    status: optionalKey(InstanceHealthCheckState),
+    statusReason: optionalKey(Schema_String),
+    lastUpdated: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    lastStatusChange: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    lastStatusChange: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "InstanceHealthCheckResult" }),
 );
@@ -4798,28 +4514,28 @@ export const InstanceHealthCheckResult = /* @__PURE__ */ initializeSchema(() =>
 export type InstanceHealthCheckResult = typeof InstanceHealthCheckResult.Type;
 
 export const GatewayRouteAlbResources = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    acmCertificateArn: Schema.optionalKey(Schema.String),
-    loadBalancerArn: Schema.optionalKey(Schema.String),
-    listenerArn: Schema.optionalKey(Schema.String),
-    listenerRuleArn: Schema.optionalKey(Schema.String),
-    testListenerRuleArns: Schema.optionalKey(Schema.Array(Schema.String)),
-    loadBalancerSecurityGroups: Schema.optionalKey(
-      Schema.Array(GatewayRouteLoadBalancerSecurityGroup),
+  Struct({
+    acmCertificateArn: optionalKey(Schema_String),
+    loadBalancerArn: optionalKey(Schema_String),
+    listenerArn: optionalKey(Schema_String),
+    listenerRuleArn: optionalKey(Schema_String),
+    testListenerRuleArns: optionalKey(Schema_Array(Schema_String)),
+    loadBalancerSecurityGroups: optionalKey(
+      Schema_Array(GatewayRouteLoadBalancerSecurityGroup),
     ),
-    serviceSecurityGroupArn: Schema.optionalKey(Schema.String),
+    serviceSecurityGroupArn: optionalKey(Schema_String),
   }).annotate({ identifier: "GatewayRouteAlbResources" }),
 );
 
 export type GatewayRouteAlbResources = typeof GatewayRouteAlbResources.Type;
 
 export const ManagedMetricAlarm = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(Schema.String),
+  Struct({
+    arn: optionalKey(Schema_String),
     status: ManagedResourceStatus,
-    statusReason: Schema.optionalKey(Schema.String),
-    updatedAt: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    statusReason: optionalKey(Schema_String),
+    updatedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
   }).annotate({ identifier: "ManagedMetricAlarm" }),
 );
@@ -4827,12 +4543,12 @@ export const ManagedMetricAlarm = /* @__PURE__ */ initializeSchema(() =>
 export type ManagedMetricAlarm = typeof ManagedMetricAlarm.Type;
 
 export const ManagedSecurityGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(Schema.String),
+  Struct({
+    arn: optionalKey(Schema_String),
     status: ManagedResourceStatus,
-    statusReason: Schema.optionalKey(Schema.String),
-    updatedAt: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    statusReason: optionalKey(Schema_String),
+    updatedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
   }).annotate({ identifier: "ManagedSecurityGroup" }),
 );
@@ -4840,56 +4556,56 @@ export const ManagedSecurityGroup = /* @__PURE__ */ initializeSchema(() =>
 export type ManagedSecurityGroup = typeof ManagedSecurityGroup.Type;
 
 export const ManagedLogGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(Schema.String),
+  Struct({
+    arn: optionalKey(Schema_String),
     status: ManagedResourceStatus,
-    statusReason: Schema.optionalKey(Schema.String),
-    updatedAt: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    statusReason: optionalKey(Schema_String),
+    updatedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    logGroupName: Schema.String,
+    logGroupName: Schema_String,
   }).annotate({ identifier: "ManagedLogGroup" }),
 );
 
 export type ManagedLogGroup = typeof ManagedLogGroup.Type;
 
 export const ManagedLoadBalancer = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(Schema.String),
+  Struct({
+    arn: optionalKey(Schema_String),
     status: ManagedResourceStatus,
-    statusReason: Schema.optionalKey(Schema.String),
-    updatedAt: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    statusReason: optionalKey(Schema_String),
+    updatedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    scheme: Schema.String,
-    subnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    securityGroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
+    scheme: Schema_String,
+    subnetIds: optionalKey(Schema_Array(Schema_String)),
+    securityGroupIds: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "ManagedLoadBalancer" }),
 );
 
 export type ManagedLoadBalancer = typeof ManagedLoadBalancer.Type;
 
 export const ManagedCertificate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(Schema.String),
+  Struct({
+    arn: optionalKey(Schema_String),
     status: ManagedResourceStatus,
-    statusReason: Schema.optionalKey(Schema.String),
-    updatedAt: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    statusReason: optionalKey(Schema_String),
+    updatedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    domainName: Schema.String,
+    domainName: Schema_String,
   }).annotate({ identifier: "ManagedCertificate" }),
 );
 
 export type ManagedCertificate = typeof ManagedCertificate.Type;
 
 export const ManagedListener = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(Schema.String),
+  Struct({
+    arn: optionalKey(Schema_String),
     status: ManagedResourceStatus,
-    statusReason: Schema.optionalKey(Schema.String),
-    updatedAt: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    statusReason: optionalKey(Schema_String),
+    updatedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
   }).annotate({ identifier: "ManagedListener" }),
 );
@@ -4897,12 +4613,12 @@ export const ManagedListener = /* @__PURE__ */ initializeSchema(() =>
 export type ManagedListener = typeof ManagedListener.Type;
 
 export const ManagedListenerRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(Schema.String),
+  Struct({
+    arn: optionalKey(Schema_String),
     status: ManagedResourceStatus,
-    statusReason: Schema.optionalKey(Schema.String),
-    updatedAt: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    statusReason: optionalKey(Schema_String),
+    updatedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
   }).annotate({ identifier: "ManagedListenerRule" }),
 );
@@ -4910,20 +4626,20 @@ export const ManagedListenerRule = /* @__PURE__ */ initializeSchema(() =>
 export type ManagedListenerRule = typeof ManagedListenerRule.Type;
 
 export const ManagedTargetGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(Schema.String),
+  Struct({
+    arn: optionalKey(Schema_String),
     status: ManagedResourceStatus,
-    statusReason: Schema.optionalKey(Schema.String),
-    updatedAt: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    statusReason: optionalKey(Schema_String),
+    updatedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    healthCheckPath: Schema.String,
-    healthCheckPort: Schema.Number.annotate({
+    healthCheckPath: Schema_String,
+    healthCheckPort: Schema_Number.annotate({
       format: "int32",
       default: 0,
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-    port: Schema.Number.annotate({ format: "int32", default: 0 }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+    }).check(isInt()),
+    port: Schema_Number.annotate({ format: "int32", default: 0 }).check(
+      isInt(),
     ),
   }).annotate({ identifier: "ManagedTargetGroup" }),
 );
@@ -4931,18 +4647,18 @@ export const ManagedTargetGroup = /* @__PURE__ */ initializeSchema(() =>
 export type ManagedTargetGroup = typeof ManagedTargetGroup.Type;
 
 export const ManagedScalableTarget = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(Schema.String),
+  Struct({
+    arn: optionalKey(Schema_String),
     status: ManagedResourceStatus,
-    statusReason: Schema.optionalKey(Schema.String),
-    updatedAt: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    statusReason: optionalKey(Schema_String),
+    updatedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    minCapacity: Schema.Number.annotate({ format: "int32", default: 0 }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+    minCapacity: Schema_Number.annotate({ format: "int32", default: 0 }).check(
+      isInt(),
     ),
-    maxCapacity: Schema.Number.annotate({ format: "int32", default: 0 }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+    maxCapacity: Schema_Number.annotate({ format: "int32", default: 0 }).check(
+      isInt(),
     ),
   }).annotate({ identifier: "ManagedScalableTarget" }),
 );
@@ -4951,19 +4667,19 @@ export type ManagedScalableTarget = typeof ManagedScalableTarget.Type;
 
 export const ManagedApplicationAutoScalingPolicy =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      arn: Schema.optionalKey(Schema.String),
+    Struct({
+      arn: optionalKey(Schema_String),
       status: ManagedResourceStatus,
-      statusReason: Schema.optionalKey(Schema.String),
-      updatedAt: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      statusReason: optionalKey(Schema_String),
+      updatedAt: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      policyType: Schema.String,
-      targetValue: Schema.Number.annotate({
+      policyType: Schema_String,
+      targetValue: Schema_Number.annotate({
         format: "double",
         default: 0,
-      }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
-      metric: Schema.String,
+      }).check(Schema_isFinite()),
+      metric: Schema_String,
     }).annotate({ identifier: "ManagedApplicationAutoScalingPolicy" }),
   );
 
@@ -4971,9 +4687,9 @@ export type ManagedApplicationAutoScalingPolicy =
   typeof ManagedApplicationAutoScalingPolicy.Type;
 
 export const SharingStrategy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+  Union(
     [
-      Schema.Struct({
+      Struct({
         nvidiaMps: NvidiaMpsAllocation,
       }).annotate({ title: "nvidiaMps" }),
     ],
@@ -4986,19 +4702,19 @@ export const SharingStrategy = /* @__PURE__ */ initializeSchema(() =>
 export type SharingStrategy = typeof SharingStrategy.Type;
 
 export const Device = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    hostPath: Schema.String,
-    containerPath: Schema.optionalKey(Schema.String),
-    permissions: Schema.optionalKey(Schema.Array(DeviceCgroupPermission)),
+  Struct({
+    hostPath: Schema_String,
+    containerPath: optionalKey(Schema_String),
+    permissions: optionalKey(Schema_Array(DeviceCgroupPermission)),
   }).annotate({ identifier: "Device" }),
 );
 
 export type Device = typeof Device.Type;
 
 export const EFSAuthorizationConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    accessPointId: Schema.optionalKey(Schema.String),
-    iam: Schema.optionalKey(EFSAuthorizationConfigIAM),
+  Struct({
+    accessPointId: optionalKey(Schema_String),
+    iam: optionalKey(EFSAuthorizationConfigIAM),
   }).annotate({ identifier: "EFSAuthorizationConfig" }),
 );
 
@@ -5006,9 +4722,9 @@ export type EFSAuthorizationConfig = typeof EFSAuthorizationConfig.Type;
 
 export const GatewayElbAccessLogDestination = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union(
+    Union(
       [
-        Schema.Struct({
+        Struct({
           s3: GatewayElbAccessLogS3Destination,
         }).annotate({ title: "s3" }),
       ],
@@ -5022,13 +4738,11 @@ export type GatewayElbAccessLogDestination =
   typeof GatewayElbAccessLogDestination.Type;
 
 export const GatewayConnectionResources = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+  Union(
     [
-      Schema.Struct({
-        hostSharedAlb: Schema.Array(GatewayConnectionAlbResources).check(
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
+      Struct({
+        hostSharedAlb: Schema_Array(GatewayConnectionAlbResources).check(
+          isMaxLength(1),
         ),
       }).annotate({ title: "hostSharedAlb" }),
     ],
@@ -5042,9 +4756,9 @@ export type GatewayConnectionResources = typeof GatewayConnectionResources.Type;
 
 export const ServiceConnectTestTrafficHeaderRules =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      name: Schema.String,
-      value: Schema.optionalKey(ServiceConnectTestTrafficHeaderMatchRules),
+    Struct({
+      name: Schema_String,
+      value: optionalKey(ServiceConnectTestTrafficHeaderMatchRules),
     }).annotate({ identifier: "ServiceConnectTestTrafficHeaderRules" }),
   );
 
@@ -5053,11 +4767,11 @@ export type ServiceConnectTestTrafficHeaderRules =
 
 export const ListGatewayClusterAssociationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      gatewayClusterAssociations: Schema.optionalKey(
-        Schema.Array(GatewayClusterAssociationSummary),
+    Struct({
+      gatewayClusterAssociations: optionalKey(
+        Schema_Array(GatewayClusterAssociationSummary),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5065,17 +4779,13 @@ export type ListGatewayClusterAssociationsResponse =
   typeof ListGatewayClusterAssociationsResponse.Type;
 
 export const DeploymentLifecycleHook = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    targetType: Schema.optionalKey(DeploymentLifecycleHookTargetType),
-    hookTargetArn: Schema.optionalKey(Schema.String),
-    roleArn: Schema.optionalKey(Schema.String),
-    lifecycleStages: Schema.optionalKey(
-      Schema.Array(DeploymentLifecycleHookStage),
-    ),
-    hookDetails: Schema.optionalKey(
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-    timeoutConfiguration: Schema.optionalKey(
+  Struct({
+    targetType: optionalKey(DeploymentLifecycleHookTargetType),
+    hookTargetArn: optionalKey(Schema_String),
+    roleArn: optionalKey(Schema_String),
+    lifecycleStages: optionalKey(Schema_Array(DeploymentLifecycleHookStage)),
+    hookDetails: optionalKey(Json.annotate({ expected: "JSON value" })),
+    timeoutConfiguration: optionalKey(
       DeploymentLifecycleHookTimeoutConfiguration,
     ),
   }).annotate({ identifier: "DeploymentLifecycleHook" }),
@@ -5084,44 +4794,44 @@ export const DeploymentLifecycleHook = /* @__PURE__ */ initializeSchema(() =>
 export type DeploymentLifecycleHook = typeof DeploymentLifecycleHook.Type;
 
 export const ListDaemonsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    daemonSummariesList: Schema.optionalKey(Schema.Array(DaemonSummary)),
-    nextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    daemonSummariesList: optionalKey(Schema_Array(DaemonSummary)),
+    nextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListDaemonsResponse = typeof ListDaemonsResponse.Type;
 
 export const ListGatewaysResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    gateways: Schema.optionalKey(Schema.Array(GatewaySummary)),
-    nextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    gateways: optionalKey(Schema_Array(GatewaySummary)),
+    nextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListGatewaysResponse = typeof ListGatewaysResponse.Type;
 
 export const DeleteAttributesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.optionalKey(Schema.String),
-    attributes: Schema.Array(Attribute),
+  Struct({
+    cluster: optionalKey(Schema_String),
+    attributes: Schema_Array(Attribute),
   }),
 );
 
 export type DeleteAttributesRequest = typeof DeleteAttributesRequest.Type;
 
 export const DeleteAttributesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    attributes: Schema.optionalKey(Schema.Array(Attribute)),
+  Struct({
+    attributes: optionalKey(Schema_Array(Attribute)),
   }),
 );
 
 export type DeleteAttributesResponse = typeof DeleteAttributesResponse.Type;
 
 export const ListAttributesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    attributes: Schema.optionalKey(Schema.Array(Attribute)),
-    nextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    attributes: optionalKey(Schema_Array(Attribute)),
+    nextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -5137,11 +4847,9 @@ export type PutAttributesResponse = typeof PutAttributesResponse.Type;
 
 export const ListDaemonDeploymentsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      nextToken: Schema.optionalKey(Schema.String),
-      daemonDeployments: Schema.optionalKey(
-        Schema.Array(DaemonDeploymentSummary),
-      ),
+    Struct({
+      nextToken: optionalKey(Schema_String),
+      daemonDeployments: optionalKey(Schema_Array(DaemonDeploymentSummary)),
     }),
 );
 
@@ -5149,9 +4857,9 @@ export type ListDaemonDeploymentsResponse =
   typeof ListDaemonDeploymentsResponse.Type;
 
 export const ListGatewayRoutesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    gatewayRoutes: Schema.optionalKey(Schema.Array(GatewayRouteSummary)),
-    nextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    gatewayRoutes: optionalKey(Schema_Array(GatewayRouteSummary)),
+    nextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -5159,11 +4867,9 @@ export type ListGatewayRoutesResponse = typeof ListGatewayRoutesResponse.Type;
 
 export const ListServiceDeploymentsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      serviceDeployments: Schema.optionalKey(
-        Schema.Array(ServiceDeploymentBrief),
-      ),
-      nextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      serviceDeployments: optionalKey(Schema_Array(ServiceDeploymentBrief)),
+      nextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -5172,16 +4878,9 @@ export type ListServiceDeploymentsResponse =
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
       ),
     }),
 );
@@ -5190,35 +4889,19 @@ export type ListTagsForResourceResponse =
   typeof ListTagsForResourceResponse.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceArn: Schema.String,
-    tags: Schema.Array(Tag).check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Struct({
+    resourceArn: Schema_String,
+    tags: Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
   }),
 );
 
 export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const EBSTagSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     resourceType: EBSResourceType,
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    propagateTags: Schema.optionalKey(PropagateTags),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    propagateTags: optionalKey(PropagateTags),
   }).annotate({ identifier: "EBSTagSpecification" }),
 );
 
@@ -5226,9 +4909,9 @@ export type EBSTagSpecification = typeof EBSTagSpecification.Type;
 
 export const UpdateClusterSettingsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      cluster: Schema.String,
-      settings: Schema.Array(ClusterSetting),
+    Struct({
+      cluster: Schema_String,
+      settings: Schema_Array(ClusterSetting),
     }),
 );
 
@@ -5236,50 +4919,41 @@ export type UpdateClusterSettingsRequest =
   typeof UpdateClusterSettingsRequest.Type;
 
 export const CreateDaemonRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    daemonName: Schema.String,
-    clusterArn: Schema.optionalKey(Schema.String),
-    daemonTaskDefinitionArn: Schema.String,
-    capacityProviderArns: Schema.Array(Schema.String),
-    deploymentConfiguration: Schema.optionalKey(DaemonDeploymentConfiguration),
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+  Struct({
+    daemonName: Schema_String,
+    clusterArn: optionalKey(Schema_String),
+    daemonTaskDefinitionArn: Schema_String,
+    capacityProviderArns: Schema_Array(Schema_String),
+    deploymentConfiguration: optionalKey(DaemonDeploymentConfiguration),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    propagateTags: optionalKey(DaemonPropagateTags),
+    enableECSManagedTags: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    propagateTags: Schema.optionalKey(DaemonPropagateTags),
-    enableECSManagedTags: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    enableExecuteCommand: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    enableExecuteCommand: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
-    ),
-    clientToken: Schema.optionalKey(Schema.String),
-    critical: Schema.optionalKey(Schema.Boolean),
+    clientToken: optionalKey(Schema_String),
+    critical: optionalKey(Schema_Boolean),
   }),
 );
 
 export type CreateDaemonRequest = typeof CreateDaemonRequest.Type;
 
 export const UpdateDaemonRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    daemonArn: Schema.String,
-    daemonTaskDefinitionArn: Schema.String,
-    capacityProviderArns: Schema.Array(Schema.String),
-    deploymentConfiguration: Schema.optionalKey(DaemonDeploymentConfiguration),
-    propagateTags: Schema.optionalKey(DaemonPropagateTags),
-    enableECSManagedTags: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+  Struct({
+    daemonArn: Schema_String,
+    daemonTaskDefinitionArn: Schema_String,
+    capacityProviderArns: Schema_Array(Schema_String),
+    deploymentConfiguration: optionalKey(DaemonDeploymentConfiguration),
+    propagateTags: optionalKey(DaemonPropagateTags),
+    enableECSManagedTags: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    enableExecuteCommand: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    enableExecuteCommand: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    critical: Schema.optionalKey(Schema.Boolean),
+    critical: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -5287,32 +4961,25 @@ export type UpdateDaemonRequest = typeof UpdateDaemonRequest.Type;
 
 export const CreateExpressGatewayServiceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      executionRoleArn: Schema.optionalKey(Schema.String),
-      infrastructureRoleArn: Schema.String,
-      serviceName: Schema.optionalKey(Schema.String),
-      cluster: Schema.optionalKey(Schema.String),
-      healthCheckPath: Schema.optionalKey(Schema.String),
-      primaryContainer: Schema.optionalKey(ExpressGatewayContainer),
-      taskRoleArn: Schema.optionalKey(Schema.String),
-      networkConfiguration: Schema.optionalKey(
+    Struct({
+      executionRoleArn: optionalKey(Schema_String),
+      infrastructureRoleArn: Schema_String,
+      serviceName: optionalKey(Schema_String),
+      cluster: optionalKey(Schema_String),
+      healthCheckPath: optionalKey(Schema_String),
+      primaryContainer: optionalKey(ExpressGatewayContainer),
+      taskRoleArn: optionalKey(Schema_String),
+      networkConfiguration: optionalKey(
         ExpressGatewayServiceNetworkConfiguration,
       ),
-      cpu: Schema.optionalKey(Schema.String),
-      memory: Schema.optionalKey(Schema.String),
-      cpuArchitecture: Schema.optionalKey(ExpressCpuArchitecture),
-      scalingTarget: Schema.optionalKey(ExpressGatewayScalingTarget),
-      tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      cpu: optionalKey(Schema_String),
+      memory: optionalKey(Schema_String),
+      cpuArchitecture: optionalKey(ExpressCpuArchitecture),
+      scalingTarget: optionalKey(ExpressGatewayScalingTarget),
+      tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
       ),
-      taskDefinitionArn: Schema.optionalKey(Schema.String),
+      taskDefinitionArn: optionalKey(Schema_String),
     }),
   );
 
@@ -5321,20 +4988,20 @@ export type CreateExpressGatewayServiceRequest =
 
 export const UpdateExpressGatewayServiceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      serviceArn: Schema.String,
-      executionRoleArn: Schema.optionalKey(Schema.String),
-      healthCheckPath: Schema.optionalKey(Schema.String),
-      primaryContainer: Schema.optionalKey(ExpressGatewayContainer),
-      taskRoleArn: Schema.optionalKey(Schema.String),
-      networkConfiguration: Schema.optionalKey(
+    Struct({
+      serviceArn: Schema_String,
+      executionRoleArn: optionalKey(Schema_String),
+      healthCheckPath: optionalKey(Schema_String),
+      primaryContainer: optionalKey(ExpressGatewayContainer),
+      taskRoleArn: optionalKey(Schema_String),
+      networkConfiguration: optionalKey(
         ExpressGatewayServiceNetworkConfiguration,
       ),
-      cpu: Schema.optionalKey(Schema.String),
-      memory: Schema.optionalKey(Schema.String),
-      cpuArchitecture: Schema.optionalKey(ExpressCpuArchitecture),
-      scalingTarget: Schema.optionalKey(ExpressGatewayScalingTarget),
-      taskDefinitionArn: Schema.optionalKey(Schema.String),
+      cpu: optionalKey(Schema_String),
+      memory: optionalKey(Schema_String),
+      cpuArchitecture: optionalKey(ExpressCpuArchitecture),
+      scalingTarget: optionalKey(ExpressGatewayScalingTarget),
+      taskDefinitionArn: optionalKey(Schema_String),
     }),
   );
 
@@ -5342,10 +5009,10 @@ export type UpdateExpressGatewayServiceRequest =
   typeof UpdateExpressGatewayServiceRequest.Type;
 
 export const UpdateTaskSetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.String,
-    service: Schema.String,
-    taskSet: Schema.String,
+  Struct({
+    cluster: Schema_String,
+    service: Schema_String,
+    taskSet: Schema_String,
     scale: Scale,
   }),
 );
@@ -5354,8 +5021,8 @@ export type UpdateTaskSetRequest = typeof UpdateTaskSetRequest.Type;
 
 export const DeleteAccountSettingResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      setting: Schema.optionalKey(Setting),
+    Struct({
+      setting: optionalKey(Setting),
     }),
 );
 
@@ -5364,9 +5031,9 @@ export type DeleteAccountSettingResponse =
 
 export const ListAccountSettingsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      settings: Schema.optionalKey(Schema.Array(Setting)),
-      nextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      settings: optionalKey(Schema_Array(Setting)),
+      nextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -5384,9 +5051,9 @@ export type PutAccountSettingDefaultResponse =
 
 export const DescribeDaemonRevisionsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      daemonRevisions: Schema.optionalKey(Schema.Array(DaemonRevision)),
-      failures: Schema.optionalKey(Schema.Array(Failure)),
+    Struct({
+      daemonRevisions: optionalKey(Schema_Array(DaemonRevision)),
+      failures: optionalKey(Schema_Array(Failure)),
     }),
 );
 
@@ -5395,11 +5062,11 @@ export type DescribeDaemonRevisionsResponse =
 
 export const ListDaemonTaskDefinitionsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      daemonTaskDefinitions: Schema.optionalKey(
-        Schema.Array(DaemonTaskDefinitionSummary),
+    Struct({
+      daemonTaskDefinitions: optionalKey(
+        Schema_Array(DaemonTaskDefinitionSummary),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5408,25 +5075,23 @@ export type ListDaemonTaskDefinitionsResponse =
 
 export const ExpressGatewayServiceConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      serviceRevisionArn: Schema.optionalKey(Schema.String),
-      executionRoleArn: Schema.optionalKey(Schema.String),
-      taskRoleArn: Schema.optionalKey(Schema.String),
-      taskDefinitionArn: Schema.optionalKey(Schema.String),
-      cpu: Schema.optionalKey(Schema.String),
-      memory: Schema.optionalKey(Schema.String),
-      cpuArchitecture: Schema.optionalKey(ExpressCpuArchitecture),
-      networkConfiguration: Schema.optionalKey(
+    Struct({
+      serviceRevisionArn: optionalKey(Schema_String),
+      executionRoleArn: optionalKey(Schema_String),
+      taskRoleArn: optionalKey(Schema_String),
+      taskDefinitionArn: optionalKey(Schema_String),
+      cpu: optionalKey(Schema_String),
+      memory: optionalKey(Schema_String),
+      cpuArchitecture: optionalKey(ExpressCpuArchitecture),
+      networkConfiguration: optionalKey(
         ExpressGatewayServiceNetworkConfiguration,
       ),
-      healthCheckPath: Schema.optionalKey(Schema.String),
-      primaryContainer: Schema.optionalKey(ExpressGatewayContainer),
-      scalingTarget: Schema.optionalKey(ExpressGatewayScalingTarget),
-      ingressPaths: Schema.optionalKey(Schema.Array(IngressPathSummary)),
-      createdAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      healthCheckPath: optionalKey(Schema_String),
+      primaryContainer: optionalKey(ExpressGatewayContainer),
+      scalingTarget: optionalKey(ExpressGatewayScalingTarget),
+      ingressPaths: optionalKey(Schema_Array(IngressPathSummary)),
+      createdAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "ExpressGatewayServiceConfiguration" }),
   );
@@ -5436,24 +5101,17 @@ export type ExpressGatewayServiceConfiguration =
 
 export const RegisterContainerInstanceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      cluster: Schema.optionalKey(Schema.String),
-      instanceIdentityDocument: Schema.optionalKey(Schema.String),
-      instanceIdentityDocumentSignature: Schema.optionalKey(Schema.String),
-      totalResources: Schema.optionalKey(Schema.Array(Resource)),
-      versionInfo: Schema.optionalKey(VersionInfo),
-      containerInstanceArn: Schema.optionalKey(Schema.String),
-      attributes: Schema.optionalKey(Schema.Array(Attribute)),
-      platformDevices: Schema.optionalKey(Schema.Array(PlatformDevice)),
-      tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      cluster: optionalKey(Schema_String),
+      instanceIdentityDocument: optionalKey(Schema_String),
+      instanceIdentityDocumentSignature: optionalKey(Schema_String),
+      totalResources: optionalKey(Schema_Array(Resource)),
+      versionInfo: optionalKey(VersionInfo),
+      containerInstanceArn: optionalKey(Schema_String),
+      attributes: optionalKey(Schema_Array(Attribute)),
+      platformDevices: optionalKey(Schema_Array(PlatformDevice)),
+      tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
       ),
     }),
   );
@@ -5463,19 +5121,17 @@ export type RegisterContainerInstanceRequest =
 
 export const SubmitContainerStateChangeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      cluster: Schema.optionalKey(Schema.String),
-      task: Schema.optionalKey(Schema.String),
-      containerName: Schema.optionalKey(Schema.String),
-      runtimeId: Schema.optionalKey(Schema.String),
-      status: Schema.optionalKey(Schema.String),
-      exitCode: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      cluster: optionalKey(Schema_String),
+      task: optionalKey(Schema_String),
+      containerName: optionalKey(Schema_String),
+      runtimeId: optionalKey(Schema_String),
+      status: optionalKey(Schema_String),
+      exitCode: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      reason: Schema.optionalKey(Schema.String),
-      networkBindings: Schema.optionalKey(Schema.Array(NetworkBinding)),
+      reason: optionalKey(Schema_String),
+      networkBindings: optionalKey(Schema_Array(NetworkBinding)),
     }),
   );
 
@@ -5483,31 +5139,27 @@ export type SubmitContainerStateChangeRequest =
   typeof SubmitContainerStateChangeRequest.Type;
 
 export const ContainerStateChange = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    containerName: Schema.optionalKey(Schema.String),
-    imageDigest: Schema.optionalKey(Schema.String),
-    runtimeId: Schema.optionalKey(Schema.String),
-    exitCode: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    containerName: optionalKey(Schema_String),
+    imageDigest: optionalKey(Schema_String),
+    runtimeId: optionalKey(Schema_String),
+    exitCode: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    networkBindings: Schema.optionalKey(Schema.Array(NetworkBinding)),
-    reason: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(Schema.String),
+    networkBindings: optionalKey(Schema_Array(NetworkBinding)),
+    reason: optionalKey(Schema_String),
+    status: optionalKey(Schema_String),
   }).annotate({ identifier: "ContainerStateChange" }),
 );
 
 export type ContainerStateChange = typeof ContainerStateChange.Type;
 
 export const AutoScalingGroupProvider = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    autoScalingGroupArn: Schema.String,
-    managedScaling: Schema.optionalKey(ManagedScaling),
-    managedTerminationProtection: Schema.optionalKey(
-      ManagedTerminationProtection,
-    ),
-    managedDraining: Schema.optionalKey(ManagedDraining),
+  Struct({
+    autoScalingGroupArn: Schema_String,
+    managedScaling: optionalKey(ManagedScaling),
+    managedTerminationProtection: optionalKey(ManagedTerminationProtection),
+    managedDraining: optionalKey(ManagedDraining),
   }).annotate({ identifier: "AutoScalingGroupProvider" }),
 );
 
@@ -5515,12 +5167,10 @@ export type AutoScalingGroupProvider = typeof AutoScalingGroupProvider.Type;
 
 export const AutoScalingGroupProviderUpdate = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      managedScaling: Schema.optionalKey(ManagedScaling),
-      managedTerminationProtection: Schema.optionalKey(
-        ManagedTerminationProtection,
-      ),
-      managedDraining: Schema.optionalKey(ManagedDraining),
+    Struct({
+      managedScaling: optionalKey(ManagedScaling),
+      managedTerminationProtection: optionalKey(ManagedTerminationProtection),
+      managedDraining: optionalKey(ManagedDraining),
     }).annotate({ identifier: "AutoScalingGroupProviderUpdate" }),
 );
 
@@ -5528,47 +5178,47 @@ export type AutoScalingGroupProviderUpdate =
   typeof AutoScalingGroupProviderUpdate.Type;
 
 export const ClusterConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    executeCommandConfiguration: Schema.optionalKey(
-      ExecuteCommandConfiguration,
-    ),
-    managedStorageConfiguration: Schema.optionalKey(
-      ManagedStorageConfiguration,
-    ),
+  Struct({
+    executeCommandConfiguration: optionalKey(ExecuteCommandConfiguration),
+    managedStorageConfiguration: optionalKey(ManagedStorageConfiguration),
   }).annotate({ identifier: "ClusterConfiguration" }),
 );
 
 export type ClusterConfiguration = typeof ClusterConfiguration.Type;
 
 export const NetworkConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    awsvpcConfiguration: Schema.optionalKey(AwsVpcConfiguration),
+  Struct({
+    awsvpcConfiguration: optionalKey(AwsVpcConfiguration),
   }).annotate({ identifier: "NetworkConfiguration" }),
 );
 
 export type NetworkConfiguration = typeof NetworkConfiguration.Type;
 
+export const DaemonVolume = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    name: optionalKey(Schema_String),
+    host: optionalKey(HostVolumeProperties),
+    logDriverVolumeConfiguration: optionalKey(LogDriverVolumeConfiguration),
+  }).annotate({ identifier: "DaemonVolume" }),
+);
+
+export type DaemonVolume = typeof DaemonVolume.Type;
+
 export const GatewayConnector = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    portName: Schema.String,
-    healthCheck: Schema.optionalKey(GatewayConnectorHealthCheck),
-    filters: Schema.optionalKey(GatewayConnectorFilters),
+  Struct({
+    portName: Schema_String,
+    healthCheck: optionalKey(GatewayConnectorHealthCheck),
+    filters: optionalKey(GatewayConnectorFilters),
+    deregistrationDelay: optionalKey(GatewayConnectorDeregistrationDelay),
   }).annotate({ identifier: "GatewayConnector" }),
 );
 
 export type GatewayConnector = typeof GatewayConnector.Type;
 
 export const MonitoringConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    metricConfigurations: Schema.optionalKey(
-      Schema.Array(MetricConfiguration).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+  Struct({
+    metricConfigurations: optionalKey(
+      Schema_Array(MetricConfiguration).check(isMinLength(0), isMaxLength(5)),
     ),
   }).annotate({ identifier: "MonitoringConfiguration" }),
 );
@@ -5576,21 +5226,17 @@ export const MonitoringConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type MonitoringConfiguration = typeof MonitoringConfiguration.Type;
 
 export const DaemonDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    daemonArn: Schema.optionalKey(Schema.String),
-    clusterArn: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(DaemonStatus),
-    currentRevisions: Schema.optionalKey(Schema.Array(DaemonRevisionDetail)),
-    deploymentArn: Schema.optionalKey(Schema.String),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    daemonArn: optionalKey(Schema_String),
+    clusterArn: optionalKey(Schema_String),
+    status: optionalKey(DaemonStatus),
+    currentRevisions: optionalKey(Schema_Array(DaemonRevisionDetail)),
+    deploymentArn: optionalKey(Schema_String),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    updatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    updatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "DaemonDetail" }),
 );
@@ -5598,38 +5244,30 @@ export const DaemonDetail = /* @__PURE__ */ initializeSchema(() =>
 export type DaemonDetail = typeof DaemonDetail.Type;
 
 export const DaemonDeployment = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    daemonDeploymentArn: Schema.optionalKey(Schema.String),
-    clusterArn: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(DaemonDeploymentStatus),
-    statusReason: Schema.optionalKey(Schema.String),
-    targetDaemonRevision: Schema.optionalKey(DaemonDeploymentRevisionDetail),
-    sourceDaemonRevisions: Schema.optionalKey(
-      Schema.Array(DaemonDeploymentRevisionDetail),
+  Struct({
+    daemonDeploymentArn: optionalKey(Schema_String),
+    clusterArn: optionalKey(Schema_String),
+    status: optionalKey(DaemonDeploymentStatus),
+    statusReason: optionalKey(Schema_String),
+    targetDaemonRevision: optionalKey(DaemonDeploymentRevisionDetail),
+    sourceDaemonRevisions: optionalKey(
+      Schema_Array(DaemonDeploymentRevisionDetail),
     ),
-    circuitBreaker: Schema.optionalKey(DaemonCircuitBreaker),
-    alarms: Schema.optionalKey(DaemonDeploymentAlarms),
-    rollback: Schema.optionalKey(DaemonRollback),
-    deploymentConfiguration: Schema.optionalKey(DaemonDeploymentConfiguration),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    circuitBreaker: optionalKey(DaemonCircuitBreaker),
+    alarms: optionalKey(DaemonDeploymentAlarms),
+    rollback: optionalKey(DaemonRollback),
+    deploymentConfiguration: optionalKey(DaemonDeploymentConfiguration),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    startedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    startedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    stoppedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    stoppedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    finishedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    finishedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "DaemonDeployment" }),
 );
@@ -5637,30 +5275,29 @@ export const DaemonDeployment = /* @__PURE__ */ initializeSchema(() =>
 export type DaemonDeployment = typeof DaemonDeployment.Type;
 
 export const GatewayResources = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    gatewayArn: Schema.optionalKey(Schema.String),
-    resources: Schema.optionalKey(GatewayInfrastructureResources),
+  Struct({
+    gatewayArn: optionalKey(Schema_String),
+    resources: optionalKey(GatewayInfrastructureResources),
   }).annotate({ identifier: "GatewayResources" }),
 );
 
 export type GatewayResources = typeof GatewayResources.Type;
 
 export const InstanceLaunchTemplate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ec2InstanceProfileArn: Schema.String,
+  Struct({
+    ec2InstanceProfileArn: Schema_String,
     networkConfiguration: ManagedInstancesNetworkConfiguration,
-    storageConfiguration: Schema.optionalKey(
-      ManagedInstancesStorageConfiguration,
-    ),
-    localStorageConfiguration: Schema.optionalKey(
+    storageConfiguration: optionalKey(ManagedInstancesStorageConfiguration),
+    localStorageConfiguration: optionalKey(
       ManagedInstancesLocalStorageConfiguration,
     ),
-    monitoring: Schema.optionalKey(ManagedInstancesMonitoringOptions),
-    capacityOptionType: Schema.optionalKey(CapacityOptionType),
-    instanceMetadataTagsPropagation: Schema.optionalKey(Schema.Boolean),
-    instanceRequirements: Schema.optionalKey(InstanceRequirementsRequest),
-    fipsEnabled: Schema.optionalKey(Schema.Boolean),
-    capacityReservations: Schema.optionalKey(CapacityReservationRequest),
+    monitoring: optionalKey(ManagedInstancesMonitoringOptions),
+    capacityOptionType: optionalKey(CapacityOptionType),
+    instanceMetadataTagsPropagation: optionalKey(Schema_Boolean),
+    instanceRequirements: optionalKey(InstanceRequirementsRequest),
+    fipsEnabled: optionalKey(Schema_Boolean),
+    capacityReservations: optionalKey(CapacityReservationRequest),
+    nitroEnclavesEnabled: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "InstanceLaunchTemplate" }),
 );
 
@@ -5668,21 +5305,17 @@ export type InstanceLaunchTemplate = typeof InstanceLaunchTemplate.Type;
 
 export const InstanceLaunchTemplateUpdate = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ec2InstanceProfileArn: Schema.optionalKey(Schema.String),
-      networkConfiguration: Schema.optionalKey(
-        ManagedInstancesNetworkConfiguration,
-      ),
-      storageConfiguration: Schema.optionalKey(
-        ManagedInstancesStorageConfiguration,
-      ),
-      instanceMetadataTagsPropagation: Schema.optionalKey(Schema.Boolean),
-      localStorageConfiguration: Schema.optionalKey(
+    Struct({
+      ec2InstanceProfileArn: optionalKey(Schema_String),
+      networkConfiguration: optionalKey(ManagedInstancesNetworkConfiguration),
+      storageConfiguration: optionalKey(ManagedInstancesStorageConfiguration),
+      instanceMetadataTagsPropagation: optionalKey(Schema_Boolean),
+      localStorageConfiguration: optionalKey(
         ManagedInstancesLocalStorageConfiguration,
       ),
-      monitoring: Schema.optionalKey(ManagedInstancesMonitoringOptions),
-      instanceRequirements: Schema.optionalKey(InstanceRequirementsRequest),
-      capacityReservations: Schema.optionalKey(CapacityReservationRequest),
+      monitoring: optionalKey(ManagedInstancesMonitoringOptions),
+      instanceRequirements: optionalKey(InstanceRequirementsRequest),
+      capacityReservations: optionalKey(CapacityReservationRequest),
     }).annotate({ identifier: "InstanceLaunchTemplateUpdate" }),
 );
 
@@ -5690,11 +5323,11 @@ export type InstanceLaunchTemplateUpdate =
   typeof InstanceLaunchTemplateUpdate.Type;
 
 export const DeploymentCircuitBreaker = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    enable: Schema.Boolean.annotate({ default: false }),
-    rollback: Schema.Boolean.annotate({ default: false }),
-    resetOnHealthyTask: Schema.optionalKey(Schema.Boolean),
-    thresholdConfiguration: Schema.optionalKey(ThresholdConfiguration),
+  Struct({
+    enable: Schema_Boolean.annotate({ default: false }),
+    rollback: Schema_Boolean.annotate({ default: false }),
+    resetOnHealthyTask: optionalKey(Schema_Boolean),
+    thresholdConfiguration: optionalKey(ThresholdConfiguration),
   }).annotate({ identifier: "DeploymentCircuitBreaker" }),
 );
 
@@ -5702,9 +5335,9 @@ export type DeploymentCircuitBreaker = typeof DeploymentCircuitBreaker.Type;
 
 export const ContainerInstanceHealthStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      overallStatus: Schema.optionalKey(InstanceHealthCheckState),
-      details: Schema.optionalKey(Schema.Array(InstanceHealthCheckResult)),
+    Struct({
+      overallStatus: optionalKey(InstanceHealthCheckState),
+      details: optionalKey(Schema_Array(InstanceHealthCheckResult)),
     }).annotate({ identifier: "ContainerInstanceHealthStatus" }),
 );
 
@@ -5712,10 +5345,10 @@ export type ContainerInstanceHealthStatus =
   typeof ContainerInstanceHealthStatus.Type;
 
 export const GatewayRouteResources = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+  Union(
     [
-      Schema.Struct({
-        hostSharedAlb: Schema.Array(GatewayRouteAlbResources),
+      Struct({
+        hostSharedAlb: Schema_Array(GatewayRouteAlbResources),
       }).annotate({ title: "hostSharedAlb" }),
     ],
     {
@@ -5727,27 +5360,25 @@ export const GatewayRouteResources = /* @__PURE__ */ initializeSchema(() =>
 export type GatewayRouteResources = typeof GatewayRouteResources.Type;
 
 export const ManagedIngressPath = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     accessType: AccessType,
-    endpoint: Schema.String,
-    loadBalancer: Schema.optionalKey(ManagedLoadBalancer),
-    loadBalancerSecurityGroups: Schema.optionalKey(
-      Schema.Array(ManagedSecurityGroup),
-    ),
-    certificate: Schema.optionalKey(ManagedCertificate),
-    listener: Schema.optionalKey(ManagedListener),
-    rule: Schema.optionalKey(ManagedListenerRule),
-    targetGroups: Schema.optionalKey(Schema.Array(ManagedTargetGroup)),
+    endpoint: Schema_String,
+    loadBalancer: optionalKey(ManagedLoadBalancer),
+    loadBalancerSecurityGroups: optionalKey(Schema_Array(ManagedSecurityGroup)),
+    certificate: optionalKey(ManagedCertificate),
+    listener: optionalKey(ManagedListener),
+    rule: optionalKey(ManagedListenerRule),
+    targetGroups: optionalKey(Schema_Array(ManagedTargetGroup)),
   }).annotate({ identifier: "ManagedIngressPath" }),
 );
 
 export type ManagedIngressPath = typeof ManagedIngressPath.Type;
 
 export const ManagedAutoScaling = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    scalableTarget: Schema.optionalKey(ManagedScalableTarget),
-    applicationAutoScalingPolicies: Schema.optionalKey(
-      Schema.Array(ManagedApplicationAutoScalingPolicy),
+  Struct({
+    scalableTarget: optionalKey(ManagedScalableTarget),
+    applicationAutoScalingPolicies: optionalKey(
+      Schema_Array(ManagedApplicationAutoScalingPolicy),
     ),
   }).annotate({ identifier: "ManagedAutoScaling" }),
 );
@@ -5755,76 +5386,68 @@ export const ManagedAutoScaling = /* @__PURE__ */ initializeSchema(() =>
 export type ManagedAutoScaling = typeof ManagedAutoScaling.Type;
 
 export const Container = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    containerArn: Schema.optionalKey(Schema.String),
-    taskArn: Schema.optionalKey(Schema.String),
-    name: Schema.optionalKey(Schema.String),
-    image: Schema.optionalKey(Schema.String),
-    imageDigest: Schema.optionalKey(Schema.String),
-    runtimeId: Schema.optionalKey(Schema.String),
-    lastStatus: Schema.optionalKey(Schema.String),
-    exitCode: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    containerArn: optionalKey(Schema_String),
+    taskArn: optionalKey(Schema_String),
+    name: optionalKey(Schema_String),
+    image: optionalKey(Schema_String),
+    imageDigest: optionalKey(Schema_String),
+    runtimeId: optionalKey(Schema_String),
+    lastStatus: optionalKey(Schema_String),
+    exitCode: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    reason: Schema.optionalKey(Schema.String),
-    networkBindings: Schema.optionalKey(Schema.Array(NetworkBinding)),
-    networkInterfaces: Schema.optionalKey(Schema.Array(NetworkInterface)),
-    healthStatus: Schema.optionalKey(HealthStatus),
-    managedAgents: Schema.optionalKey(Schema.Array(ManagedAgent)),
-    cpu: Schema.optionalKey(Schema.String),
-    memory: Schema.optionalKey(Schema.String),
-    memoryReservation: Schema.optionalKey(Schema.String),
-    gpuIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    neuronDeviceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    gpuSharingStrategy: Schema.optionalKey(SharingStrategy),
+    reason: optionalKey(Schema_String),
+    networkBindings: optionalKey(Schema_Array(NetworkBinding)),
+    networkInterfaces: optionalKey(Schema_Array(NetworkInterface)),
+    healthStatus: optionalKey(HealthStatus),
+    managedAgents: optionalKey(Schema_Array(ManagedAgent)),
+    cpu: optionalKey(Schema_String),
+    memory: optionalKey(Schema_String),
+    memoryReservation: optionalKey(Schema_String),
+    gpuIds: optionalKey(Schema_Array(Schema_String)),
+    neuronDeviceIds: optionalKey(Schema_Array(Schema_String)),
+    gpuSharingStrategy: optionalKey(SharingStrategy),
   }).annotate({ identifier: "Container" }),
 );
 
 export type Container = typeof Container.Type;
 
 export const ResourceRequirement = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    value: Schema.optionalKey(Schema.String.annotate({ default: "" })),
+  Struct({
+    value: optionalKey(Schema_String.annotate({ default: "" })),
     type: ResourceType,
-    sharingStrategy: Schema.optionalKey(SharingStrategy),
+    sharingStrategy: optionalKey(SharingStrategy),
   }).annotate({ identifier: "ResourceRequirement" }),
 );
 
 export type ResourceRequirement = typeof ResourceRequirement.Type;
 
 export const DaemonLinuxParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    capabilities: Schema.optionalKey(KernelCapabilities),
-    devices: Schema.optionalKey(Schema.Array(Device)),
-    initProcessEnabled: Schema.optionalKey(Schema.Boolean),
-    tmpfs: Schema.optionalKey(Schema.Array(Tmpfs)),
+  Struct({
+    capabilities: optionalKey(KernelCapabilities),
+    devices: optionalKey(Schema_Array(Device)),
+    initProcessEnabled: optionalKey(Schema_Boolean),
+    tmpfs: optionalKey(Schema_Array(Tmpfs)),
   }).annotate({ identifier: "DaemonLinuxParameters" }),
 );
 
 export type DaemonLinuxParameters = typeof DaemonLinuxParameters.Type;
 
 export const LinuxParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    capabilities: Schema.optionalKey(KernelCapabilities),
-    devices: Schema.optionalKey(Schema.Array(Device)),
-    initProcessEnabled: Schema.optionalKey(Schema.Boolean),
-    sharedMemorySize: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    capabilities: optionalKey(KernelCapabilities),
+    devices: optionalKey(Schema_Array(Device)),
+    initProcessEnabled: optionalKey(Schema_Boolean),
+    sharedMemorySize: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    tmpfs: Schema.optionalKey(Schema.Array(Tmpfs)),
-    maxSwap: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    tmpfs: optionalKey(Schema_Array(Tmpfs)),
+    maxSwap: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    swappiness: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    swappiness: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "LinuxParameters" }),
 );
@@ -5832,16 +5455,14 @@ export const LinuxParameters = /* @__PURE__ */ initializeSchema(() =>
 export type LinuxParameters = typeof LinuxParameters.Type;
 
 export const EFSVolumeConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    fileSystemId: Schema.String,
-    rootDirectory: Schema.optionalKey(Schema.String),
-    transitEncryption: Schema.optionalKey(EFSTransitEncryption),
-    transitEncryptionPort: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    fileSystemId: Schema_String,
+    rootDirectory: optionalKey(Schema_String),
+    transitEncryption: optionalKey(EFSTransitEncryption),
+    transitEncryptionPort: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    authorizationConfig: Schema.optionalKey(EFSAuthorizationConfig),
+    authorizationConfig: optionalKey(EFSAuthorizationConfig),
   }).annotate({ identifier: "EFSVolumeConfiguration" }),
 );
 
@@ -5849,8 +5470,8 @@ export type EFSVolumeConfiguration = typeof EFSVolumeConfiguration.Type;
 
 export const GatewayElbAccessLogConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      destination: Schema.optionalKey(GatewayElbAccessLogDestination),
+    Struct({
+      destination: optionalKey(GatewayElbAccessLogDestination),
     }).annotate({ identifier: "GatewayElbAccessLogConfiguration" }),
   );
 
@@ -5858,14 +5479,14 @@ export type GatewayElbAccessLogConfiguration =
   typeof GatewayElbAccessLogConfiguration.Type;
 
 export const GatewayConnection = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    gatewayArn: Schema.optionalKey(Schema.String),
-    gatewayRouteArn: Schema.optionalKey(Schema.String),
-    portName: Schema.optionalKey(Schema.String),
-    serviceUrl: Schema.optionalKey(Schema.String),
-    accessType: Schema.optionalKey(AccessType),
-    status: Schema.optionalKey(GatewayRouteStatus),
-    resources: Schema.optionalKey(GatewayConnectionResources),
+  Struct({
+    gatewayArn: optionalKey(Schema_String),
+    gatewayRouteArn: optionalKey(Schema_String),
+    portName: optionalKey(Schema_String),
+    serviceUrl: optionalKey(Schema_String),
+    accessType: optionalKey(AccessType),
+    status: optionalKey(GatewayRouteStatus),
+    resources: optionalKey(GatewayConnectionResources),
   }).annotate({ identifier: "GatewayConnection" }),
 );
 
@@ -5873,7 +5494,7 @@ export type GatewayConnection = typeof GatewayConnection.Type;
 
 export const ServiceConnectTestTrafficRules = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       header: ServiceConnectTestTrafficHeaderRules,
     }).annotate({ identifier: "ServiceConnectTestTrafficRules" }),
 );
@@ -5883,34 +5504,26 @@ export type ServiceConnectTestTrafficRules =
 
 export const ServiceManagedEBSVolumeConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      encrypted: Schema.optionalKey(Schema.Boolean),
-      kmsKeyId: Schema.optionalKey(Schema.String),
-      volumeType: Schema.optionalKey(Schema.String),
-      sizeInGiB: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      encrypted: optionalKey(Schema_Boolean),
+      kmsKeyId: optionalKey(Schema_String),
+      volumeType: optionalKey(Schema_String),
+      sizeInGiB: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      snapshotId: Schema.optionalKey(Schema.String),
-      volumeInitializationRate: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      snapshotId: optionalKey(Schema_String),
+      volumeInitializationRate: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      iops: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      iops: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      throughput: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      throughput: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      tagSpecifications: Schema.optionalKey(Schema.Array(EBSTagSpecification)),
-      roleArn: Schema.String,
-      filesystemType: Schema.optionalKey(TaskFilesystemType),
+      tagSpecifications: optionalKey(Schema_Array(EBSTagSpecification)),
+      roleArn: Schema_String,
+      filesystemType: optionalKey(TaskFilesystemType),
     }).annotate({ identifier: "ServiceManagedEBSVolumeConfiguration" }),
   );
 
@@ -5919,37 +5532,27 @@ export type ServiceManagedEBSVolumeConfiguration =
 
 export const TaskManagedEBSVolumeConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      encrypted: Schema.optionalKey(Schema.Boolean),
-      kmsKeyId: Schema.optionalKey(Schema.String),
-      volumeType: Schema.optionalKey(Schema.String),
-      sizeInGiB: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      encrypted: optionalKey(Schema_Boolean),
+      kmsKeyId: optionalKey(Schema_String),
+      volumeType: optionalKey(Schema_String),
+      sizeInGiB: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      snapshotId: Schema.optionalKey(Schema.String),
-      volumeInitializationRate: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      snapshotId: optionalKey(Schema_String),
+      volumeInitializationRate: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      iops: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      iops: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      throughput: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      throughput: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      tagSpecifications: Schema.optionalKey(Schema.Array(EBSTagSpecification)),
-      roleArn: Schema.String,
-      terminationPolicy: Schema.optionalKey(
-        TaskManagedEBSVolumeTerminationPolicy,
-      ),
-      filesystemType: Schema.optionalKey(TaskFilesystemType),
+      tagSpecifications: optionalKey(Schema_Array(EBSTagSpecification)),
+      roleArn: Schema_String,
+      terminationPolicy: optionalKey(TaskManagedEBSVolumeTerminationPolicy),
+      filesystemType: optionalKey(TaskFilesystemType),
     }).annotate({ identifier: "TaskManagedEBSVolumeConfiguration" }),
   );
 
@@ -5957,35 +5560,22 @@ export type TaskManagedEBSVolumeConfiguration =
   typeof TaskManagedEBSVolumeConfiguration.Type;
 
 export const ECSExpressGatewayService = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.optionalKey(Schema.String),
-    serviceName: Schema.optionalKey(Schema.String),
-    serviceArn: Schema.optionalKey(Schema.String),
-    infrastructureRoleArn: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(ExpressGatewayServiceStatus),
-    currentDeployment: Schema.optionalKey(Schema.String),
-    activeConfigurations: Schema.optionalKey(
-      Schema.Array(ExpressGatewayServiceConfiguration),
+  Struct({
+    cluster: optionalKey(Schema_String),
+    serviceName: optionalKey(Schema_String),
+    serviceArn: optionalKey(Schema_String),
+    infrastructureRoleArn: optionalKey(Schema_String),
+    status: optionalKey(ExpressGatewayServiceStatus),
+    currentDeployment: optionalKey(Schema_String),
+    activeConfigurations: optionalKey(
+      Schema_Array(ExpressGatewayServiceConfiguration),
     ),
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    updatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    updatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ECSExpressGatewayService" }),
 );
@@ -5994,23 +5584,17 @@ export type ECSExpressGatewayService = typeof ECSExpressGatewayService.Type;
 
 export const UpdatedExpressGatewayService = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      serviceArn: Schema.optionalKey(Schema.String),
-      cluster: Schema.optionalKey(Schema.String),
-      serviceName: Schema.optionalKey(Schema.String),
-      status: Schema.optionalKey(ExpressGatewayServiceStatus),
-      targetConfiguration: Schema.optionalKey(
-        ExpressGatewayServiceConfiguration,
+    Struct({
+      serviceArn: optionalKey(Schema_String),
+      cluster: optionalKey(Schema_String),
+      serviceName: optionalKey(Schema_String),
+      status: optionalKey(ExpressGatewayServiceStatus),
+      targetConfiguration: optionalKey(ExpressGatewayServiceConfiguration),
+      createdAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      createdAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-      updatedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      updatedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "UpdatedExpressGatewayService" }),
 );
@@ -6020,28 +5604,22 @@ export type UpdatedExpressGatewayService =
 
 export const SubmitTaskStateChangeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      cluster: Schema.optionalKey(Schema.String),
-      task: Schema.optionalKey(Schema.String),
-      status: Schema.optionalKey(Schema.String),
-      reason: Schema.optionalKey(Schema.String),
-      containers: Schema.optionalKey(Schema.Array(ContainerStateChange)),
-      attachments: Schema.optionalKey(Schema.Array(AttachmentStateChange)),
-      managedAgents: Schema.optionalKey(Schema.Array(ManagedAgentStateChange)),
-      pullStartedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      cluster: optionalKey(Schema_String),
+      task: optionalKey(Schema_String),
+      status: optionalKey(Schema_String),
+      reason: optionalKey(Schema_String),
+      containers: optionalKey(Schema_Array(ContainerStateChange)),
+      attachments: optionalKey(Schema_Array(AttachmentStateChange)),
+      managedAgents: optionalKey(Schema_Array(ManagedAgentStateChange)),
+      pullStartedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      pullStoppedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      pullStoppedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      executionStoppedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      executionStoppedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
 );
@@ -6050,196 +5628,136 @@ export type SubmitTaskStateChangeRequest =
   typeof SubmitTaskStateChangeRequest.Type;
 
 export const CreateClusterRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.optionalKey(Schema.String),
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+  Struct({
+    clusterName: optionalKey(Schema_String),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    settings: optionalKey(Schema_Array(ClusterSetting)),
+    configuration: optionalKey(ClusterConfiguration),
+    capacityProviders: optionalKey(Schema_Array(Schema_String)),
+    defaultCapacityProviderStrategy: optionalKey(
+      Schema_Array(CapacityProviderStrategyItem),
     ),
-    settings: Schema.optionalKey(Schema.Array(ClusterSetting)),
-    configuration: Schema.optionalKey(ClusterConfiguration),
-    capacityProviders: Schema.optionalKey(Schema.Array(Schema.String)),
-    defaultCapacityProviderStrategy: Schema.optionalKey(
-      Schema.Array(CapacityProviderStrategyItem),
-    ),
-    serviceConnectDefaults: Schema.optionalKey(
-      ClusterServiceConnectDefaultsRequest,
-    ),
+    serviceConnectDefaults: optionalKey(ClusterServiceConnectDefaultsRequest),
   }),
 );
 
 export type CreateClusterRequest = typeof CreateClusterRequest.Type;
 
 export const UpdateClusterRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.String,
-    settings: Schema.optionalKey(Schema.Array(ClusterSetting)),
-    configuration: Schema.optionalKey(ClusterConfiguration),
-    serviceConnectDefaults: Schema.optionalKey(
-      ClusterServiceConnectDefaultsRequest,
-    ),
+  Struct({
+    cluster: Schema_String,
+    settings: optionalKey(Schema_Array(ClusterSetting)),
+    configuration: optionalKey(ClusterConfiguration),
+    serviceConnectDefaults: optionalKey(ClusterServiceConnectDefaultsRequest),
   }),
 );
 
 export type UpdateClusterRequest = typeof UpdateClusterRequest.Type;
 
 export const Cluster = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterArn: Schema.optionalKey(Schema.String),
-    clusterName: Schema.optionalKey(Schema.String),
-    configuration: Schema.optionalKey(ClusterConfiguration),
-    status: Schema.optionalKey(Schema.String),
-    registeredContainerInstancesCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    clusterArn: optionalKey(Schema_String),
+    clusterName: optionalKey(Schema_String),
+    configuration: optionalKey(ClusterConfiguration),
+    status: optionalKey(Schema_String),
+    registeredContainerInstancesCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    runningTasksCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    runningTasksCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    pendingTasksCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    pendingTasksCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    activeServicesCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    activeServicesCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    statistics: Schema.optionalKey(Schema.Array(KeyValuePair)),
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    statistics: optionalKey(Schema_Array(KeyValuePair)),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    settings: optionalKey(Schema_Array(ClusterSetting)),
+    capacityProviders: optionalKey(Schema_Array(Schema_String)),
+    defaultCapacityProviderStrategy: optionalKey(
+      Schema_Array(CapacityProviderStrategyItem),
     ),
-    settings: Schema.optionalKey(Schema.Array(ClusterSetting)),
-    capacityProviders: Schema.optionalKey(Schema.Array(Schema.String)),
-    defaultCapacityProviderStrategy: Schema.optionalKey(
-      Schema.Array(CapacityProviderStrategyItem),
-    ),
-    attachments: Schema.optionalKey(Schema.Array(Attachment)),
-    attachmentsStatus: Schema.optionalKey(Schema.String),
-    serviceConnectDefaults: Schema.optionalKey(ClusterServiceConnectDefaults),
+    attachments: optionalKey(Schema_Array(Attachment)),
+    attachmentsStatus: optionalKey(Schema_String),
+    serviceConnectDefaults: optionalKey(ClusterServiceConnectDefaults),
   }).annotate({ identifier: "Cluster" }),
 );
 
 export type Cluster = typeof Cluster.Type;
 
 export const CreateTaskSetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    service: Schema.String,
-    cluster: Schema.String,
-    externalId: Schema.optionalKey(Schema.String),
-    taskDefinition: Schema.String,
-    networkConfiguration: Schema.optionalKey(NetworkConfiguration),
-    loadBalancers: Schema.optionalKey(Schema.Array(LoadBalancer)),
-    serviceRegistries: Schema.optionalKey(Schema.Array(ServiceRegistry)),
-    launchType: Schema.optionalKey(LaunchType),
-    capacityProviderStrategy: Schema.optionalKey(
-      Schema.Array(CapacityProviderStrategyItem),
+  Struct({
+    service: Schema_String,
+    cluster: Schema_String,
+    externalId: optionalKey(Schema_String),
+    taskDefinition: Schema_String,
+    networkConfiguration: optionalKey(NetworkConfiguration),
+    loadBalancers: optionalKey(Schema_Array(LoadBalancer)),
+    serviceRegistries: optionalKey(Schema_Array(ServiceRegistry)),
+    launchType: optionalKey(LaunchType),
+    capacityProviderStrategy: optionalKey(
+      Schema_Array(CapacityProviderStrategyItem),
     ),
-    platformVersion: Schema.optionalKey(Schema.String),
-    scale: Schema.optionalKey(Scale),
-    clientToken: Schema.optionalKey(Schema.String),
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
+    platformVersion: optionalKey(Schema_String),
+    scale: optionalKey(Scale),
+    clientToken: optionalKey(Schema_String),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
   }),
 );
 
 export type CreateTaskSetRequest = typeof CreateTaskSetRequest.Type;
 
 export const TaskSet = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    id: Schema.optionalKey(Schema.String),
-    taskSetArn: Schema.optionalKey(Schema.String),
-    serviceArn: Schema.optionalKey(Schema.String),
-    clusterArn: Schema.optionalKey(Schema.String),
-    startedBy: Schema.optionalKey(Schema.String),
-    externalId: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(Schema.String),
-    taskDefinition: Schema.optionalKey(Schema.String),
-    computedDesiredCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    id: optionalKey(Schema_String),
+    taskSetArn: optionalKey(Schema_String),
+    serviceArn: optionalKey(Schema_String),
+    clusterArn: optionalKey(Schema_String),
+    startedBy: optionalKey(Schema_String),
+    externalId: optionalKey(Schema_String),
+    status: optionalKey(Schema_String),
+    taskDefinition: optionalKey(Schema_String),
+    computedDesiredCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    pendingCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    pendingCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    runningCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    runningCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    updatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    updatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    launchType: Schema.optionalKey(LaunchType),
-    capacityProviderStrategy: Schema.optionalKey(
-      Schema.Array(CapacityProviderStrategyItem),
+    launchType: optionalKey(LaunchType),
+    capacityProviderStrategy: optionalKey(
+      Schema_Array(CapacityProviderStrategyItem),
     ),
-    platformVersion: Schema.optionalKey(Schema.String),
-    platformFamily: Schema.optionalKey(Schema.String),
-    networkConfiguration: Schema.optionalKey(NetworkConfiguration),
-    loadBalancers: Schema.optionalKey(Schema.Array(LoadBalancer)),
-    serviceRegistries: Schema.optionalKey(Schema.Array(ServiceRegistry)),
-    scale: Schema.optionalKey(Scale),
-    stabilityStatus: Schema.optionalKey(StabilityStatus),
-    stabilityStatusAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    platformVersion: optionalKey(Schema_String),
+    platformFamily: optionalKey(Schema_String),
+    networkConfiguration: optionalKey(NetworkConfiguration),
+    loadBalancers: optionalKey(Schema_Array(LoadBalancer)),
+    serviceRegistries: optionalKey(Schema_Array(ServiceRegistry)),
+    scale: optionalKey(Scale),
+    stabilityStatus: optionalKey(StabilityStatus),
+    stabilityStatusAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    fargateEphemeralStorage: Schema.optionalKey(DeploymentEphemeralStorage),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    fargateEphemeralStorage: optionalKey(DeploymentEphemeralStorage),
   }).annotate({ identifier: "TaskSet" }),
 );
 
 export type TaskSet = typeof TaskSet.Type;
 
 export const DescribeDaemonResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    daemon: Schema.optionalKey(DaemonDetail),
+  Struct({
+    daemon: optionalKey(DaemonDetail),
   }),
 );
 
@@ -6247,9 +5765,9 @@ export type DescribeDaemonResponse = typeof DescribeDaemonResponse.Type;
 
 export const DescribeDaemonDeploymentsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      failures: Schema.optionalKey(Schema.Array(Failure)),
-      daemonDeployments: Schema.optionalKey(Schema.Array(DaemonDeployment)),
+    Struct({
+      failures: optionalKey(Schema_Array(Failure)),
+      daemonDeployments: optionalKey(Schema_Array(DaemonDeployment)),
     }),
   );
 
@@ -6258,9 +5776,9 @@ export type DescribeDaemonDeploymentsResponse =
 
 export const DescribeGatewayResourcesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      gatewayResources: Schema.optionalKey(GatewayResources),
-      nextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      gatewayResources: optionalKey(GatewayResources),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6269,14 +5787,12 @@ export type DescribeGatewayResourcesResponse =
 
 export const CreateManagedInstancesProviderConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      infrastructureRoleArn: Schema.String,
+    Struct({
+      infrastructureRoleArn: Schema_String,
       instanceLaunchTemplate: InstanceLaunchTemplate,
-      propagateTags: Schema.optionalKey(PropagateMITags),
-      infrastructureOptimization: Schema.optionalKey(
-        InfrastructureOptimization,
-      ),
-      autoRepairConfiguration: Schema.optionalKey(AutoRepairConfiguration),
+      propagateTags: optionalKey(PropagateMITags),
+      infrastructureOptimization: optionalKey(InfrastructureOptimization),
+      autoRepairConfiguration: optionalKey(AutoRepairConfiguration),
     }).annotate({ identifier: "CreateManagedInstancesProviderConfiguration" }),
   );
 
@@ -6284,12 +5800,12 @@ export type CreateManagedInstancesProviderConfiguration =
   typeof CreateManagedInstancesProviderConfiguration.Type;
 
 export const ManagedInstancesProvider = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    infrastructureRoleArn: Schema.optionalKey(Schema.String),
-    instanceLaunchTemplate: Schema.optionalKey(InstanceLaunchTemplate),
-    propagateTags: Schema.optionalKey(PropagateMITags),
-    infrastructureOptimization: Schema.optionalKey(InfrastructureOptimization),
-    autoRepairConfiguration: Schema.optionalKey(AutoRepairConfiguration),
+  Struct({
+    infrastructureRoleArn: optionalKey(Schema_String),
+    instanceLaunchTemplate: optionalKey(InstanceLaunchTemplate),
+    propagateTags: optionalKey(PropagateMITags),
+    infrastructureOptimization: optionalKey(InfrastructureOptimization),
+    autoRepairConfiguration: optionalKey(AutoRepairConfiguration),
   }).annotate({ identifier: "ManagedInstancesProvider" }),
 );
 
@@ -6297,14 +5813,12 @@ export type ManagedInstancesProvider = typeof ManagedInstancesProvider.Type;
 
 export const UpdateManagedInstancesProviderConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      infrastructureRoleArn: Schema.String,
+    Struct({
+      infrastructureRoleArn: Schema_String,
       instanceLaunchTemplate: InstanceLaunchTemplateUpdate,
-      propagateTags: Schema.optionalKey(PropagateMITags),
-      infrastructureOptimization: Schema.optionalKey(
-        InfrastructureOptimization,
-      ),
-      autoRepairConfiguration: Schema.optionalKey(AutoRepairConfiguration),
+      propagateTags: optionalKey(PropagateMITags),
+      infrastructureOptimization: optionalKey(InfrastructureOptimization),
+      autoRepairConfiguration: optionalKey(AutoRepairConfiguration),
     }).annotate({ identifier: "UpdateManagedInstancesProviderConfiguration" }),
   );
 
@@ -6312,293 +5826,238 @@ export type UpdateManagedInstancesProviderConfiguration =
   typeof UpdateManagedInstancesProviderConfiguration.Type;
 
 export const DeploymentConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    deploymentCircuitBreaker: Schema.optionalKey(DeploymentCircuitBreaker),
-    maximumPercent: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    deploymentCircuitBreaker: optionalKey(DeploymentCircuitBreaker),
+    maximumPercent: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    minimumHealthyPercent: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    minimumHealthyPercent: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    alarms: Schema.optionalKey(DeploymentAlarms),
-    strategy: Schema.optionalKey(DeploymentStrategy),
-    bakeTimeInMinutes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    alarms: optionalKey(DeploymentAlarms),
+    strategy: optionalKey(DeploymentStrategy),
+    bakeTimeInMinutes: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    lifecycleHooks: Schema.optionalKey(Schema.Array(DeploymentLifecycleHook)),
-    linearConfiguration: Schema.optionalKey(LinearConfiguration),
-    canaryConfiguration: Schema.optionalKey(CanaryConfiguration),
-    earlySuccessCriteria: Schema.optionalKey(DeploymentEarlySuccessCriteria),
+    lifecycleHooks: optionalKey(Schema_Array(DeploymentLifecycleHook)),
+    linearConfiguration: optionalKey(LinearConfiguration),
+    canaryConfiguration: optionalKey(CanaryConfiguration),
+    earlySuccessCriteria: optionalKey(DeploymentEarlySuccessCriteria),
   }).annotate({ identifier: "DeploymentConfiguration" }),
 );
 
 export type DeploymentConfiguration = typeof DeploymentConfiguration.Type;
 
 export const ContainerInstance = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    containerInstanceArn: Schema.optionalKey(Schema.String),
-    ec2InstanceId: Schema.optionalKey(Schema.String),
-    capacityProviderName: Schema.optionalKey(Schema.String),
-    version: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    containerInstanceArn: optionalKey(Schema_String),
+    ec2InstanceId: optionalKey(Schema_String),
+    capacityProviderName: optionalKey(Schema_String),
+    version: optionalKey(
+      Schema_Number.annotate({ format: "int64", default: 0 }).check(isInt()),
     ),
-    versionInfo: Schema.optionalKey(VersionInfo),
-    remainingResources: Schema.optionalKey(Schema.Array(Resource)),
-    registeredResources: Schema.optionalKey(Schema.Array(Resource)),
-    status: Schema.optionalKey(Schema.String),
-    statusReason: Schema.optionalKey(Schema.String),
-    agentConnected: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    versionInfo: optionalKey(VersionInfo),
+    remainingResources: optionalKey(Schema_Array(Resource)),
+    registeredResources: optionalKey(Schema_Array(Resource)),
+    status: optionalKey(Schema_String),
+    statusReason: optionalKey(Schema_String),
+    agentConnected: optionalKey(Schema_Boolean.annotate({ default: false })),
+    runningTasksCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    runningTasksCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    pendingTasksCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    pendingTasksCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    agentUpdateStatus: optionalKey(AgentUpdateStatus),
+    attributes: optionalKey(Schema_Array(Attribute)),
+    registeredAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    agentUpdateStatus: Schema.optionalKey(AgentUpdateStatus),
-    attributes: Schema.optionalKey(Schema.Array(Attribute)),
-    registeredAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    attachments: Schema.optionalKey(Schema.Array(Attachment)),
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    healthStatus: Schema.optionalKey(ContainerInstanceHealthStatus),
-    gpuDevices: Schema.optionalKey(Schema.Array(GpuDevice)),
+    attachments: optionalKey(Schema_Array(Attachment)),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    healthStatus: optionalKey(ContainerInstanceHealthStatus),
+    gpuDevices: optionalKey(Schema_Array(GpuDevice)),
   }).annotate({ identifier: "ContainerInstance" }),
 );
 
 export type ContainerInstance = typeof ContainerInstance.Type;
 
 export const GatewayRoute = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    gatewayRouteArn: Schema.optionalKey(Schema.String),
-    serviceArn: Schema.optionalKey(Schema.String),
-    serviceContainerPortName: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(GatewayRouteStatus),
-    serviceUrl: Schema.optionalKey(Schema.String),
-    resources: Schema.optionalKey(GatewayRouteResources),
+  Struct({
+    gatewayRouteArn: optionalKey(Schema_String),
+    serviceArn: optionalKey(Schema_String),
+    serviceContainerPortName: optionalKey(Schema_String),
+    status: optionalKey(GatewayRouteStatus),
+    serviceUrl: optionalKey(Schema_String),
+    resources: optionalKey(GatewayRouteResources),
   }).annotate({ identifier: "GatewayRoute" }),
 );
 
 export type GatewayRoute = typeof GatewayRoute.Type;
 
 export const ContainerOverride = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(Schema.String),
-    command: Schema.optionalKey(Schema.Array(Schema.String)),
-    environment: Schema.optionalKey(
-      Schema.Array(KeyValuePair).annotate({ format: "password" }),
+  Struct({
+    name: optionalKey(Schema_String),
+    command: optionalKey(Schema_Array(Schema_String)),
+    environment: optionalKey(
+      Schema_Array(KeyValuePair).annotate({ format: "password" }),
     ),
-    environmentFiles: Schema.optionalKey(Schema.Array(EnvironmentFile)),
-    cpu: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    environmentFiles: optionalKey(Schema_Array(EnvironmentFile)),
+    cpu: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    memory: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    memory: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    memoryReservation: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    memoryReservation: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    resourceRequirements: Schema.optionalKey(Schema.Array(ResourceRequirement)),
+    resourceRequirements: optionalKey(Schema_Array(ResourceRequirement)),
   }).annotate({ identifier: "ContainerOverride" }),
 );
 
 export type ContainerOverride = typeof ContainerOverride.Type;
 
 export const DaemonContainerDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(Schema.String),
-    image: Schema.String,
-    memory: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    name: optionalKey(Schema_String),
+    image: Schema_String,
+    memory: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    memoryReservation: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    memoryReservation: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    repositoryCredentials: Schema.optionalKey(RepositoryCredentials),
-    healthCheck: Schema.optionalKey(HealthCheck),
-    cpu: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    repositoryCredentials: optionalKey(RepositoryCredentials),
+    healthCheck: optionalKey(HealthCheck),
+    cpu: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    essential: Schema.optionalKey(Schema.Boolean),
-    entryPoint: Schema.optionalKey(Schema.Array(Schema.String)),
-    command: Schema.optionalKey(Schema.Array(Schema.String)),
-    workingDirectory: Schema.optionalKey(Schema.String),
-    environmentFiles: Schema.optionalKey(Schema.Array(EnvironmentFile)),
-    environment: Schema.optionalKey(
-      Schema.Array(KeyValuePair).annotate({ format: "password" }),
+    essential: optionalKey(Schema_Boolean),
+    entryPoint: optionalKey(Schema_Array(Schema_String)),
+    command: optionalKey(Schema_Array(Schema_String)),
+    workingDirectory: optionalKey(Schema_String),
+    environmentFiles: optionalKey(Schema_Array(EnvironmentFile)),
+    environment: optionalKey(
+      Schema_Array(KeyValuePair).annotate({ format: "password" }),
     ),
-    secrets: Schema.optionalKey(Schema.Array(Secret)),
-    readonlyRootFilesystem: Schema.optionalKey(Schema.Boolean),
-    mountPoints: Schema.optionalKey(Schema.Array(MountPoint)),
-    logConfiguration: Schema.optionalKey(LogConfiguration),
-    firelensConfiguration: Schema.optionalKey(FirelensConfiguration),
-    privileged: Schema.optionalKey(Schema.Boolean),
-    user: Schema.optionalKey(Schema.String),
-    ulimits: Schema.optionalKey(Schema.Array(Ulimit)),
-    linuxParameters: Schema.optionalKey(DaemonLinuxParameters),
-    dependsOn: Schema.optionalKey(Schema.Array(ContainerDependency)),
-    startTimeout: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    secrets: optionalKey(Schema_Array(Secret)),
+    readonlyRootFilesystem: optionalKey(Schema_Boolean),
+    mountPoints: optionalKey(Schema_Array(MountPoint)),
+    logConfiguration: optionalKey(LogConfiguration),
+    firelensConfiguration: optionalKey(FirelensConfiguration),
+    privileged: optionalKey(Schema_Boolean),
+    user: optionalKey(Schema_String),
+    ulimits: optionalKey(Schema_Array(Ulimit)),
+    linuxParameters: optionalKey(DaemonLinuxParameters),
+    dependsOn: optionalKey(Schema_Array(ContainerDependency)),
+    startTimeout: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    stopTimeout: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    stopTimeout: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    systemControls: Schema.optionalKey(Schema.Array(SystemControl)),
-    interactive: Schema.optionalKey(Schema.Boolean),
-    pseudoTerminal: Schema.optionalKey(Schema.Boolean),
-    restartPolicy: Schema.optionalKey(ContainerRestartPolicy),
+    systemControls: optionalKey(Schema_Array(SystemControl)),
+    interactive: optionalKey(Schema_Boolean),
+    pseudoTerminal: optionalKey(Schema_Boolean),
+    restartPolicy: optionalKey(ContainerRestartPolicy),
   }).annotate({ identifier: "DaemonContainerDefinition" }),
 );
 
 export type DaemonContainerDefinition = typeof DaemonContainerDefinition.Type;
 
 export const ContainerDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(Schema.String),
-    image: Schema.optionalKey(Schema.String),
-    repositoryCredentials: Schema.optionalKey(RepositoryCredentials),
-    cpu: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    name: optionalKey(Schema_String),
+    image: optionalKey(Schema_String),
+    repositoryCredentials: optionalKey(RepositoryCredentials),
+    cpu: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    memory: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    memory: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    memoryReservation: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    memoryReservation: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    links: Schema.optionalKey(Schema.Array(Schema.String)),
-    portMappings: Schema.optionalKey(Schema.Array(PortMapping)),
-    essential: Schema.optionalKey(Schema.Boolean),
-    restartPolicy: Schema.optionalKey(ContainerRestartPolicy),
-    entryPoint: Schema.optionalKey(Schema.Array(Schema.String)),
-    command: Schema.optionalKey(Schema.Array(Schema.String)),
-    environment: Schema.optionalKey(
-      Schema.Array(KeyValuePair).annotate({ format: "password" }),
+    links: optionalKey(Schema_Array(Schema_String)),
+    portMappings: optionalKey(Schema_Array(PortMapping)),
+    essential: optionalKey(Schema_Boolean),
+    restartPolicy: optionalKey(ContainerRestartPolicy),
+    entryPoint: optionalKey(Schema_Array(Schema_String)),
+    command: optionalKey(Schema_Array(Schema_String)),
+    environment: optionalKey(
+      Schema_Array(KeyValuePair).annotate({ format: "password" }),
     ),
-    environmentFiles: Schema.optionalKey(Schema.Array(EnvironmentFile)),
-    mountPoints: Schema.optionalKey(Schema.Array(MountPoint)),
-    volumesFrom: Schema.optionalKey(Schema.Array(VolumeFrom)),
-    linuxParameters: Schema.optionalKey(LinuxParameters),
-    secrets: Schema.optionalKey(Schema.Array(Secret)),
-    dependsOn: Schema.optionalKey(Schema.Array(ContainerDependency)),
-    startTimeout: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    environmentFiles: optionalKey(Schema_Array(EnvironmentFile)),
+    mountPoints: optionalKey(Schema_Array(MountPoint)),
+    volumesFrom: optionalKey(Schema_Array(VolumeFrom)),
+    linuxParameters: optionalKey(LinuxParameters),
+    secrets: optionalKey(Schema_Array(Secret)),
+    dependsOn: optionalKey(Schema_Array(ContainerDependency)),
+    startTimeout: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    stopTimeout: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    stopTimeout: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    versionConsistency: Schema.optionalKey(VersionConsistency),
-    hostname: Schema.optionalKey(Schema.String),
-    user: Schema.optionalKey(Schema.String),
-    workingDirectory: Schema.optionalKey(Schema.String),
-    disableNetworking: Schema.optionalKey(Schema.Boolean),
-    privileged: Schema.optionalKey(Schema.Boolean),
-    readonlyRootFilesystem: Schema.optionalKey(Schema.Boolean),
-    dnsServers: Schema.optionalKey(Schema.Array(Schema.String)),
-    dnsSearchDomains: Schema.optionalKey(Schema.Array(Schema.String)),
-    extraHosts: Schema.optionalKey(Schema.Array(HostEntry)),
-    dockerSecurityOptions: Schema.optionalKey(Schema.Array(Schema.String)),
-    interactive: Schema.optionalKey(Schema.Boolean),
-    pseudoTerminal: Schema.optionalKey(Schema.Boolean),
-    dockerLabels: Schema.optionalKey(DockerLabelsMap),
-    ulimits: Schema.optionalKey(Schema.Array(Ulimit)),
-    logConfiguration: Schema.optionalKey(LogConfiguration),
-    healthCheck: Schema.optionalKey(HealthCheck),
-    systemControls: Schema.optionalKey(Schema.Array(SystemControl)),
-    resourceRequirements: Schema.optionalKey(Schema.Array(ResourceRequirement)),
-    firelensConfiguration: Schema.optionalKey(FirelensConfiguration),
-    credentialSpecs: Schema.optionalKey(Schema.Array(Schema.String)),
+    versionConsistency: optionalKey(VersionConsistency),
+    hostname: optionalKey(Schema_String),
+    user: optionalKey(Schema_String),
+    workingDirectory: optionalKey(Schema_String),
+    disableNetworking: optionalKey(Schema_Boolean),
+    privileged: optionalKey(Schema_Boolean),
+    readonlyRootFilesystem: optionalKey(Schema_Boolean),
+    dnsServers: optionalKey(Schema_Array(Schema_String)),
+    dnsSearchDomains: optionalKey(Schema_Array(Schema_String)),
+    extraHosts: optionalKey(Schema_Array(HostEntry)),
+    dockerSecurityOptions: optionalKey(Schema_Array(Schema_String)),
+    interactive: optionalKey(Schema_Boolean),
+    pseudoTerminal: optionalKey(Schema_Boolean),
+    dockerLabels: optionalKey(DockerLabelsMap),
+    ulimits: optionalKey(Schema_Array(Ulimit)),
+    logConfiguration: optionalKey(LogConfiguration),
+    healthCheck: optionalKey(HealthCheck),
+    systemControls: optionalKey(Schema_Array(SystemControl)),
+    resourceRequirements: optionalKey(Schema_Array(ResourceRequirement)),
+    firelensConfiguration: optionalKey(FirelensConfiguration),
+    credentialSpecs: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "ContainerDefinition" }),
 );
 
 export type ContainerDefinition = typeof ContainerDefinition.Type;
 
 export const Volume = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(Schema.String),
-    host: Schema.optionalKey(HostVolumeProperties),
-    dockerVolumeConfiguration: Schema.optionalKey(DockerVolumeConfiguration),
-    efsVolumeConfiguration: Schema.optionalKey(EFSVolumeConfiguration),
-    s3filesVolumeConfiguration: Schema.optionalKey(S3FilesVolumeConfiguration),
-    fsxWindowsFileServerVolumeConfiguration: Schema.optionalKey(
+  Struct({
+    name: optionalKey(Schema_String),
+    host: optionalKey(HostVolumeProperties),
+    dockerVolumeConfiguration: optionalKey(DockerVolumeConfiguration),
+    efsVolumeConfiguration: optionalKey(EFSVolumeConfiguration),
+    s3filesVolumeConfiguration: optionalKey(S3FilesVolumeConfiguration),
+    fsxWindowsFileServerVolumeConfiguration: optionalKey(
       FSxWindowsFileServerVolumeConfiguration,
     ),
-    configuredAtLaunch: Schema.optionalKey(Schema.Boolean),
+    configuredAtLaunch: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "Volume" }),
 );
 
 export type Volume = typeof Volume.Type;
 
 export const HostSharedAlbConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    networkConfiguration: Schema.optionalKey(GatewayElbNetworkConfiguration),
-    scheme: Schema.optionalKey(GatewayElbScheme),
-    webACLArn: Schema.optionalKey(Schema.String),
-    accessLogs: Schema.optionalKey(GatewayElbAccessLogConfiguration),
-    port: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    networkConfiguration: optionalKey(GatewayElbNetworkConfiguration),
+    scheme: optionalKey(GatewayElbScheme),
+    webACLArn: optionalKey(Schema_String),
+    accessLogs: optionalKey(GatewayElbAccessLogConfiguration),
+    port: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    protocol: Schema.optionalKey(GatewayAlbProtocol),
-    maxAlbCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    protocol: optionalKey(GatewayAlbProtocol),
+    maxAlbCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    httpDesync: Schema.optionalKey(GatewayAlbDesyncMitigationMode),
-    testTrafficRules: Schema.optionalKey(GatewayAlbTestTrafficRules),
+    httpDesync: optionalKey(GatewayAlbDesyncMitigationMode),
+    testTrafficRules: optionalKey(GatewayAlbTestTrafficRules),
   }).annotate({ identifier: "HostSharedAlbConfiguration" }),
 );
 
@@ -6606,19 +6065,15 @@ export type HostSharedAlbConfiguration = typeof HostSharedAlbConfiguration.Type;
 
 export const UpdateGatewayAlbConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      networkConfiguration: Schema.optionalKey(
-        UpdateGatewayNetworkConfiguration,
+    Struct({
+      networkConfiguration: optionalKey(UpdateGatewayNetworkConfiguration),
+      maxAlbCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      maxAlbCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
-      ),
-      webACLArn: Schema.optionalKey(Schema.String),
-      accessLogs: Schema.optionalKey(GatewayElbAccessLogConfiguration),
-      httpDesync: Schema.optionalKey(GatewayAlbDesyncMitigationMode),
-      testTrafficRules: Schema.optionalKey(GatewayAlbTestTrafficRules),
+      webACLArn: optionalKey(Schema_String),
+      accessLogs: optionalKey(GatewayElbAccessLogConfiguration),
+      httpDesync: optionalKey(GatewayAlbDesyncMitigationMode),
+      testTrafficRules: optionalKey(GatewayAlbTestTrafficRules),
     }).annotate({ identifier: "UpdateGatewayAlbConfiguration" }),
 );
 
@@ -6627,29 +6082,23 @@ export type UpdateGatewayAlbConfiguration =
 
 export const DescribeGatewayAlbConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      networkConfiguration: Schema.optionalKey(GatewayElbNetworkConfiguration),
-      scheme: Schema.optionalKey(GatewayElbScheme),
-      accessLogs: Schema.optionalKey(GatewayElbAccessLogConfiguration),
-      webACLArn: Schema.optionalKey(Schema.String),
-      port: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      networkConfiguration: optionalKey(GatewayElbNetworkConfiguration),
+      scheme: optionalKey(GatewayElbScheme),
+      accessLogs: optionalKey(GatewayElbAccessLogConfiguration),
+      webACLArn: optionalKey(Schema_String),
+      port: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      protocol: Schema.optionalKey(GatewayAlbProtocol),
-      maxAlbCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      protocol: optionalKey(GatewayAlbProtocol),
+      maxAlbCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      currentAlbCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      currentAlbCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      httpDesync: Schema.optionalKey(GatewayAlbDesyncMitigationMode),
-      testTrafficRules: Schema.optionalKey(GatewayAlbTestTrafficRules),
+      httpDesync: optionalKey(GatewayAlbDesyncMitigationMode),
+      testTrafficRules: optionalKey(GatewayAlbTestTrafficRules),
     }).annotate({ identifier: "DescribeGatewayAlbConfiguration" }),
 );
 
@@ -6657,20 +6106,14 @@ export type DescribeGatewayAlbConfiguration =
   typeof DescribeGatewayAlbConfiguration.Type;
 
 export const ECSManagedResources = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ingressPaths: Schema.optionalKey(Schema.Array(ManagedIngressPath)),
-    autoScaling: Schema.optionalKey(ManagedAutoScaling),
-    metricAlarms: Schema.optionalKey(Schema.Array(ManagedMetricAlarm)),
-    serviceSecurityGroups: Schema.optionalKey(
-      Schema.Array(ManagedSecurityGroup),
-    ),
-    logGroups: Schema.optionalKey(Schema.Array(ManagedLogGroup)),
-    gatewayConnections: Schema.optionalKey(
-      Schema.Array(GatewayConnection).check(
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+  Struct({
+    ingressPaths: optionalKey(Schema_Array(ManagedIngressPath)),
+    autoScaling: optionalKey(ManagedAutoScaling),
+    metricAlarms: optionalKey(Schema_Array(ManagedMetricAlarm)),
+    serviceSecurityGroups: optionalKey(Schema_Array(ManagedSecurityGroup)),
+    logGroups: optionalKey(Schema_Array(ManagedLogGroup)),
+    gatewayConnections: optionalKey(
+      Schema_Array(GatewayConnection).check(isMaxLength(5)),
     ),
   }).annotate({ identifier: "ECSManagedResources" }),
 );
@@ -6678,36 +6121,36 @@ export const ECSManagedResources = /* @__PURE__ */ initializeSchema(() =>
 export type ECSManagedResources = typeof ECSManagedResources.Type;
 
 export const ServiceConnectClientAlias = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    port: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    port: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema.isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
-    dnsName: Schema.optionalKey(Schema.String),
-    testTrafficRules: Schema.optionalKey(ServiceConnectTestTrafficRules),
+    dnsName: optionalKey(Schema_String),
+    testTrafficRules: optionalKey(ServiceConnectTestTrafficRules),
   }).annotate({ identifier: "ServiceConnectClientAlias" }),
 );
 
 export type ServiceConnectClientAlias = typeof ServiceConnectClientAlias.Type;
 
 export const ServiceVolumeConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String,
-    managedEBSVolume: Schema.optionalKey(ServiceManagedEBSVolumeConfiguration),
+  Struct({
+    name: Schema_String,
+    managedEBSVolume: optionalKey(ServiceManagedEBSVolumeConfiguration),
   }).annotate({ identifier: "ServiceVolumeConfiguration" }),
 );
 
 export type ServiceVolumeConfiguration = typeof ServiceVolumeConfiguration.Type;
 
 export const TaskVolumeConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String,
-    managedEBSVolume: Schema.optionalKey(TaskManagedEBSVolumeConfiguration),
+  Struct({
+    name: Schema_String,
+    managedEBSVolume: optionalKey(TaskManagedEBSVolumeConfiguration),
   }).annotate({ identifier: "TaskVolumeConfiguration" }),
 );
 
@@ -6715,8 +6158,8 @@ export type TaskVolumeConfiguration = typeof TaskVolumeConfiguration.Type;
 
 export const CreateExpressGatewayServiceResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      service: Schema.optionalKey(ECSExpressGatewayService),
+    Struct({
+      service: optionalKey(ECSExpressGatewayService),
     }),
   );
 
@@ -6737,8 +6180,8 @@ export type DescribeExpressGatewayServiceResponse =
 
 export const UpdateExpressGatewayServiceResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      service: Schema.optionalKey(UpdatedExpressGatewayService),
+    Struct({
+      service: optionalKey(UpdatedExpressGatewayService),
     }),
   );
 
@@ -6746,8 +6189,8 @@ export type UpdateExpressGatewayServiceResponse =
   typeof UpdateExpressGatewayServiceResponse.Type;
 
 export const CreateClusterResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.optionalKey(Cluster),
+  Struct({
+    cluster: optionalKey(Cluster),
   }),
 );
 
@@ -6758,9 +6201,9 @@ export const DeleteClusterResponse = CreateClusterResponse;
 export type DeleteClusterResponse = typeof DeleteClusterResponse.Type;
 
 export const DescribeClustersResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusters: Schema.optionalKey(Schema.Array(Cluster)),
-    failures: Schema.optionalKey(Schema.Array(Failure)),
+  Struct({
+    clusters: optionalKey(Schema_Array(Cluster)),
+    failures: optionalKey(Schema_Array(Failure)),
   }),
 );
 
@@ -6781,8 +6224,8 @@ export type UpdateClusterSettingsResponse =
   typeof UpdateClusterSettingsResponse.Type;
 
 export const CreateTaskSetResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    taskSet: Schema.optionalKey(TaskSet),
+  Struct({
+    taskSet: optionalKey(TaskSet),
   }),
 );
 
@@ -6793,9 +6236,9 @@ export const DeleteTaskSetResponse = CreateTaskSetResponse;
 export type DeleteTaskSetResponse = typeof DeleteTaskSetResponse.Type;
 
 export const DescribeTaskSetsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    taskSets: Schema.optionalKey(Schema.Array(TaskSet)),
-    failures: Schema.optionalKey(Schema.Array(Failure)),
+  Struct({
+    taskSets: optionalKey(Schema_Array(TaskSet)),
+    failures: optionalKey(Schema_Array(Failure)),
   }),
 );
 
@@ -6812,22 +6255,15 @@ export type UpdateTaskSetResponse = typeof UpdateTaskSetResponse.Type;
 
 export const CreateCapacityProviderRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      name: Schema.String,
-      cluster: Schema.optionalKey(Schema.String),
-      autoScalingGroupProvider: Schema.optionalKey(AutoScalingGroupProvider),
-      managedInstancesProvider: Schema.optionalKey(
+    Struct({
+      name: Schema_String,
+      cluster: optionalKey(Schema_String),
+      autoScalingGroupProvider: optionalKey(AutoScalingGroupProvider),
+      managedInstancesProvider: optionalKey(
         CreateManagedInstancesProviderConfiguration,
       ),
-      tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
       ),
     }),
 );
@@ -6836,26 +6272,17 @@ export type CreateCapacityProviderRequest =
   typeof CreateCapacityProviderRequest.Type;
 
 export const CapacityProvider = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    capacityProviderArn: Schema.optionalKey(Schema.String),
-    name: Schema.optionalKey(Schema.String),
-    cluster: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(CapacityProviderStatus),
-    autoScalingGroupProvider: Schema.optionalKey(AutoScalingGroupProvider),
-    managedInstancesProvider: Schema.optionalKey(ManagedInstancesProvider),
-    updateStatus: Schema.optionalKey(CapacityProviderUpdateStatus),
-    updateStatusReason: Schema.optionalKey(Schema.String),
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    type: Schema.optionalKey(CapacityProviderType),
+  Struct({
+    capacityProviderArn: optionalKey(Schema_String),
+    name: optionalKey(Schema_String),
+    cluster: optionalKey(Schema_String),
+    status: optionalKey(CapacityProviderStatus),
+    autoScalingGroupProvider: optionalKey(AutoScalingGroupProvider),
+    managedInstancesProvider: optionalKey(ManagedInstancesProvider),
+    updateStatus: optionalKey(CapacityProviderUpdateStatus),
+    updateStatusReason: optionalKey(Schema_String),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    type: optionalKey(CapacityProviderType),
   }).annotate({ identifier: "CapacityProvider" }),
 );
 
@@ -6863,13 +6290,11 @@ export type CapacityProvider = typeof CapacityProvider.Type;
 
 export const UpdateCapacityProviderRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      name: Schema.String,
-      cluster: Schema.optionalKey(Schema.String),
-      autoScalingGroupProvider: Schema.optionalKey(
-        AutoScalingGroupProviderUpdate,
-      ),
-      managedInstancesProvider: Schema.optionalKey(
+    Struct({
+      name: Schema_String,
+      cluster: optionalKey(Schema_String),
+      autoScalingGroupProvider: optionalKey(AutoScalingGroupProviderUpdate),
+      managedInstancesProvider: optionalKey(
         UpdateManagedInstancesProviderConfiguration,
       ),
     }),
@@ -6879,51 +6304,37 @@ export type UpdateCapacityProviderRequest =
   typeof UpdateCapacityProviderRequest.Type;
 
 export const ServiceDeployment = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    serviceDeploymentArn: Schema.optionalKey(Schema.String),
-    serviceArn: Schema.optionalKey(Schema.String),
-    clusterArn: Schema.optionalKey(Schema.String),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    serviceDeploymentArn: optionalKey(Schema_String),
+    serviceArn: optionalKey(Schema_String),
+    clusterArn: optionalKey(Schema_String),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    startedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    startedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    finishedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    finishedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    stoppedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    stoppedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    updatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    updatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    sourceServiceRevisions: Schema.optionalKey(
-      Schema.Array(ServiceRevisionSummary),
+    sourceServiceRevisions: optionalKey(Schema_Array(ServiceRevisionSummary)),
+    targetServiceRevision: optionalKey(ServiceRevisionSummary),
+    status: optionalKey(ServiceDeploymentStatus),
+    statusReason: optionalKey(Schema_String),
+    lifecycleStage: optionalKey(ServiceDeploymentLifecycleStage),
+    lifecycleHookDetails: optionalKey(
+      Schema_Array(DeploymentLifecycleHookDetail),
     ),
-    targetServiceRevision: Schema.optionalKey(ServiceRevisionSummary),
-    status: Schema.optionalKey(ServiceDeploymentStatus),
-    statusReason: Schema.optionalKey(Schema.String),
-    lifecycleStage: Schema.optionalKey(ServiceDeploymentLifecycleStage),
-    lifecycleHookDetails: Schema.optionalKey(
-      Schema.Array(DeploymentLifecycleHookDetail),
-    ),
-    deploymentConfiguration: Schema.optionalKey(DeploymentConfiguration),
-    rollback: Schema.optionalKey(Rollback),
-    deploymentCircuitBreaker: Schema.optionalKey(
-      ServiceDeploymentCircuitBreaker,
-    ),
-    alarms: Schema.optionalKey(ServiceDeploymentAlarms),
+    deploymentConfiguration: optionalKey(DeploymentConfiguration),
+    rollback: optionalKey(Rollback),
+    deploymentCircuitBreaker: optionalKey(ServiceDeploymentCircuitBreaker),
+    alarms: optionalKey(ServiceDeploymentAlarms),
   }).annotate({ identifier: "ServiceDeployment" }),
 );
 
@@ -6931,8 +6342,8 @@ export type ServiceDeployment = typeof ServiceDeployment.Type;
 
 export const DeregisterContainerInstanceResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      containerInstance: Schema.optionalKey(ContainerInstance),
+    Struct({
+      containerInstance: optionalKey(ContainerInstance),
     }),
   );
 
@@ -6941,9 +6352,9 @@ export type DeregisterContainerInstanceResponse =
 
 export const DescribeContainerInstancesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      containerInstances: Schema.optionalKey(Schema.Array(ContainerInstance)),
-      failures: Schema.optionalKey(Schema.Array(Failure)),
+    Struct({
+      containerInstances: optionalKey(Schema_Array(ContainerInstance)),
+      failures: optionalKey(Schema_Array(Failure)),
     }),
   );
 
@@ -6969,8 +6380,8 @@ export type UpdateContainerInstancesStateResponse =
 
 export const DescribeGatewayRouteResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      gatewayRoute: Schema.optionalKey(GatewayRoute),
+    Struct({
+      gatewayRoute: optionalKey(GatewayRoute),
     }),
 );
 
@@ -6978,16 +6389,16 @@ export type DescribeGatewayRouteResponse =
   typeof DescribeGatewayRouteResponse.Type;
 
 export const TaskOverride = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    containerOverrides: Schema.optionalKey(Schema.Array(ContainerOverride)),
-    cpu: Schema.optionalKey(Schema.String),
-    inferenceAcceleratorOverrides: Schema.optionalKey(
-      Schema.Array(InferenceAcceleratorOverride),
+  Struct({
+    containerOverrides: optionalKey(Schema_Array(ContainerOverride)),
+    cpu: optionalKey(Schema_String),
+    inferenceAcceleratorOverrides: optionalKey(
+      Schema_Array(InferenceAcceleratorOverride),
     ),
-    executionRoleArn: Schema.optionalKey(Schema.String),
-    memory: Schema.optionalKey(Schema.String),
-    taskRoleArn: Schema.optionalKey(Schema.String),
-    ephemeralStorage: Schema.optionalKey(EphemeralStorage),
+    executionRoleArn: optionalKey(Schema_String),
+    memory: optionalKey(Schema_String),
+    taskRoleArn: optionalKey(Schema_String),
+    ephemeralStorage: optionalKey(EphemeralStorage),
   }).annotate({ identifier: "TaskOverride" }),
 );
 
@@ -6995,26 +6406,19 @@ export type TaskOverride = typeof TaskOverride.Type;
 
 export const RegisterDaemonTaskDefinitionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      family: Schema.String,
-      taskRoleArn: Schema.optionalKey(Schema.String),
-      executionRoleArn: Schema.optionalKey(Schema.String),
-      containerDefinitions: Schema.Array(DaemonContainerDefinition),
-      cpu: Schema.optionalKey(Schema.String),
-      memory: Schema.optionalKey(Schema.String),
-      volumes: Schema.optionalKey(Schema.Array(DaemonVolume)),
-      tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      family: Schema_String,
+      taskRoleArn: optionalKey(Schema_String),
+      executionRoleArn: optionalKey(Schema_String),
+      containerDefinitions: Schema_Array(DaemonContainerDefinition),
+      cpu: optionalKey(Schema_String),
+      memory: optionalKey(Schema_String),
+      volumes: optionalKey(Schema_Array(DaemonVolume)),
+      tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
       ),
-      pidMode: Schema.optionalKey(DaemonPidMode),
-      ipcMode: Schema.optionalKey(DaemonIpcMode),
+      pidMode: optionalKey(DaemonPidMode),
+      ipcMode: optionalKey(DaemonIpcMode),
     }),
   );
 
@@ -7022,36 +6426,28 @@ export type RegisterDaemonTaskDefinitionRequest =
   typeof RegisterDaemonTaskDefinitionRequest.Type;
 
 export const DaemonTaskDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    daemonTaskDefinitionArn: Schema.optionalKey(Schema.String),
-    family: Schema.optionalKey(Schema.String),
-    revision: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    daemonTaskDefinitionArn: optionalKey(Schema_String),
+    family: optionalKey(Schema_String),
+    revision: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    taskRoleArn: Schema.optionalKey(Schema.String),
-    executionRoleArn: Schema.optionalKey(Schema.String),
-    containerDefinitions: Schema.optionalKey(
-      Schema.Array(DaemonContainerDefinition),
+    taskRoleArn: optionalKey(Schema_String),
+    executionRoleArn: optionalKey(Schema_String),
+    containerDefinitions: optionalKey(Schema_Array(DaemonContainerDefinition)),
+    volumes: optionalKey(Schema_Array(DaemonVolume)),
+    cpu: optionalKey(Schema_String),
+    memory: optionalKey(Schema_String),
+    status: optionalKey(DaemonTaskDefinitionStatus),
+    registeredAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    volumes: Schema.optionalKey(Schema.Array(DaemonVolume)),
-    cpu: Schema.optionalKey(Schema.String),
-    memory: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(DaemonTaskDefinitionStatus),
-    registeredAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    deleteRequestedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    deleteRequestedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    registeredBy: Schema.optionalKey(Schema.String),
-    pidMode: Schema.optionalKey(DaemonPidMode),
-    ipcMode: Schema.optionalKey(DaemonIpcMode),
+    registeredBy: optionalKey(Schema_String),
+    pidMode: optionalKey(DaemonPidMode),
+    ipcMode: optionalKey(DaemonIpcMode),
   }).annotate({ identifier: "DaemonTaskDefinition" }),
 );
 
@@ -7059,38 +6455,30 @@ export type DaemonTaskDefinition = typeof DaemonTaskDefinition.Type;
 
 export const RegisterTaskDefinitionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      family: Schema.String,
-      taskRoleArn: Schema.optionalKey(Schema.String),
-      executionRoleArn: Schema.optionalKey(Schema.String),
-      networkMode: Schema.optionalKey(NetworkMode),
-      containerDefinitions: Schema.Array(ContainerDefinition),
-      volumes: Schema.optionalKey(Schema.Array(Volume)),
-      placementConstraints: Schema.optionalKey(
-        Schema.Array(TaskDefinitionPlacementConstraint),
+    Struct({
+      family: Schema_String,
+      taskRoleArn: optionalKey(Schema_String),
+      executionRoleArn: optionalKey(Schema_String),
+      networkMode: optionalKey(NetworkMode),
+      containerDefinitions: Schema_Array(ContainerDefinition),
+      volumes: optionalKey(Schema_Array(Volume)),
+      placementConstraints: optionalKey(
+        Schema_Array(TaskDefinitionPlacementConstraint),
       ),
-      requiresCompatibilities: Schema.optionalKey(Schema.Array(Compatibility)),
-      cpu: Schema.optionalKey(Schema.String),
-      memory: Schema.optionalKey(Schema.String),
-      tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      requiresCompatibilities: optionalKey(Schema_Array(Compatibility)),
+      cpu: optionalKey(Schema_String),
+      memory: optionalKey(Schema_String),
+      tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
       ),
-      pidMode: Schema.optionalKey(PidMode),
-      ipcMode: Schema.optionalKey(IpcMode),
-      proxyConfiguration: Schema.optionalKey(ProxyConfiguration),
-      inferenceAccelerators: Schema.optionalKey(
-        Schema.Array(InferenceAccelerator),
-      ),
-      ephemeralStorage: Schema.optionalKey(EphemeralStorage),
-      runtimePlatform: Schema.optionalKey(RuntimePlatform),
-      enableFaultInjection: Schema.optionalKey(Schema.Boolean),
+      pidMode: optionalKey(PidMode),
+      ipcMode: optionalKey(IpcMode),
+      proxyConfiguration: optionalKey(ProxyConfiguration),
+      inferenceAccelerators: optionalKey(Schema_Array(InferenceAccelerator)),
+      ephemeralStorage: optionalKey(EphemeralStorage),
+      runtimePlatform: optionalKey(RuntimePlatform),
+      enableFaultInjection: optionalKey(Schema_Boolean),
+      trustedExecutionConfiguration: optionalKey(TrustedExecutionConfiguration),
     }),
 );
 
@@ -7098,62 +6486,53 @@ export type RegisterTaskDefinitionRequest =
   typeof RegisterTaskDefinitionRequest.Type;
 
 export const TaskDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    taskDefinitionArn: Schema.optionalKey(Schema.String),
-    containerDefinitions: Schema.optionalKey(Schema.Array(ContainerDefinition)),
-    family: Schema.optionalKey(Schema.String),
-    taskRoleArn: Schema.optionalKey(Schema.String),
-    executionRoleArn: Schema.optionalKey(Schema.String),
-    networkMode: Schema.optionalKey(NetworkMode),
-    revision: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    taskDefinitionArn: optionalKey(Schema_String),
+    containerDefinitions: optionalKey(Schema_Array(ContainerDefinition)),
+    family: optionalKey(Schema_String),
+    taskRoleArn: optionalKey(Schema_String),
+    executionRoleArn: optionalKey(Schema_String),
+    networkMode: optionalKey(NetworkMode),
+    revision: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    volumes: Schema.optionalKey(Schema.Array(Volume)),
-    status: Schema.optionalKey(TaskDefinitionStatus),
-    requiresAttributes: Schema.optionalKey(Schema.Array(Attribute)),
-    placementConstraints: Schema.optionalKey(
-      Schema.Array(TaskDefinitionPlacementConstraint),
+    volumes: optionalKey(Schema_Array(Volume)),
+    status: optionalKey(TaskDefinitionStatus),
+    requiresAttributes: optionalKey(Schema_Array(Attribute)),
+    placementConstraints: optionalKey(
+      Schema_Array(TaskDefinitionPlacementConstraint),
     ),
-    compatibilities: Schema.optionalKey(Schema.Array(Compatibility)),
-    runtimePlatform: Schema.optionalKey(RuntimePlatform),
-    requiresCompatibilities: Schema.optionalKey(Schema.Array(Compatibility)),
-    cpu: Schema.optionalKey(Schema.String),
-    memory: Schema.optionalKey(Schema.String),
-    inferenceAccelerators: Schema.optionalKey(
-      Schema.Array(InferenceAccelerator),
+    compatibilities: optionalKey(Schema_Array(Compatibility)),
+    runtimePlatform: optionalKey(RuntimePlatform),
+    requiresCompatibilities: optionalKey(Schema_Array(Compatibility)),
+    cpu: optionalKey(Schema_String),
+    memory: optionalKey(Schema_String),
+    inferenceAccelerators: optionalKey(Schema_Array(InferenceAccelerator)),
+    pidMode: optionalKey(PidMode),
+    ipcMode: optionalKey(IpcMode),
+    proxyConfiguration: optionalKey(ProxyConfiguration),
+    registeredAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    pidMode: Schema.optionalKey(PidMode),
-    ipcMode: Schema.optionalKey(IpcMode),
-    proxyConfiguration: Schema.optionalKey(ProxyConfiguration),
-    registeredAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    deregisteredAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    deregisteredAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    deleteRequestedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    deleteRequestedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    registeredBy: Schema.optionalKey(Schema.String),
-    ephemeralStorage: Schema.optionalKey(EphemeralStorage),
-    enableFaultInjection: Schema.optionalKey(Schema.Boolean),
+    registeredBy: optionalKey(Schema_String),
+    ephemeralStorage: optionalKey(EphemeralStorage),
+    enableFaultInjection: optionalKey(Schema_Boolean),
+    trustedExecutionConfiguration: optionalKey(TrustedExecutionConfiguration),
   }).annotate({ identifier: "TaskDefinition" }),
 );
 
 export type TaskDefinition = typeof TaskDefinition.Type;
 
 export const GatewayConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+  Union(
     [
-      Schema.Struct({
+      Struct({
         hostSharedAlb: HostSharedAlbConfiguration,
       }).annotate({ title: "hostSharedAlb" }),
     ],
@@ -7166,9 +6545,9 @@ export const GatewayConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type GatewayConfiguration = typeof GatewayConfiguration.Type;
 
 export const UpdateGatewayConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+  Union(
     [
-      Schema.Struct({
+      Struct({
         hostSharedAlb: UpdateGatewayAlbConfiguration,
       }).annotate({ title: "hostSharedAlb" }),
     ],
@@ -7182,9 +6561,9 @@ export type UpdateGatewayConfiguration = typeof UpdateGatewayConfiguration.Type;
 
 export const DescribeGatewayConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union(
+    Union(
       [
-        Schema.Struct({
+        Struct({
           hostSharedAlb: DescribeGatewayAlbConfiguration,
         }).annotate({ title: "hostSharedAlb" }),
       ],
@@ -7198,23 +6577,23 @@ export type DescribeGatewayConfiguration =
   typeof DescribeGatewayConfiguration.Type;
 
 export const ServiceConnectService = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    portName: Schema.String,
-    discoveryName: Schema.optionalKey(Schema.String),
-    clientAliases: Schema.optionalKey(Schema.Array(ServiceConnectClientAlias)),
-    ingressPortOverride: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    portName: Schema_String,
+    discoveryName: optionalKey(Schema_String),
+    clientAliases: optionalKey(Schema_Array(ServiceConnectClientAlias)),
+    ingressPortOverride: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    timeout: Schema.optionalKey(TimeoutConfiguration),
-    tls: Schema.optionalKey(ServiceConnectTlsConfiguration),
+    timeout: optionalKey(TimeoutConfiguration),
+    tls: optionalKey(ServiceConnectTlsConfiguration),
   }).annotate({ identifier: "ServiceConnectService" }),
 );
 
@@ -7222,8 +6601,8 @@ export type ServiceConnectService = typeof ServiceConnectService.Type;
 
 export const CreateCapacityProviderResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      capacityProvider: Schema.optionalKey(CapacityProvider),
+    Struct({
+      capacityProvider: optionalKey(CapacityProvider),
     }),
 );
 
@@ -7237,10 +6616,10 @@ export type DeleteCapacityProviderResponse =
 
 export const DescribeCapacityProvidersResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      capacityProviders: Schema.optionalKey(Schema.Array(CapacityProvider)),
-      failures: Schema.optionalKey(Schema.Array(Failure)),
-      nextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      capacityProviders: optionalKey(Schema_Array(CapacityProvider)),
+      failures: optionalKey(Schema_Array(Failure)),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -7254,9 +6633,9 @@ export type UpdateCapacityProviderResponse =
 
 export const DescribeServiceDeploymentsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      serviceDeployments: Schema.optionalKey(Schema.Array(ServiceDeployment)),
-      failures: Schema.optionalKey(Schema.Array(Failure)),
+    Struct({
+      serviceDeployments: optionalKey(Schema_Array(ServiceDeployment)),
+      failures: optionalKey(Schema_Array(Failure)),
     }),
   );
 
@@ -7264,175 +6643,123 @@ export type DescribeServiceDeploymentsResponse =
   typeof DescribeServiceDeploymentsResponse.Type;
 
 export const RunTaskRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    capacityProviderStrategy: Schema.optionalKey(
-      Schema.Array(CapacityProviderStrategyItem),
+  Struct({
+    capacityProviderStrategy: optionalKey(
+      Schema_Array(CapacityProviderStrategyItem),
     ),
-    cluster: Schema.optionalKey(Schema.String),
-    count: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    cluster: optionalKey(Schema_String),
+    count: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    enableECSManagedTags: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    enableECSManagedTags: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    enableExecuteCommand: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    enableExecuteCommand: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    group: Schema.optionalKey(Schema.String),
-    launchType: Schema.optionalKey(LaunchType),
-    networkConfiguration: Schema.optionalKey(NetworkConfiguration),
-    overrides: Schema.optionalKey(TaskOverride),
-    placementConstraints: Schema.optionalKey(Schema.Array(PlacementConstraint)),
-    placementStrategy: Schema.optionalKey(Schema.Array(PlacementStrategy)),
-    platformVersion: Schema.optionalKey(Schema.String),
-    propagateTags: Schema.optionalKey(PropagateTags),
-    referenceId: Schema.optionalKey(Schema.String),
-    startedBy: Schema.optionalKey(Schema.String),
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    taskDefinition: Schema.String,
-    clientToken: Schema.optionalKey(Schema.String),
-    volumeConfigurations: Schema.optionalKey(
-      Schema.Array(TaskVolumeConfiguration),
-    ),
+    group: optionalKey(Schema_String),
+    launchType: optionalKey(LaunchType),
+    networkConfiguration: optionalKey(NetworkConfiguration),
+    overrides: optionalKey(TaskOverride),
+    placementConstraints: optionalKey(Schema_Array(PlacementConstraint)),
+    placementStrategy: optionalKey(Schema_Array(PlacementStrategy)),
+    platformVersion: optionalKey(Schema_String),
+    propagateTags: optionalKey(PropagateTags),
+    referenceId: optionalKey(Schema_String),
+    startedBy: optionalKey(Schema_String),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    taskDefinition: Schema_String,
+    clientToken: optionalKey(Schema_String),
+    volumeConfigurations: optionalKey(Schema_Array(TaskVolumeConfiguration)),
   }),
 );
 
 export type RunTaskRequest = typeof RunTaskRequest.Type;
 
 export const StartTaskRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.optionalKey(Schema.String),
-    containerInstances: Schema.Array(Schema.String),
-    enableECSManagedTags: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+  Struct({
+    cluster: optionalKey(Schema_String),
+    containerInstances: Schema_Array(Schema_String),
+    enableECSManagedTags: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    enableExecuteCommand: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    enableExecuteCommand: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    group: Schema.optionalKey(Schema.String),
-    networkConfiguration: Schema.optionalKey(NetworkConfiguration),
-    overrides: Schema.optionalKey(TaskOverride),
-    propagateTags: Schema.optionalKey(PropagateTags),
-    referenceId: Schema.optionalKey(Schema.String),
-    startedBy: Schema.optionalKey(Schema.String),
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    taskDefinition: Schema.String,
-    volumeConfigurations: Schema.optionalKey(
-      Schema.Array(TaskVolumeConfiguration),
-    ),
+    group: optionalKey(Schema_String),
+    networkConfiguration: optionalKey(NetworkConfiguration),
+    overrides: optionalKey(TaskOverride),
+    propagateTags: optionalKey(PropagateTags),
+    referenceId: optionalKey(Schema_String),
+    startedBy: optionalKey(Schema_String),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    taskDefinition: Schema_String,
+    volumeConfigurations: optionalKey(Schema_Array(TaskVolumeConfiguration)),
   }),
 );
 
 export type StartTaskRequest = typeof StartTaskRequest.Type;
 
 export const Task = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    attachments: Schema.optionalKey(Schema.Array(Attachment)),
-    attributes: Schema.optionalKey(Schema.Array(Attribute)),
-    availabilityZone: Schema.optionalKey(Schema.String),
-    capacityProviderName: Schema.optionalKey(Schema.String),
-    clusterArn: Schema.optionalKey(Schema.String),
-    connectivity: Schema.optionalKey(Connectivity),
-    connectivityAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    attachments: optionalKey(Schema_Array(Attachment)),
+    attributes: optionalKey(Schema_Array(Attribute)),
+    availabilityZone: optionalKey(Schema_String),
+    capacityProviderName: optionalKey(Schema_String),
+    clusterArn: optionalKey(Schema_String),
+    connectivity: optionalKey(Connectivity),
+    connectivityAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    containerInstanceArn: Schema.optionalKey(Schema.String),
-    containers: Schema.optionalKey(Schema.Array(Container)),
-    cpu: Schema.optionalKey(Schema.String),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    containerInstanceArn: optionalKey(Schema_String),
+    containers: optionalKey(Schema_Array(Container)),
+    cpu: optionalKey(Schema_String),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    desiredStatus: Schema.optionalKey(Schema.String),
-    enableExecuteCommand: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    desiredStatus: optionalKey(Schema_String),
+    enableExecuteCommand: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    executionStoppedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    executionStoppedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    group: Schema.optionalKey(Schema.String),
-    healthStatus: Schema.optionalKey(HealthStatus),
-    inferenceAccelerators: Schema.optionalKey(
-      Schema.Array(InferenceAccelerator),
+    group: optionalKey(Schema_String),
+    healthStatus: optionalKey(HealthStatus),
+    inferenceAccelerators: optionalKey(Schema_Array(InferenceAccelerator)),
+    lastStatus: optionalKey(Schema_String),
+    launchType: optionalKey(LaunchType),
+    memory: optionalKey(Schema_String),
+    overrides: optionalKey(TaskOverride),
+    platformVersion: optionalKey(Schema_String),
+    platformFamily: optionalKey(Schema_String),
+    pullStartedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    lastStatus: Schema.optionalKey(Schema.String),
-    launchType: Schema.optionalKey(LaunchType),
-    memory: Schema.optionalKey(Schema.String),
-    overrides: Schema.optionalKey(TaskOverride),
-    platformVersion: Schema.optionalKey(Schema.String),
-    platformFamily: Schema.optionalKey(Schema.String),
-    pullStartedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    pullStoppedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    pullStoppedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    startedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    startedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    startedBy: optionalKey(Schema_String),
+    stopCode: optionalKey(TaskStopCode),
+    stoppedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    startedBy: Schema.optionalKey(Schema.String),
-    stopCode: Schema.optionalKey(TaskStopCode),
-    stoppedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    stoppedReason: optionalKey(Schema_String),
+    stoppingAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    stoppedReason: Schema.optionalKey(Schema.String),
-    stoppingAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    taskArn: optionalKey(Schema_String),
+    taskDefinitionArn: optionalKey(Schema_String),
+    version: optionalKey(
+      Schema_Number.annotate({ format: "int64", default: 0 }).check(isInt()),
     ),
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    taskArn: Schema.optionalKey(Schema.String),
-    taskDefinitionArn: Schema.optionalKey(Schema.String),
-    version: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
-    ),
-    ephemeralStorage: Schema.optionalKey(EphemeralStorage),
-    fargateEphemeralStorage: Schema.optionalKey(TaskEphemeralStorage),
+    ephemeralStorage: optionalKey(EphemeralStorage),
+    fargateEphemeralStorage: optionalKey(TaskEphemeralStorage),
+    trustedExecutionSummary: optionalKey(TrustedExecutionSummary),
   }).annotate({ identifier: "Task" }),
 );
 
@@ -7440,8 +6767,8 @@ export type Task = typeof Task.Type;
 
 export const DescribeDaemonTaskDefinitionResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      daemonTaskDefinition: Schema.optionalKey(DaemonTaskDefinition),
+    Struct({
+      daemonTaskDefinition: optionalKey(DaemonTaskDefinition),
     }),
   );
 
@@ -7450,9 +6777,9 @@ export type DescribeDaemonTaskDefinitionResponse =
 
 export const DeleteTaskDefinitionsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      taskDefinitions: Schema.optionalKey(Schema.Array(TaskDefinition)),
-      failures: Schema.optionalKey(Schema.Array(Failure)),
+    Struct({
+      taskDefinitions: optionalKey(Schema_Array(TaskDefinition)),
+      failures: optionalKey(Schema_Array(Failure)),
     }),
 );
 
@@ -7461,8 +6788,8 @@ export type DeleteTaskDefinitionsResponse =
 
 export const DeregisterTaskDefinitionResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      taskDefinition: Schema.optionalKey(TaskDefinition),
+    Struct({
+      taskDefinition: optionalKey(TaskDefinition),
     }),
   );
 
@@ -7471,17 +6798,10 @@ export type DeregisterTaskDefinitionResponse =
 
 export const DescribeTaskDefinitionResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      taskDefinition: Schema.optionalKey(TaskDefinition),
-      tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      taskDefinition: optionalKey(TaskDefinition),
+      tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
       ),
     }),
 );
@@ -7495,77 +6815,51 @@ export type RegisterTaskDefinitionResponse =
   typeof RegisterTaskDefinitionResponse.Type;
 
 export const CreateGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String,
-    infrastructureRoleArn: Schema.String,
-    clientToken: Schema.optionalKey(Schema.String),
-    deletionProtection: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    name: Schema_String,
+    infrastructureRoleArn: Schema_String,
+    clientToken: optionalKey(Schema_String),
+    deletionProtection: optionalKey(Schema_Boolean),
     configuration: GatewayConfiguration,
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    propagateTags: Schema.optionalKey(PropagateGatewayTags),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    propagateTags: optionalKey(PropagateGatewayTags),
   }),
 );
 
 export type CreateGatewayRequest = typeof CreateGatewayRequest.Type;
 
 export const UpdateGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    gateway: Schema.String,
-    infrastructureRoleArn: Schema.optionalKey(Schema.String),
-    deletionProtection: Schema.optionalKey(Schema.Boolean),
-    configuration: Schema.optionalKey(UpdateGatewayConfiguration),
-    propagateTags: Schema.optionalKey(PropagateGatewayTags),
+  Struct({
+    gateway: Schema_String,
+    infrastructureRoleArn: optionalKey(Schema_String),
+    deletionProtection: optionalKey(Schema_Boolean),
+    configuration: optionalKey(UpdateGatewayConfiguration),
+    propagateTags: optionalKey(PropagateGatewayTags),
   }),
 );
 
 export type UpdateGatewayRequest = typeof UpdateGatewayRequest.Type;
 
 export const Gateway = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    gatewayArn: Schema.optionalKey(Schema.String),
-    name: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(GatewayStatus),
-    statusReason: Schema.optionalKey(Schema.String),
-    failures: Schema.optionalKey(
-      Schema.Array(GatewayResourceFailure).check(
-        Schema.isMaxLength(200).annotate({
-          expected: "a value with a length of at most 200",
-        }),
-      ),
+  Struct({
+    gatewayArn: optionalKey(Schema_String),
+    name: optionalKey(Schema_String),
+    status: optionalKey(GatewayStatus),
+    statusReason: optionalKey(Schema_String),
+    failures: optionalKey(
+      Schema_Array(GatewayResourceFailure).check(isMaxLength(200)),
     ),
-    infrastructureRoleArn: Schema.optionalKey(Schema.String),
-    deletionProtection: Schema.optionalKey(Schema.Boolean),
-    configuration: Schema.optionalKey(DescribeGatewayConfiguration),
-    accessType: Schema.optionalKey(AccessType),
-    propagateTags: Schema.optionalKey(PropagateGatewayTags),
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    infrastructureRoleArn: optionalKey(Schema_String),
+    deletionProtection: optionalKey(Schema_Boolean),
+    configuration: optionalKey(DescribeGatewayConfiguration),
+    accessType: optionalKey(AccessType),
+    propagateTags: optionalKey(PropagateGatewayTags),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    updatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    updatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "Gateway" }),
 );
@@ -7574,22 +6868,16 @@ export type Gateway = typeof Gateway.Type;
 
 export const ServiceConnectConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      enabled: Schema.Boolean.annotate({ default: false }),
-      namespace: Schema.optionalKey(Schema.String),
-      services: Schema.optionalKey(Schema.Array(ServiceConnectService)),
-      logConfiguration: Schema.optionalKey(LogConfiguration),
-      accessLogConfiguration: Schema.optionalKey(
-        ServiceConnectAccessLogConfiguration,
-      ),
-      containerConfigurations: Schema.optionalKey(
-        Schema.Array(ServiceConnectContainerConfiguration).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(10).annotate({
-            expected: "a value with a length of at most 10",
-          }),
+    Struct({
+      enabled: Schema_Boolean.annotate({ default: false }),
+      namespace: optionalKey(Schema_String),
+      services: optionalKey(Schema_Array(ServiceConnectService)),
+      logConfiguration: optionalKey(LogConfiguration),
+      accessLogConfiguration: optionalKey(ServiceConnectAccessLogConfiguration),
+      containerConfigurations: optionalKey(
+        Schema_Array(ServiceConnectContainerConfiguration).check(
+          isMinLength(0),
+          isMaxLength(10),
         ),
       ),
     }).annotate({ identifier: "ServiceConnectConfiguration" }),
@@ -7599,9 +6887,9 @@ export type ServiceConnectConfiguration =
   typeof ServiceConnectConfiguration.Type;
 
 export const DescribeTasksResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    tasks: Schema.optionalKey(Schema.Array(Task)),
-    failures: Schema.optionalKey(Schema.Array(Failure)),
+  Struct({
+    tasks: optionalKey(Schema_Array(Task)),
+    failures: optionalKey(Schema_Array(Failure)),
   }),
 );
 
@@ -7616,256 +6904,191 @@ export const StartTaskResponse = DescribeTasksResponse;
 export type StartTaskResponse = typeof StartTaskResponse.Type;
 
 export const StopTaskResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    task: Schema.optionalKey(Task),
+  Struct({
+    task: optionalKey(Task),
   }),
 );
 
 export type StopTaskResponse = typeof StopTaskResponse.Type;
 
 export const DescribeGatewayResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    gateway: Schema.optionalKey(Gateway),
+  Struct({
+    gateway: optionalKey(Gateway),
   }),
 );
 
 export type DescribeGatewayResponse = typeof DescribeGatewayResponse.Type;
 
 export const CreateServiceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.optionalKey(Schema.String),
-    serviceName: Schema.String,
-    taskDefinition: Schema.optionalKey(Schema.String),
-    availabilityZoneRebalancing: Schema.optionalKey(
-      AvailabilityZoneRebalancing,
+  Struct({
+    cluster: optionalKey(Schema_String),
+    serviceName: Schema_String,
+    taskDefinition: optionalKey(Schema_String),
+    availabilityZoneRebalancing: optionalKey(AvailabilityZoneRebalancing),
+    loadBalancers: optionalKey(Schema_Array(LoadBalancer)),
+    serviceRegistries: optionalKey(Schema_Array(ServiceRegistry)),
+    desiredCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    loadBalancers: Schema.optionalKey(Schema.Array(LoadBalancer)),
-    serviceRegistries: Schema.optionalKey(Schema.Array(ServiceRegistry)),
-    desiredCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    clientToken: optionalKey(Schema_String),
+    launchType: optionalKey(LaunchType),
+    capacityProviderStrategy: optionalKey(
+      Schema_Array(CapacityProviderStrategyItem),
     ),
-    clientToken: Schema.optionalKey(Schema.String),
-    launchType: Schema.optionalKey(LaunchType),
-    capacityProviderStrategy: Schema.optionalKey(
-      Schema.Array(CapacityProviderStrategyItem),
+    platformVersion: optionalKey(Schema_String),
+    role: optionalKey(Schema_String),
+    deploymentConfiguration: optionalKey(DeploymentConfiguration),
+    placementConstraints: optionalKey(Schema_Array(PlacementConstraint)),
+    placementStrategy: optionalKey(Schema_Array(PlacementStrategy)),
+    networkConfiguration: optionalKey(NetworkConfiguration),
+    healthCheckGracePeriodSeconds: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    platformVersion: Schema.optionalKey(Schema.String),
-    role: Schema.optionalKey(Schema.String),
-    deploymentConfiguration: Schema.optionalKey(DeploymentConfiguration),
-    placementConstraints: Schema.optionalKey(Schema.Array(PlacementConstraint)),
-    placementStrategy: Schema.optionalKey(Schema.Array(PlacementStrategy)),
-    networkConfiguration: Schema.optionalKey(NetworkConfiguration),
-    healthCheckGracePeriodSeconds: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    schedulingStrategy: optionalKey(SchedulingStrategy),
+    deploymentController: optionalKey(DeploymentController),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    enableECSManagedTags: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    schedulingStrategy: Schema.optionalKey(SchedulingStrategy),
-    deploymentController: Schema.optionalKey(DeploymentController),
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    propagateTags: optionalKey(PropagateTags),
+    enableExecuteCommand: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    enableECSManagedTags: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    serviceConnectConfiguration: optionalKey(ServiceConnectConfiguration),
+    volumeConfigurations: optionalKey(Schema_Array(ServiceVolumeConfiguration)),
+    vpcLatticeConfigurations: optionalKey(
+      Schema_Array(VpcLatticeConfiguration),
     ),
-    propagateTags: Schema.optionalKey(PropagateTags),
-    enableExecuteCommand: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    gatewayConnectors: optionalKey(
+      Schema_Array(GatewayConnector).check(isMaxLength(1)),
     ),
-    serviceConnectConfiguration: Schema.optionalKey(
-      ServiceConnectConfiguration,
-    ),
-    volumeConfigurations: Schema.optionalKey(
-      Schema.Array(ServiceVolumeConfiguration),
-    ),
-    vpcLatticeConfigurations: Schema.optionalKey(
-      Schema.Array(VpcLatticeConfiguration),
-    ),
-    gatewayConnectors: Schema.optionalKey(
-      Schema.Array(GatewayConnector).check(
-        Schema.isMaxLength(1).annotate({
-          expected: "a value with a length of at most 1",
-        }),
-      ),
-    ),
-    monitoring: Schema.optionalKey(MonitoringConfiguration),
+    monitoring: optionalKey(MonitoringConfiguration),
   }),
 );
 
 export type CreateServiceRequest = typeof CreateServiceRequest.Type;
 
 export const UpdateServiceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cluster: Schema.optionalKey(Schema.String),
-    service: Schema.String,
-    desiredCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    cluster: optionalKey(Schema_String),
+    service: Schema_String,
+    desiredCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    taskDefinition: Schema.optionalKey(Schema.String),
-    capacityProviderStrategy: Schema.optionalKey(
-      Schema.Array(CapacityProviderStrategyItem),
+    taskDefinition: optionalKey(Schema_String),
+    capacityProviderStrategy: optionalKey(
+      Schema_Array(CapacityProviderStrategyItem),
     ),
-    deploymentConfiguration: Schema.optionalKey(DeploymentConfiguration),
-    availabilityZoneRebalancing: Schema.optionalKey(
-      AvailabilityZoneRebalancing,
+    deploymentConfiguration: optionalKey(DeploymentConfiguration),
+    availabilityZoneRebalancing: optionalKey(AvailabilityZoneRebalancing),
+    networkConfiguration: optionalKey(NetworkConfiguration),
+    placementConstraints: optionalKey(Schema_Array(PlacementConstraint)),
+    placementStrategy: optionalKey(Schema_Array(PlacementStrategy)),
+    platformVersion: optionalKey(Schema_String),
+    forceNewDeployment: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    networkConfiguration: Schema.optionalKey(NetworkConfiguration),
-    placementConstraints: Schema.optionalKey(Schema.Array(PlacementConstraint)),
-    placementStrategy: Schema.optionalKey(Schema.Array(PlacementStrategy)),
-    platformVersion: Schema.optionalKey(Schema.String),
-    forceNewDeployment: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    healthCheckGracePeriodSeconds: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    healthCheckGracePeriodSeconds: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    deploymentController: optionalKey(DeploymentController),
+    enableExecuteCommand: optionalKey(Schema_Boolean),
+    enableECSManagedTags: optionalKey(Schema_Boolean),
+    loadBalancers: optionalKey(Schema_Array(LoadBalancer)),
+    propagateTags: optionalKey(PropagateTags),
+    serviceRegistries: optionalKey(Schema_Array(ServiceRegistry)),
+    serviceConnectConfiguration: optionalKey(ServiceConnectConfiguration),
+    volumeConfigurations: optionalKey(Schema_Array(ServiceVolumeConfiguration)),
+    vpcLatticeConfigurations: optionalKey(
+      Schema_Array(VpcLatticeConfiguration),
     ),
-    deploymentController: Schema.optionalKey(DeploymentController),
-    enableExecuteCommand: Schema.optionalKey(Schema.Boolean),
-    enableECSManagedTags: Schema.optionalKey(Schema.Boolean),
-    loadBalancers: Schema.optionalKey(Schema.Array(LoadBalancer)),
-    propagateTags: Schema.optionalKey(PropagateTags),
-    serviceRegistries: Schema.optionalKey(Schema.Array(ServiceRegistry)),
-    serviceConnectConfiguration: Schema.optionalKey(
-      ServiceConnectConfiguration,
+    gatewayConnectors: optionalKey(
+      Schema_Array(GatewayConnector).check(isMaxLength(1)),
     ),
-    volumeConfigurations: Schema.optionalKey(
-      Schema.Array(ServiceVolumeConfiguration),
-    ),
-    vpcLatticeConfigurations: Schema.optionalKey(
-      Schema.Array(VpcLatticeConfiguration),
-    ),
-    gatewayConnectors: Schema.optionalKey(
-      Schema.Array(GatewayConnector).check(
-        Schema.isMaxLength(1).annotate({
-          expected: "a value with a length of at most 1",
-        }),
-      ),
-    ),
-    monitoring: Schema.optionalKey(MonitoringConfiguration),
+    monitoring: optionalKey(MonitoringConfiguration),
   }),
 );
 
 export type UpdateServiceRequest = typeof UpdateServiceRequest.Type;
 
 export const ServiceRevision = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    serviceRevisionArn: Schema.optionalKey(Schema.String),
-    serviceArn: Schema.optionalKey(Schema.String),
-    clusterArn: Schema.optionalKey(Schema.String),
-    taskDefinition: Schema.optionalKey(Schema.String),
-    capacityProviderStrategy: Schema.optionalKey(
-      Schema.Array(CapacityProviderStrategyItem),
+  Struct({
+    serviceRevisionArn: optionalKey(Schema_String),
+    serviceArn: optionalKey(Schema_String),
+    clusterArn: optionalKey(Schema_String),
+    taskDefinition: optionalKey(Schema_String),
+    capacityProviderStrategy: optionalKey(
+      Schema_Array(CapacityProviderStrategyItem),
     ),
-    launchType: Schema.optionalKey(LaunchType),
-    platformVersion: Schema.optionalKey(Schema.String),
-    platformFamily: Schema.optionalKey(Schema.String),
-    loadBalancers: Schema.optionalKey(Schema.Array(LoadBalancer)),
-    serviceRegistries: Schema.optionalKey(Schema.Array(ServiceRegistry)),
-    networkConfiguration: Schema.optionalKey(NetworkConfiguration),
-    containerImages: Schema.optionalKey(Schema.Array(ContainerImage)),
-    guardDutyEnabled: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    launchType: optionalKey(LaunchType),
+    platformVersion: optionalKey(Schema_String),
+    platformFamily: optionalKey(Schema_String),
+    loadBalancers: optionalKey(Schema_Array(LoadBalancer)),
+    serviceRegistries: optionalKey(Schema_Array(ServiceRegistry)),
+    networkConfiguration: optionalKey(NetworkConfiguration),
+    containerImages: optionalKey(Schema_Array(ContainerImage)),
+    guardDutyEnabled: optionalKey(Schema_Boolean.annotate({ default: false })),
+    serviceConnectConfiguration: optionalKey(ServiceConnectConfiguration),
+    volumeConfigurations: optionalKey(Schema_Array(ServiceVolumeConfiguration)),
+    fargateEphemeralStorage: optionalKey(DeploymentEphemeralStorage),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    serviceConnectConfiguration: Schema.optionalKey(
-      ServiceConnectConfiguration,
+    vpcLatticeConfigurations: optionalKey(
+      Schema_Array(VpcLatticeConfiguration),
     ),
-    volumeConfigurations: Schema.optionalKey(
-      Schema.Array(ServiceVolumeConfiguration),
+    resolvedConfiguration: optionalKey(ResolvedConfiguration),
+    ecsManagedResources: optionalKey(ECSManagedResources),
+    overrides: optionalKey(ServiceRevisionOverrides),
+    gatewayConnectors: optionalKey(
+      Schema_Array(GatewayConnector).check(isMaxLength(1)),
     ),
-    fargateEphemeralStorage: Schema.optionalKey(DeploymentEphemeralStorage),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    vpcLatticeConfigurations: Schema.optionalKey(
-      Schema.Array(VpcLatticeConfiguration),
-    ),
-    resolvedConfiguration: Schema.optionalKey(ResolvedConfiguration),
-    ecsManagedResources: Schema.optionalKey(ECSManagedResources),
-    overrides: Schema.optionalKey(ServiceRevisionOverrides),
-    gatewayConnectors: Schema.optionalKey(
-      Schema.Array(GatewayConnector).check(
-        Schema.isMaxLength(1).annotate({
-          expected: "a value with a length of at most 1",
-        }),
-      ),
-    ),
-    monitoring: Schema.optionalKey(MonitoringConfiguration),
+    monitoring: optionalKey(MonitoringConfiguration),
   }).annotate({ identifier: "ServiceRevision" }),
 );
 
 export type ServiceRevision = typeof ServiceRevision.Type;
 
 export const Deployment = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    id: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(Schema.String),
-    taskDefinition: Schema.optionalKey(Schema.String),
-    desiredCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    id: optionalKey(Schema_String),
+    status: optionalKey(Schema_String),
+    taskDefinition: optionalKey(Schema_String),
+    desiredCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    pendingCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    pendingCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    runningCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    runningCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    failedTasks: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    failedTasks: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    updatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    updatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    capacityProviderStrategy: Schema.optionalKey(
-      Schema.Array(CapacityProviderStrategyItem),
+    capacityProviderStrategy: optionalKey(
+      Schema_Array(CapacityProviderStrategyItem),
     ),
-    launchType: Schema.optionalKey(LaunchType),
-    platformVersion: Schema.optionalKey(Schema.String),
-    platformFamily: Schema.optionalKey(Schema.String),
-    networkConfiguration: Schema.optionalKey(NetworkConfiguration),
-    rolloutState: Schema.optionalKey(DeploymentRolloutState),
-    rolloutStateReason: Schema.optionalKey(Schema.String),
-    serviceConnectConfiguration: Schema.optionalKey(
-      ServiceConnectConfiguration,
+    launchType: optionalKey(LaunchType),
+    platformVersion: optionalKey(Schema_String),
+    platformFamily: optionalKey(Schema_String),
+    networkConfiguration: optionalKey(NetworkConfiguration),
+    rolloutState: optionalKey(DeploymentRolloutState),
+    rolloutStateReason: optionalKey(Schema_String),
+    serviceConnectConfiguration: optionalKey(ServiceConnectConfiguration),
+    serviceConnectResources: optionalKey(
+      Schema_Array(ServiceConnectServiceResource),
     ),
-    serviceConnectResources: Schema.optionalKey(
-      Schema.Array(ServiceConnectServiceResource),
-    ),
-    volumeConfigurations: Schema.optionalKey(
-      Schema.Array(ServiceVolumeConfiguration),
-    ),
-    fargateEphemeralStorage: Schema.optionalKey(DeploymentEphemeralStorage),
-    vpcLatticeConfigurations: Schema.optionalKey(
-      Schema.Array(VpcLatticeConfiguration),
+    volumeConfigurations: optionalKey(Schema_Array(ServiceVolumeConfiguration)),
+    fargateEphemeralStorage: optionalKey(DeploymentEphemeralStorage),
+    vpcLatticeConfigurations: optionalKey(
+      Schema_Array(VpcLatticeConfiguration),
     ),
   }).annotate({ identifier: "Deployment" }),
 );
@@ -7874,9 +7097,9 @@ export type Deployment = typeof Deployment.Type;
 
 export const DescribeServiceRevisionsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      serviceRevisions: Schema.optionalKey(Schema.Array(ServiceRevision)),
-      failures: Schema.optionalKey(Schema.Array(Failure)),
+    Struct({
+      serviceRevisions: optionalKey(Schema_Array(ServiceRevision)),
+      failures: optionalKey(Schema_Array(Failure)),
     }),
   );
 
@@ -7884,89 +7107,68 @@ export type DescribeServiceRevisionsResponse =
   typeof DescribeServiceRevisionsResponse.Type;
 
 export const Service = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    serviceArn: Schema.optionalKey(Schema.String),
-    serviceName: Schema.optionalKey(Schema.String),
-    clusterArn: Schema.optionalKey(Schema.String),
-    loadBalancers: Schema.optionalKey(Schema.Array(LoadBalancer)),
-    serviceRegistries: Schema.optionalKey(Schema.Array(ServiceRegistry)),
-    status: Schema.optionalKey(Schema.String),
-    desiredCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    serviceArn: optionalKey(Schema_String),
+    serviceName: optionalKey(Schema_String),
+    clusterArn: optionalKey(Schema_String),
+    loadBalancers: optionalKey(Schema_Array(LoadBalancer)),
+    serviceRegistries: optionalKey(Schema_Array(ServiceRegistry)),
+    status: optionalKey(Schema_String),
+    desiredCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    runningCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    runningCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    pendingCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    pendingCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    launchType: Schema.optionalKey(LaunchType),
-    capacityProviderStrategy: Schema.optionalKey(
-      Schema.Array(CapacityProviderStrategyItem),
+    launchType: optionalKey(LaunchType),
+    capacityProviderStrategy: optionalKey(
+      Schema_Array(CapacityProviderStrategyItem),
     ),
-    platformVersion: Schema.optionalKey(Schema.String),
-    platformFamily: Schema.optionalKey(Schema.String),
-    taskDefinition: Schema.optionalKey(Schema.String),
-    deploymentConfiguration: Schema.optionalKey(DeploymentConfiguration),
-    taskSets: Schema.optionalKey(Schema.Array(TaskSet)),
-    deployments: Schema.optionalKey(Schema.Array(Deployment)),
-    roleArn: Schema.optionalKey(Schema.String),
-    events: Schema.optionalKey(Schema.Array(ServiceEvent)),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    platformVersion: optionalKey(Schema_String),
+    platformFamily: optionalKey(Schema_String),
+    taskDefinition: optionalKey(Schema_String),
+    deploymentConfiguration: optionalKey(DeploymentConfiguration),
+    taskSets: optionalKey(Schema_Array(TaskSet)),
+    deployments: optionalKey(Schema_Array(Deployment)),
+    roleArn: optionalKey(Schema_String),
+    events: optionalKey(Schema_Array(ServiceEvent)),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    currentServiceDeployment: Schema.optionalKey(Schema.String),
-    currentServiceRevisions: Schema.optionalKey(
-      Schema.Array(ServiceCurrentRevisionSummary),
+    currentServiceDeployment: optionalKey(Schema_String),
+    currentServiceRevisions: optionalKey(
+      Schema_Array(ServiceCurrentRevisionSummary),
     ),
-    placementConstraints: Schema.optionalKey(Schema.Array(PlacementConstraint)),
-    placementStrategy: Schema.optionalKey(Schema.Array(PlacementStrategy)),
-    networkConfiguration: Schema.optionalKey(NetworkConfiguration),
-    healthCheckGracePeriodSeconds: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    placementConstraints: optionalKey(Schema_Array(PlacementConstraint)),
+    placementStrategy: optionalKey(Schema_Array(PlacementStrategy)),
+    networkConfiguration: optionalKey(NetworkConfiguration),
+    healthCheckGracePeriodSeconds: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    schedulingStrategy: Schema.optionalKey(SchedulingStrategy),
-    deploymentController: Schema.optionalKey(DeploymentController),
-    tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    schedulingStrategy: optionalKey(SchedulingStrategy),
+    deploymentController: optionalKey(DeploymentController),
+    tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    createdBy: optionalKey(Schema_String),
+    enableECSManagedTags: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    createdBy: Schema.optionalKey(Schema.String),
-    enableECSManagedTags: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    propagateTags: optionalKey(PropagateTags),
+    enableExecuteCommand: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    propagateTags: Schema.optionalKey(PropagateTags),
-    enableExecuteCommand: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
-    ),
-    availabilityZoneRebalancing: Schema.optionalKey(
-      AvailabilityZoneRebalancing,
-    ),
-    resourceManagementType: Schema.optionalKey(ResourceManagementType),
+    availabilityZoneRebalancing: optionalKey(AvailabilityZoneRebalancing),
+    resourceManagementType: optionalKey(ResourceManagementType),
   }).annotate({ identifier: "Service" }),
 );
 
 export type Service = typeof Service.Type;
 
 export const CreateServiceResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    service: Schema.optionalKey(Service),
+  Struct({
+    service: optionalKey(Service),
   }),
 );
 
@@ -7977,9 +7179,9 @@ export const DeleteServiceResponse = CreateServiceResponse;
 export type DeleteServiceResponse = typeof DeleteServiceResponse.Type;
 
 export const DescribeServicesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    services: Schema.optionalKey(Schema.Array(Service)),
-    failures: Schema.optionalKey(Schema.Array(Failure)),
+  Struct({
+    services: optionalKey(Schema_Array(Service)),
+    failures: optionalKey(Schema_Array(Failure)),
   }),
 );
 

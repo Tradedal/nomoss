@@ -3,35 +3,35 @@
 
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  Literal,
+  Never,
+  optionalKey,
   Array as Schema_Array,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Literal as Schema_Literal,
-  Never as Schema_Never,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
       "u",
@@ -40,19 +40,19 @@ const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\u0021-\\u007E]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\u0021-\\u007E]+$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9-]+$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\w\\s:+=@/-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w\\s:+=@/-]+$", "u")),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[-a-z0-9]*:ce::[0-9]{12}:costcategory\\/[a-f0-9-]{36}$",
       "u",
@@ -61,11 +61,11 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\S\\s]*$", "u")),
+  isPattern(new globalThis.RegExp("^[\\S\\s]*$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[-a-z0-9]*:bcm-pricing-calculator:[-a-z0-9]*:[0-9]{12}:[-a-z0-9/:_]+$",
       "u",
@@ -74,29 +74,27 @@ const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9]*$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9-]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9-]*$", "u")),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
+  isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[-a-zA-Z0-9\\.\\-_:, \\/()]*$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[-a-zA-Z0-9\\.\\-_:, \\/()]*$", "u")),
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\w\\s:+=@/-]*$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w\\s:+=@/-]*$", "u")),
 );
 
 export const DataUnavailableException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
   }),
 );
@@ -112,7 +110,7 @@ export type AccessDeniedException = {
 };
 
 export const ResourceNotFoundException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
     resourceId: Schema_String,
     resourceType: Schema_String,
@@ -134,12 +132,12 @@ export type ConflictException = {
 };
 
 export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    serviceCode: Schema_optionalKey(Schema_String),
-    quotaCode: Schema_optionalKey(Schema_String),
-    retryAfterSeconds: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    serviceCode: optionalKey(Schema_String),
+    quotaCode: optionalKey(Schema_String),
+    retryAfterSeconds: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }),
 );
@@ -152,10 +150,10 @@ export type ThrottlingException = {
 };
 
 export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    retryAfterSeconds: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    retryAfterSeconds: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }),
 );
@@ -167,12 +165,12 @@ export type InternalServerException = {
 
 export const ServiceQuotaExceededException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       message: Schema_String,
       resourceId: Schema_String,
       resourceType: Schema_String,
-      serviceCode: Schema_optionalKey(Schema_String),
-      quotaCode: Schema_optionalKey(Schema_String),
+      serviceCode: optionalKey(Schema_String),
+      quotaCode: optionalKey(Schema_String),
     }),
 );
 
@@ -185,17 +183,17 @@ export type ServiceQuotaExceededException = {
 };
 
 export const GetPreferencesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(Schema_String, Schema_Never),
+  Schema_Record(Schema_String, Never),
 );
 
 export type GetPreferencesRequest = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Never.Type>
+  Record<typeof Schema_String.Type, typeof Never.Type>
 >;
 
 export const ResourceId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(36),
-    Schema_isMaxCodePoints(36),
+    isMinCodePoints(36),
+    isMaxCodePoints(36),
     schemaPattern.annotate({ identifier: "ResourceId" }),
   ),
 );
@@ -204,8 +202,8 @@ export type ResourceId = typeof Schema_String.Type;
 
 export const ClientToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(64),
+    isMinLength(1),
+    isMaxCodePoints(64),
     schemaPattern_2.annotate({ identifier: "ClientToken" }),
   ),
 );
@@ -213,13 +211,13 @@ export const ClientToken = /* @__PURE__ */ initializeSchema(() =>
 export type ClientToken = typeof Schema_String.Type;
 
 export const ValidationExceptionReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("unknownOperation"),
-    Schema_Literal("cannotParse"),
-    Schema_Literal("fieldValidationFailed"),
-    Schema_Literal("invalidRequestFromMember"),
-    Schema_Literal("disallowedRate"),
-    Schema_Literal("other"),
+  Union([
+    Literal("unknownOperation"),
+    Literal("cannotParse"),
+    Literal("fieldValidationFailed"),
+    Literal("invalidRequestFromMember"),
+    Literal("disallowedRate"),
+    Literal("other"),
   ]).annotate({ identifier: "ValidationExceptionReason" }),
 );
 
@@ -232,7 +230,7 @@ export type ValidationExceptionReason =
   | "other";
 
 export const ValidationExceptionField = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     message: Schema_String,
   }).annotate({ identifier: "ValidationExceptionField" }),
@@ -245,7 +243,7 @@ export type ValidationExceptionField = {
 
 export const BillEstimateName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMaxCodePoints(64),
+    isMaxCodePoints(64),
     schemaPattern_3.annotate({ identifier: "BillEstimateName" }),
   ),
 );
@@ -253,21 +251,21 @@ export const BillEstimateName = /* @__PURE__ */ initializeSchema(() =>
 export type BillEstimateName = typeof Schema_String.Type;
 
 export const BillEstimateStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("IN_PROGRESS"),
-    Schema_Literal("COMPLETE"),
-    Schema_Literal("FAILED"),
+  Union([
+    Literal("IN_PROGRESS"),
+    Literal("COMPLETE"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "BillEstimateStatus" }),
 );
 
 export type BillEstimateStatus = "IN_PROGRESS" | "COMPLETE" | "FAILED";
 
 export const BillInterval = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    start: Schema_optionalKey(
+  Struct({
+    start: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    end: Schema_optionalKey(
+    end: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "BillInterval" }),
@@ -279,10 +277,10 @@ export type BillInterval = {
 };
 
 export const GroupSharingPreferenceEnum = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("OPEN"),
-    Schema_Literal("PRIORITIZED"),
-    Schema_Literal("RESTRICTED"),
+  Union([
+    Literal("OPEN"),
+    Literal("PRIORITIZED"),
+    Literal("RESTRICTED"),
   ]).annotate({ identifier: "GroupSharingPreferenceEnum" }),
 );
 
@@ -290,8 +288,8 @@ export type GroupSharingPreferenceEnum = "OPEN" | "PRIORITIZED" | "RESTRICTED";
 
 export const CostCategoryArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(2048),
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
     schemaPattern_5.annotate({ identifier: "CostCategoryArn" }),
   ),
 );
@@ -300,7 +298,7 @@ export type CostCategoryArn = typeof Schema_String.Type;
 
 export const BillScenarioName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMaxCodePoints(64),
+    isMaxCodePoints(64),
     schemaPattern_3.annotate({ identifier: "BillScenarioName" }),
   ),
 );
@@ -308,11 +306,11 @@ export const BillScenarioName = /* @__PURE__ */ initializeSchema(() =>
 export type BillScenarioName = typeof Schema_String.Type;
 
 export const BillScenarioStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("READY"),
-    Schema_Literal("LOCKED"),
-    Schema_Literal("FAILED"),
-    Schema_Literal("STALE"),
+  Union([
+    Literal("READY"),
+    Literal("LOCKED"),
+    Literal("FAILED"),
+    Literal("STALE"),
   ]).annotate({ identifier: "BillScenarioStatus" }),
 );
 
@@ -320,7 +318,7 @@ export type BillScenarioStatus = "READY" | "LOCKED" | "FAILED" | "STALE";
 
 export const WorkloadEstimateName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMaxCodePoints(64),
+    isMaxCodePoints(64),
     schemaPattern_3.annotate({ identifier: "WorkloadEstimateName" }),
   ),
 );
@@ -328,10 +326,10 @@ export const WorkloadEstimateName = /* @__PURE__ */ initializeSchema(() =>
 export type WorkloadEstimateName = typeof Schema_String.Type;
 
 export const WorkloadEstimateRateType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("BEFORE_DISCOUNTS"),
-    Schema_Literal("AFTER_DISCOUNTS"),
-    Schema_Literal("AFTER_DISCOUNTS_AND_COMMITMENTS"),
+  Union([
+    Literal("BEFORE_DISCOUNTS"),
+    Literal("AFTER_DISCOUNTS"),
+    Literal("AFTER_DISCOUNTS_AND_COMMITMENTS"),
   ]).annotate({ identifier: "WorkloadEstimateRateType" }),
 );
 
@@ -341,11 +339,11 @@ export type WorkloadEstimateRateType =
   | "AFTER_DISCOUNTS_AND_COMMITMENTS";
 
 export const WorkloadEstimateStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("UPDATING"),
-    Schema_Literal("VALID"),
-    Schema_Literal("INVALID"),
-    Schema_Literal("ACTION_NEEDED"),
+  Union([
+    Literal("UPDATING"),
+    Literal("VALID"),
+    Literal("INVALID"),
+    Literal("ACTION_NEEDED"),
   ]).annotate({ identifier: "WorkloadEstimateStatus" }),
 );
 
@@ -356,16 +354,16 @@ export type WorkloadEstimateStatus =
   | "ACTION_NEEDED";
 
 export const CurrencyCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("USD").annotate({ identifier: "CurrencyCode" }),
+  Literal("USD").annotate({ identifier: "CurrencyCode" }),
 );
 
 export type CurrencyCode = "USD";
 
 export const RateType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("BEFORE_DISCOUNTS"),
-    Schema_Literal("AFTER_DISCOUNTS"),
-    Schema_Literal("AFTER_DISCOUNTS_AND_COMMITMENTS"),
+  Union([
+    Literal("BEFORE_DISCOUNTS"),
+    Literal("AFTER_DISCOUNTS"),
+    Literal("AFTER_DISCOUNTS_AND_COMMITMENTS"),
   ]).annotate({ identifier: "RateType" }),
 );
 
@@ -376,8 +374,8 @@ export type RateType =
 
 export const NextPageToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(2048),
+    isMinCodePoints(0),
+    isMaxCodePoints(2048),
     schemaPattern_6.annotate({ identifier: "NextPageToken" }),
   ),
 );
@@ -385,11 +383,11 @@ export const NextPageToken = /* @__PURE__ */ initializeSchema(() =>
 export type NextPageToken = typeof Schema_String.Type;
 
 export const FilterTimestamp = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    afterTimestamp: Schema_optionalKey(
+  Struct({
+    afterTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    beforeTimestamp: Schema_optionalKey(
+    beforeTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "FilterTimestamp" }),
@@ -402,8 +400,8 @@ export type FilterTimestamp = {
 
 export const Arn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(2048),
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
     schemaPattern_7.annotate({ identifier: "Arn" }),
   ),
 );
@@ -412,8 +410,8 @@ export type Arn = typeof Schema_String.Type;
 
 export const ResourceTagKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128),
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_4.annotate({ identifier: "ResourceTagKey" }),
   ),
 );
@@ -422,7 +420,7 @@ export type ResourceTagKey = typeof Schema_String.Type;
 
 export const Key = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMaxCodePoints(10),
+    isMaxCodePoints(10),
     schemaPattern_8.annotate({ identifier: "Key" }),
   ),
 );
@@ -431,8 +429,8 @@ export type Key = typeof Schema_String.Type;
 
 export const UsageGroup = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(30),
+    isMinCodePoints(0),
+    isMaxCodePoints(30),
     schemaPattern_9.annotate({ identifier: "UsageGroup" }),
   ),
 );
@@ -441,8 +439,8 @@ export type UsageGroup = typeof Schema_String.Type;
 
 export const AccountId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(12),
-    Schema_isMaxCodePoints(12),
+    isMinCodePoints(12),
+    isMaxCodePoints(12),
     schemaPattern_10.annotate({ identifier: "AccountId" }),
   ),
 );
@@ -451,10 +449,10 @@ export type AccountId = typeof Schema_String.Type;
 
 export const BatchCreateBillScenarioCommitmentModificationErrorCode =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("CONFLICT"),
-      Schema_Literal("INTERNAL_SERVER_ERROR"),
-      Schema_Literal("INVALID_ACCOUNT"),
+    Union([
+      Literal("CONFLICT"),
+      Literal("INTERNAL_SERVER_ERROR"),
+      Literal("INVALID_ACCOUNT"),
     ]).annotate({
       identifier: "BatchCreateBillScenarioCommitmentModificationErrorCode",
     }),
@@ -467,8 +465,8 @@ export type BatchCreateBillScenarioCommitmentModificationErrorCode =
 
 export const ServiceCode = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(32),
+    isMinCodePoints(0),
+    isMaxCodePoints(32),
     schemaPattern_11.annotate({ identifier: "ServiceCode" }),
   ),
 );
@@ -477,8 +475,8 @@ export type ServiceCode = typeof Schema_String.Type;
 
 export const UsageType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(128),
+    isMinCodePoints(0),
+    isMaxCodePoints(128),
     schemaPattern_11.annotate({ identifier: "UsageType" }),
   ),
 );
@@ -487,8 +485,8 @@ export type UsageType = typeof Schema_String.Type;
 
 export const Operation = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(32),
+    isMinCodePoints(0),
+    isMaxCodePoints(32),
     schemaPattern_11.annotate({ identifier: "Operation" }),
   ),
 );
@@ -497,8 +495,8 @@ export type Operation = typeof Schema_String.Type;
 
 export const AvailabilityZone = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(32),
+    isMinCodePoints(0),
+    isMaxCodePoints(32),
     schemaPattern_11.annotate({ identifier: "AvailabilityZone" }),
   ),
 );
@@ -506,7 +504,7 @@ export const AvailabilityZone = /* @__PURE__ */ initializeSchema(() =>
 export type AvailabilityZone = typeof Schema_String.Type;
 
 export const UsageAmount = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     startHour: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
@@ -522,12 +520,12 @@ export type UsageAmount = {
 };
 
 export const UsageQuantity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    startHour: Schema_optionalKey(
+  Struct({
+    startHour: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    unit: Schema_optionalKey(Schema_String),
-    amount: Schema_optionalKey(
+    unit: optionalKey(Schema_String),
+    amount: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "UsageQuantity" }),
@@ -541,11 +539,11 @@ export type UsageQuantity = {
 
 export const BatchCreateBillScenarioUsageModificationErrorCode =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("BAD_REQUEST"),
-      Schema_Literal("NOT_FOUND"),
-      Schema_Literal("CONFLICT"),
-      Schema_Literal("INTERNAL_SERVER_ERROR"),
+    Union([
+      Literal("BAD_REQUEST"),
+      Literal("NOT_FOUND"),
+      Literal("CONFLICT"),
+      Literal("INTERNAL_SERVER_ERROR"),
     ]).annotate({
       identifier: "BatchCreateBillScenarioUsageModificationErrorCode",
     }),
@@ -559,9 +557,9 @@ export type BatchCreateBillScenarioUsageModificationErrorCode =
 
 export const WorkloadEstimateUsageQuantity = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      unit: Schema_optionalKey(Schema_String),
-      amount: Schema_optionalKey(
+    Struct({
+      unit: optionalKey(Schema_String),
+      amount: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "WorkloadEstimateUsageQuantity" }),
@@ -573,22 +571,20 @@ export type WorkloadEstimateUsageQuantity = {
 };
 
 export const WorkloadEstimateCostStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("VALID"),
-    Schema_Literal("INVALID"),
-    Schema_Literal("STALE"),
-  ]).annotate({ identifier: "WorkloadEstimateCostStatus" }),
+  Union([Literal("VALID"), Literal("INVALID"), Literal("STALE")]).annotate({
+    identifier: "WorkloadEstimateCostStatus",
+  }),
 );
 
 export type WorkloadEstimateCostStatus = "VALID" | "INVALID" | "STALE";
 
 export const BatchCreateWorkloadEstimateUsageCode =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("BAD_REQUEST"),
-      Schema_Literal("NOT_FOUND"),
-      Schema_Literal("CONFLICT"),
-      Schema_Literal("INTERNAL_SERVER_ERROR"),
+    Union([
+      Literal("BAD_REQUEST"),
+      Literal("NOT_FOUND"),
+      Literal("CONFLICT"),
+      Literal("INTERNAL_SERVER_ERROR"),
     ]).annotate({ identifier: "BatchCreateWorkloadEstimateUsageCode" }),
   );
 
@@ -600,10 +596,10 @@ export type BatchCreateWorkloadEstimateUsageCode =
 
 export const BatchDeleteBillScenarioCommitmentModificationErrorCode =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("BAD_REQUEST"),
-      Schema_Literal("CONFLICT"),
-      Schema_Literal("INTERNAL_SERVER_ERROR"),
+    Union([
+      Literal("BAD_REQUEST"),
+      Literal("CONFLICT"),
+      Literal("INTERNAL_SERVER_ERROR"),
     ]).annotate({
       identifier: "BatchDeleteBillScenarioCommitmentModificationErrorCode",
     }),
@@ -616,10 +612,10 @@ export type BatchDeleteBillScenarioCommitmentModificationErrorCode =
 
 export const BatchDeleteBillScenarioUsageModificationErrorCode =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("BAD_REQUEST"),
-      Schema_Literal("CONFLICT"),
-      Schema_Literal("INTERNAL_SERVER_ERROR"),
+    Union([
+      Literal("BAD_REQUEST"),
+      Literal("CONFLICT"),
+      Literal("INTERNAL_SERVER_ERROR"),
     ]).annotate({
       identifier: "BatchDeleteBillScenarioUsageModificationErrorCode",
     }),
@@ -632,11 +628,11 @@ export type BatchDeleteBillScenarioUsageModificationErrorCode =
 
 export const WorkloadEstimateUpdateUsageErrorCode =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("BAD_REQUEST"),
-      Schema_Literal("NOT_FOUND"),
-      Schema_Literal("CONFLICT"),
-      Schema_Literal("INTERNAL_SERVER_ERROR"),
+    Union([
+      Literal("BAD_REQUEST"),
+      Literal("NOT_FOUND"),
+      Literal("CONFLICT"),
+      Literal("INTERNAL_SERVER_ERROR"),
     ]).annotate({ identifier: "WorkloadEstimateUpdateUsageErrorCode" }),
   );
 
@@ -648,11 +644,11 @@ export type WorkloadEstimateUpdateUsageErrorCode =
 
 export const BatchUpdateBillScenarioCommitmentModificationErrorCode =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("BAD_REQUEST"),
-      Schema_Literal("NOT_FOUND"),
-      Schema_Literal("CONFLICT"),
-      Schema_Literal("INTERNAL_SERVER_ERROR"),
+    Union([
+      Literal("BAD_REQUEST"),
+      Literal("NOT_FOUND"),
+      Literal("CONFLICT"),
+      Literal("INTERNAL_SERVER_ERROR"),
     ]).annotate({
       identifier: "BatchUpdateBillScenarioCommitmentModificationErrorCode",
     }),
@@ -666,11 +662,11 @@ export type BatchUpdateBillScenarioCommitmentModificationErrorCode =
 
 export const BatchUpdateBillScenarioUsageModificationErrorCode =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("BAD_REQUEST"),
-      Schema_Literal("NOT_FOUND"),
-      Schema_Literal("CONFLICT"),
-      Schema_Literal("INTERNAL_SERVER_ERROR"),
+    Union([
+      Literal("BAD_REQUEST"),
+      Literal("NOT_FOUND"),
+      Literal("CONFLICT"),
+      Literal("INTERNAL_SERVER_ERROR"),
     ]).annotate({
       identifier: "BatchUpdateBillScenarioUsageModificationErrorCode",
     }),
@@ -684,27 +680,42 @@ export type BatchUpdateBillScenarioUsageModificationErrorCode =
 
 export const ResourceTagValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern_12.annotate({ identifier: "ResourceTagValue" }),
   ),
 );
 
 export type ResourceTagValue = typeof Schema_String.Type;
 
+export const GetUsageLinesEstimatedCostErrorCode =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("BAD_REQUEST"),
+      Literal("NOT_FOUND"),
+      Literal("CONFLICT"),
+      Literal("INTERNAL_SERVER_ERROR"),
+    ]).annotate({ identifier: "GetUsageLinesEstimatedCostErrorCode" }),
+  );
+
+export type GetUsageLinesEstimatedCostErrorCode =
+  | "BAD_REQUEST"
+  | "NOT_FOUND"
+  | "CONFLICT"
+  | "INTERNAL_SERVER_ERROR";
+
 export const PurchaseAgreementType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SAVINGS_PLANS"),
-    Schema_Literal("RESERVED_INSTANCE"),
-  ]).annotate({ identifier: "PurchaseAgreementType" }),
+  Union([Literal("SAVINGS_PLANS"), Literal("RESERVED_INSTANCE")]).annotate({
+    identifier: "PurchaseAgreementType",
+  }),
 );
 
 export type PurchaseAgreementType = "SAVINGS_PLANS" | "RESERVED_INSTANCE";
 
 export const Uuid = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(36),
-    Schema_isMaxCodePoints(36),
+    isMinCodePoints(36),
+    isMaxCodePoints(36),
     schemaPattern.annotate({ identifier: "Uuid" }),
   ),
 );
@@ -712,18 +723,18 @@ export const Uuid = /* @__PURE__ */ initializeSchema(() =>
 export type Uuid = typeof Schema_String.Type;
 
 export const ListUsageFilterName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("USAGE_ACCOUNT_ID"),
-    Schema_Literal("SERVICE_CODE"),
-    Schema_Literal("USAGE_TYPE"),
-    Schema_Literal("OPERATION"),
-    Schema_Literal("LOCATION"),
-    Schema_Literal("USAGE_GROUP"),
-    Schema_Literal("HISTORICAL_USAGE_ACCOUNT_ID"),
-    Schema_Literal("HISTORICAL_SERVICE_CODE"),
-    Schema_Literal("HISTORICAL_USAGE_TYPE"),
-    Schema_Literal("HISTORICAL_OPERATION"),
-    Schema_Literal("HISTORICAL_LOCATION"),
+  Union([
+    Literal("USAGE_ACCOUNT_ID"),
+    Literal("SERVICE_CODE"),
+    Literal("USAGE_TYPE"),
+    Literal("OPERATION"),
+    Literal("LOCATION"),
+    Literal("USAGE_GROUP"),
+    Literal("HISTORICAL_USAGE_ACCOUNT_ID"),
+    Literal("HISTORICAL_SERVICE_CODE"),
+    Literal("HISTORICAL_USAGE_TYPE"),
+    Literal("HISTORICAL_OPERATION"),
+    Literal("HISTORICAL_LOCATION"),
   ]).annotate({ identifier: "ListUsageFilterName" }),
 );
 
@@ -741,10 +752,10 @@ export type ListUsageFilterName =
   | "HISTORICAL_LOCATION";
 
 export const MatchOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("EQUALS"),
-    Schema_Literal("STARTS_WITH"),
-    Schema_Literal("CONTAINS"),
+  Union([
+    Literal("EQUALS"),
+    Literal("STARTS_WITH"),
+    Literal("CONTAINS"),
   ]).annotate({ identifier: "MatchOption" }),
 );
 
@@ -752,13 +763,13 @@ export type MatchOption = "EQUALS" | "STARTS_WITH" | "CONTAINS";
 
 export const ListBillEstimateLineItemsFilterName =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("USAGE_ACCOUNT_ID"),
-      Schema_Literal("SERVICE_CODE"),
-      Schema_Literal("USAGE_TYPE"),
-      Schema_Literal("OPERATION"),
-      Schema_Literal("LOCATION"),
-      Schema_Literal("LINE_ITEM_TYPE"),
+    Union([
+      Literal("USAGE_ACCOUNT_ID"),
+      Literal("SERVICE_CODE"),
+      Literal("USAGE_TYPE"),
+      Literal("OPERATION"),
+      Literal("LOCATION"),
+      Literal("LINE_ITEM_TYPE"),
     ]).annotate({ identifier: "ListBillEstimateLineItemsFilterName" }),
   );
 
@@ -771,11 +782,11 @@ export type ListBillEstimateLineItemsFilterName =
   | "LINE_ITEM_TYPE";
 
 export const UsageQuantityResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    amount: Schema_optionalKey(
+  Struct({
+    amount: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    unit: Schema_optionalKey(Schema_String),
+    unit: optionalKey(Schema_String),
   }).annotate({ identifier: "UsageQuantityResult" }),
 );
 
@@ -786,7 +797,7 @@ export type UsageQuantityResult = {
 
 export const ListBillEstimatesFilterName = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([Schema_Literal("STATUS"), Schema_Literal("NAME")]).annotate({
+    Union([Literal("STATUS"), Literal("NAME")]).annotate({
       identifier: "ListBillEstimatesFilterName",
     }),
 );
@@ -795,11 +806,11 @@ export type ListBillEstimatesFilterName = "STATUS" | "NAME";
 
 export const ListBillScenariosFilterName = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("STATUS"),
-      Schema_Literal("NAME"),
-      Schema_Literal("GROUP_SHARING_PREFERENCE"),
-      Schema_Literal("COST_CATEGORY_ARN"),
+    Union([
+      Literal("STATUS"),
+      Literal("NAME"),
+      Literal("GROUP_SHARING_PREFERENCE"),
+      Literal("COST_CATEGORY_ARN"),
     ]).annotate({ identifier: "ListBillScenariosFilterName" }),
 );
 
@@ -811,7 +822,7 @@ export type ListBillScenariosFilterName =
 
 export const ListWorkloadEstimatesFilterName = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([Schema_Literal("STATUS"), Schema_Literal("NAME")]).annotate({
+    Union([Literal("STATUS"), Literal("NAME")]).annotate({
       identifier: "ListWorkloadEstimatesFilterName",
     }),
 );
@@ -819,10 +830,10 @@ export const ListWorkloadEstimatesFilterName = /* @__PURE__ */ initializeSchema(
 export type ListWorkloadEstimatesFilterName = "STATUS" | "NAME";
 
 export const ExpressionFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    key: Schema_optionalKey(Schema_String),
-    matchOptions: Schema_optionalKey(Schema_Array(Schema_String)),
-    values: Schema_optionalKey(Schema_Array(Schema_String)),
+  Struct({
+    key: optionalKey(Schema_String),
+    matchOptions: optionalKey(Schema_Array(Schema_String)),
+    values: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "ExpressionFilter" }),
 );
 
@@ -834,12 +845,9 @@ export type ExpressionFilter = {
 
 export const BatchDeleteBillScenarioCommitmentModificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       billScenarioId: ResourceId,
-      ids: Schema_Array(ResourceId).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(25),
-      ),
+      ids: Schema_Array(ResourceId).check(isMinLength(1), isMaxLength(25)),
     }),
   );
 
@@ -858,12 +866,9 @@ export type BatchDeleteBillScenarioUsageModificationRequest = {
 
 export const BatchDeleteWorkloadEstimateUsageRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       workloadEstimateId: ResourceId,
-      ids: Schema_Array(ResourceId).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(25),
-      ),
+      ids: Schema_Array(ResourceId).check(isMinLength(1), isMaxLength(25)),
     }),
   );
 
@@ -873,7 +878,7 @@ export type BatchDeleteWorkloadEstimateUsageRequest = {
 };
 
 export const DeleteBillEstimateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     identifier: ResourceId,
   }),
 );
@@ -913,10 +918,10 @@ export type GetWorkloadEstimateRequest = {
 };
 
 export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    reason: Schema_optionalKey(ValidationExceptionReason),
-    fieldList: Schema_optionalKey(Schema_Array(ValidationExceptionField)),
+    reason: optionalKey(ValidationExceptionReason),
+    fieldList: optionalKey(Schema_Array(ValidationExceptionField)),
   }),
 );
 
@@ -927,10 +932,10 @@ export type ValidationException = {
 };
 
 export const UpdateBillEstimateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     identifier: ResourceId,
-    name: Schema_optionalKey(BillEstimateName),
-    expiresAt: Schema_optionalKey(
+    name: optionalKey(BillEstimateName),
+    expiresAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }),
@@ -943,15 +948,15 @@ export type UpdateBillEstimateRequest = {
 };
 
 export const BillEstimateSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: ResourceId,
-    name: Schema_optionalKey(BillEstimateName),
-    status: Schema_optionalKey(BillEstimateStatus),
-    billInterval: Schema_optionalKey(BillInterval),
-    createdAt: Schema_optionalKey(
+    name: optionalKey(BillEstimateName),
+    status: optionalKey(BillEstimateStatus),
+    billInterval: optionalKey(BillInterval),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    expiresAt: Schema_optionalKey(
+    expiresAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "BillEstimateSummary" }),
@@ -967,14 +972,14 @@ export type BillEstimateSummary = {
 };
 
 export const UpdateBillScenarioRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     identifier: ResourceId,
-    name: Schema_optionalKey(BillScenarioName),
-    expiresAt: Schema_optionalKey(
+    name: optionalKey(BillScenarioName),
+    expiresAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    groupSharingPreference: Schema_optionalKey(GroupSharingPreferenceEnum),
-    costCategoryGroupSharingPreferenceArn: Schema_optionalKey(CostCategoryArn),
+    groupSharingPreference: optionalKey(GroupSharingPreferenceEnum),
+    costCategoryGroupSharingPreferenceArn: optionalKey(CostCategoryArn),
   }),
 );
 
@@ -987,20 +992,20 @@ export type UpdateBillScenarioRequest = {
 };
 
 export const CreateBillScenarioResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: ResourceId,
-    name: Schema_optionalKey(BillScenarioName),
-    billInterval: Schema_optionalKey(BillInterval),
-    status: Schema_optionalKey(BillScenarioStatus),
-    createdAt: Schema_optionalKey(
+    name: optionalKey(BillScenarioName),
+    billInterval: optionalKey(BillInterval),
+    status: optionalKey(BillScenarioStatus),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    expiresAt: Schema_optionalKey(
+    expiresAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    failureMessage: Schema_optionalKey(Schema_String),
-    groupSharingPreference: Schema_optionalKey(GroupSharingPreferenceEnum),
-    costCategoryGroupSharingPreferenceArn: Schema_optionalKey(CostCategoryArn),
+    failureMessage: optionalKey(Schema_String),
+    groupSharingPreference: optionalKey(GroupSharingPreferenceEnum),
+    costCategoryGroupSharingPreferenceArn: optionalKey(CostCategoryArn),
   }),
 );
 
@@ -1045,20 +1050,20 @@ export type UpdateBillScenarioResponse = {
 };
 
 export const BillScenarioSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: ResourceId,
-    name: Schema_optionalKey(BillScenarioName),
-    billInterval: Schema_optionalKey(BillInterval),
-    status: Schema_optionalKey(BillScenarioStatus),
-    createdAt: Schema_optionalKey(
+    name: optionalKey(BillScenarioName),
+    billInterval: optionalKey(BillInterval),
+    status: optionalKey(BillScenarioStatus),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    expiresAt: Schema_optionalKey(
+    expiresAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    failureMessage: Schema_optionalKey(Schema_String),
-    groupSharingPreference: Schema_optionalKey(GroupSharingPreferenceEnum),
-    costCategoryGroupSharingPreferenceArn: Schema_optionalKey(CostCategoryArn),
+    failureMessage: optionalKey(Schema_String),
+    groupSharingPreference: optionalKey(GroupSharingPreferenceEnum),
+    costCategoryGroupSharingPreferenceArn: optionalKey(CostCategoryArn),
   }).annotate({ identifier: "BillScenarioSummary" }),
 );
 
@@ -1076,10 +1081,10 @@ export type BillScenarioSummary = {
 
 export const UpdateWorkloadEstimateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       identifier: ResourceId,
-      name: Schema_optionalKey(WorkloadEstimateName),
-      expiresAt: Schema_optionalKey(
+      name: optionalKey(WorkloadEstimateName),
+      expiresAt: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
@@ -1093,25 +1098,25 @@ export type UpdateWorkloadEstimateRequest = {
 
 export const CreateWorkloadEstimateResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       id: ResourceId,
-      name: Schema_optionalKey(WorkloadEstimateName),
-      createdAt: Schema_optionalKey(
+      name: optionalKey(WorkloadEstimateName),
+      createdAt: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      expiresAt: Schema_optionalKey(
+      expiresAt: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      rateType: Schema_optionalKey(WorkloadEstimateRateType),
-      rateTimestamp: Schema_optionalKey(
+      rateType: optionalKey(WorkloadEstimateRateType),
+      rateTimestamp: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      status: Schema_optionalKey(WorkloadEstimateStatus),
-      totalCost: Schema_optionalKey(
+      status: optionalKey(WorkloadEstimateStatus),
+      totalCost: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      costCurrency: Schema_optionalKey(CurrencyCode),
-      failureMessage: Schema_optionalKey(Schema_String),
+      costCurrency: optionalKey(CurrencyCode),
+      failureMessage: optionalKey(Schema_String),
     }),
 );
 
@@ -1159,25 +1164,25 @@ export type UpdateWorkloadEstimateResponse = {
 };
 
 export const WorkloadEstimateSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: ResourceId,
-    name: Schema_optionalKey(WorkloadEstimateName),
-    createdAt: Schema_optionalKey(
+    name: optionalKey(WorkloadEstimateName),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    expiresAt: Schema_optionalKey(
+    expiresAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    rateType: Schema_optionalKey(WorkloadEstimateRateType),
-    rateTimestamp: Schema_optionalKey(
+    rateType: optionalKey(WorkloadEstimateRateType),
+    rateTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    status: Schema_optionalKey(WorkloadEstimateStatus),
-    totalCost: Schema_optionalKey(
+    status: optionalKey(WorkloadEstimateStatus),
+    totalCost: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    costCurrency: Schema_optionalKey(CurrencyCode),
-    failureMessage: Schema_optionalKey(Schema_String),
+    costCurrency: optionalKey(CurrencyCode),
+    failureMessage: optionalKey(Schema_String),
   }).annotate({ identifier: "WorkloadEstimateSummary" }),
 );
 
@@ -1194,12 +1199,33 @@ export type WorkloadEstimateSummary = {
   readonly failureMessage?: typeof Schema_String.Type;
 };
 
+export const GetUsageLinesEstimatedCostEstimatedCost =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      usageAmount: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+      usageUnit: optionalKey(Schema_String),
+      cost: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+      currency: optionalKey(CurrencyCode),
+    }).annotate({ identifier: "GetUsageLinesEstimatedCostEstimatedCost" }),
+  );
+
+export type GetUsageLinesEstimatedCostEstimatedCost = {
+  readonly usageAmount?: typeof Schema_Number.Type;
+  readonly usageUnit?: typeof Schema_String.Type;
+  readonly cost?: typeof Schema_Number.Type;
+  readonly currency?: CurrencyCode;
+};
+
 export const CostAmount = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    amount: Schema_optionalKey(
+  Struct({
+    amount: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    currency: Schema_optionalKey(CurrencyCode),
+    currency: optionalKey(CurrencyCode),
   }).annotate({ identifier: "CostAmount" }),
 );
 
@@ -1209,24 +1235,15 @@ export type CostAmount = {
 };
 
 export const GetPreferencesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    managementAccountRateTypeSelections: Schema_optionalKey(
-      Schema_Array(RateType).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(3),
-      ),
+  Struct({
+    managementAccountRateTypeSelections: optionalKey(
+      Schema_Array(RateType).check(isMinLength(1), isMaxLength(3)),
     ),
-    memberAccountRateTypeSelections: Schema_optionalKey(
-      Schema_Array(RateType).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(3),
-      ),
+    memberAccountRateTypeSelections: optionalKey(
+      Schema_Array(RateType).check(isMinLength(1), isMaxLength(3)),
     ),
-    standaloneAccountRateTypeSelections: Schema_optionalKey(
-      Schema_Array(RateType).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(3),
-      ),
+    standaloneAccountRateTypeSelections: optionalKey(
+      Schema_Array(RateType).check(isMinLength(1), isMaxLength(3)),
     ),
   }),
 );
@@ -1255,16 +1272,16 @@ export type UpdatePreferencesResponse = {
 
 export const ListBillEstimateCommitmentsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       billEstimateId: ResourceId,
-      nextToken: Schema_optionalKey(NextPageToken),
-      maxResults: Schema_optionalKey(
+      nextToken: optionalKey(NextPageToken),
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(25).annotate({
+          isLessThanOrEqualTo(25).annotate({
             expected: "a value less than or equal to 25",
           }),
         ),
@@ -1289,16 +1306,16 @@ export type ListBillEstimateInputCommitmentModificationsRequest = {
 
 export const ListBillScenarioCommitmentModificationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       billScenarioId: ResourceId,
-      nextToken: Schema_optionalKey(NextPageToken),
-      maxResults: Schema_optionalKey(
+      nextToken: optionalKey(NextPageToken),
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(25).annotate({
+          isLessThanOrEqualTo(25).annotate({
             expected: "a value less than or equal to 25",
           }),
         ),
@@ -1313,7 +1330,7 @@ export type ListBillScenarioCommitmentModificationsRequest = {
 };
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Arn,
   }),
 );
@@ -1323,11 +1340,11 @@ export type ListTagsForResourceRequest = {
 };
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Arn,
     tagKeys: Schema_Array(ResourceTagKey).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(200),
+      isMinLength(0),
+      isMaxLength(200),
     ),
   }),
 );
@@ -1339,9 +1356,9 @@ export type UntagResourceRequest = {
 
 export const BatchUpdateBillScenarioCommitmentModificationEntry =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: ResourceId,
-      group: Schema_optionalKey(UsageGroup),
+      group: optionalKey(UsageGroup),
     }).annotate({
       identifier: "BatchUpdateBillScenarioCommitmentModificationEntry",
     }),
@@ -1354,10 +1371,10 @@ export type BatchUpdateBillScenarioCommitmentModificationEntry = {
 
 export const BatchUpdateWorkloadEstimateUsageEntry =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: ResourceId,
-      group: Schema_optionalKey(UsageGroup),
-      amount: Schema_optionalKey(
+      group: optionalKey(UsageGroup),
+      amount: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "BatchUpdateWorkloadEstimateUsageEntry" }),
@@ -1371,10 +1388,10 @@ export type BatchUpdateWorkloadEstimateUsageEntry = {
 
 export const BatchCreateBillScenarioCommitmentModificationError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      key: Schema_optionalKey(Key),
-      errorMessage: Schema_optionalKey(Schema_String),
-      errorCode: Schema_optionalKey(
+    Struct({
+      key: optionalKey(Key),
+      errorMessage: optionalKey(Schema_String),
+      errorCode: optionalKey(
         BatchCreateBillScenarioCommitmentModificationErrorCode,
       ),
     }).annotate({
@@ -1388,12 +1405,36 @@ export type BatchCreateBillScenarioCommitmentModificationError = {
   readonly errorCode?: BatchCreateBillScenarioCommitmentModificationErrorCode;
 };
 
+export const GetUsageLinesEstimatedCostInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      serviceCode: ServiceCode,
+      usageType: UsageType,
+      operation: Operation,
+      key: Key,
+      amount: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    }).annotate({ identifier: "GetUsageLinesEstimatedCostInput" }),
+);
+
+export type GetUsageLinesEstimatedCostInput = {
+  readonly serviceCode: ServiceCode;
+  readonly usageType: UsageType;
+  readonly operation: Operation;
+  readonly key: Key;
+  readonly amount: typeof Schema_Number.Type;
+};
+
 export const BatchUpdateBillScenarioUsageModificationEntry =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: ResourceId,
-      group: Schema_optionalKey(UsageGroup),
-      amounts: Schema_optionalKey(Schema_Array(UsageAmount)),
+      group: optionalKey(UsageGroup),
+      amounts: optionalKey(Schema_Array(UsageAmount)),
     }).annotate({
       identifier: "BatchUpdateBillScenarioUsageModificationEntry",
     }),
@@ -1407,12 +1448,10 @@ export type BatchUpdateBillScenarioUsageModificationEntry = {
 
 export const BatchCreateBillScenarioUsageModificationError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      key: Schema_optionalKey(Key),
-      errorMessage: Schema_optionalKey(Schema_String),
-      errorCode: Schema_optionalKey(
-        BatchCreateBillScenarioUsageModificationErrorCode,
-      ),
+    Struct({
+      key: optionalKey(Key),
+      errorMessage: optionalKey(Schema_String),
+      errorCode: optionalKey(BatchCreateBillScenarioUsageModificationErrorCode),
     }).annotate({
       identifier: "BatchCreateBillScenarioUsageModificationError",
     }),
@@ -1426,10 +1465,10 @@ export type BatchCreateBillScenarioUsageModificationError = {
 
 export const BatchCreateWorkloadEstimateUsageError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      key: Schema_optionalKey(Key),
-      errorCode: Schema_optionalKey(BatchCreateWorkloadEstimateUsageCode),
-      errorMessage: Schema_optionalKey(Schema_String),
+    Struct({
+      key: optionalKey(Key),
+      errorCode: optionalKey(BatchCreateWorkloadEstimateUsageCode),
+      errorMessage: optionalKey(Schema_String),
     }).annotate({ identifier: "BatchCreateWorkloadEstimateUsageError" }),
   );
 
@@ -1441,12 +1480,12 @@ export type BatchCreateWorkloadEstimateUsageError = {
 
 export const BatchDeleteBillScenarioCommitmentModificationError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(ResourceId),
-      errorCode: Schema_optionalKey(
+    Struct({
+      id: optionalKey(ResourceId),
+      errorCode: optionalKey(
         BatchDeleteBillScenarioCommitmentModificationErrorCode,
       ),
-      errorMessage: Schema_optionalKey(Schema_String),
+      errorMessage: optionalKey(Schema_String),
     }).annotate({
       identifier: "BatchDeleteBillScenarioCommitmentModificationError",
     }),
@@ -1460,12 +1499,10 @@ export type BatchDeleteBillScenarioCommitmentModificationError = {
 
 export const BatchDeleteBillScenarioUsageModificationError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(ResourceId),
-      errorMessage: Schema_optionalKey(Schema_String),
-      errorCode: Schema_optionalKey(
-        BatchDeleteBillScenarioUsageModificationErrorCode,
-      ),
+    Struct({
+      id: optionalKey(ResourceId),
+      errorMessage: optionalKey(Schema_String),
+      errorCode: optionalKey(BatchDeleteBillScenarioUsageModificationErrorCode),
     }).annotate({
       identifier: "BatchDeleteBillScenarioUsageModificationError",
     }),
@@ -1479,10 +1516,10 @@ export type BatchDeleteBillScenarioUsageModificationError = {
 
 export const BatchDeleteWorkloadEstimateUsageError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(ResourceId),
-      errorMessage: Schema_optionalKey(Schema_String),
-      errorCode: Schema_optionalKey(WorkloadEstimateUpdateUsageErrorCode),
+    Struct({
+      id: optionalKey(ResourceId),
+      errorMessage: optionalKey(Schema_String),
+      errorCode: optionalKey(WorkloadEstimateUpdateUsageErrorCode),
     }).annotate({ identifier: "BatchDeleteWorkloadEstimateUsageError" }),
   );
 
@@ -1494,10 +1531,10 @@ export type BatchDeleteWorkloadEstimateUsageError = {
 
 export const BatchUpdateWorkloadEstimateUsageError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(ResourceId),
-      errorMessage: Schema_optionalKey(Schema_String),
-      errorCode: Schema_optionalKey(WorkloadEstimateUpdateUsageErrorCode),
+    Struct({
+      id: optionalKey(ResourceId),
+      errorMessage: optionalKey(Schema_String),
+      errorCode: optionalKey(WorkloadEstimateUpdateUsageErrorCode),
     }).annotate({ identifier: "BatchUpdateWorkloadEstimateUsageError" }),
   );
 
@@ -1509,12 +1546,12 @@ export type BatchUpdateWorkloadEstimateUsageError = {
 
 export const BatchUpdateBillScenarioCommitmentModificationError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(ResourceId),
-      errorCode: Schema_optionalKey(
+    Struct({
+      id: optionalKey(ResourceId),
+      errorCode: optionalKey(
         BatchUpdateBillScenarioCommitmentModificationErrorCode,
       ),
-      errorMessage: Schema_optionalKey(Schema_String),
+      errorMessage: optionalKey(Schema_String),
     }).annotate({
       identifier: "BatchUpdateBillScenarioCommitmentModificationError",
     }),
@@ -1528,12 +1565,10 @@ export type BatchUpdateBillScenarioCommitmentModificationError = {
 
 export const BatchUpdateBillScenarioUsageModificationError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(ResourceId),
-      errorMessage: Schema_optionalKey(Schema_String),
-      errorCode: Schema_optionalKey(
-        BatchUpdateBillScenarioUsageModificationErrorCode,
-      ),
+    Struct({
+      id: optionalKey(ResourceId),
+      errorMessage: optionalKey(Schema_String),
+      errorCode: optionalKey(BatchUpdateBillScenarioUsageModificationErrorCode),
     }).annotate({
       identifier: "BatchUpdateBillScenarioUsageModificationError",
     }),
@@ -1547,16 +1582,16 @@ export type BatchUpdateBillScenarioUsageModificationError = {
 
 export const Tags = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, ResourceTagValue).check(
-    Schema_isMinProperties(0).annotate({
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema_isMaxProperties(200).annotate({
+    isMaxProperties(200).annotate({
       expected: "a value with at most 200 entries",
     }),
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_4,
       ),
     ).annotate({
@@ -1570,13 +1605,34 @@ export type Tags = Readonly<
   Record<typeof Schema_String.Type, ResourceTagValue>
 >;
 
+export const GetUsageLinesEstimatedCostError = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      key: Key,
+      serviceCode: ServiceCode,
+      usageType: UsageType,
+      operation: Operation,
+      errorCode: GetUsageLinesEstimatedCostErrorCode,
+      errorMessage: Schema_String,
+    }).annotate({ identifier: "GetUsageLinesEstimatedCostError" }),
+);
+
+export type GetUsageLinesEstimatedCostError = {
+  readonly key: Key;
+  readonly serviceCode: ServiceCode;
+  readonly usageType: UsageType;
+  readonly operation: Operation;
+  readonly errorCode: GetUsageLinesEstimatedCostErrorCode;
+  readonly errorMessage: typeof Schema_String.Type;
+};
+
 export const AddReservedInstanceAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    reservedInstancesOfferingId: Schema_optionalKey(Uuid),
-    instanceCount: Schema_optionalKey(
+  Struct({
+    reservedInstancesOfferingId: optionalKey(Uuid),
+    instanceCount: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
@@ -1590,15 +1646,15 @@ export type AddReservedInstanceAction = {
 };
 
 export const AddSavingsPlanAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    savingsPlanOfferingId: Schema_optionalKey(Uuid),
-    commitment: Schema_optionalKey(
+  Struct({
+    savingsPlanOfferingId: optionalKey(Uuid),
+    commitment: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0.001).annotate({
+        isGreaterThanOrEqualTo(0.001).annotate({
           expected: "a value greater than or equal to 0.001",
         }),
-        Schema_isLessThanOrEqualTo(1000000).annotate({
+        isLessThanOrEqualTo(1000000).annotate({
           expected: "a value less than or equal to 1000000",
         }),
       ),
@@ -1613,8 +1669,8 @@ export type AddSavingsPlanAction = {
 
 export const NegateReservedInstanceAction = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      reservedInstancesId: Schema_optionalKey(Uuid),
+    Struct({
+      reservedInstancesId: optionalKey(Uuid),
     }).annotate({ identifier: "NegateReservedInstanceAction" }),
 );
 
@@ -1623,8 +1679,8 @@ export type NegateReservedInstanceAction = {
 };
 
 export const NegateSavingsPlanAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    savingsPlanId: Schema_optionalKey(Uuid),
+  Struct({
+    savingsPlanId: optionalKey(Uuid),
   }).annotate({ identifier: "NegateSavingsPlanAction" }),
 );
 
@@ -1633,10 +1689,10 @@ export type NegateSavingsPlanAction = {
 };
 
 export const ListUsageFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: ListUsageFilterName,
     values: Schema_Array(Schema_String),
-    matchOption: Schema_optionalKey(MatchOption),
+    matchOption: optionalKey(MatchOption),
   }).annotate({ identifier: "ListUsageFilter" }),
 );
 
@@ -1648,10 +1704,10 @@ export type ListUsageFilter = {
 
 export const ListBillEstimateLineItemsFilter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       name: ListBillEstimateLineItemsFilterName,
       values: Schema_Array(Schema_String),
-      matchOption: Schema_optionalKey(MatchOption),
+      matchOption: optionalKey(MatchOption),
     }).annotate({ identifier: "ListBillEstimateLineItemsFilter" }),
 );
 
@@ -1662,10 +1718,10 @@ export type ListBillEstimateLineItemsFilter = {
 };
 
 export const ListBillEstimatesFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: ListBillEstimatesFilterName,
     values: Schema_Array(Schema_String),
-    matchOption: Schema_optionalKey(MatchOption),
+    matchOption: optionalKey(MatchOption),
   }).annotate({ identifier: "ListBillEstimatesFilter" }),
 );
 
@@ -1676,10 +1732,10 @@ export type ListBillEstimatesFilter = {
 };
 
 export const ListBillScenariosFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: ListBillScenariosFilterName,
     values: Schema_Array(Schema_String),
-    matchOption: Schema_optionalKey(MatchOption),
+    matchOption: optionalKey(MatchOption),
   }).annotate({ identifier: "ListBillScenariosFilter" }),
 );
 
@@ -1691,10 +1747,10 @@ export type ListBillScenariosFilter = {
 
 export const ListWorkloadEstimatesFilter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       name: ListWorkloadEstimatesFilterName,
       values: Schema_Array(Schema_String),
-      matchOption: Schema_optionalKey(MatchOption),
+      matchOption: optionalKey(MatchOption),
     }).annotate({ identifier: "ListWorkloadEstimatesFilter" }),
 );
 
@@ -1704,27 +1760,21 @@ export type ListWorkloadEstimatesFilter = {
   readonly matchOption?: MatchOption;
 };
 
-export const Expression: Schema_Codec<Expression> =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      and: Schema_optionalKey(
-        Schema_Array(
-          Schema_suspend((): Schema_Codec<Expression> => Expression),
-        ),
+export const Expression: Codec<Expression> = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      and: optionalKey(
+        Schema_Array(suspend((): Codec<Expression> => Expression)),
       ),
-      or: Schema_optionalKey(
-        Schema_Array(
-          Schema_suspend((): Schema_Codec<Expression> => Expression),
-        ),
+      or: optionalKey(
+        Schema_Array(suspend((): Codec<Expression> => Expression)),
       ),
-      not: Schema_optionalKey(
-        Schema_suspend((): Schema_Codec<Expression> => Expression),
-      ),
-      costCategories: Schema_optionalKey(ExpressionFilter),
-      dimensions: Schema_optionalKey(ExpressionFilter),
-      tags: Schema_optionalKey(ExpressionFilter),
+      not: optionalKey(suspend((): Codec<Expression> => Expression)),
+      costCategories: optionalKey(ExpressionFilter),
+      dimensions: optionalKey(ExpressionFilter),
+      tags: optionalKey(ExpressionFilter),
     }).annotate({ identifier: "Expression" }),
-  );
+);
 
 export type Expression = {
   readonly and?: ReadonlyArray<Expression>;
@@ -1736,9 +1786,9 @@ export type Expression = {
 };
 
 export const ListBillEstimatesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    items: Schema_optionalKey(Schema_Array(BillEstimateSummary)),
-    nextToken: Schema_optionalKey(NextPageToken),
+  Struct({
+    items: optionalKey(Schema_Array(BillEstimateSummary)),
+    nextToken: optionalKey(NextPageToken),
   }),
 );
 
@@ -1748,9 +1798,9 @@ export type ListBillEstimatesResponse = {
 };
 
 export const ListBillScenariosResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    items: Schema_optionalKey(Schema_Array(BillScenarioSummary)),
-    nextToken: Schema_optionalKey(NextPageToken),
+  Struct({
+    items: optionalKey(Schema_Array(BillScenarioSummary)),
+    nextToken: optionalKey(NextPageToken),
   }),
 );
 
@@ -1761,9 +1811,9 @@ export type ListBillScenariosResponse = {
 
 export const ListWorkloadEstimatesResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      items: Schema_optionalKey(Schema_Array(WorkloadEstimateSummary)),
-      nextToken: Schema_optionalKey(NextPageToken),
+    Struct({
+      items: optionalKey(Schema_Array(WorkloadEstimateSummary)),
+      nextToken: optionalKey(NextPageToken),
     }),
 );
 
@@ -1772,18 +1822,37 @@ export type ListWorkloadEstimatesResponse = {
   readonly nextToken?: NextPageToken;
 };
 
+export const GetUsageLinesEstimatedCostLineItem =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      key: Key,
+      serviceCode: optionalKey(ServiceCode),
+      usageType: optionalKey(UsageType),
+      operation: optionalKey(Operation),
+      estimatedCost: optionalKey(GetUsageLinesEstimatedCostEstimatedCost),
+    }).annotate({ identifier: "GetUsageLinesEstimatedCostLineItem" }),
+  );
+
+export type GetUsageLinesEstimatedCostLineItem = {
+  readonly key: Key;
+  readonly serviceCode?: ServiceCode;
+  readonly usageType?: UsageType;
+  readonly operation?: Operation;
+  readonly estimatedCost?: GetUsageLinesEstimatedCostEstimatedCost;
+};
+
 export const BillEstimateCommitmentSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      id: Schema_optionalKey(ResourceId),
-      purchaseAgreementType: Schema_optionalKey(PurchaseAgreementType),
-      offeringId: Schema_optionalKey(Uuid),
-      usageAccountId: Schema_optionalKey(AccountId),
-      region: Schema_optionalKey(Schema_String),
-      termLength: Schema_optionalKey(Schema_String),
-      paymentOption: Schema_optionalKey(Schema_String),
-      upfrontPayment: Schema_optionalKey(CostAmount),
-      monthlyPayment: Schema_optionalKey(CostAmount),
+    Struct({
+      id: optionalKey(ResourceId),
+      purchaseAgreementType: optionalKey(PurchaseAgreementType),
+      offeringId: optionalKey(Uuid),
+      usageAccountId: optionalKey(AccountId),
+      region: optionalKey(Schema_String),
+      termLength: optionalKey(Schema_String),
+      paymentOption: optionalKey(Schema_String),
+      upfrontPayment: optionalKey(CostAmount),
+      monthlyPayment: optionalKey(CostAmount),
     }).annotate({ identifier: "BillEstimateCommitmentSummary" }),
 );
 
@@ -1801,22 +1870,22 @@ export type BillEstimateCommitmentSummary = {
 
 export const BillEstimateLineItemSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       serviceCode: ServiceCode,
       usageType: UsageType,
       operation: Operation,
-      location: Schema_optionalKey(Schema_String),
-      availabilityZone: Schema_optionalKey(AvailabilityZone),
-      id: Schema_optionalKey(ResourceId),
-      lineItemId: Schema_optionalKey(Schema_String),
-      lineItemType: Schema_optionalKey(Schema_String),
-      payerAccountId: Schema_optionalKey(AccountId),
-      usageAccountId: Schema_optionalKey(AccountId),
-      estimatedUsageQuantity: Schema_optionalKey(UsageQuantityResult),
-      estimatedCost: Schema_optionalKey(CostAmount),
-      historicalUsageQuantity: Schema_optionalKey(UsageQuantityResult),
-      historicalCost: Schema_optionalKey(CostAmount),
-      savingsPlanArns: Schema_optionalKey(Schema_Array(Schema_String)),
+      location: optionalKey(Schema_String),
+      availabilityZone: optionalKey(AvailabilityZone),
+      id: optionalKey(ResourceId),
+      lineItemId: optionalKey(Schema_String),
+      lineItemType: optionalKey(Schema_String),
+      payerAccountId: optionalKey(AccountId),
+      usageAccountId: optionalKey(AccountId),
+      estimatedUsageQuantity: optionalKey(UsageQuantityResult),
+      estimatedCost: optionalKey(CostAmount),
+      historicalUsageQuantity: optionalKey(UsageQuantityResult),
+      historicalCost: optionalKey(CostAmount),
+      savingsPlanArns: optionalKey(Schema_Array(Schema_String)),
     }).annotate({ identifier: "BillEstimateLineItemSummary" }),
 );
 
@@ -1839,9 +1908,9 @@ export type BillEstimateLineItemSummary = {
 };
 
 export const CostDifference = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    historicalCost: Schema_optionalKey(CostAmount),
-    estimatedCost: Schema_optionalKey(CostAmount),
+  Struct({
+    historicalCost: optionalKey(CostAmount),
+    estimatedCost: optionalKey(CostAmount),
   }).annotate({ identifier: "CostDifference" }),
 );
 
@@ -1852,11 +1921,11 @@ export type CostDifference = {
 
 export const BatchUpdateBillScenarioCommitmentModificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       billScenarioId: ResourceId,
       commitmentModifications: Schema_Array(
         BatchUpdateBillScenarioCommitmentModificationEntry,
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(25)),
+      ).check(isMinLength(1), isMaxLength(25)),
     }),
   );
 
@@ -1867,11 +1936,11 @@ export type BatchUpdateBillScenarioCommitmentModificationRequest = {
 
 export const BatchUpdateWorkloadEstimateUsageRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       workloadEstimateId: ResourceId,
       usage: Schema_Array(BatchUpdateWorkloadEstimateUsageEntry).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(25),
+        isMinLength(1),
+        isMaxLength(25),
       ),
     }),
   );
@@ -1881,13 +1950,29 @@ export type BatchUpdateWorkloadEstimateUsageRequest = {
   readonly usage: ReadonlyArray<BatchUpdateWorkloadEstimateUsageEntry>;
 };
 
+export const GetUsageLinesEstimatedCostRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      usage: Schema_Array(GetUsageLinesEstimatedCostInput).check(
+        isMinLength(1),
+        isMaxLength(500),
+      ),
+      rateType: RateType,
+    }),
+  );
+
+export type GetUsageLinesEstimatedCostRequest = {
+  readonly usage: ReadonlyArray<GetUsageLinesEstimatedCostInput>;
+  readonly rateType: RateType;
+};
+
 export const BatchUpdateBillScenarioUsageModificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       billScenarioId: ResourceId,
       usageModifications: Schema_Array(
         BatchUpdateBillScenarioUsageModificationEntry,
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(25)),
+      ).check(isMinLength(1), isMaxLength(25)),
     }),
   );
 
@@ -1898,8 +1983,8 @@ export type BatchUpdateBillScenarioUsageModificationRequest = {
 
 export const BatchDeleteBillScenarioCommitmentModificationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      errors: Schema_optionalKey(
+    Struct({
+      errors: optionalKey(
         Schema_Array(BatchDeleteBillScenarioCommitmentModificationError),
       ),
     }),
@@ -1911,8 +1996,8 @@ export type BatchDeleteBillScenarioCommitmentModificationResponse = {
 
 export const BatchDeleteBillScenarioUsageModificationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      errors: Schema_optionalKey(
+    Struct({
+      errors: optionalKey(
         Schema_Array(BatchDeleteBillScenarioUsageModificationError),
       ),
     }),
@@ -1924,10 +2009,8 @@ export type BatchDeleteBillScenarioUsageModificationResponse = {
 
 export const BatchDeleteWorkloadEstimateUsageResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      errors: Schema_optionalKey(
-        Schema_Array(BatchDeleteWorkloadEstimateUsageError),
-      ),
+    Struct({
+      errors: optionalKey(Schema_Array(BatchDeleteWorkloadEstimateUsageError)),
     }),
   );
 
@@ -1936,11 +2019,11 @@ export type BatchDeleteWorkloadEstimateUsageResponse = {
 };
 
 export const CreateBillEstimateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     billScenarioId: ResourceId,
     name: BillEstimateName,
-    clientToken: Schema_optionalKey(ClientToken),
-    tags: Schema_optionalKey(Tags),
+    clientToken: optionalKey(ClientToken),
+    tags: optionalKey(Tags),
   }),
 );
 
@@ -1952,12 +2035,12 @@ export type CreateBillEstimateRequest = {
 };
 
 export const CreateBillScenarioRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: BillScenarioName,
-    clientToken: Schema_optionalKey(ClientToken),
-    tags: Schema_optionalKey(Tags),
-    groupSharingPreference: Schema_optionalKey(GroupSharingPreferenceEnum),
-    costCategoryGroupSharingPreferenceArn: Schema_optionalKey(CostCategoryArn),
+    clientToken: optionalKey(ClientToken),
+    tags: optionalKey(Tags),
+    groupSharingPreference: optionalKey(GroupSharingPreferenceEnum),
+    costCategoryGroupSharingPreferenceArn: optionalKey(CostCategoryArn),
   }),
 );
 
@@ -1971,11 +2054,11 @@ export type CreateBillScenarioRequest = {
 
 export const CreateWorkloadEstimateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       name: WorkloadEstimateName,
-      clientToken: Schema_optionalKey(ClientToken),
-      rateType: Schema_optionalKey(WorkloadEstimateRateType),
-      tags: Schema_optionalKey(Tags),
+      clientToken: optionalKey(ClientToken),
+      rateType: optionalKey(WorkloadEstimateRateType),
+      tags: optionalKey(Tags),
     }),
 );
 
@@ -1988,8 +2071,8 @@ export type CreateWorkloadEstimateRequest = {
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      tags: Schema_optionalKey(Tags),
+    Struct({
+      tags: optionalKey(Tags),
     }),
 );
 
@@ -1998,7 +2081,7 @@ export type ListTagsForResourceResponse = {
 };
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Arn,
     tags: Tags,
   }),
@@ -2011,18 +2094,18 @@ export type TagResourceRequest = {
 
 export const BillScenarioCommitmentModificationAction =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           addReservedInstanceAction: AddReservedInstanceAction,
         }).annotate({ title: "addReservedInstanceAction" }),
-        Schema_Struct({
+        Struct({
           addSavingsPlanAction: AddSavingsPlanAction,
         }).annotate({ title: "addSavingsPlanAction" }),
-        Schema_Struct({
+        Struct({
           negateReservedInstanceAction: NegateReservedInstanceAction,
         }).annotate({ title: "negateReservedInstanceAction" }),
-        Schema_Struct({
+        Struct({
           negateSavingsPlanAction: NegateSavingsPlanAction,
         }).annotate({ title: "negateSavingsPlanAction" }),
       ],
@@ -2048,17 +2131,17 @@ export type BillScenarioCommitmentModificationAction =
 
 export const ListBillEstimateInputUsageModificationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       billEstimateId: ResourceId,
-      filters: Schema_optionalKey(Schema_Array(ListUsageFilter)),
-      nextToken: Schema_optionalKey(NextPageToken),
-      maxResults: Schema_optionalKey(
+      filters: optionalKey(Schema_Array(ListUsageFilter)),
+      nextToken: optionalKey(NextPageToken),
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(25).annotate({
+          isLessThanOrEqualTo(25).annotate({
             expected: "a value less than or equal to 25",
           }),
         ),
@@ -2075,17 +2158,17 @@ export type ListBillEstimateInputUsageModificationsRequest = {
 
 export const ListBillScenarioUsageModificationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       billScenarioId: ResourceId,
-      filters: Schema_optionalKey(Schema_Array(ListUsageFilter)),
-      nextToken: Schema_optionalKey(NextPageToken),
-      maxResults: Schema_optionalKey(
+      filters: optionalKey(Schema_Array(ListUsageFilter)),
+      nextToken: optionalKey(NextPageToken),
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(25).annotate({
+          isLessThanOrEqualTo(25).annotate({
             expected: "a value less than or equal to 25",
           }),
         ),
@@ -2102,17 +2185,17 @@ export type ListBillScenarioUsageModificationsRequest = {
 
 export const ListWorkloadEstimateUsageRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       workloadEstimateId: ResourceId,
-      filters: Schema_optionalKey(Schema_Array(ListUsageFilter)),
-      nextToken: Schema_optionalKey(NextPageToken),
-      maxResults: Schema_optionalKey(
+      filters: optionalKey(Schema_Array(ListUsageFilter)),
+      nextToken: optionalKey(NextPageToken),
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(300).annotate({
+          isLessThanOrEqualTo(300).annotate({
             expected: "a value less than or equal to 300",
           }),
         ),
@@ -2129,19 +2212,17 @@ export type ListWorkloadEstimateUsageRequest = {
 
 export const ListBillEstimateLineItemsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       billEstimateId: ResourceId,
-      filters: Schema_optionalKey(
-        Schema_Array(ListBillEstimateLineItemsFilter),
-      ),
-      nextToken: Schema_optionalKey(NextPageToken),
-      maxResults: Schema_optionalKey(
+      filters: optionalKey(Schema_Array(ListBillEstimateLineItemsFilter)),
+      nextToken: optionalKey(NextPageToken),
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(25).annotate({
+          isLessThanOrEqualTo(25).annotate({
             expected: "a value less than or equal to 25",
           }),
         ),
@@ -2157,18 +2238,18 @@ export type ListBillEstimateLineItemsRequest = {
 };
 
 export const ListBillEstimatesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    filters: Schema_optionalKey(Schema_Array(ListBillEstimatesFilter)),
-    createdAtFilter: Schema_optionalKey(FilterTimestamp),
-    expiresAtFilter: Schema_optionalKey(FilterTimestamp),
-    nextToken: Schema_optionalKey(NextPageToken),
-    maxResults: Schema_optionalKey(
+  Struct({
+    filters: optionalKey(Schema_Array(ListBillEstimatesFilter)),
+    createdAtFilter: optionalKey(FilterTimestamp),
+    expiresAtFilter: optionalKey(FilterTimestamp),
+    nextToken: optionalKey(NextPageToken),
+    maxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(25).annotate({
+        isLessThanOrEqualTo(25).annotate({
           expected: "a value less than or equal to 25",
         }),
       ),
@@ -2185,18 +2266,18 @@ export type ListBillEstimatesRequest = {
 };
 
 export const ListBillScenariosRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    filters: Schema_optionalKey(Schema_Array(ListBillScenariosFilter)),
-    createdAtFilter: Schema_optionalKey(FilterTimestamp),
-    expiresAtFilter: Schema_optionalKey(FilterTimestamp),
-    nextToken: Schema_optionalKey(NextPageToken),
-    maxResults: Schema_optionalKey(
+  Struct({
+    filters: optionalKey(Schema_Array(ListBillScenariosFilter)),
+    createdAtFilter: optionalKey(FilterTimestamp),
+    expiresAtFilter: optionalKey(FilterTimestamp),
+    nextToken: optionalKey(NextPageToken),
+    maxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(25).annotate({
+        isLessThanOrEqualTo(25).annotate({
           expected: "a value less than or equal to 25",
         }),
       ),
@@ -2214,18 +2295,18 @@ export type ListBillScenariosRequest = {
 
 export const ListWorkloadEstimatesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      createdAtFilter: Schema_optionalKey(FilterTimestamp),
-      expiresAtFilter: Schema_optionalKey(FilterTimestamp),
-      filters: Schema_optionalKey(Schema_Array(ListWorkloadEstimatesFilter)),
-      nextToken: Schema_optionalKey(NextPageToken),
-      maxResults: Schema_optionalKey(
+    Struct({
+      createdAtFilter: optionalKey(FilterTimestamp),
+      expiresAtFilter: optionalKey(FilterTimestamp),
+      filters: optionalKey(Schema_Array(ListWorkloadEstimatesFilter)),
+      nextToken: optionalKey(NextPageToken),
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(25).annotate({
+          isLessThanOrEqualTo(25).annotate({
             expected: "a value less than or equal to 25",
           }),
         ),
@@ -2242,11 +2323,11 @@ export type ListWorkloadEstimatesRequest = {
 };
 
 export const HistoricalUsageEntity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     serviceCode: ServiceCode,
     usageType: UsageType,
     operation: Operation,
-    location: Schema_optionalKey(Schema_String),
+    location: optionalKey(Schema_String),
     usageAccountId: AccountId,
     billInterval: BillInterval,
     filterExpression: Expression,
@@ -2263,11 +2344,32 @@ export type HistoricalUsageEntity = {
   readonly filterExpression: Expression;
 };
 
+export const GetUsageLinesEstimatedCostResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      rateType: optionalKey(RateType),
+      totalCost: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+      currency: optionalKey(CurrencyCode),
+      lineItems: optionalKey(Schema_Array(GetUsageLinesEstimatedCostLineItem)),
+      errors: optionalKey(Schema_Array(GetUsageLinesEstimatedCostError)),
+    }),
+  );
+
+export type GetUsageLinesEstimatedCostResponse = {
+  readonly rateType?: RateType;
+  readonly totalCost?: typeof Schema_Number.Type;
+  readonly currency?: CurrencyCode;
+  readonly lineItems?: ReadonlyArray<GetUsageLinesEstimatedCostLineItem>;
+  readonly errors?: ReadonlyArray<GetUsageLinesEstimatedCostError>;
+};
+
 export const ListBillEstimateCommitmentsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      items: Schema_optionalKey(Schema_Array(BillEstimateCommitmentSummary)),
-      nextToken: Schema_optionalKey(NextPageToken),
+    Struct({
+      items: optionalKey(Schema_Array(BillEstimateCommitmentSummary)),
+      nextToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -2278,9 +2380,9 @@ export type ListBillEstimateCommitmentsResponse = {
 
 export const ListBillEstimateLineItemsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      items: Schema_optionalKey(Schema_Array(BillEstimateLineItemSummary)),
-      nextToken: Schema_optionalKey(NextPageToken),
+    Struct({
+      items: optionalKey(Schema_Array(BillEstimateLineItemSummary)),
+      nextToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -2291,7 +2393,7 @@ export type ListBillEstimateLineItemsResponse = {
 
 export const ServiceCostDifferenceMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, CostDifference).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "ServiceCostDifferenceMap",
       expected: "an object with property names matching the schema",
     }),
@@ -2304,9 +2406,9 @@ export type ServiceCostDifferenceMap = Readonly<
 
 export const BatchCreateBillScenarioCommitmentModificationEntry =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       key: Key,
-      group: Schema_optionalKey(UsageGroup),
+      group: optionalKey(UsageGroup),
       usageAccountId: AccountId,
       commitmentAction: BillScenarioCommitmentModificationAction,
     }).annotate({
@@ -2323,14 +2425,12 @@ export type BatchCreateBillScenarioCommitmentModificationEntry = {
 
 export const BatchCreateBillScenarioCommitmentModificationItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      key: Schema_optionalKey(Key),
-      id: Schema_optionalKey(ResourceId),
-      group: Schema_optionalKey(UsageGroup),
-      usageAccountId: Schema_optionalKey(AccountId),
-      commitmentAction: Schema_optionalKey(
-        BillScenarioCommitmentModificationAction,
-      ),
+    Struct({
+      key: optionalKey(Key),
+      id: optionalKey(ResourceId),
+      group: optionalKey(UsageGroup),
+      usageAccountId: optionalKey(AccountId),
+      commitmentAction: optionalKey(BillScenarioCommitmentModificationAction),
     }).annotate({
       identifier: "BatchCreateBillScenarioCommitmentModificationItem",
     }),
@@ -2346,13 +2446,11 @@ export type BatchCreateBillScenarioCommitmentModificationItem = {
 
 export const BillScenarioCommitmentModificationItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(ResourceId),
-      usageAccountId: Schema_optionalKey(AccountId),
-      group: Schema_optionalKey(UsageGroup),
-      commitmentAction: Schema_optionalKey(
-        BillScenarioCommitmentModificationAction,
-      ),
+    Struct({
+      id: optionalKey(ResourceId),
+      usageAccountId: optionalKey(AccountId),
+      group: optionalKey(UsageGroup),
+      commitmentAction: optionalKey(BillScenarioCommitmentModificationAction),
     }).annotate({ identifier: "BillScenarioCommitmentModificationItem" }),
   );
 
@@ -2365,13 +2463,11 @@ export type BillScenarioCommitmentModificationItem = {
 
 export const BillEstimateInputCommitmentModificationSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(ResourceId),
-      group: Schema_optionalKey(UsageGroup),
-      usageAccountId: Schema_optionalKey(AccountId),
-      commitmentAction: Schema_optionalKey(
-        BillScenarioCommitmentModificationAction,
-      ),
+    Struct({
+      id: optionalKey(ResourceId),
+      group: optionalKey(UsageGroup),
+      usageAccountId: optionalKey(AccountId),
+      commitmentAction: optionalKey(BillScenarioCommitmentModificationAction),
     }).annotate({
       identifier: "BillEstimateInputCommitmentModificationSummary",
     }),
@@ -2386,16 +2482,16 @@ export type BillEstimateInputCommitmentModificationSummary = {
 
 export const BatchCreateBillScenarioUsageModificationEntry =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       serviceCode: ServiceCode,
       usageType: UsageType,
       operation: Operation,
-      availabilityZone: Schema_optionalKey(AvailabilityZone),
+      availabilityZone: optionalKey(AvailabilityZone),
       key: Key,
-      group: Schema_optionalKey(UsageGroup),
+      group: optionalKey(UsageGroup),
       usageAccountId: AccountId,
-      amounts: Schema_optionalKey(Schema_Array(UsageAmount)),
-      historicalUsage: Schema_optionalKey(HistoricalUsageEntity),
+      amounts: optionalKey(Schema_Array(UsageAmount)),
+      historicalUsage: optionalKey(HistoricalUsageEntity),
     }).annotate({
       identifier: "BatchCreateBillScenarioUsageModificationEntry",
     }),
@@ -2415,18 +2511,18 @@ export type BatchCreateBillScenarioUsageModificationEntry = {
 
 export const BatchCreateBillScenarioUsageModificationItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       serviceCode: ServiceCode,
       usageType: UsageType,
       operation: Operation,
-      location: Schema_optionalKey(Schema_String),
-      availabilityZone: Schema_optionalKey(AvailabilityZone),
-      id: Schema_optionalKey(ResourceId),
-      group: Schema_optionalKey(UsageGroup),
-      usageAccountId: Schema_optionalKey(AccountId),
-      quantities: Schema_optionalKey(Schema_Array(UsageQuantity)),
-      historicalUsage: Schema_optionalKey(HistoricalUsageEntity),
-      key: Schema_optionalKey(Key),
+      location: optionalKey(Schema_String),
+      availabilityZone: optionalKey(AvailabilityZone),
+      id: optionalKey(ResourceId),
+      group: optionalKey(UsageGroup),
+      usageAccountId: optionalKey(AccountId),
+      quantities: optionalKey(Schema_Array(UsageQuantity)),
+      historicalUsage: optionalKey(HistoricalUsageEntity),
+      key: optionalKey(Key),
     }).annotate({ identifier: "BatchCreateBillScenarioUsageModificationItem" }),
   );
 
@@ -2446,17 +2542,17 @@ export type BatchCreateBillScenarioUsageModificationItem = {
 
 export const BatchCreateWorkloadEstimateUsageEntry =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       serviceCode: ServiceCode,
       usageType: UsageType,
       operation: Operation,
       key: Key,
-      group: Schema_optionalKey(UsageGroup),
+      group: optionalKey(UsageGroup),
       usageAccountId: AccountId,
       amount: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
       ),
-      historicalUsage: Schema_optionalKey(HistoricalUsageEntity),
+      historicalUsage: optionalKey(HistoricalUsageEntity),
     }).annotate({ identifier: "BatchCreateWorkloadEstimateUsageEntry" }),
   );
 
@@ -2473,22 +2569,22 @@ export type BatchCreateWorkloadEstimateUsageEntry = {
 
 export const BatchCreateWorkloadEstimateUsageItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       serviceCode: ServiceCode,
       usageType: UsageType,
       operation: Operation,
-      location: Schema_optionalKey(Schema_String),
-      id: Schema_optionalKey(ResourceId),
-      usageAccountId: Schema_optionalKey(AccountId),
-      group: Schema_optionalKey(UsageGroup),
-      quantity: Schema_optionalKey(WorkloadEstimateUsageQuantity),
-      cost: Schema_optionalKey(
+      location: optionalKey(Schema_String),
+      id: optionalKey(ResourceId),
+      usageAccountId: optionalKey(AccountId),
+      group: optionalKey(UsageGroup),
+      quantity: optionalKey(WorkloadEstimateUsageQuantity),
+      cost: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      currency: Schema_optionalKey(CurrencyCode),
-      status: Schema_optionalKey(WorkloadEstimateCostStatus),
-      historicalUsage: Schema_optionalKey(HistoricalUsageEntity),
-      key: Schema_optionalKey(Key),
+      currency: optionalKey(CurrencyCode),
+      status: optionalKey(WorkloadEstimateCostStatus),
+      historicalUsage: optionalKey(HistoricalUsageEntity),
+      key: optionalKey(Key),
     }).annotate({ identifier: "BatchCreateWorkloadEstimateUsageItem" }),
   );
 
@@ -2510,17 +2606,17 @@ export type BatchCreateWorkloadEstimateUsageItem = {
 
 export const BillScenarioUsageModificationItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       serviceCode: ServiceCode,
       usageType: UsageType,
       operation: Operation,
-      location: Schema_optionalKey(Schema_String),
-      availabilityZone: Schema_optionalKey(AvailabilityZone),
-      id: Schema_optionalKey(ResourceId),
-      group: Schema_optionalKey(UsageGroup),
-      usageAccountId: Schema_optionalKey(AccountId),
-      quantities: Schema_optionalKey(Schema_Array(UsageQuantity)),
-      historicalUsage: Schema_optionalKey(HistoricalUsageEntity),
+      location: optionalKey(Schema_String),
+      availabilityZone: optionalKey(AvailabilityZone),
+      id: optionalKey(ResourceId),
+      group: optionalKey(UsageGroup),
+      usageAccountId: optionalKey(AccountId),
+      quantities: optionalKey(Schema_Array(UsageQuantity)),
+      historicalUsage: optionalKey(HistoricalUsageEntity),
     }).annotate({ identifier: "BillScenarioUsageModificationItem" }),
   );
 
@@ -2538,21 +2634,21 @@ export type BillScenarioUsageModificationItem = {
 };
 
 export const WorkloadEstimateUsageItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     serviceCode: ServiceCode,
     usageType: UsageType,
     operation: Operation,
-    location: Schema_optionalKey(Schema_String),
-    id: Schema_optionalKey(ResourceId),
-    usageAccountId: Schema_optionalKey(AccountId),
-    group: Schema_optionalKey(UsageGroup),
-    quantity: Schema_optionalKey(WorkloadEstimateUsageQuantity),
-    cost: Schema_optionalKey(
+    location: optionalKey(Schema_String),
+    id: optionalKey(ResourceId),
+    usageAccountId: optionalKey(AccountId),
+    group: optionalKey(UsageGroup),
+    quantity: optionalKey(WorkloadEstimateUsageQuantity),
+    cost: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    currency: Schema_optionalKey(CurrencyCode),
-    status: Schema_optionalKey(WorkloadEstimateCostStatus),
-    historicalUsage: Schema_optionalKey(HistoricalUsageEntity),
+    currency: optionalKey(CurrencyCode),
+    status: optionalKey(WorkloadEstimateCostStatus),
+    historicalUsage: optionalKey(HistoricalUsageEntity),
   }).annotate({ identifier: "WorkloadEstimateUsageItem" }),
 );
 
@@ -2573,17 +2669,17 @@ export type WorkloadEstimateUsageItem = {
 
 export const BillEstimateInputUsageModificationSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       serviceCode: ServiceCode,
       usageType: UsageType,
       operation: Operation,
-      location: Schema_optionalKey(Schema_String),
-      availabilityZone: Schema_optionalKey(AvailabilityZone),
-      id: Schema_optionalKey(ResourceId),
-      group: Schema_optionalKey(UsageGroup),
-      usageAccountId: Schema_optionalKey(AccountId),
-      quantities: Schema_optionalKey(Schema_Array(UsageQuantity)),
-      historicalUsage: Schema_optionalKey(HistoricalUsageEntity),
+      location: optionalKey(Schema_String),
+      availabilityZone: optionalKey(AvailabilityZone),
+      id: optionalKey(ResourceId),
+      group: optionalKey(UsageGroup),
+      usageAccountId: optionalKey(AccountId),
+      quantities: optionalKey(Schema_Array(UsageQuantity)),
+      historicalUsage: optionalKey(HistoricalUsageEntity),
     }).annotate({ identifier: "BillEstimateInputUsageModificationSummary" }),
   );
 
@@ -2601,9 +2697,9 @@ export type BillEstimateInputUsageModificationSummary = {
 };
 
 export const BillEstimateCostSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    totalCostDifference: Schema_optionalKey(CostDifference),
-    serviceCostDifferences: Schema_optionalKey(ServiceCostDifferenceMap),
+  Struct({
+    totalCostDifference: optionalKey(CostDifference),
+    serviceCostDifferences: optionalKey(ServiceCostDifferenceMap),
   }).annotate({ identifier: "BillEstimateCostSummary" }),
 );
 
@@ -2614,12 +2710,12 @@ export type BillEstimateCostSummary = {
 
 export const BatchCreateBillScenarioCommitmentModificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       billScenarioId: ResourceId,
       commitmentModifications: Schema_Array(
         BatchCreateBillScenarioCommitmentModificationEntry,
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(25)),
-      clientToken: Schema_optionalKey(ClientToken),
+      ).check(isMinLength(1), isMaxLength(25)),
+      clientToken: optionalKey(ClientToken),
     }),
   );
 
@@ -2631,11 +2727,11 @@ export type BatchCreateBillScenarioCommitmentModificationRequest = {
 
 export const BatchCreateBillScenarioCommitmentModificationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      items: Schema_optionalKey(
+    Struct({
+      items: optionalKey(
         Schema_Array(BatchCreateBillScenarioCommitmentModificationItem),
       ),
-      errors: Schema_optionalKey(
+      errors: optionalKey(
         Schema_Array(BatchCreateBillScenarioCommitmentModificationError),
       ),
     }),
@@ -2648,11 +2744,9 @@ export type BatchCreateBillScenarioCommitmentModificationResponse = {
 
 export const BatchUpdateBillScenarioCommitmentModificationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      items: Schema_optionalKey(
-        Schema_Array(BillScenarioCommitmentModificationItem),
-      ),
-      errors: Schema_optionalKey(
+    Struct({
+      items: optionalKey(Schema_Array(BillScenarioCommitmentModificationItem)),
+      errors: optionalKey(
         Schema_Array(BatchUpdateBillScenarioCommitmentModificationError),
       ),
     }),
@@ -2665,11 +2759,9 @@ export type BatchUpdateBillScenarioCommitmentModificationResponse = {
 
 export const ListBillScenarioCommitmentModificationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      items: Schema_optionalKey(
-        Schema_Array(BillScenarioCommitmentModificationItem),
-      ),
-      nextToken: Schema_optionalKey(NextPageToken),
+    Struct({
+      items: optionalKey(Schema_Array(BillScenarioCommitmentModificationItem)),
+      nextToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -2680,11 +2772,11 @@ export type ListBillScenarioCommitmentModificationsResponse = {
 
 export const ListBillEstimateInputCommitmentModificationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      items: Schema_optionalKey(
+    Struct({
+      items: optionalKey(
         Schema_Array(BillEstimateInputCommitmentModificationSummary),
       ),
-      nextToken: Schema_optionalKey(NextPageToken),
+      nextToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -2695,12 +2787,12 @@ export type ListBillEstimateInputCommitmentModificationsResponse = {
 
 export const BatchCreateBillScenarioUsageModificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       billScenarioId: ResourceId,
       usageModifications: Schema_Array(
         BatchCreateBillScenarioUsageModificationEntry,
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(25)),
-      clientToken: Schema_optionalKey(ClientToken),
+      ).check(isMinLength(1), isMaxLength(25)),
+      clientToken: optionalKey(ClientToken),
     }),
   );
 
@@ -2712,11 +2804,11 @@ export type BatchCreateBillScenarioUsageModificationRequest = {
 
 export const BatchCreateBillScenarioUsageModificationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      items: Schema_optionalKey(
+    Struct({
+      items: optionalKey(
         Schema_Array(BatchCreateBillScenarioUsageModificationItem),
       ),
-      errors: Schema_optionalKey(
+      errors: optionalKey(
         Schema_Array(BatchCreateBillScenarioUsageModificationError),
       ),
     }),
@@ -2729,13 +2821,13 @@ export type BatchCreateBillScenarioUsageModificationResponse = {
 
 export const BatchCreateWorkloadEstimateUsageRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       workloadEstimateId: ResourceId,
       usage: Schema_Array(BatchCreateWorkloadEstimateUsageEntry).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(25),
+        isMinLength(1),
+        isMaxLength(25),
       ),
-      clientToken: Schema_optionalKey(ClientToken),
+      clientToken: optionalKey(ClientToken),
     }),
   );
 
@@ -2747,13 +2839,9 @@ export type BatchCreateWorkloadEstimateUsageRequest = {
 
 export const BatchCreateWorkloadEstimateUsageResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      items: Schema_optionalKey(
-        Schema_Array(BatchCreateWorkloadEstimateUsageItem),
-      ),
-      errors: Schema_optionalKey(
-        Schema_Array(BatchCreateWorkloadEstimateUsageError),
-      ),
+    Struct({
+      items: optionalKey(Schema_Array(BatchCreateWorkloadEstimateUsageItem)),
+      errors: optionalKey(Schema_Array(BatchCreateWorkloadEstimateUsageError)),
     }),
   );
 
@@ -2764,11 +2852,9 @@ export type BatchCreateWorkloadEstimateUsageResponse = {
 
 export const BatchUpdateBillScenarioUsageModificationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      items: Schema_optionalKey(
-        Schema_Array(BillScenarioUsageModificationItem),
-      ),
-      errors: Schema_optionalKey(
+    Struct({
+      items: optionalKey(Schema_Array(BillScenarioUsageModificationItem)),
+      errors: optionalKey(
         Schema_Array(BatchUpdateBillScenarioUsageModificationError),
       ),
     }),
@@ -2781,11 +2867,9 @@ export type BatchUpdateBillScenarioUsageModificationResponse = {
 
 export const ListBillScenarioUsageModificationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      items: Schema_optionalKey(
-        Schema_Array(BillScenarioUsageModificationItem),
-      ),
-      nextToken: Schema_optionalKey(NextPageToken),
+    Struct({
+      items: optionalKey(Schema_Array(BillScenarioUsageModificationItem)),
+      nextToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -2796,11 +2880,9 @@ export type ListBillScenarioUsageModificationsResponse = {
 
 export const BatchUpdateWorkloadEstimateUsageResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      items: Schema_optionalKey(Schema_Array(WorkloadEstimateUsageItem)),
-      errors: Schema_optionalKey(
-        Schema_Array(BatchUpdateWorkloadEstimateUsageError),
-      ),
+    Struct({
+      items: optionalKey(Schema_Array(WorkloadEstimateUsageItem)),
+      errors: optionalKey(Schema_Array(BatchUpdateWorkloadEstimateUsageError)),
     }),
   );
 
@@ -2811,9 +2893,9 @@ export type BatchUpdateWorkloadEstimateUsageResponse = {
 
 export const ListWorkloadEstimateUsageResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      items: Schema_optionalKey(Schema_Array(WorkloadEstimateUsageItem)),
-      nextToken: Schema_optionalKey(NextPageToken),
+    Struct({
+      items: optionalKey(Schema_Array(WorkloadEstimateUsageItem)),
+      nextToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -2824,11 +2906,11 @@ export type ListWorkloadEstimateUsageResponse = {
 
 export const ListBillEstimateInputUsageModificationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      items: Schema_optionalKey(
+    Struct({
+      items: optionalKey(
         Schema_Array(BillEstimateInputUsageModificationSummary),
       ),
-      nextToken: Schema_optionalKey(NextPageToken),
+      nextToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -2838,22 +2920,22 @@ export type ListBillEstimateInputUsageModificationsResponse = {
 };
 
 export const CreateBillEstimateResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: ResourceId,
-    name: Schema_optionalKey(BillEstimateName),
-    status: Schema_optionalKey(BillEstimateStatus),
-    failureMessage: Schema_optionalKey(Schema_String),
-    billInterval: Schema_optionalKey(BillInterval),
-    costSummary: Schema_optionalKey(BillEstimateCostSummary),
-    createdAt: Schema_optionalKey(
+    name: optionalKey(BillEstimateName),
+    status: optionalKey(BillEstimateStatus),
+    failureMessage: optionalKey(Schema_String),
+    billInterval: optionalKey(BillInterval),
+    costSummary: optionalKey(BillEstimateCostSummary),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    expiresAt: Schema_optionalKey(
+    expiresAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    groupSharingPreference: Schema_optionalKey(GroupSharingPreferenceEnum),
-    costCategoryGroupSharingPreferenceArn: Schema_optionalKey(CostCategoryArn),
-    costCategoryGroupSharingPreferenceEffectiveDate: Schema_optionalKey(
+    groupSharingPreference: optionalKey(GroupSharingPreferenceEnum),
+    costCategoryGroupSharingPreferenceArn: optionalKey(CostCategoryArn),
+    costCategoryGroupSharingPreferenceEffectiveDate: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }),

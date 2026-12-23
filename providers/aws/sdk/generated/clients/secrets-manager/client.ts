@@ -1,9 +1,75 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AssociateCrossAccountReplicaRequest,
+  AssociateCrossAccountReplicaResponse,
+  BatchGetSecretValueRequest,
+  BatchGetSecretValueResponse,
+  CancelRotateSecretRequest,
+  CancelRotateSecretResponse,
+  CreateSecretRequest,
+  CreateSecretResponse,
+  DecryptionFailure,
+  DeleteResourcePolicyRequest,
+  DeleteResourcePolicyResponse,
+  DeleteSecretRequest,
+  DeleteSecretResponse,
+  DescribeSecretRequest,
+  DescribeSecretResponse,
+  DisassociateCrossAccountReplicaRequest,
+  DisassociateCrossAccountReplicaResponse,
+  EncryptionFailure,
+  GetRandomPasswordRequest,
+  GetRandomPasswordResponse,
+  GetResourcePolicyRequest,
+  GetResourcePolicyResponse,
+  GetSecretValueRequest,
+  GetSecretValueResponse,
+  InternalServiceError,
+  InvalidNextTokenException,
+  InvalidParameterException,
+  InvalidRequestException,
+  LimitExceededException,
+  ListResourcePoliciesRequest,
+  ListResourcePoliciesResponse,
+  ListSecretsRequest,
+  ListSecretsResponse,
+  ListSecretVersionIdsRequest,
+  ListSecretVersionIdsResponse,
+  MalformedPolicyDocumentException,
+  PreconditionNotMetException,
+  PublicPolicyException,
+  PutResourcePolicyRequest,
+  PutResourcePolicyResponse,
+  PutSecretValueRequest,
+  PutSecretValueResponse,
+  RemoveRegionsFromReplicationRequest,
+  RemoveRegionsFromReplicationResponse,
+  ReplicateSecretToRegionsRequest,
+  ReplicateSecretToRegionsResponse,
+  ResourceExistsException,
+  ResourceNotFoundException,
+  RestoreSecretRequest,
+  RestoreSecretResponse,
+  RotateSecretRequest,
+  RotateSecretResponse,
+  StopReplicationToReplicaRequest,
+  StopReplicationToReplicaResponse,
+  TagResourceRequest,
+  UntagResourceRequest,
+  UpdateSecretRequest,
+  UpdateSecretResponse,
+  UpdateSecretVersionStageRequest,
+  UpdateSecretVersionStageResponse,
+  ValidateResourcePolicyRequest,
+  ValidateResourcePolicyResponse,
+} from "./schemas.js";
 
 export const secretsManagerService: AwsServiceDefinition = {
   service: "com.amazonaws.secretsmanager#secretsmanager",
@@ -132,77 +198,104 @@ export const secretsManagerService: AwsServiceDefinition = {
   },
 };
 
-const secretsManagerErrorDecryptionFailure = {
-  name: "DecryptionFailure",
-  retryable: null,
-  schema: Schemas.DecryptionFailure,
-};
-
-const secretsManagerErrorInvalidNextTokenException = {
-  name: "InvalidNextTokenException",
-  retryable: null,
-  schema: Schemas.InvalidNextTokenException,
-};
-
 const secretsManagerErrorInvalidParameterException = {
   name: "InvalidParameterException",
   retryable: null,
-  schema: Schemas.InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const secretsManagerErrorInvalidRequestException = {
   name: "InvalidRequestException",
   retryable: null,
-  schema: Schemas.InvalidRequestException,
-};
-
-const secretsManagerErrorResourceNotFoundException = {
-  name: "ResourceNotFoundException",
-  retryable: null,
-  schema: Schemas.ResourceNotFoundException,
-};
-
-const secretsManagerErrorInternalServiceError = {
-  name: "InternalServiceError",
-  retryable: null,
-  schema: Schemas.InternalServiceError,
-};
-
-const secretsManagerErrorEncryptionFailure = {
-  name: "EncryptionFailure",
-  retryable: null,
-  schema: Schemas.EncryptionFailure,
+  schema: InvalidRequestException,
 };
 
 const secretsManagerErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas.LimitExceededException,
+  schema: LimitExceededException,
+};
+
+const secretsManagerErrorResourceNotFoundException = {
+  name: "ResourceNotFoundException",
+  retryable: null,
+  schema: ResourceNotFoundException,
+};
+
+const secretsManagerErrorInternalServiceError = {
+  name: "InternalServiceError",
+  retryable: null,
+  schema: InternalServiceError,
+};
+
+const secretsManagerErrorDecryptionFailure = {
+  name: "DecryptionFailure",
+  retryable: null,
+  schema: DecryptionFailure,
+};
+
+const secretsManagerErrorInvalidNextTokenException = {
+  name: "InvalidNextTokenException",
+  retryable: null,
+  schema: InvalidNextTokenException,
+};
+
+const secretsManagerErrorEncryptionFailure = {
+  name: "EncryptionFailure",
+  retryable: null,
+  schema: EncryptionFailure,
 };
 
 const secretsManagerErrorMalformedPolicyDocumentException = {
   name: "MalformedPolicyDocumentException",
   retryable: null,
-  schema: Schemas.MalformedPolicyDocumentException,
+  schema: MalformedPolicyDocumentException,
 };
 
 const secretsManagerErrorPreconditionNotMetException = {
   name: "PreconditionNotMetException",
   retryable: null,
-  schema: Schemas.PreconditionNotMetException,
+  schema: PreconditionNotMetException,
 };
 
 const secretsManagerErrorResourceExistsException = {
   name: "ResourceExistsException",
   retryable: null,
-  schema: Schemas.ResourceExistsException,
+  schema: ResourceExistsException,
 };
 
 const secretsManagerErrorPublicPolicyException = {
   name: "PublicPolicyException",
   retryable: null,
-  schema: Schemas.PublicPolicyException,
+  schema: PublicPolicyException,
 };
+
+const associateCrossAccountReplicaOperation = () =>
+  ({
+    name: "AssociateCrossAccountReplica",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "secretsmanager.AssociateCrossAccountReplica",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: AssociateCrossAccountReplicaRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: AssociateCrossAccountReplicaRequest,
+    output: AssociateCrossAccountReplicaResponse,
+    errors: [
+      secretsManagerErrorInvalidParameterException,
+      secretsManagerErrorInvalidRequestException,
+      secretsManagerErrorLimitExceededException,
+      secretsManagerErrorResourceNotFoundException,
+      secretsManagerErrorInternalServiceError,
+    ],
+  }) as const;
 
 const batchGetSecretValueOperation = () =>
   ({
@@ -218,14 +311,14 @@ const batchGetSecretValueOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.BatchGetSecretValueRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetSecretValueRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetSecretValueRequest,
-    output: Schemas.BatchGetSecretValueResponse,
+    input: BatchGetSecretValueRequest,
+    output: BatchGetSecretValueResponse,
     errors: [
       secretsManagerErrorDecryptionFailure,
       secretsManagerErrorInvalidNextTokenException,
@@ -246,14 +339,14 @@ const cancelRotateSecretOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CancelRotateSecretRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CancelRotateSecretRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CancelRotateSecretRequest,
-    output: Schemas.CancelRotateSecretResponse,
+    input: CancelRotateSecretRequest,
+    output: CancelRotateSecretResponse,
     errors: [
       secretsManagerErrorInvalidParameterException,
       secretsManagerErrorInvalidRequestException,
@@ -273,14 +366,14 @@ const createSecretOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas.CreateSecretRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateSecretRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateSecretRequest,
-    output: Schemas.CreateSecretResponse,
+    input: CreateSecretRequest,
+    output: CreateSecretResponse,
     errors: [
       secretsManagerErrorDecryptionFailure,
       secretsManagerErrorEncryptionFailure,
@@ -305,14 +398,14 @@ const deleteResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteResourcePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteResourcePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteResourcePolicyRequest,
-    output: Schemas.DeleteResourcePolicyResponse,
+    input: DeleteResourcePolicyRequest,
+    output: DeleteResourcePolicyResponse,
     errors: [
       secretsManagerErrorInvalidParameterException,
       secretsManagerErrorInvalidRequestException,
@@ -331,14 +424,14 @@ const deleteSecretOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteSecretRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteSecretRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteSecretRequest,
-    output: Schemas.DeleteSecretResponse,
+    input: DeleteSecretRequest,
+    output: DeleteSecretResponse,
     errors: [
       secretsManagerErrorInvalidParameterException,
       secretsManagerErrorInvalidRequestException,
@@ -357,16 +450,42 @@ const describeSecretOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeSecretRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeSecretRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeSecretRequest,
-    output: Schemas.DescribeSecretResponse,
+    input: DescribeSecretRequest,
+    output: DescribeSecretResponse,
     errors: [
       secretsManagerErrorInvalidParameterException,
+      secretsManagerErrorResourceNotFoundException,
+      secretsManagerErrorInternalServiceError,
+    ],
+  }) as const;
+
+const disassociateCrossAccountReplicaOperation = () =>
+  ({
+    name: "DisassociateCrossAccountReplica",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "secretsmanager.DisassociateCrossAccountReplica",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DisassociateCrossAccountReplicaRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DisassociateCrossAccountReplicaRequest,
+    output: DisassociateCrossAccountReplicaResponse,
+    errors: [
+      secretsManagerErrorInvalidParameterException,
+      secretsManagerErrorInvalidRequestException,
       secretsManagerErrorResourceNotFoundException,
       secretsManagerErrorInternalServiceError,
     ],
@@ -382,14 +501,14 @@ const getRandomPasswordOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetRandomPasswordRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetRandomPasswordRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetRandomPasswordRequest,
-    output: Schemas.GetRandomPasswordResponse,
+    input: GetRandomPasswordRequest,
+    output: GetRandomPasswordResponse,
     errors: [
       secretsManagerErrorInvalidParameterException,
       secretsManagerErrorInvalidRequestException,
@@ -407,14 +526,14 @@ const getResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetResourcePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResourcePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetResourcePolicyRequest,
-    output: Schemas.GetResourcePolicyResponse,
+    input: GetResourcePolicyRequest,
+    output: GetResourcePolicyResponse,
     errors: [
       secretsManagerErrorInvalidParameterException,
       secretsManagerErrorInvalidRequestException,
@@ -433,16 +552,47 @@ const getSecretValueOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetSecretValueRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetSecretValueRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetSecretValueRequest,
-    output: Schemas.GetSecretValueResponse,
+    input: GetSecretValueRequest,
+    output: GetSecretValueResponse,
     errors: [
       secretsManagerErrorDecryptionFailure,
+      secretsManagerErrorInvalidParameterException,
+      secretsManagerErrorInvalidRequestException,
+      secretsManagerErrorResourceNotFoundException,
+      secretsManagerErrorInternalServiceError,
+    ],
+  }) as const;
+
+const listResourcePoliciesOperation = () =>
+  ({
+    name: "ListResourcePolicies",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "secretsmanager.ListResourcePolicies",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListResourcePoliciesRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListResourcePoliciesRequest,
+    output: ListResourcePoliciesResponse,
+    errors: [
+      secretsManagerErrorInvalidNextTokenException,
       secretsManagerErrorInvalidParameterException,
       secretsManagerErrorInvalidRequestException,
       secretsManagerErrorResourceNotFoundException,
@@ -464,14 +614,14 @@ const listSecretVersionIdsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListSecretVersionIdsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListSecretVersionIdsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListSecretVersionIdsRequest,
-    output: Schemas.ListSecretVersionIdsResponse,
+    input: ListSecretVersionIdsRequest,
+    output: ListSecretVersionIdsResponse,
     errors: [
       secretsManagerErrorInvalidNextTokenException,
       secretsManagerErrorInvalidParameterException,
@@ -494,14 +644,14 @@ const listSecretsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListSecretsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListSecretsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListSecretsRequest,
-    output: Schemas.ListSecretsResponse,
+    input: ListSecretsRequest,
+    output: ListSecretsResponse,
     errors: [
       secretsManagerErrorInvalidNextTokenException,
       secretsManagerErrorInvalidParameterException,
@@ -520,14 +670,14 @@ const putResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutResourcePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutResourcePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutResourcePolicyRequest,
-    output: Schemas.PutResourcePolicyResponse,
+    input: PutResourcePolicyRequest,
+    output: PutResourcePolicyResponse,
     errors: [
       secretsManagerErrorInvalidParameterException,
       secretsManagerErrorInvalidRequestException,
@@ -549,14 +699,14 @@ const putSecretValueOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas.PutSecretValueRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutSecretValueRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutSecretValueRequest,
-    output: Schemas.PutSecretValueResponse,
+    input: PutSecretValueRequest,
+    output: PutSecretValueResponse,
     errors: [
       secretsManagerErrorDecryptionFailure,
       secretsManagerErrorEncryptionFailure,
@@ -579,14 +729,14 @@ const removeRegionsFromReplicationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RemoveRegionsFromReplicationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RemoveRegionsFromReplicationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RemoveRegionsFromReplicationRequest,
-    output: Schemas.RemoveRegionsFromReplicationResponse,
+    input: RemoveRegionsFromReplicationRequest,
+    output: RemoveRegionsFromReplicationResponse,
     errors: [
       secretsManagerErrorInvalidParameterException,
       secretsManagerErrorInvalidRequestException,
@@ -605,14 +755,14 @@ const replicateSecretToRegionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ReplicateSecretToRegionsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ReplicateSecretToRegionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ReplicateSecretToRegionsRequest,
-    output: Schemas.ReplicateSecretToRegionsResponse,
+    input: ReplicateSecretToRegionsRequest,
+    output: ReplicateSecretToRegionsResponse,
     errors: [
       secretsManagerErrorInvalidParameterException,
       secretsManagerErrorInvalidRequestException,
@@ -631,14 +781,14 @@ const restoreSecretOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RestoreSecretRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RestoreSecretRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RestoreSecretRequest,
-    output: Schemas.RestoreSecretResponse,
+    input: RestoreSecretRequest,
+    output: RestoreSecretResponse,
     errors: [
       secretsManagerErrorInvalidParameterException,
       secretsManagerErrorInvalidRequestException,
@@ -658,14 +808,14 @@ const rotateSecretOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas.RotateSecretRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RotateSecretRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RotateSecretRequest,
-    output: Schemas.RotateSecretResponse,
+    input: RotateSecretRequest,
+    output: RotateSecretResponse,
     errors: [
       secretsManagerErrorInvalidParameterException,
       secretsManagerErrorInvalidRequestException,
@@ -684,14 +834,14 @@ const stopReplicationToReplicaOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StopReplicationToReplicaRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StopReplicationToReplicaRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StopReplicationToReplicaRequest,
-    output: Schemas.StopReplicationToReplicaResponse,
+    input: StopReplicationToReplicaRequest,
+    output: StopReplicationToReplicaResponse,
     errors: [
       secretsManagerErrorInvalidParameterException,
       secretsManagerErrorInvalidRequestException,
@@ -710,13 +860,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       secretsManagerErrorInvalidParameterException,
@@ -736,13 +886,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UntagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       secretsManagerErrorInvalidParameterException,
@@ -763,14 +913,14 @@ const updateSecretOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas.UpdateSecretRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateSecretRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateSecretRequest,
-    output: Schemas.UpdateSecretResponse,
+    input: UpdateSecretRequest,
+    output: UpdateSecretResponse,
     errors: [
       secretsManagerErrorDecryptionFailure,
       secretsManagerErrorEncryptionFailure,
@@ -795,14 +945,14 @@ const updateSecretVersionStageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateSecretVersionStageRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateSecretVersionStageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateSecretVersionStageRequest,
-    output: Schemas.UpdateSecretVersionStageResponse,
+    input: UpdateSecretVersionStageRequest,
+    output: UpdateSecretVersionStageResponse,
     errors: [
       secretsManagerErrorInvalidParameterException,
       secretsManagerErrorInvalidRequestException,
@@ -822,14 +972,14 @@ const validateResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ValidateResourcePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ValidateResourcePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ValidateResourcePolicyRequest,
-    output: Schemas.ValidateResourcePolicyResponse,
+    input: ValidateResourcePolicyRequest,
+    output: ValidateResourcePolicyResponse,
     errors: [
       secretsManagerErrorInvalidParameterException,
       secretsManagerErrorInvalidRequestException,
@@ -839,87 +989,109 @@ const validateResourcePolicyOperation = () =>
     ],
   }) as const;
 
+/** Links a primary secret in your account to a replica secret in a different Amazon Web Services account and starts replication to this replica. The replica secret must already exist in the other Amazon Web Services account. Create the replica with CreateSecret and set its CrossAccountPrimaryARN field set to this primary secret's ARN. When you call AssociateCrossAccountReplica, Secrets Manager calls AcceptCrossAccountReplication on the replica secret on your behalf. */
+export const makeAssociateCrossAccountReplica = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(secretsManagerService)(
+      associateCrossAccountReplicaOperation(),
+    ),
+  );
+
 /** Retrieves the contents of the encrypted fields SecretString or SecretBinary for up to 20 secrets. To retrieve a single secret, call GetSecretValue. This call returns one page. Use batchGetSecretValuePages to read subsequent pages. */
 export const makeBatchGetSecretValue = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(batchGetSecretValueOperation()),
   );
 
 /** Turns off automatic rotation, and if a rotation is currently in progress, cancels the rotation. */
 export const makeCancelRotateSecret = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(cancelRotateSecretOperation()),
   );
 
-/** Creates a new secret. A secret can be a password, a set of credentials such as a user name and password, an OAuth token, or other secret information that you store in an encrypted form in Secrets Manager. The secret also includes the connection information to access a database or other service, which Secrets Manager doesn't encrypt. A secret in Secrets Manager consists of both the protected secret data and the important information needed to manage the secret. */
+/** Creates a new secret. A secret can be a password, a set of credentials such as a user name and password, an OAuth token, or other secret information that you store in an encrypted form in Secrets Manager. The secret also includes the connection information to access a database or other service. Secrets Manager does not encrypt this connection information. A secret in Secrets Manager consists of both the encrypted secret versions and the metadata that Secrets Manager uses to manage the secret. */
 export const makeCreateSecret = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(createSecretOperation()),
   );
 
 /** Deletes the resource-based permission policy attached to the secret. To attach a policy to a secret, use PutResourcePolicy. */
 export const makeDeleteResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(deleteResourcePolicyOperation()),
   );
 
 /** Deletes a secret and all of its versions. You can specify a recovery window during which you can restore the secret. The minimum recovery window is 7 days. The default recovery window is 30 days. Secrets Manager attaches a DeletionDate stamp to the secret that specifies the end of the recovery window. At the end of the recovery window, Secrets Manager deletes the secret permanently. */
 export const makeDeleteSecret = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(deleteSecretOperation()),
   );
 
 /** Retrieves the details of a secret. It does not include the encrypted secret value. Secrets Manager only returns fields that have a value in the response. */
 export const makeDescribeSecret = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(describeSecretOperation()),
+  );
+
+/** Removes the link between a primary secret in your account and a cross-account replica secret, and stops replication to the replica secret. Call this operation on the primary secret. This action removes the replica association created by AssociateCrossAccountReplica. */
+export const makeDisassociateCrossAccountReplica = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(secretsManagerService)(
+      disassociateCrossAccountReplicaOperation(),
+    ),
   );
 
 /** Generates a random password. We recommend that you specify the maximum length and include every character type that the system you are generating a password for can support. By default, Secrets Manager uses uppercase and lowercase letters, numbers, and the following characters in passwords: !\"#$%&'()*+,-./:;?@[\\]^_`{|}~ */
 export const makeGetRandomPassword = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(getRandomPasswordOperation()),
   );
 
 /** Retrieves the JSON text of the resource-based policy document attached to the secret. For more information about permissions policies attached to a secret, see Permissions policies attached to a secret. */
 export const makeGetResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(getResourcePolicyOperation()),
   );
 
 /** Retrieves the contents of the encrypted fields SecretString or SecretBinary from the specified version of a secret, whichever contains content. */
 export const makeGetSecretValue = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(getSecretValueOperation()),
+  );
+
+/** Lists the resource-based policies attached to a secret. The response contains only the names of the policies, not their contents. Secrets Manager lists default first, followed by any other policies in alphabetical order. To get the contents of a policy, use GetResourcePolicy. You can modify only the default policy. This call returns one page. Use listResourcePoliciesPages to read subsequent pages. */
+export const makeListResourcePolicies = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(secretsManagerService)(listResourcePoliciesOperation()),
   );
 
 /** Lists the versions of a secret. Secrets Manager uses staging labels to indicate the different versions of a secret. For more information, see Secrets Manager concepts: Versions. This call returns one page. Use listSecretVersionIdsPages to read subsequent pages. */
 export const makeListSecretVersionIds = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(listSecretVersionIdsOperation()),
   );
 
 /** Lists the secrets that are stored by Secrets Manager in the Amazon Web Services account, not including secrets that are marked for deletion. To see secrets marked for deletion, use the Secrets Manager console. This call returns one page. Use listSecretsPages to read subsequent pages. */
 export const makeListSecrets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(listSecretsOperation()),
   );
 
 /** Attaches a resource-based permission policy to a secret. A resource-based policy is optional. For more information, see Authentication and access control for Secrets Manager */
 export const makePutResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(putResourcePolicyOperation()),
   );
 
 /** Creates a new version of your secret by creating a new encrypted value and attaching it to the secret. version can contain a new SecretString value or a new SecretBinary value. */
 export const makePutSecretValue = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(putSecretValueOperation()),
   );
 
 /** For a secret that is replicated to other Regions, deletes the secret replicas from the Regions you specify. */
 export const makeRemoveRegionsFromReplication = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(
       removeRegionsFromReplicationOperation(),
     ),
@@ -927,7 +1099,7 @@ export const makeRemoveRegionsFromReplication = () =>
 
 /** Replicates the secret to a new Regions. See Multi-Region secrets. */
 export const makeReplicateSecretToRegions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(
       replicateSecretToRegionsOperation(),
     ),
@@ -935,19 +1107,19 @@ export const makeReplicateSecretToRegions = () =>
 
 /** Cancels the scheduled deletion of a secret by removing the DeletedDate time stamp. You can access a secret again after it has been restored. */
 export const makeRestoreSecret = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(restoreSecretOperation()),
   );
 
 /** Configures and starts the asynchronous process of rotating the secret. For information about rotation, see Rotate secrets in the Secrets Manager User Guide. If you include the configuration parameters, the operation sets the values for the secret and then immediately starts a rotation. If you don't include the configuration parameters, the operation starts a rotation with the values already stored in the secret. */
 export const makeRotateSecret = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(rotateSecretOperation()),
   );
 
-/** Removes the link between the replica secret and the primary secret and promotes the replica to a primary secret in the replica Region. */
+/** Removes the link between a replica secret and its primary secret, and stops replication to the replica. You call this operation from the replica account or Region. Depending on the type of replica, the behavior is: */
 export const makeStopReplicationToReplica = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(
       stopReplicationToReplicaOperation(),
     ),
@@ -955,25 +1127,25 @@ export const makeStopReplicationToReplica = () =>
 
 /** Attaches tags to a secret. Tags consist of a key name and a value. Tags are part of the secret's metadata. They are not associated with specific versions of the secret. This operation appends tags to the existing list of tags. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(tagResourceOperation()),
   );
 
 /** Removes specific tags from a secret. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(untagResourceOperation()),
   );
 
 /** Modifies the details of a secret, including metadata and the secret value. To change the secret value, you can also use PutSecretValue. */
 export const makeUpdateSecret = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(updateSecretOperation()),
   );
 
 /** Modifies the staging labels attached to a version of a secret. Secrets Manager uses staging labels to track a version as it progresses through the secret rotation process. Each staging label can be attached to only one version at a time. To add a staging label to a version when it is already attached to another version, Secrets Manager first removes it from the other version first and then attaches it to this one. For more information about versions and staging labels, see Concepts: Version. */
 export const makeUpdateSecretVersionStage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(
       updateSecretVersionStageOperation(),
     ),
@@ -981,29 +1153,35 @@ export const makeUpdateSecretVersionStage = () =>
 
 /** Validates that a resource policy does not grant a wide range of principals access to your secret. A resource-based policy is optional for secrets. */
 export const makeValidateResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(secretsManagerService)(validateResourcePolicyOperation()),
   );
 
 /** The makeSecretsManagerClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeSecretsManagerClient = /* @__PURE__ */ FxEffect.map(
+export const makeSecretsManagerClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(secretsManagerService);
     const bindOperationPages = aws.bindOperationPages(secretsManagerService);
     const batchGetSecretValueOperationDefinition =
       batchGetSecretValueOperation();
+    const listResourcePoliciesOperationDefinition =
+      listResourcePoliciesOperation();
     const listSecretVersionIdsOperationDefinition =
       listSecretVersionIdsOperation();
     const listSecretsOperationDefinition = listSecretsOperation();
     return {
+      /** Links a primary secret in your account to a replica secret in a different Amazon Web Services account and starts replication to this replica. The replica secret must already exist in the other Amazon Web Services account. Create the replica with CreateSecret and set its CrossAccountPrimaryARN field set to this primary secret's ARN. When you call AssociateCrossAccountReplica, Secrets Manager calls AcceptCrossAccountReplication on the replica secret on your behalf. */
+      associateCrossAccountReplica: bindOperation(
+        associateCrossAccountReplicaOperation(),
+      ),
       /** Retrieves the contents of the encrypted fields SecretString or SecretBinary for up to 20 secrets. To retrieve a single secret, call GetSecretValue. This call returns one page. Use batchGetSecretValuePages to read subsequent pages. */
       batchGetSecretValue: bindOperation(
         batchGetSecretValueOperationDefinition,
       ),
       /** Turns off automatic rotation, and if a rotation is currently in progress, cancels the rotation. */
       cancelRotateSecret: bindOperation(cancelRotateSecretOperation()),
-      /** Creates a new secret. A secret can be a password, a set of credentials such as a user name and password, an OAuth token, or other secret information that you store in an encrypted form in Secrets Manager. The secret also includes the connection information to access a database or other service, which Secrets Manager doesn't encrypt. A secret in Secrets Manager consists of both the protected secret data and the important information needed to manage the secret. */
+      /** Creates a new secret. A secret can be a password, a set of credentials such as a user name and password, an OAuth token, or other secret information that you store in an encrypted form in Secrets Manager. The secret also includes the connection information to access a database or other service. Secrets Manager does not encrypt this connection information. A secret in Secrets Manager consists of both the encrypted secret versions and the metadata that Secrets Manager uses to manage the secret. */
       createSecret: bindOperation(createSecretOperation()),
       /** Deletes the resource-based permission policy attached to the secret. To attach a policy to a secret, use PutResourcePolicy. */
       deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
@@ -1011,12 +1189,20 @@ export const makeSecretsManagerClient = /* @__PURE__ */ FxEffect.map(
       deleteSecret: bindOperation(deleteSecretOperation()),
       /** Retrieves the details of a secret. It does not include the encrypted secret value. Secrets Manager only returns fields that have a value in the response. */
       describeSecret: bindOperation(describeSecretOperation()),
+      /** Removes the link between a primary secret in your account and a cross-account replica secret, and stops replication to the replica secret. Call this operation on the primary secret. This action removes the replica association created by AssociateCrossAccountReplica. */
+      disassociateCrossAccountReplica: bindOperation(
+        disassociateCrossAccountReplicaOperation(),
+      ),
       /** Generates a random password. We recommend that you specify the maximum length and include every character type that the system you are generating a password for can support. By default, Secrets Manager uses uppercase and lowercase letters, numbers, and the following characters in passwords: !\"#$%&'()*+,-./:;?@[\\]^_`{|}~ */
       getRandomPassword: bindOperation(getRandomPasswordOperation()),
       /** Retrieves the JSON text of the resource-based policy document attached to the secret. For more information about permissions policies attached to a secret, see Permissions policies attached to a secret. */
       getResourcePolicy: bindOperation(getResourcePolicyOperation()),
       /** Retrieves the contents of the encrypted fields SecretString or SecretBinary from the specified version of a secret, whichever contains content. */
       getSecretValue: bindOperation(getSecretValueOperation()),
+      /** Lists the resource-based policies attached to a secret. The response contains only the names of the policies, not their contents. Secrets Manager lists default first, followed by any other policies in alphabetical order. To get the contents of a policy, use GetResourcePolicy. You can modify only the default policy. This call returns one page. Use listResourcePoliciesPages to read subsequent pages. */
+      listResourcePolicies: bindOperation(
+        listResourcePoliciesOperationDefinition,
+      ),
       /** Lists the versions of a secret. Secrets Manager uses staging labels to indicate the different versions of a secret. For more information, see Secrets Manager concepts: Versions. This call returns one page. Use listSecretVersionIdsPages to read subsequent pages. */
       listSecretVersionIds: bindOperation(
         listSecretVersionIdsOperationDefinition,
@@ -1039,7 +1225,7 @@ export const makeSecretsManagerClient = /* @__PURE__ */ FxEffect.map(
       restoreSecret: bindOperation(restoreSecretOperation()),
       /** Configures and starts the asynchronous process of rotating the secret. For information about rotation, see Rotate secrets in the Secrets Manager User Guide. If you include the configuration parameters, the operation sets the values for the secret and then immediately starts a rotation. If you don't include the configuration parameters, the operation starts a rotation with the values already stored in the secret. */
       rotateSecret: bindOperation(rotateSecretOperation()),
-      /** Removes the link between the replica secret and the primary secret and promotes the replica to a primary secret in the replica Region. */
+      /** Removes the link between a replica secret and its primary secret, and stops replication to the replica. You call this operation from the replica account or Region. Depending on the type of replica, the behavior is: */
       stopReplicationToReplica: bindOperation(
         stopReplicationToReplicaOperation(),
       ),
@@ -1058,6 +1244,10 @@ export const makeSecretsManagerClient = /* @__PURE__ */ FxEffect.map(
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       batchGetSecretValuePages: bindOperationPages(
         batchGetSecretValueOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listResourcePoliciesPages: bindOperationPages(
+        listResourcePoliciesOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listSecretVersionIdsPages: bindOperationPages(

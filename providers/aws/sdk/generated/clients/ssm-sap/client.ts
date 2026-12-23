@@ -3,66 +3,66 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  ConflictException as Schemas_ConflictException,
-  DeleteResourcePermissionInput as Schemas_DeleteResourcePermissionInput,
-  DeleteResourcePermissionResponseContent as Schemas_DeleteResourcePermissionResponseContent,
-  DeregisterApplicationInput as Schemas_DeregisterApplicationInput,
-  GetApplicationInput as Schemas_GetApplicationInput,
-  GetApplicationResponseContent as Schemas_GetApplicationResponseContent,
-  GetComponentInput as Schemas_GetComponentInput,
-  GetComponentResponseContent as Schemas_GetComponentResponseContent,
-  GetConfigurationCheckOperationInput as Schemas_GetConfigurationCheckOperationInput,
-  GetConfigurationCheckOperationResponseContent as Schemas_GetConfigurationCheckOperationResponseContent,
-  GetDatabaseInput as Schemas_GetDatabaseInput,
-  GetDatabaseResponseContent as Schemas_GetDatabaseResponseContent,
-  GetOperationInput as Schemas_GetOperationInput,
-  GetOperationResponseContent as Schemas_GetOperationResponseContent,
-  GetResourcePermissionInput as Schemas_GetResourcePermissionInput,
-  GetResourcePermissionResponseContent as Schemas_GetResourcePermissionResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListApplicationsInput as Schemas_ListApplicationsInput,
-  ListApplicationsResponseContent as Schemas_ListApplicationsResponseContent,
-  ListComponentsInput as Schemas_ListComponentsInput,
-  ListComponentsResponseContent as Schemas_ListComponentsResponseContent,
-  ListConfigurationCheckDefinitionsInput as Schemas_ListConfigurationCheckDefinitionsInput,
-  ListConfigurationCheckDefinitionsResponseContent as Schemas_ListConfigurationCheckDefinitionsResponseContent,
-  ListConfigurationCheckOperationsInput as Schemas_ListConfigurationCheckOperationsInput,
-  ListConfigurationCheckOperationsResponseContent as Schemas_ListConfigurationCheckOperationsResponseContent,
-  ListDatabasesInput as Schemas_ListDatabasesInput,
-  ListDatabasesResponseContent as Schemas_ListDatabasesResponseContent,
-  ListOperationEventsInput as Schemas_ListOperationEventsInput,
-  ListOperationEventsResponseContent as Schemas_ListOperationEventsResponseContent,
-  ListOperationsInput as Schemas_ListOperationsInput,
-  ListOperationsResponseContent as Schemas_ListOperationsResponseContent,
-  ListSubCheckResultsInput as Schemas_ListSubCheckResultsInput,
-  ListSubCheckResultsResponseContent as Schemas_ListSubCheckResultsResponseContent,
-  ListSubCheckRuleResultsInput as Schemas_ListSubCheckRuleResultsInput,
-  ListSubCheckRuleResultsResponseContent as Schemas_ListSubCheckRuleResultsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  PutResourcePermissionInput as Schemas_PutResourcePermissionInput,
-  PutResourcePermissionResponseContent as Schemas_PutResourcePermissionResponseContent,
-  RegisterApplicationInput as Schemas_RegisterApplicationInput,
-  RegisterApplicationResponseContent as Schemas_RegisterApplicationResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  StartApplicationInput as Schemas_StartApplicationInput,
-  StartApplicationRefreshInput as Schemas_StartApplicationRefreshInput,
-  StartApplicationRefreshResponseContent as Schemas_StartApplicationRefreshResponseContent,
-  StartApplicationResponseContent as Schemas_StartApplicationResponseContent,
-  StartConfigurationChecksInput as Schemas_StartConfigurationChecksInput,
-  StartConfigurationChecksResponseContent as Schemas_StartConfigurationChecksResponseContent,
-  StopApplicationInput as Schemas_StopApplicationInput,
-  StopApplicationResponseContent as Schemas_StopApplicationResponseContent,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  UnauthorizedException as Schemas_UnauthorizedException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateApplicationSettingsInput as Schemas_UpdateApplicationSettingsInput,
-  UpdateApplicationSettingsResponseContent as Schemas_UpdateApplicationSettingsResponseContent,
-  ValidationException as Schemas_ValidationException,
+  ConflictException,
+  DeleteResourcePermissionInput,
+  DeleteResourcePermissionResponseContent,
+  DeregisterApplicationInput,
+  GetApplicationInput,
+  GetApplicationResponseContent,
+  GetComponentInput,
+  GetComponentResponseContent,
+  GetConfigurationCheckOperationInput,
+  GetConfigurationCheckOperationResponseContent,
+  GetDatabaseInput,
+  GetDatabaseResponseContent,
+  GetOperationInput,
+  GetOperationResponseContent,
+  GetResourcePermissionInput,
+  GetResourcePermissionResponseContent,
+  InternalServerException,
+  ListApplicationsInput,
+  ListApplicationsResponseContent,
+  ListComponentsInput,
+  ListComponentsResponseContent,
+  ListConfigurationCheckDefinitionsInput,
+  ListConfigurationCheckDefinitionsResponseContent,
+  ListConfigurationCheckOperationsInput,
+  ListConfigurationCheckOperationsResponseContent,
+  ListDatabasesInput,
+  ListDatabasesResponseContent,
+  ListOperationEventsInput,
+  ListOperationEventsResponseContent,
+  ListOperationsInput,
+  ListOperationsResponseContent,
+  ListSubCheckResultsInput,
+  ListSubCheckResultsResponseContent,
+  ListSubCheckRuleResultsInput,
+  ListSubCheckRuleResultsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  PutResourcePermissionInput,
+  PutResourcePermissionResponseContent,
+  RegisterApplicationInput,
+  RegisterApplicationResponseContent,
+  ResourceNotFoundException,
+  StartApplicationInput,
+  StartApplicationRefreshInput,
+  StartApplicationRefreshResponseContent,
+  StartApplicationResponseContent,
+  StartConfigurationChecksInput,
+  StartConfigurationChecksResponseContent,
+  StopApplicationInput,
+  StopApplicationResponseContent,
+  TagResourceRequest,
+  UnauthorizedException,
+  UntagResourceRequest,
+  UpdateApplicationSettingsInput,
+  UpdateApplicationSettingsResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const ssmSapService: AwsServiceDefinition = {
@@ -195,31 +195,31 @@ export const ssmSapService: AwsServiceDefinition = {
 const ssmSapErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const ssmSapErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const ssmSapErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const ssmSapErrorUnauthorizedException = {
   name: "UnauthorizedException",
   retryable: null,
-  schema: Schemas_UnauthorizedException,
+  schema: UnauthorizedException,
 };
 
 const ssmSapErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const deleteResourcePermissionOperation = () =>
@@ -231,12 +231,12 @@ const deleteResourcePermissionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteResourcePermissionInput.mapFields(
-        FxStruct_pick(["ResourceArn", "ActionType", "SourceResourceArn"]),
+      payload: DeleteResourcePermissionInput.mapFields(
+        pick(["ResourceArn", "ActionType", "SourceResourceArn"]),
       ),
     },
-    input: Schemas_DeleteResourcePermissionInput,
-    output: Schemas_DeleteResourcePermissionResponseContent,
+    input: DeleteResourcePermissionInput,
+    output: DeleteResourcePermissionResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorResourceNotFoundException,
@@ -253,12 +253,10 @@ const deregisterApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeregisterApplicationInput.mapFields(
-        FxStruct_pick(["ApplicationId"]),
-      ),
+      payload: DeregisterApplicationInput.mapFields(pick(["ApplicationId"])),
     },
-    input: Schemas_DeregisterApplicationInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeregisterApplicationInput,
+    output: Empty(200),
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorUnauthorizedException,
@@ -275,12 +273,12 @@ const getApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetApplicationInput.mapFields(
-        FxStruct_pick(["ApplicationArn", "AppRegistryArn", "ApplicationId"]),
+      payload: GetApplicationInput.mapFields(
+        pick(["ApplicationArn", "AppRegistryArn", "ApplicationId"]),
       ),
     },
-    input: Schemas_GetApplicationInput,
-    output: Schemas_GetApplicationResponseContent,
+    input: GetApplicationInput,
+    output: GetApplicationResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorValidationException,
@@ -296,12 +294,12 @@ const getComponentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetComponentInput.mapFields(
-        FxStruct_pick(["ApplicationId", "ComponentId"]),
+      payload: GetComponentInput.mapFields(
+        pick(["ApplicationId", "ComponentId"]),
       ),
     },
-    input: Schemas_GetComponentInput,
-    output: Schemas_GetComponentResponseContent,
+    input: GetComponentInput,
+    output: GetComponentResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorUnauthorizedException,
@@ -318,12 +316,12 @@ const getConfigurationCheckOperationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetConfigurationCheckOperationInput.mapFields(
-        FxStruct_pick(["OperationId"]),
+      payload: GetConfigurationCheckOperationInput.mapFields(
+        pick(["OperationId"]),
       ),
     },
-    input: Schemas_GetConfigurationCheckOperationInput,
-    output: Schemas_GetConfigurationCheckOperationResponseContent,
+    input: GetConfigurationCheckOperationInput,
+    output: GetConfigurationCheckOperationResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorValidationException,
@@ -339,17 +337,12 @@ const getDatabaseOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetDatabaseInput.mapFields(
-        FxStruct_pick([
-          "DatabaseArn",
-          "DatabaseId",
-          "ApplicationId",
-          "ComponentId",
-        ]),
+      payload: GetDatabaseInput.mapFields(
+        pick(["DatabaseArn", "DatabaseId", "ApplicationId", "ComponentId"]),
       ),
     },
-    input: Schemas_GetDatabaseInput,
-    output: Schemas_GetDatabaseResponseContent,
+    input: GetDatabaseInput,
+    output: GetDatabaseResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorValidationException,
@@ -365,12 +358,10 @@ const getOperationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetOperationInput.mapFields(
-        FxStruct_pick(["OperationId"]),
-      ),
+      payload: GetOperationInput.mapFields(pick(["OperationId"])),
     },
-    input: Schemas_GetOperationInput,
-    output: Schemas_GetOperationResponseContent,
+    input: GetOperationInput,
+    output: GetOperationResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorValidationException,
@@ -386,12 +377,12 @@ const getResourcePermissionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetResourcePermissionInput.mapFields(
-        FxStruct_pick(["ResourceArn", "ActionType"]),
+      payload: GetResourcePermissionInput.mapFields(
+        pick(["ResourceArn", "ActionType"]),
       ),
     },
-    input: Schemas_GetResourcePermissionInput,
-    output: Schemas_GetResourcePermissionResponseContent,
+    input: GetResourcePermissionInput,
+    output: GetResourcePermissionResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorResourceNotFoundException,
@@ -412,12 +403,12 @@ const listApplicationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListApplicationsInput.mapFields(
-        FxStruct_pick(["Filters", "NextToken", "MaxResults"]),
+      payload: ListApplicationsInput.mapFields(
+        pick(["Filters", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListApplicationsInput,
-    output: Schemas_ListApplicationsResponseContent,
+    input: ListApplicationsInput,
+    output: ListApplicationsResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorResourceNotFoundException,
@@ -438,12 +429,12 @@ const listComponentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListComponentsInput.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "ApplicationId"]),
+      payload: ListComponentsInput.mapFields(
+        pick(["NextToken", "MaxResults", "ApplicationId"]),
       ),
     },
-    input: Schemas_ListComponentsInput,
-    output: Schemas_ListComponentsResponseContent,
+    input: ListComponentsInput,
+    output: ListComponentsResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorResourceNotFoundException,
@@ -465,12 +456,12 @@ const listConfigurationCheckDefinitionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListConfigurationCheckDefinitionsInput.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      payload: ListConfigurationCheckDefinitionsInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListConfigurationCheckDefinitionsInput,
-    output: Schemas_ListConfigurationCheckDefinitionsResponseContent,
+    input: ListConfigurationCheckDefinitionsInput,
+    output: ListConfigurationCheckDefinitionsResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorValidationException,
@@ -490,8 +481,8 @@ const listConfigurationCheckOperationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListConfigurationCheckOperationsInput.mapFields(
-        FxStruct_pick([
+      payload: ListConfigurationCheckOperationsInput.mapFields(
+        pick([
           "Filters",
           "NextToken",
           "MaxResults",
@@ -500,8 +491,8 @@ const listConfigurationCheckOperationsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListConfigurationCheckOperationsInput,
-    output: Schemas_ListConfigurationCheckOperationsResponseContent,
+    input: ListConfigurationCheckOperationsInput,
+    output: ListConfigurationCheckOperationsResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorResourceNotFoundException,
@@ -522,17 +513,12 @@ const listDatabasesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListDatabasesInput.mapFields(
-        FxStruct_pick([
-          "NextToken",
-          "MaxResults",
-          "ApplicationId",
-          "ComponentId",
-        ]),
+      payload: ListDatabasesInput.mapFields(
+        pick(["NextToken", "MaxResults", "ApplicationId", "ComponentId"]),
       ),
     },
-    input: Schemas_ListDatabasesInput,
-    output: Schemas_ListDatabasesResponseContent,
+    input: ListDatabasesInput,
+    output: ListDatabasesResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorResourceNotFoundException,
@@ -553,12 +539,12 @@ const listOperationEventsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListOperationEventsInput.mapFields(
-        FxStruct_pick(["Filters", "NextToken", "OperationId", "MaxResults"]),
+      payload: ListOperationEventsInput.mapFields(
+        pick(["Filters", "NextToken", "OperationId", "MaxResults"]),
       ),
     },
-    input: Schemas_ListOperationEventsInput,
-    output: Schemas_ListOperationEventsResponseContent,
+    input: ListOperationEventsInput,
+    output: ListOperationEventsResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorValidationException,
@@ -578,12 +564,12 @@ const listOperationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListOperationsInput.mapFields(
-        FxStruct_pick(["Filters", "NextToken", "MaxResults", "ApplicationId"]),
+      payload: ListOperationsInput.mapFields(
+        pick(["Filters", "NextToken", "MaxResults", "ApplicationId"]),
       ),
     },
-    input: Schemas_ListOperationsInput,
-    output: Schemas_ListOperationsResponseContent,
+    input: ListOperationsInput,
+    output: ListOperationsResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorValidationException,
@@ -603,12 +589,12 @@ const listSubCheckResultsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListSubCheckResultsInput.mapFields(
-        FxStruct_pick(["NextToken", "OperationId", "MaxResults"]),
+      payload: ListSubCheckResultsInput.mapFields(
+        pick(["NextToken", "OperationId", "MaxResults"]),
       ),
     },
-    input: Schemas_ListSubCheckResultsInput,
-    output: Schemas_ListSubCheckResultsResponseContent,
+    input: ListSubCheckResultsInput,
+    output: ListSubCheckResultsResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorValidationException,
@@ -628,12 +614,12 @@ const listSubCheckRuleResultsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListSubCheckRuleResultsInput.mapFields(
-        FxStruct_pick(["SubCheckResultId", "NextToken", "MaxResults"]),
+      payload: ListSubCheckRuleResultsInput.mapFields(
+        pick(["SubCheckResultId", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListSubCheckRuleResultsInput,
-    output: Schemas_ListSubCheckRuleResultsResponseContent,
+    input: ListSubCheckRuleResultsInput,
+    output: ListSubCheckRuleResultsResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorValidationException,
@@ -649,12 +635,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       ssmSapErrorConflictException,
       ssmSapErrorResourceNotFoundException,
@@ -671,12 +655,12 @@ const putResourcePermissionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutResourcePermissionInput.mapFields(
-        FxStruct_pick(["ResourceArn", "ActionType", "SourceResourceArn"]),
+      payload: PutResourcePermissionInput.mapFields(
+        pick(["ResourceArn", "ActionType", "SourceResourceArn"]),
       ),
     },
-    input: Schemas_PutResourcePermissionInput,
-    output: Schemas_PutResourcePermissionResponseContent,
+    input: PutResourcePermissionInput,
+    output: PutResourcePermissionResponseContent,
     errors: [
       ssmSapErrorInternalServerException,
       ssmSapErrorResourceNotFoundException,
@@ -693,8 +677,8 @@ const registerApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_RegisterApplicationInput.mapFields(
-        FxStruct_pick([
+      payload: RegisterApplicationInput.mapFields(
+        pick([
           "Instances",
           "ApplicationType",
           "DatabaseArn",
@@ -707,8 +691,8 @@ const registerApplicationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_RegisterApplicationInput,
-    output: Schemas_RegisterApplicationResponseContent,
+    input: RegisterApplicationInput,
+    output: RegisterApplicationResponseContent,
     errors: [
       ssmSapErrorConflictException,
       ssmSapErrorInternalServerException,
@@ -726,12 +710,10 @@ const startApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartApplicationInput.mapFields(
-        FxStruct_pick(["ApplicationId"]),
-      ),
+      payload: StartApplicationInput.mapFields(pick(["ApplicationId"])),
     },
-    input: Schemas_StartApplicationInput,
-    output: Schemas_StartApplicationResponseContent,
+    input: StartApplicationInput,
+    output: StartApplicationResponseContent,
     errors: [
       ssmSapErrorConflictException,
       ssmSapErrorInternalServerException,
@@ -749,12 +731,10 @@ const startApplicationRefreshOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartApplicationRefreshInput.mapFields(
-        FxStruct_pick(["ApplicationId"]),
-      ),
+      payload: StartApplicationRefreshInput.mapFields(pick(["ApplicationId"])),
     },
-    input: Schemas_StartApplicationRefreshInput,
-    output: Schemas_StartApplicationRefreshResponseContent,
+    input: StartApplicationRefreshInput,
+    output: StartApplicationRefreshResponseContent,
     errors: [
       ssmSapErrorConflictException,
       ssmSapErrorInternalServerException,
@@ -773,12 +753,12 @@ const startConfigurationChecksOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartConfigurationChecksInput.mapFields(
-        FxStruct_pick(["ApplicationId", "ConfigurationCheckIds"]),
+      payload: StartConfigurationChecksInput.mapFields(
+        pick(["ApplicationId", "ConfigurationCheckIds"]),
       ),
     },
-    input: Schemas_StartConfigurationChecksInput,
-    output: Schemas_StartConfigurationChecksResponseContent,
+    input: StartConfigurationChecksInput,
+    output: StartConfigurationChecksResponseContent,
     errors: [
       ssmSapErrorConflictException,
       ssmSapErrorInternalServerException,
@@ -796,16 +776,16 @@ const stopApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StopApplicationInput.mapFields(
-        FxStruct_pick([
+      payload: StopApplicationInput.mapFields(
+        pick([
           "ApplicationId",
           "IncludeEc2InstanceShutdown",
           "StopConnectedEntity",
         ]),
       ),
     },
-    input: Schemas_StopApplicationInput,
-    output: Schemas_StopApplicationResponseContent,
+    input: StopApplicationInput,
+    output: StopApplicationResponseContent,
     errors: [
       ssmSapErrorConflictException,
       ssmSapErrorInternalServerException,
@@ -823,13 +803,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       ssmSapErrorConflictException,
       ssmSapErrorResourceNotFoundException,
@@ -846,13 +824,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       ssmSapErrorConflictException,
       ssmSapErrorResourceNotFoundException,
@@ -869,8 +845,8 @@ const updateApplicationSettingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateApplicationSettingsInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateApplicationSettingsInput.mapFields(
+        pick([
           "DatabaseArn",
           "CredentialsToRemove",
           "ApplicationId",
@@ -879,8 +855,8 @@ const updateApplicationSettingsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateApplicationSettingsInput,
-    output: Schemas_UpdateApplicationSettingsResponseContent,
+    input: UpdateApplicationSettingsInput,
+    output: UpdateApplicationSettingsResponseContent,
     errors: [
       ssmSapErrorConflictException,
       ssmSapErrorInternalServerException,
@@ -892,67 +868,67 @@ const updateApplicationSettingsOperation = () =>
 
 /** Removes permissions associated with the target database. */
 export const makeDeleteResourcePermission = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(deleteResourcePermissionOperation()),
   );
 
 /** Deregister an SAP application with AWS Systems Manager for SAP. This action does not aﬀect the existing setup of your SAP workloads on Amazon EC2. Success means AWS accepted the request. */
 export const makeDeregisterApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(deregisterApplicationOperation()),
   );
 
 /** Gets an application registered with AWS Systems Manager for SAP. It also returns the components of the application. */
 export const makeGetApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(getApplicationOperation()),
   );
 
 /** Gets the component of an application registered with AWS Systems Manager for SAP. */
 export const makeGetComponent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(getComponentOperation()),
   );
 
 /** Gets the details of a configuration check operation by specifying the operation ID. */
 export const makeGetConfigurationCheckOperation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(getConfigurationCheckOperationOperation()),
   );
 
 /** Gets the SAP HANA database of an application registered with AWS Systems Manager for SAP. */
 export const makeGetDatabase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(getDatabaseOperation()),
   );
 
 /** Gets the details of an operation by specifying the operation ID. */
 export const makeGetOperation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(getOperationOperation()),
   );
 
 /** Gets permissions associated with the target database. */
 export const makeGetResourcePermission = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(getResourcePermissionOperation()),
   );
 
 /** Lists all the applications registered with AWS Systems Manager for SAP. This call returns one page. Use listApplicationsPages to read subsequent pages. */
 export const makeListApplications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(listApplicationsOperation()),
   );
 
 /** Lists all the components registered with AWS Systems Manager for SAP. This call returns one page. Use listComponentsPages to read subsequent pages. */
 export const makeListComponents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(listComponentsOperation()),
   );
 
 /** Lists all configuration check types supported by AWS Systems Manager for SAP. This call returns one page. Use listConfigurationCheckDefinitionsPages to read subsequent pages. */
 export const makeListConfigurationCheckDefinitions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(
       listConfigurationCheckDefinitionsOperation(),
     ),
@@ -960,7 +936,7 @@ export const makeListConfigurationCheckDefinitions = () =>
 
 /** Lists the configuration check operations performed by AWS Systems Manager for SAP. This call returns one page. Use listConfigurationCheckOperationsPages to read subsequent pages. */
 export const makeListConfigurationCheckOperations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(
       listConfigurationCheckOperationsOperation(),
     ),
@@ -968,223 +944,208 @@ export const makeListConfigurationCheckOperations = () =>
 
 /** Lists the SAP HANA databases of an application registered with AWS Systems Manager for SAP. This call returns one page. Use listDatabasesPages to read subsequent pages. */
 export const makeListDatabases = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(listDatabasesOperation()),
   );
 
 /** Returns a list of operations events. This call returns one page. Use listOperationEventsPages to read subsequent pages. */
 export const makeListOperationEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(listOperationEventsOperation()),
   );
 
 /** Lists the operations performed by AWS Systems Manager for SAP. This call returns one page. Use listOperationsPages to read subsequent pages. */
 export const makeListOperations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(listOperationsOperation()),
   );
 
 /** Lists the sub-check results of a specified configuration check operation. This call returns one page. Use listSubCheckResultsPages to read subsequent pages. */
 export const makeListSubCheckResults = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(listSubCheckResultsOperation()),
   );
 
 /** Lists the rules of a specified sub-check belonging to a configuration check operation. This call returns one page. Use listSubCheckRuleResultsPages to read subsequent pages. */
 export const makeListSubCheckRuleResults = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(listSubCheckRuleResultsOperation()),
   );
 
 /** Lists all tags on an SAP HANA application and/or database registered with AWS Systems Manager for SAP. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(listTagsForResourceOperation()),
   );
 
 /** Adds permissions to the target database. */
 export const makePutResourcePermission = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(putResourcePermissionOperation()),
   );
 
 /** Register an SAP application with AWS Systems Manager for SAP. You must meet the following requirements before registering. */
 export const makeRegisterApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(registerApplicationOperation()),
   );
 
 /** Request is an operation which starts an application. */
 export const makeStartApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(startApplicationOperation()),
   );
 
 /** Refreshes a registered application. */
 export const makeStartApplicationRefresh = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(startApplicationRefreshOperation()),
   );
 
 /** Initiates configuration check operations against a specified application. */
 export const makeStartConfigurationChecks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(startConfigurationChecksOperation()),
   );
 
 /** Request is an operation to stop an application. */
 export const makeStopApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(stopApplicationOperation()),
   );
 
 /** Creates tag for a resource by specifying the ARN. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(tagResourceOperation()),
   );
 
 /** Delete the tags for a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(untagResourceOperation()),
   );
 
 /** Updates the settings of an application registered with AWS Systems Manager for SAP. */
 export const makeUpdateApplicationSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ssmSapService)(updateApplicationSettingsOperation()),
   );
 
 /** The makeSsmSapClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeSsmSapClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(ssmSapService);
-    const bindOperationPages = aws.bindOperationPages(ssmSapService);
-    const listApplicationsOperationDefinition = listApplicationsOperation();
-    const listComponentsOperationDefinition = listComponentsOperation();
-    const listConfigurationCheckDefinitionsOperationDefinition =
-      listConfigurationCheckDefinitionsOperation();
-    const listConfigurationCheckOperationsOperationDefinition =
-      listConfigurationCheckOperationsOperation();
-    const listDatabasesOperationDefinition = listDatabasesOperation();
-    const listOperationEventsOperationDefinition =
-      listOperationEventsOperation();
-    const listOperationsOperationDefinition = listOperationsOperation();
-    const listSubCheckResultsOperationDefinition =
-      listSubCheckResultsOperation();
-    const listSubCheckRuleResultsOperationDefinition =
-      listSubCheckRuleResultsOperation();
-    return {
-      /** Removes permissions associated with the target database. */
-      deleteResourcePermission: bindOperation(
-        deleteResourcePermissionOperation(),
-      ),
-      /** Deregister an SAP application with AWS Systems Manager for SAP. This action does not aﬀect the existing setup of your SAP workloads on Amazon EC2. Success means AWS accepted the request. */
-      deregisterApplication: bindOperation(deregisterApplicationOperation()),
-      /** Gets an application registered with AWS Systems Manager for SAP. It also returns the components of the application. */
-      getApplication: bindOperation(getApplicationOperation()),
-      /** Gets the component of an application registered with AWS Systems Manager for SAP. */
-      getComponent: bindOperation(getComponentOperation()),
-      /** Gets the details of a configuration check operation by specifying the operation ID. */
-      getConfigurationCheckOperation: bindOperation(
-        getConfigurationCheckOperationOperation(),
-      ),
-      /** Gets the SAP HANA database of an application registered with AWS Systems Manager for SAP. */
-      getDatabase: bindOperation(getDatabaseOperation()),
-      /** Gets the details of an operation by specifying the operation ID. */
-      getOperation: bindOperation(getOperationOperation()),
-      /** Gets permissions associated with the target database. */
-      getResourcePermission: bindOperation(getResourcePermissionOperation()),
-      /** Lists all the applications registered with AWS Systems Manager for SAP. This call returns one page. Use listApplicationsPages to read subsequent pages. */
-      listApplications: bindOperation(listApplicationsOperationDefinition),
-      /** Lists all the components registered with AWS Systems Manager for SAP. This call returns one page. Use listComponentsPages to read subsequent pages. */
-      listComponents: bindOperation(listComponentsOperationDefinition),
-      /** Lists all configuration check types supported by AWS Systems Manager for SAP. This call returns one page. Use listConfigurationCheckDefinitionsPages to read subsequent pages. */
-      listConfigurationCheckDefinitions: bindOperation(
-        listConfigurationCheckDefinitionsOperationDefinition,
-      ),
-      /** Lists the configuration check operations performed by AWS Systems Manager for SAP. This call returns one page. Use listConfigurationCheckOperationsPages to read subsequent pages. */
-      listConfigurationCheckOperations: bindOperation(
-        listConfigurationCheckOperationsOperationDefinition,
-      ),
-      /** Lists the SAP HANA databases of an application registered with AWS Systems Manager for SAP. This call returns one page. Use listDatabasesPages to read subsequent pages. */
-      listDatabases: bindOperation(listDatabasesOperationDefinition),
-      /** Returns a list of operations events. This call returns one page. Use listOperationEventsPages to read subsequent pages. */
-      listOperationEvents: bindOperation(
-        listOperationEventsOperationDefinition,
-      ),
-      /** Lists the operations performed by AWS Systems Manager for SAP. This call returns one page. Use listOperationsPages to read subsequent pages. */
-      listOperations: bindOperation(listOperationsOperationDefinition),
-      /** Lists the sub-check results of a specified configuration check operation. This call returns one page. Use listSubCheckResultsPages to read subsequent pages. */
-      listSubCheckResults: bindOperation(
-        listSubCheckResultsOperationDefinition,
-      ),
-      /** Lists the rules of a specified sub-check belonging to a configuration check operation. This call returns one page. Use listSubCheckRuleResultsPages to read subsequent pages. */
-      listSubCheckRuleResults: bindOperation(
-        listSubCheckRuleResultsOperationDefinition,
-      ),
-      /** Lists all tags on an SAP HANA application and/or database registered with AWS Systems Manager for SAP. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Adds permissions to the target database. */
-      putResourcePermission: bindOperation(putResourcePermissionOperation()),
-      /** Register an SAP application with AWS Systems Manager for SAP. You must meet the following requirements before registering. */
-      registerApplication: bindOperation(registerApplicationOperation()),
-      /** Request is an operation which starts an application. */
-      startApplication: bindOperation(startApplicationOperation()),
-      /** Refreshes a registered application. */
-      startApplicationRefresh: bindOperation(
-        startApplicationRefreshOperation(),
-      ),
-      /** Initiates configuration check operations against a specified application. */
-      startConfigurationChecks: bindOperation(
-        startConfigurationChecksOperation(),
-      ),
-      /** Request is an operation to stop an application. */
-      stopApplication: bindOperation(stopApplicationOperation()),
-      /** Creates tag for a resource by specifying the ARN. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Delete the tags for a resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the settings of an application registered with AWS Systems Manager for SAP. */
-      updateApplicationSettings: bindOperation(
-        updateApplicationSettingsOperation(),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listApplicationsPages: bindOperationPages(
-        listApplicationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listComponentsPages: bindOperationPages(
-        listComponentsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConfigurationCheckDefinitionsPages: bindOperationPages(
-        listConfigurationCheckDefinitionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConfigurationCheckOperationsPages: bindOperationPages(
-        listConfigurationCheckOperationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDatabasesPages: bindOperationPages(listDatabasesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listOperationEventsPages: bindOperationPages(
-        listOperationEventsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listOperationsPages: bindOperationPages(
-        listOperationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSubCheckResultsPages: bindOperationPages(
-        listSubCheckResultsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSubCheckRuleResultsPages: bindOperationPages(
-        listSubCheckRuleResultsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeSsmSapClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(ssmSapService);
+  const bindOperationPages = aws.bindOperationPages(ssmSapService);
+  const listApplicationsOperationDefinition = listApplicationsOperation();
+  const listComponentsOperationDefinition = listComponentsOperation();
+  const listConfigurationCheckDefinitionsOperationDefinition =
+    listConfigurationCheckDefinitionsOperation();
+  const listConfigurationCheckOperationsOperationDefinition =
+    listConfigurationCheckOperationsOperation();
+  const listDatabasesOperationDefinition = listDatabasesOperation();
+  const listOperationEventsOperationDefinition = listOperationEventsOperation();
+  const listOperationsOperationDefinition = listOperationsOperation();
+  const listSubCheckResultsOperationDefinition = listSubCheckResultsOperation();
+  const listSubCheckRuleResultsOperationDefinition =
+    listSubCheckRuleResultsOperation();
+  return {
+    /** Removes permissions associated with the target database. */
+    deleteResourcePermission: bindOperation(
+      deleteResourcePermissionOperation(),
+    ),
+    /** Deregister an SAP application with AWS Systems Manager for SAP. This action does not aﬀect the existing setup of your SAP workloads on Amazon EC2. Success means AWS accepted the request. */
+    deregisterApplication: bindOperation(deregisterApplicationOperation()),
+    /** Gets an application registered with AWS Systems Manager for SAP. It also returns the components of the application. */
+    getApplication: bindOperation(getApplicationOperation()),
+    /** Gets the component of an application registered with AWS Systems Manager for SAP. */
+    getComponent: bindOperation(getComponentOperation()),
+    /** Gets the details of a configuration check operation by specifying the operation ID. */
+    getConfigurationCheckOperation: bindOperation(
+      getConfigurationCheckOperationOperation(),
+    ),
+    /** Gets the SAP HANA database of an application registered with AWS Systems Manager for SAP. */
+    getDatabase: bindOperation(getDatabaseOperation()),
+    /** Gets the details of an operation by specifying the operation ID. */
+    getOperation: bindOperation(getOperationOperation()),
+    /** Gets permissions associated with the target database. */
+    getResourcePermission: bindOperation(getResourcePermissionOperation()),
+    /** Lists all the applications registered with AWS Systems Manager for SAP. This call returns one page. Use listApplicationsPages to read subsequent pages. */
+    listApplications: bindOperation(listApplicationsOperationDefinition),
+    /** Lists all the components registered with AWS Systems Manager for SAP. This call returns one page. Use listComponentsPages to read subsequent pages. */
+    listComponents: bindOperation(listComponentsOperationDefinition),
+    /** Lists all configuration check types supported by AWS Systems Manager for SAP. This call returns one page. Use listConfigurationCheckDefinitionsPages to read subsequent pages. */
+    listConfigurationCheckDefinitions: bindOperation(
+      listConfigurationCheckDefinitionsOperationDefinition,
+    ),
+    /** Lists the configuration check operations performed by AWS Systems Manager for SAP. This call returns one page. Use listConfigurationCheckOperationsPages to read subsequent pages. */
+    listConfigurationCheckOperations: bindOperation(
+      listConfigurationCheckOperationsOperationDefinition,
+    ),
+    /** Lists the SAP HANA databases of an application registered with AWS Systems Manager for SAP. This call returns one page. Use listDatabasesPages to read subsequent pages. */
+    listDatabases: bindOperation(listDatabasesOperationDefinition),
+    /** Returns a list of operations events. This call returns one page. Use listOperationEventsPages to read subsequent pages. */
+    listOperationEvents: bindOperation(listOperationEventsOperationDefinition),
+    /** Lists the operations performed by AWS Systems Manager for SAP. This call returns one page. Use listOperationsPages to read subsequent pages. */
+    listOperations: bindOperation(listOperationsOperationDefinition),
+    /** Lists the sub-check results of a specified configuration check operation. This call returns one page. Use listSubCheckResultsPages to read subsequent pages. */
+    listSubCheckResults: bindOperation(listSubCheckResultsOperationDefinition),
+    /** Lists the rules of a specified sub-check belonging to a configuration check operation. This call returns one page. Use listSubCheckRuleResultsPages to read subsequent pages. */
+    listSubCheckRuleResults: bindOperation(
+      listSubCheckRuleResultsOperationDefinition,
+    ),
+    /** Lists all tags on an SAP HANA application and/or database registered with AWS Systems Manager for SAP. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Adds permissions to the target database. */
+    putResourcePermission: bindOperation(putResourcePermissionOperation()),
+    /** Register an SAP application with AWS Systems Manager for SAP. You must meet the following requirements before registering. */
+    registerApplication: bindOperation(registerApplicationOperation()),
+    /** Request is an operation which starts an application. */
+    startApplication: bindOperation(startApplicationOperation()),
+    /** Refreshes a registered application. */
+    startApplicationRefresh: bindOperation(startApplicationRefreshOperation()),
+    /** Initiates configuration check operations against a specified application. */
+    startConfigurationChecks: bindOperation(
+      startConfigurationChecksOperation(),
+    ),
+    /** Request is an operation to stop an application. */
+    stopApplication: bindOperation(stopApplicationOperation()),
+    /** Creates tag for a resource by specifying the ARN. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Delete the tags for a resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the settings of an application registered with AWS Systems Manager for SAP. */
+    updateApplicationSettings: bindOperation(
+      updateApplicationSettingsOperation(),
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listApplicationsPages: bindOperationPages(
+      listApplicationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listComponentsPages: bindOperationPages(listComponentsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConfigurationCheckDefinitionsPages: bindOperationPages(
+      listConfigurationCheckDefinitionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConfigurationCheckOperationsPages: bindOperationPages(
+      listConfigurationCheckOperationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDatabasesPages: bindOperationPages(listDatabasesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listOperationEventsPages: bindOperationPages(
+      listOperationEventsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listOperationsPages: bindOperationPages(listOperationsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSubCheckResultsPages: bindOperationPages(
+      listSubCheckResultsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSubCheckRuleResultsPages: bindOperationPages(
+      listSubCheckRuleResultsOperationDefinition,
+    ),
+  };
+});

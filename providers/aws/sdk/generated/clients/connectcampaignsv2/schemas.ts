@@ -4,35 +4,39 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  isUnique,
+  Json,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  isUnique as Schema_isUnique,
-  Json as Schema_Json,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[-_.a-zA-Z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^[-_.a-zA-Z0-9]+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:[a-zA-Z0-9-]+:[a-zA-Z0-9-]+:[a-z]{2}-[a-z]+-\\d{1,2}:[a-zA-Z0-9-]+:[^:]+(?:\\/[^:]+)*(?:\\/[^:]+)?(?::[^:]+)?$",
       "u",
@@ -41,15 +45,15 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[-:/a-zA-Z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^[-:/a-zA-Z0-9]+$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(?!aws:)[a-zA-Z+-=._:/]+$", "u")),
+  isPattern(new globalThis.RegExp("^(?!aws:)[a-zA-Z+-=._:/]+$", "u")),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^P(?:([-+]?[0-9]+)D)?(T(?:([-+]?[0-9]+)H)?(?:([-+]?[0-9]+)M)?(?:([-+]?[0-9]+)(?:[.,]([0-9]{0,9}))?S)?)?$",
       "u",
@@ -58,19 +62,19 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\-.]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\-.]*$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-f0-9]{32}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-f0-9]{32}$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\-/]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\-/]*$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-zA-Z-]*:lambda:[a-z]{2}(-gov)?-[a-z]+-\\d:\\d{12}:function:([a-zA-Z0-9-_]+)(:([a-zA-Z0-9-_]+))?$",
       "u",
@@ -79,273 +83,324 @@ const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("[^\\s@]+@[^\\s@]+\\.[^\\s@]+", "u")),
+  isPattern(new globalThis.RegExp("[^\\s@]+@[^\\s@]+\\.[^\\s@]+", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\d\\-+]*$", "u")),
+  isPattern(new globalThis.RegExp("^[\\d\\-+]*$", "u")),
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\d{4}-\\d{2}-\\d{2}$", "u")),
+  isPattern(new globalThis.RegExp("^\\d{4}-\\d{2}-\\d{2}$", "u")),
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^.*$", "u")),
+  isPattern(new globalThis.RegExp("^.*$", "u")),
 );
 
 const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\-_]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\-_]+$", "u")),
 );
 
 const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^T\\d{2}:\\d{2}$", "u")),
+  isPattern(new globalThis.RegExp("^T\\d{2}:\\d{2}$", "u")),
 );
 
 const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^PT([1-9]|1[0-9]|2[0-4])H$", "u")),
+  isPattern(new globalThis.RegExp("^PT([1-9]|1[0-9]|2[0-4])H$", "u")),
 );
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    xAmzErrorType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    xAmzErrorType: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
-export type AccessDeniedException = typeof AccessDeniedException.Type;
+export type AccessDeniedException = {
+  readonly message: typeof Schema_String.Type;
+  readonly xAmzErrorType?: typeof Schema_String.Type;
+};
 
 export const ConflictException = AccessDeniedException;
 
-export type ConflictException = typeof ConflictException.Type;
+export type ConflictException = {
+  readonly message: typeof Schema_String.Type;
+  readonly xAmzErrorType?: typeof Schema_String.Type;
+};
 
 export const InternalServerException = AccessDeniedException;
 
-export type InternalServerException = typeof InternalServerException.Type;
+export type InternalServerException = {
+  readonly message: typeof Schema_String.Type;
+  readonly xAmzErrorType?: typeof Schema_String.Type;
+};
 
 export const ResourceNotFoundException = AccessDeniedException;
 
-export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
+export type ResourceNotFoundException = {
+  readonly message: typeof Schema_String.Type;
+  readonly xAmzErrorType?: typeof Schema_String.Type;
+};
 
 export const ServiceQuotaExceededException = AccessDeniedException;
 
-export type ServiceQuotaExceededException =
-  typeof ServiceQuotaExceededException.Type;
+export type ServiceQuotaExceededException = {
+  readonly message: typeof Schema_String.Type;
+  readonly xAmzErrorType?: typeof Schema_String.Type;
+};
 
 export const ThrottlingException = AccessDeniedException;
 
-export type ThrottlingException = typeof ThrottlingException.Type;
+export type ThrottlingException = {
+  readonly message: typeof Schema_String.Type;
+  readonly xAmzErrorType?: typeof Schema_String.Type;
+};
 
 export const ValidationException = AccessDeniedException;
 
-export type ValidationException = typeof ValidationException.Type;
+export type ValidationException = {
+  readonly message: typeof Schema_String.Type;
+  readonly xAmzErrorType?: typeof Schema_String.Type;
+};
 
 export const DeleteCampaignRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_3,
     ),
   }),
 );
 
-export type DeleteCampaignRequest = typeof DeleteCampaignRequest.Type;
+export type DeleteCampaignRequest = {
+  readonly id: typeof Schema_String.Type;
+};
 
 export const DeleteCampaignEntryLimitsRequest = DeleteCampaignRequest;
 
-export type DeleteCampaignEntryLimitsRequest =
-  typeof DeleteCampaignEntryLimitsRequest.Type;
+export type DeleteCampaignEntryLimitsRequest = {
+  readonly id: typeof Schema_String.Type;
+};
 
 export const InvalidStateException = AccessDeniedException;
 
-export type InvalidStateException = typeof InvalidStateException.Type;
+export type InvalidStateException = {
+  readonly message: typeof Schema_String.Type;
+  readonly xAmzErrorType?: typeof Schema_String.Type;
+};
 
 export const DeleteInstanceOnboardingJobRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       connectInstanceId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern,
       ),
     }),
   );
 
-export type DeleteInstanceOnboardingJobRequest =
-  typeof DeleteInstanceOnboardingJobRequest.Type;
+export type DeleteInstanceOnboardingJobRequest = {
+  readonly connectInstanceId: typeof Schema_String.Type;
+};
 
 export const DescribeCampaignRequest = DeleteCampaignRequest;
 
-export type DescribeCampaignRequest = typeof DescribeCampaignRequest.Type;
+export type DescribeCampaignRequest = {
+  readonly id: typeof Schema_String.Type;
+};
 
 export const GetCampaignStateRequest = DeleteCampaignRequest;
 
-export type GetCampaignStateRequest = typeof GetCampaignStateRequest.Type;
+export type GetCampaignStateRequest = {
+  readonly id: typeof Schema_String.Type;
+};
 
 export const GetCampaignStateBatchRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       campaignIds: Schema_Array(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_3,
         ),
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(25)),
+      ).check(isMinLength(1), isMaxLength(25)),
     }),
 );
 
-export type GetCampaignStateBatchRequest =
-  typeof GetCampaignStateBatchRequest.Type;
+export type GetCampaignStateBatchRequest = {
+  readonly campaignIds: ReadonlyArray<typeof Schema_String.Type>;
+};
 
 export const GetConnectInstanceConfigRequest =
   DeleteInstanceOnboardingJobRequest;
 
-export type GetConnectInstanceConfigRequest =
-  typeof GetConnectInstanceConfigRequest.Type;
+export type GetConnectInstanceConfigRequest = {
+  readonly connectInstanceId: typeof Schema_String.Type;
+};
 
 export const GetInstanceCommunicationLimitsRequest =
   DeleteInstanceOnboardingJobRequest;
 
-export type GetInstanceCommunicationLimitsRequest =
-  typeof GetInstanceCommunicationLimitsRequest.Type;
+export type GetInstanceCommunicationLimitsRequest = {
+  readonly connectInstanceId: typeof Schema_String.Type;
+};
 
 export const GetInstanceOnboardingJobStatusRequest =
   DeleteInstanceOnboardingJobRequest;
 
-export type GetInstanceOnboardingJobStatusRequest =
-  typeof GetInstanceOnboardingJobStatusRequest.Type;
+export type GetInstanceOnboardingJobStatusRequest = {
+  readonly connectInstanceId: typeof Schema_String.Type;
+};
 
 export const ListConnectInstanceIntegrationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       connectInstanceId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern,
       ),
-      maxResults: Schema_optionalKey(
+      maxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(50).annotate({
+            isLessThanOrEqualTo(50).annotate({
               expected: "a value less than or equal to 50",
             }),
           ),
         ),
       ),
-      nextToken: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(1000)),
-        ),
+      nextToken: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(1000))),
       ),
     }),
   );
 
-export type ListConnectInstanceIntegrationsRequest =
-  typeof ListConnectInstanceIntegrationsRequest.Type;
+export type ListConnectInstanceIntegrationsRequest = {
+  readonly connectInstanceId: typeof Schema_String.Type;
+  readonly maxResults?: typeof Schema_Number.Type;
+  readonly nextToken?: typeof Schema_String.Type;
+};
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(500),
+      isMinCodePoints(20),
+      isMaxCodePoints(500),
       schemaPattern_2,
     ),
   }),
 );
 
-export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
+export type ListTagsForResourceRequest = {
+  readonly arn: typeof Schema_String.Type;
+};
 
 export const PauseCampaignRequest = DeleteCampaignRequest;
 
-export type PauseCampaignRequest = typeof PauseCampaignRequest.Type;
+export type PauseCampaignRequest = {
+  readonly id: typeof Schema_String.Type;
+};
 
 export const ResumeCampaignRequest = DeleteCampaignRequest;
 
-export type ResumeCampaignRequest = typeof ResumeCampaignRequest.Type;
+export type ResumeCampaignRequest = {
+  readonly id: typeof Schema_String.Type;
+};
 
 export const StartCampaignRequest = DeleteCampaignRequest;
 
-export type StartCampaignRequest = typeof StartCampaignRequest.Type;
+export type StartCampaignRequest = {
+  readonly id: typeof Schema_String.Type;
+};
 
 export const StopCampaignRequest = DeleteCampaignRequest;
 
-export type StopCampaignRequest = typeof StopCampaignRequest.Type;
+export type StopCampaignRequest = {
+  readonly id: typeof Schema_String.Type;
+};
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(500),
+      isMinCodePoints(20),
+      isMaxCodePoints(500),
       schemaPattern_2,
     ),
     tagKeys: Schema_Array(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_4,
       ),
-    ).check(Schema_isMinLength(0), Schema_isMaxLength(50)),
+    ).check(isMinLength(0), isMaxLength(50)),
   }),
 );
 
-export type UntagResourceRequest = typeof UntagResourceRequest.Type;
+export type UntagResourceRequest = {
+  readonly arn: typeof Schema_String.Type;
+  readonly tagKeys: ReadonlyArray<typeof Schema_String.Type>;
+};
 
 export const UpdateCampaignFlowAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
       connectCampaignFlowArn: Schema_String.check(
-        Schema_isMinCodePoints(20),
-        Schema_isMaxCodePoints(500),
+        isMinCodePoints(20),
+        isMaxCodePoints(500),
         schemaPattern_2,
       ),
     }),
   );
 
-export type UpdateCampaignFlowAssociationRequest =
-  typeof UpdateCampaignFlowAssociationRequest.Type;
+export type UpdateCampaignFlowAssociationRequest = {
+  readonly id: typeof Schema_String.Type;
+  readonly connectCampaignFlowArn: typeof Schema_String.Type;
+};
 
 export const UpdateCampaignNameRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_3,
     ),
-    name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(127),
-    ),
+    name: Schema_String.check(isMinLength(1), isMaxCodePoints(127)),
   }),
 );
 
-export type UpdateCampaignNameRequest = typeof UpdateCampaignNameRequest.Type;
+export type UpdateCampaignNameRequest = {
+  readonly id: typeof Schema_String.Type;
+  readonly name: typeof Schema_String.Type;
+};
 
 export const ExternalCampaignType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "ExternalCampaignType" }),
 );
 
-export type ExternalCampaignType = typeof ExternalCampaignType.Type;
+export type ExternalCampaignType = typeof Schema_String.Type;
 
 export const Schedule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     startTime: Schema_String.annotate({ format: "date-time" }),
     endTime: Schema_String.annotate({ format: "date-time" }),
-    refreshFrequency: Schema_optionalKey(
+    refreshFrequency: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(50),
+          isMinCodePoints(0),
+          isMaxCodePoints(50),
           schemaPattern_5,
         ),
       ),
@@ -353,35 +408,42 @@ export const Schedule = /* @__PURE__ */ initializeSchema(() =>
   }).annotate({ identifier: "Schedule" }),
 );
 
-export type Schedule = typeof Schedule.Type;
+export type Schedule = {
+  readonly startTime: typeof Schema_String.Type;
+  readonly endTime: typeof Schema_String.Type;
+  readonly refreshFrequency?: typeof Schema_String.Type;
+};
 
 export const EntryLimitsConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     maxEntryCount: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
     minEntryInterval: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(50),
+      isMinCodePoints(0),
+      isMaxCodePoints(50),
       schemaPattern_5,
     ),
   }).annotate({ identifier: "EntryLimitsConfig" }),
 );
 
-export type EntryLimitsConfig = typeof EntryLimitsConfig.Type;
+export type EntryLimitsConfig = {
+  readonly maxEntryCount: typeof Schema_Number.Type;
+  readonly minEntryInterval: typeof Schema_String.Type;
+};
 
 export const TagMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMinCodePoints(0), Schema_isMaxCodePoints(256)),
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
   ).check(
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_4,
       ),
     ).annotate({
@@ -391,56 +453,56 @@ export const TagMap = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-export type TagMap = typeof TagMap.Type;
+export type TagMap = Readonly<
+  Record<typeof Schema_String.Type, typeof Schema_String.Type>
+>;
 
 export const ChannelSubtype = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "ChannelSubtype" }),
 );
 
-export type ChannelSubtype = typeof ChannelSubtype.Type;
+export type ChannelSubtype = typeof Schema_String.Type;
 
 export const CommunicationLimitsConfigType = /* @__PURE__ */ initializeSchema(
   () => Schema_String.annotate({ identifier: "CommunicationLimitsConfigType" }),
 );
 
-export type CommunicationLimitsConfigType =
-  typeof CommunicationLimitsConfigType.Type;
+export type CommunicationLimitsConfigType = typeof Schema_String.Type;
 
 export const CampaignState = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "CampaignState" }),
 );
 
-export type CampaignState = typeof CampaignState.Type;
+export type CampaignState = typeof Schema_String.Type;
 
 export const CommunicationTimeConfigType = /* @__PURE__ */ initializeSchema(
   () => Schema_String.annotate({ identifier: "CommunicationTimeConfigType" }),
 );
 
-export type CommunicationTimeConfigType =
-  typeof CommunicationTimeConfigType.Type;
+export type CommunicationTimeConfigType = typeof Schema_String.Type;
 
 export const CampaignDeletionPolicy = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "CampaignDeletionPolicy" }),
 );
 
-export type CampaignDeletionPolicy = typeof CampaignDeletionPolicy.Type;
+export type CampaignDeletionPolicy = typeof Schema_String.Type;
 
 export const SuccessfulRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clientToken: Schema_optionalKey(
+  Struct({
+    clientToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(200),
+          isMinCodePoints(0),
+          isMaxCodePoints(200),
           schemaPattern_6,
         ),
       ),
     ),
-    id: Schema_optionalKey(
+    id: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern,
         ),
       ),
@@ -448,25 +510,28 @@ export const SuccessfulRequest = /* @__PURE__ */ initializeSchema(() =>
   }).annotate({ identifier: "SuccessfulRequest" }),
 );
 
-export type SuccessfulRequest = typeof SuccessfulRequest.Type;
+export type SuccessfulRequest = {
+  readonly clientToken?: typeof Schema_String.Type;
+  readonly id?: typeof Schema_String.Type;
+};
 
 export const SuccessfulProfileOutboundRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      clientToken: Schema_optionalKey(
+    Struct({
+      clientToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(200),
+            isMinCodePoints(0),
+            isMaxCodePoints(200),
             schemaPattern_6,
           ),
         ),
       ),
-      id: Schema_optionalKey(
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
+            isMinCodePoints(0),
+            isMaxCodePoints(256),
             schemaPattern_6,
           ),
         ),
@@ -474,16 +539,18 @@ export const SuccessfulProfileOutboundRequest =
     }).annotate({ identifier: "SuccessfulProfileOutboundRequest" }),
   );
 
-export type SuccessfulProfileOutboundRequest =
-  typeof SuccessfulProfileOutboundRequest.Type;
+export type SuccessfulProfileOutboundRequest = {
+  readonly clientToken?: typeof Schema_String.Type;
+  readonly id?: typeof Schema_String.Type;
+};
 
 export const EventTrigger = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    customerProfilesDomainArn: Schema_optionalKey(
+  Struct({
+    customerProfilesDomainArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(500),
+          isMinCodePoints(20),
+          isMaxCodePoints(500),
           schemaPattern_2,
         ),
       ),
@@ -491,285 +558,325 @@ export const EventTrigger = /* @__PURE__ */ initializeSchema(() =>
   }).annotate({ identifier: "EventTrigger" }),
 );
 
-export type EventTrigger = typeof EventTrigger.Type;
+export type EventTrigger = {
+  readonly customerProfilesDomainArn?: typeof Schema_String.Type;
+};
 
 export const InstanceLimitsHandling = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "InstanceLimitsHandling" }),
 );
 
-export type InstanceLimitsHandling = typeof InstanceLimitsHandling.Type;
+export type InstanceLimitsHandling = typeof Schema_String.Type;
 
 export const CustomerProfilesIntegrationIdentifier =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       domainArn: Schema_String.check(
-        Schema_isMinCodePoints(20),
-        Schema_isMaxCodePoints(500),
+        isMinCodePoints(20),
+        isMaxCodePoints(500),
         schemaPattern_2,
       ),
     }).annotate({ identifier: "CustomerProfilesIntegrationIdentifier" }),
   );
 
-export type CustomerProfilesIntegrationIdentifier =
-  typeof CustomerProfilesIntegrationIdentifier.Type;
+export type CustomerProfilesIntegrationIdentifier = {
+  readonly domainArn: typeof Schema_String.Type;
+};
 
 export const QConnectIntegrationIdentifier = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       knowledgeBaseArn: Schema_String.check(
-        Schema_isMinCodePoints(20),
-        Schema_isMaxCodePoints(500),
+        isMinCodePoints(20),
+        isMaxCodePoints(500),
         schemaPattern_2,
       ),
     }).annotate({ identifier: "QConnectIntegrationIdentifier" }),
 );
 
-export type QConnectIntegrationIdentifier =
-  typeof QConnectIntegrationIdentifier.Type;
+export type QConnectIntegrationIdentifier = {
+  readonly knowledgeBaseArn: typeof Schema_String.Type;
+};
 
 export const LambdaIntegrationIdentifier = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       functionArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(140),
+        isMinLength(1),
+        isMaxCodePoints(140),
         schemaPattern_9,
       ),
     }).annotate({ identifier: "LambdaIntegrationIdentifier" }),
 );
 
-export type LambdaIntegrationIdentifier =
-  typeof LambdaIntegrationIdentifier.Type;
+export type LambdaIntegrationIdentifier = {
+  readonly functionArn: typeof Schema_String.Type;
+};
 
 export const GetCampaignStateBatchFailureCode =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "GetCampaignStateBatchFailureCode" }),
   );
 
-export type GetCampaignStateBatchFailureCode =
-  typeof GetCampaignStateBatchFailureCode.Type;
+export type GetCampaignStateBatchFailureCode = typeof Schema_String.Type;
 
 export const InstanceOnboardingJobStatusCode = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_String.annotate({ identifier: "InstanceOnboardingJobStatusCode" }),
 );
 
-export type InstanceOnboardingJobStatusCode =
-  typeof InstanceOnboardingJobStatusCode.Type;
+export type InstanceOnboardingJobStatusCode = typeof Schema_String.Type;
 
 export const InstanceOnboardingJobFailureCode =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "InstanceOnboardingJobFailureCode" }),
   );
 
-export type InstanceOnboardingJobFailureCode =
-  typeof InstanceOnboardingJobFailureCode.Type;
+export type InstanceOnboardingJobFailureCode = typeof Schema_String.Type;
 
 export const QConnectIntegrationSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     knowledgeBaseArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(500),
+      isMinCodePoints(20),
+      isMaxCodePoints(500),
       schemaPattern_2,
     ),
   }).annotate({ identifier: "QConnectIntegrationSummary" }),
 );
 
-export type QConnectIntegrationSummary = typeof QConnectIntegrationSummary.Type;
+export type QConnectIntegrationSummary = {
+  readonly knowledgeBaseArn: typeof Schema_String.Type;
+};
 
 export const LambdaIntegrationSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     functionArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(140),
+      isMinLength(1),
+      isMaxCodePoints(140),
       schemaPattern_9,
     ),
   }).annotate({ identifier: "LambdaIntegrationSummary" }),
 );
 
-export type LambdaIntegrationSummary = typeof LambdaIntegrationSummary.Type;
+export type LambdaIntegrationSummary = {
+  readonly functionArn: typeof Schema_String.Type;
+};
 
 export const QConnectIntegrationConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     knowledgeBaseArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(500),
+      isMinCodePoints(20),
+      isMaxCodePoints(500),
       schemaPattern_2,
     ),
   }).annotate({ identifier: "QConnectIntegrationConfig" }),
 );
 
-export type QConnectIntegrationConfig = typeof QConnectIntegrationConfig.Type;
+export type QConnectIntegrationConfig = {
+  readonly knowledgeBaseArn: typeof Schema_String.Type;
+};
 
 export const LambdaIntegrationConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     functionArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(140),
+      isMinLength(1),
+      isMaxCodePoints(140),
       schemaPattern_9,
     ),
   }).annotate({ identifier: "LambdaIntegrationConfig" }),
 );
 
-export type LambdaIntegrationConfig = typeof LambdaIntegrationConfig.Type;
+export type LambdaIntegrationConfig = {
+  readonly functionArn: typeof Schema_String.Type;
+};
 
 export const FailureCode = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "FailureCode" }),
 );
 
-export type FailureCode = typeof FailureCode.Type;
+export type FailureCode = typeof Schema_String.Type;
 
 export const ProfileOutboundRequestFailureCode =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "ProfileOutboundRequestFailureCode" }),
   );
 
-export type ProfileOutboundRequestFailureCode =
-  typeof ProfileOutboundRequestFailureCode.Type;
+export type ProfileOutboundRequestFailureCode = typeof Schema_String.Type;
 
 export const EncryptionType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "EncryptionType" }),
 );
 
-export type EncryptionType = typeof EncryptionType.Type;
+export type EncryptionType = typeof Schema_String.Type;
 
 export const SmsOutboundConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     connectSourcePhoneNumberArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(500),
+      isMinCodePoints(20),
+      isMaxCodePoints(500),
       schemaPattern_2,
     ),
     wisdomTemplateArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(500),
+      isMinCodePoints(20),
+      isMaxCodePoints(500),
       schemaPattern_2,
     ),
   }).annotate({ identifier: "SmsOutboundConfig" }),
 );
 
-export type SmsOutboundConfig = typeof SmsOutboundConfig.Type;
+export type SmsOutboundConfig = {
+  readonly connectSourcePhoneNumberArn: typeof Schema_String.Type;
+  readonly wisdomTemplateArn: typeof Schema_String.Type;
+};
 
 export const EmailOutboundConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     connectSourceEmailAddress: Schema_String.annotate({
       format: "password",
-    }).check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
-      schemaPattern_10,
-    ),
-    sourceEmailAddressDisplayName: Schema_optionalKey(
+    }).check(isMinLength(1), isMaxCodePoints(255), schemaPattern_10),
+    sourceEmailAddressDisplayName: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
+          isMinCodePoints(0),
+          isMaxCodePoints(256),
         ),
       ),
     ),
     wisdomTemplateArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(500),
+      isMinCodePoints(20),
+      isMaxCodePoints(500),
       schemaPattern_2,
     ),
   }).annotate({ identifier: "EmailOutboundConfig" }),
 );
 
-export type EmailOutboundConfig = typeof EmailOutboundConfig.Type;
+export type EmailOutboundConfig = {
+  readonly connectSourceEmailAddress: typeof Schema_String.Type;
+  readonly sourceEmailAddressDisplayName?: typeof Schema_String.Type;
+  readonly wisdomTemplateArn: typeof Schema_String.Type;
+};
 
 export const WhatsAppOutboundConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     connectSourcePhoneNumberArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(500),
+      isMinCodePoints(20),
+      isMaxCodePoints(500),
       schemaPattern_2,
     ),
     wisdomTemplateArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(500),
+      isMinCodePoints(20),
+      isMaxCodePoints(500),
       schemaPattern_2,
     ),
   }).annotate({ identifier: "WhatsAppOutboundConfig" }),
 );
 
-export type WhatsAppOutboundConfig = typeof WhatsAppOutboundConfig.Type;
+export type WhatsAppOutboundConfig = {
+  readonly connectSourcePhoneNumberArn: typeof Schema_String.Type;
+  readonly wisdomTemplateArn: typeof Schema_String.Type;
+};
+
+export const TaskOutboundConfig = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    contactFlowId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(500))),
+    ),
+    taskTemplateId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      ),
+    ),
+  }).annotate({ identifier: "TaskOutboundConfig" }),
+);
+
+export type TaskOutboundConfig = {
+  readonly contactFlowId?: typeof Schema_String.Type;
+  readonly taskTemplateId?: typeof Schema_String.Type;
+};
 
 export const LocalTimeZoneDetectionType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "LocalTimeZoneDetectionType" }),
 );
 
-export type LocalTimeZoneDetectionType = typeof LocalTimeZoneDetectionType.Type;
+export type LocalTimeZoneDetectionType = typeof Schema_String.Type;
 
 export const LocalTimeZoneDetectionScope = /* @__PURE__ */ initializeSchema(
   () => Schema_String.annotate({ identifier: "LocalTimeZoneDetectionScope" }),
 );
 
-export type LocalTimeZoneDetectionScope =
-  typeof LocalTimeZoneDetectionScope.Type;
+export type LocalTimeZoneDetectionScope = typeof Schema_String.Type;
 
 export const InstanceIdFilterOperator = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "InstanceIdFilterOperator" }),
 );
 
-export type InstanceIdFilterOperator = typeof InstanceIdFilterOperator.Type;
+export type InstanceIdFilterOperator = typeof Schema_String.Type;
 
 export const ObjectTypeNamesMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(255)),
+    Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
   ).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "ObjectTypeNamesMap",
       expected: "an object with property names matching the schema",
     }),
   ),
 );
 
-export type ObjectTypeNamesMap = typeof ObjectTypeNamesMap.Type;
+export type ObjectTypeNamesMap = Readonly<
+  Record<typeof Schema_String.Type, typeof Schema_String.Type>
+>;
 
 export const ProgressiveConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bandwidthAllocation: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(2).annotate({
+      isLessThanOrEqualTo(2).annotate({
         expected: "a value less than or equal to 2",
       }),
     ),
   }).annotate({ identifier: "ProgressiveConfig" }),
 );
 
-export type ProgressiveConfig = typeof ProgressiveConfig.Type;
+export type ProgressiveConfig = {
+  readonly bandwidthAllocation: typeof Schema_Number.Type;
+};
 
 export const AgentlessConfig = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "AgentlessConfig" }),
 );
 
-export type AgentlessConfig = typeof AgentlessConfig.Type;
+export type AgentlessConfig = Readonly<
+  Record<typeof Schema_String.Type, typeof Json.Type>
+>;
 
 export const AnswerMachineDetectionConfig = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       enableAnswerMachineDetection: Schema_Boolean,
-      awaitAnswerMachinePrompt: Schema_optionalKey(
+      awaitAnswerMachinePrompt: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
     }).annotate({ identifier: "AnswerMachineDetectionConfig" }),
 );
 
-export type AnswerMachineDetectionConfig =
-  typeof AnswerMachineDetectionConfig.Type;
+export type AnswerMachineDetectionConfig = {
+  readonly enableAnswerMachineDetection: typeof Schema_Boolean.Type;
+  readonly awaitAnswerMachinePrompt?: typeof Schema_Boolean.Type;
+};
 
 export const RestrictedPeriod = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(
+  Struct({
+    name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(127)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(127)),
       ),
     ),
     startDate: Schema_String.check(schemaPattern_12),
@@ -777,29 +884,33 @@ export const RestrictedPeriod = /* @__PURE__ */ initializeSchema(() =>
   }).annotate({ identifier: "RestrictedPeriod" }),
 );
 
-export type RestrictedPeriod = typeof RestrictedPeriod.Type;
+export type RestrictedPeriod = {
+  readonly name?: typeof Schema_String.Type;
+  readonly startDate: typeof Schema_String.Type;
+  readonly endDate: typeof Schema_String.Type;
+};
 
 export const CommunicationLimitTimeUnit = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "CommunicationLimitTimeUnit" }),
 );
 
-export type CommunicationLimitTimeUnit = typeof CommunicationLimitTimeUnit.Type;
+export type CommunicationLimitTimeUnit = typeof Schema_String.Type;
 
 export const Attributes = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
     Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(32767),
+      isMinCodePoints(0),
+      isMaxCodePoints(32767),
       schemaPattern_13,
     ),
   )
     .annotate({ format: "password" })
     .check(
-      Schema_isPropertyNames(
+      isPropertyNames(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(32767),
+          isMinCodePoints(0),
+          isMaxCodePoints(32767),
           schemaPattern_14,
         ),
       ).annotate({
@@ -809,298 +920,364 @@ export const Attributes = /* @__PURE__ */ initializeSchema(() =>
     ),
 );
 
-export type Attributes = typeof Attributes.Type;
+export type Attributes = Readonly<
+  Record<typeof Schema_String.Type, typeof Schema_String.Type>
+>;
 
 export const WebNotificationContext = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sessionId: Schema_optionalKey(
+  Struct({
+    sessionId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(36)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(36)),
       ),
     ),
-    browserId: Schema_optionalKey(
+    browserId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(36)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(36)),
       ),
     ),
   }).annotate({ identifier: "WebNotificationContext" }),
 );
 
-export type WebNotificationContext = typeof WebNotificationContext.Type;
+export type WebNotificationContext = {
+  readonly sessionId?: typeof Schema_String.Type;
+  readonly browserId?: typeof Schema_String.Type;
+};
 
 export const TimeoutConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     durationInSeconds: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(300).annotate({
+      isLessThanOrEqualTo(300).annotate({
         expected: "a value less than or equal to 300",
       }),
     ),
   }).annotate({ identifier: "TimeoutConfig" }),
 );
 
-export type TimeoutConfig = typeof TimeoutConfig.Type;
+export type TimeoutConfig = {
+  readonly durationInSeconds: typeof Schema_Number.Type;
+};
 
 export const AgentAction = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "AgentAction" }),
 );
 
-export type AgentAction = typeof AgentAction.Type;
+export type AgentAction = typeof Schema_String.Type;
 
 export const TimeRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     startTime: Schema_String.check(schemaPattern_15),
     endTime: Schema_String.check(schemaPattern_15),
   }).annotate({ identifier: "TimeRange" }),
 );
 
-export type TimeRange = typeof TimeRange.Type;
+export type TimeRange = {
+  readonly startTime: typeof Schema_String.Type;
+  readonly endTime: typeof Schema_String.Type;
+};
+
+export const SegmentAttributeValue = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    valueString: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(4096))),
+    ),
+    valueInteger: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    valueMap: optionalKey(
+      optionalRestJsonMember(
+        suspend((): Codec<SegmentAttributes> => SegmentAttributes),
+      ),
+    ),
+  }).annotate({ identifier: "SegmentAttributeValue" }),
+);
+
+export type SegmentAttributeValue = {
+  readonly valueString?: typeof Schema_String.Type;
+  readonly valueInteger?: typeof Schema_Number.Type;
+  readonly valueMap?: SegmentAttributes;
+};
+
+export const ReferenceType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ReferenceType" }),
+);
+
+export type ReferenceType = typeof Schema_String.Type;
 
 export const ConnectionStartPoint = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "ConnectionStartPoint" }),
 );
 
-export type ConnectionStartPoint = typeof ConnectionStartPoint.Type;
+export type ConnectionStartPoint = typeof Schema_String.Type;
 
 export const UpdateCampaignScheduleRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
       schedule: Schedule,
     }),
 );
 
-export type UpdateCampaignScheduleRequest =
-  typeof UpdateCampaignScheduleRequest.Type;
+export type UpdateCampaignScheduleRequest = {
+  readonly id: typeof Schema_String.Type;
+  readonly schedule: Schedule;
+};
 
 export const UpdateCampaignEntryLimitsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
       entryLimitsConfig: EntryLimitsConfig,
     }),
   );
 
-export type UpdateCampaignEntryLimitsRequest =
-  typeof UpdateCampaignEntryLimitsRequest.Type;
+export type UpdateCampaignEntryLimitsRequest = {
+  readonly id: typeof Schema_String.Type;
+  readonly entryLimitsConfig: EntryLimitsConfig;
+};
 
 export const CreateCampaignResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      id: Schema_optionalKey(
+    Struct({
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_3,
           ),
         ),
       ),
-      arn: Schema_optionalKey(
+      arn: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(500),
-          ),
+          Schema_String.check(isMinCodePoints(20), isMaxCodePoints(500)),
         ),
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
     }),
 );
 
-export type CreateCampaignResponseContent =
-  typeof CreateCampaignResponseContent.Type;
+export type CreateCampaignResponseContent = {
+  readonly id?: typeof Schema_String.Type;
+  readonly arn?: typeof Schema_String.Type;
+  readonly tags?: TagMap;
+};
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    Struct({
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
     }),
   );
 
-export type ListTagsForResourceResponseContent =
-  typeof ListTagsForResourceResponseContent.Type;
+export type ListTagsForResourceResponseContent = {
+  readonly tags?: TagMap;
+};
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(500),
+      isMinCodePoints(20),
+      isMaxCodePoints(500),
       schemaPattern_2,
     ),
     tags: TagMap,
   }),
 );
 
-export type TagResourceRequest = typeof TagResourceRequest.Type;
+export type TagResourceRequest = {
+  readonly arn: typeof Schema_String.Type;
+  readonly tags: TagMap;
+};
 
 export const DeleteCampaignChannelSubtypeConfigRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
       channelSubtype: ChannelSubtype,
     }),
   );
 
-export type DeleteCampaignChannelSubtypeConfigRequest =
-  typeof DeleteCampaignChannelSubtypeConfigRequest.Type;
+export type DeleteCampaignChannelSubtypeConfigRequest = {
+  readonly id: typeof Schema_String.Type;
+  readonly channelSubtype: ChannelSubtype;
+};
 
 export const CampaignSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_3,
     ),
-    arn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(500),
-    ),
-    name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(127),
-    ),
+    arn: Schema_String.check(isMinCodePoints(20), isMaxCodePoints(500)),
+    name: Schema_String.check(isMinLength(1), isMaxCodePoints(127)),
     connectInstanceId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern,
     ),
     channelSubtypes: Schema_Array(ChannelSubtype).check(
-      Schema_isUnique().annotate({ expected: "an array with unique items" }),
+      isUnique().annotate({ expected: "an array with unique items" }),
     ),
-    type: Schema_optionalKey(optionalRestJsonMember(ExternalCampaignType)),
-    schedule: Schema_optionalKey(optionalRestJsonMember(Schedule)),
-    entryLimitsConfig: Schema_optionalKey(
-      optionalRestJsonMember(EntryLimitsConfig),
-    ),
-    connectCampaignFlowArn: Schema_optionalKey(
+    type: optionalKey(optionalRestJsonMember(ExternalCampaignType)),
+    schedule: optionalKey(optionalRestJsonMember(Schedule)),
+    entryLimitsConfig: optionalKey(optionalRestJsonMember(EntryLimitsConfig)),
+    connectCampaignFlowArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(500),
+          isMinCodePoints(20),
+          isMaxCodePoints(500),
           schemaPattern_2,
         ),
       ),
     ),
+    lastModifiedTime: optionalKey(
+      optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+    ),
   }).annotate({ identifier: "CampaignSummary" }),
 );
 
-export type CampaignSummary = typeof CampaignSummary.Type;
+export type CampaignSummary = {
+  readonly id: typeof Schema_String.Type;
+  readonly arn: typeof Schema_String.Type;
+  readonly name: typeof Schema_String.Type;
+  readonly connectInstanceId: typeof Schema_String.Type;
+  readonly channelSubtypes: ReadonlyArray<ChannelSubtype>;
+  readonly type?: ExternalCampaignType;
+  readonly schedule?: Schedule;
+  readonly entryLimitsConfig?: EntryLimitsConfig;
+  readonly connectCampaignFlowArn?: typeof Schema_String.Type;
+  readonly lastModifiedTime?: typeof Schema_String.Type;
+};
 
 export const DeleteCampaignCommunicationLimitsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
       config: CommunicationLimitsConfigType,
     }),
   );
 
-export type DeleteCampaignCommunicationLimitsRequest =
-  typeof DeleteCampaignCommunicationLimitsRequest.Type;
+export type DeleteCampaignCommunicationLimitsRequest = {
+  readonly id: typeof Schema_String.Type;
+  readonly config: CommunicationLimitsConfigType;
+};
 
 export const InvalidCampaignStateException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       state: CampaignState,
       message: Schema_String,
-      xAmzErrorType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      xAmzErrorType: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
-export type InvalidCampaignStateException =
-  typeof InvalidCampaignStateException.Type;
+export type InvalidCampaignStateException = {
+  readonly state: CampaignState;
+  readonly message: typeof Schema_String.Type;
+  readonly xAmzErrorType?: typeof Schema_String.Type;
+};
 
 export const GetCampaignStateResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      state: Schema_optionalKey(optionalRestJsonMember(CampaignState)),
+    Struct({
+      state: optionalKey(optionalRestJsonMember(CampaignState)),
     }),
 );
 
-export type GetCampaignStateResponseContent =
-  typeof GetCampaignStateResponseContent.Type;
+export type GetCampaignStateResponseContent = {
+  readonly state?: CampaignState;
+};
 
 export const SuccessfulCampaignStateResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      campaignId: Schema_optionalKey(
+    Struct({
+      campaignId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_3,
           ),
         ),
       ),
-      state: Schema_optionalKey(optionalRestJsonMember(CampaignState)),
+      state: optionalKey(optionalRestJsonMember(CampaignState)),
     }).annotate({ identifier: "SuccessfulCampaignStateResponse" }),
 );
 
-export type SuccessfulCampaignStateResponse =
-  typeof SuccessfulCampaignStateResponse.Type;
+export type SuccessfulCampaignStateResponse = {
+  readonly campaignId?: typeof Schema_String.Type;
+  readonly state?: CampaignState;
+};
 
 export const DeleteCampaignCommunicationTimeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
       config: CommunicationTimeConfigType,
     }),
   );
 
-export type DeleteCampaignCommunicationTimeRequest =
-  typeof DeleteCampaignCommunicationTimeRequest.Type;
+export type DeleteCampaignCommunicationTimeRequest = {
+  readonly id: typeof Schema_String.Type;
+  readonly config: CommunicationTimeConfigType;
+};
 
 export const DeleteConnectInstanceConfigRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       connectInstanceId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern,
       ),
-      campaignDeletionPolicy: Schema_optionalKey(
+      campaignDeletionPolicy: optionalKey(
         optionalRestJsonMember(CampaignDeletionPolicy),
       ),
     }),
   );
 
-export type DeleteConnectInstanceConfigRequest =
-  typeof DeleteConnectInstanceConfigRequest.Type;
+export type DeleteConnectInstanceConfigRequest = {
+  readonly connectInstanceId: typeof Schema_String.Type;
+  readonly campaignDeletionPolicy?: CampaignDeletionPolicy;
+};
 
 export const Source = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         customerProfilesSegmentArn: Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(500),
+          isMinCodePoints(20),
+          isMaxCodePoints(500),
           schemaPattern_2,
         ),
       }).annotate({ title: "customerProfilesSegmentArn" }),
-      Schema_Struct({
+      Struct({
         eventTrigger: EventTrigger,
       }).annotate({ title: "eventTrigger" }),
     ],
@@ -1110,18 +1287,24 @@ export const Source = /* @__PURE__ */ initializeSchema(() =>
   ).annotate({ identifier: "Source" }),
 );
 
-export type Source = typeof Source.Type;
+export type Source =
+  | {
+      readonly customerProfilesSegmentArn: typeof Schema_String.Type;
+    }
+  | {
+      readonly eventTrigger: EventTrigger;
+    };
 
 export const IntegrationIdentifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         customerProfiles: CustomerProfilesIntegrationIdentifier,
       }).annotate({ title: "customerProfiles" }),
-      Schema_Struct({
+      Struct({
         qConnect: QConnectIntegrationIdentifier,
       }).annotate({ title: "qConnect" }),
-      Schema_Struct({
+      Struct({
         lambda: LambdaIntegrationIdentifier,
       }).annotate({ title: "lambda" }),
     ],
@@ -1131,190 +1314,224 @@ export const IntegrationIdentifier = /* @__PURE__ */ initializeSchema(() =>
   ).annotate({ identifier: "IntegrationIdentifier" }),
 );
 
-export type IntegrationIdentifier = typeof IntegrationIdentifier.Type;
+export type IntegrationIdentifier =
+  | {
+      readonly customerProfiles: CustomerProfilesIntegrationIdentifier;
+    }
+  | {
+      readonly qConnect: QConnectIntegrationIdentifier;
+    }
+  | {
+      readonly lambda: LambdaIntegrationIdentifier;
+    };
 
 export const FailedCampaignStateResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      campaignId: Schema_optionalKey(
+    Struct({
+      campaignId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_3,
           ),
         ),
       ),
-      failureCode: Schema_optionalKey(
+      failureCode: optionalKey(
         optionalRestJsonMember(GetCampaignStateBatchFailureCode),
       ),
     }).annotate({ identifier: "FailedCampaignStateResponse" }),
 );
 
-export type FailedCampaignStateResponse =
-  typeof FailedCampaignStateResponse.Type;
+export type FailedCampaignStateResponse = {
+  readonly campaignId?: typeof Schema_String.Type;
+  readonly failureCode?: GetCampaignStateBatchFailureCode;
+};
 
 export const InstanceOnboardingJobStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       connectInstanceId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern,
       ),
       status: InstanceOnboardingJobStatusCode,
-      failureCode: Schema_optionalKey(
+      failureCode: optionalKey(
         optionalRestJsonMember(InstanceOnboardingJobFailureCode),
       ),
     }).annotate({ identifier: "InstanceOnboardingJobStatus" }),
 );
 
-export type InstanceOnboardingJobStatus =
-  typeof InstanceOnboardingJobStatus.Type;
+export type InstanceOnboardingJobStatus = {
+  readonly connectInstanceId: typeof Schema_String.Type;
+  readonly status: InstanceOnboardingJobStatusCode;
+  readonly failureCode?: InstanceOnboardingJobFailureCode;
+};
 
 export const FailedRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clientToken: Schema_optionalKey(
+  Struct({
+    clientToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(200),
+          isMinCodePoints(0),
+          isMaxCodePoints(200),
           schemaPattern_6,
         ),
       ),
     ),
-    id: Schema_optionalKey(
+    id: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern,
         ),
       ),
     ),
-    failureCode: Schema_optionalKey(optionalRestJsonMember(FailureCode)),
+    failureCode: optionalKey(optionalRestJsonMember(FailureCode)),
   }).annotate({ identifier: "FailedRequest" }),
 );
 
-export type FailedRequest = typeof FailedRequest.Type;
+export type FailedRequest = {
+  readonly clientToken?: typeof Schema_String.Type;
+  readonly id?: typeof Schema_String.Type;
+  readonly failureCode?: FailureCode;
+};
 
 export const FailedProfileOutboundRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      clientToken: Schema_optionalKey(
+    Struct({
+      clientToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(200),
+            isMinCodePoints(0),
+            isMaxCodePoints(200),
             schemaPattern_6,
           ),
         ),
       ),
-      id: Schema_optionalKey(
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
+            isMinCodePoints(0),
+            isMaxCodePoints(256),
             schemaPattern_6,
           ),
         ),
       ),
-      failureCode: Schema_optionalKey(
+      failureCode: optionalKey(
         optionalRestJsonMember(ProfileOutboundRequestFailureCode),
       ),
     }).annotate({ identifier: "FailedProfileOutboundRequest" }),
 );
 
-export type FailedProfileOutboundRequest =
-  typeof FailedProfileOutboundRequest.Type;
+export type FailedProfileOutboundRequest = {
+  readonly clientToken?: typeof Schema_String.Type;
+  readonly id?: typeof Schema_String.Type;
+  readonly failureCode?: ProfileOutboundRequestFailureCode;
+};
 
 export const EncryptionConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     enabled: Schema_Boolean.annotate({ default: false }),
-    encryptionType: Schema_optionalKey(optionalRestJsonMember(EncryptionType)),
-    keyArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(500))),
+    encryptionType: optionalKey(optionalRestJsonMember(EncryptionType)),
+    keyArn: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(500))),
     ),
   }).annotate({ identifier: "EncryptionConfig" }),
 );
 
-export type EncryptionConfig = typeof EncryptionConfig.Type;
+export type EncryptionConfig = {
+  readonly enabled: typeof Schema_Boolean.Type;
+  readonly encryptionType?: EncryptionType;
+  readonly keyArn?: typeof Schema_String.Type;
+};
 
 export const LocalTimeZoneConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    defaultTimeZone: Schema_optionalKey(
+  Struct({
+    defaultTimeZone: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(50),
+          isMinCodePoints(0),
+          isMaxCodePoints(50),
           schemaPattern_8,
         ),
       ),
     ),
-    localTimeZoneDetection: Schema_optionalKey(
+    localTimeZoneDetection: optionalKey(
       optionalRestJsonMember(
         Schema_Array(LocalTimeZoneDetectionType).check(
-          Schema_isUnique().annotate({
-            expected: "an array with unique items",
-          }),
+          isUnique().annotate({ expected: "an array with unique items" }),
         ),
       ),
     ),
-    localTimeZoneDetectionScope: Schema_optionalKey(
+    localTimeZoneDetectionScope: optionalKey(
       optionalRestJsonMember(LocalTimeZoneDetectionScope),
     ),
   }).annotate({ identifier: "LocalTimeZoneConfig" }),
 );
 
-export type LocalTimeZoneConfig = typeof LocalTimeZoneConfig.Type;
+export type LocalTimeZoneConfig = {
+  readonly defaultTimeZone?: typeof Schema_String.Type;
+  readonly localTimeZoneDetection?: ReadonlyArray<LocalTimeZoneDetectionType>;
+  readonly localTimeZoneDetectionScope?: LocalTimeZoneDetectionScope;
+};
 
 export const InstanceIdFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     value: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern,
     ),
     operator: InstanceIdFilterOperator,
   }).annotate({ identifier: "InstanceIdFilter" }),
 );
 
-export type InstanceIdFilter = typeof InstanceIdFilter.Type;
+export type InstanceIdFilter = {
+  readonly value: typeof Schema_String.Type;
+  readonly operator: InstanceIdFilterOperator;
+};
 
 export const CustomerProfilesIntegrationSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       domainArn: Schema_String.check(
-        Schema_isMinCodePoints(20),
-        Schema_isMaxCodePoints(500),
+        isMinCodePoints(20),
+        isMaxCodePoints(500),
         schemaPattern_2,
       ),
       objectTypeNames: ObjectTypeNamesMap,
     }).annotate({ identifier: "CustomerProfilesIntegrationSummary" }),
   );
 
-export type CustomerProfilesIntegrationSummary =
-  typeof CustomerProfilesIntegrationSummary.Type;
+export type CustomerProfilesIntegrationSummary = {
+  readonly domainArn: typeof Schema_String.Type;
+  readonly objectTypeNames: ObjectTypeNamesMap;
+};
 
 export const CustomerProfilesIntegrationConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       domainArn: Schema_String.check(
-        Schema_isMinCodePoints(20),
-        Schema_isMaxCodePoints(500),
+        isMinCodePoints(20),
+        isMaxCodePoints(500),
         schemaPattern_2,
       ),
       objectTypeNames: ObjectTypeNamesMap,
     }).annotate({ identifier: "CustomerProfilesIntegrationConfig" }),
   );
 
-export type CustomerProfilesIntegrationConfig =
-  typeof CustomerProfilesIntegrationConfig.Type;
+export type CustomerProfilesIntegrationConfig = {
+  readonly domainArn: typeof Schema_String.Type;
+  readonly objectTypeNames: ObjectTypeNamesMap;
+};
 
 export const SmsOutboundMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         agentless: AgentlessConfig,
       }).annotate({ title: "agentless" }),
     ],
@@ -1324,12 +1541,14 @@ export const SmsOutboundMode = /* @__PURE__ */ initializeSchema(() =>
   ).annotate({ identifier: "SmsOutboundMode" }),
 );
 
-export type SmsOutboundMode = typeof SmsOutboundMode.Type;
+export type SmsOutboundMode = {
+  readonly agentless: AgentlessConfig;
+};
 
 export const EmailOutboundMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         agentless: AgentlessConfig,
       }).annotate({ title: "agentless" }),
     ],
@@ -1339,12 +1558,14 @@ export const EmailOutboundMode = /* @__PURE__ */ initializeSchema(() =>
   ).annotate({ identifier: "EmailOutboundMode" }),
 );
 
-export type EmailOutboundMode = typeof EmailOutboundMode.Type;
+export type EmailOutboundMode = {
+  readonly agentless: AgentlessConfig;
+};
 
 export const WhatsAppOutboundMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         agentless: AgentlessConfig,
       }).annotate({ title: "agentless" }),
     ],
@@ -1354,25 +1575,44 @@ export const WhatsAppOutboundMode = /* @__PURE__ */ initializeSchema(() =>
   ).annotate({ identifier: "WhatsAppOutboundMode" }),
 );
 
-export type WhatsAppOutboundMode = typeof WhatsAppOutboundMode.Type;
+export type WhatsAppOutboundMode = {
+  readonly agentless: AgentlessConfig;
+};
+
+export const TaskOutboundMode = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        agentless: AgentlessConfig,
+      }).annotate({ title: "agentless" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "TaskOutboundMode" }),
+);
+
+export type TaskOutboundMode = {
+  readonly agentless: AgentlessConfig;
+};
 
 export const TelephonyOutboundConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    connectContactFlowId: Schema_String.check(Schema_isMaxCodePoints(500)),
-    connectSourcePhoneNumber: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(100))),
+  Struct({
+    connectContactFlowId: Schema_String.check(isMaxCodePoints(500)),
+    connectSourcePhoneNumber: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(100))),
     ),
-    answerMachineDetectionConfig: Schema_optionalKey(
+    answerMachineDetectionConfig: optionalKey(
       optionalRestJsonMember(AnswerMachineDetectionConfig),
     ),
-    ringTimeout: Schema_optionalKey(
+    ringTimeout: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(15).annotate({
+          isGreaterThanOrEqualTo(15).annotate({
             expected: "a value greater than or equal to 15",
           }),
-          Schema_isLessThanOrEqualTo(60).annotate({
+          isLessThanOrEqualTo(60).annotate({
             expected: "a value less than or equal to 60",
           }),
         ),
@@ -1381,12 +1621,17 @@ export const TelephonyOutboundConfig = /* @__PURE__ */ initializeSchema(() =>
   }).annotate({ identifier: "TelephonyOutboundConfig" }),
 );
 
-export type TelephonyOutboundConfig = typeof TelephonyOutboundConfig.Type;
+export type TelephonyOutboundConfig = {
+  readonly connectContactFlowId: typeof Schema_String.Type;
+  readonly connectSourcePhoneNumber?: typeof Schema_String.Type;
+  readonly answerMachineDetectionConfig?: AnswerMachineDetectionConfig;
+  readonly ringTimeout?: typeof Schema_Number.Type;
+};
 
 export const RestrictedPeriods = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         restrictedPeriodList: Schema_Array(RestrictedPeriod),
       }).annotate({ title: "restrictedPeriodList" }),
     ],
@@ -1396,22 +1641,24 @@ export const RestrictedPeriods = /* @__PURE__ */ initializeSchema(() =>
   ).annotate({ identifier: "RestrictedPeriods" }),
 );
 
-export type RestrictedPeriods = typeof RestrictedPeriods.Type;
+export type RestrictedPeriods = {
+  readonly restrictedPeriodList: ReadonlyArray<RestrictedPeriod>;
+};
 
 export const CommunicationLimit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     maxCountPerRecipient: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
     frequency: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(30).annotate({
+      isLessThanOrEqualTo(30).annotate({
         expected: "a value less than or equal to 30",
       }),
     ),
@@ -1419,35 +1666,33 @@ export const CommunicationLimit = /* @__PURE__ */ initializeSchema(() =>
   }).annotate({ identifier: "CommunicationLimit" }),
 );
 
-export type CommunicationLimit = typeof CommunicationLimit.Type;
+export type CommunicationLimit = {
+  readonly maxCountPerRecipient: typeof Schema_Number.Type;
+  readonly frequency: typeof Schema_Number.Type;
+  readonly unit: CommunicationLimitTimeUnit;
+};
 
 export const TelephonyChannelSubtypeParameters =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       destinationPhoneNumber: Schema_String.annotate({
         format: "password",
-      }).check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(20),
-        schemaPattern_11,
-      ),
+      }).check(isMinCodePoints(0), isMaxCodePoints(20), schemaPattern_11),
       attributes: Attributes,
-      connectSourcePhoneNumber: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(100)),
-        ),
+      connectSourcePhoneNumber: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(100))),
       ),
-      answerMachineDetectionConfig: Schema_optionalKey(
+      answerMachineDetectionConfig: optionalKey(
         optionalRestJsonMember(AnswerMachineDetectionConfig),
       ),
-      ringTimeout: Schema_optionalKey(
+      ringTimeout: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(15).annotate({
+            isGreaterThanOrEqualTo(15).annotate({
               expected: "a value greater than or equal to 15",
             }),
-            Schema_isLessThanOrEqualTo(60).annotate({
+            isLessThanOrEqualTo(60).annotate({
               expected: "a value less than or equal to 60",
             }),
           ),
@@ -1456,33 +1701,34 @@ export const TelephonyChannelSubtypeParameters =
     }).annotate({ identifier: "TelephonyChannelSubtypeParameters" }),
   );
 
-export type TelephonyChannelSubtypeParameters =
-  typeof TelephonyChannelSubtypeParameters.Type;
+export type TelephonyChannelSubtypeParameters = {
+  readonly destinationPhoneNumber: typeof Schema_String.Type;
+  readonly attributes: Attributes;
+  readonly connectSourcePhoneNumber?: typeof Schema_String.Type;
+  readonly answerMachineDetectionConfig?: AnswerMachineDetectionConfig;
+  readonly ringTimeout?: typeof Schema_Number.Type;
+};
 
 export const SmsChannelSubtypeParameters = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       destinationPhoneNumber: Schema_String.annotate({
         format: "password",
-      }).check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(20),
-        schemaPattern_11,
-      ),
-      connectSourcePhoneNumberArn: Schema_optionalKey(
+      }).check(isMinCodePoints(0), isMaxCodePoints(20), schemaPattern_11),
+      connectSourcePhoneNumberArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(500),
+            isMinCodePoints(20),
+            isMaxCodePoints(500),
             schemaPattern_2,
           ),
         ),
       ),
-      templateArn: Schema_optionalKey(
+      templateArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(500),
+            isMinCodePoints(20),
+            isMaxCodePoints(500),
             schemaPattern_2,
           ),
         ),
@@ -1491,33 +1737,33 @@ export const SmsChannelSubtypeParameters = /* @__PURE__ */ initializeSchema(
     }).annotate({ identifier: "SmsChannelSubtypeParameters" }),
 );
 
-export type SmsChannelSubtypeParameters =
-  typeof SmsChannelSubtypeParameters.Type;
+export type SmsChannelSubtypeParameters = {
+  readonly destinationPhoneNumber: typeof Schema_String.Type;
+  readonly connectSourcePhoneNumberArn?: typeof Schema_String.Type;
+  readonly templateArn?: typeof Schema_String.Type;
+  readonly templateParameters: Attributes;
+};
 
 export const EmailChannelSubtypeParameters = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       destinationEmailAddress: Schema_String.annotate({
         format: "password",
-      }).check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
-        schemaPattern_10,
-      ),
-      connectSourceEmailAddress: Schema_optionalKey(
+      }).check(isMinLength(1), isMaxCodePoints(255), schemaPattern_10),
+      connectSourceEmailAddress: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(255),
+            isMinLength(1),
+            isMaxCodePoints(255),
             schemaPattern_10,
           ),
         ),
       ),
-      templateArn: Schema_optionalKey(
+      templateArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(500),
+            isMinCodePoints(20),
+            isMaxCodePoints(500),
             schemaPattern_2,
           ),
         ),
@@ -1526,33 +1772,33 @@ export const EmailChannelSubtypeParameters = /* @__PURE__ */ initializeSchema(
     }).annotate({ identifier: "EmailChannelSubtypeParameters" }),
 );
 
-export type EmailChannelSubtypeParameters =
-  typeof EmailChannelSubtypeParameters.Type;
+export type EmailChannelSubtypeParameters = {
+  readonly destinationEmailAddress: typeof Schema_String.Type;
+  readonly connectSourceEmailAddress?: typeof Schema_String.Type;
+  readonly templateArn?: typeof Schema_String.Type;
+  readonly templateParameters: Attributes;
+};
 
 export const WhatsAppChannelSubtypeParameters =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       destinationPhoneNumber: Schema_String.annotate({
         format: "password",
-      }).check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(20),
-        schemaPattern_11,
-      ),
-      connectSourcePhoneNumberArn: Schema_optionalKey(
+      }).check(isMinCodePoints(0), isMaxCodePoints(20), schemaPattern_11),
+      connectSourcePhoneNumberArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(500),
+            isMinCodePoints(20),
+            isMaxCodePoints(500),
             schemaPattern_2,
           ),
         ),
       ),
-      templateArn: Schema_optionalKey(
+      templateArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(500),
+            isMinCodePoints(20),
+            isMaxCodePoints(500),
             schemaPattern_2,
           ),
         ),
@@ -1561,274 +1807,337 @@ export const WhatsAppChannelSubtypeParameters =
     }).annotate({ identifier: "WhatsAppChannelSubtypeParameters" }),
   );
 
-export type WhatsAppChannelSubtypeParameters =
-  typeof WhatsAppChannelSubtypeParameters.Type;
+export type WhatsAppChannelSubtypeParameters = {
+  readonly destinationPhoneNumber: typeof Schema_String.Type;
+  readonly connectSourcePhoneNumberArn?: typeof Schema_String.Type;
+  readonly templateArn?: typeof Schema_String.Type;
+  readonly templateParameters: Attributes;
+};
 
 export const ChannelContext = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    webNotificationContext: Schema_optionalKey(
+  Struct({
+    webNotificationContext: optionalKey(
       optionalRestJsonMember(WebNotificationContext),
     ),
   }).annotate({ identifier: "ChannelContext" }),
 );
 
-export type ChannelContext = typeof ChannelContext.Type;
+export type ChannelContext = {
+  readonly webNotificationContext?: WebNotificationContext;
+};
 
 export const PreviewConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bandwidthAllocation: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(2).annotate({
+      isLessThanOrEqualTo(2).annotate({
         expected: "a value less than or equal to 2",
       }),
     ),
     timeoutConfig: TimeoutConfig,
-    agentActions: Schema_optionalKey(
+    agentActions: optionalKey(
       optionalRestJsonMember(
         Schema_Array(AgentAction).check(
-          Schema_isUnique().annotate({
-            expected: "an array with unique items",
-          }),
+          isUnique().annotate({ expected: "an array with unique items" }),
         ),
       ),
     ),
   }).annotate({ identifier: "PreviewConfig" }),
 );
 
-export type PreviewConfig = typeof PreviewConfig.Type;
+export type PreviewConfig = {
+  readonly bandwidthAllocation: typeof Schema_Number.Type;
+  readonly timeoutConfig: TimeoutConfig;
+  readonly agentActions?: ReadonlyArray<AgentAction>;
+};
 
 export const DailyHours = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_Array(TimeRange)).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "DailyHours",
       expected: "an object with property names matching the schema",
     }),
   ),
 );
 
-export type DailyHours = typeof DailyHours.Type;
+export type DailyHours = Readonly<
+  Record<typeof Schema_String.Type, ReadonlyArray<TimeRange>>
+>;
+
+export const SegmentAttributes: Codec<SegmentAttributes> =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_Record(Schema_String, SegmentAttributeValue).check(
+      isMinProperties(0).annotate({
+        expected: "a value with at least 0 entries",
+      }),
+      isMaxProperties(50).annotate({
+        expected: "a value with at most 50 entries",
+      }),
+      isPropertyNames(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ).annotate({
+        identifier: "SegmentAttributes",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+  );
+
+export type SegmentAttributes = Readonly<
+  Record<typeof Schema_String.Type, SegmentAttributeValue>
+>;
+
+export const TaskReference = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    value: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
+    type: ReferenceType,
+  }).annotate({ identifier: "TaskReference" }),
+);
+
+export type TaskReference = {
+  readonly value: typeof Schema_String.Type;
+  readonly type: ReferenceType;
+};
 
 export const AbandonmentRatePacingConfig = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       targetRate: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(1).annotate({
+        isLessThanOrEqualTo(1).annotate({
           expected: "a value less than or equal to 1",
         }),
       ),
       connectionStartPoint: ConnectionStartPoint,
       connectionThresholdSeconds: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
       evaluationWindow: Schema_String.check(
-        Schema_isMaxCodePoints(5),
+        isMaxCodePoints(5),
         schemaPattern_16,
       ),
     }).annotate({ identifier: "AbandonmentRatePacingConfig" }),
 );
 
-export type AbandonmentRatePacingConfig =
-  typeof AbandonmentRatePacingConfig.Type;
+export type AbandonmentRatePacingConfig = {
+  readonly targetRate: typeof Schema_Number.Type;
+  readonly connectionStartPoint: ConnectionStartPoint;
+  readonly connectionThresholdSeconds: typeof Schema_Number.Type;
+  readonly evaluationWindow: typeof Schema_String.Type;
+};
 
 export const ListCampaignsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(1000)),
-        ),
+    Struct({
+      nextToken: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(1000))),
       ),
-      campaignSummaryList: Schema_optionalKey(
+      campaignSummaryList: optionalKey(
         optionalRestJsonMember(Schema_Array(CampaignSummary)),
       ),
     }),
 );
 
-export type ListCampaignsResponseContent =
-  typeof ListCampaignsResponseContent.Type;
+export type ListCampaignsResponseContent = {
+  readonly nextToken?: typeof Schema_String.Type;
+  readonly campaignSummaryList?: ReadonlyArray<CampaignSummary>;
+};
 
 export const UpdateCampaignSourceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
       source: Source,
     }),
 );
 
-export type UpdateCampaignSourceRequest =
-  typeof UpdateCampaignSourceRequest.Type;
+export type UpdateCampaignSourceRequest = {
+  readonly id: typeof Schema_String.Type;
+  readonly source: Source;
+};
 
 export const DeleteConnectInstanceIntegrationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       connectInstanceId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern,
       ),
       integrationIdentifier: IntegrationIdentifier,
     }),
   );
 
-export type DeleteConnectInstanceIntegrationRequest =
-  typeof DeleteConnectInstanceIntegrationRequest.Type;
+export type DeleteConnectInstanceIntegrationRequest = {
+  readonly connectInstanceId: typeof Schema_String.Type;
+  readonly integrationIdentifier: IntegrationIdentifier;
+};
 
 export const GetCampaignStateBatchResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      successfulRequests: Schema_optionalKey(
+    Struct({
+      successfulRequests: optionalKey(
         optionalRestJsonMember(
           Schema_Array(SuccessfulCampaignStateResponse).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(25),
+            isMinLength(0),
+            isMaxLength(25),
           ),
         ),
       ),
-      failedRequests: Schema_optionalKey(
+      failedRequests: optionalKey(
         optionalRestJsonMember(
           Schema_Array(FailedCampaignStateResponse).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(25),
+            isMinLength(0),
+            isMaxLength(25),
           ),
         ),
       ),
     }),
   );
 
-export type GetCampaignStateBatchResponseContent =
-  typeof GetCampaignStateBatchResponseContent.Type;
+export type GetCampaignStateBatchResponseContent = {
+  readonly successfulRequests?: ReadonlyArray<SuccessfulCampaignStateResponse>;
+  readonly failedRequests?: ReadonlyArray<FailedCampaignStateResponse>;
+};
 
 export const GetInstanceOnboardingJobStatusResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      connectInstanceOnboardingJobStatus: Schema_optionalKey(
+    Struct({
+      connectInstanceOnboardingJobStatus: optionalKey(
         optionalRestJsonMember(InstanceOnboardingJobStatus),
       ),
     }),
   );
 
-export type GetInstanceOnboardingJobStatusResponseContent =
-  typeof GetInstanceOnboardingJobStatusResponseContent.Type;
+export type GetInstanceOnboardingJobStatusResponseContent = {
+  readonly connectInstanceOnboardingJobStatus?: InstanceOnboardingJobStatus;
+};
 
 export const StartInstanceOnboardingJobResponseContent =
   GetInstanceOnboardingJobStatusResponseContent;
 
-export type StartInstanceOnboardingJobResponseContent =
-  typeof StartInstanceOnboardingJobResponseContent.Type;
+export type StartInstanceOnboardingJobResponseContent = {
+  readonly connectInstanceOnboardingJobStatus?: InstanceOnboardingJobStatus;
+};
 
 export const PutOutboundRequestBatchResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      successfulRequests: Schema_optionalKey(
+    Struct({
+      successfulRequests: optionalKey(
         optionalRestJsonMember(
           Schema_Array(SuccessfulRequest).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(25),
+            isMinLength(0),
+            isMaxLength(25),
           ),
         ),
       ),
-      failedRequests: Schema_optionalKey(
+      failedRequests: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(FailedRequest).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(25),
-          ),
+          Schema_Array(FailedRequest).check(isMinLength(0), isMaxLength(25)),
         ),
       ),
     }),
   );
 
-export type PutOutboundRequestBatchResponseContent =
-  typeof PutOutboundRequestBatchResponseContent.Type;
+export type PutOutboundRequestBatchResponseContent = {
+  readonly successfulRequests?: ReadonlyArray<SuccessfulRequest>;
+  readonly failedRequests?: ReadonlyArray<FailedRequest>;
+};
 
 export const PutProfileOutboundRequestBatchResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      successfulRequests: Schema_optionalKey(
+    Struct({
+      successfulRequests: optionalKey(
         optionalRestJsonMember(
           Schema_Array(SuccessfulProfileOutboundRequest).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(20),
+            isMinLength(0),
+            isMaxLength(20),
           ),
         ),
       ),
-      failedRequests: Schema_optionalKey(
+      failedRequests: optionalKey(
         optionalRestJsonMember(
           Schema_Array(FailedProfileOutboundRequest).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(20),
+            isMinLength(0),
+            isMaxLength(20),
           ),
         ),
       ),
     }),
   );
 
-export type PutProfileOutboundRequestBatchResponseContent =
-  typeof PutProfileOutboundRequestBatchResponseContent.Type;
+export type PutProfileOutboundRequestBatchResponseContent = {
+  readonly successfulRequests?: ReadonlyArray<SuccessfulProfileOutboundRequest>;
+  readonly failedRequests?: ReadonlyArray<FailedProfileOutboundRequest>;
+};
 
 export const StartInstanceOnboardingJobRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       connectInstanceId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern,
       ),
       encryptionConfig: EncryptionConfig,
     }),
   );
 
-export type StartInstanceOnboardingJobRequest =
-  typeof StartInstanceOnboardingJobRequest.Type;
+export type StartInstanceOnboardingJobRequest = {
+  readonly connectInstanceId: typeof Schema_String.Type;
+  readonly encryptionConfig: EncryptionConfig;
+};
 
 export const InstanceConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     connectInstanceId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern,
     ),
-    serviceLinkedRoleArn: Schema_String.check(Schema_isMaxCodePoints(256)),
+    serviceLinkedRoleArn: Schema_String.check(isMaxCodePoints(256)),
     encryptionConfig: EncryptionConfig,
   }).annotate({ identifier: "InstanceConfig" }),
 );
 
-export type InstanceConfig = typeof InstanceConfig.Type;
+export type InstanceConfig = {
+  readonly connectInstanceId: typeof Schema_String.Type;
+  readonly serviceLinkedRoleArn: typeof Schema_String.Type;
+  readonly encryptionConfig: EncryptionConfig;
+};
 
 export const CampaignFilters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    instanceIdFilter: Schema_optionalKey(
-      optionalRestJsonMember(InstanceIdFilter),
-    ),
+  Struct({
+    instanceIdFilter: optionalKey(optionalRestJsonMember(InstanceIdFilter)),
   }).annotate({ identifier: "CampaignFilters" }),
 );
 
-export type CampaignFilters = typeof CampaignFilters.Type;
+export type CampaignFilters = {
+  readonly instanceIdFilter?: InstanceIdFilter;
+};
 
 export const IntegrationSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         customerProfiles: CustomerProfilesIntegrationSummary,
       }).annotate({ title: "customerProfiles" }),
-      Schema_Struct({
+      Struct({
         qConnect: QConnectIntegrationSummary,
       }).annotate({ title: "qConnect" }),
-      Schema_Struct({
+      Struct({
         lambda: LambdaIntegrationSummary,
       }).annotate({ title: "lambda" }),
     ],
@@ -1838,18 +2147,27 @@ export const IntegrationSummary = /* @__PURE__ */ initializeSchema(() =>
   ).annotate({ identifier: "IntegrationSummary" }),
 );
 
-export type IntegrationSummary = typeof IntegrationSummary.Type;
+export type IntegrationSummary =
+  | {
+      readonly customerProfiles: CustomerProfilesIntegrationSummary;
+    }
+  | {
+      readonly qConnect: QConnectIntegrationSummary;
+    }
+  | {
+      readonly lambda: LambdaIntegrationSummary;
+    };
 
 export const IntegrationConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         customerProfiles: CustomerProfilesIntegrationConfig,
       }).annotate({ title: "customerProfiles" }),
-      Schema_Struct({
+      Struct({
         qConnect: QConnectIntegrationConfig,
       }).annotate({ title: "qConnect" }),
-      Schema_Struct({
+      Struct({
         lambda: LambdaIntegrationConfig,
       }).annotate({ title: "lambda" }),
     ],
@@ -1859,18 +2177,27 @@ export const IntegrationConfig = /* @__PURE__ */ initializeSchema(() =>
   ).annotate({ identifier: "IntegrationConfig" }),
 );
 
-export type IntegrationConfig = typeof IntegrationConfig.Type;
+export type IntegrationConfig =
+  | {
+      readonly customerProfiles: CustomerProfilesIntegrationConfig;
+    }
+  | {
+      readonly qConnect: QConnectIntegrationConfig;
+    }
+  | {
+      readonly lambda: LambdaIntegrationConfig;
+    };
 
 export const SmsChannelSubtypeConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    capacity: Schema_optionalKey(
+  Struct({
+    capacity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0.01).annotate({
+          isGreaterThanOrEqualTo(0.01).annotate({
             expected: "a value greater than or equal to 0.01",
           }),
-          Schema_isLessThanOrEqualTo(1).annotate({
+          isLessThanOrEqualTo(1).annotate({
             expected: "a value less than or equal to 1",
           }),
         ),
@@ -1881,18 +2208,22 @@ export const SmsChannelSubtypeConfig = /* @__PURE__ */ initializeSchema(() =>
   }).annotate({ identifier: "SmsChannelSubtypeConfig" }),
 );
 
-export type SmsChannelSubtypeConfig = typeof SmsChannelSubtypeConfig.Type;
+export type SmsChannelSubtypeConfig = {
+  readonly capacity?: typeof Schema_Number.Type;
+  readonly outboundMode: SmsOutboundMode;
+  readonly defaultOutboundConfig: SmsOutboundConfig;
+};
 
 export const EmailChannelSubtypeConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    capacity: Schema_optionalKey(
+  Struct({
+    capacity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0.01).annotate({
+          isGreaterThanOrEqualTo(0.01).annotate({
             expected: "a value greater than or equal to 0.01",
           }),
-          Schema_isLessThanOrEqualTo(1).annotate({
+          isLessThanOrEqualTo(1).annotate({
             expected: "a value less than or equal to 1",
           }),
         ),
@@ -1903,19 +2234,23 @@ export const EmailChannelSubtypeConfig = /* @__PURE__ */ initializeSchema(() =>
   }).annotate({ identifier: "EmailChannelSubtypeConfig" }),
 );
 
-export type EmailChannelSubtypeConfig = typeof EmailChannelSubtypeConfig.Type;
+export type EmailChannelSubtypeConfig = {
+  readonly capacity?: typeof Schema_Number.Type;
+  readonly outboundMode: EmailOutboundMode;
+  readonly defaultOutboundConfig: EmailOutboundConfig;
+};
 
 export const WhatsAppChannelSubtypeConfig = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      capacity: Schema_optionalKey(
+    Struct({
+      capacity: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0.01).annotate({
+            isGreaterThanOrEqualTo(0.01).annotate({
               expected: "a value greater than or equal to 0.01",
             }),
-            Schema_isLessThanOrEqualTo(1).annotate({
+            isLessThanOrEqualTo(1).annotate({
               expected: "a value less than or equal to 1",
             }),
           ),
@@ -1926,15 +2261,48 @@ export const WhatsAppChannelSubtypeConfig = /* @__PURE__ */ initializeSchema(
     }).annotate({ identifier: "WhatsAppChannelSubtypeConfig" }),
 );
 
-export type WhatsAppChannelSubtypeConfig =
-  typeof WhatsAppChannelSubtypeConfig.Type;
+export type WhatsAppChannelSubtypeConfig = {
+  readonly capacity?: typeof Schema_Number.Type;
+  readonly outboundMode: WhatsAppOutboundMode;
+  readonly defaultOutboundConfig: WhatsAppOutboundConfig;
+};
+
+export const TaskChannelSubtypeConfig = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    capacity: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0.01).annotate({
+            expected: "a value greater than or equal to 0.01",
+          }),
+          isLessThanOrEqualTo(1).annotate({
+            expected: "a value less than or equal to 1",
+          }),
+        ),
+      ),
+    ),
+    connectQueueId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(500))),
+    ),
+    outboundMode: TaskOutboundMode,
+    defaultOutboundConfig: TaskOutboundConfig,
+  }).annotate({ identifier: "TaskChannelSubtypeConfig" }),
+);
+
+export type TaskChannelSubtypeConfig = {
+  readonly capacity?: typeof Schema_Number.Type;
+  readonly connectQueueId?: typeof Schema_String.Type;
+  readonly outboundMode: TaskOutboundMode;
+  readonly defaultOutboundConfig: TaskOutboundConfig;
+};
 
 export const CommunicationLimits = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         communicationLimitsList: Schema_Array(CommunicationLimit).check(
-          Schema_isMaxLength(2),
+          isMaxLength(2),
         ),
       }).annotate({ title: "communicationLimitsList" }),
     ],
@@ -1944,47 +2312,28 @@ export const CommunicationLimits = /* @__PURE__ */ initializeSchema(() =>
   ).annotate({ identifier: "CommunicationLimits" }),
 );
 
-export type CommunicationLimits = typeof CommunicationLimits.Type;
-
-export const ChannelSubtypeParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
-    [
-      Schema_Struct({
-        telephony: TelephonyChannelSubtypeParameters,
-      }).annotate({ title: "telephony" }),
-      Schema_Struct({
-        sms: SmsChannelSubtypeParameters,
-      }).annotate({ title: "sms" }),
-      Schema_Struct({
-        email: EmailChannelSubtypeParameters,
-      }).annotate({ title: "email" }),
-      Schema_Struct({
-        whatsApp: WhatsAppChannelSubtypeParameters,
-      }).annotate({ title: "whatsApp" }),
-    ],
-    {
-      mode: "oneOf",
-    },
-  ).annotate({ identifier: "ChannelSubtypeParameters" }),
-);
-
-export type ChannelSubtypeParameters = typeof ChannelSubtypeParameters.Type;
+export type CommunicationLimits = {
+  readonly communicationLimitsList: ReadonlyArray<CommunicationLimit>;
+};
 
 export const EventTriggerContext = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sourceEvent: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMinLength(1))),
+  Struct({
+    sourceEvent: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMinLength(1))),
     ),
-    channelContext: Schema_optionalKey(optionalRestJsonMember(ChannelContext)),
+    channelContext: optionalKey(optionalRestJsonMember(ChannelContext)),
   }).annotate({ identifier: "EventTriggerContext" }),
 );
 
-export type EventTriggerContext = typeof EventTriggerContext.Type;
+export type EventTriggerContext = {
+  readonly sourceEvent?: typeof Schema_String.Type;
+  readonly channelContext?: ChannelContext;
+};
 
 export const OpenHours = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         dailyHours: DailyHours,
       }).annotate({ title: "dailyHours" }),
     ],
@@ -1994,12 +2343,35 @@ export const OpenHours = /* @__PURE__ */ initializeSchema(() =>
   ).annotate({ identifier: "OpenHours" }),
 );
 
-export type OpenHours = typeof OpenHours.Type;
+export type OpenHours = {
+  readonly dailyHours: DailyHours;
+};
+
+export const TaskReferences = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(Schema_String, TaskReference).check(
+    isMinProperties(0).annotate({
+      expected: "a value with at least 0 entries",
+    }),
+    isMaxProperties(100).annotate({
+      expected: "a value with at most 100 entries",
+    }),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
+    ).annotate({
+      identifier: "TaskReferences",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type TaskReferences = Readonly<
+  Record<typeof Schema_String.Type, TaskReference>
+>;
 
 export const PacingStrategy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         abandonmentRate: AbandonmentRatePacingConfig,
       }).annotate({ title: "abandonmentRate" }),
     ],
@@ -2009,272 +2381,369 @@ export const PacingStrategy = /* @__PURE__ */ initializeSchema(() =>
   ).annotate({ identifier: "PacingStrategy" }),
 );
 
-export type PacingStrategy = typeof PacingStrategy.Type;
+export type PacingStrategy = {
+  readonly abandonmentRate: AbandonmentRatePacingConfig;
+};
 
 export const GetConnectInstanceConfigResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      connectInstanceConfig: Schema_optionalKey(
+    Struct({
+      connectInstanceConfig: optionalKey(
         optionalRestJsonMember(InstanceConfig),
       ),
     }),
   );
 
-export type GetConnectInstanceConfigResponseContent =
-  typeof GetConnectInstanceConfigResponseContent.Type;
+export type GetConnectInstanceConfigResponseContent = {
+  readonly connectInstanceConfig?: InstanceConfig;
+};
 
 export const ListCampaignsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxResults: Schema_optionalKey(
+  Struct({
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(1000))),
+    nextToken: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(1000))),
     ),
-    filters: Schema_optionalKey(optionalRestJsonMember(CampaignFilters)),
+    filters: optionalKey(optionalRestJsonMember(CampaignFilters)),
   }),
 );
 
-export type ListCampaignsRequest = typeof ListCampaignsRequest.Type;
+export type ListCampaignsRequest = {
+  readonly maxResults?: typeof Schema_Number.Type;
+  readonly nextToken?: typeof Schema_String.Type;
+  readonly filters?: CampaignFilters;
+};
 
 export const ListConnectInstanceIntegrationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(1000)),
-        ),
+    Struct({
+      nextToken: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(1000))),
       ),
-      integrationSummaryList: Schema_optionalKey(
+      integrationSummaryList: optionalKey(
         optionalRestJsonMember(Schema_Array(IntegrationSummary)),
       ),
     }),
   );
 
-export type ListConnectInstanceIntegrationsResponseContent =
-  typeof ListConnectInstanceIntegrationsResponseContent.Type;
+export type ListConnectInstanceIntegrationsResponseContent = {
+  readonly nextToken?: typeof Schema_String.Type;
+  readonly integrationSummaryList?: ReadonlyArray<IntegrationSummary>;
+};
 
 export const PutConnectInstanceIntegrationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       connectInstanceId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern,
       ),
       integrationConfig: IntegrationConfig,
     }),
   );
 
-export type PutConnectInstanceIntegrationRequest =
-  typeof PutConnectInstanceIntegrationRequest.Type;
+export type PutConnectInstanceIntegrationRequest = {
+  readonly connectInstanceId: typeof Schema_String.Type;
+  readonly integrationConfig: IntegrationConfig;
+};
 
 export const CommunicationLimitsConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    allChannelSubtypes: Schema_optionalKey(
+  Struct({
+    allChannelSubtypes: optionalKey(
       optionalRestJsonMember(CommunicationLimits),
     ),
-    instanceLimitsHandling: Schema_optionalKey(
+    instanceLimitsHandling: optionalKey(
       optionalRestJsonMember(InstanceLimitsHandling),
     ),
   }).annotate({ identifier: "CommunicationLimitsConfig" }),
 );
 
-export type CommunicationLimitsConfig = typeof CommunicationLimitsConfig.Type;
+export type CommunicationLimitsConfig = {
+  readonly allChannelSubtypes?: CommunicationLimits;
+  readonly instanceLimitsHandling?: InstanceLimitsHandling;
+};
 
 export const InstanceCommunicationLimitsConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      allChannelSubtypes: Schema_optionalKey(
+    Struct({
+      allChannelSubtypes: optionalKey(
         optionalRestJsonMember(CommunicationLimits),
       ),
     }).annotate({ identifier: "InstanceCommunicationLimitsConfig" }),
   );
 
-export type InstanceCommunicationLimitsConfig =
-  typeof InstanceCommunicationLimitsConfig.Type;
-
-export const OutboundRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clientToken: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(200),
-      schemaPattern_6,
-    ),
-    expirationTime: Schema_String.annotate({ format: "date-time" }),
-    channelSubtypeParameters: ChannelSubtypeParameters,
-  }).annotate({ identifier: "OutboundRequest" }),
-);
-
-export type OutboundRequest = typeof OutboundRequest.Type;
+export type InstanceCommunicationLimitsConfig = {
+  readonly allChannelSubtypes?: CommunicationLimits;
+};
 
 export const ProfileOutboundRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     clientToken: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(200),
+      isMinCodePoints(0),
+      isMaxCodePoints(200),
       schemaPattern_6,
     ),
     profileId: Schema_String.check(schemaPattern_7),
-    expirationTime: Schema_optionalKey(
+    expirationTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    eventTriggerContext: Schema_optionalKey(
+    eventTriggerContext: optionalKey(
       optionalRestJsonMember(EventTriggerContext),
     ),
   }).annotate({ identifier: "ProfileOutboundRequest" }),
 );
 
-export type ProfileOutboundRequest = typeof ProfileOutboundRequest.Type;
+export type ProfileOutboundRequest = {
+  readonly clientToken: typeof Schema_String.Type;
+  readonly profileId: typeof Schema_String.Type;
+  readonly expirationTime?: typeof Schema_String.Type;
+  readonly eventTriggerContext?: EventTriggerContext;
+};
 
 export const TimeWindow = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     openHours: OpenHours,
-    restrictedPeriods: Schema_optionalKey(
-      optionalRestJsonMember(RestrictedPeriods),
-    ),
+    restrictedPeriods: optionalKey(optionalRestJsonMember(RestrictedPeriods)),
   }).annotate({ identifier: "TimeWindow" }),
 );
 
-export type TimeWindow = typeof TimeWindow.Type;
+export type TimeWindow = {
+  readonly openHours: OpenHours;
+  readonly restrictedPeriods?: RestrictedPeriods;
+};
+
+export const TaskChannelSubtypeParameters = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      taskName: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      taskDescription: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
+        ),
+      ),
+      contactFlowId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(500))),
+      ),
+      quickConnectId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      taskTemplateId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+        ),
+      ),
+      attributes: optionalKey(optionalRestJsonMember(Attributes)),
+      references: optionalKey(optionalRestJsonMember(TaskReferences)),
+      scheduledTime: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+      ),
+      previousContactId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      relatedContactId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      segmentAttributes: optionalKey(optionalRestJsonMember(SegmentAttributes)),
+    }).annotate({ identifier: "TaskChannelSubtypeParameters" }),
+);
+
+export type TaskChannelSubtypeParameters = {
+  readonly taskName: typeof Schema_String.Type;
+  readonly taskDescription?: typeof Schema_String.Type;
+  readonly contactFlowId?: typeof Schema_String.Type;
+  readonly quickConnectId?: typeof Schema_String.Type;
+  readonly taskTemplateId?: typeof Schema_String.Type;
+  readonly attributes?: Attributes;
+  readonly references?: TaskReferences;
+  readonly scheduledTime?: typeof Schema_String.Type;
+  readonly previousContactId?: typeof Schema_String.Type;
+  readonly relatedContactId?: typeof Schema_String.Type;
+  readonly segmentAttributes?: SegmentAttributes;
+};
 
 export const PredictiveConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bandwidthAllocation: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(2).annotate({
+      isLessThanOrEqualTo(2).annotate({
         expected: "a value less than or equal to 2",
       }),
     ),
-    pacingStrategies: Schema_optionalKey(
+    pacingStrategies: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(PacingStrategy).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
-        ),
+        Schema_Array(PacingStrategy).check(isMinLength(1), isMaxLength(1)),
       ),
     ),
   }).annotate({ identifier: "PredictiveConfig" }),
 );
 
-export type PredictiveConfig = typeof PredictiveConfig.Type;
+export type PredictiveConfig = {
+  readonly bandwidthAllocation: typeof Schema_Number.Type;
+  readonly pacingStrategies?: ReadonlyArray<PacingStrategy>;
+};
 
 export const UpdateCampaignCommunicationLimitsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
       communicationLimitsOverride: CommunicationLimitsConfig,
     }),
   );
 
-export type UpdateCampaignCommunicationLimitsRequest =
-  typeof UpdateCampaignCommunicationLimitsRequest.Type;
+export type UpdateCampaignCommunicationLimitsRequest = {
+  readonly id: typeof Schema_String.Type;
+  readonly communicationLimitsOverride: CommunicationLimitsConfig;
+};
 
 export const GetInstanceCommunicationLimitsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      communicationLimitsConfig: Schema_optionalKey(
+    Struct({
+      communicationLimitsConfig: optionalKey(
         optionalRestJsonMember(InstanceCommunicationLimitsConfig),
       ),
     }),
   );
 
-export type GetInstanceCommunicationLimitsResponseContent =
-  typeof GetInstanceCommunicationLimitsResponseContent.Type;
+export type GetInstanceCommunicationLimitsResponseContent = {
+  readonly communicationLimitsConfig?: InstanceCommunicationLimitsConfig;
+};
 
 export const PutInstanceCommunicationLimitsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       connectInstanceId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern,
       ),
       communicationLimitsConfig: InstanceCommunicationLimitsConfig,
     }),
   );
 
-export type PutInstanceCommunicationLimitsRequest =
-  typeof PutInstanceCommunicationLimitsRequest.Type;
-
-export const PutOutboundRequestBatchRequest = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
-        schemaPattern_3,
-      ),
-      outboundRequests: Schema_Array(OutboundRequest).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(25),
-      ),
-    }),
-);
-
-export type PutOutboundRequestBatchRequest =
-  typeof PutOutboundRequestBatchRequest.Type;
+export type PutInstanceCommunicationLimitsRequest = {
+  readonly connectInstanceId: typeof Schema_String.Type;
+  readonly communicationLimitsConfig: InstanceCommunicationLimitsConfig;
+};
 
 export const PutProfileOutboundRequestBatchRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
       profileOutboundRequests: Schema_Array(ProfileOutboundRequest).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(20),
+        isMinLength(1),
+        isMaxLength(20),
       ),
     }),
   );
 
-export type PutProfileOutboundRequestBatchRequest =
-  typeof PutProfileOutboundRequestBatchRequest.Type;
+export type PutProfileOutboundRequestBatchRequest = {
+  readonly id: typeof Schema_String.Type;
+  readonly profileOutboundRequests: ReadonlyArray<ProfileOutboundRequest>;
+};
 
 export const CommunicationTimeConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     localTimeZoneConfig: LocalTimeZoneConfig,
-    telephony: Schema_optionalKey(optionalRestJsonMember(TimeWindow)),
-    sms: Schema_optionalKey(optionalRestJsonMember(TimeWindow)),
-    email: Schema_optionalKey(optionalRestJsonMember(TimeWindow)),
-    whatsApp: Schema_optionalKey(optionalRestJsonMember(TimeWindow)),
+    telephony: optionalKey(optionalRestJsonMember(TimeWindow)),
+    sms: optionalKey(optionalRestJsonMember(TimeWindow)),
+    email: optionalKey(optionalRestJsonMember(TimeWindow)),
+    whatsApp: optionalKey(optionalRestJsonMember(TimeWindow)),
   }).annotate({ identifier: "CommunicationTimeConfig" }),
 );
 
-export type CommunicationTimeConfig = typeof CommunicationTimeConfig.Type;
+export type CommunicationTimeConfig = {
+  readonly localTimeZoneConfig: LocalTimeZoneConfig;
+  readonly telephony?: TimeWindow;
+  readonly sms?: TimeWindow;
+  readonly email?: TimeWindow;
+  readonly whatsApp?: TimeWindow;
+};
+
+export const ChannelSubtypeParameters = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        telephony: TelephonyChannelSubtypeParameters,
+      }).annotate({ title: "telephony" }),
+      Struct({
+        sms: SmsChannelSubtypeParameters,
+      }).annotate({ title: "sms" }),
+      Struct({
+        email: EmailChannelSubtypeParameters,
+      }).annotate({ title: "email" }),
+      Struct({
+        whatsApp: WhatsAppChannelSubtypeParameters,
+      }).annotate({ title: "whatsApp" }),
+      Struct({
+        task: TaskChannelSubtypeParameters,
+      }).annotate({ title: "task" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "ChannelSubtypeParameters" }),
+);
+
+export type ChannelSubtypeParameters =
+  | {
+      readonly telephony: TelephonyChannelSubtypeParameters;
+    }
+  | {
+      readonly sms: SmsChannelSubtypeParameters;
+    }
+  | {
+      readonly email: EmailChannelSubtypeParameters;
+    }
+  | {
+      readonly whatsApp: WhatsAppChannelSubtypeParameters;
+    }
+  | {
+      readonly task: TaskChannelSubtypeParameters;
+    };
 
 export const TelephonyOutboundMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         progressive: ProgressiveConfig,
       }).annotate({ title: "progressive" }),
-      Schema_Struct({
+      Struct({
         predictive: PredictiveConfig,
       }).annotate({ title: "predictive" }),
-      Schema_Struct({
+      Struct({
         agentless: AgentlessConfig,
       }).annotate({ title: "agentless" }),
-      Schema_Struct({
+      Struct({
         preview: PreviewConfig,
       }).annotate({ title: "preview" }),
     ],
@@ -2284,181 +2753,258 @@ export const TelephonyOutboundMode = /* @__PURE__ */ initializeSchema(() =>
   ).annotate({ identifier: "TelephonyOutboundMode" }),
 );
 
-export type TelephonyOutboundMode = typeof TelephonyOutboundMode.Type;
+export type TelephonyOutboundMode =
+  | {
+      readonly progressive: ProgressiveConfig;
+    }
+  | {
+      readonly predictive: PredictiveConfig;
+    }
+  | {
+      readonly agentless: AgentlessConfig;
+    }
+  | {
+      readonly preview: PreviewConfig;
+    };
 
 export const UpdateCampaignCommunicationTimeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
       communicationTimeConfig: CommunicationTimeConfig,
     }),
   );
 
-export type UpdateCampaignCommunicationTimeRequest =
-  typeof UpdateCampaignCommunicationTimeRequest.Type;
+export type UpdateCampaignCommunicationTimeRequest = {
+  readonly id: typeof Schema_String.Type;
+  readonly communicationTimeConfig: CommunicationTimeConfig;
+};
+
+export const OutboundRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    clientToken: Schema_String.check(
+      isMinCodePoints(0),
+      isMaxCodePoints(200),
+      schemaPattern_6,
+    ),
+    expirationTime: Schema_String.annotate({ format: "date-time" }),
+    channelSubtypeParameters: ChannelSubtypeParameters,
+  }).annotate({ identifier: "OutboundRequest" }),
+);
+
+export type OutboundRequest = {
+  readonly clientToken: typeof Schema_String.Type;
+  readonly expirationTime: typeof Schema_String.Type;
+  readonly channelSubtypeParameters: ChannelSubtypeParameters;
+};
 
 export const TelephonyChannelSubtypeConfig = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      capacity: Schema_optionalKey(
+    Struct({
+      capacity: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0.01).annotate({
+            isGreaterThanOrEqualTo(0.01).annotate({
               expected: "a value greater than or equal to 0.01",
             }),
-            Schema_isLessThanOrEqualTo(1).annotate({
+            isLessThanOrEqualTo(1).annotate({
               expected: "a value less than or equal to 1",
             }),
           ),
         ),
       ),
-      connectQueueId: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(500)),
-        ),
+      connectQueueId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(500))),
       ),
       outboundMode: TelephonyOutboundMode,
       defaultOutboundConfig: TelephonyOutboundConfig,
     }).annotate({ identifier: "TelephonyChannelSubtypeConfig" }),
 );
 
-export type TelephonyChannelSubtypeConfig =
-  typeof TelephonyChannelSubtypeConfig.Type;
+export type TelephonyChannelSubtypeConfig = {
+  readonly capacity?: typeof Schema_Number.Type;
+  readonly connectQueueId?: typeof Schema_String.Type;
+  readonly outboundMode: TelephonyOutboundMode;
+  readonly defaultOutboundConfig: TelephonyOutboundConfig;
+};
+
+export const PutOutboundRequestBatchRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      id: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(256),
+        schemaPattern_3,
+      ),
+      outboundRequests: Schema_Array(OutboundRequest).check(
+        isMinLength(1),
+        isMaxLength(25),
+      ),
+    }),
+);
+
+export type PutOutboundRequestBatchRequest = {
+  readonly id: typeof Schema_String.Type;
+  readonly outboundRequests: ReadonlyArray<OutboundRequest>;
+};
 
 export const ChannelSubtypeConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    telephony: Schema_optionalKey(
+  Struct({
+    telephony: optionalKey(
       optionalRestJsonMember(TelephonyChannelSubtypeConfig),
     ),
-    sms: Schema_optionalKey(optionalRestJsonMember(SmsChannelSubtypeConfig)),
-    email: Schema_optionalKey(
-      optionalRestJsonMember(EmailChannelSubtypeConfig),
-    ),
-    whatsApp: Schema_optionalKey(
-      optionalRestJsonMember(WhatsAppChannelSubtypeConfig),
-    ),
+    sms: optionalKey(optionalRestJsonMember(SmsChannelSubtypeConfig)),
+    email: optionalKey(optionalRestJsonMember(EmailChannelSubtypeConfig)),
+    whatsApp: optionalKey(optionalRestJsonMember(WhatsAppChannelSubtypeConfig)),
+    task: optionalKey(optionalRestJsonMember(TaskChannelSubtypeConfig)),
   }).annotate({ identifier: "ChannelSubtypeConfig" }),
 );
 
-export type ChannelSubtypeConfig = typeof ChannelSubtypeConfig.Type;
+export type ChannelSubtypeConfig = {
+  readonly telephony?: TelephonyChannelSubtypeConfig;
+  readonly sms?: SmsChannelSubtypeConfig;
+  readonly email?: EmailChannelSubtypeConfig;
+  readonly whatsApp?: WhatsAppChannelSubtypeConfig;
+  readonly task?: TaskChannelSubtypeConfig;
+};
 
 export const CreateCampaignRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(127),
-    ),
+  Struct({
+    name: Schema_String.check(isMinLength(1), isMaxCodePoints(127)),
     connectInstanceId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern,
     ),
-    channelSubtypeConfig: Schema_optionalKey(
+    channelSubtypeConfig: optionalKey(
       optionalRestJsonMember(ChannelSubtypeConfig),
     ),
-    type: Schema_optionalKey(optionalRestJsonMember(ExternalCampaignType)),
-    source: Schema_optionalKey(optionalRestJsonMember(Source)),
-    connectCampaignFlowArn: Schema_optionalKey(
+    type: optionalKey(optionalRestJsonMember(ExternalCampaignType)),
+    source: optionalKey(optionalRestJsonMember(Source)),
+    connectCampaignFlowArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(500),
+          isMinCodePoints(20),
+          isMaxCodePoints(500),
           schemaPattern_2,
         ),
       ),
     ),
-    schedule: Schema_optionalKey(optionalRestJsonMember(Schedule)),
-    entryLimitsConfig: Schema_optionalKey(
-      optionalRestJsonMember(EntryLimitsConfig),
-    ),
-    communicationTimeConfig: Schema_optionalKey(
+    schedule: optionalKey(optionalRestJsonMember(Schedule)),
+    entryLimitsConfig: optionalKey(optionalRestJsonMember(EntryLimitsConfig)),
+    communicationTimeConfig: optionalKey(
       optionalRestJsonMember(CommunicationTimeConfig),
     ),
-    communicationLimitsOverride: Schema_optionalKey(
+    communicationLimitsOverride: optionalKey(
       optionalRestJsonMember(CommunicationLimitsConfig),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
   }),
 );
 
-export type CreateCampaignRequest = typeof CreateCampaignRequest.Type;
+export type CreateCampaignRequest = {
+  readonly name: typeof Schema_String.Type;
+  readonly connectInstanceId: typeof Schema_String.Type;
+  readonly channelSubtypeConfig?: ChannelSubtypeConfig;
+  readonly type?: ExternalCampaignType;
+  readonly source?: Source;
+  readonly connectCampaignFlowArn?: typeof Schema_String.Type;
+  readonly schedule?: Schedule;
+  readonly entryLimitsConfig?: EntryLimitsConfig;
+  readonly communicationTimeConfig?: CommunicationTimeConfig;
+  readonly communicationLimitsOverride?: CommunicationLimitsConfig;
+  readonly tags?: TagMap;
+};
 
 export const UpdateCampaignChannelSubtypeConfigRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_3,
       ),
       channelSubtypeConfig: ChannelSubtypeConfig,
     }),
   );
 
-export type UpdateCampaignChannelSubtypeConfigRequest =
-  typeof UpdateCampaignChannelSubtypeConfigRequest.Type;
+export type UpdateCampaignChannelSubtypeConfigRequest = {
+  readonly id: typeof Schema_String.Type;
+  readonly channelSubtypeConfig: ChannelSubtypeConfig;
+};
 
 export const Campaign = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_3,
     ),
-    arn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(500),
-    ),
-    name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(127),
-    ),
+    arn: Schema_String.check(isMinCodePoints(20), isMaxCodePoints(500)),
+    name: Schema_String.check(isMinLength(1), isMaxCodePoints(127)),
     connectInstanceId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern,
     ),
-    channelSubtypeConfig: Schema_optionalKey(
+    channelSubtypeConfig: optionalKey(
       optionalRestJsonMember(ChannelSubtypeConfig),
     ),
-    type: Schema_optionalKey(optionalRestJsonMember(ExternalCampaignType)),
-    source: Schema_optionalKey(optionalRestJsonMember(Source)),
-    connectCampaignFlowArn: Schema_optionalKey(
+    type: optionalKey(optionalRestJsonMember(ExternalCampaignType)),
+    source: optionalKey(optionalRestJsonMember(Source)),
+    connectCampaignFlowArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(500),
+          isMinCodePoints(20),
+          isMaxCodePoints(500),
           schemaPattern_2,
         ),
       ),
     ),
-    schedule: Schema_optionalKey(optionalRestJsonMember(Schedule)),
-    entryLimitsConfig: Schema_optionalKey(
-      optionalRestJsonMember(EntryLimitsConfig),
-    ),
-    communicationTimeConfig: Schema_optionalKey(
+    schedule: optionalKey(optionalRestJsonMember(Schedule)),
+    entryLimitsConfig: optionalKey(optionalRestJsonMember(EntryLimitsConfig)),
+    communicationTimeConfig: optionalKey(
       optionalRestJsonMember(CommunicationTimeConfig),
     ),
-    communicationLimitsOverride: Schema_optionalKey(
+    communicationLimitsOverride: optionalKey(
       optionalRestJsonMember(CommunicationLimitsConfig),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    lastModifiedTime: optionalKey(
+      optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+    ),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
   }).annotate({ identifier: "Campaign" }),
 );
 
-export type Campaign = typeof Campaign.Type;
+export type Campaign = {
+  readonly id: typeof Schema_String.Type;
+  readonly arn: typeof Schema_String.Type;
+  readonly name: typeof Schema_String.Type;
+  readonly connectInstanceId: typeof Schema_String.Type;
+  readonly channelSubtypeConfig?: ChannelSubtypeConfig;
+  readonly type?: ExternalCampaignType;
+  readonly source?: Source;
+  readonly connectCampaignFlowArn?: typeof Schema_String.Type;
+  readonly schedule?: Schedule;
+  readonly entryLimitsConfig?: EntryLimitsConfig;
+  readonly communicationTimeConfig?: CommunicationTimeConfig;
+  readonly communicationLimitsOverride?: CommunicationLimitsConfig;
+  readonly lastModifiedTime?: typeof Schema_String.Type;
+  readonly tags?: TagMap;
+};
 
 export const DescribeCampaignResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      campaign: Schema_optionalKey(optionalRestJsonMember(Campaign)),
+    Struct({
+      campaign: optionalKey(optionalRestJsonMember(Campaign)),
     }),
 );
 
-export type DescribeCampaignResponseContent =
-  typeof DescribeCampaignResponseContent.Type;
+export type DescribeCampaignResponseContent = {
+  readonly campaign?: Campaign;
+};

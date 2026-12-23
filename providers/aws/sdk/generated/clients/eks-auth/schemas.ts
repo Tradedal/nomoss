@@ -4,24 +4,24 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isMaxCodePoints,
+  isMinLength,
+  isPattern,
+  optionalKey,
   isFinite as Schema_isFinite,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   String as Schema_String,
-  Struct as Schema_Struct,
+  Struct,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9A-Za-z][A-Za-z0-9\\-_]*$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9A-Za-z][A-Za-z0-9\\-_]*$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[A-Za-z0-9-_=]+\\.[A-Za-z0-9-_=]+\\.[A-Za-z0-9-_=]+$",
       "u",
@@ -31,19 +31,19 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
 
 export const AssumeRoleForPodIdentityRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       clusterName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(100),
+        isMinLength(1),
+        isMaxCodePoints(100),
         schemaPattern,
       ),
       token: Schema_String.annotate({ format: "password" }).check(
-        Schema_isMinLength(1),
+        isMinLength(1),
         schemaPattern_2,
       ),
-      eksNodeName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      instanceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      zone: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      eksNodeName: optionalKey(optionalRestJsonMember(Schema_String)),
+      instanceId: optionalKey(optionalRestJsonMember(Schema_String)),
+      zone: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -51,8 +51,8 @@ export type AssumeRoleForPodIdentityRequest =
   typeof AssumeRoleForPodIdentityRequest.Type;
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -92,7 +92,7 @@ export const ThrottlingException = AccessDeniedException;
 export type ThrottlingException = typeof ThrottlingException.Type;
 
 export const Subject = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     namespace: Schema_String,
     serviceAccount: Schema_String,
   }).annotate({ identifier: "Subject" }),
@@ -101,7 +101,7 @@ export const Subject = /* @__PURE__ */ initializeSchema(() =>
 export type Subject = typeof Subject.Type;
 
 export const PodIdentityAssociation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     associationArn: Schema_String,
     associationId: Schema_String,
   }).annotate({ identifier: "PodIdentityAssociation" }),
@@ -110,7 +110,7 @@ export const PodIdentityAssociation = /* @__PURE__ */ initializeSchema(() =>
 export type PodIdentityAssociation = typeof PodIdentityAssociation.Type;
 
 export const AssumedRoleUser = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String,
     assumeRoleId: Schema_String,
   }).annotate({ identifier: "AssumedRoleUser" }),
@@ -119,7 +119,7 @@ export const AssumedRoleUser = /* @__PURE__ */ initializeSchema(() =>
 export type AssumedRoleUser = typeof AssumedRoleUser.Type;
 
 export const Credentials = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     sessionToken: Schema_String,
     secretAccessKey: Schema_String,
     accessKeyId: Schema_String,
@@ -133,12 +133,15 @@ export type Credentials = typeof Credentials.Type;
 
 export const AssumeRoleForPodIdentityResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       subject: Subject,
       audience: Schema_String,
       podIdentityAssociation: PodIdentityAssociation,
       assumedRoleUser: AssumedRoleUser,
       credentials: Credentials,
+      workloadIdentityProviderArn: optionalKey(
+        optionalRestJsonMember(Schema_String),
+      ),
     }),
   );
 

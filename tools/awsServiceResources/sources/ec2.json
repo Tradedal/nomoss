@@ -1,8 +1,8 @@
 {
   "smithy": {
     "specification": "refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "2a61258f48c9769ccd24ad8d0a439593334fbafcf2a82d49677d72a04747f85e",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "68d869d70e95071cc210d299231ce3d8bae8584407a111513220e4b6aeca6c0a",
     "serviceId": "com.amazonaws.ec2#AmazonEC2",
     "corrections": [
       {

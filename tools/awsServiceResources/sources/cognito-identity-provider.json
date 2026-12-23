@@ -2,8 +2,8 @@
   "serviceName": "CognitoIdentityProvider",
   "smithy": {
     "specification": "refs/aws-api-models/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "a379fa810f1e35678cd4806ef3527888e5f836dfcb383fa6db760c29bd0ebc0b",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "5a3a8805a396c41ab45917a7029fb5dca1b3b6f55de1f610e6f1b5b5353bd83f",
     "serviceId": "com.amazonaws.cognitoidentityprovider#AWSCognitoIdentityProviderService",
     "corrections": [
       {
@@ -21,6 +21,19 @@
         "path": ["shapes", "com.amazonaws.cognitoidentityprovider#CustomAttributeNameType", "traits", "smithy.api#length"],
         "expected": { "min": 1, "max": 20 },
         "value": { "min": 1, "max": 27 }
+      },
+      {
+        "id": "clientsecretarntype-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.cognitoidentityprovider#ClientSecretArnType",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^arn\\:(aws|aws-us-gov|aws-eusc)\\:secretsmanager\\:([\\d\\w\\-]+):(\\d{12})\\:secret\\/[\\w+=\\/,.@\\-]+$",
+        "value": "^arn:(aws|aws-us-gov|aws-eusc):secretsmanager:([\\d\\w\\-]+):(\\d{12}):secret\\/[\\w+=\\/,.@\\-]+$"
       }
     ]
   }

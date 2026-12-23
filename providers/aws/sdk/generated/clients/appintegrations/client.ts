@@ -3,57 +3,57 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  CreateApplicationRequest as Schemas_CreateApplicationRequest,
-  CreateApplicationResponseContent as Schemas_CreateApplicationResponseContent,
-  CreateDataIntegrationAssociationRequest as Schemas_CreateDataIntegrationAssociationRequest,
-  CreateDataIntegrationAssociationResponseContent as Schemas_CreateDataIntegrationAssociationResponseContent,
-  CreateDataIntegrationRequest as Schemas_CreateDataIntegrationRequest,
-  CreateDataIntegrationResponseContent as Schemas_CreateDataIntegrationResponseContent,
-  CreateEventIntegrationRequest as Schemas_CreateEventIntegrationRequest,
-  CreateEventIntegrationResponseContent as Schemas_CreateEventIntegrationResponseContent,
-  DeleteApplicationRequest as Schemas_DeleteApplicationRequest,
-  DeleteDataIntegrationRequest as Schemas_DeleteDataIntegrationRequest,
-  DeleteEventIntegrationRequest as Schemas_DeleteEventIntegrationRequest,
-  DuplicateResourceException as Schemas_DuplicateResourceException,
-  GetApplicationRequest as Schemas_GetApplicationRequest,
-  GetApplicationResponseContent as Schemas_GetApplicationResponseContent,
-  GetDataIntegrationRequest as Schemas_GetDataIntegrationRequest,
-  GetDataIntegrationResponseContent as Schemas_GetDataIntegrationResponseContent,
-  GetEventIntegrationRequest as Schemas_GetEventIntegrationRequest,
-  GetEventIntegrationResponseContent as Schemas_GetEventIntegrationResponseContent,
-  InternalServiceError as Schemas_InternalServiceError,
-  InvalidRequestException as Schemas_InvalidRequestException,
-  ListApplicationAssociationsRequest as Schemas_ListApplicationAssociationsRequest,
-  ListApplicationAssociationsResponseContent as Schemas_ListApplicationAssociationsResponseContent,
-  ListApplicationsRequest as Schemas_ListApplicationsRequest,
-  ListApplicationsResponseContent as Schemas_ListApplicationsResponseContent,
-  ListDataIntegrationAssociationsRequest as Schemas_ListDataIntegrationAssociationsRequest,
-  ListDataIntegrationAssociationsResponseContent as Schemas_ListDataIntegrationAssociationsResponseContent,
-  ListDataIntegrationsRequest as Schemas_ListDataIntegrationsRequest,
-  ListDataIntegrationsResponseContent as Schemas_ListDataIntegrationsResponseContent,
-  ListEventIntegrationAssociationsRequest as Schemas_ListEventIntegrationAssociationsRequest,
-  ListEventIntegrationAssociationsResponseContent as Schemas_ListEventIntegrationAssociationsResponseContent,
-  ListEventIntegrationsRequest as Schemas_ListEventIntegrationsRequest,
-  ListEventIntegrationsResponseContent as Schemas_ListEventIntegrationsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ResourceQuotaExceededException as Schemas_ResourceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UnsupportedOperationException as Schemas_UnsupportedOperationException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateApplicationRequest as Schemas_UpdateApplicationRequest,
-  UpdateDataIntegrationAssociationRequest as Schemas_UpdateDataIntegrationAssociationRequest,
-  UpdateDataIntegrationRequest as Schemas_UpdateDataIntegrationRequest,
-  UpdateEventIntegrationRequest as Schemas_UpdateEventIntegrationRequest,
+  AccessDeniedException,
+  ConflictException,
+  CreateApplicationRequest,
+  CreateApplicationResponseContent,
+  CreateDataIntegrationAssociationRequest,
+  CreateDataIntegrationAssociationResponseContent,
+  CreateDataIntegrationRequest,
+  CreateDataIntegrationResponseContent,
+  CreateEventIntegrationRequest,
+  CreateEventIntegrationResponseContent,
+  DeleteApplicationRequest,
+  DeleteDataIntegrationRequest,
+  DeleteEventIntegrationRequest,
+  DuplicateResourceException,
+  GetApplicationRequest,
+  GetApplicationResponseContent,
+  GetDataIntegrationRequest,
+  GetDataIntegrationResponseContent,
+  GetEventIntegrationRequest,
+  GetEventIntegrationResponseContent,
+  InternalServiceError,
+  InvalidRequestException,
+  ListApplicationAssociationsRequest,
+  ListApplicationAssociationsResponseContent,
+  ListApplicationsRequest,
+  ListApplicationsResponseContent,
+  ListDataIntegrationAssociationsRequest,
+  ListDataIntegrationAssociationsResponseContent,
+  ListDataIntegrationsRequest,
+  ListDataIntegrationsResponseContent,
+  ListEventIntegrationAssociationsRequest,
+  ListEventIntegrationAssociationsResponseContent,
+  ListEventIntegrationsRequest,
+  ListEventIntegrationsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ResourceNotFoundException,
+  ResourceQuotaExceededException,
+  TagResourceRequest,
+  ThrottlingException,
+  UnsupportedOperationException,
+  UntagResourceRequest,
+  UpdateApplicationRequest,
+  UpdateDataIntegrationAssociationRequest,
+  UpdateDataIntegrationRequest,
+  UpdateEventIntegrationRequest,
 } from "./schemas.js";
 
 export const appIntegrationsService: AwsServiceDefinition = {
@@ -186,55 +186,55 @@ export const appIntegrationsService: AwsServiceDefinition = {
 const appIntegrationsErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const appIntegrationsErrorDuplicateResourceException = {
   name: "DuplicateResourceException",
   retryable: null,
-  schema: Schemas_DuplicateResourceException,
+  schema: DuplicateResourceException,
 };
 
 const appIntegrationsErrorInternalServiceError = {
   name: "InternalServiceError",
   retryable: null,
-  schema: Schemas_InternalServiceError,
+  schema: InternalServiceError,
 };
 
 const appIntegrationsErrorInvalidRequestException = {
   name: "InvalidRequestException",
   retryable: null,
-  schema: Schemas_InvalidRequestException,
+  schema: InvalidRequestException,
 };
 
 const appIntegrationsErrorResourceQuotaExceededException = {
   name: "ResourceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ResourceQuotaExceededException,
+  schema: ResourceQuotaExceededException,
 };
 
 const appIntegrationsErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const appIntegrationsErrorUnsupportedOperationException = {
   name: "UnsupportedOperationException",
   retryable: null,
-  schema: Schemas_UnsupportedOperationException,
+  schema: UnsupportedOperationException,
 };
 
 const appIntegrationsErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const appIntegrationsErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const createApplicationOperation = () =>
@@ -247,8 +247,8 @@ const createApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateApplicationRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateApplicationRequest.mapFields(
+        pick([
           "Description",
           "Publications",
           "Subscriptions",
@@ -267,8 +267,8 @@ const createApplicationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateApplicationRequest,
-    output: Schemas_CreateApplicationResponseContent,
+    input: CreateApplicationRequest,
+    output: CreateApplicationResponseContent,
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorDuplicateResourceException,
@@ -290,8 +290,8 @@ const createDataIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateDataIntegrationRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateDataIntegrationRequest.mapFields(
+        pick([
           "ScheduleConfig",
           "FileConfiguration",
           "Description",
@@ -304,8 +304,8 @@ const createDataIntegrationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateDataIntegrationRequest,
-    output: Schemas_CreateDataIntegrationResponseContent,
+    input: CreateDataIntegrationRequest,
+    output: CreateDataIntegrationResponseContent,
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorDuplicateResourceException,
@@ -326,11 +326,11 @@ const createDataIntegrationAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateDataIntegrationAssociationRequest.mapFields(
-        FxStruct_pick(["DataIntegrationIdentifier"]),
+      params: CreateDataIntegrationAssociationRequest.mapFields(
+        pick(["DataIntegrationIdentifier"]),
       ),
-      payload: Schemas_CreateDataIntegrationAssociationRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateDataIntegrationAssociationRequest.mapFields(
+        pick([
           "ClientId",
           "ExecutionConfiguration",
           "ObjectConfiguration",
@@ -340,8 +340,8 @@ const createDataIntegrationAssociationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateDataIntegrationAssociationRequest,
-    output: Schemas_CreateDataIntegrationAssociationResponseContent,
+    input: CreateDataIntegrationAssociationRequest,
+    output: CreateDataIntegrationAssociationResponseContent,
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -362,8 +362,8 @@ const createEventIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateEventIntegrationRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateEventIntegrationRequest.mapFields(
+        pick([
           "Description",
           "EventBridgeBus",
           "ClientToken",
@@ -373,8 +373,8 @@ const createEventIntegrationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateEventIntegrationRequest,
-    output: Schemas_CreateEventIntegrationResponseContent,
+    input: CreateEventIntegrationRequest,
+    output: CreateEventIntegrationResponseContent,
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorDuplicateResourceException,
@@ -394,19 +394,15 @@ const deleteApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteApplicationRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
-      query: Schemas_DeleteApplicationRequest.mapFields(
-        FxStruct_pick(["Force"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: DeleteApplicationRequest.mapFields(pick(["Arn"])),
+      query: DeleteApplicationRequest.mapFields(pick(["Force"])).pipe(
+        encodeKeys({
           Force: "force",
         }),
       ),
     },
-    input: Schemas_DeleteApplicationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteApplicationRequest,
+    output: Empty(200),
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -425,12 +421,12 @@ const deleteDataIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteDataIntegrationRequest.mapFields(
-        FxStruct_pick(["DataIntegrationIdentifier"]),
+      params: DeleteDataIntegrationRequest.mapFields(
+        pick(["DataIntegrationIdentifier"]),
       ),
     },
-    input: Schemas_DeleteDataIntegrationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteDataIntegrationRequest,
+    output: Empty(200),
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -449,12 +445,10 @@ const deleteEventIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteEventIntegrationRequest.mapFields(
-        FxStruct_pick(["Name"]),
-      ),
+      params: DeleteEventIntegrationRequest.mapFields(pick(["Name"])),
     },
-    input: Schemas_DeleteEventIntegrationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteEventIntegrationRequest,
+    output: Empty(200),
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -473,10 +467,10 @@ const getApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetApplicationRequest.mapFields(FxStruct_pick(["Arn"])),
+      params: GetApplicationRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_GetApplicationRequest,
-    output: Schemas_GetApplicationResponseContent,
+    input: GetApplicationRequest,
+    output: GetApplicationResponseContent,
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -495,12 +489,10 @@ const getDataIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDataIntegrationRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
+      params: GetDataIntegrationRequest.mapFields(pick(["Identifier"])),
     },
-    input: Schemas_GetDataIntegrationRequest,
-    output: Schemas_GetDataIntegrationResponseContent,
+    input: GetDataIntegrationRequest,
+    output: GetDataIntegrationResponseContent,
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -519,12 +511,10 @@ const getEventIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetEventIntegrationRequest.mapFields(
-        FxStruct_pick(["Name"]),
-      ),
+      params: GetEventIntegrationRequest.mapFields(pick(["Name"])),
     },
-    input: Schemas_GetEventIntegrationRequest,
-    output: Schemas_GetEventIntegrationResponseContent,
+    input: GetEventIntegrationRequest,
+    output: GetEventIntegrationResponseContent,
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -547,20 +537,20 @@ const listApplicationAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListApplicationAssociationsRequest.mapFields(
-        FxStruct_pick(["ApplicationId"]),
+      params: ListApplicationAssociationsRequest.mapFields(
+        pick(["ApplicationId"]),
       ),
-      query: Schemas_ListApplicationAssociationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListApplicationAssociationsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListApplicationAssociationsRequest,
-    output: Schemas_ListApplicationAssociationsResponseContent,
+    input: ListApplicationAssociationsRequest,
+    output: ListApplicationAssociationsResponseContent,
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -583,18 +573,18 @@ const listApplicationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListApplicationsRequest.mapFields(
-        FxStruct_pick(["ApplicationType", "NextToken", "MaxResults"]),
+      query: ListApplicationsRequest.mapFields(
+        pick(["ApplicationType", "NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ApplicationType: "applicationType",
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListApplicationsRequest,
-    output: Schemas_ListApplicationsResponseContent,
+    input: ListApplicationsRequest,
+    output: ListApplicationsResponseContent,
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -616,20 +606,20 @@ const listDataIntegrationAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListDataIntegrationAssociationsRequest.mapFields(
-        FxStruct_pick(["DataIntegrationIdentifier"]),
+      params: ListDataIntegrationAssociationsRequest.mapFields(
+        pick(["DataIntegrationIdentifier"]),
       ),
-      query: Schemas_ListDataIntegrationAssociationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListDataIntegrationAssociationsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListDataIntegrationAssociationsRequest,
-    output: Schemas_ListDataIntegrationAssociationsResponseContent,
+    input: ListDataIntegrationAssociationsRequest,
+    output: ListDataIntegrationAssociationsResponseContent,
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -652,17 +642,17 @@ const listDataIntegrationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListDataIntegrationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListDataIntegrationsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListDataIntegrationsRequest,
-    output: Schemas_ListDataIntegrationsResponseContent,
+    input: ListDataIntegrationsRequest,
+    output: ListDataIntegrationsResponseContent,
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -684,20 +674,20 @@ const listEventIntegrationAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListEventIntegrationAssociationsRequest.mapFields(
-        FxStruct_pick(["EventIntegrationName"]),
+      params: ListEventIntegrationAssociationsRequest.mapFields(
+        pick(["EventIntegrationName"]),
       ),
-      query: Schemas_ListEventIntegrationAssociationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListEventIntegrationAssociationsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListEventIntegrationAssociationsRequest,
-    output: Schemas_ListEventIntegrationAssociationsResponseContent,
+    input: ListEventIntegrationAssociationsRequest,
+    output: ListEventIntegrationAssociationsResponseContent,
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -720,17 +710,17 @@ const listEventIntegrationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListEventIntegrationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListEventIntegrationsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListEventIntegrationsRequest,
-    output: Schemas_ListEventIntegrationsResponseContent,
+    input: ListEventIntegrationsRequest,
+    output: ListEventIntegrationsResponseContent,
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -748,13 +738,12 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
+      appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
       appIntegrationsErrorInvalidRequestException,
       appIntegrationsErrorResourceNotFoundException,
@@ -771,14 +760,14 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
+      appIntegrationsErrorAccessDeniedException,
+      appIntegrationsErrorConflictException,
       appIntegrationsErrorInternalServiceError,
       appIntegrationsErrorInvalidRequestException,
       appIntegrationsErrorResourceNotFoundException,
@@ -795,14 +784,14 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
+      appIntegrationsErrorAccessDeniedException,
+      appIntegrationsErrorConflictException,
       appIntegrationsErrorInternalServiceError,
       appIntegrationsErrorInvalidRequestException,
       appIntegrationsErrorResourceNotFoundException,
@@ -819,11 +808,9 @@ const updateApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateApplicationRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
-      payload: Schemas_UpdateApplicationRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateApplicationRequest.mapFields(pick(["Arn"])),
+      payload: UpdateApplicationRequest.mapFields(
+        pick([
           "Description",
           "Publications",
           "Subscriptions",
@@ -839,8 +826,8 @@ const updateApplicationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateApplicationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateApplicationRequest,
+    output: Empty(200),
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorConflictException,
@@ -861,15 +848,13 @@ const updateDataIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateDataIntegrationRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
-      payload: Schemas_UpdateDataIntegrationRequest.mapFields(
-        FxStruct_pick(["Description", "Name"]),
+      params: UpdateDataIntegrationRequest.mapFields(pick(["Identifier"])),
+      payload: UpdateDataIntegrationRequest.mapFields(
+        pick(["Description", "Name"]),
       ),
     },
-    input: Schemas_UpdateDataIntegrationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateDataIntegrationRequest,
+    output: Empty(200),
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -888,18 +873,18 @@ const updateDataIntegrationAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateDataIntegrationAssociationRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateDataIntegrationAssociationRequest.mapFields(
+        pick([
           "DataIntegrationAssociationIdentifier",
           "DataIntegrationIdentifier",
         ]),
       ),
-      payload: Schemas_UpdateDataIntegrationAssociationRequest.mapFields(
-        FxStruct_pick(["ExecutionConfiguration"]),
+      payload: UpdateDataIntegrationAssociationRequest.mapFields(
+        pick(["ExecutionConfiguration"]),
       ),
     },
-    input: Schemas_UpdateDataIntegrationAssociationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateDataIntegrationAssociationRequest,
+    output: Empty(200),
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -918,15 +903,11 @@ const updateEventIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateEventIntegrationRequest.mapFields(
-        FxStruct_pick(["Name"]),
-      ),
-      payload: Schemas_UpdateEventIntegrationRequest.mapFields(
-        FxStruct_pick(["Description"]),
-      ),
+      params: UpdateEventIntegrationRequest.mapFields(pick(["Name"])),
+      payload: UpdateEventIntegrationRequest.mapFields(pick(["Description"])),
     },
-    input: Schemas_UpdateEventIntegrationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateEventIntegrationRequest,
+    output: Empty(200),
     errors: [
       appIntegrationsErrorAccessDeniedException,
       appIntegrationsErrorInternalServiceError,
@@ -938,19 +919,19 @@ const updateEventIntegrationOperation = () =>
 
 /** Creates and persists an Application resource. */
 export const makeCreateApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(createApplicationOperation()),
   );
 
 /** Creates and persists a DataIntegration resource. */
 export const makeCreateDataIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(createDataIntegrationOperation()),
   );
 
 /** Creates and persists a DataIntegrationAssociation resource. */
 export const makeCreateDataIntegrationAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(
       createDataIntegrationAssociationOperation(),
     ),
@@ -958,7 +939,7 @@ export const makeCreateDataIntegrationAssociation = () =>
 
 /** Creates an EventIntegration, given a specified name, description, and a reference to an Amazon EventBridge bus in your account and a partner event source that pushes events to that bus. No objects are created in the your account, only metadata that is persisted on the EventIntegration control plane. */
 export const makeCreateEventIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(
       createEventIntegrationOperation(),
     ),
@@ -966,19 +947,19 @@ export const makeCreateEventIntegration = () =>
 
 /** Deletes an application. If the application has associations, you must delete them first. Alternatively, use the force option to delete the application and remove its associations. Success means AWS accepted the request. */
 export const makeDeleteApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(deleteApplicationOperation()),
   );
 
 /** Deletes the DataIntegration. Only DataIntegrations that don't have any DataIntegrationAssociations can be deleted. Deleting a DataIntegration also deletes the underlying Amazon AppFlow flow and service linked role. Success means AWS accepted the request. */
 export const makeDeleteDataIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(deleteDataIntegrationOperation()),
   );
 
 /** Deletes the specified existing event integration. If the event integration is associated with clients, the request is rejected. Success means AWS accepted the request. */
 export const makeDeleteEventIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(
       deleteEventIntegrationOperation(),
     ),
@@ -986,25 +967,25 @@ export const makeDeleteEventIntegration = () =>
 
 /** Get an Application resource. */
 export const makeGetApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(getApplicationOperation()),
   );
 
 /** Returns information about the DataIntegration. */
 export const makeGetDataIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(getDataIntegrationOperation()),
   );
 
 /** Returns information about the event integration. */
 export const makeGetEventIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(getEventIntegrationOperation()),
   );
 
 /** Returns a paginated list of application associations for an application. This call returns one page. Use listApplicationAssociationsPages to read subsequent pages. */
 export const makeListApplicationAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(
       listApplicationAssociationsOperation(),
     ),
@@ -1012,13 +993,13 @@ export const makeListApplicationAssociations = () =>
 
 /** Lists applications in the account. This call returns one page. Use listApplicationsPages to read subsequent pages. */
 export const makeListApplications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(listApplicationsOperation()),
   );
 
 /** Returns a paginated list of DataIntegration associations in the account. This call returns one page. Use listDataIntegrationAssociationsPages to read subsequent pages. */
 export const makeListDataIntegrationAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(
       listDataIntegrationAssociationsOperation(),
     ),
@@ -1026,13 +1007,13 @@ export const makeListDataIntegrationAssociations = () =>
 
 /** Returns a paginated list of DataIntegrations in the account. This call returns one page. Use listDataIntegrationsPages to read subsequent pages. */
 export const makeListDataIntegrations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(listDataIntegrationsOperation()),
   );
 
 /** Returns a paginated list of event integration associations in the account. This call returns one page. Use listEventIntegrationAssociationsPages to read subsequent pages. */
 export const makeListEventIntegrationAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(
       listEventIntegrationAssociationsOperation(),
     ),
@@ -1040,43 +1021,43 @@ export const makeListEventIntegrationAssociations = () =>
 
 /** Returns a paginated list of event integrations in the account. This call returns one page. Use listEventIntegrationsPages to read subsequent pages. */
 export const makeListEventIntegrations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(listEventIntegrationsOperation()),
   );
 
 /** Lists the tags for the specified resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(listTagsForResourceOperation()),
   );
 
 /** Adds the specified tags to the specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(tagResourceOperation()),
   );
 
 /** Removes the specified tags from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(untagResourceOperation()),
   );
 
 /** Updates and persists an Application resource. Success means AWS accepted the request. */
 export const makeUpdateApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(updateApplicationOperation()),
   );
 
 /** Updates the description of a DataIntegration. Success means AWS accepted the request. */
 export const makeUpdateDataIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(updateDataIntegrationOperation()),
   );
 
 /** Updates and persists a DataIntegrationAssociation resource. Success means AWS accepted the request. */
 export const makeUpdateDataIntegrationAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(
       updateDataIntegrationAssociationOperation(),
     ),
@@ -1084,14 +1065,14 @@ export const makeUpdateDataIntegrationAssociation = () =>
 
 /** Updates the description of an event integration. Success means AWS accepted the request. */
 export const makeUpdateEventIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appIntegrationsService)(
       updateEventIntegrationOperation(),
     ),
   );
 
 /** The makeAppIntegrationsClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeAppIntegrationsClient = /* @__PURE__ */ FxEffect_map(
+export const makeAppIntegrationsClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(appIntegrationsService);

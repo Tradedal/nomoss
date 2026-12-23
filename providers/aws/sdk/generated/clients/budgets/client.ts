@@ -4,62 +4,66 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  BillingViewHealthStatusException as Schemas_BillingViewHealthStatusException,
-  CreateBudgetActionRequest as Schemas_CreateBudgetActionRequest,
-  CreateBudgetActionResponse as Schemas_CreateBudgetActionResponse,
-  CreateBudgetRequest as Schemas_CreateBudgetRequest,
-  CreateNotificationRequest as Schemas_CreateNotificationRequest,
-  CreateSubscriberRequest as Schemas_CreateSubscriberRequest,
-  CreationLimitExceededException as Schemas_CreationLimitExceededException,
-  DeleteBudgetActionRequest as Schemas_DeleteBudgetActionRequest,
-  DeleteBudgetActionResponse as Schemas_DeleteBudgetActionResponse,
-  DeleteBudgetRequest as Schemas_DeleteBudgetRequest,
-  DeleteNotificationRequest as Schemas_DeleteNotificationRequest,
-  DeleteSubscriberRequest as Schemas_DeleteSubscriberRequest,
-  DescribeBudgetActionHistoriesRequest as Schemas_DescribeBudgetActionHistoriesRequest,
-  DescribeBudgetActionHistoriesResponse as Schemas_DescribeBudgetActionHistoriesResponse,
-  DescribeBudgetActionRequest as Schemas_DescribeBudgetActionRequest,
-  DescribeBudgetActionResponse as Schemas_DescribeBudgetActionResponse,
-  DescribeBudgetActionsForAccountRequest as Schemas_DescribeBudgetActionsForAccountRequest,
-  DescribeBudgetActionsForAccountResponse as Schemas_DescribeBudgetActionsForAccountResponse,
-  DescribeBudgetActionsForBudgetRequest as Schemas_DescribeBudgetActionsForBudgetRequest,
-  DescribeBudgetActionsForBudgetResponse as Schemas_DescribeBudgetActionsForBudgetResponse,
-  DescribeBudgetNotificationsForAccountRequest as Schemas_DescribeBudgetNotificationsForAccountRequest,
-  DescribeBudgetNotificationsForAccountResponse as Schemas_DescribeBudgetNotificationsForAccountResponse,
-  DescribeBudgetPerformanceHistoryRequest as Schemas_DescribeBudgetPerformanceHistoryRequest,
-  DescribeBudgetPerformanceHistoryResponse as Schemas_DescribeBudgetPerformanceHistoryResponse,
-  DescribeBudgetRequest as Schemas_DescribeBudgetRequest,
-  DescribeBudgetResponse as Schemas_DescribeBudgetResponse,
-  DescribeBudgetsRequest as Schemas_DescribeBudgetsRequest,
-  DescribeBudgetsResponse as Schemas_DescribeBudgetsResponse,
-  DescribeNotificationsForBudgetRequest as Schemas_DescribeNotificationsForBudgetRequest,
-  DescribeNotificationsForBudgetResponse as Schemas_DescribeNotificationsForBudgetResponse,
-  DescribeSubscribersForNotificationRequest as Schemas_DescribeSubscribersForNotificationRequest,
-  DescribeSubscribersForNotificationResponse as Schemas_DescribeSubscribersForNotificationResponse,
-  DuplicateRecordException as Schemas_DuplicateRecordException,
-  ExecuteBudgetActionRequest as Schemas_ExecuteBudgetActionRequest,
-  ExecuteBudgetActionResponse as Schemas_ExecuteBudgetActionResponse,
-  ExpiredNextTokenException as Schemas_ExpiredNextTokenException,
-  InternalErrorException as Schemas_InternalErrorException,
-  InvalidNextTokenException as Schemas_InvalidNextTokenException,
-  InvalidParameterException as Schemas_InvalidParameterException,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  NotFoundException as Schemas_NotFoundException,
-  ResourceLockedException as Schemas_ResourceLockedException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateBudgetActionRequest as Schemas_UpdateBudgetActionRequest,
-  UpdateBudgetActionResponse as Schemas_UpdateBudgetActionResponse,
-  UpdateBudgetRequest as Schemas_UpdateBudgetRequest,
-  UpdateNotificationRequest as Schemas_UpdateNotificationRequest,
-  UpdateSubscriberRequest as Schemas_UpdateSubscriberRequest,
+  AccessDeniedException,
+  BillingViewHealthStatusException,
+  CreateBudgetActionRequest,
+  CreateBudgetActionResponse,
+  CreateBudgetRequest,
+  CreateNotificationRequest,
+  CreateSubscriberRequest,
+  CreationLimitExceededException,
+  DeleteBudgetActionRequest,
+  DeleteBudgetActionResponse,
+  DeleteBudgetRequest,
+  DeleteNotificationRequest,
+  DeleteSubscriberRequest,
+  DescribeBudgetActionHistoriesRequest,
+  DescribeBudgetActionHistoriesResponse,
+  DescribeBudgetActionRequest,
+  DescribeBudgetActionResponse,
+  DescribeBudgetActionsForAccountRequest,
+  DescribeBudgetActionsForAccountResponse,
+  DescribeBudgetActionsForBudgetRequest,
+  DescribeBudgetActionsForBudgetResponse,
+  DescribeBudgetNotificationsForAccountRequest,
+  DescribeBudgetNotificationsForAccountResponse,
+  DescribeBudgetPerformanceHistoryRequest,
+  DescribeBudgetPerformanceHistoryResponse,
+  DescribeBudgetRequest,
+  DescribeBudgetResponse,
+  DescribeBudgetSpendForPrincipalRequest,
+  DescribeBudgetSpendForPrincipalResponse,
+  DescribeBudgetSpendRequest,
+  DescribeBudgetSpendResponse,
+  DescribeBudgetsRequest,
+  DescribeBudgetsResponse,
+  DescribeNotificationsForBudgetRequest,
+  DescribeNotificationsForBudgetResponse,
+  DescribeSubscribersForNotificationRequest,
+  DescribeSubscribersForNotificationResponse,
+  DuplicateRecordException,
+  ExecuteBudgetActionRequest,
+  ExecuteBudgetActionResponse,
+  ExpiredNextTokenException,
+  InternalErrorException,
+  InvalidNextTokenException,
+  InvalidParameterException,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  NotFoundException,
+  ResourceLockedException,
+  ServiceQuotaExceededException,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateBudgetActionRequest,
+  UpdateBudgetActionResponse,
+  UpdateBudgetRequest,
+  UpdateNotificationRequest,
+  UpdateSubscriberRequest,
 } from "./schemas.js";
 
 export const budgetsService: AwsServiceDefinition = {
@@ -316,73 +320,73 @@ export const budgetsService: AwsServiceDefinition = {
 const budgetsErrorBillingViewHealthStatusException = {
   name: "BillingViewHealthStatusException",
   retryable: null,
-  schema: Schemas_BillingViewHealthStatusException,
+  schema: BillingViewHealthStatusException,
 };
 
 const budgetsErrorInvalidParameterException = {
   name: "InvalidParameterException",
   retryable: null,
-  schema: Schemas_InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const budgetsErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const budgetsErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const budgetsErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const budgetsErrorNotFoundException = {
   name: "NotFoundException",
   retryable: null,
-  schema: Schemas_NotFoundException,
+  schema: NotFoundException,
 };
 
 const budgetsErrorCreationLimitExceededException = {
   name: "CreationLimitExceededException",
   retryable: null,
-  schema: Schemas_CreationLimitExceededException,
+  schema: CreationLimitExceededException,
 };
 
 const budgetsErrorDuplicateRecordException = {
   name: "DuplicateRecordException",
   retryable: null,
-  schema: Schemas_DuplicateRecordException,
+  schema: DuplicateRecordException,
 };
 
 const budgetsErrorInternalErrorException = {
   name: "InternalErrorException",
   retryable: null,
-  schema: Schemas_InternalErrorException,
+  schema: InternalErrorException,
 };
 
 const budgetsErrorResourceLockedException = {
   name: "ResourceLockedException",
   retryable: null,
-  schema: Schemas_ResourceLockedException,
+  schema: ResourceLockedException,
 };
 
 const budgetsErrorInvalidNextTokenException = {
   name: "InvalidNextTokenException",
   retryable: null,
-  schema: Schemas_InvalidNextTokenException,
+  schema: InvalidNextTokenException,
 };
 
 const budgetsErrorExpiredNextTokenException = {
   name: "ExpiredNextTokenException",
   retryable: null,
-  schema: Schemas_ExpiredNextTokenException,
+  schema: ExpiredNextTokenException,
 };
 
 const createBudgetOperation = () =>
@@ -395,13 +399,13 @@ const createBudgetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateBudgetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateBudgetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateBudgetRequest,
+    input: CreateBudgetRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       budgetsErrorBillingViewHealthStatusException,
@@ -426,14 +430,14 @@ const createBudgetActionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateBudgetActionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateBudgetActionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateBudgetActionRequest,
-    output: Schemas_CreateBudgetActionResponse,
+    input: CreateBudgetActionRequest,
+    output: CreateBudgetActionResponse,
     errors: [
       budgetsErrorInvalidParameterException,
       budgetsErrorThrottlingException,
@@ -456,13 +460,13 @@ const createNotificationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateNotificationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateNotificationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateNotificationRequest,
+    input: CreateNotificationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       budgetsErrorInvalidParameterException,
@@ -485,13 +489,13 @@ const createSubscriberOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateSubscriberRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateSubscriberRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateSubscriberRequest,
+    input: CreateSubscriberRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       budgetsErrorInvalidParameterException,
@@ -514,13 +518,13 @@ const deleteBudgetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteBudgetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteBudgetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteBudgetRequest,
+    input: DeleteBudgetRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       budgetsErrorInvalidParameterException,
@@ -541,14 +545,14 @@ const deleteBudgetActionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteBudgetActionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteBudgetActionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteBudgetActionRequest,
-    output: Schemas_DeleteBudgetActionResponse,
+    input: DeleteBudgetActionRequest,
+    output: DeleteBudgetActionResponse,
     errors: [
       budgetsErrorInvalidParameterException,
       budgetsErrorThrottlingException,
@@ -569,13 +573,13 @@ const deleteNotificationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteNotificationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteNotificationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteNotificationRequest,
+    input: DeleteNotificationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       budgetsErrorInvalidParameterException,
@@ -596,13 +600,13 @@ const deleteSubscriberOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteSubscriberRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteSubscriberRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteSubscriberRequest,
+    input: DeleteSubscriberRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       budgetsErrorInvalidParameterException,
@@ -623,14 +627,14 @@ const describeBudgetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeBudgetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeBudgetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeBudgetRequest,
-    output: Schemas_DescribeBudgetResponse,
+    input: DescribeBudgetRequest,
+    output: DescribeBudgetResponse,
     errors: [
       budgetsErrorInvalidParameterException,
       budgetsErrorThrottlingException,
@@ -650,14 +654,14 @@ const describeBudgetActionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeBudgetActionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeBudgetActionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeBudgetActionRequest,
-    output: Schemas_DescribeBudgetActionResponse,
+    input: DescribeBudgetActionRequest,
+    output: DescribeBudgetActionResponse,
     errors: [
       budgetsErrorInvalidParameterException,
       budgetsErrorThrottlingException,
@@ -681,14 +685,14 @@ const describeBudgetActionHistoriesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeBudgetActionHistoriesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeBudgetActionHistoriesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeBudgetActionHistoriesRequest,
-    output: Schemas_DescribeBudgetActionHistoriesResponse,
+    input: DescribeBudgetActionHistoriesRequest,
+    output: DescribeBudgetActionHistoriesResponse,
     errors: [
       budgetsErrorInvalidNextTokenException,
       budgetsErrorInvalidParameterException,
@@ -713,14 +717,14 @@ const describeBudgetActionsForAccountOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeBudgetActionsForAccountRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeBudgetActionsForAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeBudgetActionsForAccountRequest,
-    output: Schemas_DescribeBudgetActionsForAccountResponse,
+    input: DescribeBudgetActionsForAccountRequest,
+    output: DescribeBudgetActionsForAccountResponse,
     errors: [
       budgetsErrorInvalidNextTokenException,
       budgetsErrorInvalidParameterException,
@@ -744,14 +748,14 @@ const describeBudgetActionsForBudgetOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeBudgetActionsForBudgetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeBudgetActionsForBudgetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeBudgetActionsForBudgetRequest,
-    output: Schemas_DescribeBudgetActionsForBudgetResponse,
+    input: DescribeBudgetActionsForBudgetRequest,
+    output: DescribeBudgetActionsForBudgetResponse,
     errors: [
       budgetsErrorInvalidNextTokenException,
       budgetsErrorInvalidParameterException,
@@ -777,14 +781,14 @@ const describeBudgetNotificationsForAccountOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeBudgetNotificationsForAccountRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeBudgetNotificationsForAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeBudgetNotificationsForAccountRequest,
-    output: Schemas_DescribeBudgetNotificationsForAccountResponse,
+    input: DescribeBudgetNotificationsForAccountRequest,
+    output: DescribeBudgetNotificationsForAccountResponse,
     errors: [
       budgetsErrorExpiredNextTokenException,
       budgetsErrorInvalidNextTokenException,
@@ -811,14 +815,14 @@ const describeBudgetPerformanceHistoryOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeBudgetPerformanceHistoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeBudgetPerformanceHistoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeBudgetPerformanceHistoryRequest,
-    output: Schemas_DescribeBudgetPerformanceHistoryResponse,
+    input: DescribeBudgetPerformanceHistoryRequest,
+    output: DescribeBudgetPerformanceHistoryResponse,
     errors: [
       budgetsErrorBillingViewHealthStatusException,
       budgetsErrorExpiredNextTokenException,
@@ -827,6 +831,71 @@ const describeBudgetPerformanceHistoryOperation = () =>
       budgetsErrorThrottlingException,
       budgetsErrorAccessDeniedException,
       budgetsErrorNotFoundException,
+      budgetsErrorInternalErrorException,
+    ],
+  }) as const;
+
+const describeBudgetSpendOperation = () =>
+  ({
+    name: "DescribeBudgetSpend",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSBudgetServiceGateway.DescribeBudgetSpend",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: DescribeBudgetSpendRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DescribeBudgetSpendRequest,
+    output: DescribeBudgetSpendResponse,
+    errors: [
+      budgetsErrorExpiredNextTokenException,
+      budgetsErrorInvalidNextTokenException,
+      budgetsErrorInvalidParameterException,
+      budgetsErrorThrottlingException,
+      budgetsErrorAccessDeniedException,
+      budgetsErrorNotFoundException,
+      budgetsErrorInternalErrorException,
+    ],
+  }) as const;
+
+const describeBudgetSpendForPrincipalOperation = () =>
+  ({
+    name: "DescribeBudgetSpendForPrincipal",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSBudgetServiceGateway.DescribeBudgetSpendForPrincipal",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: DescribeBudgetSpendForPrincipalRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DescribeBudgetSpendForPrincipalRequest,
+    output: DescribeBudgetSpendForPrincipalResponse,
+    errors: [
+      budgetsErrorExpiredNextTokenException,
+      budgetsErrorInvalidNextTokenException,
+      budgetsErrorInvalidParameterException,
+      budgetsErrorThrottlingException,
+      budgetsErrorAccessDeniedException,
       budgetsErrorInternalErrorException,
     ],
   }) as const;
@@ -845,14 +914,14 @@ const describeBudgetsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeBudgetsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeBudgetsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeBudgetsRequest,
-    output: Schemas_DescribeBudgetsResponse,
+    input: DescribeBudgetsRequest,
+    output: DescribeBudgetsResponse,
     errors: [
       budgetsErrorExpiredNextTokenException,
       budgetsErrorInvalidNextTokenException,
@@ -878,14 +947,14 @@ const describeNotificationsForBudgetOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeNotificationsForBudgetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeNotificationsForBudgetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeNotificationsForBudgetRequest,
-    output: Schemas_DescribeNotificationsForBudgetResponse,
+    input: DescribeNotificationsForBudgetRequest,
+    output: DescribeNotificationsForBudgetResponse,
     errors: [
       budgetsErrorExpiredNextTokenException,
       budgetsErrorInvalidNextTokenException,
@@ -912,14 +981,14 @@ const describeSubscribersForNotificationOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeSubscribersForNotificationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeSubscribersForNotificationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeSubscribersForNotificationRequest,
-    output: Schemas_DescribeSubscribersForNotificationResponse,
+    input: DescribeSubscribersForNotificationRequest,
+    output: DescribeSubscribersForNotificationResponse,
     errors: [
       budgetsErrorExpiredNextTokenException,
       budgetsErrorInvalidNextTokenException,
@@ -941,14 +1010,14 @@ const executeBudgetActionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ExecuteBudgetActionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ExecuteBudgetActionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ExecuteBudgetActionRequest,
-    output: Schemas_ExecuteBudgetActionResponse,
+    input: ExecuteBudgetActionRequest,
+    output: ExecuteBudgetActionResponse,
     errors: [
       budgetsErrorInvalidParameterException,
       budgetsErrorThrottlingException,
@@ -969,14 +1038,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       budgetsErrorInvalidParameterException,
       budgetsErrorThrottlingException,
@@ -996,13 +1065,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       budgetsErrorInvalidParameterException,
@@ -1024,13 +1093,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       budgetsErrorInvalidParameterException,
@@ -1051,13 +1120,13 @@ const updateBudgetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateBudgetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateBudgetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateBudgetRequest,
+    input: UpdateBudgetRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       budgetsErrorBillingViewHealthStatusException,
@@ -1080,14 +1149,14 @@ const updateBudgetActionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateBudgetActionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateBudgetActionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateBudgetActionRequest,
-    output: Schemas_UpdateBudgetActionResponse,
+    input: UpdateBudgetActionRequest,
+    output: UpdateBudgetActionResponse,
     errors: [
       budgetsErrorInvalidParameterException,
       budgetsErrorThrottlingException,
@@ -1108,13 +1177,13 @@ const updateNotificationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateNotificationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateNotificationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateNotificationRequest,
+    input: UpdateNotificationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       budgetsErrorInvalidParameterException,
@@ -1136,13 +1205,13 @@ const updateSubscriberOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateSubscriberRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateSubscriberRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateSubscriberRequest,
+    input: UpdateSubscriberRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       budgetsErrorInvalidParameterException,
@@ -1156,73 +1225,73 @@ const updateSubscriberOperation = () =>
 
 /** Creates a budget and, if included, notifications and subscribers. Success means AWS accepted the request. */
 export const makeCreateBudget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(createBudgetOperation()),
   );
 
 /** Creates a budget action. */
 export const makeCreateBudgetAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(createBudgetActionOperation()),
   );
 
 /** Creates a notification. You must create the budget before you create the associated notification. Success means AWS accepted the request. */
 export const makeCreateNotification = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(createNotificationOperation()),
   );
 
 /** Creates a subscriber. You must create the associated budget and notification before you create the subscriber. Success means AWS accepted the request. */
 export const makeCreateSubscriber = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(createSubscriberOperation()),
   );
 
 /** Deletes a budget. You can delete your budget at any time. Success means AWS accepted the request. */
 export const makeDeleteBudget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(deleteBudgetOperation()),
   );
 
 /** Deletes a budget action. */
 export const makeDeleteBudgetAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(deleteBudgetActionOperation()),
   );
 
 /** Deletes a notification. Success means AWS accepted the request. */
 export const makeDeleteNotification = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(deleteNotificationOperation()),
   );
 
 /** Deletes a subscriber. Success means AWS accepted the request. */
 export const makeDeleteSubscriber = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(deleteSubscriberOperation()),
   );
 
 /** Describes a budget. */
 export const makeDescribeBudget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(describeBudgetOperation()),
   );
 
 /** Describes a budget action detail. */
 export const makeDescribeBudgetAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(describeBudgetActionOperation()),
   );
 
 /** Describes a budget action history detail. This call returns one page. Use describeBudgetActionHistoriesPages to read subsequent pages. */
 export const makeDescribeBudgetActionHistories = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(describeBudgetActionHistoriesOperation()),
   );
 
 /** Describes all of the budget actions for an account. This call returns one page. Use describeBudgetActionsForAccountPages to read subsequent pages. */
 export const makeDescribeBudgetActionsForAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(
       describeBudgetActionsForAccountOperation(),
     ),
@@ -1230,7 +1299,7 @@ export const makeDescribeBudgetActionsForAccount = () =>
 
 /** Describes all of the budget actions for a budget. This call returns one page. Use describeBudgetActionsForBudgetPages to read subsequent pages. */
 export const makeDescribeBudgetActionsForBudget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(
       describeBudgetActionsForBudgetOperation(),
     ),
@@ -1238,7 +1307,7 @@ export const makeDescribeBudgetActionsForBudget = () =>
 
 /** Lists the budget names and notifications that are associated with an account. This call returns one page. Use describeBudgetNotificationsForAccountPages to read subsequent pages. */
 export const makeDescribeBudgetNotificationsForAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(
       describeBudgetNotificationsForAccountOperation(),
     ),
@@ -1246,21 +1315,35 @@ export const makeDescribeBudgetNotificationsForAccount = () =>
 
 /** Describes the history for DAILY, MONTHLY, and QUARTERLY budgets. Budget history isn't available for ANNUAL budgets. This call returns one page. Use describeBudgetPerformanceHistoryPages to read subsequent pages. */
 export const makeDescribeBudgetPerformanceHistory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(
       describeBudgetPerformanceHistoryOperation(),
     ),
   );
 
+/** Describes the spend of a budget for the budget's current period. Use this operation with a budget that uses the PublicOnDemandCost or EstimatedContractedCost metric. This call returns one page. Use describeBudgetSpendPages to read subsequent pages. */
+export const makeDescribeBudgetSpend = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(budgetsService)(describeBudgetSpendOperation()),
+  );
+
+/** Describes one principal's spend in each user-based budget in the account, for each budget's current period. A user-based budget uses the PublicOnDemandCost or EstimatedContractedCost metric. This call returns one page. Use describeBudgetSpendForPrincipalPages to read subsequent pages. */
+export const makeDescribeBudgetSpendForPrincipal = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(budgetsService)(
+      describeBudgetSpendForPrincipalOperation(),
+    ),
+  );
+
 /** Lists the budgets that are associated with an account. This call returns one page. Use describeBudgetsPages to read subsequent pages. */
 export const makeDescribeBudgets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(describeBudgetsOperation()),
   );
 
 /** Lists the notifications that are associated with a budget. This call returns one page. Use describeNotificationsForBudgetPages to read subsequent pages. */
 export const makeDescribeNotificationsForBudget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(
       describeNotificationsForBudgetOperation(),
     ),
@@ -1268,7 +1351,7 @@ export const makeDescribeNotificationsForBudget = () =>
 
 /** Lists the subscribers that are associated with a notification. This call returns one page. Use describeSubscribersForNotificationPages to read subsequent pages. */
 export const makeDescribeSubscribersForNotification = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(
       describeSubscribersForNotificationOperation(),
     ),
@@ -1276,172 +1359,186 @@ export const makeDescribeSubscribersForNotification = () =>
 
 /** Executes a budget action. */
 export const makeExecuteBudgetAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(executeBudgetActionOperation()),
   );
 
 /** Lists tags associated with a budget or budget action resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(listTagsForResourceOperation()),
   );
 
 /** Creates tags for a budget or budget action resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(tagResourceOperation()),
   );
 
 /** Deletes tags associated with a budget or budget action resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(untagResourceOperation()),
   );
 
 /** Updates a budget. You can change every part of a budget except for the budgetName and the calculatedSpend. When you modify a budget, the calculatedSpend drops to zero until Amazon Web Services has new usage data to use for forecasting. Success means AWS accepted the request. */
 export const makeUpdateBudget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(updateBudgetOperation()),
   );
 
 /** Updates a budget action. */
 export const makeUpdateBudgetAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(updateBudgetActionOperation()),
   );
 
 /** Updates a notification. Success means AWS accepted the request. */
 export const makeUpdateNotification = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(updateNotificationOperation()),
   );
 
 /** Updates a subscriber. Success means AWS accepted the request. */
 export const makeUpdateSubscriber = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(budgetsService)(updateSubscriberOperation()),
   );
 
 /** The makeBudgetsClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeBudgetsClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(budgetsService);
-    const bindOperationPages = aws.bindOperationPages(budgetsService);
-    const describeBudgetActionHistoriesOperationDefinition =
-      describeBudgetActionHistoriesOperation();
-    const describeBudgetActionsForAccountOperationDefinition =
-      describeBudgetActionsForAccountOperation();
-    const describeBudgetActionsForBudgetOperationDefinition =
-      describeBudgetActionsForBudgetOperation();
-    const describeBudgetNotificationsForAccountOperationDefinition =
-      describeBudgetNotificationsForAccountOperation();
-    const describeBudgetPerformanceHistoryOperationDefinition =
-      describeBudgetPerformanceHistoryOperation();
-    const describeBudgetsOperationDefinition = describeBudgetsOperation();
-    const describeNotificationsForBudgetOperationDefinition =
-      describeNotificationsForBudgetOperation();
-    const describeSubscribersForNotificationOperationDefinition =
-      describeSubscribersForNotificationOperation();
-    return {
-      /** Creates a budget and, if included, notifications and subscribers. Success means AWS accepted the request. */
-      createBudget: bindOperation(createBudgetOperation()),
-      /** Creates a budget action. */
-      createBudgetAction: bindOperation(createBudgetActionOperation()),
-      /** Creates a notification. You must create the budget before you create the associated notification. Success means AWS accepted the request. */
-      createNotification: bindOperation(createNotificationOperation()),
-      /** Creates a subscriber. You must create the associated budget and notification before you create the subscriber. Success means AWS accepted the request. */
-      createSubscriber: bindOperation(createSubscriberOperation()),
-      /** Deletes a budget. You can delete your budget at any time. Success means AWS accepted the request. */
-      deleteBudget: bindOperation(deleteBudgetOperation()),
-      /** Deletes a budget action. */
-      deleteBudgetAction: bindOperation(deleteBudgetActionOperation()),
-      /** Deletes a notification. Success means AWS accepted the request. */
-      deleteNotification: bindOperation(deleteNotificationOperation()),
-      /** Deletes a subscriber. Success means AWS accepted the request. */
-      deleteSubscriber: bindOperation(deleteSubscriberOperation()),
-      /** Describes a budget. */
-      describeBudget: bindOperation(describeBudgetOperation()),
-      /** Describes a budget action detail. */
-      describeBudgetAction: bindOperation(describeBudgetActionOperation()),
-      /** Describes a budget action history detail. This call returns one page. Use describeBudgetActionHistoriesPages to read subsequent pages. */
-      describeBudgetActionHistories: bindOperation(
-        describeBudgetActionHistoriesOperationDefinition,
-      ),
-      /** Describes all of the budget actions for an account. This call returns one page. Use describeBudgetActionsForAccountPages to read subsequent pages. */
-      describeBudgetActionsForAccount: bindOperation(
-        describeBudgetActionsForAccountOperationDefinition,
-      ),
-      /** Describes all of the budget actions for a budget. This call returns one page. Use describeBudgetActionsForBudgetPages to read subsequent pages. */
-      describeBudgetActionsForBudget: bindOperation(
-        describeBudgetActionsForBudgetOperationDefinition,
-      ),
-      /** Lists the budget names and notifications that are associated with an account. This call returns one page. Use describeBudgetNotificationsForAccountPages to read subsequent pages. */
-      describeBudgetNotificationsForAccount: bindOperation(
-        describeBudgetNotificationsForAccountOperationDefinition,
-      ),
-      /** Describes the history for DAILY, MONTHLY, and QUARTERLY budgets. Budget history isn't available for ANNUAL budgets. This call returns one page. Use describeBudgetPerformanceHistoryPages to read subsequent pages. */
-      describeBudgetPerformanceHistory: bindOperation(
-        describeBudgetPerformanceHistoryOperationDefinition,
-      ),
-      /** Lists the budgets that are associated with an account. This call returns one page. Use describeBudgetsPages to read subsequent pages. */
-      describeBudgets: bindOperation(describeBudgetsOperationDefinition),
-      /** Lists the notifications that are associated with a budget. This call returns one page. Use describeNotificationsForBudgetPages to read subsequent pages. */
-      describeNotificationsForBudget: bindOperation(
-        describeNotificationsForBudgetOperationDefinition,
-      ),
-      /** Lists the subscribers that are associated with a notification. This call returns one page. Use describeSubscribersForNotificationPages to read subsequent pages. */
-      describeSubscribersForNotification: bindOperation(
-        describeSubscribersForNotificationOperationDefinition,
-      ),
-      /** Executes a budget action. */
-      executeBudgetAction: bindOperation(executeBudgetActionOperation()),
-      /** Lists tags associated with a budget or budget action resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Creates tags for a budget or budget action resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Deletes tags associated with a budget or budget action resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates a budget. You can change every part of a budget except for the budgetName and the calculatedSpend. When you modify a budget, the calculatedSpend drops to zero until Amazon Web Services has new usage data to use for forecasting. Success means AWS accepted the request. */
-      updateBudget: bindOperation(updateBudgetOperation()),
-      /** Updates a budget action. */
-      updateBudgetAction: bindOperation(updateBudgetActionOperation()),
-      /** Updates a notification. Success means AWS accepted the request. */
-      updateNotification: bindOperation(updateNotificationOperation()),
-      /** Updates a subscriber. Success means AWS accepted the request. */
-      updateSubscriber: bindOperation(updateSubscriberOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeBudgetActionHistoriesPages: bindOperationPages(
-        describeBudgetActionHistoriesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeBudgetActionsForAccountPages: bindOperationPages(
-        describeBudgetActionsForAccountOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeBudgetActionsForBudgetPages: bindOperationPages(
-        describeBudgetActionsForBudgetOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeBudgetNotificationsForAccountPages: bindOperationPages(
-        describeBudgetNotificationsForAccountOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeBudgetPerformanceHistoryPages: bindOperationPages(
-        describeBudgetPerformanceHistoryOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeBudgetsPages: bindOperationPages(
-        describeBudgetsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeNotificationsForBudgetPages: bindOperationPages(
-        describeNotificationsForBudgetOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeSubscribersForNotificationPages: bindOperationPages(
-        describeSubscribersForNotificationOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeBudgetsClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(budgetsService);
+  const bindOperationPages = aws.bindOperationPages(budgetsService);
+  const describeBudgetActionHistoriesOperationDefinition =
+    describeBudgetActionHistoriesOperation();
+  const describeBudgetActionsForAccountOperationDefinition =
+    describeBudgetActionsForAccountOperation();
+  const describeBudgetActionsForBudgetOperationDefinition =
+    describeBudgetActionsForBudgetOperation();
+  const describeBudgetNotificationsForAccountOperationDefinition =
+    describeBudgetNotificationsForAccountOperation();
+  const describeBudgetPerformanceHistoryOperationDefinition =
+    describeBudgetPerformanceHistoryOperation();
+  const describeBudgetSpendOperationDefinition = describeBudgetSpendOperation();
+  const describeBudgetSpendForPrincipalOperationDefinition =
+    describeBudgetSpendForPrincipalOperation();
+  const describeBudgetsOperationDefinition = describeBudgetsOperation();
+  const describeNotificationsForBudgetOperationDefinition =
+    describeNotificationsForBudgetOperation();
+  const describeSubscribersForNotificationOperationDefinition =
+    describeSubscribersForNotificationOperation();
+  return {
+    /** Creates a budget and, if included, notifications and subscribers. Success means AWS accepted the request. */
+    createBudget: bindOperation(createBudgetOperation()),
+    /** Creates a budget action. */
+    createBudgetAction: bindOperation(createBudgetActionOperation()),
+    /** Creates a notification. You must create the budget before you create the associated notification. Success means AWS accepted the request. */
+    createNotification: bindOperation(createNotificationOperation()),
+    /** Creates a subscriber. You must create the associated budget and notification before you create the subscriber. Success means AWS accepted the request. */
+    createSubscriber: bindOperation(createSubscriberOperation()),
+    /** Deletes a budget. You can delete your budget at any time. Success means AWS accepted the request. */
+    deleteBudget: bindOperation(deleteBudgetOperation()),
+    /** Deletes a budget action. */
+    deleteBudgetAction: bindOperation(deleteBudgetActionOperation()),
+    /** Deletes a notification. Success means AWS accepted the request. */
+    deleteNotification: bindOperation(deleteNotificationOperation()),
+    /** Deletes a subscriber. Success means AWS accepted the request. */
+    deleteSubscriber: bindOperation(deleteSubscriberOperation()),
+    /** Describes a budget. */
+    describeBudget: bindOperation(describeBudgetOperation()),
+    /** Describes a budget action detail. */
+    describeBudgetAction: bindOperation(describeBudgetActionOperation()),
+    /** Describes a budget action history detail. This call returns one page. Use describeBudgetActionHistoriesPages to read subsequent pages. */
+    describeBudgetActionHistories: bindOperation(
+      describeBudgetActionHistoriesOperationDefinition,
+    ),
+    /** Describes all of the budget actions for an account. This call returns one page. Use describeBudgetActionsForAccountPages to read subsequent pages. */
+    describeBudgetActionsForAccount: bindOperation(
+      describeBudgetActionsForAccountOperationDefinition,
+    ),
+    /** Describes all of the budget actions for a budget. This call returns one page. Use describeBudgetActionsForBudgetPages to read subsequent pages. */
+    describeBudgetActionsForBudget: bindOperation(
+      describeBudgetActionsForBudgetOperationDefinition,
+    ),
+    /** Lists the budget names and notifications that are associated with an account. This call returns one page. Use describeBudgetNotificationsForAccountPages to read subsequent pages. */
+    describeBudgetNotificationsForAccount: bindOperation(
+      describeBudgetNotificationsForAccountOperationDefinition,
+    ),
+    /** Describes the history for DAILY, MONTHLY, and QUARTERLY budgets. Budget history isn't available for ANNUAL budgets. This call returns one page. Use describeBudgetPerformanceHistoryPages to read subsequent pages. */
+    describeBudgetPerformanceHistory: bindOperation(
+      describeBudgetPerformanceHistoryOperationDefinition,
+    ),
+    /** Describes the spend of a budget for the budget's current period. Use this operation with a budget that uses the PublicOnDemandCost or EstimatedContractedCost metric. This call returns one page. Use describeBudgetSpendPages to read subsequent pages. */
+    describeBudgetSpend: bindOperation(describeBudgetSpendOperationDefinition),
+    /** Describes one principal's spend in each user-based budget in the account, for each budget's current period. A user-based budget uses the PublicOnDemandCost or EstimatedContractedCost metric. This call returns one page. Use describeBudgetSpendForPrincipalPages to read subsequent pages. */
+    describeBudgetSpendForPrincipal: bindOperation(
+      describeBudgetSpendForPrincipalOperationDefinition,
+    ),
+    /** Lists the budgets that are associated with an account. This call returns one page. Use describeBudgetsPages to read subsequent pages. */
+    describeBudgets: bindOperation(describeBudgetsOperationDefinition),
+    /** Lists the notifications that are associated with a budget. This call returns one page. Use describeNotificationsForBudgetPages to read subsequent pages. */
+    describeNotificationsForBudget: bindOperation(
+      describeNotificationsForBudgetOperationDefinition,
+    ),
+    /** Lists the subscribers that are associated with a notification. This call returns one page. Use describeSubscribersForNotificationPages to read subsequent pages. */
+    describeSubscribersForNotification: bindOperation(
+      describeSubscribersForNotificationOperationDefinition,
+    ),
+    /** Executes a budget action. */
+    executeBudgetAction: bindOperation(executeBudgetActionOperation()),
+    /** Lists tags associated with a budget or budget action resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Creates tags for a budget or budget action resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Deletes tags associated with a budget or budget action resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates a budget. You can change every part of a budget except for the budgetName and the calculatedSpend. When you modify a budget, the calculatedSpend drops to zero until Amazon Web Services has new usage data to use for forecasting. Success means AWS accepted the request. */
+    updateBudget: bindOperation(updateBudgetOperation()),
+    /** Updates a budget action. */
+    updateBudgetAction: bindOperation(updateBudgetActionOperation()),
+    /** Updates a notification. Success means AWS accepted the request. */
+    updateNotification: bindOperation(updateNotificationOperation()),
+    /** Updates a subscriber. Success means AWS accepted the request. */
+    updateSubscriber: bindOperation(updateSubscriberOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeBudgetActionHistoriesPages: bindOperationPages(
+      describeBudgetActionHistoriesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeBudgetActionsForAccountPages: bindOperationPages(
+      describeBudgetActionsForAccountOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeBudgetActionsForBudgetPages: bindOperationPages(
+      describeBudgetActionsForBudgetOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeBudgetNotificationsForAccountPages: bindOperationPages(
+      describeBudgetNotificationsForAccountOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeBudgetPerformanceHistoryPages: bindOperationPages(
+      describeBudgetPerformanceHistoryOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeBudgetSpendPages: bindOperationPages(
+      describeBudgetSpendOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeBudgetSpendForPrincipalPages: bindOperationPages(
+      describeBudgetSpendForPrincipalOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeBudgetsPages: bindOperationPages(
+      describeBudgetsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeNotificationsForBudgetPages: bindOperationPages(
+      describeNotificationsForBudgetOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeSubscribersForNotificationPages: bindOperationPages(
+      describeSubscribersForNotificationOperationDefinition,
+    ),
+  };
+});

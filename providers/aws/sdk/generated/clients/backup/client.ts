@@ -1,10 +1,229 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as FxSchema from "effect/Schema";
-import * as FxStruct from "effect/Struct";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
+import {
+  AlreadyExistsException,
+  AssociateBackupVaultMpaApprovalTeamInput,
+  CancelLegalHoldInput,
+  ConflictException,
+  CreateBackupAccessPointRequest,
+  CreateBackupAccessPointResponseContent,
+  CreateBackupPlanInput,
+  CreateBackupPlanResponseContent,
+  CreateBackupSelectionInput,
+  CreateBackupSelectionResponseContent,
+  CreateBackupVaultInput,
+  CreateBackupVaultResponseContent,
+  CreateFrameworkInput,
+  CreateFrameworkResponseContent,
+  CreateLegalHoldInput,
+  CreateLegalHoldResponseContent,
+  CreateLocalBackupVaultInput,
+  CreateLocalBackupVaultResponseContent,
+  CreateLogicallyAirGappedBackupVaultInput,
+  CreateLogicallyAirGappedBackupVaultResponseContent,
+  CreateReportPlanInput,
+  CreateReportPlanResponseContent,
+  CreateRestoreAccessBackupVaultInput,
+  CreateRestoreAccessBackupVaultResponseContent,
+  CreateRestoreTestingPlanInput,
+  CreateRestoreTestingPlanResponseContent,
+  CreateRestoreTestingSelectionInput,
+  CreateRestoreTestingSelectionResponseContent,
+  CreateTieringConfigurationInput,
+  CreateTieringConfigurationResponseContent,
+  DeleteBackupAccessPointInput,
+  DeleteBackupPlanInput,
+  DeleteBackupPlanResponseContent,
+  DeleteBackupSelectionInput,
+  DeleteBackupVaultAccessPolicyInput,
+  DeleteBackupVaultInput,
+  DeleteBackupVaultLockConfigurationInput,
+  DeleteBackupVaultNotificationsInput,
+  DeleteFrameworkInput,
+  DeleteRecoveryPointInput,
+  DeleteReportPlanInput,
+  DeleteRestoreTestingPlanInput,
+  DeleteRestoreTestingSelectionInput,
+  DeleteTieringConfigurationInput,
+  DependencyFailureException,
+  DescribeBackupAccessPointInput,
+  DescribeBackupAccessPointResponseContent,
+  DescribeBackupJobInput,
+  DescribeBackupJobResponseContent,
+  DescribeBackupVaultInput,
+  DescribeBackupVaultResponseContent,
+  DescribeCopyJobInput,
+  DescribeCopyJobResponseContent,
+  DescribeFrameworkInput,
+  DescribeFrameworkResponseContent,
+  DescribeGlobalSettingsInput,
+  DescribeGlobalSettingsResponseContent,
+  DescribeProtectedResourceInput,
+  DescribeProtectedResourceResponseContent,
+  DescribeRecoveryPointInput,
+  DescribeRecoveryPointResponseContent,
+  DescribeRegionSettingsInput,
+  DescribeRegionSettingsResponseContent,
+  DescribeReportJobInput,
+  DescribeReportJobResponseContent,
+  DescribeReportPlanInput,
+  DescribeReportPlanResponseContent,
+  DescribeRestoreJobInput,
+  DescribeRestoreJobResponseContent,
+  DescribeScanJobInput,
+  DescribeScanJobResponseContent,
+  DisassociateBackupVaultMpaApprovalTeamInput,
+  DisassociateRecoveryPointFromParentInput,
+  DisassociateRecoveryPointInput,
+  ExportBackupPlanTemplateInput,
+  ExportBackupPlanTemplateResponseContent,
+  GetBackupPlanFromJSONInput,
+  GetBackupPlanFromJSONResponseContent,
+  GetBackupPlanFromTemplateInput,
+  GetBackupPlanFromTemplateResponseContent,
+  GetBackupPlanInput,
+  GetBackupPlanResponseContent,
+  GetBackupSelectionInput,
+  GetBackupSelectionResponseContent,
+  GetBackupVaultAccessPolicyInput,
+  GetBackupVaultAccessPolicyResponseContent,
+  GetBackupVaultNotificationsInput,
+  GetBackupVaultNotificationsResponseContent,
+  GetLegalHoldInput,
+  GetLegalHoldResponseContent,
+  GetPITRMalwareScanResultsInput,
+  GetPITRMalwareScanResultsResponseContent,
+  GetRecoveryPointIndexDetailsInput,
+  GetRecoveryPointIndexDetailsResponseContent,
+  GetRecoveryPointRestoreMetadataInput,
+  GetRecoveryPointRestoreMetadataResponseContent,
+  GetRestoreJobMetadataInput,
+  GetRestoreJobMetadataResponseContent,
+  GetRestoreTestingInferredMetadataInput,
+  GetRestoreTestingInferredMetadataResponseContent,
+  GetRestoreTestingPlanInput,
+  GetRestoreTestingPlanResponseContent,
+  GetRestoreTestingSelectionInput,
+  GetRestoreTestingSelectionResponseContent,
+  GetSupportedResourceTypesResponseContent,
+  GetTieringConfigurationInput,
+  GetTieringConfigurationResponseContent,
+  InvalidParameterValueException,
+  InvalidRequestException,
+  InvalidResourceStateException,
+  LimitExceededException,
+  ListBackupAccessPointsByRecoveryPointRequest,
+  ListBackupAccessPointsByRecoveryPointResponseContent,
+  ListBackupAccessPointsByResourceRequest,
+  ListBackupAccessPointsByResourceResponseContent,
+  ListBackupAccessPointsRequest,
+  ListBackupAccessPointsResponseContent,
+  ListBackupJobSummariesInput,
+  ListBackupJobSummariesResponseContent,
+  ListBackupJobsInput,
+  ListBackupJobsResponseContent,
+  ListBackupPlansInput,
+  ListBackupPlansResponseContent,
+  ListBackupPlanTemplatesInput,
+  ListBackupPlanTemplatesResponseContent,
+  ListBackupPlanVersionsInput,
+  ListBackupPlanVersionsResponseContent,
+  ListBackupSelectionsInput,
+  ListBackupSelectionsResponseContent,
+  ListBackupVaultsInput,
+  ListBackupVaultsResponseContent,
+  ListCopyJobSummariesInput,
+  ListCopyJobSummariesResponseContent,
+  ListCopyJobsInput,
+  ListCopyJobsResponseContent,
+  ListFrameworksInput,
+  ListFrameworksResponseContent,
+  ListIndexedRecoveryPointsInput,
+  ListIndexedRecoveryPointsResponseContent,
+  ListLegalHoldsInput,
+  ListLegalHoldsResponseContent,
+  ListProtectedResourcesByBackupVaultInput,
+  ListProtectedResourcesByBackupVaultResponseContent,
+  ListProtectedResourcesInput,
+  ListProtectedResourcesResponseContent,
+  ListRecoveryPointsByBackupVaultInput,
+  ListRecoveryPointsByBackupVaultResponseContent,
+  ListRecoveryPointsByLegalHoldInput,
+  ListRecoveryPointsByLegalHoldResponseContent,
+  ListRecoveryPointsByResourceInput,
+  ListRecoveryPointsByResourceResponseContent,
+  ListReportJobsInput,
+  ListReportJobsResponseContent,
+  ListReportPlansInput,
+  ListReportPlansResponseContent,
+  ListRestoreAccessBackupVaultsInput,
+  ListRestoreAccessBackupVaultsResponseContent,
+  ListRestoreJobSummariesInput,
+  ListRestoreJobSummariesResponseContent,
+  ListRestoreJobsByProtectedResourceInput,
+  ListRestoreJobsByProtectedResourceResponseContent,
+  ListRestoreJobsInput,
+  ListRestoreJobsResponseContent,
+  ListRestoreTestingPlansInput,
+  ListRestoreTestingPlansResponseContent,
+  ListRestoreTestingSelectionsInput,
+  ListRestoreTestingSelectionsResponseContent,
+  ListScanJobSummariesInput,
+  ListScanJobSummariesResponseContent,
+  ListScanJobsInput,
+  ListScanJobsResponseContent,
+  ListTagsInput,
+  ListTagsResponseContent,
+  ListTieringConfigurationsInput,
+  ListTieringConfigurationsResponseContent,
+  MissingParameterValueException,
+  PutBackupVaultAccessPolicyInput,
+  PutBackupVaultLockConfigurationInput,
+  PutBackupVaultNotificationsInput,
+  PutRestoreValidationResultInput,
+  ResourceNotFoundException,
+  RevokeRestoreAccessBackupVaultInput,
+  ServiceUnavailableException,
+  StartBackupJobInput,
+  StartBackupJobResponseContent,
+  StartCopyJobInput,
+  StartCopyJobResponseContent,
+  StartReportJobInput,
+  StartReportJobResponseContent,
+  StartRestoreJobInput,
+  StartRestoreJobResponseContent,
+  StartScanJobInput,
+  StartScanJobResponseContent,
+  StopBackupJobInput,
+  TagResourceInput,
+  Unit,
+  UntagResourceInput,
+  UpdateBackupPlanInput,
+  UpdateBackupPlanResponseContent,
+  UpdateFrameworkInput,
+  UpdateFrameworkResponseContent,
+  UpdateGlobalSettingsInput,
+  UpdateRecoveryPointIndexSettingsInput,
+  UpdateRecoveryPointIndexSettingsResponseContent,
+  UpdateRecoveryPointLifecycleInput,
+  UpdateRecoveryPointLifecycleResponseContent,
+  UpdateRegionSettingsInput,
+  UpdateReportPlanInput,
+  UpdateReportPlanResponseContent,
+  UpdateRestoreTestingPlanInput,
+  UpdateRestoreTestingPlanResponseContent,
+  UpdateRestoreTestingSelectionInput,
+  UpdateRestoreTestingSelectionResponseContent,
+  UpdateTieringConfigurationInput,
+  UpdateTieringConfigurationResponseContent,
+} from "./schemas.js";
 
 export const backupService: AwsServiceDefinition = {
   service: "com.amazonaws.backup#CryoControllerUserManager",
@@ -136,62 +355,62 @@ export const backupService: AwsServiceDefinition = {
 const backupErrorInvalidParameterValueException = {
   name: "InvalidParameterValueException",
   retryable: null,
-  schema: Schemas.InvalidParameterValueException,
+  schema: InvalidParameterValueException,
 };
 
 const backupErrorInvalidRequestException = {
   name: "InvalidRequestException",
   retryable: null,
-  schema: Schemas.InvalidRequestException,
+  schema: InvalidRequestException,
 };
 
 const backupErrorMissingParameterValueException = {
   name: "MissingParameterValueException",
   retryable: null,
-  schema: Schemas.MissingParameterValueException,
+  schema: MissingParameterValueException,
 };
 
 const backupErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const backupErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: null,
-  schema: Schemas.ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const backupErrorInvalidResourceStateException = {
   name: "InvalidResourceStateException",
   retryable: null,
-  schema: Schemas.InvalidResourceStateException,
+  schema: InvalidResourceStateException,
 };
 
 const backupErrorAlreadyExistsException = {
   name: "AlreadyExistsException",
   retryable: null,
-  schema: Schemas.AlreadyExistsException,
+  schema: AlreadyExistsException,
 };
 
 const backupErrorConflictException = {
   name: "ConflictException",
   code: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const backupErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas.LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const backupErrorDependencyFailureException = {
   name: "DependencyFailureException",
   retryable: null,
-  schema: Schemas.DependencyFailureException,
+  schema: DependencyFailureException,
 };
 
 const associateBackupVaultMpaApprovalTeamOperation = () =>
@@ -203,15 +422,15 @@ const associateBackupVaultMpaApprovalTeamOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.AssociateBackupVaultMpaApprovalTeamInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
+      params: AssociateBackupVaultMpaApprovalTeamInput.mapFields(
+        pick(["BackupVaultName"]),
       ),
-      payload: Schemas.AssociateBackupVaultMpaApprovalTeamInput.mapFields(
-        FxStruct.pick(["RequesterComment", "MpaApprovalTeamArn"]),
+      payload: AssociateBackupVaultMpaApprovalTeamInput.mapFields(
+        pick(["RequesterComment", "MpaApprovalTeamArn"]),
       ),
     },
-    input: Schemas.AssociateBackupVaultMpaApprovalTeamInput,
-    output: HttpApiSchema.Empty(204),
+    input: AssociateBackupVaultMpaApprovalTeamInput,
+    output: Empty(204),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -230,20 +449,18 @@ const cancelLegalHoldOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.CancelLegalHoldInput.mapFields(
-        FxStruct.pick(["LegalHoldId"]),
-      ),
-      query: Schemas.CancelLegalHoldInput.mapFields(
-        FxStruct.pick(["CancelDescription", "RetainRecordInDays"]),
+      params: CancelLegalHoldInput.mapFields(pick(["LegalHoldId"])),
+      query: CancelLegalHoldInput.mapFields(
+        pick(["CancelDescription", "RetainRecordInDays"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           CancelDescription: "cancelDescription",
           RetainRecordInDays: "retainRecordInDays",
         }),
       ),
     },
-    input: Schemas.CancelLegalHoldInput,
-    output: HttpApiSchema.Empty(201),
+    input: CancelLegalHoldInput,
+    output: Empty(201),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidResourceStateException,
@@ -262,8 +479,8 @@ const createBackupAccessPointOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas.CreateBackupAccessPointRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateBackupAccessPointRequest.mapFields(
+        pick([
           "AccessPointMetadata",
           "AccessPointPolicy",
           "RecoveryPointArn",
@@ -272,8 +489,8 @@ const createBackupAccessPointOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateBackupAccessPointRequest,
-    output: Schemas.CreateBackupAccessPointResponseContent,
+    input: CreateBackupAccessPointRequest,
+    output: CreateBackupAccessPointResponseContent,
     errors: [
       backupErrorAlreadyExistsException,
       backupErrorConflictException,
@@ -296,12 +513,12 @@ const createBackupPlanOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreateBackupPlanInput.mapFields(
-        FxStruct.pick(["BackupPlan", "BackupPlanTags", "CreatorRequestId"]),
+      payload: CreateBackupPlanInput.mapFields(
+        pick(["BackupPlan", "BackupPlanTags", "CreatorRequestId"]),
       ),
     },
-    input: Schemas.CreateBackupPlanInput,
-    output: Schemas.CreateBackupPlanResponseContent,
+    input: CreateBackupPlanInput,
+    output: CreateBackupPlanResponseContent,
     errors: [
       backupErrorAlreadyExistsException,
       backupErrorInvalidParameterValueException,
@@ -321,15 +538,13 @@ const createBackupSelectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateBackupSelectionInput.mapFields(
-        FxStruct.pick(["BackupPlanId"]),
-      ),
-      payload: Schemas.CreateBackupSelectionInput.mapFields(
-        FxStruct.pick(["BackupSelection", "CreatorRequestId"]),
+      params: CreateBackupSelectionInput.mapFields(pick(["BackupPlanId"])),
+      payload: CreateBackupSelectionInput.mapFields(
+        pick(["BackupSelection", "CreatorRequestId"]),
       ),
     },
-    input: Schemas.CreateBackupSelectionInput,
-    output: Schemas.CreateBackupSelectionResponseContent,
+    input: CreateBackupSelectionInput,
+    output: CreateBackupSelectionResponseContent,
     errors: [
       backupErrorAlreadyExistsException,
       backupErrorInvalidParameterValueException,
@@ -349,19 +564,13 @@ const createBackupVaultOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateBackupVaultInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
-      ),
-      payload: Schemas.CreateBackupVaultInput.mapFields(
-        FxStruct.pick([
-          "BackupVaultTags",
-          "EncryptionKeyArn",
-          "CreatorRequestId",
-        ]),
+      params: CreateBackupVaultInput.mapFields(pick(["BackupVaultName"])),
+      payload: CreateBackupVaultInput.mapFields(
+        pick(["BackupVaultTags", "EncryptionKeyArn", "CreatorRequestId"]),
       ),
     },
-    input: Schemas.CreateBackupVaultInput,
-    output: Schemas.CreateBackupVaultResponseContent,
+    input: CreateBackupVaultInput,
+    output: CreateBackupVaultResponseContent,
     errors: [
       backupErrorAlreadyExistsException,
       backupErrorInvalidParameterValueException,
@@ -381,8 +590,8 @@ const createFrameworkOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreateFrameworkInput.mapFields(
-        FxStruct.pick([
+      payload: CreateFrameworkInput.mapFields(
+        pick([
           "IdempotencyToken",
           "FrameworkControls",
           "FrameworkName",
@@ -391,8 +600,8 @@ const createFrameworkOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateFrameworkInput,
-    output: Schemas.CreateFrameworkResponseContent,
+    input: CreateFrameworkInput,
+    output: CreateFrameworkResponseContent,
     errors: [
       backupErrorAlreadyExistsException,
       backupErrorInvalidParameterValueException,
@@ -412,8 +621,8 @@ const createLegalHoldOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreateLegalHoldInput.mapFields(
-        FxStruct.pick([
+      payload: CreateLegalHoldInput.mapFields(
+        pick([
           "IdempotencyToken",
           "Description",
           "RecoveryPointSelection",
@@ -422,12 +631,44 @@ const createLegalHoldOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateLegalHoldInput,
-    output: Schemas.CreateLegalHoldResponseContent,
+    input: CreateLegalHoldInput,
+    output: CreateLegalHoldResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorLimitExceededException,
       backupErrorMissingParameterValueException,
+      backupErrorServiceUnavailableException,
+    ],
+  }) as const;
+
+const createLocalBackupVaultOperation = () =>
+  ({
+    name: "CreateLocalBackupVault",
+    method: "PUT",
+    path: "/local-backup-vaults/:BackupVaultName",
+    idempotencyTokens: ["CreatorRequestId"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: CreateLocalBackupVaultInput.mapFields(pick(["BackupVaultName"])),
+      payload: CreateLocalBackupVaultInput.mapFields(
+        pick([
+          "BackupVaultTags",
+          "EncryptionKeyArn",
+          "ApplianceArn",
+          "CreatorRequestId",
+        ]),
+      ),
+    },
+    input: CreateLocalBackupVaultInput,
+    output: CreateLocalBackupVaultResponseContent,
+    errors: [
+      backupErrorAlreadyExistsException,
+      backupErrorInvalidParameterValueException,
+      backupErrorLimitExceededException,
+      backupErrorMissingParameterValueException,
+      backupErrorResourceNotFoundException,
       backupErrorServiceUnavailableException,
     ],
   }) as const;
@@ -442,11 +683,11 @@ const createLogicallyAirGappedBackupVaultOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateLogicallyAirGappedBackupVaultInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
+      params: CreateLogicallyAirGappedBackupVaultInput.mapFields(
+        pick(["BackupVaultName"]),
       ),
-      payload: Schemas.CreateLogicallyAirGappedBackupVaultInput.mapFields(
-        FxStruct.pick([
+      payload: CreateLogicallyAirGappedBackupVaultInput.mapFields(
+        pick([
           "BackupVaultTags",
           "EncryptionKeyArn",
           "MaxRetentionDays",
@@ -455,8 +696,8 @@ const createLogicallyAirGappedBackupVaultOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateLogicallyAirGappedBackupVaultInput,
-    output: Schemas.CreateLogicallyAirGappedBackupVaultResponseContent,
+    input: CreateLogicallyAirGappedBackupVaultInput,
+    output: CreateLogicallyAirGappedBackupVaultResponseContent,
     errors: [
       backupErrorAlreadyExistsException,
       backupErrorInvalidParameterValueException,
@@ -477,8 +718,8 @@ const createReportPlanOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreateReportPlanInput.mapFields(
-        FxStruct.pick([
+      payload: CreateReportPlanInput.mapFields(
+        pick([
           "ReportSetting",
           "IdempotencyToken",
           "ReportPlanDescription",
@@ -488,8 +729,8 @@ const createReportPlanOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateReportPlanInput,
-    output: Schemas.CreateReportPlanResponseContent,
+    input: CreateReportPlanInput,
+    output: CreateReportPlanResponseContent,
     errors: [
       backupErrorAlreadyExistsException,
       backupErrorInvalidParameterValueException,
@@ -509,8 +750,8 @@ const createRestoreAccessBackupVaultOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreateRestoreAccessBackupVaultInput.mapFields(
-        FxStruct.pick([
+      payload: CreateRestoreAccessBackupVaultInput.mapFields(
+        pick([
           "BackupVaultTags",
           "BackupVaultName",
           "RequesterComment",
@@ -519,8 +760,8 @@ const createRestoreAccessBackupVaultOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateRestoreAccessBackupVaultInput,
-    output: Schemas.CreateRestoreAccessBackupVaultResponseContent,
+    input: CreateRestoreAccessBackupVaultInput,
+    output: CreateRestoreAccessBackupVaultResponseContent,
     errors: [
       backupErrorAlreadyExistsException,
       backupErrorInvalidParameterValueException,
@@ -541,12 +782,12 @@ const createRestoreTestingPlanOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas.CreateRestoreTestingPlanInput.mapFields(
-        FxStruct.pick(["RestoreTestingPlan", "CreatorRequestId", "Tags"]),
+      payload: CreateRestoreTestingPlanInput.mapFields(
+        pick(["RestoreTestingPlan", "CreatorRequestId", "Tags"]),
       ),
     },
-    input: Schemas.CreateRestoreTestingPlanInput,
-    output: Schemas.CreateRestoreTestingPlanResponseContent,
+    input: CreateRestoreTestingPlanInput,
+    output: CreateRestoreTestingPlanResponseContent,
     errors: [
       backupErrorAlreadyExistsException,
       backupErrorConflictException,
@@ -566,15 +807,15 @@ const createRestoreTestingSelectionOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.CreateRestoreTestingSelectionInput.mapFields(
-        FxStruct.pick(["RestoreTestingPlanName"]),
+      params: CreateRestoreTestingSelectionInput.mapFields(
+        pick(["RestoreTestingPlanName"]),
       ),
-      payload: Schemas.CreateRestoreTestingSelectionInput.mapFields(
-        FxStruct.pick(["RestoreTestingSelection", "CreatorRequestId"]),
+      payload: CreateRestoreTestingSelectionInput.mapFields(
+        pick(["RestoreTestingSelection", "CreatorRequestId"]),
       ),
     },
-    input: Schemas.CreateRestoreTestingSelectionInput,
-    output: Schemas.CreateRestoreTestingSelectionResponseContent,
+    input: CreateRestoreTestingSelectionInput,
+    output: CreateRestoreTestingSelectionResponseContent,
     errors: [
       backupErrorAlreadyExistsException,
       backupErrorInvalidParameterValueException,
@@ -595,16 +836,16 @@ const createTieringConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreateTieringConfigurationInput.mapFields(
-        FxStruct.pick([
+      payload: CreateTieringConfigurationInput.mapFields(
+        pick([
           "TieringConfigurationTags",
           "CreatorRequestId",
           "TieringConfiguration",
         ]),
       ),
     },
-    input: Schemas.CreateTieringConfigurationInput,
-    output: Schemas.CreateTieringConfigurationResponseContent,
+    input: CreateTieringConfigurationInput,
+    output: CreateTieringConfigurationResponseContent,
     errors: [
       backupErrorAlreadyExistsException,
       backupErrorConflictException,
@@ -624,12 +865,10 @@ const deleteBackupAccessPointOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteBackupAccessPointInput.mapFields(
-        FxStruct.pick(["AccessPointArn"]),
-      ),
+      params: DeleteBackupAccessPointInput.mapFields(pick(["AccessPointArn"])),
     },
-    input: Schemas.DeleteBackupAccessPointInput,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBackupAccessPointInput,
+    output: Empty(204),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -648,12 +887,10 @@ const deleteBackupPlanOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteBackupPlanInput.mapFields(
-        FxStruct.pick(["BackupPlanId"]),
-      ),
+      params: DeleteBackupPlanInput.mapFields(pick(["BackupPlanId"])),
     },
-    input: Schemas.DeleteBackupPlanInput,
-    output: Schemas.DeleteBackupPlanResponseContent,
+    input: DeleteBackupPlanInput,
+    output: DeleteBackupPlanResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -672,12 +909,12 @@ const deleteBackupSelectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteBackupSelectionInput.mapFields(
-        FxStruct.pick(["BackupPlanId", "SelectionId"]),
+      params: DeleteBackupSelectionInput.mapFields(
+        pick(["BackupPlanId", "SelectionId"]),
       ),
     },
-    input: Schemas.DeleteBackupSelectionInput,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteBackupSelectionInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -695,13 +932,12 @@ const deleteBackupVaultOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteBackupVaultInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
-      ),
+      params: DeleteBackupVaultInput.mapFields(pick(["BackupVaultName"])),
     },
-    input: Schemas.DeleteBackupVaultInput,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteBackupVaultInput,
+    output: Empty(200),
     errors: [
+      backupErrorConflictException,
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
       backupErrorMissingParameterValueException,
@@ -719,12 +955,12 @@ const deleteBackupVaultAccessPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteBackupVaultAccessPolicyInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
+      params: DeleteBackupVaultAccessPolicyInput.mapFields(
+        pick(["BackupVaultName"]),
       ),
     },
-    input: Schemas.DeleteBackupVaultAccessPolicyInput,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteBackupVaultAccessPolicyInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -742,12 +978,12 @@ const deleteBackupVaultLockConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteBackupVaultLockConfigurationInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
+      params: DeleteBackupVaultLockConfigurationInput.mapFields(
+        pick(["BackupVaultName"]),
       ),
     },
-    input: Schemas.DeleteBackupVaultLockConfigurationInput,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteBackupVaultLockConfigurationInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -766,12 +1002,12 @@ const deleteBackupVaultNotificationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteBackupVaultNotificationsInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
+      params: DeleteBackupVaultNotificationsInput.mapFields(
+        pick(["BackupVaultName"]),
       ),
     },
-    input: Schemas.DeleteBackupVaultNotificationsInput,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteBackupVaultNotificationsInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -789,12 +1025,10 @@ const deleteFrameworkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteFrameworkInput.mapFields(
-        FxStruct.pick(["FrameworkName"]),
-      ),
+      params: DeleteFrameworkInput.mapFields(pick(["FrameworkName"])),
     },
-    input: Schemas.DeleteFrameworkInput,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteFrameworkInput,
+    output: Empty(200),
     errors: [
       backupErrorConflictException,
       backupErrorInvalidParameterValueException,
@@ -813,12 +1047,12 @@ const deleteRecoveryPointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteRecoveryPointInput.mapFields(
-        FxStruct.pick(["BackupVaultName", "RecoveryPointArn"]),
+      params: DeleteRecoveryPointInput.mapFields(
+        pick(["BackupVaultName", "RecoveryPointArn"]),
       ),
     },
-    input: Schemas.DeleteRecoveryPointInput,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteRecoveryPointInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -838,12 +1072,10 @@ const deleteReportPlanOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteReportPlanInput.mapFields(
-        FxStruct.pick(["ReportPlanName"]),
-      ),
+      params: DeleteReportPlanInput.mapFields(pick(["ReportPlanName"])),
     },
-    input: Schemas.DeleteReportPlanInput,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteReportPlanInput,
+    output: Empty(200),
     errors: [
       backupErrorConflictException,
       backupErrorInvalidParameterValueException,
@@ -862,12 +1094,12 @@ const deleteRestoreTestingPlanOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteRestoreTestingPlanInput.mapFields(
-        FxStruct.pick(["RestoreTestingPlanName"]),
+      params: DeleteRestoreTestingPlanInput.mapFields(
+        pick(["RestoreTestingPlanName"]),
       ),
     },
-    input: Schemas.DeleteRestoreTestingPlanInput,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteRestoreTestingPlanInput,
+    output: Empty(204),
     errors: [
       backupErrorInvalidRequestException,
       backupErrorServiceUnavailableException,
@@ -883,15 +1115,12 @@ const deleteRestoreTestingSelectionOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteRestoreTestingSelectionInput.mapFields(
-        FxStruct.pick([
-          "RestoreTestingSelectionName",
-          "RestoreTestingPlanName",
-        ]),
+      params: DeleteRestoreTestingSelectionInput.mapFields(
+        pick(["RestoreTestingSelectionName", "RestoreTestingPlanName"]),
       ),
     },
-    input: Schemas.DeleteRestoreTestingSelectionInput,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteRestoreTestingSelectionInput,
+    output: Empty(204),
     errors: [
       backupErrorResourceNotFoundException,
       backupErrorServiceUnavailableException,
@@ -907,12 +1136,12 @@ const deleteTieringConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteTieringConfigurationInput.mapFields(
-        FxStruct.pick(["TieringConfigurationName"]),
+      params: DeleteTieringConfigurationInput.mapFields(
+        pick(["TieringConfigurationName"]),
       ),
     },
-    input: Schemas.DeleteTieringConfigurationInput,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteTieringConfigurationInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -930,12 +1159,12 @@ const describeBackupAccessPointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeBackupAccessPointInput.mapFields(
-        FxStruct.pick(["AccessPointArn"]),
+      params: DescribeBackupAccessPointInput.mapFields(
+        pick(["AccessPointArn"]),
       ),
     },
-    input: Schemas.DescribeBackupAccessPointInput,
-    output: Schemas.DescribeBackupAccessPointResponseContent,
+    input: DescribeBackupAccessPointInput,
+    output: DescribeBackupAccessPointResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -954,12 +1183,10 @@ const describeBackupJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeBackupJobInput.mapFields(
-        FxStruct.pick(["BackupJobId"]),
-      ),
+      params: DescribeBackupJobInput.mapFields(pick(["BackupJobId"])),
     },
-    input: Schemas.DescribeBackupJobInput,
-    output: Schemas.DescribeBackupJobResponseContent,
+    input: DescribeBackupJobInput,
+    output: DescribeBackupJobResponseContent,
     errors: [
       backupErrorDependencyFailureException,
       backupErrorInvalidParameterValueException,
@@ -978,19 +1205,17 @@ const describeBackupVaultOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeBackupVaultInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
-      ),
-      query: Schemas.DescribeBackupVaultInput.mapFields(
-        FxStruct.pick(["BackupVaultAccountId"]),
+      params: DescribeBackupVaultInput.mapFields(pick(["BackupVaultName"])),
+      query: DescribeBackupVaultInput.mapFields(
+        pick(["BackupVaultAccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           BackupVaultAccountId: "backupVaultAccountId",
         }),
       ),
     },
-    input: Schemas.DescribeBackupVaultInput,
-    output: Schemas.DescribeBackupVaultResponseContent,
+    input: DescribeBackupVaultInput,
+    output: DescribeBackupVaultResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1008,12 +1233,10 @@ const describeCopyJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeCopyJobInput.mapFields(
-        FxStruct.pick(["CopyJobId"]),
-      ),
+      params: DescribeCopyJobInput.mapFields(pick(["CopyJobId"])),
     },
-    input: Schemas.DescribeCopyJobInput,
-    output: Schemas.DescribeCopyJobResponseContent,
+    input: DescribeCopyJobInput,
+    output: DescribeCopyJobResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1031,12 +1254,10 @@ const describeFrameworkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeFrameworkInput.mapFields(
-        FxStruct.pick(["FrameworkName"]),
-      ),
+      params: DescribeFrameworkInput.mapFields(pick(["FrameworkName"])),
     },
-    input: Schemas.DescribeFrameworkInput,
-    output: Schemas.DescribeFrameworkResponseContent,
+    input: DescribeFrameworkInput,
+    output: DescribeFrameworkResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1054,8 +1275,8 @@ const describeGlobalSettingsOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas.DescribeGlobalSettingsInput,
-    output: Schemas.DescribeGlobalSettingsResponseContent,
+    input: DescribeGlobalSettingsInput,
+    output: DescribeGlobalSettingsResponseContent,
     errors: [
       backupErrorInvalidRequestException,
       backupErrorServiceUnavailableException,
@@ -1071,12 +1292,10 @@ const describeProtectedResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeProtectedResourceInput.mapFields(
-        FxStruct.pick(["ResourceArn"]),
-      ),
+      params: DescribeProtectedResourceInput.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas.DescribeProtectedResourceInput,
-    output: Schemas.DescribeProtectedResourceResponseContent,
+    input: DescribeProtectedResourceInput,
+    output: DescribeProtectedResourceResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1094,19 +1313,19 @@ const describeRecoveryPointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeRecoveryPointInput.mapFields(
-        FxStruct.pick(["BackupVaultName", "RecoveryPointArn"]),
+      params: DescribeRecoveryPointInput.mapFields(
+        pick(["BackupVaultName", "RecoveryPointArn"]),
       ),
-      query: Schemas.DescribeRecoveryPointInput.mapFields(
-        FxStruct.pick(["BackupVaultAccountId"]),
+      query: DescribeRecoveryPointInput.mapFields(
+        pick(["BackupVaultAccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           BackupVaultAccountId: "backupVaultAccountId",
         }),
       ),
     },
-    input: Schemas.DescribeRecoveryPointInput,
-    output: Schemas.DescribeRecoveryPointResponseContent,
+    input: DescribeRecoveryPointInput,
+    output: DescribeRecoveryPointResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1124,8 +1343,8 @@ const describeRegionSettingsOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas.DescribeRegionSettingsInput,
-    output: Schemas.DescribeRegionSettingsResponseContent,
+    input: DescribeRegionSettingsInput,
+    output: DescribeRegionSettingsResponseContent,
     errors: [backupErrorServiceUnavailableException],
   }) as const;
 
@@ -1138,12 +1357,10 @@ const describeReportJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeReportJobInput.mapFields(
-        FxStruct.pick(["ReportJobId"]),
-      ),
+      params: DescribeReportJobInput.mapFields(pick(["ReportJobId"])),
     },
-    input: Schemas.DescribeReportJobInput,
-    output: Schemas.DescribeReportJobResponseContent,
+    input: DescribeReportJobInput,
+    output: DescribeReportJobResponseContent,
     errors: [
       backupErrorMissingParameterValueException,
       backupErrorResourceNotFoundException,
@@ -1160,12 +1377,10 @@ const describeReportPlanOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeReportPlanInput.mapFields(
-        FxStruct.pick(["ReportPlanName"]),
-      ),
+      params: DescribeReportPlanInput.mapFields(pick(["ReportPlanName"])),
     },
-    input: Schemas.DescribeReportPlanInput,
-    output: Schemas.DescribeReportPlanResponseContent,
+    input: DescribeReportPlanInput,
+    output: DescribeReportPlanResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1183,12 +1398,10 @@ const describeRestoreJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeRestoreJobInput.mapFields(
-        FxStruct.pick(["RestoreJobId"]),
-      ),
+      params: DescribeRestoreJobInput.mapFields(pick(["RestoreJobId"])),
     },
-    input: Schemas.DescribeRestoreJobInput,
-    output: Schemas.DescribeRestoreJobResponseContent,
+    input: DescribeRestoreJobInput,
+    output: DescribeRestoreJobResponseContent,
     errors: [
       backupErrorDependencyFailureException,
       backupErrorInvalidParameterValueException,
@@ -1207,12 +1420,10 @@ const describeScanJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeScanJobInput.mapFields(
-        FxStruct.pick(["ScanJobId"]),
-      ),
+      params: DescribeScanJobInput.mapFields(pick(["ScanJobId"])),
     },
-    input: Schemas.DescribeScanJobInput,
-    output: Schemas.DescribeScanJobResponseContent,
+    input: DescribeScanJobInput,
+    output: DescribeScanJobResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1230,15 +1441,15 @@ const disassociateBackupVaultMpaApprovalTeamOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DisassociateBackupVaultMpaApprovalTeamInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
+      params: DisassociateBackupVaultMpaApprovalTeamInput.mapFields(
+        pick(["BackupVaultName"]),
       ),
-      payload: Schemas.DisassociateBackupVaultMpaApprovalTeamInput.mapFields(
-        FxStruct.pick(["RequesterComment"]),
+      payload: DisassociateBackupVaultMpaApprovalTeamInput.mapFields(
+        pick(["RequesterComment"]),
       ),
     },
-    input: Schemas.DisassociateBackupVaultMpaApprovalTeamInput,
-    output: HttpApiSchema.Empty(204),
+    input: DisassociateBackupVaultMpaApprovalTeamInput,
+    output: Empty(204),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -1257,12 +1468,12 @@ const disassociateRecoveryPointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DisassociateRecoveryPointInput.mapFields(
-        FxStruct.pick(["BackupVaultName", "RecoveryPointArn"]),
+      params: DisassociateRecoveryPointInput.mapFields(
+        pick(["BackupVaultName", "RecoveryPointArn"]),
       ),
     },
-    input: Schemas.DisassociateRecoveryPointInput,
-    output: HttpApiSchema.Empty(200),
+    input: DisassociateRecoveryPointInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -1282,12 +1493,12 @@ const disassociateRecoveryPointFromParentOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DisassociateRecoveryPointFromParentInput.mapFields(
-        FxStruct.pick(["BackupVaultName", "RecoveryPointArn"]),
+      params: DisassociateRecoveryPointFromParentInput.mapFields(
+        pick(["BackupVaultName", "RecoveryPointArn"]),
       ),
     },
-    input: Schemas.DisassociateRecoveryPointFromParentInput,
-    output: HttpApiSchema.Empty(204),
+    input: DisassociateRecoveryPointFromParentInput,
+    output: Empty(204),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -1306,12 +1517,10 @@ const exportBackupPlanTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ExportBackupPlanTemplateInput.mapFields(
-        FxStruct.pick(["BackupPlanId"]),
-      ),
+      params: ExportBackupPlanTemplateInput.mapFields(pick(["BackupPlanId"])),
     },
-    input: Schemas.ExportBackupPlanTemplateInput,
-    output: Schemas.ExportBackupPlanTemplateResponseContent,
+    input: ExportBackupPlanTemplateInput,
+    output: ExportBackupPlanTemplateResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1329,19 +1538,17 @@ const getBackupPlanOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetBackupPlanInput.mapFields(
-        FxStruct.pick(["BackupPlanId"]),
-      ),
-      query: Schemas.GetBackupPlanInput.mapFields(
-        FxStruct.pick(["VersionId", "MaxScheduledRunsPreview"]),
+      params: GetBackupPlanInput.mapFields(pick(["BackupPlanId"])),
+      query: GetBackupPlanInput.mapFields(
+        pick(["VersionId", "MaxScheduledRunsPreview"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           VersionId: "versionId",
         }),
       ),
     },
-    input: Schemas.GetBackupPlanInput,
-    output: Schemas.GetBackupPlanResponseContent,
+    input: GetBackupPlanInput,
+    output: GetBackupPlanResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1359,12 +1566,12 @@ const getBackupPlanFromJSONOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.GetBackupPlanFromJSONInput.mapFields(
-        FxStruct.pick(["BackupPlanTemplateJson"]),
+      payload: GetBackupPlanFromJSONInput.mapFields(
+        pick(["BackupPlanTemplateJson"]),
       ),
     },
-    input: Schemas.GetBackupPlanFromJSONInput,
-    output: Schemas.GetBackupPlanFromJSONResponseContent,
+    input: GetBackupPlanFromJSONInput,
+    output: GetBackupPlanFromJSONResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -1383,12 +1590,12 @@ const getBackupPlanFromTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetBackupPlanFromTemplateInput.mapFields(
-        FxStruct.pick(["BackupPlanTemplateId"]),
+      params: GetBackupPlanFromTemplateInput.mapFields(
+        pick(["BackupPlanTemplateId"]),
       ),
     },
-    input: Schemas.GetBackupPlanFromTemplateInput,
-    output: Schemas.GetBackupPlanFromTemplateResponseContent,
+    input: GetBackupPlanFromTemplateInput,
+    output: GetBackupPlanFromTemplateResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1406,12 +1613,12 @@ const getBackupSelectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetBackupSelectionInput.mapFields(
-        FxStruct.pick(["BackupPlanId", "SelectionId"]),
+      params: GetBackupSelectionInput.mapFields(
+        pick(["BackupPlanId", "SelectionId"]),
       ),
     },
-    input: Schemas.GetBackupSelectionInput,
-    output: Schemas.GetBackupSelectionResponseContent,
+    input: GetBackupSelectionInput,
+    output: GetBackupSelectionResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1429,12 +1636,12 @@ const getBackupVaultAccessPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetBackupVaultAccessPolicyInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
+      params: GetBackupVaultAccessPolicyInput.mapFields(
+        pick(["BackupVaultName"]),
       ),
     },
-    input: Schemas.GetBackupVaultAccessPolicyInput,
-    output: Schemas.GetBackupVaultAccessPolicyResponseContent,
+    input: GetBackupVaultAccessPolicyInput,
+    output: GetBackupVaultAccessPolicyResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1452,12 +1659,12 @@ const getBackupVaultNotificationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetBackupVaultNotificationsInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
+      params: GetBackupVaultNotificationsInput.mapFields(
+        pick(["BackupVaultName"]),
       ),
     },
-    input: Schemas.GetBackupVaultNotificationsInput,
-    output: Schemas.GetBackupVaultNotificationsResponseContent,
+    input: GetBackupVaultNotificationsInput,
+    output: GetBackupVaultNotificationsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1475,12 +1682,10 @@ const getLegalHoldOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetLegalHoldInput.mapFields(
-        FxStruct.pick(["LegalHoldId"]),
-      ),
+      params: GetLegalHoldInput.mapFields(pick(["LegalHoldId"])),
     },
-    input: Schemas.GetLegalHoldInput,
-    output: Schemas.GetLegalHoldResponseContent,
+    input: GetLegalHoldInput,
+    output: GetLegalHoldResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1498,8 +1703,8 @@ const getPITRMalwareScanResultsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.GetPITRMalwareScanResultsInput.mapFields(
-        FxStruct.pick([
+      query: GetPITRMalwareScanResultsInput.mapFields(
+        pick([
           "BackupVaultName",
           "ScanEndTime",
           "MalwareScanner",
@@ -1507,8 +1712,8 @@ const getPITRMalwareScanResultsOperation = () =>
         ]),
       ),
     },
-    input: Schemas.GetPITRMalwareScanResultsInput,
-    output: Schemas.GetPITRMalwareScanResultsResponseContent,
+    input: GetPITRMalwareScanResultsInput,
+    output: GetPITRMalwareScanResultsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1526,12 +1731,12 @@ const getRecoveryPointIndexDetailsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetRecoveryPointIndexDetailsInput.mapFields(
-        FxStruct.pick(["BackupVaultName", "RecoveryPointArn"]),
+      params: GetRecoveryPointIndexDetailsInput.mapFields(
+        pick(["BackupVaultName", "RecoveryPointArn"]),
       ),
     },
-    input: Schemas.GetRecoveryPointIndexDetailsInput,
-    output: Schemas.GetRecoveryPointIndexDetailsResponseContent,
+    input: GetRecoveryPointIndexDetailsInput,
+    output: GetRecoveryPointIndexDetailsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1549,19 +1754,19 @@ const getRecoveryPointRestoreMetadataOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetRecoveryPointRestoreMetadataInput.mapFields(
-        FxStruct.pick(["BackupVaultName", "RecoveryPointArn"]),
+      params: GetRecoveryPointRestoreMetadataInput.mapFields(
+        pick(["BackupVaultName", "RecoveryPointArn"]),
       ),
-      query: Schemas.GetRecoveryPointRestoreMetadataInput.mapFields(
-        FxStruct.pick(["BackupVaultAccountId"]),
+      query: GetRecoveryPointRestoreMetadataInput.mapFields(
+        pick(["BackupVaultAccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           BackupVaultAccountId: "backupVaultAccountId",
         }),
       ),
     },
-    input: Schemas.GetRecoveryPointRestoreMetadataInput,
-    output: Schemas.GetRecoveryPointRestoreMetadataResponseContent,
+    input: GetRecoveryPointRestoreMetadataInput,
+    output: GetRecoveryPointRestoreMetadataResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1579,12 +1784,10 @@ const getRestoreJobMetadataOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetRestoreJobMetadataInput.mapFields(
-        FxStruct.pick(["RestoreJobId"]),
-      ),
+      params: GetRestoreJobMetadataInput.mapFields(pick(["RestoreJobId"])),
     },
-    input: Schemas.GetRestoreJobMetadataInput,
-    output: Schemas.GetRestoreJobMetadataResponseContent,
+    input: GetRestoreJobMetadataInput,
+    output: GetRestoreJobMetadataResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1602,16 +1805,12 @@ const getRestoreTestingInferredMetadataOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.GetRestoreTestingInferredMetadataInput.mapFields(
-        FxStruct.pick([
-          "BackupVaultName",
-          "RecoveryPointArn",
-          "BackupVaultAccountId",
-        ]),
+      query: GetRestoreTestingInferredMetadataInput.mapFields(
+        pick(["BackupVaultName", "RecoveryPointArn", "BackupVaultAccountId"]),
       ),
     },
-    input: Schemas.GetRestoreTestingInferredMetadataInput,
-    output: Schemas.GetRestoreTestingInferredMetadataResponseContent,
+    input: GetRestoreTestingInferredMetadataInput,
+    output: GetRestoreTestingInferredMetadataResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1629,12 +1828,12 @@ const getRestoreTestingPlanOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetRestoreTestingPlanInput.mapFields(
-        FxStruct.pick(["RestoreTestingPlanName"]),
+      params: GetRestoreTestingPlanInput.mapFields(
+        pick(["RestoreTestingPlanName"]),
       ),
     },
-    input: Schemas.GetRestoreTestingPlanInput,
-    output: Schemas.GetRestoreTestingPlanResponseContent,
+    input: GetRestoreTestingPlanInput,
+    output: GetRestoreTestingPlanResponseContent,
     errors: [
       backupErrorResourceNotFoundException,
       backupErrorServiceUnavailableException,
@@ -1650,15 +1849,12 @@ const getRestoreTestingSelectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetRestoreTestingSelectionInput.mapFields(
-        FxStruct.pick([
-          "RestoreTestingSelectionName",
-          "RestoreTestingPlanName",
-        ]),
+      params: GetRestoreTestingSelectionInput.mapFields(
+        pick(["RestoreTestingSelectionName", "RestoreTestingPlanName"]),
       ),
     },
-    input: Schemas.GetRestoreTestingSelectionInput,
-    output: Schemas.GetRestoreTestingSelectionResponseContent,
+    input: GetRestoreTestingSelectionInput,
+    output: GetRestoreTestingSelectionResponseContent,
     errors: [
       backupErrorResourceNotFoundException,
       backupErrorServiceUnavailableException,
@@ -1674,8 +1870,8 @@ const getSupportedResourceTypesOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas.Unit,
-    output: Schemas.GetSupportedResourceTypesResponseContent,
+    input: Unit,
+    output: GetSupportedResourceTypesResponseContent,
     errors: [backupErrorServiceUnavailableException],
   }) as const;
 
@@ -1688,12 +1884,12 @@ const getTieringConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetTieringConfigurationInput.mapFields(
-        FxStruct.pick(["TieringConfigurationName"]),
+      params: GetTieringConfigurationInput.mapFields(
+        pick(["TieringConfigurationName"]),
       ),
     },
-    input: Schemas.GetTieringConfigurationInput,
-    output: Schemas.GetTieringConfigurationResponseContent,
+    input: GetTieringConfigurationInput,
+    output: GetTieringConfigurationResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1715,12 +1911,12 @@ const listBackupAccessPointsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListBackupAccessPointsRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListBackupAccessPointsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas.ListBackupAccessPointsRequest,
-    output: Schemas.ListBackupAccessPointsResponseContent,
+    input: ListBackupAccessPointsRequest,
+    output: ListBackupAccessPointsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -1740,15 +1936,15 @@ const listBackupAccessPointsByRecoveryPointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListBackupAccessPointsByRecoveryPointRequest.mapFields(
-        FxStruct.pick(["RecoveryPointArn"]),
+      params: ListBackupAccessPointsByRecoveryPointRequest.mapFields(
+        pick(["RecoveryPointArn"]),
       ),
-      query: Schemas.ListBackupAccessPointsByRecoveryPointRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListBackupAccessPointsByRecoveryPointRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas.ListBackupAccessPointsByRecoveryPointRequest,
-    output: Schemas.ListBackupAccessPointsByRecoveryPointResponseContent,
+    input: ListBackupAccessPointsByRecoveryPointRequest,
+    output: ListBackupAccessPointsByRecoveryPointResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -1768,15 +1964,15 @@ const listBackupAccessPointsByResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListBackupAccessPointsByResourceRequest.mapFields(
-        FxStruct.pick(["ResourceArn"]),
+      params: ListBackupAccessPointsByResourceRequest.mapFields(
+        pick(["ResourceArn"]),
       ),
-      query: Schemas.ListBackupAccessPointsByResourceRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListBackupAccessPointsByResourceRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas.ListBackupAccessPointsByResourceRequest,
-    output: Schemas.ListBackupAccessPointsByResourceResponseContent,
+    input: ListBackupAccessPointsByResourceRequest,
+    output: ListBackupAccessPointsByResourceResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -1796,8 +1992,8 @@ const listBackupJobSummariesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListBackupJobSummariesInput.mapFields(
-        FxStruct.pick([
+      query: ListBackupJobSummariesInput.mapFields(
+        pick([
           "AggregationPeriod",
           "AccountId",
           "NextToken",
@@ -1808,8 +2004,8 @@ const listBackupJobSummariesOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListBackupJobSummariesInput,
-    output: Schemas.ListBackupJobSummariesResponseContent,
+    input: ListBackupJobSummariesInput,
+    output: ListBackupJobSummariesResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -1829,8 +2025,8 @@ const listBackupJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListBackupJobsInput.mapFields(
-        FxStruct.pick([
+      query: ListBackupJobsInput.mapFields(
+        pick([
           "ByResourceType",
           "ByBackupVaultName",
           "NextToken",
@@ -1846,7 +2042,7 @@ const listBackupJobsOperation = () =>
           "ByCompleteBefore",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ByResourceType: "resourceType",
           ByBackupVaultName: "backupVaultName",
           NextToken: "nextToken",
@@ -1863,8 +2059,8 @@ const listBackupJobsOperation = () =>
         }),
       ),
     },
-    input: Schemas.ListBackupJobsInput,
-    output: Schemas.ListBackupJobsResponseContent,
+    input: ListBackupJobsInput,
+    output: ListBackupJobsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -1884,17 +2080,17 @@ const listBackupPlanTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListBackupPlanTemplatesInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListBackupPlanTemplatesInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas.ListBackupPlanTemplatesInput,
-    output: Schemas.ListBackupPlanTemplatesResponseContent,
+    input: ListBackupPlanTemplatesInput,
+    output: ListBackupPlanTemplatesResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1916,20 +2112,18 @@ const listBackupPlanVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListBackupPlanVersionsInput.mapFields(
-        FxStruct.pick(["BackupPlanId"]),
-      ),
-      query: Schemas.ListBackupPlanVersionsInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      params: ListBackupPlanVersionsInput.mapFields(pick(["BackupPlanId"])),
+      query: ListBackupPlanVersionsInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas.ListBackupPlanVersionsInput,
-    output: Schemas.ListBackupPlanVersionsResponseContent,
+    input: ListBackupPlanVersionsInput,
+    output: ListBackupPlanVersionsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1951,18 +2145,18 @@ const listBackupPlansOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListBackupPlansInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults", "IncludeDeleted"]),
+      query: ListBackupPlansInput.mapFields(
+        pick(["NextToken", "MaxResults", "IncludeDeleted"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           IncludeDeleted: "includeDeleted",
         }),
       ),
     },
-    input: Schemas.ListBackupPlansInput,
-    output: Schemas.ListBackupPlansResponseContent,
+    input: ListBackupPlansInput,
+    output: ListBackupPlansResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -1984,20 +2178,18 @@ const listBackupSelectionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListBackupSelectionsInput.mapFields(
-        FxStruct.pick(["BackupPlanId"]),
-      ),
-      query: Schemas.ListBackupSelectionsInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      params: ListBackupSelectionsInput.mapFields(pick(["BackupPlanId"])),
+      query: ListBackupSelectionsInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas.ListBackupSelectionsInput,
-    output: Schemas.ListBackupSelectionsResponseContent,
+    input: ListBackupSelectionsInput,
+    output: ListBackupSelectionsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -2019,10 +2211,10 @@ const listBackupVaultsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListBackupVaultsInput.mapFields(
-        FxStruct.pick(["NextToken", "ByShared", "MaxResults", "ByVaultType"]),
+      query: ListBackupVaultsInput.mapFields(
+        pick(["NextToken", "ByShared", "MaxResults", "ByVaultType"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           ByShared: "shared",
           MaxResults: "maxResults",
@@ -2030,8 +2222,8 @@ const listBackupVaultsOperation = () =>
         }),
       ),
     },
-    input: Schemas.ListBackupVaultsInput,
-    output: Schemas.ListBackupVaultsResponseContent,
+    input: ListBackupVaultsInput,
+    output: ListBackupVaultsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -2053,8 +2245,8 @@ const listCopyJobSummariesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListCopyJobSummariesInput.mapFields(
-        FxStruct.pick([
+      query: ListCopyJobSummariesInput.mapFields(
+        pick([
           "AggregationPeriod",
           "AccountId",
           "NextToken",
@@ -2065,8 +2257,8 @@ const listCopyJobSummariesOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListCopyJobSummariesInput,
-    output: Schemas.ListCopyJobSummariesResponseContent,
+    input: ListCopyJobSummariesInput,
+    output: ListCopyJobSummariesResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -2086,8 +2278,8 @@ const listCopyJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListCopyJobsInput.mapFields(
-        FxStruct.pick([
+      query: ListCopyJobsInput.mapFields(
+        pick([
           "ByResourceType",
           "BySourceRecoveryPointArn",
           "NextToken",
@@ -2104,7 +2296,7 @@ const listCopyJobsOperation = () =>
           "ByCompleteBefore",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ByResourceType: "resourceType",
           BySourceRecoveryPointArn: "sourceRecoveryPointArn",
           NextToken: "nextToken",
@@ -2122,8 +2314,8 @@ const listCopyJobsOperation = () =>
         }),
       ),
     },
-    input: Schemas.ListCopyJobsInput,
-    output: Schemas.ListCopyJobsResponseContent,
+    input: ListCopyJobsInput,
+    output: ListCopyJobsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -2143,12 +2335,10 @@ const listFrameworksOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListFrameworksInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
-      ),
+      query: ListFrameworksInput.mapFields(pick(["NextToken", "MaxResults"])),
     },
-    input: Schemas.ListFrameworksInput,
-    output: Schemas.ListFrameworksResponseContent,
+    input: ListFrameworksInput,
+    output: ListFrameworksResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -2168,8 +2358,8 @@ const listIndexedRecoveryPointsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListIndexedRecoveryPointsInput.mapFields(
-        FxStruct.pick([
+      query: ListIndexedRecoveryPointsInput.mapFields(
+        pick([
           "IndexStatus",
           "NextToken",
           "MaxResults",
@@ -2179,7 +2369,7 @@ const listIndexedRecoveryPointsOperation = () =>
           "CreatedBefore",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IndexStatus: "indexStatus",
           NextToken: "nextToken",
           MaxResults: "maxResults",
@@ -2190,8 +2380,8 @@ const listIndexedRecoveryPointsOperation = () =>
         }),
       ),
     },
-    input: Schemas.ListIndexedRecoveryPointsInput,
-    output: Schemas.ListIndexedRecoveryPointsResponseContent,
+    input: ListIndexedRecoveryPointsInput,
+    output: ListIndexedRecoveryPointsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorResourceNotFoundException,
@@ -2212,17 +2402,17 @@ const listLegalHoldsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListLegalHoldsInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListLegalHoldsInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas.ListLegalHoldsInput,
-    output: Schemas.ListLegalHoldsResponseContent,
+    input: ListLegalHoldsInput,
+    output: ListLegalHoldsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -2242,17 +2432,17 @@ const listProtectedResourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListProtectedResourcesInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListProtectedResourcesInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas.ListProtectedResourcesInput,
-    output: Schemas.ListProtectedResourcesResponseContent,
+    input: ListProtectedResourcesInput,
+    output: ListProtectedResourcesResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -2272,21 +2462,21 @@ const listProtectedResourcesByBackupVaultOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListProtectedResourcesByBackupVaultInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
+      params: ListProtectedResourcesByBackupVaultInput.mapFields(
+        pick(["BackupVaultName"]),
       ),
-      query: Schemas.ListProtectedResourcesByBackupVaultInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults", "BackupVaultAccountId"]),
+      query: ListProtectedResourcesByBackupVaultInput.mapFields(
+        pick(["NextToken", "MaxResults", "BackupVaultAccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           BackupVaultAccountId: "backupVaultAccountId",
         }),
       ),
     },
-    input: Schemas.ListProtectedResourcesByBackupVaultInput,
-    output: Schemas.ListProtectedResourcesByBackupVaultResponseContent,
+    input: ListProtectedResourcesByBackupVaultInput,
+    output: ListProtectedResourcesByBackupVaultResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorResourceNotFoundException,
@@ -2307,11 +2497,11 @@ const listRecoveryPointsByBackupVaultOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListRecoveryPointsByBackupVaultInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
+      params: ListRecoveryPointsByBackupVaultInput.mapFields(
+        pick(["BackupVaultName"]),
       ),
-      query: Schemas.ListRecoveryPointsByBackupVaultInput.mapFields(
-        FxStruct.pick([
+      query: ListRecoveryPointsByBackupVaultInput.mapFields(
+        pick([
           "ByResourceType",
           "ByCreatedBefore",
           "NextToken",
@@ -2323,7 +2513,7 @@ const listRecoveryPointsByBackupVaultOperation = () =>
           "ByCreatedAfter",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ByResourceType: "resourceType",
           ByCreatedBefore: "createdBefore",
           NextToken: "nextToken",
@@ -2336,8 +2526,8 @@ const listRecoveryPointsByBackupVaultOperation = () =>
         }),
       ),
     },
-    input: Schemas.ListRecoveryPointsByBackupVaultInput,
-    output: Schemas.ListRecoveryPointsByBackupVaultResponseContent,
+    input: ListRecoveryPointsByBackupVaultInput,
+    output: ListRecoveryPointsByBackupVaultResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -2359,20 +2549,20 @@ const listRecoveryPointsByLegalHoldOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListRecoveryPointsByLegalHoldInput.mapFields(
-        FxStruct.pick(["LegalHoldId"]),
+      params: ListRecoveryPointsByLegalHoldInput.mapFields(
+        pick(["LegalHoldId"]),
       ),
-      query: Schemas.ListRecoveryPointsByLegalHoldInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListRecoveryPointsByLegalHoldInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas.ListRecoveryPointsByLegalHoldInput,
-    output: Schemas.ListRecoveryPointsByLegalHoldResponseContent,
+    input: ListRecoveryPointsByLegalHoldInput,
+    output: ListRecoveryPointsByLegalHoldResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -2393,21 +2583,21 @@ const listRecoveryPointsByResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListRecoveryPointsByResourceInput.mapFields(
-        FxStruct.pick(["ResourceArn"]),
+      params: ListRecoveryPointsByResourceInput.mapFields(
+        pick(["ResourceArn"]),
       ),
-      query: Schemas.ListRecoveryPointsByResourceInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults", "ManagedByAWSBackupOnly"]),
+      query: ListRecoveryPointsByResourceInput.mapFields(
+        pick(["NextToken", "MaxResults", "ManagedByAWSBackupOnly"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           ManagedByAWSBackupOnly: "managedByAWSBackupOnly",
         }),
       ),
     },
-    input: Schemas.ListRecoveryPointsByResourceInput,
-    output: Schemas.ListRecoveryPointsByResourceResponseContent,
+    input: ListRecoveryPointsByResourceInput,
+    output: ListRecoveryPointsByResourceResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -2429,8 +2619,8 @@ const listReportJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListReportJobsInput.mapFields(
-        FxStruct.pick([
+      query: ListReportJobsInput.mapFields(
+        pick([
           "ByReportPlanName",
           "ByCreationAfter",
           "NextToken",
@@ -2439,7 +2629,7 @@ const listReportJobsOperation = () =>
           "ByCreationBefore",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ByReportPlanName: "ReportPlanName",
           ByCreationAfter: "CreationAfter",
           ByStatus: "Status",
@@ -2447,8 +2637,8 @@ const listReportJobsOperation = () =>
         }),
       ),
     },
-    input: Schemas.ListReportJobsInput,
-    output: Schemas.ListReportJobsResponseContent,
+    input: ListReportJobsInput,
+    output: ListReportJobsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorResourceNotFoundException,
@@ -2469,12 +2659,10 @@ const listReportPlansOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListReportPlansInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
-      ),
+      query: ListReportPlansInput.mapFields(pick(["NextToken", "MaxResults"])),
     },
-    input: Schemas.ListReportPlansInput,
-    output: Schemas.ListReportPlansResponseContent,
+    input: ListReportPlansInput,
+    output: ListReportPlansResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -2494,20 +2682,20 @@ const listRestoreAccessBackupVaultsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListRestoreAccessBackupVaultsInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
+      params: ListRestoreAccessBackupVaultsInput.mapFields(
+        pick(["BackupVaultName"]),
       ),
-      query: Schemas.ListRestoreAccessBackupVaultsInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListRestoreAccessBackupVaultsInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas.ListRestoreAccessBackupVaultsInput,
-    output: Schemas.ListRestoreAccessBackupVaultsResponseContent,
+    input: ListRestoreAccessBackupVaultsInput,
+    output: ListRestoreAccessBackupVaultsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -2529,8 +2717,8 @@ const listRestoreJobSummariesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListRestoreJobSummariesInput.mapFields(
-        FxStruct.pick([
+      query: ListRestoreJobSummariesInput.mapFields(
+        pick([
           "AggregationPeriod",
           "AccountId",
           "NextToken",
@@ -2540,8 +2728,8 @@ const listRestoreJobSummariesOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListRestoreJobSummariesInput,
-    output: Schemas.ListRestoreJobSummariesResponseContent,
+    input: ListRestoreJobSummariesInput,
+    output: ListRestoreJobSummariesResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -2561,8 +2749,8 @@ const listRestoreJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListRestoreJobsInput.mapFields(
-        FxStruct.pick([
+      query: ListRestoreJobsInput.mapFields(
+        pick([
           "ByResourceType",
           "ByCreatedBefore",
           "ByCompleteAfter",
@@ -2576,7 +2764,7 @@ const listRestoreJobsOperation = () =>
           "ByRestoreTestingPlanArn",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ByResourceType: "resourceType",
           ByCreatedBefore: "createdBefore",
           ByCompleteAfter: "completeAfter",
@@ -2591,8 +2779,8 @@ const listRestoreJobsOperation = () =>
         }),
       ),
     },
-    input: Schemas.ListRestoreJobsInput,
-    output: Schemas.ListRestoreJobsResponseContent,
+    input: ListRestoreJobsInput,
+    output: ListRestoreJobsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -2614,11 +2802,11 @@ const listRestoreJobsByProtectedResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListRestoreJobsByProtectedResourceInput.mapFields(
-        FxStruct.pick(["ResourceArn"]),
+      params: ListRestoreJobsByProtectedResourceInput.mapFields(
+        pick(["ResourceArn"]),
       ),
-      query: Schemas.ListRestoreJobsByProtectedResourceInput.mapFields(
-        FxStruct.pick([
+      query: ListRestoreJobsByProtectedResourceInput.mapFields(
+        pick([
           "ByRecoveryPointCreationDateAfter",
           "NextToken",
           "MaxResults",
@@ -2626,7 +2814,7 @@ const listRestoreJobsByProtectedResourceOperation = () =>
           "ByRecoveryPointCreationDateBefore",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ByRecoveryPointCreationDateAfter: "recoveryPointCreationDateAfter",
           NextToken: "nextToken",
           MaxResults: "maxResults",
@@ -2635,8 +2823,8 @@ const listRestoreJobsByProtectedResourceOperation = () =>
         }),
       ),
     },
-    input: Schemas.ListRestoreJobsByProtectedResourceInput,
-    output: Schemas.ListRestoreJobsByProtectedResourceResponseContent,
+    input: ListRestoreJobsByProtectedResourceInput,
+    output: ListRestoreJobsByProtectedResourceResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -2658,12 +2846,12 @@ const listRestoreTestingPlansOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListRestoreTestingPlansInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListRestoreTestingPlansInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas.ListRestoreTestingPlansInput,
-    output: Schemas.ListRestoreTestingPlansResponseContent,
+    input: ListRestoreTestingPlansInput,
+    output: ListRestoreTestingPlansResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -2683,15 +2871,15 @@ const listRestoreTestingSelectionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListRestoreTestingSelectionsInput.mapFields(
-        FxStruct.pick(["RestoreTestingPlanName"]),
+      params: ListRestoreTestingSelectionsInput.mapFields(
+        pick(["RestoreTestingPlanName"]),
       ),
-      query: Schemas.ListRestoreTestingSelectionsInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListRestoreTestingSelectionsInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas.ListRestoreTestingSelectionsInput,
-    output: Schemas.ListRestoreTestingSelectionsResponseContent,
+    input: ListRestoreTestingSelectionsInput,
+    output: ListRestoreTestingSelectionsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorResourceNotFoundException,
@@ -2712,8 +2900,8 @@ const listScanJobSummariesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListScanJobSummariesInput.mapFields(
-        FxStruct.pick([
+      query: ListScanJobSummariesInput.mapFields(
+        pick([
           "AggregationPeriod",
           "AccountId",
           "NextToken",
@@ -2725,8 +2913,8 @@ const listScanJobSummariesOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListScanJobSummariesInput,
-    output: Schemas.ListScanJobSummariesResponseContent,
+    input: ListScanJobSummariesInput,
+    output: ListScanJobSummariesResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -2746,8 +2934,8 @@ const listScanJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListScanJobsInput.mapFields(
-        FxStruct.pick([
+      query: ListScanJobsInput.mapFields(
+        pick([
           "ByResourceType",
           "ByBackupVaultName",
           "ByCompleteAfter",
@@ -2763,8 +2951,8 @@ const listScanJobsOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListScanJobsInput,
-    output: Schemas.ListScanJobsResponseContent,
+    input: ListScanJobsInput,
+    output: ListScanJobsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -2784,18 +2972,16 @@ const listTagsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListTagsInput.mapFields(FxStruct.pick(["ResourceArn"])),
-      query: Schemas.ListTagsInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: ListTagsInput.mapFields(pick(["ResourceArn"])),
+      query: ListTagsInput.mapFields(pick(["NextToken", "MaxResults"])).pipe(
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas.ListTagsInput,
-    output: Schemas.ListTagsResponseContent,
+    input: ListTagsInput,
+    output: ListTagsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -2817,17 +3003,17 @@ const listTieringConfigurationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListTieringConfigurationsInput.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListTieringConfigurationsInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas.ListTieringConfigurationsInput,
-    output: Schemas.ListTieringConfigurationsResponseContent,
+    input: ListTieringConfigurationsInput,
+    output: ListTieringConfigurationsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorServiceUnavailableException,
@@ -2843,15 +3029,13 @@ const putBackupVaultAccessPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.PutBackupVaultAccessPolicyInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
+      params: PutBackupVaultAccessPolicyInput.mapFields(
+        pick(["BackupVaultName"]),
       ),
-      payload: Schemas.PutBackupVaultAccessPolicyInput.mapFields(
-        FxStruct.pick(["Policy"]),
-      ),
+      payload: PutBackupVaultAccessPolicyInput.mapFields(pick(["Policy"])),
     },
-    input: Schemas.PutBackupVaultAccessPolicyInput,
-    output: HttpApiSchema.Empty(200),
+    input: PutBackupVaultAccessPolicyInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -2869,19 +3053,15 @@ const putBackupVaultLockConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.PutBackupVaultLockConfigurationInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
+      params: PutBackupVaultLockConfigurationInput.mapFields(
+        pick(["BackupVaultName"]),
       ),
-      payload: Schemas.PutBackupVaultLockConfigurationInput.mapFields(
-        FxStruct.pick([
-          "ChangeableForDays",
-          "MaxRetentionDays",
-          "MinRetentionDays",
-        ]),
+      payload: PutBackupVaultLockConfigurationInput.mapFields(
+        pick(["ChangeableForDays", "MaxRetentionDays", "MinRetentionDays"]),
       ),
     },
-    input: Schemas.PutBackupVaultLockConfigurationInput,
-    output: HttpApiSchema.Empty(200),
+    input: PutBackupVaultLockConfigurationInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -2900,15 +3080,15 @@ const putBackupVaultNotificationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.PutBackupVaultNotificationsInput.mapFields(
-        FxStruct.pick(["BackupVaultName"]),
+      params: PutBackupVaultNotificationsInput.mapFields(
+        pick(["BackupVaultName"]),
       ),
-      payload: Schemas.PutBackupVaultNotificationsInput.mapFields(
-        FxStruct.pick(["SNSTopicArn", "BackupVaultEvents"]),
+      payload: PutBackupVaultNotificationsInput.mapFields(
+        pick(["SNSTopicArn", "ReportsInS3", "BackupVaultEvents"]),
       ),
     },
-    input: Schemas.PutBackupVaultNotificationsInput,
-    output: HttpApiSchema.Empty(200),
+    input: PutBackupVaultNotificationsInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -2926,15 +3106,13 @@ const putRestoreValidationResultOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.PutRestoreValidationResultInput.mapFields(
-        FxStruct.pick(["RestoreJobId"]),
-      ),
-      payload: Schemas.PutRestoreValidationResultInput.mapFields(
-        FxStruct.pick(["ValidationStatus", "ValidationStatusMessage"]),
+      params: PutRestoreValidationResultInput.mapFields(pick(["RestoreJobId"])),
+      payload: PutRestoreValidationResultInput.mapFields(
+        pick(["ValidationStatus", "ValidationStatusMessage"]),
       ),
     },
-    input: Schemas.PutRestoreValidationResultInput,
-    output: HttpApiSchema.Empty(204),
+    input: PutRestoreValidationResultInput,
+    output: Empty(204),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -2953,19 +3131,19 @@ const revokeRestoreAccessBackupVaultOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.RevokeRestoreAccessBackupVaultInput.mapFields(
-        FxStruct.pick(["BackupVaultName", "RestoreAccessBackupVaultArn"]),
+      params: RevokeRestoreAccessBackupVaultInput.mapFields(
+        pick(["BackupVaultName", "RestoreAccessBackupVaultArn"]),
       ),
-      query: Schemas.RevokeRestoreAccessBackupVaultInput.mapFields(
-        FxStruct.pick(["RequesterComment"]),
+      query: RevokeRestoreAccessBackupVaultInput.mapFields(
+        pick(["RequesterComment"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           RequesterComment: "requesterComment",
         }),
       ),
     },
-    input: Schemas.RevokeRestoreAccessBackupVaultInput,
-    output: HttpApiSchema.Empty(200),
+    input: RevokeRestoreAccessBackupVaultInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -2985,8 +3163,8 @@ const startBackupJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.StartBackupJobInput.mapFields(
-        FxStruct.pick([
+      payload: StartBackupJobInput.mapFields(
+        pick([
           "ResourceArn",
           "IdempotencyToken",
           "RecoveryPointTags",
@@ -3001,8 +3179,8 @@ const startBackupJobOperation = () =>
         ]),
       ),
     },
-    input: Schemas.StartBackupJobInput,
-    output: Schemas.StartBackupJobResponseContent,
+    input: StartBackupJobInput,
+    output: StartBackupJobResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -3023,8 +3201,8 @@ const startCopyJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.StartCopyJobInput.mapFields(
-        FxStruct.pick([
+      payload: StartCopyJobInput.mapFields(
+        pick([
           "IdempotencyToken",
           "Lifecycle",
           "RecoveryPointArn",
@@ -3034,8 +3212,8 @@ const startCopyJobOperation = () =>
         ]),
       ),
     },
-    input: Schemas.StartCopyJobInput,
-    output: Schemas.StartCopyJobResponseContent,
+    input: StartCopyJobInput,
+    output: StartCopyJobResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -3056,15 +3234,11 @@ const startReportJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.StartReportJobInput.mapFields(
-        FxStruct.pick(["ReportPlanName"]),
-      ),
-      payload: Schemas.StartReportJobInput.mapFields(
-        FxStruct.pick(["IdempotencyToken"]),
-      ),
+      params: StartReportJobInput.mapFields(pick(["ReportPlanName"])),
+      payload: StartReportJobInput.mapFields(pick(["IdempotencyToken"])),
     },
-    input: Schemas.StartReportJobInput,
-    output: Schemas.StartReportJobResponseContent,
+    input: StartReportJobInput,
+    output: StartReportJobResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -3083,8 +3257,8 @@ const startRestoreJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.StartRestoreJobInput.mapFields(
-        FxStruct.pick([
+      payload: StartRestoreJobInput.mapFields(
+        pick([
           "IdempotencyToken",
           "RecoveryPointArn",
           "Metadata",
@@ -3094,8 +3268,8 @@ const startRestoreJobOperation = () =>
         ]),
       ),
     },
-    input: Schemas.StartRestoreJobInput,
-    output: Schemas.StartRestoreJobResponseContent,
+    input: StartRestoreJobInput,
+    output: StartRestoreJobResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -3114,8 +3288,8 @@ const startScanJobOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas.StartScanJobInput.mapFields(
-        FxStruct.pick([
+      payload: StartScanJobInput.mapFields(
+        pick([
           "IdempotencyToken",
           "BackupVaultName",
           "ScanMode",
@@ -3128,8 +3302,8 @@ const startScanJobOperation = () =>
         ]),
       ),
     },
-    input: Schemas.StartScanJobInput,
-    output: Schemas.StartScanJobResponseContent,
+    input: StartScanJobInput,
+    output: StartScanJobResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -3149,12 +3323,10 @@ const stopBackupJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.StopBackupJobInput.mapFields(
-        FxStruct.pick(["BackupJobId"]),
-      ),
+      params: StopBackupJobInput.mapFields(pick(["BackupJobId"])),
     },
-    input: Schemas.StopBackupJobInput,
-    output: HttpApiSchema.Empty(200),
+    input: StopBackupJobInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -3173,13 +3345,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.TagResourceInput.mapFields(
-        FxStruct.pick(["ResourceArn"]),
-      ),
-      payload: Schemas.TagResourceInput.mapFields(FxStruct.pick(["Tags"])),
+      params: TagResourceInput.mapFields(pick(["ResourceArn"])),
+      payload: TagResourceInput.mapFields(pick(["Tags"])),
     },
-    input: Schemas.TagResourceInput,
-    output: HttpApiSchema.Empty(200),
+    input: TagResourceInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorLimitExceededException,
@@ -3198,15 +3368,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UntagResourceInput.mapFields(
-        FxStruct.pick(["ResourceArn"]),
-      ),
-      payload: Schemas.UntagResourceInput.mapFields(
-        FxStruct.pick(["TagKeyList"]),
-      ),
+      params: UntagResourceInput.mapFields(pick(["ResourceArn"])),
+      payload: UntagResourceInput.mapFields(pick(["TagKeyList"])),
     },
-    input: Schemas.UntagResourceInput,
-    output: HttpApiSchema.Empty(200),
+    input: UntagResourceInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -3224,15 +3390,11 @@ const updateBackupPlanOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateBackupPlanInput.mapFields(
-        FxStruct.pick(["BackupPlanId"]),
-      ),
-      payload: Schemas.UpdateBackupPlanInput.mapFields(
-        FxStruct.pick(["BackupPlan"]),
-      ),
+      params: UpdateBackupPlanInput.mapFields(pick(["BackupPlanId"])),
+      payload: UpdateBackupPlanInput.mapFields(pick(["BackupPlan"])),
     },
-    input: Schemas.UpdateBackupPlanInput,
-    output: Schemas.UpdateBackupPlanResponseContent,
+    input: UpdateBackupPlanInput,
+    output: UpdateBackupPlanResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -3251,19 +3413,13 @@ const updateFrameworkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateFrameworkInput.mapFields(
-        FxStruct.pick(["FrameworkName"]),
-      ),
-      payload: Schemas.UpdateFrameworkInput.mapFields(
-        FxStruct.pick([
-          "IdempotencyToken",
-          "FrameworkControls",
-          "FrameworkDescription",
-        ]),
+      params: UpdateFrameworkInput.mapFields(pick(["FrameworkName"])),
+      payload: UpdateFrameworkInput.mapFields(
+        pick(["IdempotencyToken", "FrameworkControls", "FrameworkDescription"]),
       ),
     },
-    input: Schemas.UpdateFrameworkInput,
-    output: Schemas.UpdateFrameworkResponseContent,
+    input: UpdateFrameworkInput,
+    output: UpdateFrameworkResponseContent,
     errors: [
       backupErrorAlreadyExistsException,
       backupErrorConflictException,
@@ -3284,12 +3440,10 @@ const updateGlobalSettingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.UpdateGlobalSettingsInput.mapFields(
-        FxStruct.pick(["GlobalSettings"]),
-      ),
+      payload: UpdateGlobalSettingsInput.mapFields(pick(["GlobalSettings"])),
     },
-    input: Schemas.UpdateGlobalSettingsInput,
-    output: HttpApiSchema.Empty(200),
+    input: UpdateGlobalSettingsInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -3307,15 +3461,15 @@ const updateRecoveryPointIndexSettingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateRecoveryPointIndexSettingsInput.mapFields(
-        FxStruct.pick(["BackupVaultName", "RecoveryPointArn"]),
+      params: UpdateRecoveryPointIndexSettingsInput.mapFields(
+        pick(["BackupVaultName", "RecoveryPointArn"]),
       ),
-      payload: Schemas.UpdateRecoveryPointIndexSettingsInput.mapFields(
-        FxStruct.pick(["Index", "IamRoleArn"]),
+      payload: UpdateRecoveryPointIndexSettingsInput.mapFields(
+        pick(["Index", "IamRoleArn"]),
       ),
     },
-    input: Schemas.UpdateRecoveryPointIndexSettingsInput,
-    output: Schemas.UpdateRecoveryPointIndexSettingsResponseContent,
+    input: UpdateRecoveryPointIndexSettingsInput,
+    output: UpdateRecoveryPointIndexSettingsResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -3334,15 +3488,13 @@ const updateRecoveryPointLifecycleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateRecoveryPointLifecycleInput.mapFields(
-        FxStruct.pick(["BackupVaultName", "RecoveryPointArn"]),
+      params: UpdateRecoveryPointLifecycleInput.mapFields(
+        pick(["BackupVaultName", "RecoveryPointArn"]),
       ),
-      payload: Schemas.UpdateRecoveryPointLifecycleInput.mapFields(
-        FxStruct.pick(["Lifecycle"]),
-      ),
+      payload: UpdateRecoveryPointLifecycleInput.mapFields(pick(["Lifecycle"])),
     },
-    input: Schemas.UpdateRecoveryPointLifecycleInput,
-    output: Schemas.UpdateRecoveryPointLifecycleResponseContent,
+    input: UpdateRecoveryPointLifecycleInput,
+    output: UpdateRecoveryPointLifecycleResponseContent,
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorInvalidRequestException,
@@ -3361,15 +3513,16 @@ const updateRegionSettingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.UpdateRegionSettingsInput.mapFields(
-        FxStruct.pick([
+      payload: UpdateRegionSettingsInput.mapFields(
+        pick([
           "ResourceTypeOptInPreference",
+          "ResourceTypeOptInIncremental",
           "ResourceTypeManagementPreference",
         ]),
       ),
     },
-    input: Schemas.UpdateRegionSettingsInput,
-    output: HttpApiSchema.Empty(200),
+    input: UpdateRegionSettingsInput,
+    output: Empty(200),
     errors: [
       backupErrorInvalidParameterValueException,
       backupErrorMissingParameterValueException,
@@ -3387,11 +3540,9 @@ const updateReportPlanOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateReportPlanInput.mapFields(
-        FxStruct.pick(["ReportPlanName"]),
-      ),
-      payload: Schemas.UpdateReportPlanInput.mapFields(
-        FxStruct.pick([
+      params: UpdateReportPlanInput.mapFields(pick(["ReportPlanName"])),
+      payload: UpdateReportPlanInput.mapFields(
+        pick([
           "ReportSetting",
           "IdempotencyToken",
           "ReportPlanDescription",
@@ -3399,8 +3550,8 @@ const updateReportPlanOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateReportPlanInput,
-    output: Schemas.UpdateReportPlanResponseContent,
+    input: UpdateReportPlanInput,
+    output: UpdateReportPlanResponseContent,
     errors: [
       backupErrorConflictException,
       backupErrorInvalidParameterValueException,
@@ -3419,15 +3570,15 @@ const updateRestoreTestingPlanOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateRestoreTestingPlanInput.mapFields(
-        FxStruct.pick(["RestoreTestingPlanName"]),
+      params: UpdateRestoreTestingPlanInput.mapFields(
+        pick(["RestoreTestingPlanName"]),
       ),
-      payload: Schemas.UpdateRestoreTestingPlanInput.mapFields(
-        FxStruct.pick(["RestoreTestingPlan"]),
+      payload: UpdateRestoreTestingPlanInput.mapFields(
+        pick(["RestoreTestingPlan"]),
       ),
     },
-    input: Schemas.UpdateRestoreTestingPlanInput,
-    output: Schemas.UpdateRestoreTestingPlanResponseContent,
+    input: UpdateRestoreTestingPlanInput,
+    output: UpdateRestoreTestingPlanResponseContent,
     errors: [
       backupErrorConflictException,
       backupErrorInvalidParameterValueException,
@@ -3446,18 +3597,15 @@ const updateRestoreTestingSelectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateRestoreTestingSelectionInput.mapFields(
-        FxStruct.pick([
-          "RestoreTestingSelectionName",
-          "RestoreTestingPlanName",
-        ]),
+      params: UpdateRestoreTestingSelectionInput.mapFields(
+        pick(["RestoreTestingSelectionName", "RestoreTestingPlanName"]),
       ),
-      payload: Schemas.UpdateRestoreTestingSelectionInput.mapFields(
-        FxStruct.pick(["RestoreTestingSelection"]),
+      payload: UpdateRestoreTestingSelectionInput.mapFields(
+        pick(["RestoreTestingSelection"]),
       ),
     },
-    input: Schemas.UpdateRestoreTestingSelectionInput,
-    output: Schemas.UpdateRestoreTestingSelectionResponseContent,
+    input: UpdateRestoreTestingSelectionInput,
+    output: UpdateRestoreTestingSelectionResponseContent,
     errors: [
       backupErrorConflictException,
       backupErrorInvalidParameterValueException,
@@ -3476,15 +3624,15 @@ const updateTieringConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateTieringConfigurationInput.mapFields(
-        FxStruct.pick(["TieringConfigurationName"]),
+      params: UpdateTieringConfigurationInput.mapFields(
+        pick(["TieringConfigurationName"]),
       ),
-      payload: Schemas.UpdateTieringConfigurationInput.mapFields(
-        FxStruct.pick(["TieringConfiguration"]),
+      payload: UpdateTieringConfigurationInput.mapFields(
+        pick(["TieringConfiguration"]),
       ),
     },
-    input: Schemas.UpdateTieringConfigurationInput,
-    output: Schemas.UpdateTieringConfigurationResponseContent,
+    input: UpdateTieringConfigurationInput,
+    output: UpdateTieringConfigurationResponseContent,
     errors: [
       backupErrorAlreadyExistsException,
       backupErrorConflictException,
@@ -3498,7 +3646,7 @@ const updateTieringConfigurationOperation = () =>
 
 /** Associates an MPA approval team with a backup vault. Success means AWS accepted the request. */
 export const makeAssociateBackupVaultMpaApprovalTeam = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(
       associateBackupVaultMpaApprovalTeamOperation(),
     ),
@@ -3506,49 +3654,55 @@ export const makeAssociateBackupVaultMpaApprovalTeam = () =>
 
 /** Removes the specified legal hold on a recovery point. This action can only be performed by a user with sufficient permissions. Success means AWS accepted the request. */
 export const makeCancelLegalHold = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(cancelLegalHoldOperation()),
   );
 
 /** Creates a backup access point for an Amazon S3 recovery point. A backup access point provides on-demand, read-only access to the backup data in a recovery point through an Amazon S3 access point, without initiating a restore. */
 export const makeCreateBackupAccessPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(createBackupAccessPointOperation()),
   );
 
 /** Creates a backup plan using a backup plan name and backup rules. A backup plan is a document that contains information that Backup uses to schedule tasks that create recovery points for resources. */
 export const makeCreateBackupPlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(createBackupPlanOperation()),
   );
 
 /** Creates a JSON document that specifies a set of resources to assign to a backup plan. For examples, see Assigning resources programmatically. */
 export const makeCreateBackupSelection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(createBackupSelectionOperation()),
   );
 
 /** Creates a logical container where backups are stored. A CreateBackupVault request includes a name, optionally one or more resource tags, an encryption key, and a request ID. */
 export const makeCreateBackupVault = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(createBackupVaultOperation()),
   );
 
 /** Creates a framework with one or more controls. A framework is a collection of controls that you can use to evaluate your backup practices. By using pre-built customizable controls to define your policies, you can evaluate whether your backup practices comply with your policies and which resources are not yet in compliance. */
 export const makeCreateFramework = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(createFrameworkOperation()),
   );
 
 /** Creates a legal hold on a recovery point (backup). A legal hold is a restraint on altering or deleting a backup until an authorized user cancels the legal hold. Any actions to delete or disassociate a recovery point will fail with an error if one or more active legal holds are on the recovery point. */
 export const makeCreateLegalHold = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(createLegalHoldOperation()),
+  );
+
+/** Creates a local backup vault for a backup appliance. A local backup vault represents, in the Amazon Web Services Cloud, the backup storage on a backup appliance that runs in your own environment. Recovery points in a local backup vault are stored on the appliance. */
+export const makeCreateLocalBackupVault = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(backupService)(createLocalBackupVaultOperation()),
   );
 
 /** Creates a logical container to where backups may be copied. */
 export const makeCreateLogicallyAirGappedBackupVault = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(
       createLogicallyAirGappedBackupVaultOperation(),
     ),
@@ -3556,67 +3710,67 @@ export const makeCreateLogicallyAirGappedBackupVault = () =>
 
 /** Creates a report plan. A report plan is a document that contains information about the contents of the report and where Backup will deliver it. */
 export const makeCreateReportPlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(createReportPlanOperation()),
   );
 
 /** Creates a restore access backup vault that provides temporary access to recovery points in a logically air-gapped backup vault, subject to MPA approval. */
 export const makeCreateRestoreAccessBackupVault = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(createRestoreAccessBackupVaultOperation()),
   );
 
 /** Creates a restore testing plan. */
 export const makeCreateRestoreTestingPlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(createRestoreTestingPlanOperation()),
   );
 
 /** This request can be sent after CreateRestoreTestingPlan request returns successfully. This is the second part of creating a resource testing plan, and it must be completed sequentially. */
 export const makeCreateRestoreTestingSelection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(createRestoreTestingSelectionOperation()),
   );
 
 /** Creates a tiering configuration. */
 export const makeCreateTieringConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(createTieringConfigurationOperation()),
   );
 
 /** Deletes a backup access point. This deletes the underlying Amazon S3 access point and, if no other backup access points remain for the recovery point, resumes lifecycle transitions for that recovery point. Success means AWS accepted the request. */
 export const makeDeleteBackupAccessPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(deleteBackupAccessPointOperation()),
   );
 
 /** Deletes a backup plan. A backup plan can only be deleted after all associated selections of resources have been deleted. Deleting a backup plan deletes the current version of a backup plan. Previous versions, if any, will still exist. */
 export const makeDeleteBackupPlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(deleteBackupPlanOperation()),
   );
 
 /** Deletes the resource selection associated with a backup plan that is specified by the SelectionId. Success means AWS accepted the request. */
 export const makeDeleteBackupSelection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(deleteBackupSelectionOperation()),
   );
 
 /** Deletes the backup vault identified by its name. A vault can be deleted only if it is empty. Success means AWS accepted the request. */
 export const makeDeleteBackupVault = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(deleteBackupVaultOperation()),
   );
 
 /** Deletes the policy document that manages permissions on a backup vault. Success means AWS accepted the request. */
 export const makeDeleteBackupVaultAccessPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(deleteBackupVaultAccessPolicyOperation()),
   );
 
 /** Deletes Backup Vault Lock from a backup vault specified by a backup vault name. Success means AWS accepted the request. */
 export const makeDeleteBackupVaultLockConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(
       deleteBackupVaultLockConfigurationOperation(),
     ),
@@ -3624,127 +3778,127 @@ export const makeDeleteBackupVaultLockConfiguration = () =>
 
 /** Deletes event notifications for the specified backup vault. Success means AWS accepted the request. */
 export const makeDeleteBackupVaultNotifications = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(deleteBackupVaultNotificationsOperation()),
   );
 
 /** Deletes the framework specified by a framework name. Success means AWS accepted the request. */
 export const makeDeleteFramework = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(deleteFrameworkOperation()),
   );
 
 /** Deletes the recovery point specified by a recovery point ID. Success means AWS accepted the request. */
 export const makeDeleteRecoveryPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(deleteRecoveryPointOperation()),
   );
 
 /** Deletes the report plan specified by a report plan name. Success means AWS accepted the request. */
 export const makeDeleteReportPlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(deleteReportPlanOperation()),
   );
 
 /** This request deletes the specified restore testing plan. Success means AWS accepted the request. */
 export const makeDeleteRestoreTestingPlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(deleteRestoreTestingPlanOperation()),
   );
 
 /** Input the Restore Testing Plan name and Restore Testing Selection name. Success means AWS accepted the request. */
 export const makeDeleteRestoreTestingSelection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(deleteRestoreTestingSelectionOperation()),
   );
 
 /** Deletes the tiering configuration specified by a tiering configuration name. Success means AWS accepted the request. */
 export const makeDeleteTieringConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(deleteTieringConfigurationOperation()),
   );
 
 /** Returns metadata about a backup access point, including its status and the details of the underlying Amazon S3 access point. */
 export const makeDescribeBackupAccessPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(describeBackupAccessPointOperation()),
   );
 
 /** Returns backup job details for the specified BackupJobId. */
 export const makeDescribeBackupJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(describeBackupJobOperation()),
   );
 
 /** Returns metadata about a backup vault specified by its name. */
 export const makeDescribeBackupVault = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(describeBackupVaultOperation()),
   );
 
 /** Returns metadata associated with creating a copy of a resource. */
 export const makeDescribeCopyJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(describeCopyJobOperation()),
   );
 
 /** Returns the framework details for the specified FrameworkName. */
 export const makeDescribeFramework = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(describeFrameworkOperation()),
   );
 
 /** Describes whether the Amazon Web Services account has enabled different cross-account management options, including cross-account backup, multi-party approval, and delegated administrator. Returns an error if the account is not a member of an Organizations organization. Example: describe-global-settings --region us-west-2 */
 export const makeDescribeGlobalSettings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(describeGlobalSettingsOperation()),
   );
 
 /** Returns information about a saved resource, including the last time it was backed up, its Amazon Resource Name (ARN), and the Amazon Web Services service type of the saved resource. */
 export const makeDescribeProtectedResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(describeProtectedResourceOperation()),
   );
 
 /** Returns metadata associated with a recovery point, including ID, status, encryption, and lifecycle. */
 export const makeDescribeRecoveryPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(describeRecoveryPointOperation()),
   );
 
 /** Returns the current service opt-in settings for the Region. If service opt-in is enabled for a service, Backup tries to protect that service's resources in this Region, when the resource is included in an on-demand backup or scheduled backup plan. Otherwise, Backup does not try to protect that service's resources in this Region. */
 export const makeDescribeRegionSettings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(describeRegionSettingsOperation()),
   );
 
 /** Returns the details associated with creating a report as specified by its ReportJobId. */
 export const makeDescribeReportJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(describeReportJobOperation()),
   );
 
 /** Returns a list of all report plans for an Amazon Web Services account and Amazon Web Services Region. */
 export const makeDescribeReportPlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(describeReportPlanOperation()),
   );
 
 /** Returns metadata associated with a restore job that is specified by a job ID. */
 export const makeDescribeRestoreJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(describeRestoreJobOperation()),
   );
 
 /** Returns scan job details for the specified ScanJobID. */
 export const makeDescribeScanJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(describeScanJobOperation()),
   );
 
 /** Removes the association between an MPA approval team and a backup vault, disabling the MPA approval workflow for restore operations. Success means AWS accepted the request. */
 export const makeDisassociateBackupVaultMpaApprovalTeam = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(
       disassociateBackupVaultMpaApprovalTeamOperation(),
     ),
@@ -3752,13 +3906,13 @@ export const makeDisassociateBackupVaultMpaApprovalTeam = () =>
 
 /** Deletes the specified continuous backup recovery point from Backup and releases control of that continuous backup to the source service, such as Amazon RDS. The source service will continue to create and retain continuous backups using the lifecycle that you specified in your original backup plan. Success means AWS accepted the request. */
 export const makeDisassociateRecoveryPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(disassociateRecoveryPointOperation()),
   );
 
 /** This action to a specific child (nested) recovery point removes the relationship between the specified recovery point and its parent (composite) recovery point. Success means AWS accepted the request. */
 export const makeDisassociateRecoveryPointFromParent = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(
       disassociateRecoveryPointFromParentOperation(),
     ),
@@ -3766,67 +3920,67 @@ export const makeDisassociateRecoveryPointFromParent = () =>
 
 /** Returns the backup plan that is specified by the plan ID as a backup template. */
 export const makeExportBackupPlanTemplate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(exportBackupPlanTemplateOperation()),
   );
 
 /** Returns BackupPlan details for the specified BackupPlanId. The details are the body of a backup plan in JSON format, in addition to plan metadata. */
 export const makeGetBackupPlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(getBackupPlanOperation()),
   );
 
 /** Returns a valid JSON document specifying a backup plan or an error. */
 export const makeGetBackupPlanFromJSON = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(getBackupPlanFromJSONOperation()),
   );
 
 /** Returns the template specified by its templateId as a backup plan. */
 export const makeGetBackupPlanFromTemplate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(getBackupPlanFromTemplateOperation()),
   );
 
 /** Returns selection metadata and a document in JSON format that specifies a list of resources that are associated with a backup plan. */
 export const makeGetBackupSelection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(getBackupSelectionOperation()),
   );
 
 /** Returns the access policy document that is associated with the named backup vault. */
 export const makeGetBackupVaultAccessPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(getBackupVaultAccessPolicyOperation()),
   );
 
 /** Returns event notifications for the specified backup vault. */
 export const makeGetBackupVaultNotifications = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(getBackupVaultNotificationsOperation()),
   );
 
 /** This action returns details for a specified legal hold. The details are the body of a legal hold in JSON format, in addition to metadata. */
 export const makeGetLegalHold = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(getLegalHoldOperation()),
   );
 
 /** Returns the malware scan results for a specified point in time within a continuous (point-in-time recovery) backup. */
 export const makeGetPITRMalwareScanResults = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(getPITRMalwareScanResultsOperation()),
   );
 
 /** This operation returns the metadata and details specific to the backup index associated with the specified recovery point. */
 export const makeGetRecoveryPointIndexDetails = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(getRecoveryPointIndexDetailsOperation()),
   );
 
 /** Returns a set of metadata key-value pairs that were used to create the backup. */
 export const makeGetRecoveryPointRestoreMetadata = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(
       getRecoveryPointRestoreMetadataOperation(),
     ),
@@ -3834,13 +3988,13 @@ export const makeGetRecoveryPointRestoreMetadata = () =>
 
 /** This request returns the metadata for the specified restore job. */
 export const makeGetRestoreJobMetadata = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(getRestoreJobMetadataOperation()),
   );
 
 /** This request returns the minimal required set of metadata needed to start a restore job with secure default settings. BackupVaultName and RecoveryPointArn are required parameters. BackupVaultAccountId is an optional parameter. */
 export const makeGetRestoreTestingInferredMetadata = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(
       getRestoreTestingInferredMetadataOperation(),
     ),
@@ -3848,37 +4002,37 @@ export const makeGetRestoreTestingInferredMetadata = () =>
 
 /** Returns RestoreTestingPlan details for the specified RestoreTestingPlanName. The details are the body of a restore testing plan in JSON format, in addition to plan metadata. */
 export const makeGetRestoreTestingPlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(getRestoreTestingPlanOperation()),
   );
 
 /** Returns RestoreTestingSelection, which displays resources and elements of the restore testing plan. */
 export const makeGetRestoreTestingSelection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(getRestoreTestingSelectionOperation()),
   );
 
 /** Returns the Amazon Web Services resource types supported by Backup. */
 export const makeGetSupportedResourceTypes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(getSupportedResourceTypesOperation()),
   );
 
 /** Returns TieringConfiguration details for the specified TieringConfigurationName. The details are the body of a tiering configuration in JSON format, in addition to configuration metadata. */
 export const makeGetTieringConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(getTieringConfigurationOperation()),
   );
 
 /** Returns a list of the backup access points in your account and Region. This call returns one page. Use listBackupAccessPointsPages to read subsequent pages. */
 export const makeListBackupAccessPoints = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listBackupAccessPointsOperation()),
   );
 
 /** Returns the backup access points associated with the specified recovery point. This call returns one page. Use listBackupAccessPointsByRecoveryPointPages to read subsequent pages. */
 export const makeListBackupAccessPointsByRecoveryPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(
       listBackupAccessPointsByRecoveryPointOperation(),
     ),
@@ -3886,7 +4040,7 @@ export const makeListBackupAccessPointsByRecoveryPoint = () =>
 
 /** Returns the backup access points associated with the specified resource, such as an Amazon S3 bucket. This call returns one page. Use listBackupAccessPointsByResourcePages to read subsequent pages. */
 export const makeListBackupAccessPointsByResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(
       listBackupAccessPointsByResourceOperation(),
     ),
@@ -3894,85 +4048,85 @@ export const makeListBackupAccessPointsByResource = () =>
 
 /** This is a request for a summary of backup jobs created or running within the most recent 14 days. You can include parameters AccountID, State, ResourceType, MessageCategory, AggregationPeriod, MaxResults, or NextToken to filter results. This call returns one page. Use listBackupJobSummariesPages to read subsequent pages. */
 export const makeListBackupJobSummaries = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listBackupJobSummariesOperation()),
   );
 
 /** Returns a list of existing backup jobs for an authenticated account for the last 30 days. For a longer period of time, consider using these monitoring tools. This call returns one page. Use listBackupJobsPages to read subsequent pages. */
 export const makeListBackupJobs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listBackupJobsOperation()),
   );
 
 /** Lists the backup plan templates. This call returns one page. Use listBackupPlanTemplatesPages to read subsequent pages. */
 export const makeListBackupPlanTemplates = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listBackupPlanTemplatesOperation()),
   );
 
 /** Returns version metadata of your backup plans, including Amazon Resource Names (ARNs), backup plan IDs, creation and deletion dates, plan names, and version IDs. This call returns one page. Use listBackupPlanVersionsPages to read subsequent pages. */
 export const makeListBackupPlanVersions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listBackupPlanVersionsOperation()),
   );
 
 /** Lists the active backup plans for the account. This call returns one page. Use listBackupPlansPages to read subsequent pages. */
 export const makeListBackupPlans = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listBackupPlansOperation()),
   );
 
 /** Returns an array containing metadata of the resources associated with the target backup plan. This call returns one page. Use listBackupSelectionsPages to read subsequent pages. */
 export const makeListBackupSelections = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listBackupSelectionsOperation()),
   );
 
 /** Returns a list of recovery point storage containers along with information about them. This call returns one page. Use listBackupVaultsPages to read subsequent pages. */
 export const makeListBackupVaults = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listBackupVaultsOperation()),
   );
 
 /** This request obtains a list of copy jobs created or running within the the most recent 14 days. You can include parameters AccountID, State, ResourceType, MessageCategory, AggregationPeriod, MaxResults, or NextToken to filter results. This call returns one page. Use listCopyJobSummariesPages to read subsequent pages. */
 export const makeListCopyJobSummaries = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listCopyJobSummariesOperation()),
   );
 
 /** Returns metadata about your copy jobs. This call returns one page. Use listCopyJobsPages to read subsequent pages. */
 export const makeListCopyJobs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listCopyJobsOperation()),
   );
 
 /** Returns a list of all frameworks for an Amazon Web Services account and Amazon Web Services Region. This call returns one page. Use listFrameworksPages to read subsequent pages. */
 export const makeListFrameworks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listFrameworksOperation()),
   );
 
 /** This operation returns a list of recovery points that have an associated index, belonging to the specified account. This call returns one page. Use listIndexedRecoveryPointsPages to read subsequent pages. */
 export const makeListIndexedRecoveryPoints = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listIndexedRecoveryPointsOperation()),
   );
 
 /** This action returns metadata about active and previous legal holds. This call returns one page. Use listLegalHoldsPages to read subsequent pages. */
 export const makeListLegalHolds = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listLegalHoldsOperation()),
   );
 
 /** Returns an array of resources with recovery points created by Backup (regardless of the recovery point's status), including the time the resource was saved, an Amazon Resource Name (ARN) of the resource, and a resource type. This call returns one page. Use listProtectedResourcesPages to read subsequent pages. */
 export const makeListProtectedResources = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listProtectedResourcesOperation()),
   );
 
 /** This request lists the protected resources corresponding to each backup vault. This call returns one page. Use listProtectedResourcesByBackupVaultPages to read subsequent pages. */
 export const makeListProtectedResourcesByBackupVault = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(
       listProtectedResourcesByBackupVaultOperation(),
     ),
@@ -3980,7 +4134,7 @@ export const makeListProtectedResourcesByBackupVault = () =>
 
 /** Returns detailed information about the recovery points stored in a backup vault. This call returns one page. Use listRecoveryPointsByBackupVaultPages to read subsequent pages. */
 export const makeListRecoveryPointsByBackupVault = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(
       listRecoveryPointsByBackupVaultOperation(),
     ),
@@ -3988,49 +4142,49 @@ export const makeListRecoveryPointsByBackupVault = () =>
 
 /** This action returns recovery point ARNs (Amazon Resource Names) of the specified legal hold. This call returns one page. Use listRecoveryPointsByLegalHoldPages to read subsequent pages. */
 export const makeListRecoveryPointsByLegalHold = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listRecoveryPointsByLegalHoldOperation()),
   );
 
 /** The information about the recovery points of the type specified by a resource Amazon Resource Name (ARN). This call returns one page. Use listRecoveryPointsByResourcePages to read subsequent pages. */
 export const makeListRecoveryPointsByResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listRecoveryPointsByResourceOperation()),
   );
 
 /** Returns details about your report jobs. This call returns one page. Use listReportJobsPages to read subsequent pages. */
 export const makeListReportJobs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listReportJobsOperation()),
   );
 
 /** Returns a list of your report plans. For detailed information about a single report plan, use DescribeReportPlan. This call returns one page. Use listReportPlansPages to read subsequent pages. */
 export const makeListReportPlans = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listReportPlansOperation()),
   );
 
 /** Returns a list of restore access backup vaults associated with a specified backup vault. This call returns one page. Use listRestoreAccessBackupVaultsPages to read subsequent pages. */
 export const makeListRestoreAccessBackupVaults = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listRestoreAccessBackupVaultsOperation()),
   );
 
 /** This request obtains a summary of restore jobs created or running within the the most recent 14 days. You can include parameters AccountID, State, ResourceType, AggregationPeriod, MaxResults, or NextToken to filter results. This call returns one page. Use listRestoreJobSummariesPages to read subsequent pages. */
 export const makeListRestoreJobSummaries = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listRestoreJobSummariesOperation()),
   );
 
 /** Returns a list of jobs that Backup initiated to restore a saved resource, including details about the recovery process. This call returns one page. Use listRestoreJobsPages to read subsequent pages. */
 export const makeListRestoreJobs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listRestoreJobsOperation()),
   );
 
 /** This returns restore jobs that contain the specified protected resource. This call returns one page. Use listRestoreJobsByProtectedResourcePages to read subsequent pages. */
 export const makeListRestoreJobsByProtectedResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(
       listRestoreJobsByProtectedResourceOperation(),
     ),
@@ -4038,49 +4192,49 @@ export const makeListRestoreJobsByProtectedResource = () =>
 
 /** Returns a list of restore testing plans. This call returns one page. Use listRestoreTestingPlansPages to read subsequent pages. */
 export const makeListRestoreTestingPlans = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listRestoreTestingPlansOperation()),
   );
 
 /** Returns a list of restore testing selections. Can be filtered by MaxResults and RestoreTestingPlanName. This call returns one page. Use listRestoreTestingSelectionsPages to read subsequent pages. */
 export const makeListRestoreTestingSelections = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listRestoreTestingSelectionsOperation()),
   );
 
 /** This is a request for a summary of scan jobs created or running within the most recent 14 days. This call returns one page. Use listScanJobSummariesPages to read subsequent pages. */
 export const makeListScanJobSummaries = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listScanJobSummariesOperation()),
   );
 
 /** Returns a list of existing scan jobs for an authenticated account for the last 30 days. This call returns one page. Use listScanJobsPages to read subsequent pages. */
 export const makeListScanJobs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listScanJobsOperation()),
   );
 
 /** Returns the tags assigned to the resource, such as a target recovery point, backup plan, or backup vault. This call returns one page. Use listTagsPages to read subsequent pages. */
 export const makeListTags = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listTagsOperation()),
   );
 
 /** Returns a list of tiering configurations. This call returns one page. Use listTieringConfigurationsPages to read subsequent pages. */
 export const makeListTieringConfigurations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(listTieringConfigurationsOperation()),
   );
 
 /** Sets a resource-based policy that is used to manage access permissions on the target backup vault. Requires a backup vault name and an access policy document in JSON format. Success means AWS accepted the request. */
 export const makePutBackupVaultAccessPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(putBackupVaultAccessPolicyOperation()),
   );
 
 /** Applies Backup Vault Lock to a backup vault, preventing attempts to delete any recovery point stored in or created in a backup vault. Vault Lock also prevents attempts to update the lifecycle policy that controls the retention period of any recovery point currently stored in a backup vault. If specified, Vault Lock enforces a minimum and maximum retention period for future backup and copy jobs that target a backup vault. Success means AWS accepted the request. */
 export const makePutBackupVaultLockConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(
       putBackupVaultLockConfigurationOperation(),
     ),
@@ -4088,91 +4242,91 @@ export const makePutBackupVaultLockConfiguration = () =>
 
 /** Turns on notifications on a backup vault for the specified topic and events. Success means AWS accepted the request. */
 export const makePutBackupVaultNotifications = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(putBackupVaultNotificationsOperation()),
   );
 
 /** This request allows you to send your independent self-run restore test validation results. RestoreJobId and ValidationStatus are required. Optionally, you can input a ValidationStatusMessage. Success means AWS accepted the request. */
 export const makePutRestoreValidationResult = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(putRestoreValidationResultOperation()),
   );
 
 /** Revokes access to a restore access backup vault, removing the ability to restore from its recovery points and permanently deleting the vault. Success means AWS accepted the request. */
 export const makeRevokeRestoreAccessBackupVault = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(revokeRestoreAccessBackupVaultOperation()),
   );
 
 /** Starts an on-demand backup job for the specified resource. */
 export const makeStartBackupJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(startBackupJobOperation()),
   );
 
 /** Starts a job to create a one-time copy of the specified resource. */
 export const makeStartCopyJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(startCopyJobOperation()),
   );
 
 /** Starts an on-demand report job for the specified report plan. */
 export const makeStartReportJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(startReportJobOperation()),
   );
 
 /** Recovers the saved resource identified by an Amazon Resource Name (ARN). */
 export const makeStartRestoreJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(startRestoreJobOperation()),
   );
 
 /** Starts scanning jobs for specific resources. */
 export const makeStartScanJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(startScanJobOperation()),
   );
 
 /** Attempts to cancel a job to create a one-time backup of a resource. Success means AWS accepted the request. */
 export const makeStopBackupJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(stopBackupJobOperation()),
   );
 
 /** Assigns a set of key-value pairs to a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(tagResourceOperation()),
   );
 
 /** Removes a set of key-value pairs from a recovery point, backup plan, or backup vault identified by an Amazon Resource Name (ARN) Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(untagResourceOperation()),
   );
 
 /** Updates the specified backup plan. The new version is uniquely identified by its ID. */
 export const makeUpdateBackupPlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(updateBackupPlanOperation()),
   );
 
 /** Updates the specified framework. */
 export const makeUpdateFramework = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(updateFrameworkOperation()),
   );
 
 /** Updates whether the Amazon Web Services account has enabled different cross-account management options, including cross-account backup, multi-party approval, and delegated administrator. Returns an error if the account is not an Organizations management account. Use the DescribeGlobalSettings API to determine the current settings. Success means AWS accepted the request. */
 export const makeUpdateGlobalSettings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(updateGlobalSettingsOperation()),
   );
 
 /** This operation updates the settings of a recovery point index. */
 export const makeUpdateRecoveryPointIndexSettings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(
       updateRecoveryPointIndexSettingsOperation(),
     ),
@@ -4180,574 +4334,559 @@ export const makeUpdateRecoveryPointIndexSettings = () =>
 
 /** Sets the transition lifecycle of a recovery point. */
 export const makeUpdateRecoveryPointLifecycle = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(updateRecoveryPointLifecycleOperation()),
   );
 
 /** Updates the current service opt-in settings for the Region. Success means AWS accepted the request. */
 export const makeUpdateRegionSettings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(updateRegionSettingsOperation()),
   );
 
 /** Updates the specified report plan. */
 export const makeUpdateReportPlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(updateReportPlanOperation()),
   );
 
 /** This request will send changes to your specified restore testing plan. RestoreTestingPlanName cannot be updated after it is created. */
 export const makeUpdateRestoreTestingPlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(updateRestoreTestingPlanOperation()),
   );
 
 /** Updates the specified restore testing selection. */
 export const makeUpdateRestoreTestingSelection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(updateRestoreTestingSelectionOperation()),
   );
 
 /** This request will send changes to your specified tiering configuration. TieringConfigurationName cannot be updated after it is created. */
 export const makeUpdateTieringConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(backupService)(updateTieringConfigurationOperation()),
   );
 
 /** The makeBackupClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeBackupClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(backupService);
-    const bindOperationPages = aws.bindOperationPages(backupService);
-    const listBackupAccessPointsOperationDefinition =
-      listBackupAccessPointsOperation();
-    const listBackupAccessPointsByRecoveryPointOperationDefinition =
-      listBackupAccessPointsByRecoveryPointOperation();
-    const listBackupAccessPointsByResourceOperationDefinition =
-      listBackupAccessPointsByResourceOperation();
-    const listBackupJobSummariesOperationDefinition =
-      listBackupJobSummariesOperation();
-    const listBackupJobsOperationDefinition = listBackupJobsOperation();
-    const listBackupPlanTemplatesOperationDefinition =
-      listBackupPlanTemplatesOperation();
-    const listBackupPlanVersionsOperationDefinition =
-      listBackupPlanVersionsOperation();
-    const listBackupPlansOperationDefinition = listBackupPlansOperation();
-    const listBackupSelectionsOperationDefinition =
-      listBackupSelectionsOperation();
-    const listBackupVaultsOperationDefinition = listBackupVaultsOperation();
-    const listCopyJobSummariesOperationDefinition =
-      listCopyJobSummariesOperation();
-    const listCopyJobsOperationDefinition = listCopyJobsOperation();
-    const listFrameworksOperationDefinition = listFrameworksOperation();
-    const listIndexedRecoveryPointsOperationDefinition =
-      listIndexedRecoveryPointsOperation();
-    const listLegalHoldsOperationDefinition = listLegalHoldsOperation();
-    const listProtectedResourcesOperationDefinition =
-      listProtectedResourcesOperation();
-    const listProtectedResourcesByBackupVaultOperationDefinition =
-      listProtectedResourcesByBackupVaultOperation();
-    const listRecoveryPointsByBackupVaultOperationDefinition =
-      listRecoveryPointsByBackupVaultOperation();
-    const listRecoveryPointsByLegalHoldOperationDefinition =
-      listRecoveryPointsByLegalHoldOperation();
-    const listRecoveryPointsByResourceOperationDefinition =
-      listRecoveryPointsByResourceOperation();
-    const listReportJobsOperationDefinition = listReportJobsOperation();
-    const listReportPlansOperationDefinition = listReportPlansOperation();
-    const listRestoreAccessBackupVaultsOperationDefinition =
-      listRestoreAccessBackupVaultsOperation();
-    const listRestoreJobSummariesOperationDefinition =
-      listRestoreJobSummariesOperation();
-    const listRestoreJobsOperationDefinition = listRestoreJobsOperation();
-    const listRestoreJobsByProtectedResourceOperationDefinition =
-      listRestoreJobsByProtectedResourceOperation();
-    const listRestoreTestingPlansOperationDefinition =
-      listRestoreTestingPlansOperation();
-    const listRestoreTestingSelectionsOperationDefinition =
-      listRestoreTestingSelectionsOperation();
-    const listScanJobSummariesOperationDefinition =
-      listScanJobSummariesOperation();
-    const listScanJobsOperationDefinition = listScanJobsOperation();
-    const listTagsOperationDefinition = listTagsOperation();
-    const listTieringConfigurationsOperationDefinition =
-      listTieringConfigurationsOperation();
-    return {
-      /** Associates an MPA approval team with a backup vault. Success means AWS accepted the request. */
-      associateBackupVaultMpaApprovalTeam: bindOperation(
-        associateBackupVaultMpaApprovalTeamOperation(),
-      ),
-      /** Removes the specified legal hold on a recovery point. This action can only be performed by a user with sufficient permissions. Success means AWS accepted the request. */
-      cancelLegalHold: bindOperation(cancelLegalHoldOperation()),
-      /** Creates a backup access point for an Amazon S3 recovery point. A backup access point provides on-demand, read-only access to the backup data in a recovery point through an Amazon S3 access point, without initiating a restore. */
-      createBackupAccessPoint: bindOperation(
-        createBackupAccessPointOperation(),
-      ),
-      /** Creates a backup plan using a backup plan name and backup rules. A backup plan is a document that contains information that Backup uses to schedule tasks that create recovery points for resources. */
-      createBackupPlan: bindOperation(createBackupPlanOperation()),
-      /** Creates a JSON document that specifies a set of resources to assign to a backup plan. For examples, see Assigning resources programmatically. */
-      createBackupSelection: bindOperation(createBackupSelectionOperation()),
-      /** Creates a logical container where backups are stored. A CreateBackupVault request includes a name, optionally one or more resource tags, an encryption key, and a request ID. */
-      createBackupVault: bindOperation(createBackupVaultOperation()),
-      /** Creates a framework with one or more controls. A framework is a collection of controls that you can use to evaluate your backup practices. By using pre-built customizable controls to define your policies, you can evaluate whether your backup practices comply with your policies and which resources are not yet in compliance. */
-      createFramework: bindOperation(createFrameworkOperation()),
-      /** Creates a legal hold on a recovery point (backup). A legal hold is a restraint on altering or deleting a backup until an authorized user cancels the legal hold. Any actions to delete or disassociate a recovery point will fail with an error if one or more active legal holds are on the recovery point. */
-      createLegalHold: bindOperation(createLegalHoldOperation()),
-      /** Creates a logical container to where backups may be copied. */
-      createLogicallyAirGappedBackupVault: bindOperation(
-        createLogicallyAirGappedBackupVaultOperation(),
-      ),
-      /** Creates a report plan. A report plan is a document that contains information about the contents of the report and where Backup will deliver it. */
-      createReportPlan: bindOperation(createReportPlanOperation()),
-      /** Creates a restore access backup vault that provides temporary access to recovery points in a logically air-gapped backup vault, subject to MPA approval. */
-      createRestoreAccessBackupVault: bindOperation(
-        createRestoreAccessBackupVaultOperation(),
-      ),
-      /** Creates a restore testing plan. */
-      createRestoreTestingPlan: bindOperation(
-        createRestoreTestingPlanOperation(),
-      ),
-      /** This request can be sent after CreateRestoreTestingPlan request returns successfully. This is the second part of creating a resource testing plan, and it must be completed sequentially. */
-      createRestoreTestingSelection: bindOperation(
-        createRestoreTestingSelectionOperation(),
-      ),
-      /** Creates a tiering configuration. */
-      createTieringConfiguration: bindOperation(
-        createTieringConfigurationOperation(),
-      ),
-      /** Deletes a backup access point. This deletes the underlying Amazon S3 access point and, if no other backup access points remain for the recovery point, resumes lifecycle transitions for that recovery point. Success means AWS accepted the request. */
-      deleteBackupAccessPoint: bindOperation(
-        deleteBackupAccessPointOperation(),
-      ),
-      /** Deletes a backup plan. A backup plan can only be deleted after all associated selections of resources have been deleted. Deleting a backup plan deletes the current version of a backup plan. Previous versions, if any, will still exist. */
-      deleteBackupPlan: bindOperation(deleteBackupPlanOperation()),
-      /** Deletes the resource selection associated with a backup plan that is specified by the SelectionId. Success means AWS accepted the request. */
-      deleteBackupSelection: bindOperation(deleteBackupSelectionOperation()),
-      /** Deletes the backup vault identified by its name. A vault can be deleted only if it is empty. Success means AWS accepted the request. */
-      deleteBackupVault: bindOperation(deleteBackupVaultOperation()),
-      /** Deletes the policy document that manages permissions on a backup vault. Success means AWS accepted the request. */
-      deleteBackupVaultAccessPolicy: bindOperation(
-        deleteBackupVaultAccessPolicyOperation(),
-      ),
-      /** Deletes Backup Vault Lock from a backup vault specified by a backup vault name. Success means AWS accepted the request. */
-      deleteBackupVaultLockConfiguration: bindOperation(
-        deleteBackupVaultLockConfigurationOperation(),
-      ),
-      /** Deletes event notifications for the specified backup vault. Success means AWS accepted the request. */
-      deleteBackupVaultNotifications: bindOperation(
-        deleteBackupVaultNotificationsOperation(),
-      ),
-      /** Deletes the framework specified by a framework name. Success means AWS accepted the request. */
-      deleteFramework: bindOperation(deleteFrameworkOperation()),
-      /** Deletes the recovery point specified by a recovery point ID. Success means AWS accepted the request. */
-      deleteRecoveryPoint: bindOperation(deleteRecoveryPointOperation()),
-      /** Deletes the report plan specified by a report plan name. Success means AWS accepted the request. */
-      deleteReportPlan: bindOperation(deleteReportPlanOperation()),
-      /** This request deletes the specified restore testing plan. Success means AWS accepted the request. */
-      deleteRestoreTestingPlan: bindOperation(
-        deleteRestoreTestingPlanOperation(),
-      ),
-      /** Input the Restore Testing Plan name and Restore Testing Selection name. Success means AWS accepted the request. */
-      deleteRestoreTestingSelection: bindOperation(
-        deleteRestoreTestingSelectionOperation(),
-      ),
-      /** Deletes the tiering configuration specified by a tiering configuration name. Success means AWS accepted the request. */
-      deleteTieringConfiguration: bindOperation(
-        deleteTieringConfigurationOperation(),
-      ),
-      /** Returns metadata about a backup access point, including its status and the details of the underlying Amazon S3 access point. */
-      describeBackupAccessPoint: bindOperation(
-        describeBackupAccessPointOperation(),
-      ),
-      /** Returns backup job details for the specified BackupJobId. */
-      describeBackupJob: bindOperation(describeBackupJobOperation()),
-      /** Returns metadata about a backup vault specified by its name. */
-      describeBackupVault: bindOperation(describeBackupVaultOperation()),
-      /** Returns metadata associated with creating a copy of a resource. */
-      describeCopyJob: bindOperation(describeCopyJobOperation()),
-      /** Returns the framework details for the specified FrameworkName. */
-      describeFramework: bindOperation(describeFrameworkOperation()),
-      /** Describes whether the Amazon Web Services account has enabled different cross-account management options, including cross-account backup, multi-party approval, and delegated administrator. Returns an error if the account is not a member of an Organizations organization. Example: describe-global-settings --region us-west-2 */
-      describeGlobalSettings: bindOperation(describeGlobalSettingsOperation()),
-      /** Returns information about a saved resource, including the last time it was backed up, its Amazon Resource Name (ARN), and the Amazon Web Services service type of the saved resource. */
-      describeProtectedResource: bindOperation(
-        describeProtectedResourceOperation(),
-      ),
-      /** Returns metadata associated with a recovery point, including ID, status, encryption, and lifecycle. */
-      describeRecoveryPoint: bindOperation(describeRecoveryPointOperation()),
-      /** Returns the current service opt-in settings for the Region. If service opt-in is enabled for a service, Backup tries to protect that service's resources in this Region, when the resource is included in an on-demand backup or scheduled backup plan. Otherwise, Backup does not try to protect that service's resources in this Region. */
-      describeRegionSettings: bindOperation(describeRegionSettingsOperation()),
-      /** Returns the details associated with creating a report as specified by its ReportJobId. */
-      describeReportJob: bindOperation(describeReportJobOperation()),
-      /** Returns a list of all report plans for an Amazon Web Services account and Amazon Web Services Region. */
-      describeReportPlan: bindOperation(describeReportPlanOperation()),
-      /** Returns metadata associated with a restore job that is specified by a job ID. */
-      describeRestoreJob: bindOperation(describeRestoreJobOperation()),
-      /** Returns scan job details for the specified ScanJobID. */
-      describeScanJob: bindOperation(describeScanJobOperation()),
-      /** Removes the association between an MPA approval team and a backup vault, disabling the MPA approval workflow for restore operations. Success means AWS accepted the request. */
-      disassociateBackupVaultMpaApprovalTeam: bindOperation(
-        disassociateBackupVaultMpaApprovalTeamOperation(),
-      ),
-      /** Deletes the specified continuous backup recovery point from Backup and releases control of that continuous backup to the source service, such as Amazon RDS. The source service will continue to create and retain continuous backups using the lifecycle that you specified in your original backup plan. Success means AWS accepted the request. */
-      disassociateRecoveryPoint: bindOperation(
-        disassociateRecoveryPointOperation(),
-      ),
-      /** This action to a specific child (nested) recovery point removes the relationship between the specified recovery point and its parent (composite) recovery point. Success means AWS accepted the request. */
-      disassociateRecoveryPointFromParent: bindOperation(
-        disassociateRecoveryPointFromParentOperation(),
-      ),
-      /** Returns the backup plan that is specified by the plan ID as a backup template. */
-      exportBackupPlanTemplate: bindOperation(
-        exportBackupPlanTemplateOperation(),
-      ),
-      /** Returns BackupPlan details for the specified BackupPlanId. The details are the body of a backup plan in JSON format, in addition to plan metadata. */
-      getBackupPlan: bindOperation(getBackupPlanOperation()),
-      /** Returns a valid JSON document specifying a backup plan or an error. */
-      getBackupPlanFromJSON: bindOperation(getBackupPlanFromJSONOperation()),
-      /** Returns the template specified by its templateId as a backup plan. */
-      getBackupPlanFromTemplate: bindOperation(
-        getBackupPlanFromTemplateOperation(),
-      ),
-      /** Returns selection metadata and a document in JSON format that specifies a list of resources that are associated with a backup plan. */
-      getBackupSelection: bindOperation(getBackupSelectionOperation()),
-      /** Returns the access policy document that is associated with the named backup vault. */
-      getBackupVaultAccessPolicy: bindOperation(
-        getBackupVaultAccessPolicyOperation(),
-      ),
-      /** Returns event notifications for the specified backup vault. */
-      getBackupVaultNotifications: bindOperation(
-        getBackupVaultNotificationsOperation(),
-      ),
-      /** This action returns details for a specified legal hold. The details are the body of a legal hold in JSON format, in addition to metadata. */
-      getLegalHold: bindOperation(getLegalHoldOperation()),
-      /** Returns the malware scan results for a specified point in time within a continuous (point-in-time recovery) backup. */
-      getPITRMalwareScanResults: bindOperation(
-        getPITRMalwareScanResultsOperation(),
-      ),
-      /** This operation returns the metadata and details specific to the backup index associated with the specified recovery point. */
-      getRecoveryPointIndexDetails: bindOperation(
-        getRecoveryPointIndexDetailsOperation(),
-      ),
-      /** Returns a set of metadata key-value pairs that were used to create the backup. */
-      getRecoveryPointRestoreMetadata: bindOperation(
-        getRecoveryPointRestoreMetadataOperation(),
-      ),
-      /** This request returns the metadata for the specified restore job. */
-      getRestoreJobMetadata: bindOperation(getRestoreJobMetadataOperation()),
-      /** This request returns the minimal required set of metadata needed to start a restore job with secure default settings. BackupVaultName and RecoveryPointArn are required parameters. BackupVaultAccountId is an optional parameter. */
-      getRestoreTestingInferredMetadata: bindOperation(
-        getRestoreTestingInferredMetadataOperation(),
-      ),
-      /** Returns RestoreTestingPlan details for the specified RestoreTestingPlanName. The details are the body of a restore testing plan in JSON format, in addition to plan metadata. */
-      getRestoreTestingPlan: bindOperation(getRestoreTestingPlanOperation()),
-      /** Returns RestoreTestingSelection, which displays resources and elements of the restore testing plan. */
-      getRestoreTestingSelection: bindOperation(
-        getRestoreTestingSelectionOperation(),
-      ),
-      /** Returns the Amazon Web Services resource types supported by Backup. */
-      getSupportedResourceTypes: bindOperation(
-        getSupportedResourceTypesOperation(),
-      ),
-      /** Returns TieringConfiguration details for the specified TieringConfigurationName. The details are the body of a tiering configuration in JSON format, in addition to configuration metadata. */
-      getTieringConfiguration: bindOperation(
-        getTieringConfigurationOperation(),
-      ),
-      /** Returns a list of the backup access points in your account and Region. This call returns one page. Use listBackupAccessPointsPages to read subsequent pages. */
-      listBackupAccessPoints: bindOperation(
-        listBackupAccessPointsOperationDefinition,
-      ),
-      /** Returns the backup access points associated with the specified recovery point. This call returns one page. Use listBackupAccessPointsByRecoveryPointPages to read subsequent pages. */
-      listBackupAccessPointsByRecoveryPoint: bindOperation(
-        listBackupAccessPointsByRecoveryPointOperationDefinition,
-      ),
-      /** Returns the backup access points associated with the specified resource, such as an Amazon S3 bucket. This call returns one page. Use listBackupAccessPointsByResourcePages to read subsequent pages. */
-      listBackupAccessPointsByResource: bindOperation(
-        listBackupAccessPointsByResourceOperationDefinition,
-      ),
-      /** This is a request for a summary of backup jobs created or running within the most recent 14 days. You can include parameters AccountID, State, ResourceType, MessageCategory, AggregationPeriod, MaxResults, or NextToken to filter results. This call returns one page. Use listBackupJobSummariesPages to read subsequent pages. */
-      listBackupJobSummaries: bindOperation(
-        listBackupJobSummariesOperationDefinition,
-      ),
-      /** Returns a list of existing backup jobs for an authenticated account for the last 30 days. For a longer period of time, consider using these monitoring tools. This call returns one page. Use listBackupJobsPages to read subsequent pages. */
-      listBackupJobs: bindOperation(listBackupJobsOperationDefinition),
-      /** Lists the backup plan templates. This call returns one page. Use listBackupPlanTemplatesPages to read subsequent pages. */
-      listBackupPlanTemplates: bindOperation(
-        listBackupPlanTemplatesOperationDefinition,
-      ),
-      /** Returns version metadata of your backup plans, including Amazon Resource Names (ARNs), backup plan IDs, creation and deletion dates, plan names, and version IDs. This call returns one page. Use listBackupPlanVersionsPages to read subsequent pages. */
-      listBackupPlanVersions: bindOperation(
-        listBackupPlanVersionsOperationDefinition,
-      ),
-      /** Lists the active backup plans for the account. This call returns one page. Use listBackupPlansPages to read subsequent pages. */
-      listBackupPlans: bindOperation(listBackupPlansOperationDefinition),
-      /** Returns an array containing metadata of the resources associated with the target backup plan. This call returns one page. Use listBackupSelectionsPages to read subsequent pages. */
-      listBackupSelections: bindOperation(
-        listBackupSelectionsOperationDefinition,
-      ),
-      /** Returns a list of recovery point storage containers along with information about them. This call returns one page. Use listBackupVaultsPages to read subsequent pages. */
-      listBackupVaults: bindOperation(listBackupVaultsOperationDefinition),
-      /** This request obtains a list of copy jobs created or running within the the most recent 14 days. You can include parameters AccountID, State, ResourceType, MessageCategory, AggregationPeriod, MaxResults, or NextToken to filter results. This call returns one page. Use listCopyJobSummariesPages to read subsequent pages. */
-      listCopyJobSummaries: bindOperation(
-        listCopyJobSummariesOperationDefinition,
-      ),
-      /** Returns metadata about your copy jobs. This call returns one page. Use listCopyJobsPages to read subsequent pages. */
-      listCopyJobs: bindOperation(listCopyJobsOperationDefinition),
-      /** Returns a list of all frameworks for an Amazon Web Services account and Amazon Web Services Region. This call returns one page. Use listFrameworksPages to read subsequent pages. */
-      listFrameworks: bindOperation(listFrameworksOperationDefinition),
-      /** This operation returns a list of recovery points that have an associated index, belonging to the specified account. This call returns one page. Use listIndexedRecoveryPointsPages to read subsequent pages. */
-      listIndexedRecoveryPoints: bindOperation(
-        listIndexedRecoveryPointsOperationDefinition,
-      ),
-      /** This action returns metadata about active and previous legal holds. This call returns one page. Use listLegalHoldsPages to read subsequent pages. */
-      listLegalHolds: bindOperation(listLegalHoldsOperationDefinition),
-      /** Returns an array of resources with recovery points created by Backup (regardless of the recovery point's status), including the time the resource was saved, an Amazon Resource Name (ARN) of the resource, and a resource type. This call returns one page. Use listProtectedResourcesPages to read subsequent pages. */
-      listProtectedResources: bindOperation(
-        listProtectedResourcesOperationDefinition,
-      ),
-      /** This request lists the protected resources corresponding to each backup vault. This call returns one page. Use listProtectedResourcesByBackupVaultPages to read subsequent pages. */
-      listProtectedResourcesByBackupVault: bindOperation(
-        listProtectedResourcesByBackupVaultOperationDefinition,
-      ),
-      /** Returns detailed information about the recovery points stored in a backup vault. This call returns one page. Use listRecoveryPointsByBackupVaultPages to read subsequent pages. */
-      listRecoveryPointsByBackupVault: bindOperation(
-        listRecoveryPointsByBackupVaultOperationDefinition,
-      ),
-      /** This action returns recovery point ARNs (Amazon Resource Names) of the specified legal hold. This call returns one page. Use listRecoveryPointsByLegalHoldPages to read subsequent pages. */
-      listRecoveryPointsByLegalHold: bindOperation(
-        listRecoveryPointsByLegalHoldOperationDefinition,
-      ),
-      /** The information about the recovery points of the type specified by a resource Amazon Resource Name (ARN). This call returns one page. Use listRecoveryPointsByResourcePages to read subsequent pages. */
-      listRecoveryPointsByResource: bindOperation(
-        listRecoveryPointsByResourceOperationDefinition,
-      ),
-      /** Returns details about your report jobs. This call returns one page. Use listReportJobsPages to read subsequent pages. */
-      listReportJobs: bindOperation(listReportJobsOperationDefinition),
-      /** Returns a list of your report plans. For detailed information about a single report plan, use DescribeReportPlan. This call returns one page. Use listReportPlansPages to read subsequent pages. */
-      listReportPlans: bindOperation(listReportPlansOperationDefinition),
-      /** Returns a list of restore access backup vaults associated with a specified backup vault. This call returns one page. Use listRestoreAccessBackupVaultsPages to read subsequent pages. */
-      listRestoreAccessBackupVaults: bindOperation(
-        listRestoreAccessBackupVaultsOperationDefinition,
-      ),
-      /** This request obtains a summary of restore jobs created or running within the the most recent 14 days. You can include parameters AccountID, State, ResourceType, AggregationPeriod, MaxResults, or NextToken to filter results. This call returns one page. Use listRestoreJobSummariesPages to read subsequent pages. */
-      listRestoreJobSummaries: bindOperation(
-        listRestoreJobSummariesOperationDefinition,
-      ),
-      /** Returns a list of jobs that Backup initiated to restore a saved resource, including details about the recovery process. This call returns one page. Use listRestoreJobsPages to read subsequent pages. */
-      listRestoreJobs: bindOperation(listRestoreJobsOperationDefinition),
-      /** This returns restore jobs that contain the specified protected resource. This call returns one page. Use listRestoreJobsByProtectedResourcePages to read subsequent pages. */
-      listRestoreJobsByProtectedResource: bindOperation(
-        listRestoreJobsByProtectedResourceOperationDefinition,
-      ),
-      /** Returns a list of restore testing plans. This call returns one page. Use listRestoreTestingPlansPages to read subsequent pages. */
-      listRestoreTestingPlans: bindOperation(
-        listRestoreTestingPlansOperationDefinition,
-      ),
-      /** Returns a list of restore testing selections. Can be filtered by MaxResults and RestoreTestingPlanName. This call returns one page. Use listRestoreTestingSelectionsPages to read subsequent pages. */
-      listRestoreTestingSelections: bindOperation(
-        listRestoreTestingSelectionsOperationDefinition,
-      ),
-      /** This is a request for a summary of scan jobs created or running within the most recent 14 days. This call returns one page. Use listScanJobSummariesPages to read subsequent pages. */
-      listScanJobSummaries: bindOperation(
-        listScanJobSummariesOperationDefinition,
-      ),
-      /** Returns a list of existing scan jobs for an authenticated account for the last 30 days. This call returns one page. Use listScanJobsPages to read subsequent pages. */
-      listScanJobs: bindOperation(listScanJobsOperationDefinition),
-      /** Returns the tags assigned to the resource, such as a target recovery point, backup plan, or backup vault. This call returns one page. Use listTagsPages to read subsequent pages. */
-      listTags: bindOperation(listTagsOperationDefinition),
-      /** Returns a list of tiering configurations. This call returns one page. Use listTieringConfigurationsPages to read subsequent pages. */
-      listTieringConfigurations: bindOperation(
-        listTieringConfigurationsOperationDefinition,
-      ),
-      /** Sets a resource-based policy that is used to manage access permissions on the target backup vault. Requires a backup vault name and an access policy document in JSON format. Success means AWS accepted the request. */
-      putBackupVaultAccessPolicy: bindOperation(
-        putBackupVaultAccessPolicyOperation(),
-      ),
-      /** Applies Backup Vault Lock to a backup vault, preventing attempts to delete any recovery point stored in or created in a backup vault. Vault Lock also prevents attempts to update the lifecycle policy that controls the retention period of any recovery point currently stored in a backup vault. If specified, Vault Lock enforces a minimum and maximum retention period for future backup and copy jobs that target a backup vault. Success means AWS accepted the request. */
-      putBackupVaultLockConfiguration: bindOperation(
-        putBackupVaultLockConfigurationOperation(),
-      ),
-      /** Turns on notifications on a backup vault for the specified topic and events. Success means AWS accepted the request. */
-      putBackupVaultNotifications: bindOperation(
-        putBackupVaultNotificationsOperation(),
-      ),
-      /** This request allows you to send your independent self-run restore test validation results. RestoreJobId and ValidationStatus are required. Optionally, you can input a ValidationStatusMessage. Success means AWS accepted the request. */
-      putRestoreValidationResult: bindOperation(
-        putRestoreValidationResultOperation(),
-      ),
-      /** Revokes access to a restore access backup vault, removing the ability to restore from its recovery points and permanently deleting the vault. Success means AWS accepted the request. */
-      revokeRestoreAccessBackupVault: bindOperation(
-        revokeRestoreAccessBackupVaultOperation(),
-      ),
-      /** Starts an on-demand backup job for the specified resource. */
-      startBackupJob: bindOperation(startBackupJobOperation()),
-      /** Starts a job to create a one-time copy of the specified resource. */
-      startCopyJob: bindOperation(startCopyJobOperation()),
-      /** Starts an on-demand report job for the specified report plan. */
-      startReportJob: bindOperation(startReportJobOperation()),
-      /** Recovers the saved resource identified by an Amazon Resource Name (ARN). */
-      startRestoreJob: bindOperation(startRestoreJobOperation()),
-      /** Starts scanning jobs for specific resources. */
-      startScanJob: bindOperation(startScanJobOperation()),
-      /** Attempts to cancel a job to create a one-time backup of a resource. Success means AWS accepted the request. */
-      stopBackupJob: bindOperation(stopBackupJobOperation()),
-      /** Assigns a set of key-value pairs to a resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes a set of key-value pairs from a recovery point, backup plan, or backup vault identified by an Amazon Resource Name (ARN) Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the specified backup plan. The new version is uniquely identified by its ID. */
-      updateBackupPlan: bindOperation(updateBackupPlanOperation()),
-      /** Updates the specified framework. */
-      updateFramework: bindOperation(updateFrameworkOperation()),
-      /** Updates whether the Amazon Web Services account has enabled different cross-account management options, including cross-account backup, multi-party approval, and delegated administrator. Returns an error if the account is not an Organizations management account. Use the DescribeGlobalSettings API to determine the current settings. Success means AWS accepted the request. */
-      updateGlobalSettings: bindOperation(updateGlobalSettingsOperation()),
-      /** This operation updates the settings of a recovery point index. */
-      updateRecoveryPointIndexSettings: bindOperation(
-        updateRecoveryPointIndexSettingsOperation(),
-      ),
-      /** Sets the transition lifecycle of a recovery point. */
-      updateRecoveryPointLifecycle: bindOperation(
-        updateRecoveryPointLifecycleOperation(),
-      ),
-      /** Updates the current service opt-in settings for the Region. Success means AWS accepted the request. */
-      updateRegionSettings: bindOperation(updateRegionSettingsOperation()),
-      /** Updates the specified report plan. */
-      updateReportPlan: bindOperation(updateReportPlanOperation()),
-      /** This request will send changes to your specified restore testing plan. RestoreTestingPlanName cannot be updated after it is created. */
-      updateRestoreTestingPlan: bindOperation(
-        updateRestoreTestingPlanOperation(),
-      ),
-      /** Updates the specified restore testing selection. */
-      updateRestoreTestingSelection: bindOperation(
-        updateRestoreTestingSelectionOperation(),
-      ),
-      /** This request will send changes to your specified tiering configuration. TieringConfigurationName cannot be updated after it is created. */
-      updateTieringConfiguration: bindOperation(
-        updateTieringConfigurationOperation(),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBackupAccessPointsPages: bindOperationPages(
-        listBackupAccessPointsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBackupAccessPointsByRecoveryPointPages: bindOperationPages(
-        listBackupAccessPointsByRecoveryPointOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBackupAccessPointsByResourcePages: bindOperationPages(
-        listBackupAccessPointsByResourceOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBackupJobSummariesPages: bindOperationPages(
-        listBackupJobSummariesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBackupJobsPages: bindOperationPages(
-        listBackupJobsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBackupPlanTemplatesPages: bindOperationPages(
-        listBackupPlanTemplatesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBackupPlanVersionsPages: bindOperationPages(
-        listBackupPlanVersionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBackupPlansPages: bindOperationPages(
-        listBackupPlansOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBackupSelectionsPages: bindOperationPages(
-        listBackupSelectionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBackupVaultsPages: bindOperationPages(
-        listBackupVaultsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCopyJobSummariesPages: bindOperationPages(
-        listCopyJobSummariesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCopyJobsPages: bindOperationPages(listCopyJobsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFrameworksPages: bindOperationPages(
-        listFrameworksOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listIndexedRecoveryPointsPages: bindOperationPages(
-        listIndexedRecoveryPointsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listLegalHoldsPages: bindOperationPages(
-        listLegalHoldsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listProtectedResourcesPages: bindOperationPages(
-        listProtectedResourcesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listProtectedResourcesByBackupVaultPages: bindOperationPages(
-        listProtectedResourcesByBackupVaultOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRecoveryPointsByBackupVaultPages: bindOperationPages(
-        listRecoveryPointsByBackupVaultOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRecoveryPointsByLegalHoldPages: bindOperationPages(
-        listRecoveryPointsByLegalHoldOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRecoveryPointsByResourcePages: bindOperationPages(
-        listRecoveryPointsByResourceOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listReportJobsPages: bindOperationPages(
-        listReportJobsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listReportPlansPages: bindOperationPages(
-        listReportPlansOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRestoreAccessBackupVaultsPages: bindOperationPages(
-        listRestoreAccessBackupVaultsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRestoreJobSummariesPages: bindOperationPages(
-        listRestoreJobSummariesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRestoreJobsPages: bindOperationPages(
-        listRestoreJobsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRestoreJobsByProtectedResourcePages: bindOperationPages(
-        listRestoreJobsByProtectedResourceOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRestoreTestingPlansPages: bindOperationPages(
-        listRestoreTestingPlansOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRestoreTestingSelectionsPages: bindOperationPages(
-        listRestoreTestingSelectionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listScanJobSummariesPages: bindOperationPages(
-        listScanJobSummariesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listScanJobsPages: bindOperationPages(listScanJobsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTagsPages: bindOperationPages(listTagsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTieringConfigurationsPages: bindOperationPages(
-        listTieringConfigurationsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeBackupClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(backupService);
+  const bindOperationPages = aws.bindOperationPages(backupService);
+  const listBackupAccessPointsOperationDefinition =
+    listBackupAccessPointsOperation();
+  const listBackupAccessPointsByRecoveryPointOperationDefinition =
+    listBackupAccessPointsByRecoveryPointOperation();
+  const listBackupAccessPointsByResourceOperationDefinition =
+    listBackupAccessPointsByResourceOperation();
+  const listBackupJobSummariesOperationDefinition =
+    listBackupJobSummariesOperation();
+  const listBackupJobsOperationDefinition = listBackupJobsOperation();
+  const listBackupPlanTemplatesOperationDefinition =
+    listBackupPlanTemplatesOperation();
+  const listBackupPlanVersionsOperationDefinition =
+    listBackupPlanVersionsOperation();
+  const listBackupPlansOperationDefinition = listBackupPlansOperation();
+  const listBackupSelectionsOperationDefinition =
+    listBackupSelectionsOperation();
+  const listBackupVaultsOperationDefinition = listBackupVaultsOperation();
+  const listCopyJobSummariesOperationDefinition =
+    listCopyJobSummariesOperation();
+  const listCopyJobsOperationDefinition = listCopyJobsOperation();
+  const listFrameworksOperationDefinition = listFrameworksOperation();
+  const listIndexedRecoveryPointsOperationDefinition =
+    listIndexedRecoveryPointsOperation();
+  const listLegalHoldsOperationDefinition = listLegalHoldsOperation();
+  const listProtectedResourcesOperationDefinition =
+    listProtectedResourcesOperation();
+  const listProtectedResourcesByBackupVaultOperationDefinition =
+    listProtectedResourcesByBackupVaultOperation();
+  const listRecoveryPointsByBackupVaultOperationDefinition =
+    listRecoveryPointsByBackupVaultOperation();
+  const listRecoveryPointsByLegalHoldOperationDefinition =
+    listRecoveryPointsByLegalHoldOperation();
+  const listRecoveryPointsByResourceOperationDefinition =
+    listRecoveryPointsByResourceOperation();
+  const listReportJobsOperationDefinition = listReportJobsOperation();
+  const listReportPlansOperationDefinition = listReportPlansOperation();
+  const listRestoreAccessBackupVaultsOperationDefinition =
+    listRestoreAccessBackupVaultsOperation();
+  const listRestoreJobSummariesOperationDefinition =
+    listRestoreJobSummariesOperation();
+  const listRestoreJobsOperationDefinition = listRestoreJobsOperation();
+  const listRestoreJobsByProtectedResourceOperationDefinition =
+    listRestoreJobsByProtectedResourceOperation();
+  const listRestoreTestingPlansOperationDefinition =
+    listRestoreTestingPlansOperation();
+  const listRestoreTestingSelectionsOperationDefinition =
+    listRestoreTestingSelectionsOperation();
+  const listScanJobSummariesOperationDefinition =
+    listScanJobSummariesOperation();
+  const listScanJobsOperationDefinition = listScanJobsOperation();
+  const listTagsOperationDefinition = listTagsOperation();
+  const listTieringConfigurationsOperationDefinition =
+    listTieringConfigurationsOperation();
+  return {
+    /** Associates an MPA approval team with a backup vault. Success means AWS accepted the request. */
+    associateBackupVaultMpaApprovalTeam: bindOperation(
+      associateBackupVaultMpaApprovalTeamOperation(),
+    ),
+    /** Removes the specified legal hold on a recovery point. This action can only be performed by a user with sufficient permissions. Success means AWS accepted the request. */
+    cancelLegalHold: bindOperation(cancelLegalHoldOperation()),
+    /** Creates a backup access point for an Amazon S3 recovery point. A backup access point provides on-demand, read-only access to the backup data in a recovery point through an Amazon S3 access point, without initiating a restore. */
+    createBackupAccessPoint: bindOperation(createBackupAccessPointOperation()),
+    /** Creates a backup plan using a backup plan name and backup rules. A backup plan is a document that contains information that Backup uses to schedule tasks that create recovery points for resources. */
+    createBackupPlan: bindOperation(createBackupPlanOperation()),
+    /** Creates a JSON document that specifies a set of resources to assign to a backup plan. For examples, see Assigning resources programmatically. */
+    createBackupSelection: bindOperation(createBackupSelectionOperation()),
+    /** Creates a logical container where backups are stored. A CreateBackupVault request includes a name, optionally one or more resource tags, an encryption key, and a request ID. */
+    createBackupVault: bindOperation(createBackupVaultOperation()),
+    /** Creates a framework with one or more controls. A framework is a collection of controls that you can use to evaluate your backup practices. By using pre-built customizable controls to define your policies, you can evaluate whether your backup practices comply with your policies and which resources are not yet in compliance. */
+    createFramework: bindOperation(createFrameworkOperation()),
+    /** Creates a legal hold on a recovery point (backup). A legal hold is a restraint on altering or deleting a backup until an authorized user cancels the legal hold. Any actions to delete or disassociate a recovery point will fail with an error if one or more active legal holds are on the recovery point. */
+    createLegalHold: bindOperation(createLegalHoldOperation()),
+    /** Creates a local backup vault for a backup appliance. A local backup vault represents, in the Amazon Web Services Cloud, the backup storage on a backup appliance that runs in your own environment. Recovery points in a local backup vault are stored on the appliance. */
+    createLocalBackupVault: bindOperation(createLocalBackupVaultOperation()),
+    /** Creates a logical container to where backups may be copied. */
+    createLogicallyAirGappedBackupVault: bindOperation(
+      createLogicallyAirGappedBackupVaultOperation(),
+    ),
+    /** Creates a report plan. A report plan is a document that contains information about the contents of the report and where Backup will deliver it. */
+    createReportPlan: bindOperation(createReportPlanOperation()),
+    /** Creates a restore access backup vault that provides temporary access to recovery points in a logically air-gapped backup vault, subject to MPA approval. */
+    createRestoreAccessBackupVault: bindOperation(
+      createRestoreAccessBackupVaultOperation(),
+    ),
+    /** Creates a restore testing plan. */
+    createRestoreTestingPlan: bindOperation(
+      createRestoreTestingPlanOperation(),
+    ),
+    /** This request can be sent after CreateRestoreTestingPlan request returns successfully. This is the second part of creating a resource testing plan, and it must be completed sequentially. */
+    createRestoreTestingSelection: bindOperation(
+      createRestoreTestingSelectionOperation(),
+    ),
+    /** Creates a tiering configuration. */
+    createTieringConfiguration: bindOperation(
+      createTieringConfigurationOperation(),
+    ),
+    /** Deletes a backup access point. This deletes the underlying Amazon S3 access point and, if no other backup access points remain for the recovery point, resumes lifecycle transitions for that recovery point. Success means AWS accepted the request. */
+    deleteBackupAccessPoint: bindOperation(deleteBackupAccessPointOperation()),
+    /** Deletes a backup plan. A backup plan can only be deleted after all associated selections of resources have been deleted. Deleting a backup plan deletes the current version of a backup plan. Previous versions, if any, will still exist. */
+    deleteBackupPlan: bindOperation(deleteBackupPlanOperation()),
+    /** Deletes the resource selection associated with a backup plan that is specified by the SelectionId. Success means AWS accepted the request. */
+    deleteBackupSelection: bindOperation(deleteBackupSelectionOperation()),
+    /** Deletes the backup vault identified by its name. A vault can be deleted only if it is empty. Success means AWS accepted the request. */
+    deleteBackupVault: bindOperation(deleteBackupVaultOperation()),
+    /** Deletes the policy document that manages permissions on a backup vault. Success means AWS accepted the request. */
+    deleteBackupVaultAccessPolicy: bindOperation(
+      deleteBackupVaultAccessPolicyOperation(),
+    ),
+    /** Deletes Backup Vault Lock from a backup vault specified by a backup vault name. Success means AWS accepted the request. */
+    deleteBackupVaultLockConfiguration: bindOperation(
+      deleteBackupVaultLockConfigurationOperation(),
+    ),
+    /** Deletes event notifications for the specified backup vault. Success means AWS accepted the request. */
+    deleteBackupVaultNotifications: bindOperation(
+      deleteBackupVaultNotificationsOperation(),
+    ),
+    /** Deletes the framework specified by a framework name. Success means AWS accepted the request. */
+    deleteFramework: bindOperation(deleteFrameworkOperation()),
+    /** Deletes the recovery point specified by a recovery point ID. Success means AWS accepted the request. */
+    deleteRecoveryPoint: bindOperation(deleteRecoveryPointOperation()),
+    /** Deletes the report plan specified by a report plan name. Success means AWS accepted the request. */
+    deleteReportPlan: bindOperation(deleteReportPlanOperation()),
+    /** This request deletes the specified restore testing plan. Success means AWS accepted the request. */
+    deleteRestoreTestingPlan: bindOperation(
+      deleteRestoreTestingPlanOperation(),
+    ),
+    /** Input the Restore Testing Plan name and Restore Testing Selection name. Success means AWS accepted the request. */
+    deleteRestoreTestingSelection: bindOperation(
+      deleteRestoreTestingSelectionOperation(),
+    ),
+    /** Deletes the tiering configuration specified by a tiering configuration name. Success means AWS accepted the request. */
+    deleteTieringConfiguration: bindOperation(
+      deleteTieringConfigurationOperation(),
+    ),
+    /** Returns metadata about a backup access point, including its status and the details of the underlying Amazon S3 access point. */
+    describeBackupAccessPoint: bindOperation(
+      describeBackupAccessPointOperation(),
+    ),
+    /** Returns backup job details for the specified BackupJobId. */
+    describeBackupJob: bindOperation(describeBackupJobOperation()),
+    /** Returns metadata about a backup vault specified by its name. */
+    describeBackupVault: bindOperation(describeBackupVaultOperation()),
+    /** Returns metadata associated with creating a copy of a resource. */
+    describeCopyJob: bindOperation(describeCopyJobOperation()),
+    /** Returns the framework details for the specified FrameworkName. */
+    describeFramework: bindOperation(describeFrameworkOperation()),
+    /** Describes whether the Amazon Web Services account has enabled different cross-account management options, including cross-account backup, multi-party approval, and delegated administrator. Returns an error if the account is not a member of an Organizations organization. Example: describe-global-settings --region us-west-2 */
+    describeGlobalSettings: bindOperation(describeGlobalSettingsOperation()),
+    /** Returns information about a saved resource, including the last time it was backed up, its Amazon Resource Name (ARN), and the Amazon Web Services service type of the saved resource. */
+    describeProtectedResource: bindOperation(
+      describeProtectedResourceOperation(),
+    ),
+    /** Returns metadata associated with a recovery point, including ID, status, encryption, and lifecycle. */
+    describeRecoveryPoint: bindOperation(describeRecoveryPointOperation()),
+    /** Returns the current service opt-in settings for the Region. If service opt-in is enabled for a service, Backup tries to protect that service's resources in this Region, when the resource is included in an on-demand backup or scheduled backup plan. Otherwise, Backup does not try to protect that service's resources in this Region. */
+    describeRegionSettings: bindOperation(describeRegionSettingsOperation()),
+    /** Returns the details associated with creating a report as specified by its ReportJobId. */
+    describeReportJob: bindOperation(describeReportJobOperation()),
+    /** Returns a list of all report plans for an Amazon Web Services account and Amazon Web Services Region. */
+    describeReportPlan: bindOperation(describeReportPlanOperation()),
+    /** Returns metadata associated with a restore job that is specified by a job ID. */
+    describeRestoreJob: bindOperation(describeRestoreJobOperation()),
+    /** Returns scan job details for the specified ScanJobID. */
+    describeScanJob: bindOperation(describeScanJobOperation()),
+    /** Removes the association between an MPA approval team and a backup vault, disabling the MPA approval workflow for restore operations. Success means AWS accepted the request. */
+    disassociateBackupVaultMpaApprovalTeam: bindOperation(
+      disassociateBackupVaultMpaApprovalTeamOperation(),
+    ),
+    /** Deletes the specified continuous backup recovery point from Backup and releases control of that continuous backup to the source service, such as Amazon RDS. The source service will continue to create and retain continuous backups using the lifecycle that you specified in your original backup plan. Success means AWS accepted the request. */
+    disassociateRecoveryPoint: bindOperation(
+      disassociateRecoveryPointOperation(),
+    ),
+    /** This action to a specific child (nested) recovery point removes the relationship between the specified recovery point and its parent (composite) recovery point. Success means AWS accepted the request. */
+    disassociateRecoveryPointFromParent: bindOperation(
+      disassociateRecoveryPointFromParentOperation(),
+    ),
+    /** Returns the backup plan that is specified by the plan ID as a backup template. */
+    exportBackupPlanTemplate: bindOperation(
+      exportBackupPlanTemplateOperation(),
+    ),
+    /** Returns BackupPlan details for the specified BackupPlanId. The details are the body of a backup plan in JSON format, in addition to plan metadata. */
+    getBackupPlan: bindOperation(getBackupPlanOperation()),
+    /** Returns a valid JSON document specifying a backup plan or an error. */
+    getBackupPlanFromJSON: bindOperation(getBackupPlanFromJSONOperation()),
+    /** Returns the template specified by its templateId as a backup plan. */
+    getBackupPlanFromTemplate: bindOperation(
+      getBackupPlanFromTemplateOperation(),
+    ),
+    /** Returns selection metadata and a document in JSON format that specifies a list of resources that are associated with a backup plan. */
+    getBackupSelection: bindOperation(getBackupSelectionOperation()),
+    /** Returns the access policy document that is associated with the named backup vault. */
+    getBackupVaultAccessPolicy: bindOperation(
+      getBackupVaultAccessPolicyOperation(),
+    ),
+    /** Returns event notifications for the specified backup vault. */
+    getBackupVaultNotifications: bindOperation(
+      getBackupVaultNotificationsOperation(),
+    ),
+    /** This action returns details for a specified legal hold. The details are the body of a legal hold in JSON format, in addition to metadata. */
+    getLegalHold: bindOperation(getLegalHoldOperation()),
+    /** Returns the malware scan results for a specified point in time within a continuous (point-in-time recovery) backup. */
+    getPITRMalwareScanResults: bindOperation(
+      getPITRMalwareScanResultsOperation(),
+    ),
+    /** This operation returns the metadata and details specific to the backup index associated with the specified recovery point. */
+    getRecoveryPointIndexDetails: bindOperation(
+      getRecoveryPointIndexDetailsOperation(),
+    ),
+    /** Returns a set of metadata key-value pairs that were used to create the backup. */
+    getRecoveryPointRestoreMetadata: bindOperation(
+      getRecoveryPointRestoreMetadataOperation(),
+    ),
+    /** This request returns the metadata for the specified restore job. */
+    getRestoreJobMetadata: bindOperation(getRestoreJobMetadataOperation()),
+    /** This request returns the minimal required set of metadata needed to start a restore job with secure default settings. BackupVaultName and RecoveryPointArn are required parameters. BackupVaultAccountId is an optional parameter. */
+    getRestoreTestingInferredMetadata: bindOperation(
+      getRestoreTestingInferredMetadataOperation(),
+    ),
+    /** Returns RestoreTestingPlan details for the specified RestoreTestingPlanName. The details are the body of a restore testing plan in JSON format, in addition to plan metadata. */
+    getRestoreTestingPlan: bindOperation(getRestoreTestingPlanOperation()),
+    /** Returns RestoreTestingSelection, which displays resources and elements of the restore testing plan. */
+    getRestoreTestingSelection: bindOperation(
+      getRestoreTestingSelectionOperation(),
+    ),
+    /** Returns the Amazon Web Services resource types supported by Backup. */
+    getSupportedResourceTypes: bindOperation(
+      getSupportedResourceTypesOperation(),
+    ),
+    /** Returns TieringConfiguration details for the specified TieringConfigurationName. The details are the body of a tiering configuration in JSON format, in addition to configuration metadata. */
+    getTieringConfiguration: bindOperation(getTieringConfigurationOperation()),
+    /** Returns a list of the backup access points in your account and Region. This call returns one page. Use listBackupAccessPointsPages to read subsequent pages. */
+    listBackupAccessPoints: bindOperation(
+      listBackupAccessPointsOperationDefinition,
+    ),
+    /** Returns the backup access points associated with the specified recovery point. This call returns one page. Use listBackupAccessPointsByRecoveryPointPages to read subsequent pages. */
+    listBackupAccessPointsByRecoveryPoint: bindOperation(
+      listBackupAccessPointsByRecoveryPointOperationDefinition,
+    ),
+    /** Returns the backup access points associated with the specified resource, such as an Amazon S3 bucket. This call returns one page. Use listBackupAccessPointsByResourcePages to read subsequent pages. */
+    listBackupAccessPointsByResource: bindOperation(
+      listBackupAccessPointsByResourceOperationDefinition,
+    ),
+    /** This is a request for a summary of backup jobs created or running within the most recent 14 days. You can include parameters AccountID, State, ResourceType, MessageCategory, AggregationPeriod, MaxResults, or NextToken to filter results. This call returns one page. Use listBackupJobSummariesPages to read subsequent pages. */
+    listBackupJobSummaries: bindOperation(
+      listBackupJobSummariesOperationDefinition,
+    ),
+    /** Returns a list of existing backup jobs for an authenticated account for the last 30 days. For a longer period of time, consider using these monitoring tools. This call returns one page. Use listBackupJobsPages to read subsequent pages. */
+    listBackupJobs: bindOperation(listBackupJobsOperationDefinition),
+    /** Lists the backup plan templates. This call returns one page. Use listBackupPlanTemplatesPages to read subsequent pages. */
+    listBackupPlanTemplates: bindOperation(
+      listBackupPlanTemplatesOperationDefinition,
+    ),
+    /** Returns version metadata of your backup plans, including Amazon Resource Names (ARNs), backup plan IDs, creation and deletion dates, plan names, and version IDs. This call returns one page. Use listBackupPlanVersionsPages to read subsequent pages. */
+    listBackupPlanVersions: bindOperation(
+      listBackupPlanVersionsOperationDefinition,
+    ),
+    /** Lists the active backup plans for the account. This call returns one page. Use listBackupPlansPages to read subsequent pages. */
+    listBackupPlans: bindOperation(listBackupPlansOperationDefinition),
+    /** Returns an array containing metadata of the resources associated with the target backup plan. This call returns one page. Use listBackupSelectionsPages to read subsequent pages. */
+    listBackupSelections: bindOperation(
+      listBackupSelectionsOperationDefinition,
+    ),
+    /** Returns a list of recovery point storage containers along with information about them. This call returns one page. Use listBackupVaultsPages to read subsequent pages. */
+    listBackupVaults: bindOperation(listBackupVaultsOperationDefinition),
+    /** This request obtains a list of copy jobs created or running within the the most recent 14 days. You can include parameters AccountID, State, ResourceType, MessageCategory, AggregationPeriod, MaxResults, or NextToken to filter results. This call returns one page. Use listCopyJobSummariesPages to read subsequent pages. */
+    listCopyJobSummaries: bindOperation(
+      listCopyJobSummariesOperationDefinition,
+    ),
+    /** Returns metadata about your copy jobs. This call returns one page. Use listCopyJobsPages to read subsequent pages. */
+    listCopyJobs: bindOperation(listCopyJobsOperationDefinition),
+    /** Returns a list of all frameworks for an Amazon Web Services account and Amazon Web Services Region. This call returns one page. Use listFrameworksPages to read subsequent pages. */
+    listFrameworks: bindOperation(listFrameworksOperationDefinition),
+    /** This operation returns a list of recovery points that have an associated index, belonging to the specified account. This call returns one page. Use listIndexedRecoveryPointsPages to read subsequent pages. */
+    listIndexedRecoveryPoints: bindOperation(
+      listIndexedRecoveryPointsOperationDefinition,
+    ),
+    /** This action returns metadata about active and previous legal holds. This call returns one page. Use listLegalHoldsPages to read subsequent pages. */
+    listLegalHolds: bindOperation(listLegalHoldsOperationDefinition),
+    /** Returns an array of resources with recovery points created by Backup (regardless of the recovery point's status), including the time the resource was saved, an Amazon Resource Name (ARN) of the resource, and a resource type. This call returns one page. Use listProtectedResourcesPages to read subsequent pages. */
+    listProtectedResources: bindOperation(
+      listProtectedResourcesOperationDefinition,
+    ),
+    /** This request lists the protected resources corresponding to each backup vault. This call returns one page. Use listProtectedResourcesByBackupVaultPages to read subsequent pages. */
+    listProtectedResourcesByBackupVault: bindOperation(
+      listProtectedResourcesByBackupVaultOperationDefinition,
+    ),
+    /** Returns detailed information about the recovery points stored in a backup vault. This call returns one page. Use listRecoveryPointsByBackupVaultPages to read subsequent pages. */
+    listRecoveryPointsByBackupVault: bindOperation(
+      listRecoveryPointsByBackupVaultOperationDefinition,
+    ),
+    /** This action returns recovery point ARNs (Amazon Resource Names) of the specified legal hold. This call returns one page. Use listRecoveryPointsByLegalHoldPages to read subsequent pages. */
+    listRecoveryPointsByLegalHold: bindOperation(
+      listRecoveryPointsByLegalHoldOperationDefinition,
+    ),
+    /** The information about the recovery points of the type specified by a resource Amazon Resource Name (ARN). This call returns one page. Use listRecoveryPointsByResourcePages to read subsequent pages. */
+    listRecoveryPointsByResource: bindOperation(
+      listRecoveryPointsByResourceOperationDefinition,
+    ),
+    /** Returns details about your report jobs. This call returns one page. Use listReportJobsPages to read subsequent pages. */
+    listReportJobs: bindOperation(listReportJobsOperationDefinition),
+    /** Returns a list of your report plans. For detailed information about a single report plan, use DescribeReportPlan. This call returns one page. Use listReportPlansPages to read subsequent pages. */
+    listReportPlans: bindOperation(listReportPlansOperationDefinition),
+    /** Returns a list of restore access backup vaults associated with a specified backup vault. This call returns one page. Use listRestoreAccessBackupVaultsPages to read subsequent pages. */
+    listRestoreAccessBackupVaults: bindOperation(
+      listRestoreAccessBackupVaultsOperationDefinition,
+    ),
+    /** This request obtains a summary of restore jobs created or running within the the most recent 14 days. You can include parameters AccountID, State, ResourceType, AggregationPeriod, MaxResults, or NextToken to filter results. This call returns one page. Use listRestoreJobSummariesPages to read subsequent pages. */
+    listRestoreJobSummaries: bindOperation(
+      listRestoreJobSummariesOperationDefinition,
+    ),
+    /** Returns a list of jobs that Backup initiated to restore a saved resource, including details about the recovery process. This call returns one page. Use listRestoreJobsPages to read subsequent pages. */
+    listRestoreJobs: bindOperation(listRestoreJobsOperationDefinition),
+    /** This returns restore jobs that contain the specified protected resource. This call returns one page. Use listRestoreJobsByProtectedResourcePages to read subsequent pages. */
+    listRestoreJobsByProtectedResource: bindOperation(
+      listRestoreJobsByProtectedResourceOperationDefinition,
+    ),
+    /** Returns a list of restore testing plans. This call returns one page. Use listRestoreTestingPlansPages to read subsequent pages. */
+    listRestoreTestingPlans: bindOperation(
+      listRestoreTestingPlansOperationDefinition,
+    ),
+    /** Returns a list of restore testing selections. Can be filtered by MaxResults and RestoreTestingPlanName. This call returns one page. Use listRestoreTestingSelectionsPages to read subsequent pages. */
+    listRestoreTestingSelections: bindOperation(
+      listRestoreTestingSelectionsOperationDefinition,
+    ),
+    /** This is a request for a summary of scan jobs created or running within the most recent 14 days. This call returns one page. Use listScanJobSummariesPages to read subsequent pages. */
+    listScanJobSummaries: bindOperation(
+      listScanJobSummariesOperationDefinition,
+    ),
+    /** Returns a list of existing scan jobs for an authenticated account for the last 30 days. This call returns one page. Use listScanJobsPages to read subsequent pages. */
+    listScanJobs: bindOperation(listScanJobsOperationDefinition),
+    /** Returns the tags assigned to the resource, such as a target recovery point, backup plan, or backup vault. This call returns one page. Use listTagsPages to read subsequent pages. */
+    listTags: bindOperation(listTagsOperationDefinition),
+    /** Returns a list of tiering configurations. This call returns one page. Use listTieringConfigurationsPages to read subsequent pages. */
+    listTieringConfigurations: bindOperation(
+      listTieringConfigurationsOperationDefinition,
+    ),
+    /** Sets a resource-based policy that is used to manage access permissions on the target backup vault. Requires a backup vault name and an access policy document in JSON format. Success means AWS accepted the request. */
+    putBackupVaultAccessPolicy: bindOperation(
+      putBackupVaultAccessPolicyOperation(),
+    ),
+    /** Applies Backup Vault Lock to a backup vault, preventing attempts to delete any recovery point stored in or created in a backup vault. Vault Lock also prevents attempts to update the lifecycle policy that controls the retention period of any recovery point currently stored in a backup vault. If specified, Vault Lock enforces a minimum and maximum retention period for future backup and copy jobs that target a backup vault. Success means AWS accepted the request. */
+    putBackupVaultLockConfiguration: bindOperation(
+      putBackupVaultLockConfigurationOperation(),
+    ),
+    /** Turns on notifications on a backup vault for the specified topic and events. Success means AWS accepted the request. */
+    putBackupVaultNotifications: bindOperation(
+      putBackupVaultNotificationsOperation(),
+    ),
+    /** This request allows you to send your independent self-run restore test validation results. RestoreJobId and ValidationStatus are required. Optionally, you can input a ValidationStatusMessage. Success means AWS accepted the request. */
+    putRestoreValidationResult: bindOperation(
+      putRestoreValidationResultOperation(),
+    ),
+    /** Revokes access to a restore access backup vault, removing the ability to restore from its recovery points and permanently deleting the vault. Success means AWS accepted the request. */
+    revokeRestoreAccessBackupVault: bindOperation(
+      revokeRestoreAccessBackupVaultOperation(),
+    ),
+    /** Starts an on-demand backup job for the specified resource. */
+    startBackupJob: bindOperation(startBackupJobOperation()),
+    /** Starts a job to create a one-time copy of the specified resource. */
+    startCopyJob: bindOperation(startCopyJobOperation()),
+    /** Starts an on-demand report job for the specified report plan. */
+    startReportJob: bindOperation(startReportJobOperation()),
+    /** Recovers the saved resource identified by an Amazon Resource Name (ARN). */
+    startRestoreJob: bindOperation(startRestoreJobOperation()),
+    /** Starts scanning jobs for specific resources. */
+    startScanJob: bindOperation(startScanJobOperation()),
+    /** Attempts to cancel a job to create a one-time backup of a resource. Success means AWS accepted the request. */
+    stopBackupJob: bindOperation(stopBackupJobOperation()),
+    /** Assigns a set of key-value pairs to a resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes a set of key-value pairs from a recovery point, backup plan, or backup vault identified by an Amazon Resource Name (ARN) Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the specified backup plan. The new version is uniquely identified by its ID. */
+    updateBackupPlan: bindOperation(updateBackupPlanOperation()),
+    /** Updates the specified framework. */
+    updateFramework: bindOperation(updateFrameworkOperation()),
+    /** Updates whether the Amazon Web Services account has enabled different cross-account management options, including cross-account backup, multi-party approval, and delegated administrator. Returns an error if the account is not an Organizations management account. Use the DescribeGlobalSettings API to determine the current settings. Success means AWS accepted the request. */
+    updateGlobalSettings: bindOperation(updateGlobalSettingsOperation()),
+    /** This operation updates the settings of a recovery point index. */
+    updateRecoveryPointIndexSettings: bindOperation(
+      updateRecoveryPointIndexSettingsOperation(),
+    ),
+    /** Sets the transition lifecycle of a recovery point. */
+    updateRecoveryPointLifecycle: bindOperation(
+      updateRecoveryPointLifecycleOperation(),
+    ),
+    /** Updates the current service opt-in settings for the Region. Success means AWS accepted the request. */
+    updateRegionSettings: bindOperation(updateRegionSettingsOperation()),
+    /** Updates the specified report plan. */
+    updateReportPlan: bindOperation(updateReportPlanOperation()),
+    /** This request will send changes to your specified restore testing plan. RestoreTestingPlanName cannot be updated after it is created. */
+    updateRestoreTestingPlan: bindOperation(
+      updateRestoreTestingPlanOperation(),
+    ),
+    /** Updates the specified restore testing selection. */
+    updateRestoreTestingSelection: bindOperation(
+      updateRestoreTestingSelectionOperation(),
+    ),
+    /** This request will send changes to your specified tiering configuration. TieringConfigurationName cannot be updated after it is created. */
+    updateTieringConfiguration: bindOperation(
+      updateTieringConfigurationOperation(),
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBackupAccessPointsPages: bindOperationPages(
+      listBackupAccessPointsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBackupAccessPointsByRecoveryPointPages: bindOperationPages(
+      listBackupAccessPointsByRecoveryPointOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBackupAccessPointsByResourcePages: bindOperationPages(
+      listBackupAccessPointsByResourceOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBackupJobSummariesPages: bindOperationPages(
+      listBackupJobSummariesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBackupJobsPages: bindOperationPages(listBackupJobsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBackupPlanTemplatesPages: bindOperationPages(
+      listBackupPlanTemplatesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBackupPlanVersionsPages: bindOperationPages(
+      listBackupPlanVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBackupPlansPages: bindOperationPages(
+      listBackupPlansOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBackupSelectionsPages: bindOperationPages(
+      listBackupSelectionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBackupVaultsPages: bindOperationPages(
+      listBackupVaultsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCopyJobSummariesPages: bindOperationPages(
+      listCopyJobSummariesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCopyJobsPages: bindOperationPages(listCopyJobsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFrameworksPages: bindOperationPages(listFrameworksOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listIndexedRecoveryPointsPages: bindOperationPages(
+      listIndexedRecoveryPointsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listLegalHoldsPages: bindOperationPages(listLegalHoldsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listProtectedResourcesPages: bindOperationPages(
+      listProtectedResourcesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listProtectedResourcesByBackupVaultPages: bindOperationPages(
+      listProtectedResourcesByBackupVaultOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRecoveryPointsByBackupVaultPages: bindOperationPages(
+      listRecoveryPointsByBackupVaultOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRecoveryPointsByLegalHoldPages: bindOperationPages(
+      listRecoveryPointsByLegalHoldOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRecoveryPointsByResourcePages: bindOperationPages(
+      listRecoveryPointsByResourceOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listReportJobsPages: bindOperationPages(listReportJobsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listReportPlansPages: bindOperationPages(
+      listReportPlansOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRestoreAccessBackupVaultsPages: bindOperationPages(
+      listRestoreAccessBackupVaultsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRestoreJobSummariesPages: bindOperationPages(
+      listRestoreJobSummariesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRestoreJobsPages: bindOperationPages(
+      listRestoreJobsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRestoreJobsByProtectedResourcePages: bindOperationPages(
+      listRestoreJobsByProtectedResourceOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRestoreTestingPlansPages: bindOperationPages(
+      listRestoreTestingPlansOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRestoreTestingSelectionsPages: bindOperationPages(
+      listRestoreTestingSelectionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listScanJobSummariesPages: bindOperationPages(
+      listScanJobSummariesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listScanJobsPages: bindOperationPages(listScanJobsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTagsPages: bindOperationPages(listTagsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTieringConfigurationsPages: bindOperationPages(
+      listTieringConfigurationsOperationDefinition,
+    ),
+  };
+});

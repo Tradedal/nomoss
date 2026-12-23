@@ -2,8 +2,8 @@
   "serviceName": "DirectConnect",
   "smithy": {
     "specification": "refs/aws-api-models/models/direct-connect/service/2012-10-25/direct-connect-2012-10-25.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "b344c4ecb63f7fee47433fced56606663cf6dfc123e22468cfeb6f87e2970472",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "019d7c53213333e2aebf592ae3f09f5aeec90bd3b813e25d66bf65194b078b08",
     "serviceId": "com.amazonaws.directconnect#OvertureService"
   }
 }

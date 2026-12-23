@@ -1,8 +1,8 @@
 {
   "smithy": {
     "specification": "refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "73e4f75747396176053a0fcc910261cf670c7e133c1cebcfffefa703fad3ce68",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "1e10ed99d1ae61dac51ba16cb1159b94284aa20d2ff6783a53bc49e74cb2bfb5",
     "serviceId": "com.amazonaws.s3#AmazonS3",
     "corrections": [
       {

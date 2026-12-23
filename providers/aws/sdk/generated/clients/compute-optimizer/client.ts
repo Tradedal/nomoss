@@ -4,72 +4,72 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  DeleteRecommendationPreferencesRequest as Schemas_DeleteRecommendationPreferencesRequest,
-  DescribeRecommendationExportJobsRequest as Schemas_DescribeRecommendationExportJobsRequest,
-  DescribeRecommendationExportJobsResponse as Schemas_DescribeRecommendationExportJobsResponse,
-  ExportAutoScalingGroupRecommendationsRequest as Schemas_ExportAutoScalingGroupRecommendationsRequest,
-  ExportAutoScalingGroupRecommendationsResponse as Schemas_ExportAutoScalingGroupRecommendationsResponse,
-  ExportEBSVolumeRecommendationsRequest as Schemas_ExportEBSVolumeRecommendationsRequest,
-  ExportEBSVolumeRecommendationsResponse as Schemas_ExportEBSVolumeRecommendationsResponse,
-  ExportEC2InstanceRecommendationsRequest as Schemas_ExportEC2InstanceRecommendationsRequest,
-  ExportEC2InstanceRecommendationsResponse as Schemas_ExportEC2InstanceRecommendationsResponse,
-  ExportECSServiceRecommendationsRequest as Schemas_ExportECSServiceRecommendationsRequest,
-  ExportECSServiceRecommendationsResponse as Schemas_ExportECSServiceRecommendationsResponse,
-  ExportIdleRecommendationsRequest as Schemas_ExportIdleRecommendationsRequest,
-  ExportIdleRecommendationsResponse as Schemas_ExportIdleRecommendationsResponse,
-  ExportLambdaFunctionRecommendationsRequest as Schemas_ExportLambdaFunctionRecommendationsRequest,
-  ExportLambdaFunctionRecommendationsResponse as Schemas_ExportLambdaFunctionRecommendationsResponse,
-  ExportLicenseRecommendationsRequest as Schemas_ExportLicenseRecommendationsRequest,
-  ExportLicenseRecommendationsResponse as Schemas_ExportLicenseRecommendationsResponse,
-  ExportRDSDatabaseRecommendationsRequest as Schemas_ExportRDSDatabaseRecommendationsRequest,
-  ExportRDSDatabaseRecommendationsResponse as Schemas_ExportRDSDatabaseRecommendationsResponse,
-  GetAutoScalingGroupRecommendationsRequest as Schemas_GetAutoScalingGroupRecommendationsRequest,
-  GetAutoScalingGroupRecommendationsResponse as Schemas_GetAutoScalingGroupRecommendationsResponse,
-  GetEBSVolumeRecommendationsRequest as Schemas_GetEBSVolumeRecommendationsRequest,
-  GetEBSVolumeRecommendationsResponse as Schemas_GetEBSVolumeRecommendationsResponse,
-  GetEC2InstanceRecommendationsRequest as Schemas_GetEC2InstanceRecommendationsRequest,
-  GetEC2InstanceRecommendationsResponse as Schemas_GetEC2InstanceRecommendationsResponse,
-  GetEC2RecommendationProjectedMetricsRequest as Schemas_GetEC2RecommendationProjectedMetricsRequest,
-  GetEC2RecommendationProjectedMetricsResponse as Schemas_GetEC2RecommendationProjectedMetricsResponse,
-  GetECSServiceRecommendationProjectedMetricsRequest as Schemas_GetECSServiceRecommendationProjectedMetricsRequest,
-  GetECSServiceRecommendationProjectedMetricsResponse as Schemas_GetECSServiceRecommendationProjectedMetricsResponse,
-  GetECSServiceRecommendationsRequest as Schemas_GetECSServiceRecommendationsRequest,
-  GetECSServiceRecommendationsResponse as Schemas_GetECSServiceRecommendationsResponse,
-  GetEffectiveRecommendationPreferencesRequest as Schemas_GetEffectiveRecommendationPreferencesRequest,
-  GetEffectiveRecommendationPreferencesResponse as Schemas_GetEffectiveRecommendationPreferencesResponse,
-  GetEnrollmentStatusesForOrganizationRequest as Schemas_GetEnrollmentStatusesForOrganizationRequest,
-  GetEnrollmentStatusesForOrganizationResponse as Schemas_GetEnrollmentStatusesForOrganizationResponse,
-  GetEnrollmentStatusRequest as Schemas_GetEnrollmentStatusRequest,
-  GetEnrollmentStatusResponse as Schemas_GetEnrollmentStatusResponse,
-  GetIdleRecommendationsRequest as Schemas_GetIdleRecommendationsRequest,
-  GetIdleRecommendationsResponse as Schemas_GetIdleRecommendationsResponse,
-  GetLambdaFunctionRecommendationsRequest as Schemas_GetLambdaFunctionRecommendationsRequest,
-  GetLambdaFunctionRecommendationsResponse as Schemas_GetLambdaFunctionRecommendationsResponse,
-  GetLicenseRecommendationsRequest as Schemas_GetLicenseRecommendationsRequest,
-  GetLicenseRecommendationsResponse as Schemas_GetLicenseRecommendationsResponse,
-  GetRDSDatabaseRecommendationProjectedMetricsRequest as Schemas_GetRDSDatabaseRecommendationProjectedMetricsRequest,
-  GetRDSDatabaseRecommendationProjectedMetricsResponse as Schemas_GetRDSDatabaseRecommendationProjectedMetricsResponse,
-  GetRDSDatabaseRecommendationsRequest as Schemas_GetRDSDatabaseRecommendationsRequest,
-  GetRDSDatabaseRecommendationsResponse as Schemas_GetRDSDatabaseRecommendationsResponse,
-  GetRecommendationPreferencesRequest as Schemas_GetRecommendationPreferencesRequest,
-  GetRecommendationPreferencesResponse as Schemas_GetRecommendationPreferencesResponse,
-  GetRecommendationSummariesRequest as Schemas_GetRecommendationSummariesRequest,
-  GetRecommendationSummariesResponse as Schemas_GetRecommendationSummariesResponse,
-  InternalServerException as Schemas_InternalServerException,
-  InvalidParameterValueException as Schemas_InvalidParameterValueException,
-  LimitExceededException as Schemas_LimitExceededException,
-  MissingAuthenticationToken as Schemas_MissingAuthenticationToken,
-  OptInRequiredException as Schemas_OptInRequiredException,
-  PutRecommendationPreferencesRequest as Schemas_PutRecommendationPreferencesRequest,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceUnavailableException as Schemas_ServiceUnavailableException,
-  ThrottlingException as Schemas_ThrottlingException,
-  UpdateEnrollmentStatusRequest as Schemas_UpdateEnrollmentStatusRequest,
-  UpdateEnrollmentStatusResponse as Schemas_UpdateEnrollmentStatusResponse,
+  AccessDeniedException,
+  DeleteRecommendationPreferencesRequest,
+  DescribeRecommendationExportJobsRequest,
+  DescribeRecommendationExportJobsResponse,
+  ExportAutoScalingGroupRecommendationsRequest,
+  ExportAutoScalingGroupRecommendationsResponse,
+  ExportEBSVolumeRecommendationsRequest,
+  ExportEBSVolumeRecommendationsResponse,
+  ExportEC2InstanceRecommendationsRequest,
+  ExportEC2InstanceRecommendationsResponse,
+  ExportECSServiceRecommendationsRequest,
+  ExportECSServiceRecommendationsResponse,
+  ExportIdleRecommendationsRequest,
+  ExportIdleRecommendationsResponse,
+  ExportLambdaFunctionRecommendationsRequest,
+  ExportLambdaFunctionRecommendationsResponse,
+  ExportLicenseRecommendationsRequest,
+  ExportLicenseRecommendationsResponse,
+  ExportRDSDatabaseRecommendationsRequest,
+  ExportRDSDatabaseRecommendationsResponse,
+  GetAutoScalingGroupRecommendationsRequest,
+  GetAutoScalingGroupRecommendationsResponse,
+  GetEBSVolumeRecommendationsRequest,
+  GetEBSVolumeRecommendationsResponse,
+  GetEC2InstanceRecommendationsRequest,
+  GetEC2InstanceRecommendationsResponse,
+  GetEC2RecommendationProjectedMetricsRequest,
+  GetEC2RecommendationProjectedMetricsResponse,
+  GetECSServiceRecommendationProjectedMetricsRequest,
+  GetECSServiceRecommendationProjectedMetricsResponse,
+  GetECSServiceRecommendationsRequest,
+  GetECSServiceRecommendationsResponse,
+  GetEffectiveRecommendationPreferencesRequest,
+  GetEffectiveRecommendationPreferencesResponse,
+  GetEnrollmentStatusesForOrganizationRequest,
+  GetEnrollmentStatusesForOrganizationResponse,
+  GetEnrollmentStatusRequest,
+  GetEnrollmentStatusResponse,
+  GetIdleRecommendationsRequest,
+  GetIdleRecommendationsResponse,
+  GetLambdaFunctionRecommendationsRequest,
+  GetLambdaFunctionRecommendationsResponse,
+  GetLicenseRecommendationsRequest,
+  GetLicenseRecommendationsResponse,
+  GetRDSDatabaseRecommendationProjectedMetricsRequest,
+  GetRDSDatabaseRecommendationProjectedMetricsResponse,
+  GetRDSDatabaseRecommendationsRequest,
+  GetRDSDatabaseRecommendationsResponse,
+  GetRecommendationPreferencesRequest,
+  GetRecommendationPreferencesResponse,
+  GetRecommendationSummariesRequest,
+  GetRecommendationSummariesResponse,
+  InternalServerException,
+  InvalidParameterValueException,
+  LimitExceededException,
+  MissingAuthenticationToken,
+  OptInRequiredException,
+  PutRecommendationPreferencesRequest,
+  ResourceNotFoundException,
+  ServiceUnavailableException,
+  ThrottlingException,
+  UpdateEnrollmentStatusRequest,
+  UpdateEnrollmentStatusResponse,
 } from "./schemas.js";
 
 export const computeOptimizerService: AwsServiceDefinition = {
@@ -202,55 +202,55 @@ export const computeOptimizerService: AwsServiceDefinition = {
 const computeOptimizerErrorInvalidParameterValueException = {
   name: "InvalidParameterValueException",
   retryable: null,
-  schema: Schemas_InvalidParameterValueException,
+  schema: InvalidParameterValueException,
 };
 
 const computeOptimizerErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const computeOptimizerErrorMissingAuthenticationToken = {
   name: "MissingAuthenticationToken",
   retryable: null,
-  schema: Schemas_MissingAuthenticationToken,
+  schema: MissingAuthenticationToken,
 };
 
 const computeOptimizerErrorOptInRequiredException = {
   name: "OptInRequiredException",
   retryable: null,
-  schema: Schemas_OptInRequiredException,
+  schema: OptInRequiredException,
 };
 
 const computeOptimizerErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const computeOptimizerErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const computeOptimizerErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const computeOptimizerErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: null,
-  schema: Schemas_ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const computeOptimizerErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas_LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const deleteRecommendationPreferencesOperation = () =>
@@ -263,13 +263,13 @@ const deleteRecommendationPreferencesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteRecommendationPreferencesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteRecommendationPreferencesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteRecommendationPreferencesRequest,
+    input: DeleteRecommendationPreferencesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
@@ -298,14 +298,14 @@ const describeRecommendationExportJobsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeRecommendationExportJobsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeRecommendationExportJobsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DescribeRecommendationExportJobsRequest,
-    output: Schemas_DescribeRecommendationExportJobsResponse,
+    input: DescribeRecommendationExportJobsRequest,
+    output: DescribeRecommendationExportJobsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -329,14 +329,14 @@ const exportAutoScalingGroupRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ExportAutoScalingGroupRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ExportAutoScalingGroupRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ExportAutoScalingGroupRecommendationsRequest,
-    output: Schemas_ExportAutoScalingGroupRecommendationsResponse,
+    input: ExportAutoScalingGroupRecommendationsRequest,
+    output: ExportAutoScalingGroupRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorLimitExceededException,
@@ -359,14 +359,14 @@ const exportEBSVolumeRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ExportEBSVolumeRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ExportEBSVolumeRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ExportEBSVolumeRecommendationsRequest,
-    output: Schemas_ExportEBSVolumeRecommendationsResponse,
+    input: ExportEBSVolumeRecommendationsRequest,
+    output: ExportEBSVolumeRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorLimitExceededException,
@@ -390,14 +390,14 @@ const exportEC2InstanceRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ExportEC2InstanceRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ExportEC2InstanceRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ExportEC2InstanceRecommendationsRequest,
-    output: Schemas_ExportEC2InstanceRecommendationsResponse,
+    input: ExportEC2InstanceRecommendationsRequest,
+    output: ExportEC2InstanceRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorLimitExceededException,
@@ -420,14 +420,14 @@ const exportECSServiceRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ExportECSServiceRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ExportECSServiceRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ExportECSServiceRecommendationsRequest,
-    output: Schemas_ExportECSServiceRecommendationsResponse,
+    input: ExportECSServiceRecommendationsRequest,
+    output: ExportECSServiceRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorLimitExceededException,
@@ -450,14 +450,14 @@ const exportIdleRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ExportIdleRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ExportIdleRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ExportIdleRecommendationsRequest,
-    output: Schemas_ExportIdleRecommendationsResponse,
+    input: ExportIdleRecommendationsRequest,
+    output: ExportIdleRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorLimitExceededException,
@@ -481,14 +481,14 @@ const exportLambdaFunctionRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ExportLambdaFunctionRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ExportLambdaFunctionRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ExportLambdaFunctionRecommendationsRequest,
-    output: Schemas_ExportLambdaFunctionRecommendationsResponse,
+    input: ExportLambdaFunctionRecommendationsRequest,
+    output: ExportLambdaFunctionRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorLimitExceededException,
@@ -511,14 +511,14 @@ const exportLicenseRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ExportLicenseRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ExportLicenseRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ExportLicenseRecommendationsRequest,
-    output: Schemas_ExportLicenseRecommendationsResponse,
+    input: ExportLicenseRecommendationsRequest,
+    output: ExportLicenseRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorLimitExceededException,
@@ -542,14 +542,14 @@ const exportRDSDatabaseRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ExportRDSDatabaseRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ExportRDSDatabaseRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ExportRDSDatabaseRecommendationsRequest,
-    output: Schemas_ExportRDSDatabaseRecommendationsResponse,
+    input: ExportRDSDatabaseRecommendationsRequest,
+    output: ExportRDSDatabaseRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorLimitExceededException,
@@ -573,14 +573,14 @@ const getAutoScalingGroupRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetAutoScalingGroupRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAutoScalingGroupRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetAutoScalingGroupRecommendationsRequest,
-    output: Schemas_GetAutoScalingGroupRecommendationsResponse,
+    input: GetAutoScalingGroupRecommendationsRequest,
+    output: GetAutoScalingGroupRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -603,14 +603,14 @@ const getEBSVolumeRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetEBSVolumeRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetEBSVolumeRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetEBSVolumeRecommendationsRequest,
-    output: Schemas_GetEBSVolumeRecommendationsResponse,
+    input: GetEBSVolumeRecommendationsRequest,
+    output: GetEBSVolumeRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -633,14 +633,14 @@ const getEC2InstanceRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetEC2InstanceRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetEC2InstanceRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetEC2InstanceRecommendationsRequest,
-    output: Schemas_GetEC2InstanceRecommendationsResponse,
+    input: GetEC2InstanceRecommendationsRequest,
+    output: GetEC2InstanceRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -664,14 +664,14 @@ const getEC2RecommendationProjectedMetricsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetEC2RecommendationProjectedMetricsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetEC2RecommendationProjectedMetricsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetEC2RecommendationProjectedMetricsRequest,
-    output: Schemas_GetEC2RecommendationProjectedMetricsResponse,
+    input: GetEC2RecommendationProjectedMetricsRequest,
+    output: GetEC2RecommendationProjectedMetricsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -695,14 +695,14 @@ const getECSServiceRecommendationProjectedMetricsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetECSServiceRecommendationProjectedMetricsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetECSServiceRecommendationProjectedMetricsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetECSServiceRecommendationProjectedMetricsRequest,
-    output: Schemas_GetECSServiceRecommendationProjectedMetricsResponse,
+    input: GetECSServiceRecommendationProjectedMetricsRequest,
+    output: GetECSServiceRecommendationProjectedMetricsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -725,14 +725,14 @@ const getECSServiceRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetECSServiceRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetECSServiceRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetECSServiceRecommendationsRequest,
-    output: Schemas_GetECSServiceRecommendationsResponse,
+    input: GetECSServiceRecommendationsRequest,
+    output: GetECSServiceRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -756,14 +756,14 @@ const getEffectiveRecommendationPreferencesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetEffectiveRecommendationPreferencesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetEffectiveRecommendationPreferencesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetEffectiveRecommendationPreferencesRequest,
-    output: Schemas_GetEffectiveRecommendationPreferencesResponse,
+    input: GetEffectiveRecommendationPreferencesRequest,
+    output: GetEffectiveRecommendationPreferencesResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -786,14 +786,14 @@ const getEnrollmentStatusOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetEnrollmentStatusRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetEnrollmentStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetEnrollmentStatusRequest,
-    output: Schemas_GetEnrollmentStatusResponse,
+    input: GetEnrollmentStatusRequest,
+    output: GetEnrollmentStatusResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -819,14 +819,14 @@ const getEnrollmentStatusesForOrganizationOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_GetEnrollmentStatusesForOrganizationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetEnrollmentStatusesForOrganizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetEnrollmentStatusesForOrganizationRequest,
-    output: Schemas_GetEnrollmentStatusesForOrganizationResponse,
+    input: GetEnrollmentStatusesForOrganizationRequest,
+    output: GetEnrollmentStatusesForOrganizationResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -847,14 +847,14 @@ const getIdleRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetIdleRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetIdleRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetIdleRecommendationsRequest,
-    output: Schemas_GetIdleRecommendationsResponse,
+    input: GetIdleRecommendationsRequest,
+    output: GetIdleRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -882,14 +882,14 @@ const getLambdaFunctionRecommendationsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_GetLambdaFunctionRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLambdaFunctionRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetLambdaFunctionRecommendationsRequest,
-    output: Schemas_GetLambdaFunctionRecommendationsResponse,
+    input: GetLambdaFunctionRecommendationsRequest,
+    output: GetLambdaFunctionRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorLimitExceededException,
@@ -912,14 +912,14 @@ const getLicenseRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetLicenseRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLicenseRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetLicenseRecommendationsRequest,
-    output: Schemas_GetLicenseRecommendationsResponse,
+    input: GetLicenseRecommendationsRequest,
+    output: GetLicenseRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -943,14 +943,14 @@ const getRDSDatabaseRecommendationProjectedMetricsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetRDSDatabaseRecommendationProjectedMetricsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRDSDatabaseRecommendationProjectedMetricsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetRDSDatabaseRecommendationProjectedMetricsRequest,
-    output: Schemas_GetRDSDatabaseRecommendationProjectedMetricsResponse,
+    input: GetRDSDatabaseRecommendationProjectedMetricsRequest,
+    output: GetRDSDatabaseRecommendationProjectedMetricsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -973,14 +973,14 @@ const getRDSDatabaseRecommendationsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetRDSDatabaseRecommendationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRDSDatabaseRecommendationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetRDSDatabaseRecommendationsRequest,
-    output: Schemas_GetRDSDatabaseRecommendationsResponse,
+    input: GetRDSDatabaseRecommendationsRequest,
+    output: GetRDSDatabaseRecommendationsResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -1007,14 +1007,14 @@ const getRecommendationPreferencesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_GetRecommendationPreferencesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRecommendationPreferencesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetRecommendationPreferencesRequest,
-    output: Schemas_GetRecommendationPreferencesResponse,
+    input: GetRecommendationPreferencesRequest,
+    output: GetRecommendationPreferencesResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -1041,14 +1041,14 @@ const getRecommendationSummariesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_GetRecommendationSummariesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRecommendationSummariesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetRecommendationSummariesRequest,
-    output: Schemas_GetRecommendationSummariesResponse,
+    input: GetRecommendationSummariesRequest,
+    output: GetRecommendationSummariesResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -1070,13 +1070,13 @@ const putRecommendationPreferencesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_PutRecommendationPreferencesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: PutRecommendationPreferencesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_PutRecommendationPreferencesRequest,
+    input: PutRecommendationPreferencesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
@@ -1100,14 +1100,14 @@ const updateEnrollmentStatusOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateEnrollmentStatusRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateEnrollmentStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateEnrollmentStatusRequest,
-    output: Schemas_UpdateEnrollmentStatusResponse,
+    input: UpdateEnrollmentStatusRequest,
+    output: UpdateEnrollmentStatusResponse,
     errors: [
       computeOptimizerErrorInvalidParameterValueException,
       computeOptimizerErrorAccessDeniedException,
@@ -1120,7 +1120,7 @@ const updateEnrollmentStatusOperation = () =>
 
 /** Deletes a recommendation preference, such as enhanced infrastructure metrics. Success means AWS accepted the request. */
 export const makeDeleteRecommendationPreferences = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       deleteRecommendationPreferencesOperation(),
     ),
@@ -1128,7 +1128,7 @@ export const makeDeleteRecommendationPreferences = () =>
 
 /** Describes recommendation export jobs created in the last seven days. This call returns one page. Use describeRecommendationExportJobsPages to read subsequent pages. */
 export const makeDescribeRecommendationExportJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       describeRecommendationExportJobsOperation(),
     ),
@@ -1136,7 +1136,7 @@ export const makeDescribeRecommendationExportJobs = () =>
 
 /** Exports optimization recommendations for Auto Scaling groups. */
 export const makeExportAutoScalingGroupRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       exportAutoScalingGroupRecommendationsOperation(),
     ),
@@ -1144,7 +1144,7 @@ export const makeExportAutoScalingGroupRecommendations = () =>
 
 /** Exports optimization recommendations for Amazon EBS volumes. */
 export const makeExportEBSVolumeRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       exportEBSVolumeRecommendationsOperation(),
     ),
@@ -1152,7 +1152,7 @@ export const makeExportEBSVolumeRecommendations = () =>
 
 /** Exports optimization recommendations for Amazon EC2 instances. */
 export const makeExportEC2InstanceRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       exportEC2InstanceRecommendationsOperation(),
     ),
@@ -1160,7 +1160,7 @@ export const makeExportEC2InstanceRecommendations = () =>
 
 /** Exports optimization recommendations for Amazon ECS services on Fargate. */
 export const makeExportECSServiceRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       exportECSServiceRecommendationsOperation(),
     ),
@@ -1168,7 +1168,7 @@ export const makeExportECSServiceRecommendations = () =>
 
 /** Export optimization recommendations for your idle resources. */
 export const makeExportIdleRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       exportIdleRecommendationsOperation(),
     ),
@@ -1176,7 +1176,7 @@ export const makeExportIdleRecommendations = () =>
 
 /** Exports optimization recommendations for Lambda functions. */
 export const makeExportLambdaFunctionRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       exportLambdaFunctionRecommendationsOperation(),
     ),
@@ -1184,7 +1184,7 @@ export const makeExportLambdaFunctionRecommendations = () =>
 
 /** Export optimization recommendations for your licenses. */
 export const makeExportLicenseRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       exportLicenseRecommendationsOperation(),
     ),
@@ -1192,7 +1192,7 @@ export const makeExportLicenseRecommendations = () =>
 
 /** Export optimization recommendations for your Amazon Aurora and Amazon Relational Database Service (Amazon RDS) databases. */
 export const makeExportRDSDatabaseRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       exportRDSDatabaseRecommendationsOperation(),
     ),
@@ -1200,7 +1200,7 @@ export const makeExportRDSDatabaseRecommendations = () =>
 
 /** Returns Auto Scaling group recommendations. */
 export const makeGetAutoScalingGroupRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getAutoScalingGroupRecommendationsOperation(),
     ),
@@ -1208,7 +1208,7 @@ export const makeGetAutoScalingGroupRecommendations = () =>
 
 /** Returns Amazon Elastic Block Store (Amazon EBS) volume recommendations. */
 export const makeGetEBSVolumeRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getEBSVolumeRecommendationsOperation(),
     ),
@@ -1216,7 +1216,7 @@ export const makeGetEBSVolumeRecommendations = () =>
 
 /** Returns Amazon EC2 instance recommendations. */
 export const makeGetEC2InstanceRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getEC2InstanceRecommendationsOperation(),
     ),
@@ -1224,7 +1224,7 @@ export const makeGetEC2InstanceRecommendations = () =>
 
 /** Returns the projected utilization metrics of Amazon EC2 instance recommendations. */
 export const makeGetEC2RecommendationProjectedMetrics = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getEC2RecommendationProjectedMetricsOperation(),
     ),
@@ -1232,7 +1232,7 @@ export const makeGetEC2RecommendationProjectedMetrics = () =>
 
 /** Returns the projected metrics of Amazon ECS service recommendations. */
 export const makeGetECSServiceRecommendationProjectedMetrics = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getECSServiceRecommendationProjectedMetricsOperation(),
     ),
@@ -1240,7 +1240,7 @@ export const makeGetECSServiceRecommendationProjectedMetrics = () =>
 
 /** Returns Amazon ECS service recommendations. */
 export const makeGetECSServiceRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getECSServiceRecommendationsOperation(),
     ),
@@ -1248,7 +1248,7 @@ export const makeGetECSServiceRecommendations = () =>
 
 /** Returns the recommendation preferences that are in effect for a given resource, such as enhanced infrastructure metrics. Considers all applicable preferences that you might have set at the resource, account, and organization level. */
 export const makeGetEffectiveRecommendationPreferences = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getEffectiveRecommendationPreferencesOperation(),
     ),
@@ -1256,13 +1256,13 @@ export const makeGetEffectiveRecommendationPreferences = () =>
 
 /** Returns the enrollment (opt in) status of an account to the Compute Optimizer service. */
 export const makeGetEnrollmentStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(getEnrollmentStatusOperation()),
   );
 
 /** Returns the Compute Optimizer enrollment (opt-in) status of organization member accounts, if your account is an organization management account. This call returns one page. Use getEnrollmentStatusesForOrganizationPages to read subsequent pages. */
 export const makeGetEnrollmentStatusesForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getEnrollmentStatusesForOrganizationOperation(),
     ),
@@ -1270,7 +1270,7 @@ export const makeGetEnrollmentStatusesForOrganization = () =>
 
 /** Returns idle resource recommendations. Compute Optimizer generates recommendations for idle resources that meet a specific set of requirements. For more information, see Resource requirements in the Compute Optimizer User Guide */
 export const makeGetIdleRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getIdleRecommendationsOperation(),
     ),
@@ -1278,7 +1278,7 @@ export const makeGetIdleRecommendations = () =>
 
 /** Returns Lambda function recommendations. This call returns one page. Use getLambdaFunctionRecommendationsPages to read subsequent pages. */
 export const makeGetLambdaFunctionRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getLambdaFunctionRecommendationsOperation(),
     ),
@@ -1286,7 +1286,7 @@ export const makeGetLambdaFunctionRecommendations = () =>
 
 /** Returns license recommendations for Amazon EC2 instances that run on a specific license. */
 export const makeGetLicenseRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getLicenseRecommendationsOperation(),
     ),
@@ -1294,7 +1294,7 @@ export const makeGetLicenseRecommendations = () =>
 
 /** Returns the projected metrics of Aurora and RDS database recommendations. */
 export const makeGetRDSDatabaseRecommendationProjectedMetrics = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getRDSDatabaseRecommendationProjectedMetricsOperation(),
     ),
@@ -1302,7 +1302,7 @@ export const makeGetRDSDatabaseRecommendationProjectedMetrics = () =>
 
 /** Returns Amazon Aurora and RDS database recommendations. */
 export const makeGetRDSDatabaseRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getRDSDatabaseRecommendationsOperation(),
     ),
@@ -1310,7 +1310,7 @@ export const makeGetRDSDatabaseRecommendations = () =>
 
 /** Returns existing recommendation preferences, such as enhanced infrastructure metrics. This call returns one page. Use getRecommendationPreferencesPages to read subsequent pages. */
 export const makeGetRecommendationPreferences = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getRecommendationPreferencesOperation(),
     ),
@@ -1318,7 +1318,7 @@ export const makeGetRecommendationPreferences = () =>
 
 /** Returns the optimization findings for an account. This call returns one page. Use getRecommendationSummariesPages to read subsequent pages. */
 export const makeGetRecommendationSummaries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       getRecommendationSummariesOperation(),
     ),
@@ -1326,7 +1326,7 @@ export const makeGetRecommendationSummaries = () =>
 
 /** Creates a new recommendation preference or updates an existing recommendation preference, such as enhanced infrastructure metrics. Success means AWS accepted the request. */
 export const makePutRecommendationPreferences = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       putRecommendationPreferencesOperation(),
     ),
@@ -1334,14 +1334,14 @@ export const makePutRecommendationPreferences = () =>
 
 /** Updates the enrollment (opt in and opt out) status of an account to the Compute Optimizer service. */
 export const makeUpdateEnrollmentStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerService)(
       updateEnrollmentStatusOperation(),
     ),
   );
 
 /** The makeComputeOptimizerClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeComputeOptimizerClient = /* @__PURE__ */ FxEffect_map(
+export const makeComputeOptimizerClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(computeOptimizerService);

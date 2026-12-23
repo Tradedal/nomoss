@@ -3,37 +3,37 @@
 
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  Literal,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  Literal as Schema_Literal,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
+  isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")),
+  isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$",
       "u",
@@ -42,43 +42,21 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp("^(?! )[\\p{L}\\p{N}\\p{Z}\\-_]*(?<! )$", "u"),
   ),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\S\\s]*$", "u")),
+  isPattern(new globalThis.RegExp("^[\\S\\s]*$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\S+$", "u")),
+  isPattern(new globalThis.RegExp("^\\S+$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp(
-      "^arn:aws:invoicing::[0-9]{12}:procurement-portal-preference\\/[-a-zA-Z0-9]+$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^.*$", "u")),
-);
-
-const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp(
-      "^arn:aws[-a-z0-9]*:(invoicing)::[0-9]{12}:[-a-zA-Z0-9/:_]+$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
       "u",
@@ -86,8 +64,30 @@ const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
+const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws:invoicing::[0-9]{12}:procurement-portal-preference\\/[-a-zA-Z0-9]+$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^.*$", "u")),
+);
+
+const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws[-a-z0-9]*:(invoicing)::[0-9]{12}:[-a-zA-Z0-9/:_]+$",
+      "u",
+    ),
+  ),
+);
+
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Z]{2}$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Z]{2}$", "u")),
 );
 
 export const AccountIdString = /* @__PURE__ */ initializeSchema(() =>
@@ -100,8 +100,8 @@ export type AccountIdString = typeof AccountIdString.Type;
 
 export const BasicString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
     schemaPattern_2.annotate({ identifier: "BasicString" }),
   ),
 );
@@ -110,8 +110,8 @@ export type BasicString = typeof BasicString.Type;
 
 export const InvoiceUnitArnString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(256),
+    isMinLength(1),
+    isMaxCodePoints(256),
     schemaPattern_3.annotate({ identifier: "InvoiceUnitArnString" }),
   ),
 );
@@ -119,21 +119,21 @@ export const InvoiceUnitArnString = /* @__PURE__ */ initializeSchema(() =>
 export type InvoiceUnitArnString = typeof InvoiceUnitArnString.Type;
 
 export const ValidationExceptionReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("nonMemberPresent"),
-    Schema_Literal("maxAccountsExceeded"),
-    Schema_Literal("maxInvoiceUnitsExceeded"),
-    Schema_Literal("duplicateInvoiceUnit"),
-    Schema_Literal("mutualExclusionError"),
-    Schema_Literal("accountMembershipError"),
-    Schema_Literal("taxSettingsError"),
-    Schema_Literal("expiredNextToken"),
-    Schema_Literal("invalidNextToken"),
-    Schema_Literal("invalidInput"),
-    Schema_Literal("fieldValidationFailed"),
-    Schema_Literal("cannotParse"),
-    Schema_Literal("unknownOperation"),
-    Schema_Literal("other"),
+  Union([
+    Literal("nonMemberPresent"),
+    Literal("maxAccountsExceeded"),
+    Literal("maxInvoiceUnitsExceeded"),
+    Literal("duplicateInvoiceUnit"),
+    Literal("mutualExclusionError"),
+    Literal("accountMembershipError"),
+    Literal("taxSettingsError"),
+    Literal("expiredNextToken"),
+    Literal("invalidNextToken"),
+    Literal("invalidInput"),
+    Literal("fieldValidationFailed"),
+    Literal("cannotParse"),
+    Literal("unknownOperation"),
+    Literal("other"),
   ]).annotate({ identifier: "ValidationExceptionReason" }),
 );
 
@@ -141,8 +141,8 @@ export type ValidationExceptionReason = typeof ValidationExceptionReason.Type;
 
 export const InvoiceUnitName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(50),
+    isMinLength(1),
+    isMaxCodePoints(50),
     schemaPattern_4.annotate({ identifier: "InvoiceUnitName" }),
   ),
 );
@@ -151,8 +151,8 @@ export type InvoiceUnitName = typeof InvoiceUnitName.Type;
 
 export const DescriptionString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(500),
+    isMinCodePoints(0),
+    isMaxCodePoints(500),
     schemaPattern_5.annotate({ identifier: "DescriptionString" }),
   ),
 );
@@ -161,8 +161,8 @@ export type DescriptionString = typeof DescriptionString.Type;
 
 export const BasicStringWithoutSpace = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
     schemaPattern_6.annotate({ identifier: "BasicStringWithoutSpace" }),
   ),
 );
@@ -170,22 +170,35 @@ export const BasicStringWithoutSpace = /* @__PURE__ */ initializeSchema(() =>
 export type BasicStringWithoutSpace = typeof BasicStringWithoutSpace.Type;
 
 export const ProcurementPortalName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SAP_BUSINESS_NETWORK"),
-    Schema_Literal("COUPA"),
+  Union([
+    Literal("SAP_BUSINESS_NETWORK"),
+    Literal("COUPA"),
+    Literal("JAGGAER"),
+    Literal("ZIP"),
+    Literal("CUSTOM"),
   ]).annotate({ identifier: "ProcurementPortalName" }),
 );
 
 export type ProcurementPortalName = typeof ProcurementPortalName.Type;
 
 export const BuyerDomain = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("NetworkID").annotate({ identifier: "BuyerDomain" }),
+  Literal("NetworkID").annotate({ identifier: "BuyerDomain" }),
 );
 
 export type BuyerDomain = typeof BuyerDomain.Type;
 
+export const EmailString = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ format: "password" }).check(
+    isMinLength(1),
+    isMaxCodePoints(1024),
+    schemaPattern_7.annotate({ identifier: "EmailString" }),
+  ),
+);
+
+export type EmailString = typeof EmailString.Type;
+
 export const SupplierDomain = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("NetworkID").annotate({ identifier: "SupplierDomain" }),
+  Literal("NetworkID").annotate({ identifier: "SupplierDomain" }),
 );
 
 export type SupplierDomain = typeof SupplierDomain.Type;
@@ -193,8 +206,8 @@ export type SupplierDomain = typeof SupplierDomain.Type;
 export const SensitiveBasicStringWithoutSpace =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(1024),
+      isMinCodePoints(0),
+      isMaxCodePoints(1024),
       schemaPattern_6.annotate({
         identifier: "SensitiveBasicStringWithoutSpace",
       }),
@@ -207,9 +220,9 @@ export type SensitiveBasicStringWithoutSpace =
 export const ProcurementPortalPreferenceArnString =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_7.annotate({
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_8.annotate({
         identifier: "ProcurementPortalPreferenceArnString",
       }),
     ),
@@ -218,11 +231,38 @@ export const ProcurementPortalPreferenceArnString =
 export type ProcurementPortalPreferenceArnString =
   typeof ProcurementPortalPreferenceArnString.Type;
 
+export const EinvoiceIdString = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255),
+    schemaPattern_6.annotate({ identifier: "EinvoiceIdString" }),
+  ),
+);
+
+export type EinvoiceIdString = typeof EinvoiceIdString.Type;
+
+export const DocumentFormat = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("UBL_2_1"), Literal("CXML_1_2")]).annotate({
+    identifier: "DocumentFormat",
+  }),
+);
+
+export type DocumentFormat = typeof DocumentFormat.Type;
+
+export const DocumentContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ format: "password" }).check(
+    isMinLength(1),
+    isMaxCodePoints(10485760).annotate({ identifier: "DocumentContent" }),
+  ),
+);
+
+export type DocumentContent = typeof DocumentContent.Type;
+
 export const StringWithoutNewLine = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
-    schemaPattern_8.annotate({ identifier: "StringWithoutNewLine" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
+    schemaPattern_9.annotate({ identifier: "StringWithoutNewLine" }),
   ),
 );
 
@@ -230,7 +270,7 @@ export type StringWithoutNewLine = typeof StringWithoutNewLine.Type;
 
 export const NextTokenString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
+    isMinLength(1),
     schemaPattern_5.annotate({ identifier: "NextTokenString" }),
   ),
 );
@@ -239,7 +279,7 @@ export type NextTokenString = typeof NextTokenString.Type;
 
 export const ProcurementPortalIdString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1).annotate({ identifier: "ProcurementPortalIdString" }),
+    isMinLength(1).annotate({ identifier: "ProcurementPortalIdString" }),
   ),
 );
 
@@ -247,9 +287,9 @@ export type ProcurementPortalIdString = typeof ProcurementPortalIdString.Type;
 
 export const TagrisArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(2048),
-    schemaPattern_9.annotate({ identifier: "TagrisArn" }),
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
+    schemaPattern_10.annotate({ identifier: "TagrisArn" }),
   ),
 );
 
@@ -257,8 +297,8 @@ export type TagrisArn = typeof TagrisArn.Type;
 
 export const ResourceTagKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128).annotate({ identifier: "ResourceTagKey" }),
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "ResourceTagKey" }),
   ),
 );
 
@@ -266,14 +306,14 @@ export type ResourceTagKey = typeof ResourceTagKey.Type;
 
 export const ProcurementPortalPreferenceStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("PENDING_VERIFICATION"),
-      Schema_Literal("VALIDATED"),
-      Schema_Literal("TEST_INITIALIZED"),
-      Schema_Literal("TEST_INITIALIZATION_FAILED"),
-      Schema_Literal("TEST_FAILED"),
-      Schema_Literal("ACTIVE"),
-      Schema_Literal("SUSPENDED"),
+    Union([
+      Literal("PENDING_VERIFICATION"),
+      Literal("VALIDATED"),
+      Literal("TEST_INITIALIZED"),
+      Literal("TEST_INITIALIZATION_FAILED"),
+      Literal("TEST_FAILED"),
+      Literal("ACTIVE"),
+      Literal("SUSPENDED"),
     ]).annotate({ identifier: "ProcurementPortalPreferenceStatus" }),
   );
 
@@ -282,8 +322,8 @@ export type ProcurementPortalPreferenceStatus =
 
 export const ResourceTagValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "ResourceTagValue" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(256).annotate({ identifier: "ResourceTagValue" }),
   ),
 );
 
@@ -291,12 +331,12 @@ export type ResourceTagValue = typeof ResourceTagValue.Type;
 
 export const EinvoiceDeliveryDocumentType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("AWS_CLOUD_INVOICE"),
-      Schema_Literal("AWS_CLOUD_CREDIT_MEMO"),
-      Schema_Literal("AWS_MARKETPLACE_INVOICE"),
-      Schema_Literal("AWS_MARKETPLACE_CREDIT_MEMO"),
-      Schema_Literal("AWS_REQUEST_FOR_PAYMENT"),
+    Union([
+      Literal("AWS_CLOUD_INVOICE"),
+      Literal("AWS_CLOUD_CREDIT_MEMO"),
+      Literal("AWS_MARKETPLACE_INVOICE"),
+      Literal("AWS_MARKETPLACE_CREDIT_MEMO"),
+      Literal("AWS_REQUEST_FOR_PAYMENT"),
     ]).annotate({ identifier: "EinvoiceDeliveryDocumentType" }),
 );
 
@@ -305,53 +345,41 @@ export type EinvoiceDeliveryDocumentType =
 
 export const EinvoiceDeliveryAttachmentType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("INVOICE_PDF"),
-      Schema_Literal("RFP_PDF"),
-    ]).annotate({ identifier: "EinvoiceDeliveryAttachmentType" }),
+    Union([Literal("INVOICE_PDF"), Literal("RFP_PDF")]).annotate({
+      identifier: "EinvoiceDeliveryAttachmentType",
+    }),
 );
 
 export type EinvoiceDeliveryAttachmentType =
   typeof EinvoiceDeliveryAttachmentType.Type;
 
 export const Protocol = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("CXML").annotate({ identifier: "Protocol" }),
+  Union([Literal("CXML"), Literal("UBL")]).annotate({ identifier: "Protocol" }),
 );
 
 export type Protocol = typeof Protocol.Type;
 
 export const ConnectionTestingMethod = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PROD_ENV_DOLLAR_TEST"),
-    Schema_Literal("TEST_ENV_REPLAY_TEST"),
+  Union([
+    Literal("PROD_ENV_DOLLAR_TEST"),
+    Literal("TEST_ENV_REPLAY_TEST"),
   ]).annotate({ identifier: "ConnectionTestingMethod" }),
 );
 
 export type ConnectionTestingMethod = typeof ConnectionTestingMethod.Type;
 
-export const EmailString = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1024),
-    schemaPattern_10.annotate({ identifier: "EmailString" }),
-  ),
-);
-
-export type EmailString = typeof EmailString.Type;
-
 export const ListInvoiceSummariesResourceType =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("ACCOUNT_ID"),
-      Schema_Literal("INVOICE_ID"),
-    ]).annotate({ identifier: "ListInvoiceSummariesResourceType" }),
+    Union([Literal("ACCOUNT_ID"), Literal("INVOICE_ID")]).annotate({
+      identifier: "ListInvoiceSummariesResourceType",
+    }),
   );
 
 export type ListInvoiceSummariesResourceType =
   typeof ListInvoiceSummariesResourceType.Type;
 
 export const DateInterval = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     StartDate: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
@@ -364,22 +392,22 @@ export const DateInterval = /* @__PURE__ */ initializeSchema(() =>
 export type DateInterval = typeof DateInterval.Type;
 
 export const BillingPeriod = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Month: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(12).annotate({
+      isLessThanOrEqualTo(12).annotate({
         expected: "a value less than or equal to 12",
       }),
     ),
     Year: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-      Schema_isGreaterThanOrEqualTo(2005).annotate({
+      isInt(),
+      isGreaterThanOrEqualTo(2005).annotate({
         expected: "a value greater than or equal to 2005",
       }),
-      Schema_isLessThanOrEqualTo(2050).annotate({
+      isLessThanOrEqualTo(2050).annotate({
         expected: "a value less than or equal to 2050",
       }),
     ),
@@ -389,65 +417,62 @@ export const BillingPeriod = /* @__PURE__ */ initializeSchema(() =>
 export type BillingPeriod = typeof BillingPeriod.Type;
 
 export const ReceiverRole = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SELLER"),
-    Schema_Literal("RESELLER"),
-    Schema_Literal("BUYER"),
-  ]).annotate({ identifier: "ReceiverRole" }),
+  Union([Literal("SELLER"), Literal("RESELLER"), Literal("BUYER")]).annotate({
+    identifier: "ReceiverRole",
+  }),
 );
 
 export type ReceiverRole = typeof ReceiverRole.Type;
 
 export const InvoiceFrequency = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ONE_TIME"),
-    Schema_Literal("RECURRING"),
-  ]).annotate({ identifier: "InvoiceFrequency" }),
+  Union([Literal("ONE_TIME"), Literal("RECURRING")]).annotate({
+    identifier: "InvoiceFrequency",
+  }),
 );
 
 export type InvoiceFrequency = typeof InvoiceFrequency.Type;
 
 export const BillType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ANNIVERSARY"),
-    Schema_Literal("PURCHASE"),
-    Schema_Literal("REFUND"),
+  Union([
+    Literal("ANNIVERSARY"),
+    Literal("PURCHASE"),
+    Literal("REFUND"),
   ]).annotate({ identifier: "BillType" }),
 );
 
 export type BillType = typeof BillType.Type;
 
 export const InvoiceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("INVOICE"),
-    Schema_Literal("CREDIT_MEMO"),
-    Schema_Literal("PAYMENT_RECEIPT"),
+  Union([
+    Literal("INVOICE"),
+    Literal("CREDIT_MEMO"),
+    Literal("PAYMENT_RECEIPT"),
+    Literal("SETTLEMENT_STATEMENT"),
+    Literal("SETTLEMENT_STATEMENT_CREDIT"),
   ]).annotate({ identifier: "InvoiceType" }),
 );
 
 export type InvoiceType = typeof InvoiceType.Type;
 
 export const EinvoiceDeliveryStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DELIVERED"),
-    Schema_Literal("NOT_DELIVERED"),
-  ]).annotate({ identifier: "EinvoiceDeliveryStatus" }),
+  Union([Literal("DELIVERED"), Literal("NOT_DELIVERED")]).annotate({
+    identifier: "EinvoiceDeliveryStatus",
+  }),
 );
 
 export type EinvoiceDeliveryStatus = typeof EinvoiceDeliveryStatus.Type;
 
 export const TaxAuthorityStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ISSUED"),
-    Schema_Literal("CANCELLED"),
-  ]).annotate({ identifier: "TaxAuthorityStatus" }),
+  Union([Literal("ISSUED"), Literal("CANCELLED")]).annotate({
+    identifier: "TaxAuthorityStatus",
+  }),
 );
 
 export type TaxAuthorityStatus = typeof TaxAuthorityStatus.Type;
 
 export const SupplierIdString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1).annotate({ identifier: "SupplierIdString" }),
+    isMinLength(1).annotate({ identifier: "SupplierIdString" }),
   ),
 );
 
@@ -455,8 +480,8 @@ export type SupplierIdString = typeof SupplierIdString.Type;
 
 export const CountryCode = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(2),
-    Schema_isMaxCodePoints(2),
+    isMinCodePoints(2),
+    isMaxCodePoints(2),
     schemaPattern_11.annotate({ identifier: "CountryCode" }),
   ),
 );
@@ -464,7 +489,7 @@ export const CountryCode = /* @__PURE__ */ initializeSchema(() =>
 export type CountryCode = typeof CountryCode.Type;
 
 export const ProcurementPortalEnv = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("PROD"), Schema_Literal("TEST")]).annotate({
+  Union([Literal("PROD"), Literal("TEST")]).annotate({
     identifier: "ProcurementPortalEnv",
   }),
 );
@@ -473,9 +498,9 @@ export type ProcurementPortalEnv = typeof ProcurementPortalEnv.Type;
 
 export const PurchaseOrderDataSourceType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("ASSOCIATED_PURCHASE_ORDER_REQUIRED"),
-      Schema_Literal("PURCHASE_ORDER_NOT_REQUIRED"),
+    Union([
+      Literal("ASSOCIATED_PURCHASE_ORDER_REQUIRED"),
+      Literal("PURCHASE_ORDER_NOT_REQUIRED"),
     ]).annotate({ identifier: "PurchaseOrderDataSourceType" }),
 );
 
@@ -483,29 +508,28 @@ export type PurchaseOrderDataSourceType =
   typeof PurchaseOrderDataSourceType.Type;
 
 export const SupplementalDocumentType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("GOVERNMENT_INVOICE"),
-    Schema_Literal("TAX_E_INVOICE"),
-    Schema_Literal("PAYMENT_RECEIPT"),
-    Schema_Literal("SUPPLEMENT"),
+  Union([
+    Literal("GOVERNMENT_INVOICE"),
+    Literal("TAX_E_INVOICE"),
+    Literal("PAYMENT_RECEIPT"),
+    Literal("SUPPLEMENT"),
   ]).annotate({ identifier: "SupplementalDocumentType" }),
 );
 
 export type SupplementalDocumentType = typeof SupplementalDocumentType.Type;
 
 export const BillingEntity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("AWS"),
-    Schema_Literal("AWS_MARKETPLACE"),
-  ]).annotate({ identifier: "BillingEntity" }),
+  Union([Literal("AWS"), Literal("AWS_MARKETPLACE")]).annotate({
+    identifier: "BillingEntity",
+  }),
 );
 
 export type BillingEntity = typeof BillingEntity.Type;
 
 export const CurrencyCode = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(3),
-    Schema_isMaxCodePoints(3).annotate({ identifier: "CurrencyCode" }),
+    isMinCodePoints(3),
+    isMaxCodePoints(3).annotate({ identifier: "CurrencyCode" }),
   ),
 );
 
@@ -513,10 +537,10 @@ export type CurrencyCode = typeof CurrencyCode.Type;
 
 export const BatchGetInvoiceProfileRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       AccountIds: Schema_Array(AccountIdString).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(1000),
+        isMinLength(1),
+        isMaxLength(1000),
       ),
     }),
 );
@@ -525,18 +549,12 @@ export type BatchGetInvoiceProfileRequest =
   typeof BatchGetInvoiceProfileRequest.Type;
 
 export const InvoiceUnitRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LinkedAccounts: Schema_optionalKey(
-      Schema_Array(AccountIdString).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(1000),
-      ),
+  Struct({
+    LinkedAccounts: optionalKey(
+      Schema_Array(AccountIdString).check(isMinLength(0), isMaxLength(1000)),
     ),
-    BillSourceAccounts: Schema_optionalKey(
-      Schema_Array(AccountIdString).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(1000),
-      ),
+    BillSourceAccounts: optionalKey(
+      Schema_Array(AccountIdString).check(isMinLength(0), isMaxLength(1000)),
     ),
   }).annotate({ identifier: "InvoiceUnitRule" }),
 );
@@ -544,19 +562,19 @@ export const InvoiceUnitRule = /* @__PURE__ */ initializeSchema(() =>
 export type InvoiceUnitRule = typeof InvoiceUnitRule.Type;
 
 export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(BasicString),
+  Struct({
+    message: optionalKey(BasicString),
   }),
 );
 
 export type ThrottlingException = typeof ThrottlingException.Type;
 
 export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    retryAfterSeconds: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    retryAfterSeconds: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    message: Schema_optionalKey(BasicString),
+    message: optionalKey(BasicString),
   }),
 );
 
@@ -564,7 +582,7 @@ export type InternalServerException = typeof InternalServerException.Type;
 
 export const ServiceQuotaExceededException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       message: BasicString,
     }),
 );
@@ -573,17 +591,17 @@ export type ServiceQuotaExceededException =
   typeof ServiceQuotaExceededException.Type;
 
 export const ConflictException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(BasicString),
-    resourceId: Schema_optionalKey(BasicString),
-    resourceType: Schema_optionalKey(BasicString),
+  Struct({
+    message: optionalKey(BasicString),
+    resourceId: optionalKey(BasicString),
+    resourceType: optionalKey(BasicString),
   }),
 );
 
 export type ConflictException = typeof ConflictException.Type;
 
 export const ValidationExceptionField = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: BasicString,
     message: BasicString,
   }).annotate({ identifier: "ValidationExceptionField" }),
@@ -592,65 +610,65 @@ export const ValidationExceptionField = /* @__PURE__ */ initializeSchema(() =>
 export type ValidationExceptionField = typeof ValidationExceptionField.Type;
 
 export const ReceiverAddress = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AddressLine1: Schema_optionalKey(BasicString),
-    AddressLine2: Schema_optionalKey(BasicString),
-    AddressLine3: Schema_optionalKey(BasicString),
-    DistrictOrCounty: Schema_optionalKey(BasicString),
-    City: Schema_optionalKey(BasicString),
-    StateOrRegion: Schema_optionalKey(BasicString),
-    CountryCode: Schema_optionalKey(BasicString),
-    CompanyName: Schema_optionalKey(BasicString),
-    PostalCode: Schema_optionalKey(BasicString),
+  Struct({
+    AddressLine1: optionalKey(BasicString),
+    AddressLine2: optionalKey(BasicString),
+    AddressLine3: optionalKey(BasicString),
+    DistrictOrCounty: optionalKey(BasicString),
+    City: optionalKey(BasicString),
+    StateOrRegion: optionalKey(BasicString),
+    CountryCode: optionalKey(BasicString),
+    CompanyName: optionalKey(BasicString),
+    PostalCode: optionalKey(BasicString),
   }).annotate({ identifier: "ReceiverAddress", format: "password" }),
 );
 
 export type ReceiverAddress = typeof ReceiverAddress.Type;
 
 export const CurrencyExchangeDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SourceCurrencyCode: Schema_optionalKey(BasicString),
-    TargetCurrencyCode: Schema_optionalKey(BasicString),
-    Rate: Schema_optionalKey(BasicString),
+  Struct({
+    SourceCurrencyCode: optionalKey(BasicString),
+    TargetCurrencyCode: optionalKey(BasicString),
+    Rate: optionalKey(BasicString),
   }).annotate({ identifier: "CurrencyExchangeDetails" }),
 );
 
 export type CurrencyExchangeDetails = typeof CurrencyExchangeDetails.Type;
 
 export const DiscountsBreakdownAmount = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Description: Schema_optionalKey(BasicString),
-    Amount: Schema_optionalKey(BasicString),
-    Rate: Schema_optionalKey(BasicString),
+  Struct({
+    Description: optionalKey(BasicString),
+    Amount: optionalKey(BasicString),
+    Rate: optionalKey(BasicString),
   }).annotate({ identifier: "DiscountsBreakdownAmount" }),
 );
 
 export type DiscountsBreakdownAmount = typeof DiscountsBreakdownAmount.Type;
 
 export const TaxesBreakdownAmount = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Description: Schema_optionalKey(BasicString),
-    Amount: Schema_optionalKey(BasicString),
-    Rate: Schema_optionalKey(BasicString),
+  Struct({
+    Description: optionalKey(BasicString),
+    Amount: optionalKey(BasicString),
+    Rate: optionalKey(BasicString),
   }).annotate({ identifier: "TaxesBreakdownAmount" }),
 );
 
 export type TaxesBreakdownAmount = typeof TaxesBreakdownAmount.Type;
 
 export const FeesBreakdownAmount = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Description: Schema_optionalKey(BasicString),
-    Amount: Schema_optionalKey(BasicString),
-    Rate: Schema_optionalKey(BasicString),
+  Struct({
+    Description: optionalKey(BasicString),
+    Amount: optionalKey(BasicString),
+    Rate: optionalKey(BasicString),
   }).annotate({ identifier: "FeesBreakdownAmount" }),
 );
 
 export type FeesBreakdownAmount = typeof FeesBreakdownAmount.Type;
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(BasicString),
-    resourceName: Schema_optionalKey(InvoiceUnitArnString),
+  Struct({
+    message: optionalKey(BasicString),
+    resourceName: optionalKey(InvoiceUnitArnString),
   }),
 );
 
@@ -661,8 +679,8 @@ export const ResourceNotFoundException = AccessDeniedException;
 export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
 
 export const CreateInvoiceUnitResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InvoiceUnitArn: Schema_optionalKey(InvoiceUnitArnString),
+  Struct({
+    InvoiceUnitArn: optionalKey(InvoiceUnitArnString),
   }),
 );
 
@@ -673,9 +691,9 @@ export const DeleteInvoiceUnitResponse = CreateInvoiceUnitResponse;
 export type DeleteInvoiceUnitResponse = typeof DeleteInvoiceUnitResponse.Type;
 
 export const GetInvoiceUnitRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     InvoiceUnitArn: InvoiceUnitArnString,
-    AsOf: Schema_optionalKey(
+    AsOf: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }),
@@ -688,25 +706,16 @@ export const UpdateInvoiceUnitResponse = CreateInvoiceUnitResponse;
 export type UpdateInvoiceUnitResponse = typeof UpdateInvoiceUnitResponse.Type;
 
 export const Filters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Names: Schema_optionalKey(Schema_Array(InvoiceUnitName)),
-    InvoiceReceivers: Schema_optionalKey(
-      Schema_Array(AccountIdString).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(1000),
-      ),
+  Struct({
+    Names: optionalKey(Schema_Array(InvoiceUnitName)),
+    InvoiceReceivers: optionalKey(
+      Schema_Array(AccountIdString).check(isMinLength(1), isMaxLength(1000)),
     ),
-    Accounts: Schema_optionalKey(
-      Schema_Array(AccountIdString).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(1000),
-      ),
+    Accounts: optionalKey(
+      Schema_Array(AccountIdString).check(isMinLength(1), isMaxLength(1000)),
     ),
-    BillSourceAccounts: Schema_optionalKey(
-      Schema_Array(AccountIdString).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(1000),
-      ),
+    BillSourceAccounts: optionalKey(
+      Schema_Array(AccountIdString).check(isMinLength(1), isMaxLength(1000)),
     ),
   }).annotate({ identifier: "Filters" }),
 );
@@ -714,9 +723,9 @@ export const Filters = /* @__PURE__ */ initializeSchema(() =>
 export type Filters = typeof Filters.Type;
 
 export const DeleteInvoiceUnitRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     InvoiceUnitArn: InvoiceUnitArnString,
-    ClientToken: Schema_optionalKey(BasicStringWithoutSpace),
+    ClientToken: optionalKey(BasicStringWithoutSpace),
   }),
 );
 
@@ -724,15 +733,15 @@ export type DeleteInvoiceUnitRequest = typeof DeleteInvoiceUnitRequest.Type;
 
 export const ListProcurementPortalPreferencesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(BasicStringWithoutSpace),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(BasicStringWithoutSpace),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32", default: 100 }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -751,17 +760,17 @@ export type ListProcurementPortalsRequest =
 
 export const ProcurementPortalPreferenceSelector =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      InvoiceUnitArns: Schema_optionalKey(
+    Struct({
+      InvoiceUnitArns: optionalKey(
         Schema_Array(InvoiceUnitArnString).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(500),
+          isMinLength(0),
+          isMaxLength(500),
         ),
       ),
-      SellerOfRecords: Schema_optionalKey(
+      SellerOfRecords: optionalKey(
         Schema_Array(BasicStringWithoutSpace).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(100),
+          isMinLength(0),
+          isMaxLength(100),
         ),
       ),
     }).annotate({ identifier: "ProcurementPortalPreferenceSelector" }),
@@ -772,40 +781,47 @@ export type ProcurementPortalPreferenceSelector =
 
 export const MarketplacePunchOutPreference = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ApprovalRequestRedirectUrl: Schema_optionalKey(BasicStringWithoutSpace),
+    Struct({
+      ApprovalRequestRedirectUrl: optionalKey(BasicStringWithoutSpace),
     }).annotate({ identifier: "MarketplacePunchOutPreference" }),
 );
 
 export type MarketplacePunchOutPreference =
   typeof MarketplacePunchOutPreference.Type;
 
+export const Contact = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: optionalKey(BasicString),
+    Email: optionalKey(EmailString),
+  }).annotate({ identifier: "Contact", format: "password" }),
+);
+
+export type Contact = typeof Contact.Type;
+
 export const TestEnvPreferenceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BuyerDomain: BuyerDomain,
     BuyerIdentifier: BasicStringWithoutSpace,
     SupplierDomain: SupplierDomain,
     SupplierIdentifier: BasicStringWithoutSpace,
-    ProcurementPortalSharedSecret: Schema_optionalKey(BasicStringWithoutSpace),
-    ProcurementPortalInstanceEndpoint: Schema_optionalKey(
-      BasicStringWithoutSpace,
-    ),
+    ProcurementPortalSharedSecret: optionalKey(BasicStringWithoutSpace),
+    ProcurementPortalInstanceEndpoint: optionalKey(BasicStringWithoutSpace),
+    EinvoiceDeliveryEmail: optionalKey(EmailString),
   }).annotate({ identifier: "TestEnvPreferenceInput" }),
 );
 
 export type TestEnvPreferenceInput = typeof TestEnvPreferenceInput.Type;
 
 export const TestEnvPreference = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BuyerDomain: BuyerDomain,
     BuyerIdentifier: BasicStringWithoutSpace,
     SupplierDomain: SupplierDomain,
     SupplierIdentifier: BasicStringWithoutSpace,
-    ProcurementPortalSharedSecret: Schema_optionalKey(BasicStringWithoutSpace),
-    ProcurementPortalInstanceEndpoint: Schema_optionalKey(
-      BasicStringWithoutSpace,
-    ),
-    PurchaseOrderRetrievalEndpoint: Schema_optionalKey(BasicStringWithoutSpace),
+    ProcurementPortalSharedSecret: optionalKey(BasicStringWithoutSpace),
+    ProcurementPortalInstanceEndpoint: optionalKey(BasicStringWithoutSpace),
+    PurchaseOrderRetrievalEndpoint: optionalKey(BasicStringWithoutSpace),
+    EinvoiceDeliveryEmail: optionalKey(EmailString),
   }).annotate({ identifier: "TestEnvPreference" }),
 );
 
@@ -813,7 +829,7 @@ export type TestEnvPreference = typeof TestEnvPreference.Type;
 
 export const CreateProcurementPortalPreferenceResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ProcurementPortalPreferenceArn: ProcurementPortalPreferenceArnString,
     }),
   );
@@ -823,9 +839,9 @@ export type CreateProcurementPortalPreferenceResponse =
 
 export const DeleteProcurementPortalPreferenceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ProcurementPortalPreferenceArn: ProcurementPortalPreferenceArnString,
-      ClientToken: Schema_optionalKey(BasicStringWithoutSpace),
+      ClientToken: optionalKey(BasicStringWithoutSpace),
     }),
   );
 
@@ -870,10 +886,10 @@ export type UpdateProcurementPortalPreferenceStatusResponse =
 
 export const VerifyProcurementPortalValidationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ProcurementPortalPreferenceArn: ProcurementPortalPreferenceArnString,
       Code: BasicStringWithoutSpace,
-      ClientToken: Schema_optionalKey(BasicStringWithoutSpace),
+      ClientToken: optionalKey(BasicStringWithoutSpace),
     }),
   );
 
@@ -886,8 +902,29 @@ export const VerifyProcurementPortalValidationResponse =
 export type VerifyProcurementPortalValidationResponse =
   typeof VerifyProcurementPortalValidationResponse.Type;
 
+export const GetEinvoiceDocumentRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    EinvoiceId: EinvoiceIdString,
+    DocumentFormat: DocumentFormat,
+  }),
+);
+
+export type GetEinvoiceDocumentRequest = typeof GetEinvoiceDocumentRequest.Type;
+
+export const GetEinvoiceDocumentResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      EinvoiceId: EinvoiceIdString,
+      DocumentFormat: DocumentFormat,
+      Document: DocumentContent,
+    }),
+);
+
+export type GetEinvoiceDocumentResponse =
+  typeof GetEinvoiceDocumentResponse.Type;
+
 export const GetInvoicePDFRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     InvoiceId: StringWithoutNewLine,
   }),
 );
@@ -896,16 +933,16 @@ export type GetInvoicePDFRequest = typeof GetInvoicePDFRequest.Type;
 
 export const ListProcurementPortalSuppliersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       PortalIdentifier: ProcurementPortalIdString,
-      NextToken: Schema_optionalKey(BasicStringWithoutSpace),
-      MaxResults: Schema_optionalKey(
+      NextToken: optionalKey(BasicStringWithoutSpace),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32", default: 100 }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -917,7 +954,7 @@ export type ListProcurementPortalSuppliersRequest =
   typeof ListProcurementPortalSuppliersRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: TagrisArn,
   }),
 );
@@ -925,11 +962,11 @@ export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: TagrisArn,
     ResourceTagKeys: Schema_Array(ResourceTagKey).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(200),
+      isMinLength(0),
+      isMaxLength(200),
     ),
   }),
 );
@@ -938,18 +975,17 @@ export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
 export const UpdateProcurementPortalPreferenceStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ProcurementPortalPreferenceArn: ProcurementPortalPreferenceArnString,
-      EinvoiceDeliveryPreferenceStatus: Schema_optionalKey(
+      EinvoiceDeliveryPreferenceStatus: optionalKey(
         ProcurementPortalPreferenceStatus,
       ),
-      EinvoiceDeliveryPreferenceStatusReason: Schema_optionalKey(BasicString),
-      PurchaseOrderRetrievalPreferenceStatus: Schema_optionalKey(
+      EinvoiceDeliveryPreferenceStatusReason: optionalKey(BasicString),
+      PurchaseOrderRetrievalPreferenceStatus: optionalKey(
         ProcurementPortalPreferenceStatus,
       ),
-      PurchaseOrderRetrievalPreferenceStatusReason:
-        Schema_optionalKey(BasicString),
-      ClientToken: Schema_optionalKey(BasicStringWithoutSpace),
+      PurchaseOrderRetrievalPreferenceStatusReason: optionalKey(BasicString),
+      ClientToken: optionalKey(BasicStringWithoutSpace),
     }),
   );
 
@@ -957,7 +993,7 @@ export type UpdateProcurementPortalPreferenceStatusRequest =
   typeof UpdateProcurementPortalPreferenceStatusRequest.Type;
 
 export const ResourceTag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: ResourceTagKey,
     Value: ResourceTagValue,
   }).annotate({ identifier: "ResourceTag" }),
@@ -966,32 +1002,21 @@ export const ResourceTag = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceTag = typeof ResourceTag.Type;
 
 export const InvoiceConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DocumentTypes: Schema_optionalKey(
+  Struct({
+    DocumentTypes: optionalKey(
       Schema_Array(EinvoiceDeliveryDocumentType).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
+        isMinLength(0),
+        isMaxLength(10),
       ),
     ),
-    AttachmentTypes: Schema_optionalKey(
-      Schema_Array(EinvoiceDeliveryAttachmentType),
-    ),
+    AttachmentTypes: optionalKey(Schema_Array(EinvoiceDeliveryAttachmentType)),
   }).annotate({ identifier: "InvoiceConfiguration" }),
 );
 
 export type InvoiceConfiguration = typeof InvoiceConfiguration.Type;
 
-export const Contact = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(BasicString),
-    Email: Schema_optionalKey(EmailString),
-  }).annotate({ identifier: "Contact", format: "password" }),
-);
-
-export type Contact = typeof Contact.Type;
-
 export const InvoiceSummariesSelector = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceType: ListInvoiceSummariesResourceType,
     Value: StringWithoutNewLine,
   }).annotate({ identifier: "InvoiceSummariesSelector" }),
@@ -1000,46 +1025,42 @@ export const InvoiceSummariesSelector = /* @__PURE__ */ initializeSchema(() =>
 export type InvoiceSummariesSelector = typeof InvoiceSummariesSelector.Type;
 
 export const InvoiceSummariesFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TimeInterval: Schema_optionalKey(DateInterval),
-    BillingPeriod: Schema_optionalKey(BillingPeriod),
-    InvoicingEntity: Schema_optionalKey(BasicString),
-    ReceiverRole: Schema_optionalKey(ReceiverRole),
+  Struct({
+    TimeInterval: optionalKey(DateInterval),
+    BillingPeriod: optionalKey(BillingPeriod),
+    InvoicingEntity: optionalKey(BasicString),
+    ReceiverRole: optionalKey(ReceiverRole),
   }).annotate({ identifier: "InvoiceSummariesFilter" }),
 );
 
 export type InvoiceSummariesFilter = typeof InvoiceSummariesFilter.Type;
 
 export const ProcurementPortalSupplier = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SupplierIdentifier: SupplierIdString,
-    SellerOfRecord: Schema_optionalKey(BasicStringWithoutSpace),
-    CountryCode: Schema_optionalKey(CountryCode),
-    Environment: Schema_optionalKey(ProcurementPortalEnv),
+    SellerOfRecord: optionalKey(BasicStringWithoutSpace),
+    CountryCode: optionalKey(CountryCode),
+    Environment: optionalKey(ProcurementPortalEnv),
   }).annotate({ identifier: "ProcurementPortalSupplier" }),
 );
 
 export type ProcurementPortalSupplier = typeof ProcurementPortalSupplier.Type;
 
 export const PurchaseOrderDataSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EinvoiceDeliveryDocumentType: Schema_optionalKey(
-      EinvoiceDeliveryDocumentType,
-    ),
-    PurchaseOrderDataSourceType: Schema_optionalKey(
-      PurchaseOrderDataSourceType,
-    ),
+  Struct({
+    EinvoiceDeliveryDocumentType: optionalKey(EinvoiceDeliveryDocumentType),
+    PurchaseOrderDataSourceType: optionalKey(PurchaseOrderDataSourceType),
   }).annotate({ identifier: "PurchaseOrderDataSource" }),
 );
 
 export type PurchaseOrderDataSource = typeof PurchaseOrderDataSource.Type;
 
 export const SupplementalDocument = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DocumentType: Schema_optionalKey(SupplementalDocumentType),
-    DocumentId: Schema_optionalKey(StringWithoutNewLine),
-    DocumentUrl: Schema_optionalKey(StringWithoutNewLine),
-    DocumentUrlExpirationDate: Schema_optionalKey(
+  Struct({
+    DocumentType: optionalKey(SupplementalDocumentType),
+    DocumentId: optionalKey(StringWithoutNewLine),
+    DocumentUrl: optionalKey(StringWithoutNewLine),
+    DocumentUrlExpirationDate: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "SupplementalDocument" }),
@@ -1048,23 +1069,23 @@ export const SupplementalDocument = /* @__PURE__ */ initializeSchema(() =>
 export type SupplementalDocument = typeof SupplementalDocument.Type;
 
 export const Entity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InvoicingEntity: Schema_optionalKey(BasicString),
-    BillingEntity: Schema_optionalKey(BillingEntity),
+  Struct({
+    InvoicingEntity: optionalKey(BasicString),
+    BillingEntity: optionalKey(BillingEntity),
   }).annotate({ identifier: "Entity" }),
 );
 
 export type Entity = typeof Entity.Type;
 
 export const GetInvoiceUnitResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InvoiceUnitArn: Schema_optionalKey(InvoiceUnitArnString),
-    InvoiceReceiver: Schema_optionalKey(AccountIdString),
-    Name: Schema_optionalKey(InvoiceUnitName),
-    Description: Schema_optionalKey(DescriptionString),
-    TaxInheritanceDisabled: Schema_optionalKey(Schema_Boolean),
-    Rule: Schema_optionalKey(InvoiceUnitRule),
-    LastModified: Schema_optionalKey(
+  Struct({
+    InvoiceUnitArn: optionalKey(InvoiceUnitArnString),
+    InvoiceReceiver: optionalKey(AccountIdString),
+    Name: optionalKey(InvoiceUnitName),
+    Description: optionalKey(DescriptionString),
+    TaxInheritanceDisabled: optionalKey(Schema_Boolean),
+    Rule: optionalKey(InvoiceUnitRule),
+    LastModified: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }),
@@ -1073,26 +1094,26 @@ export const GetInvoiceUnitResponse = /* @__PURE__ */ initializeSchema(() =>
 export type GetInvoiceUnitResponse = typeof GetInvoiceUnitResponse.Type;
 
 export const UpdateInvoiceUnitRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     InvoiceUnitArn: InvoiceUnitArnString,
-    Description: Schema_optionalKey(DescriptionString),
-    TaxInheritanceDisabled: Schema_optionalKey(Schema_Boolean),
-    Rule: Schema_optionalKey(InvoiceUnitRule),
-    ClientToken: Schema_optionalKey(BasicStringWithoutSpace),
+    Description: optionalKey(DescriptionString),
+    TaxInheritanceDisabled: optionalKey(Schema_Boolean),
+    Rule: optionalKey(InvoiceUnitRule),
+    ClientToken: optionalKey(BasicStringWithoutSpace),
   }),
 );
 
 export type UpdateInvoiceUnitRequest = typeof UpdateInvoiceUnitRequest.Type;
 
 export const InvoiceUnit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InvoiceUnitArn: Schema_optionalKey(InvoiceUnitArnString),
-    InvoiceReceiver: Schema_optionalKey(AccountIdString),
-    Name: Schema_optionalKey(InvoiceUnitName),
-    Description: Schema_optionalKey(DescriptionString),
-    TaxInheritanceDisabled: Schema_optionalKey(Schema_Boolean),
-    Rule: Schema_optionalKey(InvoiceUnitRule),
-    LastModified: Schema_optionalKey(
+  Struct({
+    InvoiceUnitArn: optionalKey(InvoiceUnitArnString),
+    InvoiceReceiver: optionalKey(AccountIdString),
+    Name: optionalKey(InvoiceUnitName),
+    Description: optionalKey(DescriptionString),
+    TaxInheritanceDisabled: optionalKey(Schema_Boolean),
+    Rule: optionalKey(InvoiceUnitRule),
+    LastModified: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "InvoiceUnit" }),
@@ -1101,72 +1122,72 @@ export const InvoiceUnit = /* @__PURE__ */ initializeSchema(() =>
 export type InvoiceUnit = typeof InvoiceUnit.Type;
 
 export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(BasicString),
-    resourceName: Schema_optionalKey(InvoiceUnitArnString),
-    reason: Schema_optionalKey(ValidationExceptionReason),
-    fieldList: Schema_optionalKey(Schema_Array(ValidationExceptionField)),
+  Struct({
+    message: optionalKey(BasicString),
+    resourceName: optionalKey(InvoiceUnitArnString),
+    reason: optionalKey(ValidationExceptionReason),
+    fieldList: optionalKey(Schema_Array(ValidationExceptionField)),
   }),
 );
 
 export type ValidationException = typeof ValidationException.Type;
 
 export const InvoiceProfile = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AccountId: Schema_optionalKey(AccountIdString),
-    ReceiverName: Schema_optionalKey(BasicStringWithoutSpace),
-    ReceiverAddress: Schema_optionalKey(ReceiverAddress),
-    ReceiverEmail: Schema_optionalKey(SensitiveBasicStringWithoutSpace),
-    Issuer: Schema_optionalKey(BasicStringWithoutSpace),
-    TaxRegistrationNumber: Schema_optionalKey(SensitiveBasicStringWithoutSpace),
+  Struct({
+    AccountId: optionalKey(AccountIdString),
+    ReceiverName: optionalKey(BasicStringWithoutSpace),
+    ReceiverAddress: optionalKey(ReceiverAddress),
+    ReceiverEmail: optionalKey(SensitiveBasicStringWithoutSpace),
+    Issuer: optionalKey(BasicStringWithoutSpace),
+    TaxRegistrationNumber: optionalKey(SensitiveBasicStringWithoutSpace),
   }).annotate({ identifier: "InvoiceProfile" }),
 );
 
 export type InvoiceProfile = typeof InvoiceProfile.Type;
 
 export const DiscountsBreakdown = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Breakdown: Schema_optionalKey(Schema_Array(DiscountsBreakdownAmount)),
-    TotalAmount: Schema_optionalKey(BasicString),
+  Struct({
+    Breakdown: optionalKey(Schema_Array(DiscountsBreakdownAmount)),
+    TotalAmount: optionalKey(BasicString),
   }).annotate({ identifier: "DiscountsBreakdown" }),
 );
 
 export type DiscountsBreakdown = typeof DiscountsBreakdown.Type;
 
 export const TaxesBreakdown = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Breakdown: Schema_optionalKey(Schema_Array(TaxesBreakdownAmount)),
-    TotalAmount: Schema_optionalKey(BasicString),
+  Struct({
+    Breakdown: optionalKey(Schema_Array(TaxesBreakdownAmount)),
+    TotalAmount: optionalKey(BasicString),
   }).annotate({ identifier: "TaxesBreakdown" }),
 );
 
 export type TaxesBreakdown = typeof TaxesBreakdown.Type;
 
 export const FeesBreakdown = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Breakdown: Schema_optionalKey(Schema_Array(FeesBreakdownAmount)),
-    TotalAmount: Schema_optionalKey(BasicString),
+  Struct({
+    Breakdown: optionalKey(Schema_Array(FeesBreakdownAmount)),
+    TotalAmount: optionalKey(BasicString),
   }).annotate({ identifier: "FeesBreakdown" }),
 );
 
 export type FeesBreakdown = typeof FeesBreakdown.Type;
 
 export const ListInvoiceUnitsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Filters: Schema_optionalKey(Filters),
-    NextToken: Schema_optionalKey(NextTokenString),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    Filters: optionalKey(Filters),
+    NextToken: optionalKey(NextTokenString),
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32", default: 500 }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(500).annotate({
+        isLessThanOrEqualTo(500).annotate({
           expected: "a value less than or equal to 500",
         }),
       ),
     ),
-    AsOf: Schema_optionalKey(
+    AsOf: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }),
@@ -1176,7 +1197,7 @@ export type ListInvoiceUnitsRequest = typeof ListInvoiceUnitsRequest.Type;
 
 export const ProcurementPortalPreferenceSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AwsAccountId: AccountIdString,
       ProcurementPortalPreferenceArn: ProcurementPortalPreferenceArnString,
       ProcurementPortalName: ProcurementPortalName,
@@ -1184,22 +1205,19 @@ export const ProcurementPortalPreferenceSummary =
       BuyerIdentifier: BasicStringWithoutSpace,
       SupplierDomain: SupplierDomain,
       SupplierIdentifier: BasicStringWithoutSpace,
-      Selector: Schema_optionalKey(ProcurementPortalPreferenceSelector),
+      Selector: optionalKey(ProcurementPortalPreferenceSelector),
       EinvoiceDeliveryEnabled: Schema_Boolean,
       PurchaseOrderRetrievalEnabled: Schema_Boolean,
-      MarketplacePunchOutEnabled: Schema_optionalKey(Schema_Boolean),
-      EinvoiceDeliveryPreferenceStatus: Schema_optionalKey(
+      MarketplacePunchOutEnabled: optionalKey(Schema_Boolean),
+      EinvoiceDeliveryPreferenceStatus: optionalKey(
         ProcurementPortalPreferenceStatus,
       ),
-      EinvoiceDeliveryPreferenceStatusReason: Schema_optionalKey(BasicString),
-      PurchaseOrderRetrievalPreferenceStatus: Schema_optionalKey(
+      EinvoiceDeliveryPreferenceStatusReason: optionalKey(BasicString),
+      PurchaseOrderRetrievalPreferenceStatus: optionalKey(
         ProcurementPortalPreferenceStatus,
       ),
-      PurchaseOrderRetrievalPreferenceStatusReason:
-        Schema_optionalKey(BasicString),
-      Version: Schema_Number.annotate({ format: "int64" }).check(
-        Schema_isInt(),
-      ),
+      PurchaseOrderRetrievalPreferenceStatusReason: optionalKey(BasicString),
+      Version: Schema_Number.annotate({ format: "int64" }).check(isInt()),
       CreateDate: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
       ),
@@ -1213,21 +1231,18 @@ export type ProcurementPortalPreferenceSummary =
   typeof ProcurementPortalPreferenceSummary.Type;
 
 export const CreateInvoiceUnitRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: InvoiceUnitName,
     InvoiceReceiver: AccountIdString,
-    Description: Schema_optionalKey(DescriptionString),
-    TaxInheritanceDisabled: Schema_optionalKey(
+    Description: optionalKey(DescriptionString),
+    TaxInheritanceDisabled: optionalKey(
       Schema_Boolean.annotate({ default: false }),
     ),
     Rule: InvoiceUnitRule,
-    ResourceTags: Schema_optionalKey(
-      Schema_Array(ResourceTag).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(200),
-      ),
+    ResourceTags: optionalKey(
+      Schema_Array(ResourceTag).check(isMinLength(0), isMaxLength(200)),
     ),
-    ClientToken: Schema_optionalKey(BasicStringWithoutSpace),
+    ClientToken: optionalKey(BasicStringWithoutSpace),
   }),
 );
 
@@ -1235,12 +1250,9 @@ export type CreateInvoiceUnitRequest = typeof CreateInvoiceUnitRequest.Type;
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ResourceTags: Schema_optionalKey(
-        Schema_Array(ResourceTag).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(200),
-        ),
+    Struct({
+      ResourceTags: optionalKey(
+        Schema_Array(ResourceTag).check(isMinLength(0), isMaxLength(200)),
       ),
     }),
 );
@@ -1249,11 +1261,11 @@ export type ListTagsForResourceResponse =
   typeof ListTagsForResourceResponse.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: TagrisArn,
     ResourceTags: Schema_Array(ResourceTag).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(200),
+      isMinLength(0),
+      isMaxLength(200),
     ),
   }),
 );
@@ -1261,8 +1273,8 @@ export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const FeatureConfigurations = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InvoiceConfiguration: Schema_optionalKey(InvoiceConfiguration),
+  Struct({
+    InvoiceConfiguration: optionalKey(InvoiceConfiguration),
   }).annotate({ identifier: "FeatureConfigurations" }),
 );
 
@@ -1270,17 +1282,17 @@ export type FeatureConfigurations = typeof FeatureConfigurations.Type;
 
 export const ListInvoiceSummariesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Selector: InvoiceSummariesSelector,
-      Filter: Schema_optionalKey(InvoiceSummariesFilter),
-      NextToken: Schema_optionalKey(NextTokenString),
-      MaxResults: Schema_optionalKey(
+      Filter: optionalKey(InvoiceSummariesFilter),
+      NextToken: optionalKey(NextTokenString),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -1293,9 +1305,9 @@ export type ListInvoiceSummariesRequest =
 
 export const ListProcurementPortalSuppliersResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ProcurementPortalSuppliers: Schema_Array(ProcurementPortalSupplier),
-      NextToken: Schema_optionalKey(BasicStringWithoutSpace),
+      NextToken: optionalKey(BasicStringWithoutSpace),
     }),
   );
 
@@ -1303,11 +1315,11 @@ export type ListProcurementPortalSuppliersResponse =
   typeof ListProcurementPortalSuppliersResponse.Type;
 
 export const EinvoiceDeliveryPreference = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     EinvoiceDeliveryDocumentTypes: Schema_Array(
       EinvoiceDeliveryDocumentType,
-    ).check(Schema_isMinLength(0), Schema_isMaxLength(10)),
-    EinvoiceDeliveryAttachmentTypes: Schema_optionalKey(
+    ).check(isMinLength(0), isMaxLength(10)),
+    EinvoiceDeliveryAttachmentTypes: optionalKey(
       Schema_Array(EinvoiceDeliveryAttachmentType),
     ),
     Protocol: Protocol,
@@ -1322,24 +1334,22 @@ export const EinvoiceDeliveryPreference = /* @__PURE__ */ initializeSchema(() =>
 export type EinvoiceDeliveryPreference = typeof EinvoiceDeliveryPreference.Type;
 
 export const InvoicePDF = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InvoiceId: Schema_optionalKey(StringWithoutNewLine),
-    DocumentUrl: Schema_optionalKey(StringWithoutNewLine),
-    DocumentUrlExpirationDate: Schema_optionalKey(
+  Struct({
+    InvoiceId: optionalKey(StringWithoutNewLine),
+    DocumentUrl: optionalKey(StringWithoutNewLine),
+    DocumentUrlExpirationDate: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    SupplementalDocuments: Schema_optionalKey(
-      Schema_Array(SupplementalDocument),
-    ),
+    SupplementalDocuments: optionalKey(Schema_Array(SupplementalDocument)),
   }).annotate({ identifier: "InvoicePDF" }),
 );
 
 export type InvoicePDF = typeof InvoicePDF.Type;
 
 export const ListInvoiceUnitsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InvoiceUnits: Schema_optionalKey(Schema_Array(InvoiceUnit)),
-    NextToken: Schema_optionalKey(NextTokenString),
+  Struct({
+    InvoiceUnits: optionalKey(Schema_Array(InvoiceUnit)),
+    NextToken: optionalKey(NextTokenString),
   }),
 );
 
@@ -1347,8 +1357,8 @@ export type ListInvoiceUnitsResponse = typeof ListInvoiceUnitsResponse.Type;
 
 export const BatchGetInvoiceProfileResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Profiles: Schema_optionalKey(Schema_Array(InvoiceProfile)),
+    Struct({
+      Profiles: optionalKey(Schema_Array(InvoiceProfile)),
     }),
 );
 
@@ -1356,11 +1366,11 @@ export type BatchGetInvoiceProfileResponse =
   typeof BatchGetInvoiceProfileResponse.Type;
 
 export const AmountBreakdown = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SubTotalAmount: Schema_optionalKey(BasicString),
-    Discounts: Schema_optionalKey(DiscountsBreakdown),
-    Taxes: Schema_optionalKey(TaxesBreakdown),
-    Fees: Schema_optionalKey(FeesBreakdown),
+  Struct({
+    SubTotalAmount: optionalKey(BasicString),
+    Discounts: optionalKey(DiscountsBreakdown),
+    Taxes: optionalKey(TaxesBreakdown),
+    Fees: optionalKey(FeesBreakdown),
   }).annotate({ identifier: "AmountBreakdown" }),
 );
 
@@ -1368,11 +1378,11 @@ export type AmountBreakdown = typeof AmountBreakdown.Type;
 
 export const ListProcurementPortalPreferencesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ProcurementPortalPreferences: Schema_optionalKey(
+    Struct({
+      ProcurementPortalPreferences: optionalKey(
         Schema_Array(ProcurementPortalPreferenceSummary),
       ),
-      NextToken: Schema_optionalKey(BasicStringWithoutSpace),
+      NextToken: optionalKey(BasicStringWithoutSpace),
     }),
   );
 
@@ -1380,11 +1390,11 @@ export type ListProcurementPortalPreferencesResponse =
   typeof ListProcurementPortalPreferencesResponse.Type;
 
 export const ProcurementPortal = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     PortalIdentifier: ProcurementPortalIdString,
     PortalName: ProcurementPortalName,
-    PortalDisplayName: Schema_optionalKey(BasicString),
-    DefaultFeatureConfigurations: Schema_optionalKey(FeatureConfigurations),
+    PortalDisplayName: optionalKey(BasicString),
+    DefaultFeatureConfigurations: optionalKey(FeatureConfigurations),
   }).annotate({ identifier: "ProcurementPortal" }),
 );
 
@@ -1392,40 +1402,31 @@ export type ProcurementPortal = typeof ProcurementPortal.Type;
 
 export const CreateProcurementPortalPreferenceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ProcurementPortalName: ProcurementPortalName,
       BuyerDomain: BuyerDomain,
       BuyerIdentifier: BasicStringWithoutSpace,
+      EinvoiceDeliveryEmail: optionalKey(EmailString),
       SupplierDomain: SupplierDomain,
       SupplierIdentifier: BasicStringWithoutSpace,
-      Selector: Schema_optionalKey(ProcurementPortalPreferenceSelector),
-      ProcurementPortalSharedSecret: Schema_optionalKey(
+      Selector: optionalKey(ProcurementPortalPreferenceSelector),
+      ProcurementPortalSharedSecret: optionalKey(
         SensitiveBasicStringWithoutSpace,
       ),
-      ProcurementPortalInstanceEndpoint: Schema_optionalKey(
-        BasicStringWithoutSpace,
-      ),
-      TestEnvPreference: Schema_optionalKey(TestEnvPreferenceInput),
+      ProcurementPortalInstanceEndpoint: optionalKey(BasicStringWithoutSpace),
+      TestEnvPreference: optionalKey(TestEnvPreferenceInput),
       EinvoiceDeliveryEnabled: Schema_Boolean,
-      EinvoiceDeliveryPreference: Schema_optionalKey(
-        EinvoiceDeliveryPreference,
-      ),
+      EinvoiceDeliveryPreference: optionalKey(EinvoiceDeliveryPreference),
       PurchaseOrderRetrievalEnabled: Schema_Boolean,
-      MarketplacePunchOutEnabled: Schema_optionalKey(Schema_Boolean),
-      MarketplacePunchOutPreference: Schema_optionalKey(
-        MarketplacePunchOutPreference,
+      MarketplacePunchOutEnabled: optionalKey(Schema_Boolean),
+      MarketplacePunchOutPreference: optionalKey(MarketplacePunchOutPreference),
+      Contacts: optionalKey(
+        Schema_Array(Contact).check(isMinLength(0), isMaxLength(1)),
       ),
-      Contacts: Schema_Array(Contact).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(1),
+      ResourceTags: optionalKey(
+        Schema_Array(ResourceTag).check(isMinLength(0), isMaxLength(200)),
       ),
-      ResourceTags: Schema_optionalKey(
-        Schema_Array(ResourceTag).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(200),
-        ),
-      ),
-      ClientToken: Schema_optionalKey(BasicStringWithoutSpace),
+      ClientToken: optionalKey(BasicStringWithoutSpace),
     }),
   );
 
@@ -1434,30 +1435,23 @@ export type CreateProcurementPortalPreferenceRequest =
 
 export const PutProcurementPortalPreferenceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ProcurementPortalPreferenceArn: ProcurementPortalPreferenceArnString,
-      Selector: Schema_optionalKey(ProcurementPortalPreferenceSelector),
-      ProcurementPortalSharedSecret: Schema_optionalKey(
+      Selector: optionalKey(ProcurementPortalPreferenceSelector),
+      ProcurementPortalSharedSecret: optionalKey(
         SensitiveBasicStringWithoutSpace,
       ),
-      ProcurementPortalInstanceEndpoint: Schema_optionalKey(
-        BasicStringWithoutSpace,
-      ),
-      TestEnvPreference: Schema_optionalKey(TestEnvPreferenceInput),
+      ProcurementPortalInstanceEndpoint: optionalKey(BasicStringWithoutSpace),
+      TestEnvPreference: optionalKey(TestEnvPreferenceInput),
       EinvoiceDeliveryEnabled: Schema_Boolean,
-      EinvoiceDeliveryPreference: Schema_optionalKey(
-        EinvoiceDeliveryPreference,
-      ),
+      EinvoiceDeliveryPreference: optionalKey(EinvoiceDeliveryPreference),
       PurchaseOrderRetrievalEnabled: Schema_Boolean,
-      MarketplacePunchOutEnabled: Schema_optionalKey(Schema_Boolean),
-      MarketplacePunchOutPreference: Schema_optionalKey(
-        MarketplacePunchOutPreference,
+      MarketplacePunchOutEnabled: optionalKey(Schema_Boolean),
+      MarketplacePunchOutPreference: optionalKey(MarketplacePunchOutPreference),
+      Contacts: optionalKey(
+        Schema_Array(Contact).check(isMinLength(0), isMaxLength(1)),
       ),
-      Contacts: Schema_Array(Contact).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(1),
-      ),
-      ClientToken: Schema_optionalKey(BasicStringWithoutSpace),
+      ClientToken: optionalKey(BasicStringWithoutSpace),
     }),
   );
 
@@ -1466,52 +1460,37 @@ export type PutProcurementPortalPreferenceRequest =
 
 export const ProcurementPortalPreference = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       AwsAccountId: AccountIdString,
       ProcurementPortalPreferenceArn: ProcurementPortalPreferenceArnString,
       ProcurementPortalName: ProcurementPortalName,
       BuyerDomain: BuyerDomain,
       BuyerIdentifier: BasicStringWithoutSpace,
+      EinvoiceDeliveryEmail: optionalKey(EmailString),
       SupplierDomain: SupplierDomain,
       SupplierIdentifier: BasicStringWithoutSpace,
-      Selector: Schema_optionalKey(ProcurementPortalPreferenceSelector),
-      ProcurementPortalSharedSecret: Schema_optionalKey(
-        BasicStringWithoutSpace,
-      ),
-      ProcurementPortalInstanceEndpoint: Schema_optionalKey(
-        BasicStringWithoutSpace,
-      ),
-      PurchaseOrderRetrievalEndpoint: Schema_optionalKey(
-        BasicStringWithoutSpace,
-      ),
-      TestEnvPreference: Schema_optionalKey(TestEnvPreference),
+      Selector: optionalKey(ProcurementPortalPreferenceSelector),
+      ProcurementPortalSharedSecret: optionalKey(BasicStringWithoutSpace),
+      ProcurementPortalInstanceEndpoint: optionalKey(BasicStringWithoutSpace),
+      PurchaseOrderRetrievalEndpoint: optionalKey(BasicStringWithoutSpace),
+      TestEnvPreference: optionalKey(TestEnvPreference),
       EinvoiceDeliveryEnabled: Schema_Boolean,
-      EinvoiceDeliveryPreference: Schema_optionalKey(
-        EinvoiceDeliveryPreference,
-      ),
+      EinvoiceDeliveryPreference: optionalKey(EinvoiceDeliveryPreference),
       PurchaseOrderRetrievalEnabled: Schema_Boolean,
-      MarketplacePunchOutEnabled: Schema_optionalKey(Schema_Boolean),
-      MarketplacePunchOutPreference: Schema_optionalKey(
-        MarketplacePunchOutPreference,
+      MarketplacePunchOutEnabled: optionalKey(Schema_Boolean),
+      MarketplacePunchOutPreference: optionalKey(MarketplacePunchOutPreference),
+      Contacts: optionalKey(
+        Schema_Array(Contact).check(isMinLength(0), isMaxLength(1)),
       ),
-      Contacts: Schema_optionalKey(
-        Schema_Array(Contact).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
-        ),
-      ),
-      EinvoiceDeliveryPreferenceStatus: Schema_optionalKey(
+      EinvoiceDeliveryPreferenceStatus: optionalKey(
         ProcurementPortalPreferenceStatus,
       ),
-      EinvoiceDeliveryPreferenceStatusReason: Schema_optionalKey(BasicString),
-      PurchaseOrderRetrievalPreferenceStatus: Schema_optionalKey(
+      EinvoiceDeliveryPreferenceStatusReason: optionalKey(BasicString),
+      PurchaseOrderRetrievalPreferenceStatus: optionalKey(
         ProcurementPortalPreferenceStatus,
       ),
-      PurchaseOrderRetrievalPreferenceStatusReason:
-        Schema_optionalKey(BasicString),
-      Version: Schema_Number.annotate({ format: "int64" }).check(
-        Schema_isInt(),
-      ),
+      PurchaseOrderRetrievalPreferenceStatusReason: optionalKey(BasicString),
+      Version: Schema_Number.annotate({ format: "int64" }).check(isInt()),
       CreateDate: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
       ),
@@ -1525,20 +1504,20 @@ export type ProcurementPortalPreference =
   typeof ProcurementPortalPreference.Type;
 
 export const GetInvoicePDFResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InvoicePDF: Schema_optionalKey(InvoicePDF),
+  Struct({
+    InvoicePDF: optionalKey(InvoicePDF),
   }),
 );
 
 export type GetInvoicePDFResponse = typeof GetInvoicePDFResponse.Type;
 
 export const InvoiceCurrencyAmount = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TotalAmount: Schema_optionalKey(BasicString),
-    TotalAmountBeforeTax: Schema_optionalKey(BasicString),
-    CurrencyCode: Schema_optionalKey(CurrencyCode),
-    AmountBreakdown: Schema_optionalKey(AmountBreakdown),
-    CurrencyExchangeDetails: Schema_optionalKey(CurrencyExchangeDetails),
+  Struct({
+    TotalAmount: optionalKey(BasicString),
+    TotalAmountBeforeTax: optionalKey(BasicString),
+    CurrencyCode: optionalKey(CurrencyCode),
+    AmountBreakdown: optionalKey(AmountBreakdown),
+    CurrencyExchangeDetails: optionalKey(CurrencyExchangeDetails),
   }).annotate({ identifier: "InvoiceCurrencyAmount" }),
 );
 
@@ -1546,9 +1525,9 @@ export type InvoiceCurrencyAmount = typeof InvoiceCurrencyAmount.Type;
 
 export const ListProcurementPortalsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ProcurementPortals: Schema_Array(ProcurementPortal),
-      NextToken: Schema_optionalKey(BasicStringWithoutSpace),
+      NextToken: optionalKey(BasicStringWithoutSpace),
     }),
 );
 
@@ -1557,7 +1536,7 @@ export type ListProcurementPortalsResponse =
 
 export const GetProcurementPortalPreferenceResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ProcurementPortalPreference: ProcurementPortalPreference,
     }),
   );
@@ -1566,33 +1545,33 @@ export type GetProcurementPortalPreferenceResponse =
   typeof GetProcurementPortalPreferenceResponse.Type;
 
 export const InvoiceSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AccountId: Schema_optionalKey(AccountIdString),
-    InvoiceId: Schema_optionalKey(BasicString),
-    IssuedDate: Schema_optionalKey(
+  Struct({
+    AccountId: optionalKey(AccountIdString),
+    InvoiceId: optionalKey(BasicString),
+    IssuedDate: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    DueDate: Schema_optionalKey(
+    DueDate: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    BillSourceAccounts: Schema_optionalKey(Schema_Array(AccountIdString)),
-    BillSourceAccountsTotalCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    BillSourceAccounts: optionalKey(Schema_Array(AccountIdString)),
+    BillSourceAccountsTotalCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ReceiverRole: Schema_optionalKey(ReceiverRole),
-    Entity: Schema_optionalKey(Entity),
-    BillingPeriod: Schema_optionalKey(BillingPeriod),
-    InvoiceFrequency: Schema_optionalKey(InvoiceFrequency),
-    BillType: Schema_optionalKey(BillType),
-    InvoiceType: Schema_optionalKey(InvoiceType),
-    CommercialInvoiceId: Schema_optionalKey(BasicString),
-    OriginalInvoiceId: Schema_optionalKey(BasicString),
-    PurchaseOrderNumber: Schema_optionalKey(BasicString),
-    EinvoiceDeliveryStatus: Schema_optionalKey(EinvoiceDeliveryStatus),
-    TaxAuthorityStatus: Schema_optionalKey(TaxAuthorityStatus),
-    BaseCurrencyAmount: Schema_optionalKey(InvoiceCurrencyAmount),
-    TaxCurrencyAmount: Schema_optionalKey(InvoiceCurrencyAmount),
-    PaymentCurrencyAmount: Schema_optionalKey(InvoiceCurrencyAmount),
+    ReceiverRole: optionalKey(ReceiverRole),
+    Entity: optionalKey(Entity),
+    BillingPeriod: optionalKey(BillingPeriod),
+    InvoiceFrequency: optionalKey(InvoiceFrequency),
+    BillType: optionalKey(BillType),
+    InvoiceType: optionalKey(InvoiceType),
+    CommercialInvoiceId: optionalKey(BasicString),
+    OriginalInvoiceId: optionalKey(BasicString),
+    PurchaseOrderNumber: optionalKey(BasicString),
+    EinvoiceDeliveryStatus: optionalKey(EinvoiceDeliveryStatus),
+    TaxAuthorityStatus: optionalKey(TaxAuthorityStatus),
+    BaseCurrencyAmount: optionalKey(InvoiceCurrencyAmount),
+    TaxCurrencyAmount: optionalKey(InvoiceCurrencyAmount),
+    PaymentCurrencyAmount: optionalKey(InvoiceCurrencyAmount),
   }).annotate({ identifier: "InvoiceSummary" }),
 );
 
@@ -1600,9 +1579,9 @@ export type InvoiceSummary = typeof InvoiceSummary.Type;
 
 export const ListInvoiceSummariesResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       InvoiceSummaries: Schema_Array(InvoiceSummary),
-      NextToken: Schema_optionalKey(NextTokenString),
+      NextToken: optionalKey(NextTokenString),
     }),
 );
 

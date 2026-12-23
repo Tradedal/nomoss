@@ -3,32 +3,47 @@
 
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
-import * as Schema from "effect/Schema";
+import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  Record as Schema_Record,
+  String as Schema_String,
+  Struct,
+} from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[0-9A-Za-z][A-Za-z0-9\\-_]*$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9A-Za-z][A-Za-z0-9\\-_]*$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^[a-z0-9]([a-z0-9-]*[a-z0-9])?$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[a-z0-9]([a-z0-9-]*[a-z0-9])?$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-z][a-z0-9]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-z][a-z0-9]*$", "u")),
 );
 
 export const ActivateCertificateAuthorityRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      certificateAuthorityId: Schema.String,
-      clientRequestToken: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
+    Struct({
+      clusterName: Schema_String,
+      certificateAuthorityId: Schema_String,
+      clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -36,15 +51,13 @@ export type ActivateCertificateAuthorityRequest =
   typeof ActivateCertificateAuthorityRequest.Type;
 
 export const InvalidParameterException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    nodegroupName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    fargateProfileName: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    addonName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    subscriptionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodegroupName: optionalKey(optionalRestJsonMember(Schema_String)),
+    fargateProfileName: optionalKey(optionalRestJsonMember(Schema_String)),
+    addonName: optionalKey(optionalRestJsonMember(Schema_String)),
+    subscriptionId: optionalKey(optionalRestJsonMember(Schema_String)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -55,12 +68,12 @@ export const ResourceNotFoundException = InvalidParameterException;
 export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
 
 export const ServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    nodegroupName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    addonName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    subscriptionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodegroupName: optionalKey(optionalRestJsonMember(Schema_String)),
+    addonName: optionalKey(optionalRestJsonMember(Schema_String)),
+    subscriptionId: optionalKey(optionalRestJsonMember(Schema_String)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -68,8 +81,8 @@ export type ServerException = typeof ServerException.Type;
 
 export const ServiceUnavailableException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      message: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -85,32 +98,30 @@ export const ClientException = ServerException;
 export type ClientException = typeof ClientException.Type;
 
 export const ResourceInUseException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    nodegroupName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    addonName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodegroupName: optionalKey(optionalRestJsonMember(Schema_String)),
+    addonName: optionalKey(optionalRestJsonMember(Schema_String)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ResourceInUseException = typeof ResourceInUseException.Type;
 
 export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ThrottlingException = typeof ThrottlingException.Type;
 
 export const CancelUpdateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String,
-    updateId: Schema.String,
-    clientRequestToken: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
+  Struct({
+    name: Schema_String,
+    updateId: Schema_String,
+    clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -122,11 +133,11 @@ export type InvalidStateException = typeof InvalidStateException.Type;
 
 export const ResourceLimitExceededException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      nodegroupName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      subscriptionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+      nodegroupName: optionalKey(optionalRestJsonMember(Schema_String)),
+      subscriptionId: optionalKey(optionalRestJsonMember(Schema_String)),
+      message: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -139,11 +150,9 @@ export type AccessDeniedException = typeof AccessDeniedException.Type;
 
 export const CreateCertificateAuthorityRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      clientRequestToken: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
+    Struct({
+      clusterName: Schema_String,
+      clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -152,12 +161,12 @@ export type CreateCertificateAuthorityRequest =
 
 export const UnsupportedAvailabilityZoneException =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      nodegroupName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      validZones: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+    Struct({
+      message: optionalKey(optionalRestJsonMember(Schema_String)),
+      clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+      nodegroupName: optionalKey(optionalRestJsonMember(Schema_String)),
+      validZones: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
     }),
   );
@@ -166,28 +175,24 @@ export type UnsupportedAvailabilityZoneException =
   typeof UnsupportedAvailabilityZoneException.Type;
 
 export const DeleteAccessEntryRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String,
-    principalArn: Schema.String,
+  Struct({
+    clusterName: Schema_String,
+    principalArn: Schema_String,
   }),
 );
 
 export type DeleteAccessEntryRequest = typeof DeleteAccessEntryRequest.Type;
 
 export const DeleteAddonRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
+  Struct({
+    clusterName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(100),
       schemaPattern,
     ),
-    addonName: Schema.String,
-    preserve: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    addonName: Schema_String,
+    preserve: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
   }),
 );
@@ -195,9 +200,9 @@ export const DeleteAddonRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteAddonRequest = typeof DeleteAddonRequest.Type;
 
 export const DeleteCapabilityRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String,
-    capabilityName: Schema.String,
+  Struct({
+    clusterName: Schema_String,
+    capabilityName: Schema_String,
   }),
 );
 
@@ -210,8 +215,8 @@ export type DeleteCertificateAuthorityRequest =
   typeof DeleteCertificateAuthorityRequest.Type;
 
 export const DeleteClusterRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String,
+  Struct({
+    name: Schema_String,
   }),
 );
 
@@ -219,8 +224,8 @@ export type DeleteClusterRequest = typeof DeleteClusterRequest.Type;
 
 export const DeleteEksAnywhereSubscriptionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      id: Schema.String,
+    Struct({
+      id: Schema_String,
     }),
   );
 
@@ -229,9 +234,9 @@ export type DeleteEksAnywhereSubscriptionRequest =
 
 export const DeleteFargateProfileRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      fargateProfileName: Schema.String,
+    Struct({
+      clusterName: Schema_String,
+      fargateProfileName: Schema_String,
     }),
 );
 
@@ -239,9 +244,9 @@ export type DeleteFargateProfileRequest =
   typeof DeleteFargateProfileRequest.Type;
 
 export const DeleteNodegroupRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String,
-    nodegroupName: Schema.String,
+  Struct({
+    clusterName: Schema_String,
+    nodegroupName: Schema_String,
   }),
 );
 
@@ -249,9 +254,9 @@ export type DeleteNodegroupRequest = typeof DeleteNodegroupRequest.Type;
 
 export const DeletePodIdentityAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      associationId: Schema.String,
+    Struct({
+      clusterName: Schema_String,
+      associationId: Schema_String,
     }),
   );
 
@@ -267,17 +272,13 @@ export const DescribeAccessEntryRequest = DeleteAccessEntryRequest;
 export type DescribeAccessEntryRequest = typeof DescribeAccessEntryRequest.Type;
 
 export const DescribeAddonRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
+  Struct({
+    clusterName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(100),
       schemaPattern,
     ),
-    addonName: Schema.String,
+    addonName: Schema_String,
   }),
 );
 
@@ -285,9 +286,9 @@ export type DescribeAddonRequest = typeof DescribeAddonRequest.Type;
 
 export const DescribeAddonConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      addonName: Schema.String,
-      addonVersion: Schema.String,
+    Struct({
+      addonName: Schema_String,
+      addonVersion: Schema_String,
     }),
   );
 
@@ -296,34 +297,28 @@ export type DescribeAddonConfigurationRequest =
 
 export const DescribeAddonVersionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      kubernetesVersion: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      maxResults: Schema.optionalKey(
+    Struct({
+      kubernetesVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      addonName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      types: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      addonName: optionalKey(optionalRestJsonMember(Schema_String)),
+      types: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+      publishers: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      publishers: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
-      ),
-      owners: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
-      ),
+      owners: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
     }),
 );
 
@@ -336,9 +331,9 @@ export type DescribeCapabilityRequest = typeof DescribeCapabilityRequest.Type;
 
 export const DescribeCertificateAuthorityRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      certificateAuthorityId: Schema.String,
+    Struct({
+      clusterName: Schema_String,
+      certificateAuthorityId: Schema_String,
     }),
   );
 
@@ -361,9 +356,9 @@ export type DescribeFargateProfileRequest =
   typeof DescribeFargateProfileRequest.Type;
 
 export const DescribeInsightRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String,
-    id: Schema.String,
+  Struct({
+    clusterName: Schema_String,
+    id: Schema_String,
   }),
 );
 
@@ -371,8 +366,8 @@ export type DescribeInsightRequest = typeof DescribeInsightRequest.Type;
 
 export const DescribeInsightsRefreshRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      clusterName: Schema.String,
+    Struct({
+      clusterName: Schema_String,
     }),
 );
 
@@ -390,12 +385,12 @@ export type DescribePodIdentityAssociationRequest =
   typeof DescribePodIdentityAssociationRequest.Type;
 
 export const DescribeUpdateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String,
-    updateId: Schema.String,
-    nodegroupName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    addonName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    capabilityName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    name: Schema_String,
+    updateId: Schema_String,
+    nodegroupName: optionalKey(optionalRestJsonMember(Schema_String)),
+    addonName: optionalKey(optionalRestJsonMember(Schema_String)),
+    capabilityName: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -403,10 +398,10 @@ export type DescribeUpdateRequest = typeof DescribeUpdateRequest.Type;
 
 export const DisassociateAccessPolicyRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      principalArn: Schema.String,
-      policyArn: Schema.String,
+    Struct({
+      clusterName: Schema_String,
+      principalArn: Schema_String,
+      policyArn: Schema_String,
     }),
 );
 
@@ -414,25 +409,23 @@ export type DisassociateAccessPolicyRequest =
   typeof DisassociateAccessPolicyRequest.Type;
 
 export const ListAccessEntriesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String,
-    associatedPolicyArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    maxResults: Schema.optionalKey(
+  Struct({
+    clusterName: Schema_String,
+    associatedPolicyArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -440,11 +433,11 @@ export type ListAccessEntriesRequest = typeof ListAccessEntriesRequest.Type;
 
 export const ListAccessEntriesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      accessEntries: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+    Struct({
+      accessEntries: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -452,62 +445,56 @@ export type ListAccessEntriesResponseContent =
   typeof ListAccessEntriesResponseContent.Type;
 
 export const ListAccessPoliciesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    maxResults: Schema.optionalKey(
+  Struct({
+    maxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListAccessPoliciesRequest = typeof ListAccessPoliciesRequest.Type;
 
 export const ListAddonsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
+  Struct({
+    clusterName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(100),
       schemaPattern,
     ),
-    maxResults: Schema.optionalKey(
+    maxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListAddonsRequest = typeof ListAddonsRequest.Type;
 
 export const ListAddonsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    addons: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    addons: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -515,23 +502,23 @@ export type ListAddonsResponseContent = typeof ListAddonsResponseContent.Type;
 
 export const ListAssociatedAccessPoliciesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      principalArn: Schema.String,
-      maxResults: Schema.optionalKey(
+    Struct({
+      clusterName: Schema_String,
+      principalArn: Schema_String,
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -539,17 +526,17 @@ export type ListAssociatedAccessPoliciesRequest =
   typeof ListAssociatedAccessPoliciesRequest.Type;
 
 export const ListCapabilitiesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String,
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    maxResults: Schema.optionalKey(
+  Struct({
+    clusterName: Schema_String,
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -562,22 +549,22 @@ export type ListCapabilitiesRequest = typeof ListCapabilitiesRequest.Type;
 
 export const ListCertificateAuthoritiesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      maxResults: Schema.optionalKey(
+    Struct({
+      clusterName: Schema_String,
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -585,24 +572,22 @@ export type ListCertificateAuthoritiesRequest =
   typeof ListCertificateAuthoritiesRequest.Type;
 
 export const ListClustersRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    maxResults: Schema.optionalKey(
+  Struct({
+    maxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    include: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    include: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }),
 );
 
@@ -610,11 +595,11 @@ export type ListClustersRequest = typeof ListClustersRequest.Type;
 
 export const ListClustersResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      clusters: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+    Struct({
+      clusters: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -627,11 +612,11 @@ export type ListFargateProfilesRequest = typeof ListFargateProfilesRequest.Type;
 
 export const ListFargateProfilesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      fargateProfileNames: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+    Struct({
+      fargateProfileNames: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -650,11 +635,11 @@ export type ListNodegroupsRequest = typeof ListNodegroupsRequest.Type;
 
 export const ListNodegroupsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      nodegroups: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+    Struct({
+      nodegroups: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -663,24 +648,24 @@ export type ListNodegroupsResponseContent =
 
 export const ListPodIdentityAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      namespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      serviceAccount: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      maxResults: Schema.optionalKey(
+    Struct({
+      clusterName: Schema_String,
+      namespace: optionalKey(optionalRestJsonMember(Schema_String)),
+      serviceAccount: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -688,8 +673,8 @@ export type ListPodIdentityAssociationsRequest =
   typeof ListPodIdentityAssociationsRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceArn: Schema.String,
+  Struct({
+    resourceArn: Schema_String,
   }),
 );
 
@@ -704,20 +689,20 @@ export const NotFoundException = ServiceUnavailableException;
 export type NotFoundException = typeof NotFoundException.Type;
 
 export const ListUpdatesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String,
-    nodegroupName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    addonName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    capabilityName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    maxResults: Schema.optionalKey(
+  Struct({
+    name: Schema_String,
+    nodegroupName: optionalKey(optionalRestJsonMember(Schema_String)),
+    addonName: optionalKey(optionalRestJsonMember(Schema_String)),
+    capabilityName: optionalKey(optionalRestJsonMember(Schema_String)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -729,11 +714,9 @@ export const ListUpdatesRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListUpdatesRequest = typeof ListUpdatesRequest.Type;
 
 export const ListUpdatesResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    updateIds: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    updateIds: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -750,41 +733,25 @@ export type StartInsightsRefreshRequest =
   typeof StartInsightsRefreshRequest.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceArn: Schema.String,
-    tagKeys: Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-    ).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Struct({
+    resourceArn: Schema_String,
+    tagKeys: Schema_Array(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    ).check(isMinLength(1), isMaxLength(50)),
   }),
 );
 
 export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
 export const UpdateAccessEntryRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String,
-    principalArn: Schema.String,
-    kubernetesGroups: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    clusterName: Schema_String,
+    principalArn: Schema_String,
+    kubernetesGroups: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    clientRequestToken: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    username: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    username: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -792,65 +759,27 @@ export type UpdateAccessEntryRequest = typeof UpdateAccessEntryRequest.Type;
 
 export const UpdateEksAnywhereSubscriptionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      id: Schema.String,
-      autoRenew: Schema.Boolean.annotate({ default: false }),
-      clientRequestToken: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
+    Struct({
+      id: Schema_String,
+      autoRenew: Schema_Boolean.annotate({ default: false }),
+      clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
 export type UpdateEksAnywhereSubscriptionRequest =
   typeof UpdateEksAnywhereSubscriptionRequest.Type;
 
-export const UpdatePodIdentityAssociationRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      associationId: Schema.String,
-      roleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      clientRequestToken: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      disableSessionTags: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean),
-      ),
-      targetRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    }),
-  );
-
-export type UpdatePodIdentityAssociationRequest =
-  typeof UpdatePodIdentityAssociationRequest.Type;
-
 export const TagMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(
-    Schema.String,
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
+  Schema_Record(
+    Schema_String,
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
   ).check(
-    Schema.isMinProperties(1).annotate({
-      expected: "a value with at least 1 entry",
-    }),
-    Schema.isMaxProperties(50).annotate({
+    isMinProperties(1).annotate({ expected: "a value with at least 1 entry" }),
+    isMaxProperties(50).annotate({
       expected: "a value with at most 50 entries",
     }),
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
     ).annotate({
       identifier: "TagMap",
       expected: "an object with property names matching the schema",
@@ -861,16 +790,16 @@ export const TagMap = /* @__PURE__ */ initializeSchema(() =>
 export type TagMap = typeof TagMap.Type;
 
 export const ResolveConflicts = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ResolveConflicts" }),
+  Schema_String.annotate({ identifier: "ResolveConflicts" }),
 );
 
 export type ResolveConflicts = typeof ResolveConflicts.Type;
 
 export const AddonPodIdentityAssociations = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      serviceAccount: Schema.String,
-      roleArn: Schema.String,
+    Struct({
+      serviceAccount: Schema_String,
+      roleArn: Schema_String,
     }).annotate({ identifier: "AddonPodIdentityAssociations" }),
 );
 
@@ -879,17 +808,10 @@ export type AddonPodIdentityAssociations =
 
 export const AddonNamespaceConfigRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      namespace: Schema.optionalKey(
+    Struct({
+      namespace: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-            Schema.isMaxCodePoints(63).annotate({
-              expected: "a string with at most 63 code points",
-            }),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(63)),
         ),
       ),
     }).annotate({ identifier: "AddonNamespaceConfigRequest" }),
@@ -899,34 +821,32 @@ export type AddonNamespaceConfigRequest =
   typeof AddonNamespaceConfigRequest.Type;
 
 export const CapabilityType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "CapabilityType" }),
+  Schema_String.annotate({ identifier: "CapabilityType" }),
 );
 
 export type CapabilityType = typeof CapabilityType.Type;
 
 export const CapabilityDeletePropagationPolicy =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.annotate({ identifier: "CapabilityDeletePropagationPolicy" }),
+    Schema_String.annotate({ identifier: "CapabilityDeletePropagationPolicy" }),
   );
 
 export type CapabilityDeletePropagationPolicy =
   typeof CapabilityDeletePropagationPolicy.Type;
 
 export const ZonalShiftConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    enabled: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "ZonalShiftConfigRequest" }),
 );
 
 export type ZonalShiftConfigRequest = typeof ZonalShiftConfigRequest.Type;
 
 export const ComputeConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    enabled: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-    nodePools: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    nodeRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    nodePools: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    nodeRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ComputeConfigRequest" }),
 );
 
@@ -934,7 +854,7 @@ export type ComputeConfigRequest = typeof ComputeConfigRequest.Type;
 
 export const EksAnywhereSubscriptionLicenseType =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.annotate({
+    Schema_String.annotate({
       identifier: "EksAnywhereSubscriptionLicenseType",
     }),
   );
@@ -943,32 +863,32 @@ export type EksAnywhereSubscriptionLicenseType =
   typeof EksAnywhereSubscriptionLicenseType.Type;
 
 export const NodegroupScalingConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    minSize: Schema.optionalKey(
+  Struct({
+    minSize: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
-    maxSize: Schema.optionalKey(
+    maxSize: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    desiredSize: Schema.optionalKey(
+    desiredSize: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
@@ -980,16 +900,16 @@ export const NodegroupScalingConfig = /* @__PURE__ */ initializeSchema(() =>
 export type NodegroupScalingConfig = typeof NodegroupScalingConfig.Type;
 
 export const AMITypes = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "AMITypes" }),
+  Schema_String.annotate({ identifier: "AMITypes" }),
 );
 
 export type AMITypes = typeof AMITypes.Type;
 
 export const RemoteAccessConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ec2SshKey: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    sourceSecurityGroups: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    ec2SshKey: optionalKey(optionalRestJsonMember(Schema_String)),
+    sourceSecurityGroups: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "RemoteAccessConfig" }),
 );
@@ -997,26 +917,12 @@ export const RemoteAccessConfig = /* @__PURE__ */ initializeSchema(() =>
 export type RemoteAccessConfig = typeof RemoteAccessConfig.Type;
 
 export const LabelsMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(
-    Schema.String,
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(63).annotate({
-        expected: "a string with at most 63 code points",
-      }),
-    ),
+  Schema_Record(
+    Schema_String,
+    Schema_String.check(isMinLength(1), isMaxCodePoints(63)),
   ).check(
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(63).annotate({
-          expected: "a string with at most 63 code points",
-        }),
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(63)),
     ).annotate({
       identifier: "labelsMap",
       expected: "an object with property names matching the schema",
@@ -1028,10 +934,10 @@ export type LabelsMap = typeof LabelsMap.Type;
 
 export const LaunchTemplateSpecification = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      version: optionalKey(optionalRestJsonMember(Schema_String)),
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "LaunchTemplateSpecification" }),
 );
 
@@ -1039,17 +945,29 @@ export type LaunchTemplateSpecification =
   typeof LaunchTemplateSpecification.Type;
 
 export const CapacityTypes = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "CapacityTypes" }),
+  Schema_String.annotate({ identifier: "CapacityTypes" }),
 );
 
 export type CapacityTypes = typeof CapacityTypes.Type;
 
+export const WorkloadIdentityConfigRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      templateArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      providerArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    }).annotate({ identifier: "WorkloadIdentityConfigRequest" }),
+);
+
+export type WorkloadIdentityConfigRequest =
+  typeof WorkloadIdentityConfigRequest.Type;
+
 export const AddonPodIdentityConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      serviceAccount: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      recommendedManagedPolicies: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+    Struct({
+      serviceAccount: optionalKey(optionalRestJsonMember(Schema_String)),
+      recommendedManagedPolicies: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
     }).annotate({ identifier: "AddonPodIdentityConfiguration" }),
 );
@@ -1058,43 +976,43 @@ export type AddonPodIdentityConfiguration =
   typeof AddonPodIdentityConfiguration.Type;
 
 export const ClusterVersionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ClusterVersionStatus" }),
+  Schema_String.annotate({ identifier: "ClusterVersionStatus" }),
 );
 
 export type ClusterVersionStatus = typeof ClusterVersionStatus.Type;
 
 export const VersionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "VersionStatus" }),
+  Schema_String.annotate({ identifier: "VersionStatus" }),
 );
 
 export type VersionStatus = typeof VersionStatus.Type;
 
 export const IdentityProviderConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    type: Schema.String,
-    name: Schema.String,
+  Struct({
+    type: Schema_String,
+    name: Schema_String,
   }).annotate({ identifier: "IdentityProviderConfig" }),
 );
 
 export type IdentityProviderConfig = typeof IdentityProviderConfig.Type;
 
 export const InsightsRefreshStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "InsightsRefreshStatus" }),
+  Schema_String.annotate({ identifier: "InsightsRefreshStatus" }),
 );
 
 export type InsightsRefreshStatus = typeof InsightsRefreshStatus.Type;
 
 export const AccessPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    arn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "AccessPolicy" }),
 );
 
 export type AccessPolicy = typeof AccessPolicy.Type;
 
 export const EksAnywhereSubscriptionStatus = /* @__PURE__ */ initializeSchema(
-  () => Schema.String.annotate({ identifier: "EksAnywhereSubscriptionStatus" }),
+  () => Schema_String.annotate({ identifier: "EksAnywhereSubscriptionStatus" }),
 );
 
 export type EksAnywhereSubscriptionStatus =
@@ -1102,13 +1020,13 @@ export type EksAnywhereSubscriptionStatus =
 
 export const PodIdentityAssociationSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      namespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      serviceAccount: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      associationArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      associationId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      ownerArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+      namespace: optionalKey(optionalRestJsonMember(Schema_String)),
+      serviceAccount: optionalKey(optionalRestJsonMember(Schema_String)),
+      associationArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      associationId: optionalKey(optionalRestJsonMember(Schema_String)),
+      ownerArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "PodIdentityAssociationSummary" }),
 );
 
@@ -1116,13 +1034,9 @@ export type PodIdentityAssociationSummary =
   typeof PodIdentityAssociationSummary.Type;
 
 export const RollbackConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    timeoutMinutes: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+  Struct({
+    timeoutMinutes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "RollbackConfig" }),
 );
@@ -1130,19 +1044,19 @@ export const RollbackConfig = /* @__PURE__ */ initializeSchema(() =>
 export type RollbackConfig = typeof RollbackConfig.Type;
 
 export const UpdateStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "UpdateStatus" }),
+  Schema_String.annotate({ identifier: "UpdateStatus" }),
 );
 
 export type UpdateStatus = typeof UpdateStatus.Type;
 
 export const UpdateType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "UpdateType" }),
+  Schema_String.annotate({ identifier: "UpdateType" }),
 );
 
 export type UpdateType = typeof UpdateType.Type;
 
 export const CertificateAuthorityCreatedBy = /* @__PURE__ */ initializeSchema(
-  () => Schema.String.annotate({ identifier: "CertificateAuthorityCreatedBy" }),
+  () => Schema_String.annotate({ identifier: "CertificateAuthorityCreatedBy" }),
 );
 
 export type CertificateAuthorityCreatedBy =
@@ -1150,7 +1064,7 @@ export type CertificateAuthorityCreatedBy =
 
 export const CertificateAuthorityActivatedBy = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.annotate({ identifier: "CertificateAuthorityActivatedBy" }),
+    Schema_String.annotate({ identifier: "CertificateAuthorityActivatedBy" }),
 );
 
 export type CertificateAuthorityActivatedBy =
@@ -1158,7 +1072,7 @@ export type CertificateAuthorityActivatedBy =
 
 export const CertificateAuthoritySigningStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.annotate({ identifier: "CertificateAuthoritySigningStatus" }),
+    Schema_String.annotate({ identifier: "CertificateAuthoritySigningStatus" }),
   );
 
 export type CertificateAuthoritySigningStatus =
@@ -1166,7 +1080,7 @@ export type CertificateAuthoritySigningStatus =
 
 export const CertificateAuthorityDistributionStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.annotate({
+    Schema_String.annotate({
       identifier: "CertificateAuthorityDistributionStatus",
     }),
   );
@@ -1175,40 +1089,26 @@ export type CertificateAuthorityDistributionStatus =
   typeof CertificateAuthorityDistributionStatus.Type;
 
 export const AccessScopeType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "AccessScopeType" }),
+  Schema_String.annotate({ identifier: "AccessScopeType" }),
 );
 
 export type AccessScopeType = typeof AccessScopeType.Type;
 
 export const Provider = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    keyArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    keyArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Provider" }),
 );
 
 export type Provider = typeof Provider.Type;
 
 export const RequiredClaimsMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(
-    Schema.String,
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(253).annotate({
-        expected: "a string with at most 253 code points",
-      }),
-    ),
+  Schema_Record(
+    Schema_String,
+    Schema_String.check(isMinLength(1), isMaxCodePoints(253)),
   ).check(
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(63).annotate({
-          expected: "a string with at most 63 code points",
-        }),
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(63)),
     ).annotate({
       identifier: "requiredClaimsMap",
       expected: "an object with property names matching the schema",
@@ -1219,15 +1119,15 @@ export const RequiredClaimsMap = /* @__PURE__ */ initializeSchema(() =>
 export type RequiredClaimsMap = typeof RequiredClaimsMap.Type;
 
 export const AddonStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "AddonStatus" }),
+  Schema_String.annotate({ identifier: "AddonStatus" }),
 );
 
 export type AddonStatus = typeof AddonStatus.Type;
 
 export const MarketplaceInformation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    productId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    productUrl: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    productId: optionalKey(optionalRestJsonMember(Schema_String)),
+    productUrl: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MarketplaceInformation" }),
 );
 
@@ -1235,17 +1135,10 @@ export type MarketplaceInformation = typeof MarketplaceInformation.Type;
 
 export const AddonNamespaceConfigResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      namespace: Schema.optionalKey(
+    Struct({
+      namespace: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-            Schema.isMaxCodePoints(63).annotate({
-              expected: "a string with at most 63 code points",
-            }),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(63)),
         ),
       ),
     }).annotate({ identifier: "AddonNamespaceConfigResponse" }),
@@ -1255,30 +1148,17 @@ export type AddonNamespaceConfigResponse =
   typeof AddonNamespaceConfigResponse.Type;
 
 export const AckConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    enableCrossNamespace: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
-    ),
-    disabledServices: Schema.optionalKey(
+  Struct({
+    enableCrossNamespace: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    disabledServices: optionalKey(
       optionalRestJsonMember(
-        Schema.Array(
-          Schema.String.check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-            Schema.isMaxCodePoints(63).annotate({
-              expected: "a string with at most 63 code points",
-            }),
+        Schema_Array(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(63),
             schemaPattern_3,
           ),
-        ).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(200).annotate({
-            expected: "a value with a length of at most 200",
-          }),
-        ),
+        ).check(isMinLength(0), isMaxLength(200)),
       ),
     ),
   }).annotate({ identifier: "AckConfigRequest" }),
@@ -1287,84 +1167,76 @@ export const AckConfigRequest = /* @__PURE__ */ initializeSchema(() =>
 export type AckConfigRequest = typeof AckConfigRequest.Type;
 
 export const CapabilityStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "CapabilityStatus" }),
+  Schema_String.annotate({ identifier: "CapabilityStatus" }),
 );
 
 export type CapabilityStatus = typeof CapabilityStatus.Type;
 
 export const ControlPlaneEgressModeType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ControlPlaneEgressModeType" }),
+  Schema_String.annotate({ identifier: "ControlPlaneEgressModeType" }),
 );
 
 export type ControlPlaneEgressModeType = typeof ControlPlaneEgressModeType.Type;
 
 export const IpFamily = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "IpFamily" }),
+  Schema_String.annotate({ identifier: "IpFamily" }),
 );
 
 export type IpFamily = typeof IpFamily.Type;
 
 export const AuthenticationMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "AuthenticationMode" }),
+  Schema_String.annotate({ identifier: "AuthenticationMode" }),
 );
 
 export type AuthenticationMode = typeof AuthenticationMode.Type;
 
 export const SupportType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "SupportType" }),
+  Schema_String.annotate({ identifier: "SupportType" }),
 );
 
 export type SupportType = typeof SupportType.Type;
 
 export const RemoteNodeNetwork = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cidrs: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
+  Struct({
+    cidrs: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }).annotate({ identifier: "RemoteNodeNetwork" }),
 );
 
 export type RemoteNodeNetwork = typeof RemoteNodeNetwork.Type;
 
 export const RemotePodNetwork = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cidrs: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
+  Struct({
+    cidrs: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }).annotate({ identifier: "RemotePodNetwork" }),
 );
 
 export type RemotePodNetwork = typeof RemotePodNetwork.Type;
 
 export const BlockStorage = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    enabled: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "BlockStorage" }),
 );
 
 export type BlockStorage = typeof BlockStorage.Type;
 
 export const ProvisionedControlPlaneTier = /* @__PURE__ */ initializeSchema(
-  () => Schema.String.annotate({ identifier: "ProvisionedControlPlaneTier" }),
+  () => Schema_String.annotate({ identifier: "ProvisionedControlPlaneTier" }),
 );
 
 export type ProvisionedControlPlaneTier =
   typeof ProvisionedControlPlaneTier.Type;
 
 export const ServiceNodePortRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    minPort: Schema.optionalKey(
+  Struct({
+    minPort: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ default: 0 }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
-    maxPort: Schema.optionalKey(
+    maxPort: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ default: 0 }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "ServiceNodePortRange" }),
@@ -1374,15 +1246,15 @@ export type ServiceNodePortRange = typeof ServiceNodePortRange.Type;
 
 export const PodGcControllerConfigRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      terminatedPodGcThreshold: Schema.optionalKey(
+    Struct({
+      terminatedPodGcThreshold: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(1000000).annotate({
+            isLessThanOrEqualTo(1000000).annotate({
               expected: "a value less than or equal to 1000000",
             }),
           ),
@@ -1396,9 +1268,9 @@ export type PodGcControllerConfigRequest =
 
 export const HorizontalPodAutoscalerControllerConfigRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      horizontalPodAutoscalerSyncPeriod: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+    Struct({
+      horizontalPodAutoscalerSyncPeriod: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
     }).annotate({
       identifier: "HorizontalPodAutoscalerControllerConfigRequest",
@@ -1409,44 +1281,40 @@ export type HorizontalPodAutoscalerControllerConfigRequest =
   typeof HorizontalPodAutoscalerControllerConfigRequest.Type;
 
 export const ClusterStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ClusterStatus" }),
+  Schema_String.annotate({ identifier: "ClusterStatus" }),
 );
 
 export type ClusterStatus = typeof ClusterStatus.Type;
 
 export const ConnectorConfigResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    activationId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    activationCode: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    activationExpiry: Schema.optionalKey(
+  Struct({
+    activationId: optionalKey(optionalRestJsonMember(Schema_String)),
+    activationCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    activationExpiry: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    provider: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    roleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    provider: optionalKey(optionalRestJsonMember(Schema_String)),
+    roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ConnectorConfigResponse" }),
 );
 
 export type ConnectorConfigResponse = typeof ConnectorConfigResponse.Type;
 
 export const ZonalShiftConfigResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    enabled: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "ZonalShiftConfigResponse" }),
 );
 
 export type ZonalShiftConfigResponse = typeof ZonalShiftConfigResponse.Type;
 
 export const ComputeConfigResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    enabled: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-    nodePools: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    nodeRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    nodePools: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    nodeRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ComputeConfigResponse" }),
 );
 
@@ -1454,24 +1322,24 @@ export type ComputeConfigResponse = typeof ComputeConfigResponse.Type;
 
 export const EksAnywhereSubscriptionTermUnit = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.annotate({ identifier: "EksAnywhereSubscriptionTermUnit" }),
+    Schema_String.annotate({ identifier: "EksAnywhereSubscriptionTermUnit" }),
 );
 
 export type EksAnywhereSubscriptionTermUnit =
   typeof EksAnywhereSubscriptionTermUnit.Type;
 
 export const License = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    token: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    token: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "License" }),
 );
 
 export type License = typeof License.Type;
 
 export const FargateProfileLabel = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "FargateProfileLabel",
       expected: "an object with property names matching the schema",
     }),
@@ -1481,50 +1349,58 @@ export const FargateProfileLabel = /* @__PURE__ */ initializeSchema(() =>
 export type FargateProfileLabel = typeof FargateProfileLabel.Type;
 
 export const FargateProfileStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "FargateProfileStatus" }),
+  Schema_String.annotate({ identifier: "FargateProfileStatus" }),
 );
 
 export type FargateProfileStatus = typeof FargateProfileStatus.Type;
 
 export const TaintEffect = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "TaintEffect" }),
+  Schema_String.annotate({ identifier: "TaintEffect" }),
 );
 
 export type TaintEffect = typeof TaintEffect.Type;
 
 export const NodegroupUpdateStrategies = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "NodegroupUpdateStrategies" }),
+  Schema_String.annotate({ identifier: "NodegroupUpdateStrategies" }),
 );
 
 export type NodegroupUpdateStrategies = typeof NodegroupUpdateStrategies.Type;
 
 export const WarmPoolState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "WarmPoolState" }),
+  Schema_String.annotate({ identifier: "WarmPoolState" }),
 );
 
 export type WarmPoolState = typeof WarmPoolState.Type;
 
 export const NodegroupStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "NodegroupStatus" }),
+  Schema_String.annotate({ identifier: "NodegroupStatus" }),
 );
 
 export type NodegroupStatus = typeof NodegroupStatus.Type;
 
+export const WorkloadIdentityConfigResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      templateArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      providerArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    }).annotate({ identifier: "WorkloadIdentityConfigResponse" }),
+);
+
+export type WorkloadIdentityConfigResponse =
+  typeof WorkloadIdentityConfigResponse.Type;
+
 export const CertificateAuthorityValidity = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      notBefore: Schema.optionalKey(
+    Struct({
+      notBefore: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      notAfter: Schema.optionalKey(
+      notAfter: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     }).annotate({ identifier: "CertificateAuthorityValidity" }),
@@ -1535,19 +1411,15 @@ export type CertificateAuthorityValidity =
 
 export const CertificateAuthorityScheduledEvents =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      firstAutoActivation: Schema.optionalKey(
+    Struct({
+      firstAutoActivation: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      finalAutoActivation: Schema.optionalKey(
+      finalAutoActivation: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     }).annotate({ identifier: "CertificateAuthorityScheduledEvents" }),
@@ -1557,14 +1429,14 @@ export type CertificateAuthorityScheduledEvents =
   typeof CertificateAuthorityScheduledEvents.Type;
 
 export const Category = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "Category" }),
+  Schema_String.annotate({ identifier: "Category" }),
 );
 
 export type Category = typeof Category.Type;
 
 export const AdditionalInfoMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "AdditionalInfoMap",
       expected: "an object with property names matching the schema",
     }),
@@ -1574,42 +1446,29 @@ export const AdditionalInfoMap = /* @__PURE__ */ initializeSchema(() =>
 export type AdditionalInfoMap = typeof AdditionalInfoMap.Type;
 
 export const InsightStatusValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "InsightStatusValue" }),
+  Schema_String.annotate({ identifier: "InsightStatusValue" }),
 );
 
 export type InsightStatusValue = typeof InsightStatusValue.Type;
 
 export const ConnectorConfigProvider = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ConnectorConfigProvider" }),
+  Schema_String.annotate({ identifier: "ConnectorConfigProvider" }),
 );
 
 export type ConnectorConfigProvider = typeof ConnectorConfigProvider.Type;
 
 export const UpdateAckConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    enableCrossNamespace: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
-    ),
-    disabledServices: Schema.optionalKey(
+  Struct({
+    enableCrossNamespace: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    disabledServices: optionalKey(
       optionalRestJsonMember(
-        Schema.Array(
-          Schema.String.check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-            Schema.isMaxCodePoints(63).annotate({
-              expected: "a string with at most 63 code points",
-            }),
+        Schema_Array(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(63),
             schemaPattern_3,
           ),
-        ).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(200).annotate({
-            expected: "a value with a length of at most 200",
-          }),
-        ),
+        ).check(isMinLength(0), isMaxLength(200)),
       ),
     ),
   }).annotate({ identifier: "UpdateAckConfig" }),
@@ -1618,27 +1477,27 @@ export const UpdateAckConfig = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateAckConfig = typeof UpdateAckConfig.Type;
 
 export const UpdateParamType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "UpdateParamType" }),
+  Schema_String.annotate({ identifier: "UpdateParamType" }),
 );
 
 export type UpdateParamType = typeof UpdateParamType.Type;
 
 export const ErrorCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ErrorCode" }),
+  Schema_String.annotate({ identifier: "ErrorCode" }),
 );
 
 export type ErrorCode = typeof ErrorCode.Type;
 
 export const CancellationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "CancellationStatus" }),
+  Schema_String.annotate({ identifier: "CancellationStatus" }),
 );
 
 export type CancellationStatus = typeof CancellationStatus.Type;
 
 export const ArgoCdAwsIdcConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    idcInstanceArn: Schema.String,
-    idcRegion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    idcInstanceArn: Schema_String,
+    idcRegion: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ArgoCdAwsIdcConfigRequest" }),
 );
 
@@ -1646,10 +1505,8 @@ export type ArgoCdAwsIdcConfigRequest = typeof ArgoCdAwsIdcConfigRequest.Type;
 
 export const ArgoCdNetworkAccessConfigRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      vpceIds: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
-      ),
+    Struct({
+      vpceIds: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
     }).annotate({ identifier: "ArgoCdNetworkAccessConfigRequest" }),
   );
 
@@ -1657,30 +1514,17 @@ export type ArgoCdNetworkAccessConfigRequest =
   typeof ArgoCdNetworkAccessConfigRequest.Type;
 
 export const AckConfigResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    enableCrossNamespace: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
-    ),
-    disabledServices: Schema.optionalKey(
+  Struct({
+    enableCrossNamespace: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    disabledServices: optionalKey(
       optionalRestJsonMember(
-        Schema.Array(
-          Schema.String.check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-            Schema.isMaxCodePoints(63).annotate({
-              expected: "a string with at most 63 code points",
-            }),
+        Schema_Array(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(63),
             schemaPattern_3,
           ),
-        ).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(200).annotate({
-            expected: "a value with a length of at most 200",
-          }),
-        ),
+        ).check(isMinLength(0), isMaxLength(200)),
       ),
     ),
   }).annotate({ identifier: "AckConfigResponse" }),
@@ -1689,20 +1533,20 @@ export const AckConfigResponse = /* @__PURE__ */ initializeSchema(() =>
 export type AckConfigResponse = typeof AckConfigResponse.Type;
 
 export const LogType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "LogType" }),
+  Schema_String.annotate({ identifier: "LogType" }),
 );
 
 export type LogType = typeof LogType.Type;
 
 export const SpreadLevel = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "SpreadLevel" }),
+  Schema_String.annotate({ identifier: "SpreadLevel" }),
 );
 
 export type SpreadLevel = typeof SpreadLevel.Type;
 
 export const OIDC = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    issuer: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    issuer: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "OIDC" }),
 );
 
@@ -1710,15 +1554,15 @@ export type OIDC = typeof OIDC.Type;
 
 export const PodGcControllerConfigResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      terminatedPodGcThreshold: Schema.optionalKey(
+    Struct({
+      terminatedPodGcThreshold: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(1000000).annotate({
+            isLessThanOrEqualTo(1000000).annotate({
               expected: "a value less than or equal to 1000000",
             }),
           ),
@@ -1732,9 +1576,9 @@ export type PodGcControllerConfigResponse =
 
 export const HorizontalPodAutoscalerControllerConfigResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      horizontalPodAutoscalerSyncPeriod: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+    Struct({
+      horizontalPodAutoscalerSyncPeriod: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
     }).annotate({
       identifier: "HorizontalPodAutoscalerControllerConfigResponse",
@@ -1745,27 +1589,27 @@ export type HorizontalPodAutoscalerControllerConfigResponse =
   typeof HorizontalPodAutoscalerControllerConfigResponse.Type;
 
 export const RepairAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "RepairAction" }),
+  Schema_String.annotate({ identifier: "RepairAction" }),
 );
 
 export type RepairAction = typeof RepairAction.Type;
 
 export const AutoScalingGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "AutoScalingGroup" }),
 );
 
 export type AutoScalingGroup = typeof AutoScalingGroup.Type;
 
 export const Compatibility = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    platformVersions: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    clusterVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    platformVersions: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    defaultVersion: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    defaultVersion: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
   }).annotate({ identifier: "Compatibility" }),
 );
@@ -1773,16 +1617,16 @@ export const Compatibility = /* @__PURE__ */ initializeSchema(() =>
 export type Compatibility = typeof Compatibility.Type;
 
 export const ConfigStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "configStatus" }),
+  Schema_String.annotate({ identifier: "configStatus" }),
 );
 
 export type ConfigStatus = typeof ConfigStatus.Type;
 
 export const AddonCompatibilityDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    compatibleVersions: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    compatibleVersions: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "AddonCompatibilityDetail" }),
 );
@@ -1790,23 +1634,23 @@ export const AddonCompatibilityDetail = /* @__PURE__ */ initializeSchema(() =>
 export type AddonCompatibilityDetail = typeof AddonCompatibilityDetail.Type;
 
 export const AddonIssueCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "AddonIssueCode" }),
+  Schema_String.annotate({ identifier: "AddonIssueCode" }),
 );
 
 export type AddonIssueCode = typeof AddonIssueCode.Type;
 
 export const ArgoCdRole = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ArgoCdRole" }),
+  Schema_String.annotate({ identifier: "ArgoCdRole" }),
 );
 
 export type ArgoCdRole = typeof ArgoCdRole.Type;
 
 export const ArgoCdAwsIdcConfigResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    idcInstanceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    idcRegion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    idcManagedApplicationArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+  Struct({
+    idcInstanceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    idcRegion: optionalKey(optionalRestJsonMember(Schema_String)),
+    idcManagedApplicationArn: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
   }).annotate({ identifier: "ArgoCdAwsIdcConfigResponse" }),
 );
@@ -1815,10 +1659,8 @@ export type ArgoCdAwsIdcConfigResponse = typeof ArgoCdAwsIdcConfigResponse.Type;
 
 export const ArgoCdNetworkAccessConfigResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      vpceIds: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
-      ),
+    Struct({
+      vpceIds: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
     }).annotate({ identifier: "ArgoCdNetworkAccessConfigResponse" }),
   );
 
@@ -1826,47 +1668,40 @@ export type ArgoCdNetworkAccessConfigResponse =
   typeof ArgoCdNetworkAccessConfigResponse.Type;
 
 export const CapabilityIssueCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "CapabilityIssueCode" }),
+  Schema_String.annotate({ identifier: "CapabilityIssueCode" }),
 );
 
 export type CapabilityIssueCode = typeof CapabilityIssueCode.Type;
 
 export const CrdManagementConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    managed: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+  Struct({
+    managed: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "CrdManagementConfiguration" }),
 );
 
 export type CrdManagementConfiguration = typeof CrdManagementConfiguration.Type;
 
 export const ScoringStrategyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ScoringStrategyType" }),
+  Schema_String.annotate({ identifier: "ScoringStrategyType" }),
 );
 
 export type ScoringStrategyType = typeof ScoringStrategyType.Type;
 
 export const ResourceWeight = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(
+  Struct({
+    name: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(253).annotate({
-            expected: "a string with at most 253 code points",
-          }),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(253)),
       ),
     ),
-    weight: Schema.optionalKey(
+    weight: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -1878,38 +1713,34 @@ export const ResourceWeight = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceWeight = typeof ResourceWeight.Type;
 
 export const ClusterIssueCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ClusterIssueCode" }),
+  Schema_String.annotate({ identifier: "ClusterIssueCode" }),
 );
 
 export type ClusterIssueCode = typeof ClusterIssueCode.Type;
 
 export const FargateProfileIssueCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "FargateProfileIssueCode" }),
+  Schema_String.annotate({ identifier: "FargateProfileIssueCode" }),
 );
 
 export type FargateProfileIssueCode = typeof FargateProfileIssueCode.Type;
 
 export const NodegroupIssueCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "NodegroupIssueCode" }),
+  Schema_String.annotate({ identifier: "NodegroupIssueCode" }),
 );
 
 export type NodegroupIssueCode = typeof NodegroupIssueCode.Type;
 
 export const ClientStat = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    userAgent: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    numberOfRequestsLast30Days: Schema.optionalKey(
+  Struct({
+    userAgent: optionalKey(optionalRestJsonMember(Schema_String)),
+    numberOfRequestsLast30Days: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ default: 0 }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
-    lastRequestTime: Schema.optionalKey(
+    lastRequestTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "ClientStat" }),
@@ -1918,35 +1749,27 @@ export const ClientStat = /* @__PURE__ */ initializeSchema(() =>
 export type ClientStat = typeof ClientStat.Type;
 
 export const SsoIdentityType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "SsoIdentityType" }),
+  Schema_String.annotate({ identifier: "SsoIdentityType" }),
 );
 
 export type SsoIdentityType = typeof SsoIdentityType.Type;
 
 export const DurationConstraints = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    min: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    max: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    min: optionalKey(optionalRestJsonMember(Schema_String)),
+    max: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "DurationConstraints" }),
 );
 
 export type DurationConstraints = typeof DurationConstraints.Type;
 
 export const IntegerRangeConstraint = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    min: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+  Struct({
+    min: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    max: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    max: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "IntegerRangeConstraint" }),
 );
@@ -1954,20 +1777,12 @@ export const IntegerRangeConstraint = /* @__PURE__ */ initializeSchema(() =>
 export type IntegerRangeConstraint = typeof IntegerRangeConstraint.Type;
 
 export const IntegerConstraints = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    min: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+  Struct({
+    min: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    max: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    max: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "IntegerConstraints" }),
 );
@@ -1975,17 +1790,10 @@ export const IntegerConstraints = /* @__PURE__ */ initializeSchema(() =>
 export type IntegerConstraints = typeof IntegerConstraints.Type;
 
 export const AllowedValuesConstraint = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    allowedValues: Schema.optionalKey(
+  Struct({
+    allowedValues: optionalKey(
       optionalRestJsonMember(
-        Schema.Array(Schema.String).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(20).annotate({
-            expected: "a value with a length of at most 20",
-          }),
-        ),
+        Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(20)),
       ),
     ),
   }).annotate({ identifier: "AllowedValuesConstraint" }),
@@ -1994,49 +1802,25 @@ export const AllowedValuesConstraint = /* @__PURE__ */ initializeSchema(() =>
 export type AllowedValuesConstraint = typeof AllowedValuesConstraint.Type;
 
 export const CreateAccessEntryRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String,
-    principalArn: Schema.String,
-    kubernetesGroups: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    clusterName: Schema_String,
+    principalArn: Schema_String,
+    kubernetesGroups: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-    clientRequestToken: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    username: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    username: optionalKey(optionalRestJsonMember(Schema_String)),
+    type: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type CreateAccessEntryRequest = typeof CreateAccessEntryRequest.Type;
 
-export const CreatePodIdentityAssociationRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      namespace: Schema.String,
-      serviceAccount: Schema.String,
-      roleArn: Schema.String,
-      clientRequestToken: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-      disableSessionTags: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean),
-      ),
-      targetRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    }),
-  );
-
-export type CreatePodIdentityAssociationRequest =
-  typeof CreatePodIdentityAssociationRequest.Type;
-
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
+    Struct({
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
     }),
   );
 
@@ -2044,8 +1828,8 @@ export type ListTagsForResourceResponseContent =
   typeof ListTagsForResourceResponseContent.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceArn: Schema.String,
+  Struct({
+    resourceArn: Schema_String,
     tags: TagMap,
   }),
 );
@@ -2053,106 +1837,50 @@ export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const AccessEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    principalArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    kubernetesGroups: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+    principalArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    kubernetesGroups: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    accessEntryArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    createdAt: Schema.optionalKey(
+    accessEntryArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    createdAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    modifiedAt: Schema.optionalKey(
+    modifiedAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-    username: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    username: optionalKey(optionalRestJsonMember(Schema_String)),
+    type: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "AccessEntry" }),
 );
 
 export type AccessEntry = typeof AccessEntry.Type;
 
-export const PodIdentityAssociation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    namespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    serviceAccount: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    roleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    associationArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    associationId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-    createdAt: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    modifiedAt: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    ownerArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    disableSessionTags: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
-    ),
-    targetRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    externalId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  }).annotate({ identifier: "PodIdentityAssociation" }),
-);
-
-export type PodIdentityAssociation = typeof PodIdentityAssociation.Type;
-
 export const UpdateAddonRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
+  Struct({
+    clusterName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(100),
       schemaPattern,
     ),
-    addonName: Schema.String,
-    addonVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    serviceAccountRoleArn: Schema.optionalKey(
+    addonName: Schema_String,
+    addonVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    serviceAccountRoleArn: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(255).annotate({
-            expected: "a string with at most 255 code points",
-          }),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
       ),
     ),
-    resolveConflicts: Schema.optionalKey(
-      optionalRestJsonMember(ResolveConflicts),
-    ),
-    clientRequestToken: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    configurationValues: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    podIdentityAssociations: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(AddonPodIdentityAssociations)),
+    resolveConflicts: optionalKey(optionalRestJsonMember(ResolveConflicts)),
+    clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    configurationValues: optionalKey(optionalRestJsonMember(Schema_String)),
+    podIdentityAssociations: optionalKey(
+      optionalRestJsonMember(Schema_Array(AddonPodIdentityAssociations)),
     ),
   }),
 );
@@ -2160,44 +1888,27 @@ export const UpdateAddonRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateAddonRequest = typeof UpdateAddonRequest.Type;
 
 export const CreateAddonRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
+  Struct({
+    clusterName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(100),
       schemaPattern,
     ),
-    addonName: Schema.String,
-    addonVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    serviceAccountRoleArn: Schema.optionalKey(
+    addonName: Schema_String,
+    addonVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    serviceAccountRoleArn: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(255).annotate({
-            expected: "a string with at most 255 code points",
-          }),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
       ),
     ),
-    resolveConflicts: Schema.optionalKey(
-      optionalRestJsonMember(ResolveConflicts),
+    resolveConflicts: optionalKey(optionalRestJsonMember(ResolveConflicts)),
+    clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    configurationValues: optionalKey(optionalRestJsonMember(Schema_String)),
+    podIdentityAssociations: optionalKey(
+      optionalRestJsonMember(Schema_Array(AddonPodIdentityAssociations)),
     ),
-    clientRequestToken: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-    configurationValues: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    podIdentityAssociations: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(AddonPodIdentityAssociations)),
-    ),
-    namespaceConfig: Schema.optionalKey(
+    namespaceConfig: optionalKey(
       optionalRestJsonMember(AddonNamespaceConfigRequest),
     ),
   }),
@@ -2206,10 +1917,10 @@ export const CreateAddonRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateAddonRequest = typeof CreateAddonRequest.Type;
 
 export const UpdateLabelsPayload = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    addOrUpdateLabels: Schema.optionalKey(optionalRestJsonMember(LabelsMap)),
-    removeLabels: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    addOrUpdateLabels: optionalKey(optionalRestJsonMember(LabelsMap)),
+    removeLabels: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "UpdateLabelsPayload" }),
 );
@@ -2218,36 +1929,72 @@ export type UpdateLabelsPayload = typeof UpdateLabelsPayload.Type;
 
 export const UpdateNodegroupVersionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      nodegroupName: Schema.String,
-      version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      releaseVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      launchTemplate: Schema.optionalKey(
+    Struct({
+      clusterName: Schema_String,
+      nodegroupName: Schema_String,
+      version: optionalKey(optionalRestJsonMember(Schema_String)),
+      releaseVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+      launchTemplate: optionalKey(
         optionalRestJsonMember(LaunchTemplateSpecification),
       ),
-      force: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+      force: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      clientRequestToken: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
+      clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
 export type UpdateNodegroupVersionRequest =
   typeof UpdateNodegroupVersionRequest.Type;
 
+export const CreatePodIdentityAssociationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      clusterName: Schema_String,
+      namespace: Schema_String,
+      serviceAccount: Schema_String,
+      roleArn: Schema_String,
+      clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
+      disableSessionTags: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      targetRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      policy: optionalKey(optionalRestJsonMember(Schema_String)),
+      workloadIdentityConfig: optionalKey(
+        optionalRestJsonMember(WorkloadIdentityConfigRequest),
+      ),
+    }),
+  );
+
+export type CreatePodIdentityAssociationRequest =
+  typeof CreatePodIdentityAssociationRequest.Type;
+
+export const UpdatePodIdentityAssociationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      clusterName: Schema_String,
+      associationId: Schema_String,
+      roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      disableSessionTags: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      targetRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      policy: optionalKey(optionalRestJsonMember(Schema_String)),
+      workloadIdentityConfig: optionalKey(
+        optionalRestJsonMember(WorkloadIdentityConfigRequest),
+      ),
+    }),
+  );
+
+export type UpdatePodIdentityAssociationRequest =
+  typeof UpdatePodIdentityAssociationRequest.Type;
+
 export const DescribeAddonConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      addonName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      addonVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      configurationSchema: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      podIdentityConfiguration: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(AddonPodIdentityConfiguration)),
+    Struct({
+      addonName: optionalKey(optionalRestJsonMember(Schema_String)),
+      addonVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+      configurationSchema: optionalKey(optionalRestJsonMember(Schema_String)),
+      podIdentityConfiguration: optionalKey(
+        optionalRestJsonMember(Schema_Array(AddonPodIdentityConfiguration)),
       ),
     }),
   );
@@ -2257,29 +2004,29 @@ export type DescribeAddonConfigurationResponseContent =
 
 export const DescribeClusterVersionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      clusterType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      maxResults: Schema.optionalKey(
+    Struct({
+      clusterType: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      defaultOnly: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-      includeAll: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-      clusterVersions: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      defaultOnly: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      includeAll: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      clusterVersions: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      status: Schema.optionalKey(optionalRestJsonMember(ClusterVersionStatus)),
-      versionStatus: Schema.optionalKey(optionalRestJsonMember(VersionStatus)),
+      status: optionalKey(optionalRestJsonMember(ClusterVersionStatus)),
+      versionStatus: optionalKey(optionalRestJsonMember(VersionStatus)),
     }),
 );
 
@@ -2288,8 +2035,8 @@ export type DescribeClusterVersionsRequest =
 
 export const DescribeIdentityProviderConfigRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.String,
+    Struct({
+      clusterName: Schema_String,
       identityProviderConfig: IdentityProviderConfig,
     }),
   );
@@ -2299,12 +2046,10 @@ export type DescribeIdentityProviderConfigRequest =
 
 export const DisassociateIdentityProviderConfigRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.String,
+    Struct({
+      clusterName: Schema_String,
       identityProviderConfig: IdentityProviderConfig,
-      clientRequestToken: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
+      clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2313,11 +2058,11 @@ export type DisassociateIdentityProviderConfigRequest =
 
 export const ListIdentityProviderConfigsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      identityProviderConfigs: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(IdentityProviderConfig)),
+    Struct({
+      identityProviderConfigs: optionalKey(
+        optionalRestJsonMember(Schema_Array(IdentityProviderConfig)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2326,21 +2071,17 @@ export type ListIdentityProviderConfigsResponseContent =
 
 export const DescribeInsightsRefreshResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      status: Schema.optionalKey(optionalRestJsonMember(InsightsRefreshStatus)),
-      startedAt: Schema.optionalKey(
+    Struct({
+      message: optionalKey(optionalRestJsonMember(Schema_String)),
+      status: optionalKey(optionalRestJsonMember(InsightsRefreshStatus)),
+      startedAt: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      endedAt: Schema.optionalKey(
+      endedAt: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     }),
@@ -2351,9 +2092,9 @@ export type DescribeInsightsRefreshResponseContent =
 
 export const StartInsightsRefreshResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      status: Schema.optionalKey(optionalRestJsonMember(InsightsRefreshStatus)),
+    Struct({
+      message: optionalKey(optionalRestJsonMember(Schema_String)),
+      status: optionalKey(optionalRestJsonMember(InsightsRefreshStatus)),
     }),
   );
 
@@ -2362,11 +2103,11 @@ export type StartInsightsRefreshResponseContent =
 
 export const ListAccessPoliciesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      accessPolicies: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(AccessPolicy)),
+    Struct({
+      accessPolicies: optionalKey(
+        optionalRestJsonMember(Schema_Array(AccessPolicy)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2375,23 +2116,23 @@ export type ListAccessPoliciesResponseContent =
 
 export const ListEksAnywhereSubscriptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      maxResults: Schema.optionalKey(
+    Struct({
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      includeStatus: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(EksAnywhereSubscriptionStatus)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      includeStatus: optionalKey(
+        optionalRestJsonMember(Schema_Array(EksAnywhereSubscriptionStatus)),
       ),
     }),
   );
@@ -2401,11 +2142,11 @@ export type ListEksAnywhereSubscriptionsRequest =
 
 export const ListPodIdentityAssociationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      associations: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(PodIdentityAssociationSummary)),
+    Struct({
+      associations: optionalKey(
+        optionalRestJsonMember(Schema_Array(PodIdentityAssociationSummary)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2414,18 +2155,14 @@ export type ListPodIdentityAssociationsResponseContent =
 
 export const UpdateClusterVersionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      name: Schema.String,
-      version: Schema.String,
-      clientRequestToken: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+    Struct({
+      name: Schema_String,
+      version: Schema_String,
+      clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      force: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      force: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-      ),
-      rollbackConfig: Schema.optionalKey(
-        optionalRestJsonMember(RollbackConfig),
-      ),
+      rollbackConfig: optionalKey(optionalRestJsonMember(RollbackConfig)),
     }),
 );
 
@@ -2433,9 +2170,9 @@ export type UpdateClusterVersionRequest =
   typeof UpdateClusterVersionRequest.Type;
 
 export const ActiveCertificateAuthority = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    activatedBy: Schema.optionalKey(
+  Struct({
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    activatedBy: optionalKey(
       optionalRestJsonMember(CertificateAuthorityActivatedBy),
     ),
   }).annotate({ identifier: "ActiveCertificateAuthority" }),
@@ -2445,32 +2182,28 @@ export type ActiveCertificateAuthority = typeof ActiveCertificateAuthority.Type;
 
 export const CertificateAuthoritySummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      createdAt: Schema.optionalKey(
+    Struct({
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      createdAt: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      createdBy: Schema.optionalKey(
+      createdBy: optionalKey(
         optionalRestJsonMember(CertificateAuthorityCreatedBy),
       ),
-      activatedAt: Schema.optionalKey(
+      activatedAt: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      activatedBy: Schema.optionalKey(
+      activatedBy: optionalKey(
         optionalRestJsonMember(CertificateAuthorityActivatedBy),
       ),
-      signingStatus: Schema.optionalKey(
+      signingStatus: optionalKey(
         optionalRestJsonMember(CertificateAuthoritySigningStatus),
       ),
-      distributionStatus: Schema.optionalKey(
+      distributionStatus: optionalKey(
         optionalRestJsonMember(CertificateAuthorityDistributionStatus),
       ),
     }).annotate({ identifier: "CertificateAuthoritySummary" }),
@@ -2480,10 +2213,10 @@ export type CertificateAuthoritySummary =
   typeof CertificateAuthoritySummary.Type;
 
 export const AccessScope = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    type: Schema.optionalKey(optionalRestJsonMember(AccessScopeType)),
-    namespaces: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    type: optionalKey(optionalRestJsonMember(AccessScopeType)),
+    namespaces: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "AccessScope" }),
 );
@@ -2491,11 +2224,9 @@ export const AccessScope = /* @__PURE__ */ initializeSchema(() =>
 export type AccessScope = typeof AccessScope.Type;
 
 export const EncryptionConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resources: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    provider: Schema.optionalKey(optionalRestJsonMember(Provider)),
+  Struct({
+    resources: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    provider: optionalKey(optionalRestJsonMember(Provider)),
   }).annotate({ identifier: "EncryptionConfig" }),
 );
 
@@ -2503,17 +2234,15 @@ export type EncryptionConfig = typeof EncryptionConfig.Type;
 
 export const OidcIdentityProviderConfigRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      identityProviderConfigName: Schema.String,
-      issuerUrl: Schema.String,
-      clientId: Schema.String,
-      usernameClaim: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      usernamePrefix: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      groupsClaim: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      groupsPrefix: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      requiredClaims: Schema.optionalKey(
-        optionalRestJsonMember(RequiredClaimsMap),
-      ),
+    Struct({
+      identityProviderConfigName: Schema_String,
+      issuerUrl: Schema_String,
+      clientId: Schema_String,
+      usernameClaim: optionalKey(optionalRestJsonMember(Schema_String)),
+      usernamePrefix: optionalKey(optionalRestJsonMember(Schema_String)),
+      groupsClaim: optionalKey(optionalRestJsonMember(Schema_String)),
+      groupsPrefix: optionalKey(optionalRestJsonMember(Schema_String)),
+      requiredClaims: optionalKey(optionalRestJsonMember(RequiredClaimsMap)),
     }).annotate({ identifier: "OidcIdentityProviderConfigRequest" }),
   );
 
@@ -2521,24 +2250,20 @@ export type OidcIdentityProviderConfigRequest =
   typeof OidcIdentityProviderConfigRequest.Type;
 
 export const CapabilitySummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    capabilityName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    arn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    type: Schema.optionalKey(optionalRestJsonMember(CapabilityType)),
-    status: Schema.optionalKey(optionalRestJsonMember(CapabilityStatus)),
-    version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    createdAt: Schema.optionalKey(
+  Struct({
+    capabilityName: optionalKey(optionalRestJsonMember(Schema_String)),
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    type: optionalKey(optionalRestJsonMember(CapabilityType)),
+    status: optionalKey(optionalRestJsonMember(CapabilityStatus)),
+    version: optionalKey(optionalRestJsonMember(Schema_String)),
+    createdAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    modifiedAt: Schema.optionalKey(
+    modifiedAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "CapabilitySummary" }),
@@ -2547,23 +2272,17 @@ export const CapabilitySummary = /* @__PURE__ */ initializeSchema(() =>
 export type CapabilitySummary = typeof CapabilitySummary.Type;
 
 export const VpcConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    subnetIds: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    subnetIds: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    securityGroupIds: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    securityGroupIds: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+    endpointPublicAccess: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    endpointPrivateAccess: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    publicAccessCidrs: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    endpointPublicAccess: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
-    ),
-    endpointPrivateAccess: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
-    ),
-    publicAccessCidrs: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    controlPlaneEgressMode: Schema.optionalKey(
+    controlPlaneEgressMode: optionalKey(
       optionalRestJsonMember(ControlPlaneEgressModeType),
     ),
   }).annotate({ identifier: "VpcConfigRequest" }),
@@ -2572,27 +2291,23 @@ export const VpcConfigRequest = /* @__PURE__ */ initializeSchema(() =>
 export type VpcConfigRequest = typeof VpcConfigRequest.Type;
 
 export const VpcConfigResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    subnetIds: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    subnetIds: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    securityGroupIds: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    securityGroupIds: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+    clusterSecurityGroupId: optionalKey(optionalRestJsonMember(Schema_String)),
+    vpcId: optionalKey(optionalRestJsonMember(Schema_String)),
+    endpointPublicAccess: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    clusterSecurityGroupId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    endpointPrivateAccess: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    vpcId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    endpointPublicAccess: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    publicAccessCidrs: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    endpointPrivateAccess: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-    ),
-    publicAccessCidrs: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    controlPlaneEgressMode: Schema.optionalKey(
+    controlPlaneEgressMode: optionalKey(
       optionalRestJsonMember(ControlPlaneEgressModeType),
     ),
   }).annotate({ identifier: "VpcConfigResponse" }),
@@ -2601,81 +2316,61 @@ export const VpcConfigResponse = /* @__PURE__ */ initializeSchema(() =>
 export type VpcConfigResponse = typeof VpcConfigResponse.Type;
 
 export const CreateAccessConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    bootstrapClusterCreatorAdminPermissions: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
+  Struct({
+    bootstrapClusterCreatorAdminPermissions: optionalKey(
+      optionalRestJsonMember(Schema_Boolean),
     ),
-    authenticationMode: Schema.optionalKey(
-      optionalRestJsonMember(AuthenticationMode),
-    ),
+    authenticationMode: optionalKey(optionalRestJsonMember(AuthenticationMode)),
   }).annotate({ identifier: "CreateAccessConfigRequest" }),
 );
 
 export type CreateAccessConfigRequest = typeof CreateAccessConfigRequest.Type;
 
 export const UpdateAccessConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    authenticationMode: Schema.optionalKey(
-      optionalRestJsonMember(AuthenticationMode),
-    ),
+  Struct({
+    authenticationMode: optionalKey(optionalRestJsonMember(AuthenticationMode)),
   }).annotate({ identifier: "UpdateAccessConfigRequest" }),
 );
 
 export type UpdateAccessConfigRequest = typeof UpdateAccessConfigRequest.Type;
 
 export const AccessConfigResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    bootstrapClusterCreatorAdminPermissions: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
+  Struct({
+    bootstrapClusterCreatorAdminPermissions: optionalKey(
+      optionalRestJsonMember(Schema_Boolean),
     ),
-    authenticationMode: Schema.optionalKey(
-      optionalRestJsonMember(AuthenticationMode),
-    ),
+    authenticationMode: optionalKey(optionalRestJsonMember(AuthenticationMode)),
   }).annotate({ identifier: "AccessConfigResponse" }),
 );
 
 export type AccessConfigResponse = typeof AccessConfigResponse.Type;
 
 export const UpgradePolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    supportType: Schema.optionalKey(optionalRestJsonMember(SupportType)),
+  Struct({
+    supportType: optionalKey(optionalRestJsonMember(SupportType)),
   }).annotate({ identifier: "UpgradePolicyRequest" }),
 );
 
 export type UpgradePolicyRequest = typeof UpgradePolicyRequest.Type;
 
 export const UpgradePolicyResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    supportType: Schema.optionalKey(optionalRestJsonMember(SupportType)),
+  Struct({
+    supportType: optionalKey(optionalRestJsonMember(SupportType)),
   }).annotate({ identifier: "UpgradePolicyResponse" }),
 );
 
 export type UpgradePolicyResponse = typeof UpgradePolicyResponse.Type;
 
 export const RemoteNetworkConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    remoteNodeNetworks: Schema.optionalKey(
+  Struct({
+    remoteNodeNetworks: optionalKey(
       optionalRestJsonMember(
-        Schema.Array(RemoteNodeNetwork).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
-        ),
+        Schema_Array(RemoteNodeNetwork).check(isMinLength(0), isMaxLength(1)),
       ),
     ),
-    remotePodNetworks: Schema.optionalKey(
+    remotePodNetworks: optionalKey(
       optionalRestJsonMember(
-        Schema.Array(RemotePodNetwork).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
-        ),
+        Schema_Array(RemotePodNetwork).check(isMinLength(0), isMaxLength(1)),
       ),
     ),
   }).annotate({ identifier: "RemoteNetworkConfigRequest" }),
@@ -2685,29 +2380,15 @@ export type RemoteNetworkConfigRequest = typeof RemoteNetworkConfigRequest.Type;
 
 export const RemoteNetworkConfigResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      remoteNodeNetworks: Schema.optionalKey(
+    Struct({
+      remoteNodeNetworks: optionalKey(
         optionalRestJsonMember(
-          Schema.Array(RemoteNodeNetwork).check(
-            Schema.isMinLength(0).annotate({
-              expected: "a value with a length of at least 0",
-            }),
-            Schema.isMaxLength(1).annotate({
-              expected: "a value with a length of at most 1",
-            }),
-          ),
+          Schema_Array(RemoteNodeNetwork).check(isMinLength(0), isMaxLength(1)),
         ),
       ),
-      remotePodNetworks: Schema.optionalKey(
+      remotePodNetworks: optionalKey(
         optionalRestJsonMember(
-          Schema.Array(RemotePodNetwork).check(
-            Schema.isMinLength(0).annotate({
-              expected: "a value with a length of at least 0",
-            }),
-            Schema.isMaxLength(1).annotate({
-              expected: "a value with a length of at most 1",
-            }),
-          ),
+          Schema_Array(RemotePodNetwork).check(isMinLength(0), isMaxLength(1)),
         ),
       ),
     }).annotate({ identifier: "RemoteNetworkConfigResponse" }),
@@ -2717,35 +2398,33 @@ export type RemoteNetworkConfigResponse =
   typeof RemoteNetworkConfigResponse.Type;
 
 export const StorageConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    blockStorage: Schema.optionalKey(optionalRestJsonMember(BlockStorage)),
+  Struct({
+    blockStorage: optionalKey(optionalRestJsonMember(BlockStorage)),
   }).annotate({ identifier: "StorageConfigRequest" }),
 );
 
 export type StorageConfigRequest = typeof StorageConfigRequest.Type;
 
 export const StorageConfigResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    blockStorage: Schema.optionalKey(optionalRestJsonMember(BlockStorage)),
+  Struct({
+    blockStorage: optionalKey(optionalRestJsonMember(BlockStorage)),
   }).annotate({ identifier: "StorageConfigResponse" }),
 );
 
 export type StorageConfigResponse = typeof StorageConfigResponse.Type;
 
 export const ControlPlaneScalingConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    tier: Schema.optionalKey(
-      optionalRestJsonMember(ProvisionedControlPlaneTier),
-    ),
+  Struct({
+    tier: optionalKey(optionalRestJsonMember(ProvisionedControlPlaneTier)),
   }).annotate({ identifier: "ControlPlaneScalingConfig" }),
 );
 
 export type ControlPlaneScalingConfig = typeof ControlPlaneScalingConfig.Type;
 
 export const KubeApiServerConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    eventTtl: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    serviceNodePortRange: Schema.optionalKey(
+  Struct({
+    eventTtl: optionalKey(optionalRestJsonMember(Schema_String)),
+    serviceNodePortRange: optionalKey(
       optionalRestJsonMember(ServiceNodePortRange),
     ),
   }).annotate({ identifier: "KubeApiServerConfigRequest" }),
@@ -2755,9 +2434,9 @@ export type KubeApiServerConfigRequest = typeof KubeApiServerConfigRequest.Type;
 
 export const KubeApiServerConfigResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      eventTtl: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      serviceNodePortRange: Schema.optionalKey(
+    Struct({
+      eventTtl: optionalKey(optionalRestJsonMember(Schema_String)),
+      serviceNodePortRange: optionalKey(
         optionalRestJsonMember(ServiceNodePortRange),
       ),
     }).annotate({ identifier: "KubeApiServerConfigResponse" }),
@@ -2768,11 +2447,11 @@ export type KubeApiServerConfigResponse =
 
 export const KubeControllerManagerConfigRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      podGcControllerConfig: Schema.optionalKey(
+    Struct({
+      podGcControllerConfig: optionalKey(
         optionalRestJsonMember(PodGcControllerConfigRequest),
       ),
-      horizontalPodAutoscalerControllerConfig: Schema.optionalKey(
+      horizontalPodAutoscalerControllerConfig: optionalKey(
         optionalRestJsonMember(HorizontalPodAutoscalerControllerConfigRequest),
       ),
     }).annotate({ identifier: "KubeControllerManagerConfigRequest" }),
@@ -2783,15 +2462,13 @@ export type KubeControllerManagerConfigRequest =
 
 export const EksAnywhereSubscriptionTerm = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      duration: Schema.optionalKey(
+    Struct({
+      duration: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ default: 0 }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
         ),
       ),
-      unit: Schema.optionalKey(
+      unit: optionalKey(
         optionalRestJsonMember(EksAnywhereSubscriptionTermUnit),
       ),
     }).annotate({ identifier: "EksAnywhereSubscriptionTerm" }),
@@ -2801,72 +2478,58 @@ export type EksAnywhereSubscriptionTerm =
   typeof EksAnywhereSubscriptionTerm.Type;
 
 export const FargateProfileSelector = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    namespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    labels: Schema.optionalKey(optionalRestJsonMember(FargateProfileLabel)),
+  Struct({
+    namespace: optionalKey(optionalRestJsonMember(Schema_String)),
+    labels: optionalKey(optionalRestJsonMember(FargateProfileLabel)),
   }).annotate({ identifier: "FargateProfileSelector" }),
 );
 
 export type FargateProfileSelector = typeof FargateProfileSelector.Type;
 
 export const Taint = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    key: Schema.optionalKey(
+  Struct({
+    key: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(63).annotate({
-            expected: "a string with at most 63 code points",
-          }),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(63)),
       ),
     ),
-    value: Schema.optionalKey(
+    value: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-          Schema.isMaxCodePoints(63).annotate({
-            expected: "a string with at most 63 code points",
-          }),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(63)),
       ),
     ),
-    effect: Schema.optionalKey(optionalRestJsonMember(TaintEffect)),
+    effect: optionalKey(optionalRestJsonMember(TaintEffect)),
   }).annotate({ identifier: "Taint" }),
 );
 
 export type Taint = typeof Taint.Type;
 
 export const NodegroupUpdateConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    maxUnavailable: Schema.optionalKey(
+  Struct({
+    maxUnavailable: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    maxUnavailablePercentage: Schema.optionalKey(
+    maxUnavailablePercentage: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    updateStrategy: Schema.optionalKey(
+    updateStrategy: optionalKey(
       optionalRestJsonMember(NodegroupUpdateStrategies),
     ),
   }).annotate({ identifier: "NodegroupUpdateConfig" }),
@@ -2875,86 +2538,104 @@ export const NodegroupUpdateConfig = /* @__PURE__ */ initializeSchema(() =>
 export type NodegroupUpdateConfig = typeof NodegroupUpdateConfig.Type;
 
 export const WarmPoolConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    enabled: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-    minSize: Schema.optionalKey(
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    minSize: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
-    maxGroupPreparedCapacity: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    maxGroupPreparedCapacity: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    poolState: Schema.optionalKey(optionalRestJsonMember(WarmPoolState)),
-    reuseOnScaleIn: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+    poolState: optionalKey(optionalRestJsonMember(WarmPoolState)),
+    reuseOnScaleIn: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "WarmPoolConfig" }),
 );
 
 export type WarmPoolConfig = typeof WarmPoolConfig.Type;
 
-export const CertificateAuthority = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    createdAt: Schema.optionalKey(
+export const PodIdentityAssociation = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+    namespace: optionalKey(optionalRestJsonMember(Schema_String)),
+    serviceAccount: optionalKey(optionalRestJsonMember(Schema_String)),
+    roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    associationArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    associationId: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    createdAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    createdBy: Schema.optionalKey(
+    modifiedAt: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    ownerArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    disableSessionTags: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    targetRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    externalId: optionalKey(optionalRestJsonMember(Schema_String)),
+    policy: optionalKey(optionalRestJsonMember(Schema_String)),
+    workloadIdentityConfig: optionalKey(
+      optionalRestJsonMember(WorkloadIdentityConfigResponse),
+    ),
+  }).annotate({ identifier: "PodIdentityAssociation" }),
+);
+
+export type PodIdentityAssociation = typeof PodIdentityAssociation.Type;
+
+export const CertificateAuthority = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    createdAt: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    createdBy: optionalKey(
       optionalRestJsonMember(CertificateAuthorityCreatedBy),
     ),
-    activatedAt: Schema.optionalKey(
+    activatedAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    activatedBy: Schema.optionalKey(
+    activatedBy: optionalKey(
       optionalRestJsonMember(CertificateAuthorityActivatedBy),
     ),
-    signingStatus: Schema.optionalKey(
+    signingStatus: optionalKey(
       optionalRestJsonMember(CertificateAuthoritySigningStatus),
     ),
-    distributionStatus: Schema.optionalKey(
+    distributionStatus: optionalKey(
       optionalRestJsonMember(CertificateAuthorityDistributionStatus),
     ),
-    validity: Schema.optionalKey(
-      optionalRestJsonMember(CertificateAuthorityValidity),
-    ),
-    scheduledEvents: Schema.optionalKey(
+    validity: optionalKey(optionalRestJsonMember(CertificateAuthorityValidity)),
+    scheduledEvents: optionalKey(
       optionalRestJsonMember(CertificateAuthorityScheduledEvents),
     ),
-    rollbackAvailable: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
-    ),
-    data: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    rollbackAvailable: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    data: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "CertificateAuthority" }),
 );
 
 export type CertificateAuthority = typeof CertificateAuthority.Type;
 
 export const InsightsFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    categories: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Category)),
+  Struct({
+    categories: optionalKey(optionalRestJsonMember(Schema_Array(Category))),
+    kubernetesVersions: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    kubernetesVersions: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    statuses: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(InsightStatusValue)),
+    statuses: optionalKey(
+      optionalRestJsonMember(Schema_Array(InsightStatusValue)),
     ),
   }).annotate({ identifier: "InsightsFilter" }),
 );
@@ -2962,17 +2643,17 @@ export const InsightsFilter = /* @__PURE__ */ initializeSchema(() =>
 export type InsightsFilter = typeof InsightsFilter.Type;
 
 export const InsightStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    status: Schema.optionalKey(optionalRestJsonMember(InsightStatusValue)),
-    reason: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    status: optionalKey(optionalRestJsonMember(InsightStatusValue)),
+    reason: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InsightStatus" }),
 );
 
 export type InsightStatus = typeof InsightStatus.Type;
 
 export const ConnectorConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    roleArn: Schema.String,
+  Struct({
+    roleArn: Schema_String,
     provider: ConnectorConfigProvider,
   }).annotate({ identifier: "ConnectorConfigRequest" }),
 );
@@ -2980,20 +2661,20 @@ export const ConnectorConfigRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ConnectorConfigRequest = typeof ConnectorConfigRequest.Type;
 
 export const UpdateParam = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    type: Schema.optionalKey(optionalRestJsonMember(UpdateParamType)),
-    value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    type: optionalKey(optionalRestJsonMember(UpdateParamType)),
+    value: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "UpdateParam" }),
 );
 
 export type UpdateParam = typeof UpdateParam.Type;
 
 export const ErrorDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    errorCode: Schema.optionalKey(optionalRestJsonMember(ErrorCode)),
-    errorMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    resourceIds: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    errorCode: optionalKey(optionalRestJsonMember(ErrorCode)),
+    errorMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceIds: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "ErrorDetail" }),
 );
@@ -3001,18 +2682,18 @@ export const ErrorDetail = /* @__PURE__ */ initializeSchema(() =>
 export type ErrorDetail = typeof ErrorDetail.Type;
 
 export const Cancellation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    status: Schema.optionalKey(optionalRestJsonMember(CancellationStatus)),
-    reason: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    status: optionalKey(optionalRestJsonMember(CancellationStatus)),
+    reason: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Cancellation" }),
 );
 
 export type Cancellation = typeof Cancellation.Type;
 
 export const LogSetup = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    types: Schema.optionalKey(optionalRestJsonMember(Schema.Array(LogType))),
-    enabled: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+  Struct({
+    types: optionalKey(optionalRestJsonMember(Schema_Array(LogType))),
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "LogSetup" }),
 );
 
@@ -3020,9 +2701,9 @@ export type LogSetup = typeof LogSetup.Type;
 
 export const ControlPlanePlacementRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      groupName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      spreadLevel: Schema.optionalKey(optionalRestJsonMember(SpreadLevel)),
+    Struct({
+      groupName: optionalKey(optionalRestJsonMember(Schema_String)),
+      spreadLevel: optionalKey(optionalRestJsonMember(SpreadLevel)),
     }).annotate({ identifier: "ControlPlanePlacementRequest" }),
 );
 
@@ -3030,8 +2711,8 @@ export type ControlPlanePlacementRequest =
   typeof ControlPlanePlacementRequest.Type;
 
 export const EtcdPlacementRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    spreadLevel: Schema.optionalKey(optionalRestJsonMember(SpreadLevel)),
+  Struct({
+    spreadLevel: optionalKey(optionalRestJsonMember(SpreadLevel)),
   }).annotate({ identifier: "EtcdPlacementRequest" }),
 );
 
@@ -3039,9 +2720,9 @@ export type EtcdPlacementRequest = typeof EtcdPlacementRequest.Type;
 
 export const ControlPlanePlacementResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      groupName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      spreadLevel: Schema.optionalKey(optionalRestJsonMember(SpreadLevel)),
+    Struct({
+      groupName: optionalKey(optionalRestJsonMember(Schema_String)),
+      spreadLevel: optionalKey(optionalRestJsonMember(SpreadLevel)),
     }).annotate({ identifier: "ControlPlanePlacementResponse" }),
 );
 
@@ -3049,16 +2730,16 @@ export type ControlPlanePlacementResponse =
   typeof ControlPlanePlacementResponse.Type;
 
 export const EtcdPlacementResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    spreadLevel: Schema.optionalKey(optionalRestJsonMember(SpreadLevel)),
+  Struct({
+    spreadLevel: optionalKey(optionalRestJsonMember(SpreadLevel)),
   }).annotate({ identifier: "EtcdPlacementResponse" }),
 );
 
 export type EtcdPlacementResponse = typeof EtcdPlacementResponse.Type;
 
 export const Identity = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    oidc: Schema.optionalKey(optionalRestJsonMember(OIDC)),
+  Struct({
+    oidc: optionalKey(optionalRestJsonMember(OIDC)),
   }).annotate({ identifier: "Identity" }),
 );
 
@@ -3066,11 +2747,11 @@ export type Identity = typeof Identity.Type;
 
 export const KubeControllerManagerConfigResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      podGcControllerConfig: Schema.optionalKey(
+    Struct({
+      podGcControllerConfig: optionalKey(
         optionalRestJsonMember(PodGcControllerConfigResponse),
       ),
-      horizontalPodAutoscalerControllerConfig: Schema.optionalKey(
+      horizontalPodAutoscalerControllerConfig: optionalKey(
         optionalRestJsonMember(HorizontalPodAutoscalerControllerConfigResponse),
       ),
     }).annotate({ identifier: "KubeControllerManagerConfigResponse" }),
@@ -3080,36 +2761,32 @@ export type KubeControllerManagerConfigResponse =
   typeof KubeControllerManagerConfigResponse.Type;
 
 export const NodeRepairConfigOverrides = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    nodeMonitoringCondition: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    nodeUnhealthyReason: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    minRepairWaitTimeMins: Schema.optionalKey(
+  Struct({
+    nodeMonitoringCondition: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodeUnhealthyReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    minRepairWaitTimeMins: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    repairAction: Schema.optionalKey(optionalRestJsonMember(RepairAction)),
+    repairAction: optionalKey(optionalRestJsonMember(RepairAction)),
   }).annotate({ identifier: "NodeRepairConfigOverrides" }),
 );
 
 export type NodeRepairConfigOverrides = typeof NodeRepairConfigOverrides.Type;
 
 export const NodegroupResources = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    autoScalingGroups: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(AutoScalingGroup)),
+  Struct({
+    autoScalingGroups: optionalKey(
+      optionalRestJsonMember(Schema_Array(AutoScalingGroup)),
     ),
-    remoteAccessSecurityGroup: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    remoteAccessSecurityGroup: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
   }).annotate({ identifier: "NodegroupResources" }),
 );
@@ -3117,22 +2794,22 @@ export const NodegroupResources = /* @__PURE__ */ initializeSchema(() =>
 export type NodegroupResources = typeof NodegroupResources.Type;
 
 export const AddonVersionInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    addonVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    architecture: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    addonVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    architecture: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    computeTypes: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+    computeTypes: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    compatibilities: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Compatibility)),
+    compatibilities: optionalKey(
+      optionalRestJsonMember(Schema_Array(Compatibility)),
     ),
-    requiresConfiguration: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    requiresConfiguration: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    requiresIamPermissions: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    requiresIamPermissions: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
   }).annotate({ identifier: "AddonVersionInfo" }),
 );
@@ -3140,36 +2817,34 @@ export const AddonVersionInfo = /* @__PURE__ */ initializeSchema(() =>
 export type AddonVersionInfo = typeof AddonVersionInfo.Type;
 
 export const OidcIdentityProviderConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    identityProviderConfigName: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+  Struct({
+    identityProviderConfigName: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    identityProviderConfigArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    identityProviderConfigArn: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    issuerUrl: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    clientId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    usernameClaim: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    usernamePrefix: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    groupsClaim: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    groupsPrefix: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    requiredClaims: Schema.optionalKey(
-      optionalRestJsonMember(RequiredClaimsMap),
-    ),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-    status: Schema.optionalKey(optionalRestJsonMember(ConfigStatus)),
+    clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+    issuerUrl: optionalKey(optionalRestJsonMember(Schema_String)),
+    clientId: optionalKey(optionalRestJsonMember(Schema_String)),
+    usernameClaim: optionalKey(optionalRestJsonMember(Schema_String)),
+    usernamePrefix: optionalKey(optionalRestJsonMember(Schema_String)),
+    groupsClaim: optionalKey(optionalRestJsonMember(Schema_String)),
+    groupsPrefix: optionalKey(optionalRestJsonMember(Schema_String)),
+    requiredClaims: optionalKey(optionalRestJsonMember(RequiredClaimsMap)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    status: optionalKey(optionalRestJsonMember(ConfigStatus)),
   }).annotate({ identifier: "OidcIdentityProviderConfig" }),
 );
 
 export type OidcIdentityProviderConfig = typeof OidcIdentityProviderConfig.Type;
 
 export const AddonIssue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    code: Schema.optionalKey(optionalRestJsonMember(AddonIssueCode)),
-    message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    resourceIds: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    code: optionalKey(optionalRestJsonMember(AddonIssueCode)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceIds: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "AddonIssue" }),
 );
@@ -3177,37 +2852,28 @@ export const AddonIssue = /* @__PURE__ */ initializeSchema(() =>
 export type AddonIssue = typeof AddonIssue.Type;
 
 export const CapabilityIssue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    code: Schema.optionalKey(optionalRestJsonMember(CapabilityIssueCode)),
-    message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    code: optionalKey(optionalRestJsonMember(CapabilityIssueCode)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "CapabilityIssue" }),
 );
 
 export type CapabilityIssue = typeof CapabilityIssue.Type;
 
 export const GatewayApiConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    crds: Schema.optionalKey(
-      optionalRestJsonMember(CrdManagementConfiguration),
-    ),
+  Struct({
+    crds: optionalKey(optionalRestJsonMember(CrdManagementConfiguration)),
   }).annotate({ identifier: "GatewayApiConfiguration" }),
 );
 
 export type GatewayApiConfiguration = typeof GatewayApiConfiguration.Type;
 
 export const ScoringStrategy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    type: Schema.optionalKey(optionalRestJsonMember(ScoringStrategyType)),
-    resources: Schema.optionalKey(
+  Struct({
+    type: optionalKey(optionalRestJsonMember(ScoringStrategyType)),
+    resources: optionalKey(
       optionalRestJsonMember(
-        Schema.Array(ResourceWeight).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
-        ),
+        Schema_Array(ResourceWeight).check(isMinLength(0), isMaxLength(100)),
       ),
     ),
   }).annotate({ identifier: "ScoringStrategy" }),
@@ -3216,11 +2882,11 @@ export const ScoringStrategy = /* @__PURE__ */ initializeSchema(() =>
 export type ScoringStrategy = typeof ScoringStrategy.Type;
 
 export const ClusterIssue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    code: Schema.optionalKey(optionalRestJsonMember(ClusterIssueCode)),
-    message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    resourceIds: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    code: optionalKey(optionalRestJsonMember(ClusterIssueCode)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceIds: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "ClusterIssue" }),
 );
@@ -3228,11 +2894,11 @@ export const ClusterIssue = /* @__PURE__ */ initializeSchema(() =>
 export type ClusterIssue = typeof ClusterIssue.Type;
 
 export const FargateProfileIssue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    code: Schema.optionalKey(optionalRestJsonMember(FargateProfileIssueCode)),
-    message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    resourceIds: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    code: optionalKey(optionalRestJsonMember(FargateProfileIssueCode)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceIds: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "FargateProfileIssue" }),
 );
@@ -3240,11 +2906,11 @@ export const FargateProfileIssue = /* @__PURE__ */ initializeSchema(() =>
 export type FargateProfileIssue = typeof FargateProfileIssue.Type;
 
 export const Issue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    code: Schema.optionalKey(optionalRestJsonMember(NodegroupIssueCode)),
-    message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    resourceIds: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    code: optionalKey(optionalRestJsonMember(NodegroupIssueCode)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceIds: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "Issue" }),
 );
@@ -3252,26 +2918,22 @@ export const Issue = /* @__PURE__ */ initializeSchema(() =>
 export type Issue = typeof Issue.Type;
 
 export const DeprecationDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    usage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    replacedWith: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    stopServingVersion: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+  Struct({
+    usage: optionalKey(optionalRestJsonMember(Schema_String)),
+    replacedWith: optionalKey(optionalRestJsonMember(Schema_String)),
+    stopServingVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    startServingReplacementVersion: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    startServingReplacementVersion: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    clientStats: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ClientStat)),
-    ),
+    clientStats: optionalKey(optionalRestJsonMember(Schema_Array(ClientStat))),
   }).annotate({ identifier: "DeprecationDetail" }),
 );
 
 export type DeprecationDetail = typeof DeprecationDetail.Type;
 
 export const SsoIdentity = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    id: Schema.String,
+  Struct({
+    id: Schema_String,
     type: SsoIdentityType,
   }).annotate({ identifier: "SsoIdentity" }),
 );
@@ -3279,44 +2941,38 @@ export const SsoIdentity = /* @__PURE__ */ initializeSchema(() =>
 export type SsoIdentity = typeof SsoIdentity.Type;
 
 export const DurationParameterConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    defaultValue: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    constraints: Schema.optionalKey(
-      optionalRestJsonMember(DurationConstraints),
-    ),
+  Struct({
+    defaultValue: optionalKey(optionalRestJsonMember(Schema_String)),
+    constraints: optionalKey(optionalRestJsonMember(DurationConstraints)),
   }).annotate({ identifier: "DurationParameterConfig" }),
 );
 
 export type DurationParameterConfig = typeof DurationParameterConfig.Type;
 
 export const PortRangeConstraints = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    minPort: Schema.optionalKey(optionalRestJsonMember(IntegerRangeConstraint)),
-    maxPort: Schema.optionalKey(optionalRestJsonMember(IntegerRangeConstraint)),
+  Struct({
+    minPort: optionalKey(optionalRestJsonMember(IntegerRangeConstraint)),
+    maxPort: optionalKey(optionalRestJsonMember(IntegerRangeConstraint)),
   }).annotate({ identifier: "PortRangeConstraints" }),
 );
 
 export type PortRangeConstraints = typeof PortRangeConstraints.Type;
 
 export const IntegerParameterConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    defaultValue: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+  Struct({
+    defaultValue: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    constraints: Schema.optionalKey(optionalRestJsonMember(IntegerConstraints)),
+    constraints: optionalKey(optionalRestJsonMember(IntegerConstraints)),
   }).annotate({ identifier: "IntegerParameterConfig" }),
 );
 
 export type IntegerParameterConfig = typeof IntegerParameterConfig.Type;
 
 export const ResourceConstraints = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(optionalRestJsonMember(AllowedValuesConstraint)),
-    weight: Schema.optionalKey(optionalRestJsonMember(IntegerRangeConstraint)),
+  Struct({
+    name: optionalKey(optionalRestJsonMember(AllowedValuesConstraint)),
+    weight: optionalKey(optionalRestJsonMember(IntegerRangeConstraint)),
   }).annotate({ identifier: "ResourceConstraints" }),
 );
 
@@ -3324,8 +2980,8 @@ export type ResourceConstraints = typeof ResourceConstraints.Type;
 
 export const CreateAccessEntryResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      accessEntry: Schema.optionalKey(optionalRestJsonMember(AccessEntry)),
+    Struct({
+      accessEntry: optionalKey(optionalRestJsonMember(AccessEntry)),
     }),
   );
 
@@ -3344,12 +3000,202 @@ export const UpdateAccessEntryResponseContent =
 export type UpdateAccessEntryResponseContent =
   typeof UpdateAccessEntryResponseContent.Type;
 
+export const Certificate = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    data: optionalKey(optionalRestJsonMember(Schema_String)),
+    active: optionalKey(optionalRestJsonMember(ActiveCertificateAuthority)),
+  }).annotate({ identifier: "Certificate" }),
+);
+
+export type Certificate = typeof Certificate.Type;
+
+export const ListCertificateAuthoritiesResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      certificateAuthorities: optionalKey(
+        optionalRestJsonMember(Schema_Array(CertificateAuthoritySummary)),
+      ),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type ListCertificateAuthoritiesResponseContent =
+  typeof ListCertificateAuthoritiesResponseContent.Type;
+
+export const AssociateAccessPolicyRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      clusterName: Schema_String,
+      principalArn: Schema_String,
+      policyArn: Schema_String,
+      accessScope: AccessScope,
+    }),
+);
+
+export type AssociateAccessPolicyRequest =
+  typeof AssociateAccessPolicyRequest.Type;
+
+export const AssociatedAccessPolicy = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    policyArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    accessScope: optionalKey(optionalRestJsonMember(AccessScope)),
+    associatedAt: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    modifiedAt: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+  }).annotate({ identifier: "AssociatedAccessPolicy" }),
+);
+
+export type AssociatedAccessPolicy = typeof AssociatedAccessPolicy.Type;
+
+export const AssociateEncryptionConfigRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      clusterName: Schema_String,
+      encryptionConfig: Schema_Array(EncryptionConfig).check(
+        isMinLength(0),
+        isMaxLength(1),
+      ),
+      clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type AssociateEncryptionConfigRequest =
+  typeof AssociateEncryptionConfigRequest.Type;
+
+export const AssociateIdentityProviderConfigRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      clusterName: Schema_String,
+      oidc: OidcIdentityProviderConfigRequest,
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
+      clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type AssociateIdentityProviderConfigRequest =
+  typeof AssociateIdentityProviderConfigRequest.Type;
+
+export const ListCapabilitiesResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      capabilities: optionalKey(
+        optionalRestJsonMember(Schema_Array(CapabilitySummary)),
+      ),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+);
+
+export type ListCapabilitiesResponseContent =
+  typeof ListCapabilitiesResponseContent.Type;
+
+export const CreateEksAnywhereSubscriptionRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      name: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(100),
+        schemaPattern,
+      ),
+      term: EksAnywhereSubscriptionTerm,
+      licenseQuantity: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
+        ),
+      ),
+      licenseType: optionalKey(
+        optionalRestJsonMember(EksAnywhereSubscriptionLicenseType),
+      ),
+      autoRenew: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
+      ),
+      clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
+    }),
+  );
+
+export type CreateEksAnywhereSubscriptionRequest =
+  typeof CreateEksAnywhereSubscriptionRequest.Type;
+
+export const EksAnywhereSubscription = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    createdAt: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    effectiveDate: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    expirationDate: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    licenseQuantity: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
+      ),
+    ),
+    licenseType: optionalKey(
+      optionalRestJsonMember(EksAnywhereSubscriptionLicenseType),
+    ),
+    term: optionalKey(optionalRestJsonMember(EksAnywhereSubscriptionTerm)),
+    status: optionalKey(optionalRestJsonMember(Schema_String)),
+    autoRenew: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
+    ),
+    licenseArns: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
+    ),
+    licenses: optionalKey(optionalRestJsonMember(Schema_Array(License))),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+  }).annotate({ identifier: "EksAnywhereSubscription" }),
+);
+
+export type EksAnywhereSubscription = typeof EksAnywhereSubscription.Type;
+
+export const CreateFargateProfileRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      fargateProfileName: Schema_String,
+      clusterName: Schema_String,
+      podExecutionRoleArn: Schema_String,
+      subnets: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+      selectors: optionalKey(
+        optionalRestJsonMember(Schema_Array(FargateProfileSelector)),
+      ),
+      clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
+    }),
+);
+
+export type CreateFargateProfileRequest =
+  typeof CreateFargateProfileRequest.Type;
+
+export const UpdateTaintsPayload = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    addOrUpdateTaints: optionalKey(optionalRestJsonMember(Schema_Array(Taint))),
+    removeTaints: optionalKey(optionalRestJsonMember(Schema_Array(Taint))),
+  }).annotate({ identifier: "UpdateTaintsPayload" }),
+);
+
+export type UpdateTaintsPayload = typeof UpdateTaintsPayload.Type;
+
 export const CreatePodIdentityAssociationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      association: Schema.optionalKey(
-        optionalRestJsonMember(PodIdentityAssociation),
-      ),
+    Struct({
+      association: optionalKey(optionalRestJsonMember(PodIdentityAssociation)),
     }),
   );
 
@@ -3374,242 +3220,10 @@ export const UpdatePodIdentityAssociationResponseContent =
 export type UpdatePodIdentityAssociationResponseContent =
   typeof UpdatePodIdentityAssociationResponseContent.Type;
 
-export const Certificate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    data: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    active: Schema.optionalKey(
-      optionalRestJsonMember(ActiveCertificateAuthority),
-    ),
-  }).annotate({ identifier: "Certificate" }),
-);
-
-export type Certificate = typeof Certificate.Type;
-
-export const ListCertificateAuthoritiesResponseContent =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      certificateAuthorities: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(CertificateAuthoritySummary)),
-      ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    }),
-  );
-
-export type ListCertificateAuthoritiesResponseContent =
-  typeof ListCertificateAuthoritiesResponseContent.Type;
-
-export const AssociateAccessPolicyRequest = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      principalArn: Schema.String,
-      policyArn: Schema.String,
-      accessScope: AccessScope,
-    }),
-);
-
-export type AssociateAccessPolicyRequest =
-  typeof AssociateAccessPolicyRequest.Type;
-
-export const AssociatedAccessPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    policyArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    accessScope: Schema.optionalKey(optionalRestJsonMember(AccessScope)),
-    associatedAt: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    modifiedAt: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-  }).annotate({ identifier: "AssociatedAccessPolicy" }),
-);
-
-export type AssociatedAccessPolicy = typeof AssociatedAccessPolicy.Type;
-
-export const AssociateEncryptionConfigRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      encryptionConfig: Schema.Array(EncryptionConfig).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(1).annotate({
-          expected: "a value with a length of at most 1",
-        }),
-      ),
-      clientRequestToken: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-    }),
-  );
-
-export type AssociateEncryptionConfigRequest =
-  typeof AssociateEncryptionConfigRequest.Type;
-
-export const AssociateIdentityProviderConfigRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      oidc: OidcIdentityProviderConfigRequest,
-      tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-      clientRequestToken: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-    }),
-  );
-
-export type AssociateIdentityProviderConfigRequest =
-  typeof AssociateIdentityProviderConfigRequest.Type;
-
-export const ListCapabilitiesResponseContent = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Struct({
-      capabilities: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(CapabilitySummary)),
-      ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    }),
-);
-
-export type ListCapabilitiesResponseContent =
-  typeof ListCapabilitiesResponseContent.Type;
-
-export const CreateEksAnywhereSubscriptionRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      name: Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-        schemaPattern,
-      ),
-      term: EksAnywhereSubscriptionTerm,
-      licenseQuantity: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.annotate({ default: 0 }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-      licenseType: Schema.optionalKey(
-        optionalRestJsonMember(EksAnywhereSubscriptionLicenseType),
-      ),
-      autoRenew: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-      ),
-      clientRequestToken: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-    }),
-  );
-
-export type CreateEksAnywhereSubscriptionRequest =
-  typeof CreateEksAnywhereSubscriptionRequest.Type;
-
-export const EksAnywhereSubscription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    arn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    createdAt: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    effectiveDate: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    expirationDate: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    licenseQuantity: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.annotate({ default: 0 }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    licenseType: Schema.optionalKey(
-      optionalRestJsonMember(EksAnywhereSubscriptionLicenseType),
-    ),
-    term: Schema.optionalKey(
-      optionalRestJsonMember(EksAnywhereSubscriptionTerm),
-    ),
-    status: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    autoRenew: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-    ),
-    licenseArns: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    licenses: Schema.optionalKey(optionalRestJsonMember(Schema.Array(License))),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-  }).annotate({ identifier: "EksAnywhereSubscription" }),
-);
-
-export type EksAnywhereSubscription = typeof EksAnywhereSubscription.Type;
-
-export const CreateFargateProfileRequest = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Struct({
-      fargateProfileName: Schema.String,
-      clusterName: Schema.String,
-      podExecutionRoleArn: Schema.String,
-      subnets: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
-      ),
-      selectors: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(FargateProfileSelector)),
-      ),
-      clientRequestToken: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-    }),
-);
-
-export type CreateFargateProfileRequest =
-  typeof CreateFargateProfileRequest.Type;
-
-export const UpdateTaintsPayload = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    addOrUpdateTaints: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Taint)),
-    ),
-    removeTaints: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Taint)),
-    ),
-  }).annotate({ identifier: "UpdateTaintsPayload" }),
-);
-
-export type UpdateTaintsPayload = typeof UpdateTaintsPayload.Type;
-
 export const DescribeCertificateAuthorityResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      certificateAuthority: Schema.optionalKey(
+    Struct({
+      certificateAuthority: optionalKey(
         optionalRestJsonMember(CertificateAuthority),
       ),
     }),
@@ -3619,207 +3233,181 @@ export type DescribeCertificateAuthorityResponseContent =
   typeof DescribeCertificateAuthorityResponseContent.Type;
 
 export const ListInsightsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String,
-    filter: Schema.optionalKey(optionalRestJsonMember(InsightsFilter)),
-    maxResults: Schema.optionalKey(
+  Struct({
+    clusterName: Schema_String,
+    filter: optionalKey(optionalRestJsonMember(InsightsFilter)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListInsightsRequest = typeof ListInsightsRequest.Type;
 
 export const InsightSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    category: Schema.optionalKey(optionalRestJsonMember(Category)),
-    kubernetesVersion: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    lastRefreshTime: Schema.optionalKey(
+  Struct({
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    category: optionalKey(optionalRestJsonMember(Category)),
+    kubernetesVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    lastRefreshTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    lastTransitionTime: Schema.optionalKey(
+    lastTransitionTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    insightStatus: Schema.optionalKey(optionalRestJsonMember(InsightStatus)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    insightStatus: optionalKey(optionalRestJsonMember(InsightStatus)),
   }).annotate({ identifier: "InsightSummary" }),
 );
 
 export type InsightSummary = typeof InsightSummary.Type;
 
 export const InsightResourceDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    insightStatus: Schema.optionalKey(optionalRestJsonMember(InsightStatus)),
-    kubernetesResourceUri: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    arn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    insightStatus: optionalKey(optionalRestJsonMember(InsightStatus)),
+    kubernetesResourceUri: optionalKey(optionalRestJsonMember(Schema_String)),
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InsightResourceDetail" }),
 );
 
 export type InsightResourceDetail = typeof InsightResourceDetail.Type;
 
 export const RegisterClusterRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
+  Struct({
+    name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(100),
       schemaPattern,
     ),
     connectorConfig: ConnectorConfigRequest,
-    clientRequestToken: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
+    clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
   }),
 );
 
 export type RegisterClusterRequest = typeof RegisterClusterRequest.Type;
 
 export const Update = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    status: Schema.optionalKey(optionalRestJsonMember(UpdateStatus)),
-    type: Schema.optionalKey(optionalRestJsonMember(UpdateType)),
-    params: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(UpdateParam)),
-    ),
-    createdAt: Schema.optionalKey(
+  Struct({
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    status: optionalKey(optionalRestJsonMember(UpdateStatus)),
+    type: optionalKey(optionalRestJsonMember(UpdateType)),
+    params: optionalKey(optionalRestJsonMember(Schema_Array(UpdateParam))),
+    createdAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    errors: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ErrorDetail)),
-    ),
-    cancellation: Schema.optionalKey(optionalRestJsonMember(Cancellation)),
+    errors: optionalKey(optionalRestJsonMember(Schema_Array(ErrorDetail))),
+    cancellation: optionalKey(optionalRestJsonMember(Cancellation)),
   }).annotate({ identifier: "Update" }),
 );
 
 export type Update = typeof Update.Type;
 
 export const Logging = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterLogging: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(LogSetup)),
-    ),
+  Struct({
+    clusterLogging: optionalKey(optionalRestJsonMember(Schema_Array(LogSetup))),
   }).annotate({ identifier: "Logging" }),
 );
 
 export type Logging = typeof Logging.Type;
 
 export const OutpostConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    outpostArns: Schema.Array(Schema.String),
-    controlPlaneInstanceType: Schema.String,
-    controlPlanePlacement: Schema.optionalKey(
+  Struct({
+    outpostArns: Schema_Array(Schema_String),
+    controlPlaneInstanceType: Schema_String,
+    controlPlanePlacement: optionalKey(
       optionalRestJsonMember(ControlPlanePlacementRequest),
     ),
-    etcdInstanceType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    etcdPlacement: Schema.optionalKey(
-      optionalRestJsonMember(EtcdPlacementRequest),
-    ),
+    etcdInstanceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    etcdPlacement: optionalKey(optionalRestJsonMember(EtcdPlacementRequest)),
   }).annotate({ identifier: "OutpostConfigRequest" }),
 );
 
 export type OutpostConfigRequest = typeof OutpostConfigRequest.Type;
 
 export const OutpostConfigResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    outpostArns: Schema.Array(Schema.String),
-    controlPlaneInstanceType: Schema.String,
-    controlPlanePlacement: Schema.optionalKey(
+  Struct({
+    outpostArns: Schema_Array(Schema_String),
+    controlPlaneInstanceType: Schema_String,
+    controlPlanePlacement: optionalKey(
       optionalRestJsonMember(ControlPlanePlacementResponse),
     ),
-    etcdInstanceType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    etcdPlacement: Schema.optionalKey(
-      optionalRestJsonMember(EtcdPlacementResponse),
-    ),
+    etcdInstanceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    etcdPlacement: optionalKey(optionalRestJsonMember(EtcdPlacementResponse)),
   }).annotate({ identifier: "OutpostConfigResponse" }),
 );
 
 export type OutpostConfigResponse = typeof OutpostConfigResponse.Type;
 
 export const NodeRepairConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    enabled: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-    maxUnhealthyNodeThresholdCount: Schema.optionalKey(
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    maxUnhealthyNodeThresholdCount: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    maxUnhealthyNodeThresholdPercentage: Schema.optionalKey(
+    maxUnhealthyNodeThresholdPercentage: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    maxParallelNodesRepairedCount: Schema.optionalKey(
+    maxParallelNodesRepairedCount: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    maxParallelNodesRepairedPercentage: Schema.optionalKey(
+    maxParallelNodesRepairedPercentage: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    nodeRepairConfigOverrides: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(NodeRepairConfigOverrides)),
+    nodeRepairConfigOverrides: optionalKey(
+      optionalRestJsonMember(Schema_Array(NodeRepairConfigOverrides)),
     ),
   }).annotate({ identifier: "NodeRepairConfig" }),
 );
@@ -3827,18 +3415,18 @@ export const NodeRepairConfig = /* @__PURE__ */ initializeSchema(() =>
 export type NodeRepairConfig = typeof NodeRepairConfig.Type;
 
 export const AddonInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    addonName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    addonVersions: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(AddonVersionInfo)),
+  Struct({
+    addonName: optionalKey(optionalRestJsonMember(Schema_String)),
+    type: optionalKey(optionalRestJsonMember(Schema_String)),
+    addonVersions: optionalKey(
+      optionalRestJsonMember(Schema_Array(AddonVersionInfo)),
     ),
-    publisher: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    owner: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    marketplaceInformation: Schema.optionalKey(
+    publisher: optionalKey(optionalRestJsonMember(Schema_String)),
+    owner: optionalKey(optionalRestJsonMember(Schema_String)),
+    marketplaceInformation: optionalKey(
       optionalRestJsonMember(MarketplaceInformation),
     ),
-    defaultNamespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    defaultNamespace: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "AddonInfo" }),
 );
 
@@ -3846,10 +3434,8 @@ export type AddonInfo = typeof AddonInfo.Type;
 
 export const IdentityProviderConfigResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      oidc: Schema.optionalKey(
-        optionalRestJsonMember(OidcIdentityProviderConfig),
-      ),
+    Struct({
+      oidc: optionalKey(optionalRestJsonMember(OidcIdentityProviderConfig)),
     }).annotate({ identifier: "IdentityProviderConfigResponse" }),
 );
 
@@ -3857,60 +3443,50 @@ export type IdentityProviderConfigResponse =
   typeof IdentityProviderConfigResponse.Type;
 
 export const AddonHealth = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    issues: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(AddonIssue)),
-    ),
+  Struct({
+    issues: optionalKey(optionalRestJsonMember(Schema_Array(AddonIssue))),
   }).annotate({ identifier: "AddonHealth" }),
 );
 
 export type AddonHealth = typeof AddonHealth.Type;
 
 export const CapabilityHealth = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    issues: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(CapabilityIssue)),
-    ),
+  Struct({
+    issues: optionalKey(optionalRestJsonMember(Schema_Array(CapabilityIssue))),
   }).annotate({ identifier: "CapabilityHealth" }),
 );
 
 export type CapabilityHealth = typeof CapabilityHealth.Type;
 
 export const ElasticLoadBalancing = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    enabled: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-    gatewayApi: Schema.optionalKey(
-      optionalRestJsonMember(GatewayApiConfiguration),
-    ),
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    gatewayApi: optionalKey(optionalRestJsonMember(GatewayApiConfiguration)),
   }).annotate({ identifier: "ElasticLoadBalancing" }),
 );
 
 export type ElasticLoadBalancing = typeof ElasticLoadBalancing.Type;
 
 export const NodeResourcesFitConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    scoringStrategy: Schema.optionalKey(
-      optionalRestJsonMember(ScoringStrategy),
-    ),
+  Struct({
+    scoringStrategy: optionalKey(optionalRestJsonMember(ScoringStrategy)),
   }).annotate({ identifier: "NodeResourcesFitConfig" }),
 );
 
 export type NodeResourcesFitConfig = typeof NodeResourcesFitConfig.Type;
 
 export const ClusterHealth = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    issues: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ClusterIssue)),
-    ),
+  Struct({
+    issues: optionalKey(optionalRestJsonMember(Schema_Array(ClusterIssue))),
   }).annotate({ identifier: "ClusterHealth" }),
 );
 
 export type ClusterHealth = typeof ClusterHealth.Type;
 
 export const FargateProfileHealth = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    issues: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(FargateProfileIssue)),
+  Struct({
+    issues: optionalKey(
+      optionalRestJsonMember(Schema_Array(FargateProfileIssue)),
     ),
   }).annotate({ identifier: "FargateProfileHealth" }),
 );
@@ -3918,8 +3494,8 @@ export const FargateProfileHealth = /* @__PURE__ */ initializeSchema(() =>
 export type FargateProfileHealth = typeof FargateProfileHealth.Type;
 
 export const NodegroupHealth = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    issues: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Issue))),
+  Struct({
+    issues: optionalKey(optionalRestJsonMember(Schema_Array(Issue))),
   }).annotate({ identifier: "NodegroupHealth" }),
 );
 
@@ -3927,12 +3503,12 @@ export type NodegroupHealth = typeof NodegroupHealth.Type;
 
 export const InsightCategorySpecificSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      deprecationDetails: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(DeprecationDetail)),
+    Struct({
+      deprecationDetails: optionalKey(
+        optionalRestJsonMember(Schema_Array(DeprecationDetail)),
       ),
-      addonCompatibilityDetails: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(AddonCompatibilityDetail)),
+      addonCompatibilityDetails: optionalKey(
+        optionalRestJsonMember(Schema_Array(AddonCompatibilityDetail)),
       ),
     }).annotate({ identifier: "InsightCategorySpecificSummary" }),
 );
@@ -3941,9 +3517,9 @@ export type InsightCategorySpecificSummary =
   typeof InsightCategorySpecificSummary.Type;
 
 export const ArgoCdRoleMapping = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     role: ArgoCdRole,
-    identities: Schema.Array(SsoIdentity),
+    identities: Schema_Array(SsoIdentity),
   }).annotate({ identifier: "ArgoCdRoleMapping" }),
 );
 
@@ -3951,8 +3527,8 @@ export type ArgoCdRoleMapping = typeof ArgoCdRoleMapping.Type;
 
 export const HorizontalPodAutoscalerControllerVersionConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      horizontalPodAutoscalerSyncPeriod: Schema.optionalKey(
+    Struct({
+      horizontalPodAutoscalerSyncPeriod: optionalKey(
         optionalRestJsonMember(DurationParameterConfig),
       ),
     }).annotate({
@@ -3964,13 +3540,9 @@ export type HorizontalPodAutoscalerControllerVersionConfig =
   typeof HorizontalPodAutoscalerControllerVersionConfig.Type;
 
 export const PortRangeParameterConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    defaultValue: Schema.optionalKey(
-      optionalRestJsonMember(ServiceNodePortRange),
-    ),
-    constraints: Schema.optionalKey(
-      optionalRestJsonMember(PortRangeConstraints),
-    ),
+  Struct({
+    defaultValue: optionalKey(optionalRestJsonMember(ServiceNodePortRange)),
+    constraints: optionalKey(optionalRestJsonMember(PortRangeConstraints)),
   }).annotate({ identifier: "PortRangeParameterConfig" }),
 );
 
@@ -3978,8 +3550,8 @@ export type PortRangeParameterConfig = typeof PortRangeParameterConfig.Type;
 
 export const PodGcControllerVersionConfig = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      terminatedPodGcThreshold: Schema.optionalKey(
+    Struct({
+      terminatedPodGcThreshold: optionalKey(
         optionalRestJsonMember(IntegerParameterConfig),
       ),
     }).annotate({ identifier: "PodGcControllerVersionConfig" }),
@@ -3989,11 +3561,11 @@ export type PodGcControllerVersionConfig =
   typeof PodGcControllerVersionConfig.Type;
 
 export const ScoringStrategyConstraints = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    scoringStrategy: Schema.optionalKey(
+  Struct({
+    scoringStrategy: optionalKey(
       optionalRestJsonMember(AllowedValuesConstraint),
     ),
-    resources: Schema.optionalKey(optionalRestJsonMember(ResourceConstraints)),
+    resources: optionalKey(optionalRestJsonMember(ResourceConstraints)),
   }).annotate({ identifier: "ScoringStrategyConstraints" }),
 );
 
@@ -4001,10 +3573,10 @@ export type ScoringStrategyConstraints = typeof ScoringStrategyConstraints.Type;
 
 export const AssociateAccessPolicyResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      principalArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      associatedAccessPolicy: Schema.optionalKey(
+    Struct({
+      clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+      principalArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      associatedAccessPolicy: optionalKey(
         optionalRestJsonMember(AssociatedAccessPolicy),
       ),
     }),
@@ -4015,12 +3587,12 @@ export type AssociateAccessPolicyResponseContent =
 
 export const ListAssociatedAccessPoliciesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      principalArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      associatedAccessPolicies: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(AssociatedAccessPolicy)),
+    Struct({
+      clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+      principalArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      associatedAccessPolicies: optionalKey(
+        optionalRestJsonMember(Schema_Array(AssociatedAccessPolicy)),
       ),
     }),
   );
@@ -4030,8 +3602,8 @@ export type ListAssociatedAccessPoliciesResponseContent =
 
 export const CreateEksAnywhereSubscriptionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      subscription: Schema.optionalKey(
+    Struct({
+      subscription: optionalKey(
         optionalRestJsonMember(EksAnywhereSubscription),
       ),
     }),
@@ -4054,11 +3626,11 @@ export type DescribeEksAnywhereSubscriptionResponseContent =
 
 export const ListEksAnywhereSubscriptionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      subscriptions: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(EksAnywhereSubscription)),
+    Struct({
+      subscriptions: optionalKey(
+        optionalRestJsonMember(Schema_Array(EksAnywhereSubscription)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4073,11 +3645,11 @@ export type UpdateEksAnywhereSubscriptionResponseContent =
 
 export const ListInsightsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      insights: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(InsightSummary)),
+    Struct({
+      insights: optionalKey(
+        optionalRestJsonMember(Schema_Array(InsightSummary)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -4086,9 +3658,9 @@ export type ListInsightsResponseContent =
 
 export const ActivateCertificateAuthorityResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      update: Schema.optionalKey(optionalRestJsonMember(Update)),
-      certificateAuthority: Schema.optionalKey(
+    Struct({
+      update: optionalKey(optionalRestJsonMember(Update)),
+      certificateAuthority: optionalKey(
         optionalRestJsonMember(CertificateAuthoritySummary),
       ),
     }),
@@ -4099,8 +3671,8 @@ export type ActivateCertificateAuthorityResponseContent =
 
 export const AssociateEncryptionConfigResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      update: Schema.optionalKey(optionalRestJsonMember(Update)),
+    Struct({
+      update: optionalKey(optionalRestJsonMember(Update)),
     }),
   );
 
@@ -4109,9 +3681,9 @@ export type AssociateEncryptionConfigResponseContent =
 
 export const AssociateIdentityProviderConfigResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      update: Schema.optionalKey(optionalRestJsonMember(Update)),
-      tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
+    Struct({
+      update: optionalKey(optionalRestJsonMember(Update)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
     }),
   );
 
@@ -4184,47 +3756,33 @@ export type UpdateNodegroupVersionResponseContent =
   typeof UpdateNodegroupVersionResponseContent.Type;
 
 export const CreateNodegroupRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String,
-    nodegroupName: Schema.String,
-    scalingConfig: Schema.optionalKey(
-      optionalRestJsonMember(NodegroupScalingConfig),
+  Struct({
+    clusterName: Schema_String,
+    nodegroupName: Schema_String,
+    scalingConfig: optionalKey(optionalRestJsonMember(NodegroupScalingConfig)),
+    diskSize: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    diskSize: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    subnets: Schema_Array(Schema_String),
+    instanceTypes: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    subnets: Schema.Array(Schema.String),
-    instanceTypes: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    amiType: Schema.optionalKey(optionalRestJsonMember(AMITypes)),
-    remoteAccess: Schema.optionalKey(
-      optionalRestJsonMember(RemoteAccessConfig),
-    ),
-    nodeRole: Schema.String,
-    labels: Schema.optionalKey(optionalRestJsonMember(LabelsMap)),
-    taints: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Taint))),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-    clientRequestToken: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    launchTemplate: Schema.optionalKey(
+    amiType: optionalKey(optionalRestJsonMember(AMITypes)),
+    remoteAccess: optionalKey(optionalRestJsonMember(RemoteAccessConfig)),
+    nodeRole: Schema_String,
+    labels: optionalKey(optionalRestJsonMember(LabelsMap)),
+    taints: optionalKey(optionalRestJsonMember(Schema_Array(Taint))),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    launchTemplate: optionalKey(
       optionalRestJsonMember(LaunchTemplateSpecification),
     ),
-    updateConfig: Schema.optionalKey(
-      optionalRestJsonMember(NodegroupUpdateConfig),
-    ),
-    nodeRepairConfig: Schema.optionalKey(
-      optionalRestJsonMember(NodeRepairConfig),
-    ),
-    capacityType: Schema.optionalKey(optionalRestJsonMember(CapacityTypes)),
-    version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    releaseVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    warmPoolConfig: Schema.optionalKey(optionalRestJsonMember(WarmPoolConfig)),
+    updateConfig: optionalKey(optionalRestJsonMember(NodegroupUpdateConfig)),
+    nodeRepairConfig: optionalKey(optionalRestJsonMember(NodeRepairConfig)),
+    capacityType: optionalKey(optionalRestJsonMember(CapacityTypes)),
+    version: optionalKey(optionalRestJsonMember(Schema_String)),
+    releaseVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    warmPoolConfig: optionalKey(optionalRestJsonMember(WarmPoolConfig)),
   }),
 );
 
@@ -4232,26 +3790,18 @@ export type CreateNodegroupRequest = typeof CreateNodegroupRequest.Type;
 
 export const UpdateNodegroupConfigRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      clusterName: Schema.String,
-      nodegroupName: Schema.String,
-      labels: Schema.optionalKey(optionalRestJsonMember(UpdateLabelsPayload)),
-      taints: Schema.optionalKey(optionalRestJsonMember(UpdateTaintsPayload)),
-      scalingConfig: Schema.optionalKey(
+    Struct({
+      clusterName: Schema_String,
+      nodegroupName: Schema_String,
+      labels: optionalKey(optionalRestJsonMember(UpdateLabelsPayload)),
+      taints: optionalKey(optionalRestJsonMember(UpdateTaintsPayload)),
+      scalingConfig: optionalKey(
         optionalRestJsonMember(NodegroupScalingConfig),
       ),
-      updateConfig: Schema.optionalKey(
-        optionalRestJsonMember(NodegroupUpdateConfig),
-      ),
-      nodeRepairConfig: Schema.optionalKey(
-        optionalRestJsonMember(NodeRepairConfig),
-      ),
-      warmPoolConfig: Schema.optionalKey(
-        optionalRestJsonMember(WarmPoolConfig),
-      ),
-      clientRequestToken: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
+      updateConfig: optionalKey(optionalRestJsonMember(NodegroupUpdateConfig)),
+      nodeRepairConfig: optionalKey(optionalRestJsonMember(NodeRepairConfig)),
+      warmPoolConfig: optionalKey(optionalRestJsonMember(WarmPoolConfig)),
+      clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -4260,11 +3810,9 @@ export type UpdateNodegroupConfigRequest =
 
 export const DescribeAddonVersionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      addons: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(AddonInfo)),
-      ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      addons: optionalKey(optionalRestJsonMember(Schema_Array(AddonInfo))),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4273,8 +3821,8 @@ export type DescribeAddonVersionsResponseContent =
 
 export const DescribeIdentityProviderConfigResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      identityProviderConfig: Schema.optionalKey(
+    Struct({
+      identityProviderConfig: optionalKey(
         optionalRestJsonMember(IdentityProviderConfigResponse),
       ),
     }),
@@ -4284,55 +3832,43 @@ export type DescribeIdentityProviderConfigResponseContent =
   typeof DescribeIdentityProviderConfigResponseContent.Type;
 
 export const Addon = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    addonName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    clusterName: Schema.optionalKey(
+  Struct({
+    addonName: optionalKey(optionalRestJsonMember(Schema_String)),
+    clusterName: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(100).annotate({
-            expected: "a string with at most 100 code points",
-          }),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(100),
           schemaPattern,
         ),
       ),
     ),
-    status: Schema.optionalKey(optionalRestJsonMember(AddonStatus)),
-    addonVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    health: Schema.optionalKey(optionalRestJsonMember(AddonHealth)),
-    addonArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    createdAt: Schema.optionalKey(
+    status: optionalKey(optionalRestJsonMember(AddonStatus)),
+    addonVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    health: optionalKey(optionalRestJsonMember(AddonHealth)),
+    addonArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    createdAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    modifiedAt: Schema.optionalKey(
+    modifiedAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    serviceAccountRoleArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-    publisher: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    owner: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    marketplaceInformation: Schema.optionalKey(
+    serviceAccountRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    publisher: optionalKey(optionalRestJsonMember(Schema_String)),
+    owner: optionalKey(optionalRestJsonMember(Schema_String)),
+    marketplaceInformation: optionalKey(
       optionalRestJsonMember(MarketplaceInformation),
     ),
-    configurationValues: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    configurationValues: optionalKey(optionalRestJsonMember(Schema_String)),
+    podIdentityAssociations: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    podIdentityAssociations: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    namespaceConfig: Schema.optionalKey(
+    namespaceConfig: optionalKey(
       optionalRestJsonMember(AddonNamespaceConfigResponse),
     ),
   }).annotate({ identifier: "Addon" }),
@@ -4342,12 +3878,10 @@ export type Addon = typeof Addon.Type;
 
 export const KubernetesNetworkConfigRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      serviceIpv4Cidr: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      ipFamily: Schema.optionalKey(optionalRestJsonMember(IpFamily)),
-      elasticLoadBalancing: Schema.optionalKey(
+    Struct({
+      serviceIpv4Cidr: optionalKey(optionalRestJsonMember(Schema_String)),
+      ipFamily: optionalKey(optionalRestJsonMember(IpFamily)),
+      elasticLoadBalancing: optionalKey(
         optionalRestJsonMember(ElasticLoadBalancing),
       ),
     }).annotate({ identifier: "KubernetesNetworkConfigRequest" }),
@@ -4358,15 +3892,11 @@ export type KubernetesNetworkConfigRequest =
 
 export const KubernetesNetworkConfigResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      serviceIpv4Cidr: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      serviceIpv6Cidr: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      ipFamily: Schema.optionalKey(optionalRestJsonMember(IpFamily)),
-      elasticLoadBalancing: Schema.optionalKey(
+    Struct({
+      serviceIpv4Cidr: optionalKey(optionalRestJsonMember(Schema_String)),
+      serviceIpv6Cidr: optionalKey(optionalRestJsonMember(Schema_String)),
+      ipFamily: optionalKey(optionalRestJsonMember(IpFamily)),
+      elasticLoadBalancing: optionalKey(
         optionalRestJsonMember(ElasticLoadBalancing),
       ),
     }).annotate({ identifier: "KubernetesNetworkConfigResponse" }),
@@ -4376,8 +3906,8 @@ export type KubernetesNetworkConfigResponse =
   typeof KubernetesNetworkConfigResponse.Type;
 
 export const KubeSchedulerConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    nodeResourcesFit: Schema.optionalKey(
+  Struct({
+    nodeResourcesFit: optionalKey(
       optionalRestJsonMember(NodeResourcesFitConfig),
     ),
   }).annotate({ identifier: "KubeSchedulerConfigRequest" }),
@@ -4387,8 +3917,8 @@ export type KubeSchedulerConfigRequest = typeof KubeSchedulerConfigRequest.Type;
 
 export const KubeSchedulerConfigResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      nodeResourcesFit: Schema.optionalKey(
+    Struct({
+      nodeResourcesFit: optionalKey(
         optionalRestJsonMember(NodeResourcesFitConfig),
       ),
     }).annotate({ identifier: "KubeSchedulerConfigResponse" }),
@@ -4398,134 +3928,98 @@ export type KubeSchedulerConfigResponse =
   typeof KubeSchedulerConfigResponse.Type;
 
 export const FargateProfile = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    fargateProfileName: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    fargateProfileArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    createdAt: Schema.optionalKey(
+  Struct({
+    fargateProfileName: optionalKey(optionalRestJsonMember(Schema_String)),
+    fargateProfileArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+    createdAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    podExecutionRoleArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    podExecutionRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    subnets: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    selectors: optionalKey(
+      optionalRestJsonMember(Schema_Array(FargateProfileSelector)),
     ),
-    subnets: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    selectors: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(FargateProfileSelector)),
-    ),
-    status: Schema.optionalKey(optionalRestJsonMember(FargateProfileStatus)),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-    health: Schema.optionalKey(optionalRestJsonMember(FargateProfileHealth)),
+    status: optionalKey(optionalRestJsonMember(FargateProfileStatus)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    health: optionalKey(optionalRestJsonMember(FargateProfileHealth)),
   }).annotate({ identifier: "FargateProfile" }),
 );
 
 export type FargateProfile = typeof FargateProfile.Type;
 
 export const Nodegroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    nodegroupName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    nodegroupArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    releaseVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    createdAt: Schema.optionalKey(
+  Struct({
+    nodegroupName: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodegroupArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+    version: optionalKey(optionalRestJsonMember(Schema_String)),
+    releaseVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    createdAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    modifiedAt: Schema.optionalKey(
+    modifiedAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    status: Schema.optionalKey(optionalRestJsonMember(NodegroupStatus)),
-    capacityType: Schema.optionalKey(optionalRestJsonMember(CapacityTypes)),
-    scalingConfig: Schema.optionalKey(
-      optionalRestJsonMember(NodegroupScalingConfig),
+    status: optionalKey(optionalRestJsonMember(NodegroupStatus)),
+    capacityType: optionalKey(optionalRestJsonMember(CapacityTypes)),
+    scalingConfig: optionalKey(optionalRestJsonMember(NodegroupScalingConfig)),
+    instanceTypes: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    instanceTypes: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+    subnets: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    remoteAccess: optionalKey(optionalRestJsonMember(RemoteAccessConfig)),
+    amiType: optionalKey(optionalRestJsonMember(AMITypes)),
+    nodeRole: optionalKey(optionalRestJsonMember(Schema_String)),
+    labels: optionalKey(optionalRestJsonMember(LabelsMap)),
+    taints: optionalKey(optionalRestJsonMember(Schema_Array(Taint))),
+    resources: optionalKey(optionalRestJsonMember(NodegroupResources)),
+    diskSize: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    subnets: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    remoteAccess: Schema.optionalKey(
-      optionalRestJsonMember(RemoteAccessConfig),
-    ),
-    amiType: Schema.optionalKey(optionalRestJsonMember(AMITypes)),
-    nodeRole: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    labels: Schema.optionalKey(optionalRestJsonMember(LabelsMap)),
-    taints: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Taint))),
-    resources: Schema.optionalKey(optionalRestJsonMember(NodegroupResources)),
-    diskSize: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    health: Schema.optionalKey(optionalRestJsonMember(NodegroupHealth)),
-    updateConfig: Schema.optionalKey(
-      optionalRestJsonMember(NodegroupUpdateConfig),
-    ),
-    nodeRepairConfig: Schema.optionalKey(
-      optionalRestJsonMember(NodeRepairConfig),
-    ),
-    launchTemplate: Schema.optionalKey(
+    health: optionalKey(optionalRestJsonMember(NodegroupHealth)),
+    updateConfig: optionalKey(optionalRestJsonMember(NodegroupUpdateConfig)),
+    nodeRepairConfig: optionalKey(optionalRestJsonMember(NodeRepairConfig)),
+    launchTemplate: optionalKey(
       optionalRestJsonMember(LaunchTemplateSpecification),
     ),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-    warmPoolConfig: Schema.optionalKey(optionalRestJsonMember(WarmPoolConfig)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    warmPoolConfig: optionalKey(optionalRestJsonMember(WarmPoolConfig)),
   }).annotate({ identifier: "Nodegroup" }),
 );
 
 export type Nodegroup = typeof Nodegroup.Type;
 
 export const Insight = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    category: Schema.optionalKey(optionalRestJsonMember(Category)),
-    kubernetesVersion: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    lastRefreshTime: Schema.optionalKey(
+  Struct({
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    category: optionalKey(optionalRestJsonMember(Category)),
+    kubernetesVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    lastRefreshTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    lastTransitionTime: Schema.optionalKey(
+    lastTransitionTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    insightStatus: Schema.optionalKey(optionalRestJsonMember(InsightStatus)),
-    recommendation: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    additionalInfo: Schema.optionalKey(
-      optionalRestJsonMember(AdditionalInfoMap),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    insightStatus: optionalKey(optionalRestJsonMember(InsightStatus)),
+    recommendation: optionalKey(optionalRestJsonMember(Schema_String)),
+    additionalInfo: optionalKey(optionalRestJsonMember(AdditionalInfoMap)),
+    resources: optionalKey(
+      optionalRestJsonMember(Schema_Array(InsightResourceDetail)),
     ),
-    resources: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(InsightResourceDetail)),
-    ),
-    categorySpecificSummary: Schema.optionalKey(
+    categorySpecificSummary: optionalKey(
       optionalRestJsonMember(InsightCategorySpecificSummary),
     ),
   }).annotate({ identifier: "Insight" }),
@@ -4534,24 +4028,20 @@ export const Insight = /* @__PURE__ */ initializeSchema(() =>
 export type Insight = typeof Insight.Type;
 
 export const ArgoCdConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    namespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    namespace: optionalKey(optionalRestJsonMember(Schema_String)),
     awsIdc: ArgoCdAwsIdcConfigRequest,
-    rbacRoleMappings: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ArgoCdRoleMapping)),
+    rbacRoleMappings: optionalKey(
+      optionalRestJsonMember(Schema_Array(ArgoCdRoleMapping)),
     ),
-    networkAccess: Schema.optionalKey(
+    networkAccess: optionalKey(
       optionalRestJsonMember(ArgoCdNetworkAccessConfigRequest),
     ),
-    endpointPrefix: Schema.optionalKey(
+    endpointPrefix: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(50).annotate({
-            expected: "a string with at most 50 code points",
-          }),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(50),
           schemaPattern_2,
         ),
       ),
@@ -4562,27 +4052,21 @@ export const ArgoCdConfigRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ArgoCdConfigRequest = typeof ArgoCdConfigRequest.Type;
 
 export const ArgoCdConfigResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    namespace: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    awsIdc: Schema.optionalKey(
-      optionalRestJsonMember(ArgoCdAwsIdcConfigResponse),
+  Struct({
+    namespace: optionalKey(optionalRestJsonMember(Schema_String)),
+    awsIdc: optionalKey(optionalRestJsonMember(ArgoCdAwsIdcConfigResponse)),
+    rbacRoleMappings: optionalKey(
+      optionalRestJsonMember(Schema_Array(ArgoCdRoleMapping)),
     ),
-    rbacRoleMappings: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ArgoCdRoleMapping)),
-    ),
-    networkAccess: Schema.optionalKey(
+    networkAccess: optionalKey(
       optionalRestJsonMember(ArgoCdNetworkAccessConfigResponse),
     ),
-    serverUrl: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    endpointPrefix: Schema.optionalKey(
+    serverUrl: optionalKey(optionalRestJsonMember(Schema_String)),
+    endpointPrefix: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(50).annotate({
-            expected: "a string with at most 50 code points",
-          }),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(50),
           schemaPattern_2,
         ),
       ),
@@ -4593,12 +4077,12 @@ export const ArgoCdConfigResponse = /* @__PURE__ */ initializeSchema(() =>
 export type ArgoCdConfigResponse = typeof ArgoCdConfigResponse.Type;
 
 export const UpdateRoleMappings = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    addOrUpdateRoleMappings: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ArgoCdRoleMapping)),
+  Struct({
+    addOrUpdateRoleMappings: optionalKey(
+      optionalRestJsonMember(Schema_Array(ArgoCdRoleMapping)),
     ),
-    removeRoleMappings: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ArgoCdRoleMapping)),
+    removeRoleMappings: optionalKey(
+      optionalRestJsonMember(Schema_Array(ArgoCdRoleMapping)),
     ),
   }).annotate({ identifier: "UpdateRoleMappings" }),
 );
@@ -4606,11 +4090,9 @@ export const UpdateRoleMappings = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateRoleMappings = typeof UpdateRoleMappings.Type;
 
 export const KubeApiServerVersionConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    eventTtl: Schema.optionalKey(
-      optionalRestJsonMember(DurationParameterConfig),
-    ),
-    serviceNodePortRange: Schema.optionalKey(
+  Struct({
+    eventTtl: optionalKey(optionalRestJsonMember(DurationParameterConfig)),
+    serviceNodePortRange: optionalKey(
       optionalRestJsonMember(PortRangeParameterConfig),
     ),
   }).annotate({ identifier: "KubeApiServerVersionConfig" }),
@@ -4620,11 +4102,11 @@ export type KubeApiServerVersionConfig = typeof KubeApiServerVersionConfig.Type;
 
 export const KubeControllerManagerVersionConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      podGcControllerConfig: Schema.optionalKey(
+    Struct({
+      podGcControllerConfig: optionalKey(
         optionalRestJsonMember(PodGcControllerVersionConfig),
       ),
-      horizontalPodAutoscalerControllerConfig: Schema.optionalKey(
+      horizontalPodAutoscalerControllerConfig: optionalKey(
         optionalRestJsonMember(HorizontalPodAutoscalerControllerVersionConfig),
       ),
     }).annotate({ identifier: "KubeControllerManagerVersionConfig" }),
@@ -4634,9 +4116,9 @@ export type KubeControllerManagerVersionConfig =
   typeof KubeControllerManagerVersionConfig.Type;
 
 export const ScoringStrategyConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    defaultValue: Schema.optionalKey(optionalRestJsonMember(ScoringStrategy)),
-    constraints: Schema.optionalKey(
+  Struct({
+    defaultValue: optionalKey(optionalRestJsonMember(ScoringStrategy)),
+    constraints: optionalKey(
       optionalRestJsonMember(ScoringStrategyConstraints),
     ),
   }).annotate({ identifier: "ScoringStrategyConfig" }),
@@ -4645,8 +4127,8 @@ export const ScoringStrategyConfig = /* @__PURE__ */ initializeSchema(() =>
 export type ScoringStrategyConfig = typeof ScoringStrategyConfig.Type;
 
 export const CreateAddonResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    addon: Schema.optionalKey(optionalRestJsonMember(Addon)),
+  Struct({
+    addon: optionalKey(optionalRestJsonMember(Addon)),
   }),
 );
 
@@ -4662,76 +4144,53 @@ export type DescribeAddonResponseContent =
   typeof DescribeAddonResponseContent.Type;
 
 export const CreateClusterRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
+  Struct({
+    name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(100),
       schemaPattern,
     ),
-    version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    roleArn: Schema.String,
+    version: optionalKey(optionalRestJsonMember(Schema_String)),
+    roleArn: Schema_String,
     resourcesVpcConfig: VpcConfigRequest,
-    kubernetesNetworkConfig: Schema.optionalKey(
+    kubernetesNetworkConfig: optionalKey(
       optionalRestJsonMember(KubernetesNetworkConfigRequest),
     ),
-    logging: Schema.optionalKey(optionalRestJsonMember(Logging)),
-    clientRequestToken: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-    encryptionConfig: Schema.optionalKey(
+    logging: optionalKey(optionalRestJsonMember(Logging)),
+    clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    encryptionConfig: optionalKey(
       optionalRestJsonMember(
-        Schema.Array(EncryptionConfig).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
-        ),
+        Schema_Array(EncryptionConfig).check(isMinLength(0), isMaxLength(1)),
       ),
     ),
-    outpostConfig: Schema.optionalKey(
-      optionalRestJsonMember(OutpostConfigRequest),
-    ),
-    accessConfig: Schema.optionalKey(
+    outpostConfig: optionalKey(optionalRestJsonMember(OutpostConfigRequest)),
+    accessConfig: optionalKey(
       optionalRestJsonMember(CreateAccessConfigRequest),
     ),
-    bootstrapSelfManagedAddons: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
+    bootstrapSelfManagedAddons: optionalKey(
+      optionalRestJsonMember(Schema_Boolean),
     ),
-    upgradePolicy: Schema.optionalKey(
-      optionalRestJsonMember(UpgradePolicyRequest),
-    ),
-    zonalShiftConfig: Schema.optionalKey(
+    upgradePolicy: optionalKey(optionalRestJsonMember(UpgradePolicyRequest)),
+    zonalShiftConfig: optionalKey(
       optionalRestJsonMember(ZonalShiftConfigRequest),
     ),
-    remoteNetworkConfig: Schema.optionalKey(
+    remoteNetworkConfig: optionalKey(
       optionalRestJsonMember(RemoteNetworkConfigRequest),
     ),
-    computeConfig: Schema.optionalKey(
-      optionalRestJsonMember(ComputeConfigRequest),
-    ),
-    storageConfig: Schema.optionalKey(
-      optionalRestJsonMember(StorageConfigRequest),
-    ),
-    deletionProtection: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
-    ),
-    controlPlaneScalingConfig: Schema.optionalKey(
+    computeConfig: optionalKey(optionalRestJsonMember(ComputeConfigRequest)),
+    storageConfig: optionalKey(optionalRestJsonMember(StorageConfigRequest)),
+    deletionProtection: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    controlPlaneScalingConfig: optionalKey(
       optionalRestJsonMember(ControlPlaneScalingConfig),
     ),
-    kubeApiServerConfig: Schema.optionalKey(
+    kubeApiServerConfig: optionalKey(
       optionalRestJsonMember(KubeApiServerConfigRequest),
     ),
-    kubeSchedulerConfig: Schema.optionalKey(
+    kubeSchedulerConfig: optionalKey(
       optionalRestJsonMember(KubeSchedulerConfigRequest),
     ),
-    kubeControllerManagerConfig: Schema.optionalKey(
+    kubeControllerManagerConfig: optionalKey(
       optionalRestJsonMember(KubeControllerManagerConfigRequest),
     ),
   }),
@@ -4740,49 +4199,37 @@ export const CreateClusterRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateClusterRequest = typeof CreateClusterRequest.Type;
 
 export const UpdateClusterConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String,
-    resourcesVpcConfig: Schema.optionalKey(
-      optionalRestJsonMember(VpcConfigRequest),
-    ),
-    logging: Schema.optionalKey(optionalRestJsonMember(Logging)),
-    clientRequestToken: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    accessConfig: Schema.optionalKey(
+  Struct({
+    name: Schema_String,
+    resourcesVpcConfig: optionalKey(optionalRestJsonMember(VpcConfigRequest)),
+    logging: optionalKey(optionalRestJsonMember(Logging)),
+    clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    accessConfig: optionalKey(
       optionalRestJsonMember(UpdateAccessConfigRequest),
     ),
-    upgradePolicy: Schema.optionalKey(
-      optionalRestJsonMember(UpgradePolicyRequest),
-    ),
-    zonalShiftConfig: Schema.optionalKey(
+    upgradePolicy: optionalKey(optionalRestJsonMember(UpgradePolicyRequest)),
+    zonalShiftConfig: optionalKey(
       optionalRestJsonMember(ZonalShiftConfigRequest),
     ),
-    computeConfig: Schema.optionalKey(
-      optionalRestJsonMember(ComputeConfigRequest),
-    ),
-    kubernetesNetworkConfig: Schema.optionalKey(
+    computeConfig: optionalKey(optionalRestJsonMember(ComputeConfigRequest)),
+    kubernetesNetworkConfig: optionalKey(
       optionalRestJsonMember(KubernetesNetworkConfigRequest),
     ),
-    storageConfig: Schema.optionalKey(
-      optionalRestJsonMember(StorageConfigRequest),
-    ),
-    remoteNetworkConfig: Schema.optionalKey(
+    storageConfig: optionalKey(optionalRestJsonMember(StorageConfigRequest)),
+    remoteNetworkConfig: optionalKey(
       optionalRestJsonMember(RemoteNetworkConfigRequest),
     ),
-    deletionProtection: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
-    ),
-    controlPlaneScalingConfig: Schema.optionalKey(
+    deletionProtection: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    controlPlaneScalingConfig: optionalKey(
       optionalRestJsonMember(ControlPlaneScalingConfig),
     ),
-    kubeApiServerConfig: Schema.optionalKey(
+    kubeApiServerConfig: optionalKey(
       optionalRestJsonMember(KubeApiServerConfigRequest),
     ),
-    kubeSchedulerConfig: Schema.optionalKey(
+    kubeSchedulerConfig: optionalKey(
       optionalRestJsonMember(KubeSchedulerConfigRequest),
     ),
-    kubeControllerManagerConfig: Schema.optionalKey(
+    kubeControllerManagerConfig: optionalKey(
       optionalRestJsonMember(KubeControllerManagerConfigRequest),
     ),
   }),
@@ -4791,87 +4238,60 @@ export const UpdateClusterConfigRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateClusterConfigRequest = typeof UpdateClusterConfigRequest.Type;
 
 export const Cluster = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    arn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    createdAt: Schema.optionalKey(
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    createdAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    endpoint: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    roleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    resourcesVpcConfig: Schema.optionalKey(
-      optionalRestJsonMember(VpcConfigResponse),
-    ),
-    kubernetesNetworkConfig: Schema.optionalKey(
+    version: optionalKey(optionalRestJsonMember(Schema_String)),
+    endpoint: optionalKey(optionalRestJsonMember(Schema_String)),
+    roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourcesVpcConfig: optionalKey(optionalRestJsonMember(VpcConfigResponse)),
+    kubernetesNetworkConfig: optionalKey(
       optionalRestJsonMember(KubernetesNetworkConfigResponse),
     ),
-    logging: Schema.optionalKey(optionalRestJsonMember(Logging)),
-    identity: Schema.optionalKey(optionalRestJsonMember(Identity)),
-    status: Schema.optionalKey(optionalRestJsonMember(ClusterStatus)),
-    certificateAuthority: Schema.optionalKey(
-      optionalRestJsonMember(Certificate),
-    ),
-    clientRequestToken: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    platformVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-    encryptionConfig: Schema.optionalKey(
+    logging: optionalKey(optionalRestJsonMember(Logging)),
+    identity: optionalKey(optionalRestJsonMember(Identity)),
+    status: optionalKey(optionalRestJsonMember(ClusterStatus)),
+    certificateAuthority: optionalKey(optionalRestJsonMember(Certificate)),
+    clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    platformVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    encryptionConfig: optionalKey(
       optionalRestJsonMember(
-        Schema.Array(EncryptionConfig).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
-        ),
+        Schema_Array(EncryptionConfig).check(isMinLength(0), isMaxLength(1)),
       ),
     ),
-    connectorConfig: Schema.optionalKey(
+    connectorConfig: optionalKey(
       optionalRestJsonMember(ConnectorConfigResponse),
     ),
-    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    health: Schema.optionalKey(optionalRestJsonMember(ClusterHealth)),
-    outpostConfig: Schema.optionalKey(
-      optionalRestJsonMember(OutpostConfigResponse),
-    ),
-    accessConfig: Schema.optionalKey(
-      optionalRestJsonMember(AccessConfigResponse),
-    ),
-    upgradePolicy: Schema.optionalKey(
-      optionalRestJsonMember(UpgradePolicyResponse),
-    ),
-    zonalShiftConfig: Schema.optionalKey(
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    health: optionalKey(optionalRestJsonMember(ClusterHealth)),
+    outpostConfig: optionalKey(optionalRestJsonMember(OutpostConfigResponse)),
+    accessConfig: optionalKey(optionalRestJsonMember(AccessConfigResponse)),
+    upgradePolicy: optionalKey(optionalRestJsonMember(UpgradePolicyResponse)),
+    zonalShiftConfig: optionalKey(
       optionalRestJsonMember(ZonalShiftConfigResponse),
     ),
-    remoteNetworkConfig: Schema.optionalKey(
+    remoteNetworkConfig: optionalKey(
       optionalRestJsonMember(RemoteNetworkConfigResponse),
     ),
-    computeConfig: Schema.optionalKey(
-      optionalRestJsonMember(ComputeConfigResponse),
-    ),
-    storageConfig: Schema.optionalKey(
-      optionalRestJsonMember(StorageConfigResponse),
-    ),
-    deletionProtection: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
-    ),
-    controlPlaneScalingConfig: Schema.optionalKey(
+    computeConfig: optionalKey(optionalRestJsonMember(ComputeConfigResponse)),
+    storageConfig: optionalKey(optionalRestJsonMember(StorageConfigResponse)),
+    deletionProtection: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    controlPlaneScalingConfig: optionalKey(
       optionalRestJsonMember(ControlPlaneScalingConfig),
     ),
-    kubeApiServerConfig: Schema.optionalKey(
+    kubeApiServerConfig: optionalKey(
       optionalRestJsonMember(KubeApiServerConfigResponse),
     ),
-    kubeSchedulerConfig: Schema.optionalKey(
+    kubeSchedulerConfig: optionalKey(
       optionalRestJsonMember(KubeSchedulerConfigResponse),
     ),
-    kubeControllerManagerConfig: Schema.optionalKey(
+    kubeControllerManagerConfig: optionalKey(
       optionalRestJsonMember(KubeControllerManagerConfigResponse),
     ),
   }).annotate({ identifier: "Cluster" }),
@@ -4881,10 +4301,8 @@ export type Cluster = typeof Cluster.Type;
 
 export const CreateFargateProfileResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      fargateProfile: Schema.optionalKey(
-        optionalRestJsonMember(FargateProfile),
-      ),
+    Struct({
+      fargateProfile: optionalKey(optionalRestJsonMember(FargateProfile)),
     }),
   );
 
@@ -4905,8 +4323,8 @@ export type DescribeFargateProfileResponseContent =
 
 export const CreateNodegroupResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      nodegroup: Schema.optionalKey(optionalRestJsonMember(Nodegroup)),
+    Struct({
+      nodegroup: optionalKey(optionalRestJsonMember(Nodegroup)),
     }),
 );
 
@@ -4925,8 +4343,8 @@ export type DescribeNodegroupResponseContent =
 
 export const DescribeInsightResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      insight: Schema.optionalKey(optionalRestJsonMember(Insight)),
+    Struct({
+      insight: optionalKey(optionalRestJsonMember(Insight)),
     }),
 );
 
@@ -4935,9 +4353,9 @@ export type DescribeInsightResponseContent =
 
 export const CapabilityConfigurationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      argoCd: Schema.optionalKey(optionalRestJsonMember(ArgoCdConfigRequest)),
-      ack: Schema.optionalKey(optionalRestJsonMember(AckConfigRequest)),
+    Struct({
+      argoCd: optionalKey(optionalRestJsonMember(ArgoCdConfigRequest)),
+      ack: optionalKey(optionalRestJsonMember(AckConfigRequest)),
     }).annotate({ identifier: "CapabilityConfigurationRequest" }),
 );
 
@@ -4946,9 +4364,9 @@ export type CapabilityConfigurationRequest =
 
 export const CapabilityConfigurationResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      argoCd: Schema.optionalKey(optionalRestJsonMember(ArgoCdConfigResponse)),
-      ack: Schema.optionalKey(optionalRestJsonMember(AckConfigResponse)),
+    Struct({
+      argoCd: optionalKey(optionalRestJsonMember(ArgoCdConfigResponse)),
+      ack: optionalKey(optionalRestJsonMember(AckConfigResponse)),
     }).annotate({ identifier: "CapabilityConfigurationResponse" }),
 );
 
@@ -4956,11 +4374,9 @@ export type CapabilityConfigurationResponse =
   typeof CapabilityConfigurationResponse.Type;
 
 export const UpdateArgoCdConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    rbacRoleMappings: Schema.optionalKey(
-      optionalRestJsonMember(UpdateRoleMappings),
-    ),
-    networkAccess: Schema.optionalKey(
+  Struct({
+    rbacRoleMappings: optionalKey(optionalRestJsonMember(UpdateRoleMappings)),
+    networkAccess: optionalKey(
       optionalRestJsonMember(ArgoCdNetworkAccessConfigRequest),
     ),
   }).annotate({ identifier: "UpdateArgoCdConfig" }),
@@ -4970,8 +4386,8 @@ export type UpdateArgoCdConfig = typeof UpdateArgoCdConfig.Type;
 
 export const NodeResourcesFitVersionConfig = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      scoringStrategy: Schema.optionalKey(
+    Struct({
+      scoringStrategy: optionalKey(
         optionalRestJsonMember(ScoringStrategyConfig),
       ),
     }).annotate({ identifier: "NodeResourcesFitVersionConfig" }),
@@ -4982,8 +4398,8 @@ export type NodeResourcesFitVersionConfig =
 
 export const CreateClusterResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      cluster: Schema.optionalKey(optionalRestJsonMember(Cluster)),
+    Struct({
+      cluster: optionalKey(optionalRestJsonMember(Cluster)),
     }),
 );
 
@@ -5011,18 +4427,16 @@ export type RegisterClusterResponseContent =
   typeof RegisterClusterResponseContent.Type;
 
 export const CreateCapabilityRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    capabilityName: Schema.String,
-    clusterName: Schema.String,
-    clientRequestToken: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
+  Struct({
+    capabilityName: Schema_String,
+    clusterName: Schema_String,
+    clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
     type: CapabilityType,
-    roleArn: Schema.String,
-    configuration: Schema.optionalKey(
+    roleArn: Schema_String,
+    configuration: optionalKey(
       optionalRestJsonMember(CapabilityConfigurationRequest),
     ),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
     deletePropagationPolicy: CapabilityDeletePropagationPolicy,
   }),
 );
@@ -5030,34 +4444,30 @@ export const CreateCapabilityRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateCapabilityRequest = typeof CreateCapabilityRequest.Type;
 
 export const Capability = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    capabilityName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    arn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    clusterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    type: Schema.optionalKey(optionalRestJsonMember(CapabilityType)),
-    roleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    status: Schema.optionalKey(optionalRestJsonMember(CapabilityStatus)),
-    version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    configuration: Schema.optionalKey(
+  Struct({
+    capabilityName: optionalKey(optionalRestJsonMember(Schema_String)),
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+    type: optionalKey(optionalRestJsonMember(CapabilityType)),
+    roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    status: optionalKey(optionalRestJsonMember(CapabilityStatus)),
+    version: optionalKey(optionalRestJsonMember(Schema_String)),
+    configuration: optionalKey(
       optionalRestJsonMember(CapabilityConfigurationResponse),
     ),
-    tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
-    health: Schema.optionalKey(optionalRestJsonMember(CapabilityHealth)),
-    createdAt: Schema.optionalKey(
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    health: optionalKey(optionalRestJsonMember(CapabilityHealth)),
+    createdAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    modifiedAt: Schema.optionalKey(
+    modifiedAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    deletePropagationPolicy: Schema.optionalKey(
+    deletePropagationPolicy: optionalKey(
       optionalRestJsonMember(CapabilityDeletePropagationPolicy),
     ),
   }).annotate({ identifier: "Capability" }),
@@ -5067,9 +4477,9 @@ export type Capability = typeof Capability.Type;
 
 export const UpdateCapabilityConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      argoCd: Schema.optionalKey(optionalRestJsonMember(UpdateArgoCdConfig)),
-      ack: Schema.optionalKey(optionalRestJsonMember(UpdateAckConfig)),
+    Struct({
+      argoCd: optionalKey(optionalRestJsonMember(UpdateArgoCdConfig)),
+      ack: optionalKey(optionalRestJsonMember(UpdateAckConfig)),
     }).annotate({ identifier: "UpdateCapabilityConfiguration" }),
 );
 
@@ -5077,8 +4487,8 @@ export type UpdateCapabilityConfiguration =
   typeof UpdateCapabilityConfiguration.Type;
 
 export const KubeSchedulerVersionConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    nodeResourcesFit: Schema.optionalKey(
+  Struct({
+    nodeResourcesFit: optionalKey(
       optionalRestJsonMember(NodeResourcesFitVersionConfig),
     ),
   }).annotate({ identifier: "KubeSchedulerVersionConfig" }),
@@ -5088,8 +4498,8 @@ export type KubeSchedulerVersionConfig = typeof KubeSchedulerVersionConfig.Type;
 
 export const CreateCapabilityResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      capability: Schema.optionalKey(optionalRestJsonMember(Capability)),
+    Struct({
+      capability: optionalKey(optionalRestJsonMember(Capability)),
     }),
 );
 
@@ -5108,17 +4518,15 @@ export type DescribeCapabilityResponseContent =
   typeof DescribeCapabilityResponseContent.Type;
 
 export const UpdateCapabilityRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterName: Schema.String,
-    capabilityName: Schema.String,
-    roleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    configuration: Schema.optionalKey(
+  Struct({
+    clusterName: Schema_String,
+    capabilityName: Schema_String,
+    roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    configuration: optionalKey(
       optionalRestJsonMember(UpdateCapabilityConfiguration),
     ),
-    clientRequestToken: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    deletePropagationPolicy: Schema.optionalKey(
+    clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    deletePropagationPolicy: optionalKey(
       optionalRestJsonMember(CapabilityDeletePropagationPolicy),
     ),
   }),
@@ -5127,14 +4535,14 @@ export const UpdateCapabilityRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateCapabilityRequest = typeof UpdateCapabilityRequest.Type;
 
 export const ControlPlaneConfigInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    kubeApiServerConfig: Schema.optionalKey(
+  Struct({
+    kubeApiServerConfig: optionalKey(
       optionalRestJsonMember(KubeApiServerVersionConfig),
     ),
-    kubeSchedulerConfig: Schema.optionalKey(
+    kubeSchedulerConfig: optionalKey(
       optionalRestJsonMember(KubeSchedulerVersionConfig),
     ),
-    kubeControllerManagerConfig: Schema.optionalKey(
+    kubeControllerManagerConfig: optionalKey(
       optionalRestJsonMember(KubeControllerManagerVersionConfig),
     ),
   }).annotate({ identifier: "ControlPlaneConfigInfo" }),
@@ -5144,30 +4552,18 @@ export type ControlPlaneConfigInfo = typeof ControlPlaneConfigInfo.Type;
 
 export const ControlPlaneScalingTierInfo = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      tierName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      apiRequestConcurrency: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+    Struct({
+      tierName: optionalKey(optionalRestJsonMember(Schema_String)),
+      apiRequestConcurrency: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      podSchedulingRatePerSecond: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+      podSchedulingRatePerSecond: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      clusterDatabaseSizeGb: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+      clusterDatabaseSizeGb: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      controlPlaneComponentConfigOverrides: Schema.optionalKey(
+      controlPlaneComponentConfigOverrides: optionalKey(
         optionalRestJsonMember(ControlPlaneConfigInfo),
       ),
     }).annotate({ identifier: "ControlPlaneScalingTierInfo" }),
@@ -5177,54 +4573,40 @@ export type ControlPlaneScalingTierInfo =
   typeof ControlPlaneScalingTierInfo.Type;
 
 export const ClusterVersionInformation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    clusterVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    clusterType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    defaultPlatformVersion: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+  Struct({
+    clusterVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    clusterType: optionalKey(optionalRestJsonMember(Schema_String)),
+    defaultPlatformVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    defaultVersion: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    defaultVersion: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-    ),
-    releaseDate: Schema.optionalKey(
+    releaseDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    endOfStandardSupportDate: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    endOfExtendedSupportDate: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    status: optionalKey(optionalRestJsonMember(ClusterVersionStatus)),
+    versionStatus: optionalKey(optionalRestJsonMember(VersionStatus)),
+    kubernetesPatchVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    controlPlaneScalingTiers: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(ControlPlaneScalingTierInfo).check(
+          isMinLength(0),
+          isMaxLength(10),
         ),
       ),
     ),
-    endOfStandardSupportDate: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    endOfExtendedSupportDate: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    status: Schema.optionalKey(optionalRestJsonMember(ClusterVersionStatus)),
-    versionStatus: Schema.optionalKey(optionalRestJsonMember(VersionStatus)),
-    kubernetesPatchVersion: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    controlPlaneScalingTiers: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Array(ControlPlaneScalingTierInfo).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(10).annotate({
-            expected: "a value with a length of at most 10",
-          }),
-        ),
-      ),
-    ),
-    controlPlaneComponentConfig: Schema.optionalKey(
+    controlPlaneComponentConfig: optionalKey(
       optionalRestJsonMember(ControlPlaneConfigInfo),
     ),
   }).annotate({ identifier: "ClusterVersionInformation" }),
@@ -5234,10 +4616,10 @@ export type ClusterVersionInformation = typeof ClusterVersionInformation.Type;
 
 export const DescribeClusterVersionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      clusterVersions: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(ClusterVersionInformation)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      clusterVersions: optionalKey(
+        optionalRestJsonMember(Schema_Array(ClusterVersionInformation)),
       ),
     }),
   );

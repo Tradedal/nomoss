@@ -5,65 +5,77 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonEventPayload } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { flow as FxFunction_flow } from "effect/Function";
+import { map } from "effect/Effect";
+import { flow } from "effect/Function";
 import {
-  Empty as HttpApiSchema_Empty,
-  StreamUint8Array as HttpApiSchema_StreamUint8Array,
-  WithHeaders as HttpApiSchema_WithHeaders,
+  Empty,
+  StreamUint8Array,
+  WithHeaders,
 } from "effect/http-api/HttpApiSchema";
 import {
-  encodeKeys as FxSchema_encodeKeys,
-  Literal as FxSchema_Literal,
-  requiredKey as FxSchema_requiredKey,
-  Struct as FxSchema_Struct,
-  toCodecStringTree as FxSchema_toCodecStringTree,
-  toTaggedUnion as FxSchema_toTaggedUnion,
-  Union as FxSchema_Union,
+  encodeKeys,
+  Literal,
+  requiredKey,
+  Struct,
+  toCodecStringTree,
+  toTaggedUnion,
+  Union,
 } from "effect/Schema";
+import { assign, pick } from "effect/Struct";
 import {
-  assign as FxStruct_assign,
-  pick as FxStruct_pick,
-} from "effect/Struct";
-import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ActivateSubscriptionInput as Schemas_ActivateSubscriptionInput,
-  ActivateSubscriptionResponseContent as Schemas_ActivateSubscriptionResponseContent,
-  ConflictException as Schemas_ConflictException,
-  CreateDomainInput as Schemas_CreateDomainInput,
-  CreateDomainResponseContent as Schemas_CreateDomainResponseContent,
-  CreateSubscriptionInput as Schemas_CreateSubscriptionInput,
-  CreateSubscriptionResponseContent as Schemas_CreateSubscriptionResponseContent,
-  DeactivateSubscriptionInput as Schemas_DeactivateSubscriptionInput,
-  DeactivateSubscriptionResponseContent as Schemas_DeactivateSubscriptionResponseContent,
-  DeleteDomainInput as Schemas_DeleteDomainInput,
-  DeleteDomainResponseContent as Schemas_DeleteDomainResponseContent,
-  GetDomainInput as Schemas_GetDomainInput,
-  GetDomainResponseContent as Schemas_GetDomainResponseContent,
-  GetMedicalScribeListeningSessionInput as Schemas_GetMedicalScribeListeningSessionInput,
-  GetMedicalScribeListeningSessionResponseContent as Schemas_GetMedicalScribeListeningSessionResponseContent,
-  GetPatientInsightsJobRequest as Schemas_GetPatientInsightsJobRequest,
-  GetPatientInsightsJobResponseContent as Schemas_GetPatientInsightsJobResponseContent,
-  GetSubscriptionInput as Schemas_GetSubscriptionInput,
-  GetSubscriptionResponseContent as Schemas_GetSubscriptionResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListDomainsInput as Schemas_ListDomainsInput,
-  ListDomainsResponseContent as Schemas_ListDomainsResponseContent,
-  ListSubscriptionsInput as Schemas_ListSubscriptionsInput,
-  ListSubscriptionsResponseContent as Schemas_ListSubscriptionsResponseContent,
-  ListTagsForResourceInput as Schemas_ListTagsForResourceInput,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  MedicalScribeTranscriptEvent as Schemas_MedicalScribeTranscriptEvent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartMedicalScribeListeningSessionInput as Schemas_StartMedicalScribeListeningSessionInput,
-  StartMedicalScribeListeningSessionOutput as Schemas_StartMedicalScribeListeningSessionOutput,
-  StartPatientInsightsJobRequest as Schemas_StartPatientInsightsJobRequest,
-  StartPatientInsightsJobResponseContent as Schemas_StartPatientInsightsJobResponseContent,
-  TagResourceInput as Schemas_TagResourceInput,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceInput as Schemas_UntagResourceInput,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ActivateSubscriptionInput,
+  ActivateSubscriptionResponseContent,
+  ConflictException,
+  CreateDatasetInput,
+  CreateDatasetResponseContent,
+  CreateDomainInput,
+  CreateDomainResponseContent,
+  CreateSubscriptionInput,
+  CreateSubscriptionResponseContent,
+  DeactivateSubscriptionInput,
+  DeactivateSubscriptionResponseContent,
+  DeleteDatasetInput,
+  DeleteDatasetResponseContent,
+  DeleteDomainInput,
+  DeleteDomainResponseContent,
+  GetDatasetInput,
+  GetDatasetResponseContent,
+  GetDomainInput,
+  GetDomainResponseContent,
+  GetMedicalCodingJobRequest,
+  GetMedicalCodingJobResponseContent,
+  GetMedicalScribeListeningSessionInput,
+  GetMedicalScribeListeningSessionResponseContent,
+  GetPatientInsightsJobRequest,
+  GetPatientInsightsJobResponseContent,
+  GetSubscriptionInput,
+  GetSubscriptionResponseContent,
+  InternalServerException,
+  ListDatasetsInput,
+  ListDatasetsResponseContent,
+  ListDomainsInput,
+  ListDomainsResponseContent,
+  ListSubscriptionsInput,
+  ListSubscriptionsResponseContent,
+  ListTagsForResourceInput,
+  ListTagsForResourceResponseContent,
+  MedicalScribeChecklistEvent,
+  MedicalScribePeriodontalChartEvent,
+  MedicalScribeTranscriptEvent,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  StartMedicalCodingJobRequest,
+  StartMedicalCodingJobResponseContent,
+  StartMedicalScribeListeningSessionInput,
+  StartMedicalScribeListeningSessionOutput,
+  StartPatientInsightsJobRequest,
+  StartPatientInsightsJobResponseContent,
+  SubmitFeedbackRequest,
+  TagResourceInput,
+  ThrottlingException,
+  UntagResourceInput,
+  ValidationException,
 } from "./schemas.js";
 
 export const connectHealthService: AwsServiceDefinition = {
@@ -146,31 +158,37 @@ export const connectHealthService: AwsServiceDefinition = {
 const connectHealthErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const connectHealthErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const connectHealthErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const connectHealthErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
+};
+
+const connectHealthErrorConflictException = {
+  name: "ConflictException",
+  retryable: null,
+  schema: ConflictException,
 };
 
 const connectHealthErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const connectHealthErrorThrottlingException = {
@@ -178,13 +196,7 @@ const connectHealthErrorThrottlingException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas_ThrottlingException,
-};
-
-const connectHealthErrorConflictException = {
-  name: "ConflictException",
-  retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ThrottlingException,
 };
 
 const activateSubscriptionOperation = () =>
@@ -196,16 +208,44 @@ const activateSubscriptionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ActivateSubscriptionInput.mapFields(
-        FxStruct_pick(["subscriptionId", "domainId"]),
+      params: ActivateSubscriptionInput.mapFields(
+        pick(["subscriptionId", "domainId"]),
       ),
     },
-    input: Schemas_ActivateSubscriptionInput,
-    output: Schemas_ActivateSubscriptionResponseContent,
+    input: ActivateSubscriptionInput,
+    output: ActivateSubscriptionResponseContent,
     errors: [
       connectHealthErrorAccessDeniedException,
       connectHealthErrorInternalServerException,
       connectHealthErrorResourceNotFoundException,
+      connectHealthErrorValidationException,
+    ],
+  }) as const;
+
+const createDatasetOperation = () =>
+  ({
+    name: "CreateDataset",
+    method: "POST",
+    path: "/domains/:domainId/datasets",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 201,
+    },
+    requestFields: {
+      params: CreateDatasetInput.mapFields(pick(["domainId"])),
+      payload: CreateDatasetInput.mapFields(
+        pick(["clientToken", "name", "config"]),
+      ),
+    },
+    input: CreateDatasetInput,
+    output: CreateDatasetResponseContent,
+    errors: [
+      connectHealthErrorAccessDeniedException,
+      connectHealthErrorConflictException,
+      connectHealthErrorInternalServerException,
+      connectHealthErrorResourceNotFoundException,
+      connectHealthErrorServiceQuotaExceededException,
+      connectHealthErrorThrottlingException,
       connectHealthErrorValidationException,
     ],
   }) as const;
@@ -219,17 +259,12 @@ const createDomainOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateDomainInput.mapFields(
-        FxStruct_pick([
-          "webAppSetupConfiguration",
-          "kmsKeyArn",
-          "name",
-          "tags",
-        ]),
+      payload: CreateDomainInput.mapFields(
+        pick(["webAppSetupConfiguration", "kmsKeyArn", "name", "tags"]),
       ),
     },
-    input: Schemas_CreateDomainInput,
-    output: Schemas_CreateDomainResponseContent,
+    input: CreateDomainInput,
+    output: CreateDomainResponseContent,
     errors: [connectHealthErrorServiceQuotaExceededException],
   }) as const;
 
@@ -242,12 +277,10 @@ const createSubscriptionOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateSubscriptionInput.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
+      params: CreateSubscriptionInput.mapFields(pick(["domainId"])),
     },
-    input: Schemas_CreateSubscriptionInput,
-    output: Schemas_CreateSubscriptionResponseContent,
+    input: CreateSubscriptionInput,
+    output: CreateSubscriptionResponseContent,
     errors: [
       connectHealthErrorAccessDeniedException,
       connectHealthErrorInternalServerException,
@@ -266,16 +299,39 @@ const deactivateSubscriptionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeactivateSubscriptionInput.mapFields(
-        FxStruct_pick(["subscriptionId", "domainId"]),
+      params: DeactivateSubscriptionInput.mapFields(
+        pick(["subscriptionId", "domainId"]),
       ),
     },
-    input: Schemas_DeactivateSubscriptionInput,
-    output: Schemas_DeactivateSubscriptionResponseContent,
+    input: DeactivateSubscriptionInput,
+    output: DeactivateSubscriptionResponseContent,
     errors: [
       connectHealthErrorAccessDeniedException,
       connectHealthErrorInternalServerException,
       connectHealthErrorResourceNotFoundException,
+      connectHealthErrorValidationException,
+    ],
+  }) as const;
+
+const deleteDatasetOperation = () =>
+  ({
+    name: "DeleteDataset",
+    method: "DELETE",
+    path: "/domains/:domainId/datasets/:datasetId",
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      params: DeleteDatasetInput.mapFields(pick(["datasetId", "domainId"])),
+    },
+    input: DeleteDatasetInput,
+    output: DeleteDatasetResponseContent,
+    errors: [
+      connectHealthErrorAccessDeniedException,
+      connectHealthErrorConflictException,
+      connectHealthErrorInternalServerException,
+      connectHealthErrorResourceNotFoundException,
+      connectHealthErrorThrottlingException,
       connectHealthErrorValidationException,
     ],
   }) as const;
@@ -289,11 +345,33 @@ const deleteDomainOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteDomainInput.mapFields(FxStruct_pick(["domainId"])),
+      params: DeleteDomainInput.mapFields(pick(["domainId"])),
     },
-    input: Schemas_DeleteDomainInput,
-    output: Schemas_DeleteDomainResponseContent,
+    input: DeleteDomainInput,
+    output: DeleteDomainResponseContent,
     errors: [connectHealthErrorResourceNotFoundException],
+  }) as const;
+
+const getDatasetOperation = () =>
+  ({
+    name: "GetDataset",
+    method: "GET",
+    path: "/domains/:domainId/datasets/:datasetId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetDatasetInput.mapFields(pick(["datasetId", "domainId"])),
+    },
+    input: GetDatasetInput,
+    output: GetDatasetResponseContent,
+    errors: [
+      connectHealthErrorAccessDeniedException,
+      connectHealthErrorInternalServerException,
+      connectHealthErrorResourceNotFoundException,
+      connectHealthErrorThrottlingException,
+      connectHealthErrorValidationException,
+    ],
   }) as const;
 
 const getDomainOperation = () =>
@@ -305,11 +383,34 @@ const getDomainOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDomainInput.mapFields(FxStruct_pick(["domainId"])),
+      params: GetDomainInput.mapFields(pick(["domainId"])),
     },
-    input: Schemas_GetDomainInput,
-    output: Schemas_GetDomainResponseContent,
+    input: GetDomainInput,
+    output: GetDomainResponseContent,
     errors: [connectHealthErrorResourceNotFoundException],
+  }) as const;
+
+const getMedicalCodingJobOperation = () =>
+  ({
+    hostPrefix: "runtime.",
+    name: "GetMedicalCodingJob",
+    method: "GET",
+    path: "/domain/:domainId/medical-coding-job/:jobId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetMedicalCodingJobRequest.mapFields(pick(["jobId", "domainId"])),
+    },
+    input: GetMedicalCodingJobRequest,
+    output: GetMedicalCodingJobResponseContent,
+    errors: [
+      connectHealthErrorAccessDeniedException,
+      connectHealthErrorInternalServerException,
+      connectHealthErrorResourceNotFoundException,
+      connectHealthErrorThrottlingException,
+      connectHealthErrorValidationException,
+    ],
   }) as const;
 
 const getMedicalScribeListeningSessionOperation = () =>
@@ -322,12 +423,12 @@ const getMedicalScribeListeningSessionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetMedicalScribeListeningSessionInput.mapFields(
-        FxStruct_pick(["sessionId", "subscriptionId", "domainId"]),
+      params: GetMedicalScribeListeningSessionInput.mapFields(
+        pick(["sessionId", "subscriptionId", "domainId"]),
       ),
     },
-    input: Schemas_GetMedicalScribeListeningSessionInput,
-    output: Schemas_GetMedicalScribeListeningSessionResponseContent,
+    input: GetMedicalScribeListeningSessionInput,
+    output: GetMedicalScribeListeningSessionResponseContent,
     errors: [
       connectHealthErrorAccessDeniedException,
       connectHealthErrorInternalServerException,
@@ -347,12 +448,12 @@ const getPatientInsightsJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetPatientInsightsJobRequest.mapFields(
-        FxStruct_pick(["jobId", "domainId"]),
+      params: GetPatientInsightsJobRequest.mapFields(
+        pick(["jobId", "domainId"]),
       ),
     },
-    input: Schemas_GetPatientInsightsJobRequest,
-    output: Schemas_GetPatientInsightsJobResponseContent,
+    input: GetPatientInsightsJobRequest,
+    output: GetPatientInsightsJobResponseContent,
     errors: [
       connectHealthErrorAccessDeniedException,
       connectHealthErrorInternalServerException,
@@ -371,16 +472,45 @@ const getSubscriptionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSubscriptionInput.mapFields(
-        FxStruct_pick(["subscriptionId", "domainId"]),
+      params: GetSubscriptionInput.mapFields(
+        pick(["subscriptionId", "domainId"]),
       ),
     },
-    input: Schemas_GetSubscriptionInput,
-    output: Schemas_GetSubscriptionResponseContent,
+    input: GetSubscriptionInput,
+    output: GetSubscriptionResponseContent,
     errors: [
       connectHealthErrorAccessDeniedException,
       connectHealthErrorInternalServerException,
       connectHealthErrorResourceNotFoundException,
+      connectHealthErrorValidationException,
+    ],
+  }) as const;
+
+const listDatasetsOperation = () =>
+  ({
+    name: "ListDatasets",
+    method: "GET",
+    path: "/domains/:domainId/datasets",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: ListDatasetsInput.mapFields(pick(["domainId"])),
+      query: ListDatasetsInput.mapFields(
+        pick(["nextToken", "maxResults", "type"]),
+      ),
+    },
+    input: ListDatasetsInput,
+    output: ListDatasetsResponseContent,
+    errors: [
+      connectHealthErrorAccessDeniedException,
+      connectHealthErrorInternalServerException,
+      connectHealthErrorResourceNotFoundException,
+      connectHealthErrorThrottlingException,
       connectHealthErrorValidationException,
     ],
   }) as const;
@@ -398,12 +528,12 @@ const listDomainsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListDomainsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "status"]),
+      query: ListDomainsInput.mapFields(
+        pick(["maxResults", "nextToken", "status"]),
       ),
     },
-    input: Schemas_ListDomainsInput,
-    output: Schemas_ListDomainsResponseContent,
+    input: ListDomainsInput,
+    output: ListDomainsResponseContent,
     errors: [],
   }) as const;
 
@@ -420,15 +550,13 @@ const listSubscriptionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListSubscriptionsInput.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
-      query: Schemas_ListSubscriptionsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      params: ListSubscriptionsInput.mapFields(pick(["domainId"])),
+      query: ListSubscriptionsInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListSubscriptionsInput,
-    output: Schemas_ListSubscriptionsResponseContent,
+    input: ListSubscriptionsInput,
+    output: ListSubscriptionsResponseContent,
     errors: [
       connectHealthErrorAccessDeniedException,
       connectHealthErrorInternalServerException,
@@ -446,13 +574,46 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
+      params: ListTagsForResourceInput.mapFields(pick(["resourceArn"])),
+    },
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceResponseContent,
+    errors: [],
+  }) as const;
+
+const startMedicalCodingJobOperation = () =>
+  ({
+    hostPrefix: "runtime.",
+    name: "StartMedicalCodingJob",
+    method: "POST",
+    path: "/domain/:domainId/medical-coding-job",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: StartMedicalCodingJobRequest.mapFields(pick(["domainId"])),
+      payload: StartMedicalCodingJobRequest.mapFields(
+        pick([
+          "clientToken",
+          "encounterContext",
+          "patientContext",
+          "datasetId",
+          "text",
+          "outputDataConfig",
+        ]),
       ),
     },
-    input: Schemas_ListTagsForResourceInput,
-    output: Schemas_ListTagsForResourceResponseContent,
-    errors: [],
+    input: StartMedicalCodingJobRequest,
+    output: StartMedicalCodingJobResponseContent,
+    errors: [
+      connectHealthErrorAccessDeniedException,
+      connectHealthErrorConflictException,
+      connectHealthErrorInternalServerException,
+      connectHealthErrorResourceNotFoundException,
+      connectHealthErrorThrottlingException,
+      connectHealthErrorValidationException,
+    ],
   }) as const;
 
 const startMedicalScribeListeningSessionOperation = () =>
@@ -466,8 +627,8 @@ const startMedicalScribeListeningSessionOperation = () =>
       status: 200,
     },
     requestFields: {
-      headers: Schemas_StartMedicalScribeListeningSessionInput.mapFields(
-        FxStruct_pick([
+      headers: StartMedicalScribeListeningSessionInput.mapFields(
+        pick([
           "sessionId",
           "mediaEncoding",
           "subscriptionId",
@@ -476,7 +637,7 @@ const startMedicalScribeListeningSessionOperation = () =>
           "mediaSampleRateHertz",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           sessionId: "x-amzn-medscribe-session-id",
           mediaEncoding: "x-amzn-medscribe-media-encoding",
           subscriptionId: "x-amzn-medscribe-subscription-id",
@@ -487,23 +648,23 @@ const startMedicalScribeListeningSessionOperation = () =>
       ),
       streamPayload: {
         member: "inputStream",
-        input: Schemas_StartMedicalScribeListeningSessionInput,
-        events: FxSchema_requiredKey(
-          Schemas_StartMedicalScribeListeningSessionInput.fields.inputStream,
+        input: StartMedicalScribeListeningSessionInput,
+        events: requiredKey(
+          StartMedicalScribeListeningSessionInput.fields.inputStream,
         ).event,
-        schema: HttpApiSchema_StreamUint8Array({
+        schema: StreamUint8Array({
           contentType: "application/vnd.amazon.eventstream",
         }),
       },
     },
-    input: Schemas_StartMedicalScribeListeningSessionInput,
-    output: HttpApiSchema_WithHeaders(
-      HttpApiSchema_StreamUint8Array({
+    input: StartMedicalScribeListeningSessionInput,
+    output: WithHeaders(
+      StreamUint8Array({
         contentType: "application/vnd.amazon.eventstream",
       }),
-      FxSchema_toCodecStringTree(
-        Schemas_StartMedicalScribeListeningSessionOutput.mapFields(
-          FxStruct_pick([
+      toCodecStringTree(
+        StartMedicalScribeListeningSessionOutput.mapFields(
+          pick([
             "sessionId",
             "domainId",
             "subscriptionId",
@@ -513,7 +674,7 @@ const startMedicalScribeListeningSessionOperation = () =>
             "mediaEncoding",
           ]),
         ).pipe(
-          FxSchema_encodeKeys({
+          encodeKeys({
             sessionId: "x-amzn-medscribe-session-id",
             domainId: "x-amzn-medscribe-domain-id",
             subscriptionId: "x-amzn-medscribe-subscription-id",
@@ -546,11 +707,9 @@ const startPatientInsightsJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartPatientInsightsJobRequest.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
-      payload: Schemas_StartPatientInsightsJobRequest.mapFields(
-        FxStruct_pick([
+      params: StartPatientInsightsJobRequest.mapFields(pick(["domainId"])),
+      payload: StartPatientInsightsJobRequest.mapFields(
+        pick([
           "insightsContext",
           "clientToken",
           "encounterContext",
@@ -561,11 +720,46 @@ const startPatientInsightsJobOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartPatientInsightsJobRequest,
-    output: Schemas_StartPatientInsightsJobResponseContent,
+    input: StartPatientInsightsJobRequest,
+    output: StartPatientInsightsJobResponseContent,
     errors: [
       connectHealthErrorAccessDeniedException,
       connectHealthErrorConflictException,
+      connectHealthErrorInternalServerException,
+      connectHealthErrorResourceNotFoundException,
+      connectHealthErrorThrottlingException,
+      connectHealthErrorValidationException,
+    ],
+  }) as const;
+
+const submitFeedbackOperation = () =>
+  ({
+    hostPrefix: "runtime.",
+    name: "SubmitFeedback",
+    method: "POST",
+    path: "/domain/:domainId/feedback",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      params: SubmitFeedbackRequest.mapFields(pick(["domainId"])),
+      payload: SubmitFeedbackRequest.mapFields(
+        pick([
+          "artifactType",
+          "comments",
+          "clientToken",
+          "artifactSourceId",
+          "signedArtifactS3Uri",
+          "subscriptionId",
+          "generatedArtifactS3Uri",
+        ]),
+      ),
+    },
+    input: SubmitFeedbackRequest,
+    output: Empty(202),
+    errors: [
+      connectHealthErrorAccessDeniedException,
       connectHealthErrorInternalServerException,
       connectHealthErrorResourceNotFoundException,
       connectHealthErrorThrottlingException,
@@ -582,13 +776,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceInput.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceInput.mapFields(pick(["resourceArn"])),
+      payload: TagResourceInput.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceInput,
-    output: HttpApiSchema_Empty(204),
+    input: TagResourceInput,
+    output: Empty(204),
     errors: [],
   }) as const;
 
@@ -601,55 +793,77 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UntagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceInput.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceInput.mapFields(pick(["resourceArn"])),
+      query: UntagResourceInput.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceInput,
-    output: HttpApiSchema_Empty(204),
+    input: UntagResourceInput,
+    output: Empty(204),
     errors: [],
   }) as const;
 
 /** Activates a Subscription to enable billing for a user. */
 export const makeActivateSubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(activateSubscriptionOperation()),
+  );
+
+/** Creates a Dataset in a Domain and starts building it. A new dataset has the status CREATING. When it's ready to use, its status changes to ACTIVE, or to CREATE_FAILED if it fails to build. To check the status, call GetDataset. */
+export const makeCreateDataset = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(connectHealthService)(createDatasetOperation()),
   );
 
 /** Creates a new Domain for managing HealthAgent resources. */
 export const makeCreateDomain = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(createDomainOperation()),
   );
 
 /** Creates a new Subscription within a Domain for billing and user management. */
 export const makeCreateSubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(createSubscriptionOperation()),
   );
 
 /** Deactivates a Subscription to stop billing for a user. */
 export const makeDeactivateSubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(deactivateSubscriptionOperation()),
+  );
+
+/** Starts deleting a Dataset and the resources that Amazon Connect Health built for it. You can delete a dataset whose status is ACTIVE, CREATE_FAILED, or DELETE_FAILED. The dataset moves to DELETING, and then to DELETED. If the delete fails, the dataset moves to DELETE_FAILED, and you can call DeleteDataset again. */
+export const makeDeleteDataset = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(connectHealthService)(deleteDatasetOperation()),
   );
 
 /** Deletes a Domain and all associated resources. */
 export const makeDeleteDomain = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(deleteDomainOperation()),
+  );
+
+/** Retrieves information about a Dataset, including its status and, after it is built, its results. A dataset whose status is DELETED returns ResourceNotFoundException. */
+export const makeGetDataset = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(connectHealthService)(getDatasetOperation()),
   );
 
 /** Retrieves information about a Domain. */
 export const makeGetDomain = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(getDomainOperation()),
+  );
+
+/** Retrieves information about a medical coding job, including its status and, when it succeeds, the location of its results. */
+export const makeGetMedicalCodingJob = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(connectHealthService)(getMedicalCodingJobOperation()),
   );
 
 /** Retrieves details about an existing Medical Scribe listening session */
 export const makeGetMedicalScribeListeningSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(
       getMedicalScribeListeningSessionOperation(),
     ),
@@ -657,157 +871,201 @@ export const makeGetMedicalScribeListeningSession = () =>
 
 /** Get details of a started patient insights job. */
 export const makeGetPatientInsightsJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(getPatientInsightsJobOperation()),
   );
 
 /** Retrieves information about a Subscription. */
 export const makeGetSubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(getSubscriptionOperation()),
+  );
+
+/** Lists the Datasets in a Domain. You can list only the datasets of one type. The operation doesn't return datasets whose status is DELETED, and the order of the results isn't specified. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listDatasetsPages to read subsequent pages. */
+export const makeListDatasets = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(connectHealthService)(listDatasetsOperation()),
   );
 
 /** Lists Domains for a given account. This call returns one page. Use listDomainsPages to read subsequent pages. */
 export const makeListDomains = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(listDomainsOperation()),
   );
 
 /** Lists all Subscriptions within a Domain. This call returns one page. Use listSubscriptionsPages to read subsequent pages. */
 export const makeListSubscriptions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(listSubscriptionsOperation()),
   );
 
 /** Lists the tags associated with the specified resource */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(listTagsForResourceOperation()),
+  );
+
+/** Starts an asynchronous job that generates medical codes (ICD-10 and CPT) for clinical text. Call GetMedicalCodingJob to check the status of the job. When the job succeeds, Amazon Connect Health writes the results to the output Amazon S3 location. */
+export const makeStartMedicalCodingJob = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(connectHealthService)(startMedicalCodingJobOperation()),
   );
 
 /** Starts a new Medical Scribe listening session for real-time audio transcription The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
 export const makeStartMedicalScribeListeningSession = () =>
-  FxEffect_map(AwsClient, (aws) =>
-    FxFunction_flow(
+  map(AwsClient, (aws) =>
+    flow(
       aws.bindEventStreamResponseOperation(connectHealthService)(
         startMedicalScribeListeningSessionOperation(),
-        FxSchema_Union([
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("internalFailureException"),
-            payload: awsJsonEventPayload(Schemas_InternalServerException),
+        Union([
+          Struct({
+            eventType: Literal("checklistEvent"),
+            payload: awsJsonEventPayload(MedicalScribeChecklistEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("transcriptEvent"),
-            payload: awsJsonEventPayload(Schemas_MedicalScribeTranscriptEvent),
+          Struct({
+            eventType: Literal("internalFailureException"),
+            payload: awsJsonEventPayload(InternalServerException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("validationException"),
-            payload: awsJsonEventPayload(Schemas_ValidationException),
+          Struct({
+            eventType: Literal("periodontalChartEvent"),
+            payload: awsJsonEventPayload(MedicalScribePeriodontalChartEvent),
           }),
-        ]).pipe(FxSchema_toTaggedUnion("eventType")),
+          Struct({
+            eventType: Literal("transcriptEvent"),
+            payload: awsJsonEventPayload(MedicalScribeTranscriptEvent),
+          }),
+          Struct({
+            eventType: Literal("validationException"),
+            payload: awsJsonEventPayload(ValidationException),
+          }),
+        ]).pipe(toTaggedUnion("eventType")),
         readAwsEventStream,
       ),
-      FxEffect_map((response) =>
-        FxStruct_assign(response.headers, { responseStream: response.body }),
+      map((response) =>
+        assign(response.headers, { responseStream: response.body }),
       ),
     ),
   );
 
 /** Starts a new patient insights job. */
 export const makeStartPatientInsightsJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(startPatientInsightsJobOperation()),
+  );
+
+/** Submits feedback on a clinical document or a set of medical codes that Amazon Connect Health generated. Success means AWS accepted the request. */
+export const makeSubmitFeedback = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(connectHealthService)(submitFeedbackOperation()),
   );
 
 /** Associates the specified tags with the specified resource Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(tagResourceOperation()),
   );
 
 /** Removes the specified tags from the specified resource Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectHealthService)(untagResourceOperation()),
   );
 
 /** The makeConnectHealthClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeConnectHealthClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(connectHealthService);
-    const bindEventStreamResponseOperation =
-      aws.bindEventStreamResponseOperation(connectHealthService);
-    const bindOperationPages = aws.bindOperationPages(connectHealthService);
-    const listDomainsOperationDefinition = listDomainsOperation();
-    const listSubscriptionsOperationDefinition = listSubscriptionsOperation();
-    return {
-      /** Activates a Subscription to enable billing for a user. */
-      activateSubscription: bindOperation(activateSubscriptionOperation()),
-      /** Creates a new Domain for managing HealthAgent resources. */
-      createDomain: bindOperation(createDomainOperation()),
-      /** Creates a new Subscription within a Domain for billing and user management. */
-      createSubscription: bindOperation(createSubscriptionOperation()),
-      /** Deactivates a Subscription to stop billing for a user. */
-      deactivateSubscription: bindOperation(deactivateSubscriptionOperation()),
-      /** Deletes a Domain and all associated resources. */
-      deleteDomain: bindOperation(deleteDomainOperation()),
-      /** Retrieves information about a Domain. */
-      getDomain: bindOperation(getDomainOperation()),
-      /** Retrieves details about an existing Medical Scribe listening session */
-      getMedicalScribeListeningSession: bindOperation(
-        getMedicalScribeListeningSessionOperation(),
+export const makeConnectHealthClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(connectHealthService);
+  const bindEventStreamResponseOperation =
+    aws.bindEventStreamResponseOperation(connectHealthService);
+  const bindOperationPages = aws.bindOperationPages(connectHealthService);
+  const listDatasetsOperationDefinition = listDatasetsOperation();
+  const listDomainsOperationDefinition = listDomainsOperation();
+  const listSubscriptionsOperationDefinition = listSubscriptionsOperation();
+  return {
+    /** Activates a Subscription to enable billing for a user. */
+    activateSubscription: bindOperation(activateSubscriptionOperation()),
+    /** Creates a Dataset in a Domain and starts building it. A new dataset has the status CREATING. When it's ready to use, its status changes to ACTIVE, or to CREATE_FAILED if it fails to build. To check the status, call GetDataset. */
+    createDataset: bindOperation(createDatasetOperation()),
+    /** Creates a new Domain for managing HealthAgent resources. */
+    createDomain: bindOperation(createDomainOperation()),
+    /** Creates a new Subscription within a Domain for billing and user management. */
+    createSubscription: bindOperation(createSubscriptionOperation()),
+    /** Deactivates a Subscription to stop billing for a user. */
+    deactivateSubscription: bindOperation(deactivateSubscriptionOperation()),
+    /** Starts deleting a Dataset and the resources that Amazon Connect Health built for it. You can delete a dataset whose status is ACTIVE, CREATE_FAILED, or DELETE_FAILED. The dataset moves to DELETING, and then to DELETED. If the delete fails, the dataset moves to DELETE_FAILED, and you can call DeleteDataset again. */
+    deleteDataset: bindOperation(deleteDatasetOperation()),
+    /** Deletes a Domain and all associated resources. */
+    deleteDomain: bindOperation(deleteDomainOperation()),
+    /** Retrieves information about a Dataset, including its status and, after it is built, its results. A dataset whose status is DELETED returns ResourceNotFoundException. */
+    getDataset: bindOperation(getDatasetOperation()),
+    /** Retrieves information about a Domain. */
+    getDomain: bindOperation(getDomainOperation()),
+    /** Retrieves information about a medical coding job, including its status and, when it succeeds, the location of its results. */
+    getMedicalCodingJob: bindOperation(getMedicalCodingJobOperation()),
+    /** Retrieves details about an existing Medical Scribe listening session */
+    getMedicalScribeListeningSession: bindOperation(
+      getMedicalScribeListeningSessionOperation(),
+    ),
+    /** Get details of a started patient insights job. */
+    getPatientInsightsJob: bindOperation(getPatientInsightsJobOperation()),
+    /** Retrieves information about a Subscription. */
+    getSubscription: bindOperation(getSubscriptionOperation()),
+    /** Lists the Datasets in a Domain. You can list only the datasets of one type. The operation doesn't return datasets whose status is DELETED, and the order of the results isn't specified. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listDatasetsPages to read subsequent pages. */
+    listDatasets: bindOperation(listDatasetsOperationDefinition),
+    /** Lists Domains for a given account. This call returns one page. Use listDomainsPages to read subsequent pages. */
+    listDomains: bindOperation(listDomainsOperationDefinition),
+    /** Lists all Subscriptions within a Domain. This call returns one page. Use listSubscriptionsPages to read subsequent pages. */
+    listSubscriptions: bindOperation(listSubscriptionsOperationDefinition),
+    /** Lists the tags associated with the specified resource */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Starts an asynchronous job that generates medical codes (ICD-10 and CPT) for clinical text. Call GetMedicalCodingJob to check the status of the job. When the job succeeds, Amazon Connect Health writes the results to the output Amazon S3 location. */
+    startMedicalCodingJob: bindOperation(startMedicalCodingJobOperation()),
+    /** Starts a new Medical Scribe listening session for real-time audio transcription The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
+    startMedicalScribeListeningSession: flow(
+      bindEventStreamResponseOperation(
+        startMedicalScribeListeningSessionOperation(),
+        Union([
+          Struct({
+            eventType: Literal("checklistEvent"),
+            payload: awsJsonEventPayload(MedicalScribeChecklistEvent),
+          }),
+          Struct({
+            eventType: Literal("internalFailureException"),
+            payload: awsJsonEventPayload(InternalServerException),
+          }),
+          Struct({
+            eventType: Literal("periodontalChartEvent"),
+            payload: awsJsonEventPayload(MedicalScribePeriodontalChartEvent),
+          }),
+          Struct({
+            eventType: Literal("transcriptEvent"),
+            payload: awsJsonEventPayload(MedicalScribeTranscriptEvent),
+          }),
+          Struct({
+            eventType: Literal("validationException"),
+            payload: awsJsonEventPayload(ValidationException),
+          }),
+        ]).pipe(toTaggedUnion("eventType")),
+        readAwsEventStream,
       ),
-      /** Get details of a started patient insights job. */
-      getPatientInsightsJob: bindOperation(getPatientInsightsJobOperation()),
-      /** Retrieves information about a Subscription. */
-      getSubscription: bindOperation(getSubscriptionOperation()),
-      /** Lists Domains for a given account. This call returns one page. Use listDomainsPages to read subsequent pages. */
-      listDomains: bindOperation(listDomainsOperationDefinition),
-      /** Lists all Subscriptions within a Domain. This call returns one page. Use listSubscriptionsPages to read subsequent pages. */
-      listSubscriptions: bindOperation(listSubscriptionsOperationDefinition),
-      /** Lists the tags associated with the specified resource */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Starts a new Medical Scribe listening session for real-time audio transcription The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
-      startMedicalScribeListeningSession: FxFunction_flow(
-        bindEventStreamResponseOperation(
-          startMedicalScribeListeningSessionOperation(),
-          FxSchema_Union([
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("internalFailureException"),
-              payload: awsJsonEventPayload(Schemas_InternalServerException),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("transcriptEvent"),
-              payload: awsJsonEventPayload(
-                Schemas_MedicalScribeTranscriptEvent,
-              ),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("validationException"),
-              payload: awsJsonEventPayload(Schemas_ValidationException),
-            }),
-          ]).pipe(FxSchema_toTaggedUnion("eventType")),
-          readAwsEventStream,
-        ),
-        FxEffect_map((response) =>
-          FxStruct_assign(response.headers, { responseStream: response.body }),
-        ),
+      map((response) =>
+        assign(response.headers, { responseStream: response.body }),
       ),
-      /** Starts a new patient insights job. */
-      startPatientInsightsJob: bindOperation(
-        startPatientInsightsJobOperation(),
-      ),
-      /** Associates the specified tags with the specified resource Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes the specified tags from the specified resource Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDomainsPages: bindOperationPages(listDomainsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSubscriptionsPages: bindOperationPages(
-        listSubscriptionsOperationDefinition,
-      ),
-    };
-  },
-);
+    ),
+    /** Starts a new patient insights job. */
+    startPatientInsightsJob: bindOperation(startPatientInsightsJobOperation()),
+    /** Submits feedback on a clinical document or a set of medical codes that Amazon Connect Health generated. Success means AWS accepted the request. */
+    submitFeedback: bindOperation(submitFeedbackOperation()),
+    /** Associates the specified tags with the specified resource Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes the specified tags from the specified resource Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDatasetsPages: bindOperationPages(listDatasetsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDomainsPages: bindOperationPages(listDomainsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSubscriptionsPages: bindOperationPages(
+      listSubscriptionsOperationDefinition,
+    ),
+  };
+});

@@ -2,7 +2,7 @@
   "serviceName": "IoTManagedIntegrations",
   "smithy": {
     "specification": "refs/aws-api-models/models/iot-managed-integrations/service/2025-03-03/iot-managed-integrations-2025-03-03.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "cb04e17e3cefa1e1330b49e45c707aaf926944f038a48ff2509db3fa339160b6",
     "serviceId": "com.amazonaws.iotmanagedintegrations#IotManagedIntegrations",
     "corrections": [

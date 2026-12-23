@@ -2,7 +2,7 @@
   "serviceName": "Amp",
   "smithy": {
     "specification": "refs/aws-api-models/models/amp/service/2020-08-01/amp-2020-08-01.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "af69bd18c1189f3b66fea5233054074002c4ed7f98a8bf21bfe3365ae6c0a807",
     "serviceId": "com.amazonaws.amp#AmazonPrometheusService",
     "corrections": [

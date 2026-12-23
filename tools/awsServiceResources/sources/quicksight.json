@@ -1,8 +1,8 @@
 {
   "smithy": {
     "specification": "refs/aws-api-models/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "ce1452668716318c77651c5bbb4a26e06d85a31aa17e03410f0c97161359f534",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "c363c8db81ae6a029f98b2168629e11ad9693fa82b33d64120e02461ecc1ccc3",
     "serviceId": "com.amazonaws.quicksight#QuickSight_20180401",
     "corrections": [
       {

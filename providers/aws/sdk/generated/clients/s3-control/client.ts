@@ -1,10 +1,186 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
-import * as AwsXml from "@nomoss/aws-sdk/rest-xml-codecs";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as FxSchema from "effect/Schema";
-import * as FxStruct from "effect/Struct";
-import * as Schemas from "./schemas.js";
+import {
+  awsRestXmlDocument,
+  awsRestXmlPayload,
+  awsRestXmlRequest,
+  readWrappedRestXmlErrorDocument,
+} from "@nomoss/aws-sdk/rest-xml-codecs";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
+import { map } from "effect/Effect";
+import { Empty, encodeToWithHeaders } from "effect/http-api/HttpApiSchema";
+import { encodeKeys, toCodecStringTree } from "effect/Schema";
+import { assign, pick, renameKeys } from "effect/Struct";
+import {
+  AssociateAccessGrantsIdentityCenterRequest,
+  BadRequestException,
+  BucketAlreadyExists,
+  BucketAlreadyOwnedByYou,
+  CreateAccessGrantRequest,
+  CreateAccessGrantResult,
+  CreateAccessGrantsInstanceRequest,
+  CreateAccessGrantsInstanceResult,
+  CreateAccessGrantsLocationRequest,
+  CreateAccessGrantsLocationResult,
+  CreateAccessPointForObjectLambdaRequest,
+  CreateAccessPointForObjectLambdaResult,
+  CreateAccessPointRequest,
+  CreateAccessPointResult,
+  CreateBucketRequest,
+  CreateBucketResult,
+  CreateJobRequest,
+  CreateJobResult,
+  CreateMultiRegionAccessPointRequest,
+  CreateMultiRegionAccessPointResult,
+  CreateStorageLensGroupRequest,
+  DeleteAccessGrantRequest,
+  DeleteAccessGrantsInstanceRequest,
+  DeleteAccessGrantsInstanceResourcePolicyRequest,
+  DeleteAccessGrantsLocationRequest,
+  DeleteAccessPointForObjectLambdaRequest,
+  DeleteAccessPointPolicyForObjectLambdaRequest,
+  DeleteAccessPointPolicyRequest,
+  DeleteAccessPointRequest,
+  DeleteAccessPointScopeRequest,
+  DeleteBucketLifecycleConfigurationRequest,
+  DeleteBucketPolicyRequest,
+  DeleteBucketReplicationRequest,
+  DeleteBucketRequest,
+  DeleteBucketTaggingRequest,
+  DeleteJobTaggingRequest,
+  DeleteMultiRegionAccessPointRequest,
+  DeleteMultiRegionAccessPointResult,
+  DeletePublicAccessBlockRequest,
+  DeleteStorageLensConfigurationRequest,
+  DeleteStorageLensConfigurationTaggingRequest,
+  DeleteStorageLensGroupRequest,
+  DescribeJobRequest,
+  DescribeJobResult,
+  DescribeMultiRegionAccessPointOperationRequest,
+  DescribeMultiRegionAccessPointOperationResult,
+  DissociateAccessGrantsIdentityCenterRequest,
+  GetAccessGrantRequest,
+  GetAccessGrantResult,
+  GetAccessGrantsInstanceForPrefixRequest,
+  GetAccessGrantsInstanceForPrefixResult,
+  GetAccessGrantsInstanceRequest,
+  GetAccessGrantsInstanceResourcePolicyRequest,
+  GetAccessGrantsInstanceResourcePolicyResult,
+  GetAccessGrantsInstanceResult,
+  GetAccessGrantsLocationRequest,
+  GetAccessGrantsLocationResult,
+  GetAccessPointConfigurationForObjectLambdaRequest,
+  GetAccessPointConfigurationForObjectLambdaResult,
+  GetAccessPointForObjectLambdaRequest,
+  GetAccessPointForObjectLambdaResult,
+  GetAccessPointPolicyForObjectLambdaRequest,
+  GetAccessPointPolicyForObjectLambdaResult,
+  GetAccessPointPolicyRequest,
+  GetAccessPointPolicyResult,
+  GetAccessPointPolicyStatusForObjectLambdaRequest,
+  GetAccessPointPolicyStatusForObjectLambdaResult,
+  GetAccessPointPolicyStatusRequest,
+  GetAccessPointPolicyStatusResult,
+  GetAccessPointRequest,
+  GetAccessPointResult,
+  GetAccessPointScopeRequest,
+  GetAccessPointScopeResult,
+  GetBucketLifecycleConfigurationRequest,
+  GetBucketLifecycleConfigurationResult,
+  GetBucketPolicyRequest,
+  GetBucketPolicyResult,
+  GetBucketReplicationRequest,
+  GetBucketReplicationResult,
+  GetBucketRequest,
+  GetBucketResult,
+  GetBucketTaggingRequest,
+  GetBucketTaggingResult,
+  GetBucketVersioningRequest,
+  GetBucketVersioningResult,
+  GetDataAccessRequest,
+  GetDataAccessResult,
+  GetJobTaggingRequest,
+  GetJobTaggingResult,
+  GetMultiRegionAccessPointPolicyRequest,
+  GetMultiRegionAccessPointPolicyResult,
+  GetMultiRegionAccessPointPolicyStatusRequest,
+  GetMultiRegionAccessPointPolicyStatusResult,
+  GetMultiRegionAccessPointRequest,
+  GetMultiRegionAccessPointResult,
+  GetMultiRegionAccessPointRoutesRequest,
+  GetMultiRegionAccessPointRoutesResult,
+  GetPublicAccessBlockOutput,
+  GetPublicAccessBlockRequest,
+  GetStorageLensConfigurationRequest,
+  GetStorageLensConfigurationResult,
+  GetStorageLensConfigurationTaggingRequest,
+  GetStorageLensConfigurationTaggingResult,
+  GetStorageLensGroupRequest,
+  GetStorageLensGroupResult,
+  IdempotencyException,
+  InternalServiceException,
+  InvalidNextTokenException,
+  InvalidRequestException,
+  JobStatusException,
+  ListAccessGrantsInstancesRequest,
+  ListAccessGrantsInstancesResult,
+  ListAccessGrantsLocationsRequest,
+  ListAccessGrantsLocationsResult,
+  ListAccessGrantsRequest,
+  ListAccessGrantsResult,
+  ListAccessPointsForDirectoryBucketsRequest,
+  ListAccessPointsForDirectoryBucketsResult,
+  ListAccessPointsForObjectLambdaRequest,
+  ListAccessPointsForObjectLambdaResult,
+  ListAccessPointsRequest,
+  ListAccessPointsResult,
+  ListCallerAccessGrantsRequest,
+  ListCallerAccessGrantsResult,
+  ListJobsRequest,
+  ListJobsResult,
+  ListMultiRegionAccessPointsRequest,
+  ListMultiRegionAccessPointsResult,
+  ListRegionalBucketsRequest,
+  ListRegionalBucketsResult,
+  ListStorageLensConfigurationsRequest,
+  ListStorageLensConfigurationsResult,
+  ListStorageLensGroupsRequest,
+  ListStorageLensGroupsResult,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResult,
+  NoSuchPublicAccessBlockConfiguration,
+  NotFoundException,
+  PutAccessGrantsInstanceResourcePolicyRequest,
+  PutAccessGrantsInstanceResourcePolicyResult,
+  PutAccessPointConfigurationForObjectLambdaRequest,
+  PutAccessPointPolicyForObjectLambdaRequest,
+  PutAccessPointPolicyRequest,
+  PutAccessPointScopeRequest,
+  PutBucketLifecycleConfigurationRequest,
+  PutBucketPolicyRequest,
+  PutBucketReplicationRequest,
+  PutBucketTaggingRequest,
+  PutBucketVersioningRequest,
+  PutJobTaggingRequest,
+  PutMultiRegionAccessPointPolicyRequest,
+  PutMultiRegionAccessPointPolicyResult,
+  PutPublicAccessBlockRequest,
+  PutStorageLensConfigurationRequest,
+  PutStorageLensConfigurationTaggingRequest,
+  SubmitMultiRegionAccessPointRoutesRequest,
+  TagResourceRequest,
+  TooManyRequestsException,
+  TooManyTagsException,
+  UntagResourceRequest,
+  UpdateAccessGrantsLocationRequest,
+  UpdateAccessGrantsLocationResult,
+  UpdateJobPriorityRequest,
+  UpdateJobPriorityResult,
+  UpdateJobStatusRequest,
+  UpdateJobStatusResult,
+  UpdateStorageLensGroupRequest,
+} from "./schemas.js";
 import {
   s3ControlService,
   s3ControlServiceRoute1,
@@ -15,73 +191,73 @@ import {
 const s3ControlErrorBucketAlreadyExists = {
   name: "BucketAlreadyExists",
   retryable: null,
-  schema: Schemas.BucketAlreadyExists,
+  schema: BucketAlreadyExists,
 };
 
 const s3ControlErrorBucketAlreadyOwnedByYou = {
   name: "BucketAlreadyOwnedByYou",
   retryable: null,
-  schema: Schemas.BucketAlreadyOwnedByYou,
+  schema: BucketAlreadyOwnedByYou,
 };
 
 const s3ControlErrorBadRequestException = {
   name: "BadRequestException",
   retryable: null,
-  schema: Schemas.BadRequestException,
+  schema: BadRequestException,
 };
 
 const s3ControlErrorIdempotencyException = {
   name: "IdempotencyException",
   retryable: null,
-  schema: Schemas.IdempotencyException,
+  schema: IdempotencyException,
 };
 
 const s3ControlErrorInternalServiceException = {
   name: "InternalServiceException",
   retryable: null,
-  schema: Schemas.InternalServiceException,
+  schema: InternalServiceException,
 };
 
 const s3ControlErrorTooManyRequestsException = {
   name: "TooManyRequestsException",
   retryable: null,
-  schema: Schemas.TooManyRequestsException,
+  schema: TooManyRequestsException,
 };
 
 const s3ControlErrorNotFoundException = {
   name: "NotFoundException",
   retryable: null,
-  schema: Schemas.NotFoundException,
+  schema: NotFoundException,
 };
 
 const s3ControlErrorNoSuchPublicAccessBlockConfiguration = {
   name: "NoSuchPublicAccessBlockConfiguration",
   retryable: null,
-  schema: Schemas.NoSuchPublicAccessBlockConfiguration,
+  schema: NoSuchPublicAccessBlockConfiguration,
 };
 
 const s3ControlErrorInvalidNextTokenException = {
   name: "InvalidNextTokenException",
   retryable: null,
-  schema: Schemas.InvalidNextTokenException,
+  schema: InvalidNextTokenException,
 };
 
 const s3ControlErrorInvalidRequestException = {
   name: "InvalidRequestException",
   retryable: null,
-  schema: Schemas.InvalidRequestException,
+  schema: InvalidRequestException,
 };
 
 const s3ControlErrorTooManyTagsException = {
   name: "TooManyTagsException",
   retryable: null,
-  schema: Schemas.TooManyTagsException,
+  schema: TooManyTagsException,
 };
 
 const s3ControlErrorJobStatusException = {
   name: "JobStatusException",
   retryable: null,
-  schema: Schemas.JobStatusException,
+  schema: JobStatusException,
 };
 
 const associateAccessGrantsIdentityCenterOperation = () =>
@@ -92,18 +268,18 @@ const associateAccessGrantsIdentityCenterOperation = () =>
     path: "/v20180820/accessgrantsinstance/identitycenter",
     requestChecksum: {},
     requestFields: {
-      headers: Schemas.AssociateAccessGrantsIdentityCenterRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: AssociateAccessGrantsIdentityCenterRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.AssociateAccessGrantsIdentityCenterRequest.mapFields(
-          FxStruct.pick(["IdentityCenterArn"]),
+      payload: awsRestXmlRequest(
+        AssociateAccessGrantsIdentityCenterRequest.mapFields(
+          pick(["IdentityCenterArn"]),
         ),
-        Schemas.AssociateAccessGrantsIdentityCenterRequest.xmlFields([
+        AssociateAccessGrantsIdentityCenterRequest.xmlFields([
           "IdentityCenterArn",
         ]),
         {
@@ -120,10 +296,10 @@ const associateAccessGrantsIdentityCenterOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.AssociateAccessGrantsIdentityCenterRequest,
-    output: HttpApiSchema.Empty(200),
+    input: AssociateAccessGrantsIdentityCenterRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createAccessGrantOperation = () =>
@@ -134,16 +310,14 @@ const createAccessGrantOperation = () =>
     path: "/v20180820/accessgrantsinstance/grant",
     requestChecksum: {},
     requestFields: {
-      headers: Schemas.CreateAccessGrantRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      headers: CreateAccessGrantRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateAccessGrantRequest.mapFields(
-          FxStruct.pick([
+      payload: awsRestXmlRequest(
+        CreateAccessGrantRequest.mapFields(
+          pick([
             "Grantee",
             "AccessGrantsLocationConfiguration",
             "ApplicationArn",
@@ -153,7 +327,7 @@ const createAccessGrantOperation = () =>
             "AccessGrantsLocationId",
           ]),
         ),
-        Schemas.CreateAccessGrantRequest.xmlFields([
+        CreateAccessGrantRequest.xmlFields([
           "Grantee",
           "AccessGrantsLocationConfiguration",
           "ApplicationArn",
@@ -176,13 +350,13 @@ const createAccessGrantOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.CreateAccessGrantRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: CreateAccessGrantRequest,
+    output: awsRestXmlDocument(
       "CreateAccessGrantResult",
-      Schemas.CreateAccessGrantResult,
+      CreateAccessGrantResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createAccessGrantsInstanceOperation = () =>
@@ -193,18 +367,18 @@ const createAccessGrantsInstanceOperation = () =>
     path: "/v20180820/accessgrantsinstance",
     requestChecksum: {},
     requestFields: {
-      headers: Schemas.CreateAccessGrantsInstanceRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: CreateAccessGrantsInstanceRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateAccessGrantsInstanceRequest.mapFields(
-          FxStruct.pick(["IdentityCenterArn", "Tags"]),
+      payload: awsRestXmlRequest(
+        CreateAccessGrantsInstanceRequest.mapFields(
+          pick(["IdentityCenterArn", "Tags"]),
         ),
-        Schemas.CreateAccessGrantsInstanceRequest.xmlFields([
+        CreateAccessGrantsInstanceRequest.xmlFields([
           "IdentityCenterArn",
           "Tags",
         ]),
@@ -222,13 +396,13 @@ const createAccessGrantsInstanceOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.CreateAccessGrantsInstanceRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: CreateAccessGrantsInstanceRequest,
+    output: awsRestXmlDocument(
       "CreateAccessGrantsInstanceResult",
-      Schemas.CreateAccessGrantsInstanceResult,
+      CreateAccessGrantsInstanceResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createAccessGrantsLocationOperation = () =>
@@ -239,18 +413,18 @@ const createAccessGrantsLocationOperation = () =>
     path: "/v20180820/accessgrantsinstance/location",
     requestChecksum: {},
     requestFields: {
-      headers: Schemas.CreateAccessGrantsLocationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: CreateAccessGrantsLocationRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateAccessGrantsLocationRequest.mapFields(
-          FxStruct.pick(["LocationScope", "IAMRoleArn", "Tags"]),
+      payload: awsRestXmlRequest(
+        CreateAccessGrantsLocationRequest.mapFields(
+          pick(["LocationScope", "IAMRoleArn", "Tags"]),
         ),
-        Schemas.CreateAccessGrantsLocationRequest.xmlFields([
+        CreateAccessGrantsLocationRequest.xmlFields([
           "LocationScope",
           "IAMRoleArn",
           "Tags",
@@ -269,13 +443,13 @@ const createAccessGrantsLocationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.CreateAccessGrantsLocationRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: CreateAccessGrantsLocationRequest,
+    output: awsRestXmlDocument(
       "CreateAccessGrantsLocationResult",
-      Schemas.CreateAccessGrantsLocationResult,
+      CreateAccessGrantsLocationResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createAccessPointOperation = () =>
@@ -285,19 +459,15 @@ const createAccessPointOperation = () =>
     method: "PUT",
     path: "/v20180820/accesspoint/:Name",
     requestFields: {
-      params: Schemas.CreateAccessPointRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.CreateAccessPointRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: CreateAccessPointRequest.mapFields(pick(["Name"])),
+      headers: CreateAccessPointRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateAccessPointRequest.mapFields(
-          FxStruct.pick([
+      payload: awsRestXmlRequest(
+        CreateAccessPointRequest.mapFields(
+          pick([
             "PublicAccessBlockConfiguration",
             "Scope",
             "Bucket",
@@ -306,7 +476,7 @@ const createAccessPointOperation = () =>
             "Tags",
           ]),
         ),
-        Schemas.CreateAccessPointRequest.xmlFields([
+        CreateAccessPointRequest.xmlFields([
           "PublicAccessBlockConfiguration",
           "Scope",
           "Bucket",
@@ -328,13 +498,13 @@ const createAccessPointOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.CreateAccessPointRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: CreateAccessPointRequest,
+    output: awsRestXmlDocument(
       "CreateAccessPointResult",
-      Schemas.CreateAccessPointResult,
+      CreateAccessPointResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createAccessPointForObjectLambdaOperation = () =>
@@ -344,23 +514,19 @@ const createAccessPointForObjectLambdaOperation = () =>
     method: "PUT",
     path: "/v20180820/accesspointforobjectlambda/:Name",
     requestFields: {
-      params: Schemas.CreateAccessPointForObjectLambdaRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.CreateAccessPointForObjectLambdaRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      params: CreateAccessPointForObjectLambdaRequest.mapFields(pick(["Name"])),
+      headers: CreateAccessPointForObjectLambdaRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateAccessPointForObjectLambdaRequest.mapFields(
-          FxStruct.pick(["Configuration"]),
+      payload: awsRestXmlRequest(
+        CreateAccessPointForObjectLambdaRequest.mapFields(
+          pick(["Configuration"]),
         ),
-        Schemas.CreateAccessPointForObjectLambdaRequest.xmlFields([
-          "Configuration",
-        ]),
+        CreateAccessPointForObjectLambdaRequest.xmlFields(["Configuration"]),
         {
           name: "CreateAccessPointForObjectLambdaRequest",
           namespace: {
@@ -375,13 +541,13 @@ const createAccessPointForObjectLambdaOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.CreateAccessPointForObjectLambdaRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: CreateAccessPointForObjectLambdaRequest,
+    output: awsRestXmlDocument(
       "CreateAccessPointForObjectLambdaResult",
-      Schemas.CreateAccessPointForObjectLambdaResult,
+      CreateAccessPointForObjectLambdaResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createBucketOperation = () =>
@@ -391,9 +557,9 @@ const createBucketOperation = () =>
     path: "/v20180820/bucket/:Bucket",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.CreateBucketRequest.mapFields(FxStruct.pick(["Bucket"])),
-      headers: Schemas.CreateBucketRequest.mapFields(
-        FxStruct.pick([
+      params: CreateBucketRequest.mapFields(pick(["Bucket"])),
+      headers: CreateBucketRequest.mapFields(
+        pick([
           "GrantReadACP",
           "OutpostId",
           "GrantFullControl",
@@ -404,7 +570,7 @@ const createBucketOperation = () =>
           "GrantWriteACP",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           GrantReadACP: "x-amz-grant-read-acp",
           OutpostId: "x-amz-outpost-id",
           GrantFullControl: "x-amz-grant-full-control",
@@ -415,11 +581,9 @@ const createBucketOperation = () =>
           GrantWriteACP: "x-amz-grant-write-acp",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateBucketRequest.mapFields(
-          FxStruct.pick(["CreateBucketConfiguration"]),
-        ),
-        Schemas.CreateBucketRequest.fields.CreateBucketConfiguration,
+      payload: awsRestXmlRequest(
+        CreateBucketRequest.mapFields(pick(["CreateBucketConfiguration"])),
+        CreateBucketRequest.fields.CreateBucketConfiguration,
         {
           name: "CreateBucketConfiguration",
           namespace: {
@@ -435,31 +599,29 @@ const createBucketOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.CreateBucketRequest,
-    output: Schemas.CreateBucketResult.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateBucketRequest,
+    output: CreateBucketResult.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "CreateBucketResult",
-            Schemas.CreateBucketResult.xmlFields(["BucketArn"]),
+            CreateBucketResult.xmlFields(["BucketArn"]),
           ),
           headers: {
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateBucketResult.fields.Location,
-            ),
+            location: toCodecStringTree(CreateBucketResult.fields.Location),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["BucketArn"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["BucketArn"]),
+            headers: renameKeys(value, {
               Location: "location",
             }),
           }),
@@ -470,7 +632,7 @@ const createBucketOperation = () =>
       s3ControlErrorBucketAlreadyExists,
       s3ControlErrorBucketAlreadyOwnedByYou,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createJobOperation = () =>
@@ -481,16 +643,14 @@ const createJobOperation = () =>
     path: "/v20180820/jobs",
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      headers: Schemas.CreateJobRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      headers: CreateJobRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateJobRequest.mapFields(
-          FxStruct.pick([
+      payload: awsRestXmlRequest(
+        CreateJobRequest.mapFields(
+          pick([
             "ClientRequestToken",
             "Description",
             "ManifestGenerator",
@@ -503,7 +663,7 @@ const createJobOperation = () =>
             "Tags",
           ]),
         ),
-        Schemas.CreateJobRequest.xmlFields([
+        CreateJobRequest.xmlFields([
           "ClientRequestToken",
           "Description",
           "ManifestGenerator",
@@ -529,18 +689,15 @@ const createJobOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.CreateJobRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "CreateJobResult",
-      Schemas.CreateJobResult,
-    ),
+    input: CreateJobRequest,
+    output: awsRestXmlDocument("CreateJobResult", CreateJobResult),
     errors: [
       s3ControlErrorBadRequestException,
       s3ControlErrorIdempotencyException,
       s3ControlErrorInternalServiceException,
       s3ControlErrorTooManyRequestsException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createMultiRegionAccessPointOperation = () =>
@@ -552,18 +709,18 @@ const createMultiRegionAccessPointOperation = () =>
     requestChecksum: {},
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      headers: Schemas.CreateMultiRegionAccessPointRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: CreateMultiRegionAccessPointRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateMultiRegionAccessPointRequest.mapFields(
-          FxStruct.pick(["Details", "ClientToken"]),
+      payload: awsRestXmlRequest(
+        CreateMultiRegionAccessPointRequest.mapFields(
+          pick(["Details", "ClientToken"]),
         ),
-        Schemas.CreateMultiRegionAccessPointRequest.xmlFields([
+        CreateMultiRegionAccessPointRequest.xmlFields([
           "Details",
           "ClientToken",
         ]),
@@ -581,13 +738,13 @@ const createMultiRegionAccessPointOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.CreateMultiRegionAccessPointRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: CreateMultiRegionAccessPointRequest,
+    output: awsRestXmlDocument(
       "CreateMultiRegionAccessPointResult",
-      Schemas.CreateMultiRegionAccessPointResult,
+      CreateMultiRegionAccessPointResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createStorageLensGroupOperation = () =>
@@ -597,21 +754,18 @@ const createStorageLensGroupOperation = () =>
     method: "POST",
     path: "/v20180820/storagelensgroup",
     requestFields: {
-      headers: Schemas.CreateStorageLensGroupRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: CreateStorageLensGroupRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateStorageLensGroupRequest.mapFields(
-          FxStruct.pick(["StorageLensGroup", "Tags"]),
+      payload: awsRestXmlRequest(
+        CreateStorageLensGroupRequest.mapFields(
+          pick(["StorageLensGroup", "Tags"]),
         ),
-        Schemas.CreateStorageLensGroupRequest.xmlFields([
-          "StorageLensGroup",
-          "Tags",
-        ]),
+        CreateStorageLensGroupRequest.xmlFields(["StorageLensGroup", "Tags"]),
         {
           name: "CreateStorageLensGroupRequest",
           namespace: {
@@ -626,10 +780,10 @@ const createStorageLensGroupOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.CreateStorageLensGroupRequest,
-    output: HttpApiSchema.Empty(204),
+    input: CreateStorageLensGroupRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteAccessGrantOperation = () =>
@@ -640,13 +794,9 @@ const deleteAccessGrantOperation = () =>
     path: "/v20180820/accessgrantsinstance/grant/:AccessGrantId",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.DeleteAccessGrantRequest.mapFields(
-        FxStruct.pick(["AccessGrantId"]),
-      ),
-      headers: Schemas.DeleteAccessGrantRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteAccessGrantRequest.mapFields(pick(["AccessGrantId"])),
+      headers: DeleteAccessGrantRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -656,10 +806,10 @@ const deleteAccessGrantOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteAccessGrantRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteAccessGrantRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteAccessGrantsInstanceOperation = () =>
@@ -670,10 +820,10 @@ const deleteAccessGrantsInstanceOperation = () =>
     path: "/v20180820/accessgrantsinstance",
     requestChecksum: {},
     requestFields: {
-      headers: Schemas.DeleteAccessGrantsInstanceRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: DeleteAccessGrantsInstanceRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -683,10 +833,10 @@ const deleteAccessGrantsInstanceOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteAccessGrantsInstanceRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteAccessGrantsInstanceRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteAccessGrantsInstanceResourcePolicyOperation = () =>
@@ -697,24 +847,23 @@ const deleteAccessGrantsInstanceResourcePolicyOperation = () =>
     path: "/v20180820/accessgrantsinstance/resourcepolicy",
     requestChecksum: {},
     requestFields: {
-      headers:
-        Schemas.DeleteAccessGrantsInstanceResourcePolicyRequest.mapFields(
-          FxStruct.pick(["AccountId"]),
-        ).pipe(
-          FxSchema.encodeKeys({
-            AccountId: "x-amz-account-id",
-          }),
-        ),
+      headers: DeleteAccessGrantsInstanceResourcePolicyRequest.mapFields(
+        pick(["AccountId"]),
+      ).pipe(
+        encodeKeys({
+          AccountId: "x-amz-account-id",
+        }),
+      ),
     },
     restXml: {
       query: {},
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteAccessGrantsInstanceResourcePolicyRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteAccessGrantsInstanceResourcePolicyRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteAccessGrantsLocationOperation = () =>
@@ -725,13 +874,13 @@ const deleteAccessGrantsLocationOperation = () =>
     path: "/v20180820/accessgrantsinstance/location/:AccessGrantsLocationId",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.DeleteAccessGrantsLocationRequest.mapFields(
-        FxStruct.pick(["AccessGrantsLocationId"]),
+      params: DeleteAccessGrantsLocationRequest.mapFields(
+        pick(["AccessGrantsLocationId"]),
       ),
-      headers: Schemas.DeleteAccessGrantsLocationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: DeleteAccessGrantsLocationRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -741,10 +890,10 @@ const deleteAccessGrantsLocationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteAccessGrantsLocationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteAccessGrantsLocationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteAccessPointOperation = () =>
@@ -754,13 +903,9 @@ const deleteAccessPointOperation = () =>
     method: "DELETE",
     path: "/v20180820/accesspoint/:Name",
     requestFields: {
-      params: Schemas.DeleteAccessPointRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.DeleteAccessPointRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteAccessPointRequest.mapFields(pick(["Name"])),
+      headers: DeleteAccessPointRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -770,10 +915,10 @@ const deleteAccessPointOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteAccessPointRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteAccessPointRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteAccessPointForObjectLambdaOperation = () =>
@@ -783,13 +928,11 @@ const deleteAccessPointForObjectLambdaOperation = () =>
     method: "DELETE",
     path: "/v20180820/accesspointforobjectlambda/:Name",
     requestFields: {
-      params: Schemas.DeleteAccessPointForObjectLambdaRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.DeleteAccessPointForObjectLambdaRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      params: DeleteAccessPointForObjectLambdaRequest.mapFields(pick(["Name"])),
+      headers: DeleteAccessPointForObjectLambdaRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -799,10 +942,10 @@ const deleteAccessPointForObjectLambdaOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteAccessPointForObjectLambdaRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteAccessPointForObjectLambdaRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteAccessPointPolicyOperation = () =>
@@ -812,13 +955,11 @@ const deleteAccessPointPolicyOperation = () =>
     method: "DELETE",
     path: "/v20180820/accesspoint/:Name/policy",
     requestFields: {
-      params: Schemas.DeleteAccessPointPolicyRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.DeleteAccessPointPolicyRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      params: DeleteAccessPointPolicyRequest.mapFields(pick(["Name"])),
+      headers: DeleteAccessPointPolicyRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -828,10 +969,10 @@ const deleteAccessPointPolicyOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteAccessPointPolicyRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteAccessPointPolicyRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteAccessPointPolicyForObjectLambdaOperation = () =>
@@ -841,13 +982,13 @@ const deleteAccessPointPolicyForObjectLambdaOperation = () =>
     method: "DELETE",
     path: "/v20180820/accesspointforobjectlambda/:Name/policy",
     requestFields: {
-      params: Schemas.DeleteAccessPointPolicyForObjectLambdaRequest.mapFields(
-        FxStruct.pick(["Name"]),
+      params: DeleteAccessPointPolicyForObjectLambdaRequest.mapFields(
+        pick(["Name"]),
       ),
-      headers: Schemas.DeleteAccessPointPolicyForObjectLambdaRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: DeleteAccessPointPolicyForObjectLambdaRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -857,10 +998,10 @@ const deleteAccessPointPolicyForObjectLambdaOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteAccessPointPolicyForObjectLambdaRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteAccessPointPolicyForObjectLambdaRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteAccessPointScopeOperation = () =>
@@ -869,13 +1010,11 @@ const deleteAccessPointScopeOperation = () =>
     method: "DELETE",
     path: "/v20180820/accesspoint/:Name/scope",
     requestFields: {
-      params: Schemas.DeleteAccessPointScopeRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.DeleteAccessPointScopeRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      params: DeleteAccessPointScopeRequest.mapFields(pick(["Name"])),
+      headers: DeleteAccessPointScopeRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -885,10 +1024,10 @@ const deleteAccessPointScopeOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteAccessPointScopeRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteAccessPointScopeRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketOperation = () =>
@@ -898,11 +1037,9 @@ const deleteBucketOperation = () =>
     method: "DELETE",
     path: "/v20180820/bucket/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketRequest.mapFields(FxStruct.pick(["Bucket"])),
-      headers: Schemas.DeleteBucketRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteBucketRequest.mapFields(pick(["Bucket"])),
+      headers: DeleteBucketRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -912,10 +1049,10 @@ const deleteBucketOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteBucketRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteBucketRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketLifecycleConfigurationOperation = () =>
@@ -925,13 +1062,13 @@ const deleteBucketLifecycleConfigurationOperation = () =>
     method: "DELETE",
     path: "/v20180820/bucket/:Bucket/lifecycleconfiguration",
     requestFields: {
-      params: Schemas.DeleteBucketLifecycleConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: DeleteBucketLifecycleConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      headers: Schemas.DeleteBucketLifecycleConfigurationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: DeleteBucketLifecycleConfigurationRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -941,10 +1078,10 @@ const deleteBucketLifecycleConfigurationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteBucketLifecycleConfigurationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteBucketLifecycleConfigurationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketPolicyOperation = () =>
@@ -954,13 +1091,9 @@ const deleteBucketPolicyOperation = () =>
     method: "DELETE",
     path: "/v20180820/bucket/:Bucket/policy",
     requestFields: {
-      params: Schemas.DeleteBucketPolicyRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.DeleteBucketPolicyRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteBucketPolicyRequest.mapFields(pick(["Bucket"])),
+      headers: DeleteBucketPolicyRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -970,10 +1103,10 @@ const deleteBucketPolicyOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteBucketPolicyRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteBucketPolicyRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketReplicationOperation = () =>
@@ -983,13 +1116,11 @@ const deleteBucketReplicationOperation = () =>
     method: "DELETE",
     path: "/v20180820/bucket/:Bucket/replication",
     requestFields: {
-      params: Schemas.DeleteBucketReplicationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.DeleteBucketReplicationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      params: DeleteBucketReplicationRequest.mapFields(pick(["Bucket"])),
+      headers: DeleteBucketReplicationRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -999,10 +1130,10 @@ const deleteBucketReplicationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteBucketReplicationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteBucketReplicationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketTaggingOperation = () =>
@@ -1012,13 +1143,9 @@ const deleteBucketTaggingOperation = () =>
     method: "DELETE",
     path: "/v20180820/bucket/:Bucket/tagging",
     requestFields: {
-      params: Schemas.DeleteBucketTaggingRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.DeleteBucketTaggingRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteBucketTaggingRequest.mapFields(pick(["Bucket"])),
+      headers: DeleteBucketTaggingRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1028,10 +1155,10 @@ const deleteBucketTaggingOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketTaggingRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketTaggingRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteJobTaggingOperation = () =>
@@ -1041,13 +1168,9 @@ const deleteJobTaggingOperation = () =>
     method: "DELETE",
     path: "/v20180820/jobs/:JobId/tagging",
     requestFields: {
-      params: Schemas.DeleteJobTaggingRequest.mapFields(
-        FxStruct.pick(["JobId"]),
-      ),
-      headers: Schemas.DeleteJobTaggingRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteJobTaggingRequest.mapFields(pick(["JobId"])),
+      headers: DeleteJobTaggingRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1057,14 +1180,14 @@ const deleteJobTaggingOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteJobTaggingRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteJobTaggingRequest,
+    output: Empty(200),
     errors: [
       s3ControlErrorInternalServiceException,
       s3ControlErrorNotFoundException,
       s3ControlErrorTooManyRequestsException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteMultiRegionAccessPointOperation = () =>
@@ -1076,18 +1199,18 @@ const deleteMultiRegionAccessPointOperation = () =>
     requestChecksum: {},
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      headers: Schemas.DeleteMultiRegionAccessPointRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: DeleteMultiRegionAccessPointRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.DeleteMultiRegionAccessPointRequest.mapFields(
-          FxStruct.pick(["Details", "ClientToken"]),
+      payload: awsRestXmlRequest(
+        DeleteMultiRegionAccessPointRequest.mapFields(
+          pick(["Details", "ClientToken"]),
         ),
-        Schemas.DeleteMultiRegionAccessPointRequest.xmlFields([
+        DeleteMultiRegionAccessPointRequest.xmlFields([
           "Details",
           "ClientToken",
         ]),
@@ -1105,13 +1228,13 @@ const deleteMultiRegionAccessPointOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.DeleteMultiRegionAccessPointRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: DeleteMultiRegionAccessPointRequest,
+    output: awsRestXmlDocument(
       "DeleteMultiRegionAccessPointResult",
-      Schemas.DeleteMultiRegionAccessPointResult,
+      DeleteMultiRegionAccessPointResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deletePublicAccessBlockOperation = () =>
@@ -1121,10 +1244,10 @@ const deletePublicAccessBlockOperation = () =>
     method: "DELETE",
     path: "/v20180820/configuration/publicAccessBlock",
     requestFields: {
-      headers: Schemas.DeletePublicAccessBlockRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: DeletePublicAccessBlockRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1134,10 +1257,10 @@ const deletePublicAccessBlockOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeletePublicAccessBlockRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeletePublicAccessBlockRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteStorageLensConfigurationOperation = () =>
@@ -1147,13 +1270,13 @@ const deleteStorageLensConfigurationOperation = () =>
     method: "DELETE",
     path: "/v20180820/storagelens/:ConfigId",
     requestFields: {
-      params: Schemas.DeleteStorageLensConfigurationRequest.mapFields(
-        FxStruct.pick(["ConfigId"]),
+      params: DeleteStorageLensConfigurationRequest.mapFields(
+        pick(["ConfigId"]),
       ),
-      headers: Schemas.DeleteStorageLensConfigurationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: DeleteStorageLensConfigurationRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1163,10 +1286,10 @@ const deleteStorageLensConfigurationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteStorageLensConfigurationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteStorageLensConfigurationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteStorageLensConfigurationTaggingOperation = () =>
@@ -1176,13 +1299,13 @@ const deleteStorageLensConfigurationTaggingOperation = () =>
     method: "DELETE",
     path: "/v20180820/storagelens/:ConfigId/tagging",
     requestFields: {
-      params: Schemas.DeleteStorageLensConfigurationTaggingRequest.mapFields(
-        FxStruct.pick(["ConfigId"]),
+      params: DeleteStorageLensConfigurationTaggingRequest.mapFields(
+        pick(["ConfigId"]),
       ),
-      headers: Schemas.DeleteStorageLensConfigurationTaggingRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: DeleteStorageLensConfigurationTaggingRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1192,10 +1315,10 @@ const deleteStorageLensConfigurationTaggingOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteStorageLensConfigurationTaggingRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteStorageLensConfigurationTaggingRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteStorageLensGroupOperation = () =>
@@ -1205,13 +1328,11 @@ const deleteStorageLensGroupOperation = () =>
     method: "DELETE",
     path: "/v20180820/storagelensgroup/:Name",
     requestFields: {
-      params: Schemas.DeleteStorageLensGroupRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.DeleteStorageLensGroupRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      params: DeleteStorageLensGroupRequest.mapFields(pick(["Name"])),
+      headers: DeleteStorageLensGroupRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1221,10 +1342,10 @@ const deleteStorageLensGroupOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteStorageLensGroupRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteStorageLensGroupRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const describeJobOperation = () =>
@@ -1234,11 +1355,9 @@ const describeJobOperation = () =>
     method: "GET",
     path: "/v20180820/jobs/:JobId",
     requestFields: {
-      params: Schemas.DescribeJobRequest.mapFields(FxStruct.pick(["JobId"])),
-      headers: Schemas.DescribeJobRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DescribeJobRequest.mapFields(pick(["JobId"])),
+      headers: DescribeJobRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1248,18 +1367,15 @@ const describeJobOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.DescribeJobRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "DescribeJobResult",
-      Schemas.DescribeJobResult,
-    ),
+    input: DescribeJobRequest,
+    output: awsRestXmlDocument("DescribeJobResult", DescribeJobResult),
     errors: [
       s3ControlErrorBadRequestException,
       s3ControlErrorInternalServiceException,
       s3ControlErrorNotFoundException,
       s3ControlErrorTooManyRequestsException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const describeMultiRegionAccessPointOperationOperation = () =>
@@ -1271,13 +1387,13 @@ const describeMultiRegionAccessPointOperationOperation = () =>
     path: "/v20180820/async-requests/mrap/:RequestTokenARN",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.DescribeMultiRegionAccessPointOperationRequest.mapFields(
-        FxStruct.pick(["RequestTokenARN"]),
+      params: DescribeMultiRegionAccessPointOperationRequest.mapFields(
+        pick(["RequestTokenARN"]),
       ),
-      headers: Schemas.DescribeMultiRegionAccessPointOperationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: DescribeMultiRegionAccessPointOperationRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1287,13 +1403,13 @@ const describeMultiRegionAccessPointOperationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.DescribeMultiRegionAccessPointOperationRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: DescribeMultiRegionAccessPointOperationRequest,
+    output: awsRestXmlDocument(
       "DescribeMultiRegionAccessPointOperationResult",
-      Schemas.DescribeMultiRegionAccessPointOperationResult,
+      DescribeMultiRegionAccessPointOperationResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const dissociateAccessGrantsIdentityCenterOperation = () =>
@@ -1304,10 +1420,10 @@ const dissociateAccessGrantsIdentityCenterOperation = () =>
     path: "/v20180820/accessgrantsinstance/identitycenter",
     requestChecksum: {},
     requestFields: {
-      headers: Schemas.DissociateAccessGrantsIdentityCenterRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: DissociateAccessGrantsIdentityCenterRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1317,10 +1433,10 @@ const dissociateAccessGrantsIdentityCenterOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DissociateAccessGrantsIdentityCenterRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DissociateAccessGrantsIdentityCenterRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getAccessGrantOperation = () =>
@@ -1331,13 +1447,9 @@ const getAccessGrantOperation = () =>
     path: "/v20180820/accessgrantsinstance/grant/:AccessGrantId",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.GetAccessGrantRequest.mapFields(
-        FxStruct.pick(["AccessGrantId"]),
-      ),
-      headers: Schemas.GetAccessGrantRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetAccessGrantRequest.mapFields(pick(["AccessGrantId"])),
+      headers: GetAccessGrantRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1347,13 +1459,10 @@ const getAccessGrantOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetAccessGrantRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "GetAccessGrantResult",
-      Schemas.GetAccessGrantResult,
-    ),
+    input: GetAccessGrantRequest,
+    output: awsRestXmlDocument("GetAccessGrantResult", GetAccessGrantResult),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getAccessGrantsInstanceOperation = () =>
@@ -1364,10 +1473,10 @@ const getAccessGrantsInstanceOperation = () =>
     path: "/v20180820/accessgrantsinstance",
     requestChecksum: {},
     requestFields: {
-      headers: Schemas.GetAccessGrantsInstanceRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: GetAccessGrantsInstanceRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1377,13 +1486,13 @@ const getAccessGrantsInstanceOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetAccessGrantsInstanceRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetAccessGrantsInstanceRequest,
+    output: awsRestXmlDocument(
       "GetAccessGrantsInstanceResult",
-      Schemas.GetAccessGrantsInstanceResult,
+      GetAccessGrantsInstanceResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getAccessGrantsInstanceForPrefixOperation = () =>
@@ -1394,17 +1503,17 @@ const getAccessGrantsInstanceForPrefixOperation = () =>
     path: "/v20180820/accessgrantsinstance/prefix",
     requestChecksum: {},
     requestFields: {
-      query: Schemas.GetAccessGrantsInstanceForPrefixRequest.mapFields(
-        FxStruct.pick(["S3Prefix"]),
+      query: GetAccessGrantsInstanceForPrefixRequest.mapFields(
+        pick(["S3Prefix"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           S3Prefix: "s3prefix",
         }),
       ),
-      headers: Schemas.GetAccessGrantsInstanceForPrefixRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: GetAccessGrantsInstanceForPrefixRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1414,13 +1523,13 @@ const getAccessGrantsInstanceForPrefixOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetAccessGrantsInstanceForPrefixRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetAccessGrantsInstanceForPrefixRequest,
+    output: awsRestXmlDocument(
       "GetAccessGrantsInstanceForPrefixResult",
-      Schemas.GetAccessGrantsInstanceForPrefixResult,
+      GetAccessGrantsInstanceForPrefixResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getAccessGrantsInstanceResourcePolicyOperation = () =>
@@ -1431,10 +1540,10 @@ const getAccessGrantsInstanceResourcePolicyOperation = () =>
     path: "/v20180820/accessgrantsinstance/resourcepolicy",
     requestChecksum: {},
     requestFields: {
-      headers: Schemas.GetAccessGrantsInstanceResourcePolicyRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: GetAccessGrantsInstanceResourcePolicyRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1444,13 +1553,13 @@ const getAccessGrantsInstanceResourcePolicyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetAccessGrantsInstanceResourcePolicyRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetAccessGrantsInstanceResourcePolicyRequest,
+    output: awsRestXmlDocument(
       "GetAccessGrantsInstanceResourcePolicyResult",
-      Schemas.GetAccessGrantsInstanceResourcePolicyResult,
+      GetAccessGrantsInstanceResourcePolicyResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getAccessGrantsLocationOperation = () =>
@@ -1461,13 +1570,13 @@ const getAccessGrantsLocationOperation = () =>
     path: "/v20180820/accessgrantsinstance/location/:AccessGrantsLocationId",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.GetAccessGrantsLocationRequest.mapFields(
-        FxStruct.pick(["AccessGrantsLocationId"]),
+      params: GetAccessGrantsLocationRequest.mapFields(
+        pick(["AccessGrantsLocationId"]),
       ),
-      headers: Schemas.GetAccessGrantsLocationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: GetAccessGrantsLocationRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1477,13 +1586,13 @@ const getAccessGrantsLocationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetAccessGrantsLocationRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetAccessGrantsLocationRequest,
+    output: awsRestXmlDocument(
       "GetAccessGrantsLocationResult",
-      Schemas.GetAccessGrantsLocationResult,
+      GetAccessGrantsLocationResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getAccessPointOperation = () =>
@@ -1493,11 +1602,9 @@ const getAccessPointOperation = () =>
     method: "GET",
     path: "/v20180820/accesspoint/:Name",
     requestFields: {
-      params: Schemas.GetAccessPointRequest.mapFields(FxStruct.pick(["Name"])),
-      headers: Schemas.GetAccessPointRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetAccessPointRequest.mapFields(pick(["Name"])),
+      headers: GetAccessPointRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1507,13 +1614,10 @@ const getAccessPointOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetAccessPointRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "GetAccessPointResult",
-      Schemas.GetAccessPointResult,
-    ),
+    input: GetAccessPointRequest,
+    output: awsRestXmlDocument("GetAccessPointResult", GetAccessPointResult),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getAccessPointConfigurationForObjectLambdaOperation = () =>
@@ -1523,31 +1627,29 @@ const getAccessPointConfigurationForObjectLambdaOperation = () =>
     method: "GET",
     path: "/v20180820/accesspointforobjectlambda/:Name/configuration",
     requestFields: {
-      params:
-        Schemas.GetAccessPointConfigurationForObjectLambdaRequest.mapFields(
-          FxStruct.pick(["Name"]),
-        ),
-      headers:
-        Schemas.GetAccessPointConfigurationForObjectLambdaRequest.mapFields(
-          FxStruct.pick(["AccountId"]),
-        ).pipe(
-          FxSchema.encodeKeys({
-            AccountId: "x-amz-account-id",
-          }),
-        ),
+      params: GetAccessPointConfigurationForObjectLambdaRequest.mapFields(
+        pick(["Name"]),
+      ),
+      headers: GetAccessPointConfigurationForObjectLambdaRequest.mapFields(
+        pick(["AccountId"]),
+      ).pipe(
+        encodeKeys({
+          AccountId: "x-amz-account-id",
+        }),
+      ),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetAccessPointConfigurationForObjectLambdaRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetAccessPointConfigurationForObjectLambdaRequest,
+    output: awsRestXmlDocument(
       "GetAccessPointConfigurationForObjectLambdaResult",
-      Schemas.GetAccessPointConfigurationForObjectLambdaResult,
+      GetAccessPointConfigurationForObjectLambdaResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getAccessPointForObjectLambdaOperation = () =>
@@ -1557,13 +1659,11 @@ const getAccessPointForObjectLambdaOperation = () =>
     method: "GET",
     path: "/v20180820/accesspointforobjectlambda/:Name",
     requestFields: {
-      params: Schemas.GetAccessPointForObjectLambdaRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.GetAccessPointForObjectLambdaRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      params: GetAccessPointForObjectLambdaRequest.mapFields(pick(["Name"])),
+      headers: GetAccessPointForObjectLambdaRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1573,13 +1673,13 @@ const getAccessPointForObjectLambdaOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetAccessPointForObjectLambdaRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetAccessPointForObjectLambdaRequest,
+    output: awsRestXmlDocument(
       "GetAccessPointForObjectLambdaResult",
-      Schemas.GetAccessPointForObjectLambdaResult,
+      GetAccessPointForObjectLambdaResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getAccessPointPolicyOperation = () =>
@@ -1589,13 +1689,9 @@ const getAccessPointPolicyOperation = () =>
     method: "GET",
     path: "/v20180820/accesspoint/:Name/policy",
     requestFields: {
-      params: Schemas.GetAccessPointPolicyRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.GetAccessPointPolicyRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetAccessPointPolicyRequest.mapFields(pick(["Name"])),
+      headers: GetAccessPointPolicyRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1605,13 +1701,13 @@ const getAccessPointPolicyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetAccessPointPolicyRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetAccessPointPolicyRequest,
+    output: awsRestXmlDocument(
       "GetAccessPointPolicyResult",
-      Schemas.GetAccessPointPolicyResult,
+      GetAccessPointPolicyResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getAccessPointPolicyForObjectLambdaOperation = () =>
@@ -1621,13 +1717,13 @@ const getAccessPointPolicyForObjectLambdaOperation = () =>
     method: "GET",
     path: "/v20180820/accesspointforobjectlambda/:Name/policy",
     requestFields: {
-      params: Schemas.GetAccessPointPolicyForObjectLambdaRequest.mapFields(
-        FxStruct.pick(["Name"]),
+      params: GetAccessPointPolicyForObjectLambdaRequest.mapFields(
+        pick(["Name"]),
       ),
-      headers: Schemas.GetAccessPointPolicyForObjectLambdaRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: GetAccessPointPolicyForObjectLambdaRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1637,13 +1733,13 @@ const getAccessPointPolicyForObjectLambdaOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetAccessPointPolicyForObjectLambdaRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetAccessPointPolicyForObjectLambdaRequest,
+    output: awsRestXmlDocument(
       "GetAccessPointPolicyForObjectLambdaResult",
-      Schemas.GetAccessPointPolicyForObjectLambdaResult,
+      GetAccessPointPolicyForObjectLambdaResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getAccessPointPolicyStatusOperation = () =>
@@ -1653,13 +1749,11 @@ const getAccessPointPolicyStatusOperation = () =>
     method: "GET",
     path: "/v20180820/accesspoint/:Name/policyStatus",
     requestFields: {
-      params: Schemas.GetAccessPointPolicyStatusRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.GetAccessPointPolicyStatusRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      params: GetAccessPointPolicyStatusRequest.mapFields(pick(["Name"])),
+      headers: GetAccessPointPolicyStatusRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1669,13 +1763,13 @@ const getAccessPointPolicyStatusOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetAccessPointPolicyStatusRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetAccessPointPolicyStatusRequest,
+    output: awsRestXmlDocument(
       "GetAccessPointPolicyStatusResult",
-      Schemas.GetAccessPointPolicyStatusResult,
+      GetAccessPointPolicyStatusResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getAccessPointPolicyStatusForObjectLambdaOperation = () =>
@@ -1685,46 +1779,13 @@ const getAccessPointPolicyStatusForObjectLambdaOperation = () =>
     method: "GET",
     path: "/v20180820/accesspointforobjectlambda/:Name/policyStatus",
     requestFields: {
-      params:
-        Schemas.GetAccessPointPolicyStatusForObjectLambdaRequest.mapFields(
-          FxStruct.pick(["Name"]),
-        ),
-      headers:
-        Schemas.GetAccessPointPolicyStatusForObjectLambdaRequest.mapFields(
-          FxStruct.pick(["AccountId"]),
-        ).pipe(
-          FxSchema.encodeKeys({
-            AccountId: "x-amz-account-id",
-          }),
-        ),
-    },
-    restXml: {
-      query: {},
-      successBody: "application/xml",
-      status: 200,
-    },
-    input: Schemas.GetAccessPointPolicyStatusForObjectLambdaRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "GetAccessPointPolicyStatusForObjectLambdaResult",
-      Schemas.GetAccessPointPolicyStatusForObjectLambdaResult,
-    ),
-    errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
-  }) as const;
-
-const getAccessPointScopeOperation = () =>
-  ({
-    name: "GetAccessPointScope",
-    method: "GET",
-    path: "/v20180820/accesspoint/:Name/scope",
-    requestFields: {
-      params: Schemas.GetAccessPointScopeRequest.mapFields(
-        FxStruct.pick(["Name"]),
+      params: GetAccessPointPolicyStatusForObjectLambdaRequest.mapFields(
+        pick(["Name"]),
       ),
-      headers: Schemas.GetAccessPointScopeRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: GetAccessPointPolicyStatusForObjectLambdaRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1734,13 +1795,40 @@ const getAccessPointScopeOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetAccessPointScopeRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "GetAccessPointScopeResult",
-      Schemas.GetAccessPointScopeResult,
+    input: GetAccessPointPolicyStatusForObjectLambdaRequest,
+    output: awsRestXmlDocument(
+      "GetAccessPointPolicyStatusForObjectLambdaResult",
+      GetAccessPointPolicyStatusForObjectLambdaResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
+  }) as const;
+
+const getAccessPointScopeOperation = () =>
+  ({
+    name: "GetAccessPointScope",
+    method: "GET",
+    path: "/v20180820/accesspoint/:Name/scope",
+    requestFields: {
+      params: GetAccessPointScopeRequest.mapFields(pick(["Name"])),
+      headers: GetAccessPointScopeRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
+          AccountId: "x-amz-account-id",
+        }),
+      ),
+    },
+    restXml: {
+      query: {},
+      successBody: "application/xml",
+      status: 200,
+    },
+    input: GetAccessPointScopeRequest,
+    output: awsRestXmlDocument(
+      "GetAccessPointScopeResult",
+      GetAccessPointScopeResult,
+    ),
+    errors: [],
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getBucketOperation = () =>
@@ -1750,11 +1838,9 @@ const getBucketOperation = () =>
     method: "GET",
     path: "/v20180820/bucket/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketRequest.mapFields(FxStruct.pick(["Bucket"])),
-      headers: Schemas.GetBucketRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetBucketRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1764,13 +1850,10 @@ const getBucketOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "GetBucketResult",
-      Schemas.GetBucketResult,
-    ),
+    input: GetBucketRequest,
+    output: awsRestXmlDocument("GetBucketResult", GetBucketResult),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getBucketLifecycleConfigurationOperation = () =>
@@ -1780,13 +1863,13 @@ const getBucketLifecycleConfigurationOperation = () =>
     method: "GET",
     path: "/v20180820/bucket/:Bucket/lifecycleconfiguration",
     requestFields: {
-      params: Schemas.GetBucketLifecycleConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: GetBucketLifecycleConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      headers: Schemas.GetBucketLifecycleConfigurationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: GetBucketLifecycleConfigurationRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1796,13 +1879,13 @@ const getBucketLifecycleConfigurationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketLifecycleConfigurationRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetBucketLifecycleConfigurationRequest,
+    output: awsRestXmlDocument(
       "GetBucketLifecycleConfigurationResult",
-      Schemas.GetBucketLifecycleConfigurationResult,
+      GetBucketLifecycleConfigurationResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getBucketPolicyOperation = () =>
@@ -1812,13 +1895,9 @@ const getBucketPolicyOperation = () =>
     method: "GET",
     path: "/v20180820/bucket/:Bucket/policy",
     requestFields: {
-      params: Schemas.GetBucketPolicyRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketPolicyRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetBucketPolicyRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketPolicyRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1828,13 +1907,10 @@ const getBucketPolicyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketPolicyRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "GetBucketPolicyResult",
-      Schemas.GetBucketPolicyResult,
-    ),
+    input: GetBucketPolicyRequest,
+    output: awsRestXmlDocument("GetBucketPolicyResult", GetBucketPolicyResult),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getBucketReplicationOperation = () =>
@@ -1844,13 +1920,9 @@ const getBucketReplicationOperation = () =>
     method: "GET",
     path: "/v20180820/bucket/:Bucket/replication",
     requestFields: {
-      params: Schemas.GetBucketReplicationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketReplicationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetBucketReplicationRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketReplicationRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1860,13 +1932,13 @@ const getBucketReplicationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketReplicationRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetBucketReplicationRequest,
+    output: awsRestXmlDocument(
       "GetBucketReplicationResult",
-      Schemas.GetBucketReplicationResult,
+      GetBucketReplicationResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getBucketTaggingOperation = () =>
@@ -1876,13 +1948,9 @@ const getBucketTaggingOperation = () =>
     method: "GET",
     path: "/v20180820/bucket/:Bucket/tagging",
     requestFields: {
-      params: Schemas.GetBucketTaggingRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketTaggingRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetBucketTaggingRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketTaggingRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1892,13 +1960,13 @@ const getBucketTaggingOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketTaggingRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetBucketTaggingRequest,
+    output: awsRestXmlDocument(
       "GetBucketTaggingResult",
-      Schemas.GetBucketTaggingResult,
+      GetBucketTaggingResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getBucketVersioningOperation = () =>
@@ -1908,13 +1976,9 @@ const getBucketVersioningOperation = () =>
     method: "GET",
     path: "/v20180820/bucket/:Bucket/versioning",
     requestFields: {
-      params: Schemas.GetBucketVersioningRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketVersioningRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetBucketVersioningRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketVersioningRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1924,13 +1988,13 @@ const getBucketVersioningOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketVersioningRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetBucketVersioningRequest,
+    output: awsRestXmlDocument(
       "GetBucketVersioningResult",
-      Schemas.GetBucketVersioningResult,
+      GetBucketVersioningResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getDataAccessOperation = () =>
@@ -1941,29 +2005,29 @@ const getDataAccessOperation = () =>
     path: "/v20180820/accessgrantsinstance/dataaccess",
     requestChecksum: {},
     requestFields: {
-      query: Schemas.GetDataAccessRequest.mapFields(
-        FxStruct.pick([
+      query: GetDataAccessRequest.mapFields(
+        pick([
           "Target",
           "Permission",
           "TargetType",
+          "InstanceScope",
           "DurationSeconds",
           "Privilege",
           "AuditContext",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           Target: "target",
           Permission: "permission",
           TargetType: "targetType",
+          InstanceScope: "instanceScope",
           DurationSeconds: "durationSeconds",
           Privilege: "privilege",
           AuditContext: "auditContext",
         }),
       ),
-      headers: Schemas.GetDataAccessRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      headers: GetDataAccessRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -1973,13 +2037,10 @@ const getDataAccessOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetDataAccessRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "GetDataAccessResult",
-      Schemas.GetDataAccessResult,
-    ),
+    input: GetDataAccessRequest,
+    output: awsRestXmlDocument("GetDataAccessResult", GetDataAccessResult),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getJobTaggingOperation = () =>
@@ -1989,11 +2050,9 @@ const getJobTaggingOperation = () =>
     method: "GET",
     path: "/v20180820/jobs/:JobId/tagging",
     requestFields: {
-      params: Schemas.GetJobTaggingRequest.mapFields(FxStruct.pick(["JobId"])),
-      headers: Schemas.GetJobTaggingRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetJobTaggingRequest.mapFields(pick(["JobId"])),
+      headers: GetJobTaggingRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2003,17 +2062,14 @@ const getJobTaggingOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetJobTaggingRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "GetJobTaggingResult",
-      Schemas.GetJobTaggingResult,
-    ),
+    input: GetJobTaggingRequest,
+    output: awsRestXmlDocument("GetJobTaggingResult", GetJobTaggingResult),
     errors: [
       s3ControlErrorInternalServiceException,
       s3ControlErrorNotFoundException,
       s3ControlErrorTooManyRequestsException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getMultiRegionAccessPointOperation = () =>
@@ -2025,13 +2081,11 @@ const getMultiRegionAccessPointOperation = () =>
     path: "/v20180820/mrap/instances/:Name",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.GetMultiRegionAccessPointRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.GetMultiRegionAccessPointRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      params: GetMultiRegionAccessPointRequest.mapFields(pick(["Name"])),
+      headers: GetMultiRegionAccessPointRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2041,13 +2095,13 @@ const getMultiRegionAccessPointOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetMultiRegionAccessPointRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetMultiRegionAccessPointRequest,
+    output: awsRestXmlDocument(
       "GetMultiRegionAccessPointResult",
-      Schemas.GetMultiRegionAccessPointResult,
+      GetMultiRegionAccessPointResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getMultiRegionAccessPointPolicyOperation = () =>
@@ -2059,13 +2113,11 @@ const getMultiRegionAccessPointPolicyOperation = () =>
     path: "/v20180820/mrap/instances/:Name/policy",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.GetMultiRegionAccessPointPolicyRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.GetMultiRegionAccessPointPolicyRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      params: GetMultiRegionAccessPointPolicyRequest.mapFields(pick(["Name"])),
+      headers: GetMultiRegionAccessPointPolicyRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2075,13 +2127,13 @@ const getMultiRegionAccessPointPolicyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetMultiRegionAccessPointPolicyRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetMultiRegionAccessPointPolicyRequest,
+    output: awsRestXmlDocument(
       "GetMultiRegionAccessPointPolicyResult",
-      Schemas.GetMultiRegionAccessPointPolicyResult,
+      GetMultiRegionAccessPointPolicyResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getMultiRegionAccessPointPolicyStatusOperation = () =>
@@ -2093,13 +2145,13 @@ const getMultiRegionAccessPointPolicyStatusOperation = () =>
     path: "/v20180820/mrap/instances/:Name/policystatus",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.GetMultiRegionAccessPointPolicyStatusRequest.mapFields(
-        FxStruct.pick(["Name"]),
+      params: GetMultiRegionAccessPointPolicyStatusRequest.mapFields(
+        pick(["Name"]),
       ),
-      headers: Schemas.GetMultiRegionAccessPointPolicyStatusRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: GetMultiRegionAccessPointPolicyStatusRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2109,13 +2161,13 @@ const getMultiRegionAccessPointPolicyStatusOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetMultiRegionAccessPointPolicyStatusRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetMultiRegionAccessPointPolicyStatusRequest,
+    output: awsRestXmlDocument(
       "GetMultiRegionAccessPointPolicyStatusResult",
-      Schemas.GetMultiRegionAccessPointPolicyStatusResult,
+      GetMultiRegionAccessPointPolicyStatusResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getMultiRegionAccessPointRoutesOperation = () =>
@@ -2127,13 +2179,11 @@ const getMultiRegionAccessPointRoutesOperation = () =>
     path: "/v20180820/mrap/instances/:Mrap/routes",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.GetMultiRegionAccessPointRoutesRequest.mapFields(
-        FxStruct.pick(["Mrap"]),
-      ),
-      headers: Schemas.GetMultiRegionAccessPointRoutesRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      params: GetMultiRegionAccessPointRoutesRequest.mapFields(pick(["Mrap"])),
+      headers: GetMultiRegionAccessPointRoutesRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2143,13 +2193,13 @@ const getMultiRegionAccessPointRoutesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetMultiRegionAccessPointRoutesRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetMultiRegionAccessPointRoutesRequest,
+    output: awsRestXmlDocument(
       "GetMultiRegionAccessPointRoutesResult",
-      Schemas.GetMultiRegionAccessPointRoutesResult,
+      GetMultiRegionAccessPointRoutesResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getPublicAccessBlockOperation = () =>
@@ -2159,10 +2209,8 @@ const getPublicAccessBlockOperation = () =>
     method: "GET",
     path: "/v20180820/configuration/publicAccessBlock",
     requestFields: {
-      headers: Schemas.GetPublicAccessBlockRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      headers: GetPublicAccessBlockRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2172,17 +2220,17 @@ const getPublicAccessBlockOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetPublicAccessBlockRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetPublicAccessBlockRequest,
+    output: awsRestXmlPayload(
       "PublicAccessBlockConfiguration",
       "PublicAccessBlockConfiguration",
-      Schemas.GetPublicAccessBlockOutput.mapFields(
-        FxStruct.pick(["PublicAccessBlockConfiguration"]),
+      GetPublicAccessBlockOutput.mapFields(
+        pick(["PublicAccessBlockConfiguration"]),
       ),
       false,
     ),
     errors: [s3ControlErrorNoSuchPublicAccessBlockConfiguration],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getStorageLensConfigurationOperation = () =>
@@ -2192,13 +2240,11 @@ const getStorageLensConfigurationOperation = () =>
     method: "GET",
     path: "/v20180820/storagelens/:ConfigId",
     requestFields: {
-      params: Schemas.GetStorageLensConfigurationRequest.mapFields(
-        FxStruct.pick(["ConfigId"]),
-      ),
-      headers: Schemas.GetStorageLensConfigurationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      params: GetStorageLensConfigurationRequest.mapFields(pick(["ConfigId"])),
+      headers: GetStorageLensConfigurationRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2208,17 +2254,17 @@ const getStorageLensConfigurationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetStorageLensConfigurationRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetStorageLensConfigurationRequest,
+    output: awsRestXmlPayload(
       "StorageLensConfiguration",
       "StorageLensConfiguration",
-      Schemas.GetStorageLensConfigurationResult.mapFields(
-        FxStruct.pick(["StorageLensConfiguration"]),
+      GetStorageLensConfigurationResult.mapFields(
+        pick(["StorageLensConfiguration"]),
       ),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getStorageLensConfigurationTaggingOperation = () =>
@@ -2228,13 +2274,13 @@ const getStorageLensConfigurationTaggingOperation = () =>
     method: "GET",
     path: "/v20180820/storagelens/:ConfigId/tagging",
     requestFields: {
-      params: Schemas.GetStorageLensConfigurationTaggingRequest.mapFields(
-        FxStruct.pick(["ConfigId"]),
+      params: GetStorageLensConfigurationTaggingRequest.mapFields(
+        pick(["ConfigId"]),
       ),
-      headers: Schemas.GetStorageLensConfigurationTaggingRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: GetStorageLensConfigurationTaggingRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2244,13 +2290,13 @@ const getStorageLensConfigurationTaggingOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetStorageLensConfigurationTaggingRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetStorageLensConfigurationTaggingRequest,
+    output: awsRestXmlDocument(
       "GetStorageLensConfigurationTaggingResult",
-      Schemas.GetStorageLensConfigurationTaggingResult,
+      GetStorageLensConfigurationTaggingResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getStorageLensGroupOperation = () =>
@@ -2260,13 +2306,9 @@ const getStorageLensGroupOperation = () =>
     method: "GET",
     path: "/v20180820/storagelensgroup/:Name",
     requestFields: {
-      params: Schemas.GetStorageLensGroupRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.GetStorageLensGroupRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetStorageLensGroupRequest.mapFields(pick(["Name"])),
+      headers: GetStorageLensGroupRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2276,17 +2318,15 @@ const getStorageLensGroupOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetStorageLensGroupRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetStorageLensGroupRequest,
+    output: awsRestXmlPayload(
       "StorageLensGroup",
       "StorageLensGroup",
-      Schemas.GetStorageLensGroupResult.mapFields(
-        FxStruct.pick(["StorageLensGroup"]),
-      ),
+      GetStorageLensGroupResult.mapFields(pick(["StorageLensGroup"])),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listAccessGrantsOperation = () =>
@@ -2301,8 +2341,8 @@ const listAccessGrantsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      query: Schemas.ListAccessGrantsRequest.mapFields(
-        FxStruct.pick([
+      query: ListAccessGrantsRequest.mapFields(
+        pick([
           "GrantScope",
           "GranteeType",
           "ApplicationArn",
@@ -2312,7 +2352,7 @@ const listAccessGrantsOperation = () =>
           "GranteeIdentifier",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           GrantScope: "grantscope",
           GranteeType: "granteetype",
           ApplicationArn: "application_arn",
@@ -2322,10 +2362,8 @@ const listAccessGrantsOperation = () =>
           GranteeIdentifier: "granteeidentifier",
         }),
       ),
-      headers: Schemas.ListAccessGrantsRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      headers: ListAccessGrantsRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2335,13 +2373,13 @@ const listAccessGrantsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListAccessGrantsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListAccessGrantsRequest,
+    output: awsRestXmlDocument(
       "ListAccessGrantsResult",
-      Schemas.ListAccessGrantsResult,
+      ListAccessGrantsResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listAccessGrantsInstancesOperation = () =>
@@ -2356,18 +2394,18 @@ const listAccessGrantsInstancesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      query: Schemas.ListAccessGrantsInstancesRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListAccessGrantsInstancesRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
-      headers: Schemas.ListAccessGrantsInstancesRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: ListAccessGrantsInstancesRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2377,13 +2415,13 @@ const listAccessGrantsInstancesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListAccessGrantsInstancesRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListAccessGrantsInstancesRequest,
+    output: awsRestXmlDocument(
       "ListAccessGrantsInstancesResult",
-      Schemas.ListAccessGrantsInstancesResult,
+      ListAccessGrantsInstancesResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listAccessGrantsLocationsOperation = () =>
@@ -2398,19 +2436,19 @@ const listAccessGrantsLocationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      query: Schemas.ListAccessGrantsLocationsRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults", "LocationScope"]),
+      query: ListAccessGrantsLocationsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "LocationScope"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           LocationScope: "locationscope",
         }),
       ),
-      headers: Schemas.ListAccessGrantsLocationsRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: ListAccessGrantsLocationsRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2420,13 +2458,13 @@ const listAccessGrantsLocationsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListAccessGrantsLocationsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListAccessGrantsLocationsRequest,
+    output: awsRestXmlDocument(
       "ListAccessGrantsLocationsResult",
-      Schemas.ListAccessGrantsLocationsResult,
+      ListAccessGrantsLocationsResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listAccessPointsOperation = () =>
@@ -2440,8 +2478,8 @@ const listAccessPointsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      query: Schemas.ListAccessPointsRequest.mapFields(
-        FxStruct.pick([
+      query: ListAccessPointsRequest.mapFields(
+        pick([
           "NextToken",
           "Bucket",
           "MaxResults",
@@ -2449,7 +2487,7 @@ const listAccessPointsOperation = () =>
           "DataSourceId",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           Bucket: "bucket",
           MaxResults: "maxResults",
@@ -2457,10 +2495,8 @@ const listAccessPointsOperation = () =>
           DataSourceId: "dataSourceId",
         }),
       ),
-      headers: Schemas.ListAccessPointsRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      headers: ListAccessPointsRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2470,13 +2506,13 @@ const listAccessPointsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListAccessPointsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListAccessPointsRequest,
+    output: awsRestXmlDocument(
       "ListAccessPointsResult",
-      Schemas.ListAccessPointsResult,
+      ListAccessPointsResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listAccessPointsForDirectoryBucketsOperation = () =>
@@ -2489,19 +2525,19 @@ const listAccessPointsForDirectoryBucketsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      query: Schemas.ListAccessPointsForDirectoryBucketsRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults", "DirectoryBucket"]),
+      query: ListAccessPointsForDirectoryBucketsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "DirectoryBucket"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           DirectoryBucket: "directoryBucket",
         }),
       ),
-      headers: Schemas.ListAccessPointsForDirectoryBucketsRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: ListAccessPointsForDirectoryBucketsRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2511,13 +2547,13 @@ const listAccessPointsForDirectoryBucketsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListAccessPointsForDirectoryBucketsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListAccessPointsForDirectoryBucketsRequest,
+    output: awsRestXmlDocument(
       "ListAccessPointsForDirectoryBucketsResult",
-      Schemas.ListAccessPointsForDirectoryBucketsResult,
+      ListAccessPointsForDirectoryBucketsResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listAccessPointsForObjectLambdaOperation = () =>
@@ -2531,18 +2567,18 @@ const listAccessPointsForObjectLambdaOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      query: Schemas.ListAccessPointsForObjectLambdaRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListAccessPointsForObjectLambdaRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
-      headers: Schemas.ListAccessPointsForObjectLambdaRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: ListAccessPointsForObjectLambdaRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2552,13 +2588,13 @@ const listAccessPointsForObjectLambdaOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListAccessPointsForObjectLambdaRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListAccessPointsForObjectLambdaRequest,
+    output: awsRestXmlDocument(
       "ListAccessPointsForObjectLambdaResult",
-      Schemas.ListAccessPointsForObjectLambdaResult,
+      ListAccessPointsForObjectLambdaResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listCallerAccessGrantsOperation = () =>
@@ -2573,25 +2609,27 @@ const listCallerAccessGrantsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      query: Schemas.ListCallerAccessGrantsRequest.mapFields(
-        FxStruct.pick([
+      query: ListCallerAccessGrantsRequest.mapFields(
+        pick([
           "GrantScope",
           "NextToken",
           "MaxResults",
           "AllowedByApplication",
+          "InstanceScope",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           GrantScope: "grantscope",
           NextToken: "nextToken",
           MaxResults: "maxResults",
           AllowedByApplication: "allowedByApplication",
+          InstanceScope: "instanceScope",
         }),
       ),
-      headers: Schemas.ListCallerAccessGrantsRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: ListCallerAccessGrantsRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2601,13 +2639,13 @@ const listCallerAccessGrantsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListCallerAccessGrantsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListCallerAccessGrantsRequest,
+    output: awsRestXmlDocument(
       "ListCallerAccessGrantsResult",
-      Schemas.ListCallerAccessGrantsResult,
+      ListCallerAccessGrantsResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listJobsOperation = () =>
@@ -2621,19 +2659,17 @@ const listJobsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      query: Schemas.ListJobsRequest.mapFields(
-        FxStruct.pick(["NextToken", "JobStatuses", "MaxResults"]),
+      query: ListJobsRequest.mapFields(
+        pick(["NextToken", "JobStatuses", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           JobStatuses: "jobStatuses",
           MaxResults: "maxResults",
         }),
       ),
-      headers: Schemas.ListJobsRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      headers: ListJobsRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2643,14 +2679,14 @@ const listJobsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListJobsRequest,
-    output: AwsXml.awsRestXmlDocument("ListJobsResult", Schemas.ListJobsResult),
+    input: ListJobsRequest,
+    output: awsRestXmlDocument("ListJobsResult", ListJobsResult),
     errors: [
       s3ControlErrorInternalServiceException,
       s3ControlErrorInvalidNextTokenException,
       s3ControlErrorInvalidRequestException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listMultiRegionAccessPointsOperation = () =>
@@ -2665,18 +2701,18 @@ const listMultiRegionAccessPointsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      query: Schemas.ListMultiRegionAccessPointsRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListMultiRegionAccessPointsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
-      headers: Schemas.ListMultiRegionAccessPointsRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: ListMultiRegionAccessPointsRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2686,13 +2722,13 @@ const listMultiRegionAccessPointsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListMultiRegionAccessPointsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListMultiRegionAccessPointsRequest,
+    output: awsRestXmlDocument(
       "ListMultiRegionAccessPointsResult",
-      Schemas.ListMultiRegionAccessPointsResult,
+      ListMultiRegionAccessPointsResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listRegionalBucketsOperation = () =>
@@ -2706,18 +2742,18 @@ const listRegionalBucketsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      query: Schemas.ListRegionalBucketsRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListRegionalBucketsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
-      headers: Schemas.ListRegionalBucketsRequest.mapFields(
-        FxStruct.pick(["OutpostId", "AccountId"]),
+      headers: ListRegionalBucketsRequest.mapFields(
+        pick(["OutpostId", "AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           OutpostId: "x-amz-outpost-id",
           AccountId: "x-amz-account-id",
         }),
@@ -2728,13 +2764,13 @@ const listRegionalBucketsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListRegionalBucketsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListRegionalBucketsRequest,
+    output: awsRestXmlDocument(
       "ListRegionalBucketsResult",
-      Schemas.ListRegionalBucketsResult,
+      ListRegionalBucketsResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listStorageLensConfigurationsOperation = () =>
@@ -2748,17 +2784,17 @@ const listStorageLensConfigurationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      query: Schemas.ListStorageLensConfigurationsRequest.mapFields(
-        FxStruct.pick(["NextToken"]),
+      query: ListStorageLensConfigurationsRequest.mapFields(
+        pick(["NextToken"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
         }),
       ),
-      headers: Schemas.ListStorageLensConfigurationsRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: ListStorageLensConfigurationsRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2768,13 +2804,13 @@ const listStorageLensConfigurationsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListStorageLensConfigurationsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListStorageLensConfigurationsRequest,
+    output: awsRestXmlDocument(
       "ListStorageLensConfigurationResult",
-      Schemas.ListStorageLensConfigurationsResult,
+      ListStorageLensConfigurationsResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listStorageLensGroupsOperation = () =>
@@ -2788,17 +2824,13 @@ const listStorageLensGroupsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      query: Schemas.ListStorageLensGroupsRequest.mapFields(
-        FxStruct.pick(["NextToken"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      query: ListStorageLensGroupsRequest.mapFields(pick(["NextToken"])).pipe(
+        encodeKeys({
           NextToken: "nextToken",
         }),
       ),
-      headers: Schemas.ListStorageLensGroupsRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      headers: ListStorageLensGroupsRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2808,13 +2840,13 @@ const listStorageLensGroupsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListStorageLensGroupsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListStorageLensGroupsRequest,
+    output: awsRestXmlDocument(
       "ListStorageLensGroupsResult",
-      Schemas.ListStorageLensGroupsResult,
+      ListStorageLensGroupsResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listTagsForResourceOperation = () =>
@@ -2825,13 +2857,9 @@ const listTagsForResourceOperation = () =>
     method: "GET",
     path: "/v20180820/tags/:ResourceArn",
     requestFields: {
-      params: Schemas.ListTagsForResourceRequest.mapFields(
-        FxStruct.pick(["ResourceArn"]),
-      ),
-      headers: Schemas.ListTagsForResourceRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: ListTagsForResourceRequest.mapFields(pick(["ResourceArn"])),
+      headers: ListTagsForResourceRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -2841,13 +2869,13 @@ const listTagsForResourceOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListTagsForResourceRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListTagsForResourceRequest,
+    output: awsRestXmlDocument(
       "ListTagsForResourceResult",
-      Schemas.ListTagsForResourceResult,
+      ListTagsForResourceResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putAccessGrantsInstanceResourcePolicyOperation = () =>
@@ -2858,18 +2886,18 @@ const putAccessGrantsInstanceResourcePolicyOperation = () =>
     path: "/v20180820/accessgrantsinstance/resourcepolicy",
     requestChecksum: {},
     requestFields: {
-      headers: Schemas.PutAccessGrantsInstanceResourcePolicyRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: PutAccessGrantsInstanceResourcePolicyRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutAccessGrantsInstanceResourcePolicyRequest.mapFields(
-          FxStruct.pick(["Policy", "Organization"]),
+      payload: awsRestXmlRequest(
+        PutAccessGrantsInstanceResourcePolicyRequest.mapFields(
+          pick(["Policy", "Organization"]),
         ),
-        Schemas.PutAccessGrantsInstanceResourcePolicyRequest.xmlFields([
+        PutAccessGrantsInstanceResourcePolicyRequest.xmlFields([
           "Policy",
           "Organization",
         ]),
@@ -2887,13 +2915,13 @@ const putAccessGrantsInstanceResourcePolicyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.PutAccessGrantsInstanceResourcePolicyRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: PutAccessGrantsInstanceResourcePolicyRequest,
+    output: awsRestXmlDocument(
       "PutAccessGrantsInstanceResourcePolicyResult",
-      Schemas.PutAccessGrantsInstanceResourcePolicyResult,
+      PutAccessGrantsInstanceResourcePolicyResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putAccessPointConfigurationForObjectLambdaOperation = () =>
@@ -2903,23 +2931,21 @@ const putAccessPointConfigurationForObjectLambdaOperation = () =>
     method: "PUT",
     path: "/v20180820/accesspointforobjectlambda/:Name/configuration",
     requestFields: {
-      params:
-        Schemas.PutAccessPointConfigurationForObjectLambdaRequest.mapFields(
-          FxStruct.pick(["Name"]),
+      params: PutAccessPointConfigurationForObjectLambdaRequest.mapFields(
+        pick(["Name"]),
+      ),
+      headers: PutAccessPointConfigurationForObjectLambdaRequest.mapFields(
+        pick(["AccountId"]),
+      ).pipe(
+        encodeKeys({
+          AccountId: "x-amz-account-id",
+        }),
+      ),
+      payload: awsRestXmlRequest(
+        PutAccessPointConfigurationForObjectLambdaRequest.mapFields(
+          pick(["Configuration"]),
         ),
-      headers:
-        Schemas.PutAccessPointConfigurationForObjectLambdaRequest.mapFields(
-          FxStruct.pick(["AccountId"]),
-        ).pipe(
-          FxSchema.encodeKeys({
-            AccountId: "x-amz-account-id",
-          }),
-        ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutAccessPointConfigurationForObjectLambdaRequest.mapFields(
-          FxStruct.pick(["Configuration"]),
-        ),
-        Schemas.PutAccessPointConfigurationForObjectLambdaRequest.xmlFields([
+        PutAccessPointConfigurationForObjectLambdaRequest.xmlFields([
           "Configuration",
         ]),
         {
@@ -2936,10 +2962,10 @@ const putAccessPointConfigurationForObjectLambdaOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutAccessPointConfigurationForObjectLambdaRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutAccessPointConfigurationForObjectLambdaRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putAccessPointPolicyOperation = () =>
@@ -2949,21 +2975,15 @@ const putAccessPointPolicyOperation = () =>
     method: "PUT",
     path: "/v20180820/accesspoint/:Name/policy",
     requestFields: {
-      params: Schemas.PutAccessPointPolicyRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.PutAccessPointPolicyRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: PutAccessPointPolicyRequest.mapFields(pick(["Name"])),
+      headers: PutAccessPointPolicyRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutAccessPointPolicyRequest.mapFields(
-          FxStruct.pick(["Policy"]),
-        ),
-        Schemas.PutAccessPointPolicyRequest.xmlFields(["Policy"]),
+      payload: awsRestXmlRequest(
+        PutAccessPointPolicyRequest.mapFields(pick(["Policy"])),
+        PutAccessPointPolicyRequest.xmlFields(["Policy"]),
         {
           name: "PutAccessPointPolicyRequest",
           namespace: {
@@ -2978,10 +2998,10 @@ const putAccessPointPolicyOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutAccessPointPolicyRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutAccessPointPolicyRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putAccessPointPolicyForObjectLambdaOperation = () =>
@@ -2991,23 +3011,19 @@ const putAccessPointPolicyForObjectLambdaOperation = () =>
     method: "PUT",
     path: "/v20180820/accesspointforobjectlambda/:Name/policy",
     requestFields: {
-      params: Schemas.PutAccessPointPolicyForObjectLambdaRequest.mapFields(
-        FxStruct.pick(["Name"]),
+      params: PutAccessPointPolicyForObjectLambdaRequest.mapFields(
+        pick(["Name"]),
       ),
-      headers: Schemas.PutAccessPointPolicyForObjectLambdaRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: PutAccessPointPolicyForObjectLambdaRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutAccessPointPolicyForObjectLambdaRequest.mapFields(
-          FxStruct.pick(["Policy"]),
-        ),
-        Schemas.PutAccessPointPolicyForObjectLambdaRequest.xmlFields([
-          "Policy",
-        ]),
+      payload: awsRestXmlRequest(
+        PutAccessPointPolicyForObjectLambdaRequest.mapFields(pick(["Policy"])),
+        PutAccessPointPolicyForObjectLambdaRequest.xmlFields(["Policy"]),
         {
           name: "PutAccessPointPolicyForObjectLambdaRequest",
           namespace: {
@@ -3022,10 +3038,10 @@ const putAccessPointPolicyForObjectLambdaOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutAccessPointPolicyForObjectLambdaRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutAccessPointPolicyForObjectLambdaRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putAccessPointScopeOperation = () =>
@@ -3034,19 +3050,15 @@ const putAccessPointScopeOperation = () =>
     method: "PUT",
     path: "/v20180820/accesspoint/:Name/scope",
     requestFields: {
-      params: Schemas.PutAccessPointScopeRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.PutAccessPointScopeRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: PutAccessPointScopeRequest.mapFields(pick(["Name"])),
+      headers: PutAccessPointScopeRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutAccessPointScopeRequest.mapFields(FxStruct.pick(["Scope"])),
-        Schemas.PutAccessPointScopeRequest.xmlFields(["Scope"]),
+      payload: awsRestXmlRequest(
+        PutAccessPointScopeRequest.mapFields(pick(["Scope"])),
+        PutAccessPointScopeRequest.xmlFields(["Scope"]),
         {
           name: "PutAccessPointScopeRequest",
           namespace: {
@@ -3061,10 +3073,10 @@ const putAccessPointScopeOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutAccessPointScopeRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutAccessPointScopeRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putBucketLifecycleConfigurationOperation = () =>
@@ -3075,22 +3087,21 @@ const putBucketLifecycleConfigurationOperation = () =>
     path: "/v20180820/bucket/:Bucket/lifecycleconfiguration",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.PutBucketLifecycleConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: PutBucketLifecycleConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      headers: Schemas.PutBucketLifecycleConfigurationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: PutBucketLifecycleConfigurationRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketLifecycleConfigurationRequest.mapFields(
-          FxStruct.pick(["LifecycleConfiguration"]),
+      payload: awsRestXmlRequest(
+        PutBucketLifecycleConfigurationRequest.mapFields(
+          pick(["LifecycleConfiguration"]),
         ),
-        Schemas.PutBucketLifecycleConfigurationRequest.fields
-          .LifecycleConfiguration,
+        PutBucketLifecycleConfigurationRequest.fields.LifecycleConfiguration,
         {
           name: "LifecycleConfiguration",
           namespace: {
@@ -3106,10 +3117,10 @@ const putBucketLifecycleConfigurationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketLifecycleConfigurationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketLifecycleConfigurationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putBucketPolicyOperation = () =>
@@ -3120,21 +3131,19 @@ const putBucketPolicyOperation = () =>
     path: "/v20180820/bucket/:Bucket/policy",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.PutBucketPolicyRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutBucketPolicyRequest.mapFields(
-        FxStruct.pick(["ConfirmRemoveSelfBucketAccess", "AccountId"]),
+      params: PutBucketPolicyRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketPolicyRequest.mapFields(
+        pick(["ConfirmRemoveSelfBucketAccess", "AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ConfirmRemoveSelfBucketAccess:
             "x-amz-confirm-remove-self-bucket-access",
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketPolicyRequest.mapFields(FxStruct.pick(["Policy"])),
-        Schemas.PutBucketPolicyRequest.xmlFields(["Policy"]),
+      payload: awsRestXmlRequest(
+        PutBucketPolicyRequest.mapFields(pick(["Policy"])),
+        PutBucketPolicyRequest.xmlFields(["Policy"]),
         {
           name: "PutBucketPolicyRequest",
           namespace: {
@@ -3149,10 +3158,10 @@ const putBucketPolicyOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketPolicyRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketPolicyRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putBucketReplicationOperation = () =>
@@ -3163,21 +3172,17 @@ const putBucketReplicationOperation = () =>
     path: "/v20180820/bucket/:Bucket/replication",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.PutBucketReplicationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutBucketReplicationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: PutBucketReplicationRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketReplicationRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketReplicationRequest.mapFields(
-          FxStruct.pick(["ReplicationConfiguration"]),
+      payload: awsRestXmlRequest(
+        PutBucketReplicationRequest.mapFields(
+          pick(["ReplicationConfiguration"]),
         ),
-        Schemas.PutBucketReplicationRequest.fields.ReplicationConfiguration,
+        PutBucketReplicationRequest.fields.ReplicationConfiguration,
         {
           name: "ReplicationConfiguration",
           namespace: {
@@ -3193,10 +3198,10 @@ const putBucketReplicationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketReplicationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketReplicationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putBucketTaggingOperation = () =>
@@ -3207,19 +3212,15 @@ const putBucketTaggingOperation = () =>
     path: "/v20180820/bucket/:Bucket/tagging",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.PutBucketTaggingRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutBucketTaggingRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: PutBucketTaggingRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketTaggingRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketTaggingRequest.mapFields(FxStruct.pick(["Tagging"])),
-        Schemas.PutBucketTaggingRequest.fields.Tagging,
+      payload: awsRestXmlRequest(
+        PutBucketTaggingRequest.mapFields(pick(["Tagging"])),
+        PutBucketTaggingRequest.fields.Tagging,
         {
           name: "Tagging",
           namespace: {
@@ -3235,10 +3236,10 @@ const putBucketTaggingOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketTaggingRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketTaggingRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putBucketVersioningOperation = () =>
@@ -3249,22 +3250,18 @@ const putBucketVersioningOperation = () =>
     path: "/v20180820/bucket/:Bucket/versioning",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.PutBucketVersioningRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutBucketVersioningRequest.mapFields(
-        FxStruct.pick(["AccountId", "MFA"]),
+      params: PutBucketVersioningRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketVersioningRequest.mapFields(
+        pick(["AccountId", "MFA"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
           MFA: "x-amz-mfa",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketVersioningRequest.mapFields(
-          FxStruct.pick(["VersioningConfiguration"]),
-        ),
-        Schemas.PutBucketVersioningRequest.fields.VersioningConfiguration,
+      payload: awsRestXmlRequest(
+        PutBucketVersioningRequest.mapFields(pick(["VersioningConfiguration"])),
+        PutBucketVersioningRequest.fields.VersioningConfiguration,
         {
           name: "VersioningConfiguration",
           namespace: {
@@ -3280,10 +3277,10 @@ const putBucketVersioningOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketVersioningRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketVersioningRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putJobTaggingOperation = () =>
@@ -3293,17 +3290,15 @@ const putJobTaggingOperation = () =>
     method: "PUT",
     path: "/v20180820/jobs/:JobId/tagging",
     requestFields: {
-      params: Schemas.PutJobTaggingRequest.mapFields(FxStruct.pick(["JobId"])),
-      headers: Schemas.PutJobTaggingRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: PutJobTaggingRequest.mapFields(pick(["JobId"])),
+      headers: PutJobTaggingRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutJobTaggingRequest.mapFields(FxStruct.pick(["Tags"])),
-        Schemas.PutJobTaggingRequest.xmlFields(["Tags"]),
+      payload: awsRestXmlRequest(
+        PutJobTaggingRequest.mapFields(pick(["Tags"])),
+        PutJobTaggingRequest.xmlFields(["Tags"]),
         {
           name: "PutJobTaggingRequest",
           namespace: {
@@ -3318,15 +3313,15 @@ const putJobTaggingOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutJobTaggingRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutJobTaggingRequest,
+    output: Empty(200),
     errors: [
       s3ControlErrorInternalServiceException,
       s3ControlErrorNotFoundException,
       s3ControlErrorTooManyRequestsException,
       s3ControlErrorTooManyTagsException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putMultiRegionAccessPointPolicyOperation = () =>
@@ -3338,18 +3333,18 @@ const putMultiRegionAccessPointPolicyOperation = () =>
     requestChecksum: {},
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      headers: Schemas.PutMultiRegionAccessPointPolicyRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: PutMultiRegionAccessPointPolicyRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutMultiRegionAccessPointPolicyRequest.mapFields(
-          FxStruct.pick(["Details", "ClientToken"]),
+      payload: awsRestXmlRequest(
+        PutMultiRegionAccessPointPolicyRequest.mapFields(
+          pick(["Details", "ClientToken"]),
         ),
-        Schemas.PutMultiRegionAccessPointPolicyRequest.xmlFields([
+        PutMultiRegionAccessPointPolicyRequest.xmlFields([
           "Details",
           "ClientToken",
         ]),
@@ -3367,13 +3362,13 @@ const putMultiRegionAccessPointPolicyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.PutMultiRegionAccessPointPolicyRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: PutMultiRegionAccessPointPolicyRequest,
+    output: awsRestXmlDocument(
       "PutMultiRegionAccessPointPolicyResult",
-      Schemas.PutMultiRegionAccessPointPolicyResult,
+      PutMultiRegionAccessPointPolicyResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putPublicAccessBlockOperation = () =>
@@ -3383,19 +3378,16 @@ const putPublicAccessBlockOperation = () =>
     method: "PUT",
     path: "/v20180820/configuration/publicAccessBlock",
     requestFields: {
-      headers: Schemas.PutPublicAccessBlockRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      headers: PutPublicAccessBlockRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutPublicAccessBlockRequest.mapFields(
-          FxStruct.pick(["PublicAccessBlockConfiguration"]),
+      payload: awsRestXmlRequest(
+        PutPublicAccessBlockRequest.mapFields(
+          pick(["PublicAccessBlockConfiguration"]),
         ),
-        Schemas.PutPublicAccessBlockRequest.fields
-          .PublicAccessBlockConfiguration,
+        PutPublicAccessBlockRequest.fields.PublicAccessBlockConfiguration,
         {
           name: "PublicAccessBlockConfiguration",
           namespace: {
@@ -3411,10 +3403,10 @@ const putPublicAccessBlockOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutPublicAccessBlockRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutPublicAccessBlockRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putStorageLensConfigurationOperation = () =>
@@ -3424,21 +3416,19 @@ const putStorageLensConfigurationOperation = () =>
     method: "PUT",
     path: "/v20180820/storagelens/:ConfigId",
     requestFields: {
-      params: Schemas.PutStorageLensConfigurationRequest.mapFields(
-        FxStruct.pick(["ConfigId"]),
-      ),
-      headers: Schemas.PutStorageLensConfigurationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      params: PutStorageLensConfigurationRequest.mapFields(pick(["ConfigId"])),
+      headers: PutStorageLensConfigurationRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutStorageLensConfigurationRequest.mapFields(
-          FxStruct.pick(["StorageLensConfiguration", "Tags"]),
+      payload: awsRestXmlRequest(
+        PutStorageLensConfigurationRequest.mapFields(
+          pick(["StorageLensConfiguration", "Tags"]),
         ),
-        Schemas.PutStorageLensConfigurationRequest.xmlFields([
+        PutStorageLensConfigurationRequest.xmlFields([
           "StorageLensConfiguration",
           "Tags",
         ]),
@@ -3456,10 +3446,10 @@ const putStorageLensConfigurationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutStorageLensConfigurationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutStorageLensConfigurationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const putStorageLensConfigurationTaggingOperation = () =>
@@ -3469,21 +3459,19 @@ const putStorageLensConfigurationTaggingOperation = () =>
     method: "PUT",
     path: "/v20180820/storagelens/:ConfigId/tagging",
     requestFields: {
-      params: Schemas.PutStorageLensConfigurationTaggingRequest.mapFields(
-        FxStruct.pick(["ConfigId"]),
+      params: PutStorageLensConfigurationTaggingRequest.mapFields(
+        pick(["ConfigId"]),
       ),
-      headers: Schemas.PutStorageLensConfigurationTaggingRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: PutStorageLensConfigurationTaggingRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutStorageLensConfigurationTaggingRequest.mapFields(
-          FxStruct.pick(["Tags"]),
-        ),
-        Schemas.PutStorageLensConfigurationTaggingRequest.xmlFields(["Tags"]),
+      payload: awsRestXmlRequest(
+        PutStorageLensConfigurationTaggingRequest.mapFields(pick(["Tags"])),
+        PutStorageLensConfigurationTaggingRequest.xmlFields(["Tags"]),
         {
           name: "PutStorageLensConfigurationTaggingRequest",
           namespace: {
@@ -3498,10 +3486,10 @@ const putStorageLensConfigurationTaggingOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutStorageLensConfigurationTaggingRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutStorageLensConfigurationTaggingRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const submitMultiRegionAccessPointRoutesOperation = () =>
@@ -3513,23 +3501,21 @@ const submitMultiRegionAccessPointRoutesOperation = () =>
     path: "/v20180820/mrap/instances/:Mrap/routes",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.SubmitMultiRegionAccessPointRoutesRequest.mapFields(
-        FxStruct.pick(["Mrap"]),
+      params: SubmitMultiRegionAccessPointRoutesRequest.mapFields(
+        pick(["Mrap"]),
       ),
-      headers: Schemas.SubmitMultiRegionAccessPointRoutesRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: SubmitMultiRegionAccessPointRoutesRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.SubmitMultiRegionAccessPointRoutesRequest.mapFields(
-          FxStruct.pick(["RouteUpdates"]),
+      payload: awsRestXmlRequest(
+        SubmitMultiRegionAccessPointRoutesRequest.mapFields(
+          pick(["RouteUpdates"]),
         ),
-        Schemas.SubmitMultiRegionAccessPointRoutesRequest.xmlFields([
-          "RouteUpdates",
-        ]),
+        SubmitMultiRegionAccessPointRoutesRequest.xmlFields(["RouteUpdates"]),
         {
           name: "SubmitMultiRegionAccessPointRoutesRequest",
           namespace: {
@@ -3544,10 +3530,10 @@ const submitMultiRegionAccessPointRoutesOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.SubmitMultiRegionAccessPointRoutesRequest,
-    output: HttpApiSchema.Empty(200),
+    input: SubmitMultiRegionAccessPointRoutesRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const tagResourceOperation = () =>
@@ -3558,19 +3544,15 @@ const tagResourceOperation = () =>
     method: "POST",
     path: "/v20180820/tags/:ResourceArn",
     requestFields: {
-      params: Schemas.TagResourceRequest.mapFields(
-        FxStruct.pick(["ResourceArn"]),
-      ),
-      headers: Schemas.TagResourceRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: TagResourceRequest.mapFields(pick(["ResourceArn"])),
+      headers: TagResourceRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.TagResourceRequest.mapFields(FxStruct.pick(["Tags"])),
-        Schemas.TagResourceRequest.xmlFields(["Tags"]),
+      payload: awsRestXmlRequest(
+        TagResourceRequest.mapFields(pick(["Tags"])),
+        TagResourceRequest.xmlFields(["Tags"]),
         {
           name: "TagResourceRequest",
           namespace: {
@@ -3585,10 +3567,10 @@ const tagResourceOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.TagResourceRequest,
-    output: HttpApiSchema.Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const untagResourceOperation = () =>
@@ -3599,20 +3581,14 @@ const untagResourceOperation = () =>
     method: "DELETE",
     path: "/v20180820/tags/:ResourceArn",
     requestFields: {
-      params: Schemas.UntagResourceRequest.mapFields(
-        FxStruct.pick(["ResourceArn"]),
-      ),
-      query: Schemas.UntagResourceRequest.mapFields(
-        FxStruct.pick(["TagKeys"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UntagResourceRequest.mapFields(pick(["ResourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
-      headers: Schemas.UntagResourceRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      headers: UntagResourceRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -3622,10 +3598,10 @@ const untagResourceOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.UntagResourceRequest,
-    output: HttpApiSchema.Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateAccessGrantsLocationOperation = () =>
@@ -3636,21 +3612,19 @@ const updateAccessGrantsLocationOperation = () =>
     path: "/v20180820/accessgrantsinstance/location/:AccessGrantsLocationId",
     requestChecksum: {},
     requestFields: {
-      params: Schemas.UpdateAccessGrantsLocationRequest.mapFields(
-        FxStruct.pick(["AccessGrantsLocationId"]),
+      params: UpdateAccessGrantsLocationRequest.mapFields(
+        pick(["AccessGrantsLocationId"]),
       ),
-      headers: Schemas.UpdateAccessGrantsLocationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      headers: UpdateAccessGrantsLocationRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateAccessGrantsLocationRequest.mapFields(
-          FxStruct.pick(["IAMRoleArn"]),
-        ),
-        Schemas.UpdateAccessGrantsLocationRequest.xmlFields(["IAMRoleArn"]),
+      payload: awsRestXmlRequest(
+        UpdateAccessGrantsLocationRequest.mapFields(pick(["IAMRoleArn"])),
+        UpdateAccessGrantsLocationRequest.xmlFields(["IAMRoleArn"]),
         {
           name: "UpdateAccessGrantsLocationRequest",
           namespace: {
@@ -3665,13 +3639,13 @@ const updateAccessGrantsLocationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateAccessGrantsLocationRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: UpdateAccessGrantsLocationRequest,
+    output: awsRestXmlDocument(
       "UpdateAccessGrantsLocationResult",
-      Schemas.UpdateAccessGrantsLocationResult,
+      UpdateAccessGrantsLocationResult,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateJobPriorityOperation = () =>
@@ -3681,20 +3655,14 @@ const updateJobPriorityOperation = () =>
     method: "POST",
     path: "/v20180820/jobs/:JobId/priority",
     requestFields: {
-      params: Schemas.UpdateJobPriorityRequest.mapFields(
-        FxStruct.pick(["JobId"]),
-      ),
-      query: Schemas.UpdateJobPriorityRequest.mapFields(
-        FxStruct.pick(["Priority"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UpdateJobPriorityRequest.mapFields(pick(["JobId"])),
+      query: UpdateJobPriorityRequest.mapFields(pick(["Priority"])).pipe(
+        encodeKeys({
           Priority: "priority",
         }),
       ),
-      headers: Schemas.UpdateJobPriorityRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      headers: UpdateJobPriorityRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -3704,10 +3672,10 @@ const updateJobPriorityOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateJobPriorityRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: UpdateJobPriorityRequest,
+    output: awsRestXmlDocument(
       "UpdateJobPriorityResult",
-      Schemas.UpdateJobPriorityResult,
+      UpdateJobPriorityResult,
     ),
     errors: [
       s3ControlErrorBadRequestException,
@@ -3715,7 +3683,7 @@ const updateJobPriorityOperation = () =>
       s3ControlErrorNotFoundException,
       s3ControlErrorTooManyRequestsException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateJobStatusOperation = () =>
@@ -3725,21 +3693,17 @@ const updateJobStatusOperation = () =>
     method: "POST",
     path: "/v20180820/jobs/:JobId/status",
     requestFields: {
-      params: Schemas.UpdateJobStatusRequest.mapFields(
-        FxStruct.pick(["JobId"]),
-      ),
-      query: Schemas.UpdateJobStatusRequest.mapFields(
-        FxStruct.pick(["StatusUpdateReason", "RequestedJobStatus"]),
+      params: UpdateJobStatusRequest.mapFields(pick(["JobId"])),
+      query: UpdateJobStatusRequest.mapFields(
+        pick(["StatusUpdateReason", "RequestedJobStatus"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           StatusUpdateReason: "statusUpdateReason",
           RequestedJobStatus: "requestedJobStatus",
         }),
       ),
-      headers: Schemas.UpdateJobStatusRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      headers: UpdateJobStatusRequest.mapFields(pick(["AccountId"])).pipe(
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
@@ -3749,11 +3713,8 @@ const updateJobStatusOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateJobStatusRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "UpdateJobStatusResult",
-      Schemas.UpdateJobStatusResult,
-    ),
+    input: UpdateJobStatusRequest,
+    output: awsRestXmlDocument("UpdateJobStatusResult", UpdateJobStatusResult),
     errors: [
       s3ControlErrorBadRequestException,
       s3ControlErrorInternalServiceException,
@@ -3761,7 +3722,7 @@ const updateJobStatusOperation = () =>
       s3ControlErrorNotFoundException,
       s3ControlErrorTooManyRequestsException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateStorageLensGroupOperation = () =>
@@ -3771,21 +3732,17 @@ const updateStorageLensGroupOperation = () =>
     method: "PUT",
     path: "/v20180820/storagelensgroup/:Name",
     requestFields: {
-      params: Schemas.UpdateStorageLensGroupRequest.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      headers: Schemas.UpdateStorageLensGroupRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      params: UpdateStorageLensGroupRequest.mapFields(pick(["Name"])),
+      headers: UpdateStorageLensGroupRequest.mapFields(
+        pick(["AccountId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           AccountId: "x-amz-account-id",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateStorageLensGroupRequest.mapFields(
-          FxStruct.pick(["StorageLensGroup"]),
-        ),
-        Schemas.UpdateStorageLensGroupRequest.xmlFields(["StorageLensGroup"]),
+      payload: awsRestXmlRequest(
+        UpdateStorageLensGroupRequest.mapFields(pick(["StorageLensGroup"])),
+        UpdateStorageLensGroupRequest.xmlFields(["StorageLensGroup"]),
         {
           name: "UpdateStorageLensGroupRequest",
           namespace: {
@@ -3800,29 +3757,29 @@ const updateStorageLensGroupOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.UpdateStorageLensGroupRequest,
-    output: HttpApiSchema.Empty(204),
+    input: UpdateStorageLensGroupRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
-/** Associate your S3 Access Grants instance with an Amazon Web Services IAM Identity Center instance. Use this action if you want to create access grants for users or groups from your corporate identity directory. First, you must add your corporate identity directory to Amazon Web Services IAM Identity Center. Then, you can associate this IAM Identity Center instance with your S3 Access Grants instance. Success means AWS accepted the request. */
+/** Associate your S3 Access Grants instance with an Amazon Web Services IAM Identity Center instance. IAM Identity Center instances, including new ones, use the legacy experience until you turn on the simplified experience for trusted identity propagation. You need this association only if your instance uses the legacy experience. If your instance uses the simplified experience, or if your users sign in through IAM federation, you don't need an association. Success means AWS accepted the request. */
 export const makeAssociateAccessGrantsIdentityCenter = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       associateAccessGrantsIdentityCenterOperation(),
     ),
   );
 
-/** Creates an access grant that gives a grantee access to your S3 data. The grantee can be an IAM user or role or a directory user, or group. Before you can create a grant, you must have an S3 Access Grants instance in the same Region as the S3 data. You can create an S3 Access Grants instance using the CreateAccessGrantsInstance. You must also have registered at least one S3 data location in your S3 Access Grants instance using CreateAccessGrantsLocation. */
+/** Creates an access grant that gives a grantee access to your S3 data. The grantee can be an IAM user or role, a directory user or group, or an attribute. Before you can create a grant, you must have an S3 Access Grants instance in the same Region as the S3 data. You can create an S3 Access Grants instance using the CreateAccessGrantsInstance. You must also have registered at least one S3 data location in your S3 Access Grants instance using CreateAccessGrantsLocation. */
 export const makeCreateAccessGrant = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(createAccessGrantOperation()),
   );
 
 /** Creates an S3 Access Grants instance, which serves as a logical grouping for access grants. You can create one S3 Access Grants instance per Region per account. */
 export const makeCreateAccessGrantsInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       createAccessGrantsInstanceOperation(),
     ),
@@ -3830,7 +3787,7 @@ export const makeCreateAccessGrantsInstance = () =>
 
 /** The S3 data location that you would like to register in your S3 Access Grants instance. Your S3 data must be in the same Region as your S3 Access Grants instance. The location can be one of the following: */
 export const makeCreateAccessGrantsLocation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       createAccessGrantsLocationOperation(),
     ),
@@ -3838,13 +3795,13 @@ export const makeCreateAccessGrantsLocation = () =>
 
 /** Creates an access point and associates it to a specified bucket. For more information, see Managing access to shared datasets with access points or Managing access to shared datasets in directory buckets with access points in the Amazon S3 User Guide. */
 export const makeCreateAccessPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(createAccessPointOperation()),
   );
 
 /** This operation is not supported by directory buckets. */
 export const makeCreateAccessPointForObjectLambda = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       createAccessPointForObjectLambdaOperation(),
     ),
@@ -3852,19 +3809,19 @@ export const makeCreateAccessPointForObjectLambda = () =>
 
 /** This action creates an Amazon S3 on Outposts bucket. To create an S3 bucket, see Create Bucket in the Amazon S3 API Reference. */
 export const makeCreateBucket = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute2)(createBucketOperation()),
   );
 
 /** This operation creates an S3 Batch Operations job. */
 export const makeCreateJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(createJobOperation()),
   );
 
 /** This operation is not supported by directory buckets. */
 export const makeCreateMultiRegionAccessPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       createMultiRegionAccessPointOperation(),
     ),
@@ -3872,7 +3829,7 @@ export const makeCreateMultiRegionAccessPoint = () =>
 
 /** Creates a new S3 Storage Lens group and associates it with the specified Amazon Web Services account ID. An S3 Storage Lens group is a custom grouping of objects based on prefix, suffix, object tags, object size, object age, or a combination of these filters. For each Storage Lens group that you’ve created, you can also optionally add Amazon Web Services resource tags. For more information about S3 Storage Lens groups, see Working with S3 Storage Lens groups. Success means AWS accepted the request. */
 export const makeCreateStorageLensGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       createStorageLensGroupOperation(),
     ),
@@ -3880,13 +3837,13 @@ export const makeCreateStorageLensGroup = () =>
 
 /** Deletes the access grant from the S3 Access Grants instance. You cannot undo an access grant deletion and the grantee will no longer have access to the S3 data. Success means AWS accepted the request. */
 export const makeDeleteAccessGrant = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(deleteAccessGrantOperation()),
   );
 
 /** Deletes your S3 Access Grants instance. You must first delete the access grants and locations before S3 Access Grants can delete the instance. See DeleteAccessGrant and DeleteAccessGrantsLocation. If you have associated an IAM Identity Center instance with your S3 Access Grants instance, you must first dissassociate the Identity Center instance from the S3 Access Grants instance before you can delete the S3 Access Grants instance. See AssociateAccessGrantsIdentityCenter and DissociateAccessGrantsIdentityCenter. Success means AWS accepted the request. */
 export const makeDeleteAccessGrantsInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       deleteAccessGrantsInstanceOperation(),
     ),
@@ -3894,7 +3851,7 @@ export const makeDeleteAccessGrantsInstance = () =>
 
 /** Deletes the resource policy of the S3 Access Grants instance. The resource policy is used to manage cross-account access to your S3 Access Grants instance. By deleting the resource policy, you delete any cross-account permissions to your S3 Access Grants instance. Success means AWS accepted the request. */
 export const makeDeleteAccessGrantsInstanceResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       deleteAccessGrantsInstanceResourcePolicyOperation(),
     ),
@@ -3902,7 +3859,7 @@ export const makeDeleteAccessGrantsInstanceResourcePolicy = () =>
 
 /** Deregisters a location from your S3 Access Grants instance. You can only delete a location registration from an S3 Access Grants instance if there are no grants associated with this location. See Delete a grant for information on how to delete grants. You need to have at least one registered location in your S3 Access Grants instance in order to create access grants. Success means AWS accepted the request. */
 export const makeDeleteAccessGrantsLocation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       deleteAccessGrantsLocationOperation(),
     ),
@@ -3910,13 +3867,13 @@ export const makeDeleteAccessGrantsLocation = () =>
 
 /** Deletes the specified access point. Success means AWS accepted the request. */
 export const makeDeleteAccessPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(deleteAccessPointOperation()),
   );
 
 /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
 export const makeDeleteAccessPointForObjectLambda = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       deleteAccessPointForObjectLambdaOperation(),
     ),
@@ -3924,7 +3881,7 @@ export const makeDeleteAccessPointForObjectLambda = () =>
 
 /** Deletes the access point policy for the specified access point. Success means AWS accepted the request. */
 export const makeDeleteAccessPointPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       deleteAccessPointPolicyOperation(),
     ),
@@ -3932,7 +3889,7 @@ export const makeDeleteAccessPointPolicy = () =>
 
 /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
 export const makeDeleteAccessPointPolicyForObjectLambda = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       deleteAccessPointPolicyForObjectLambdaOperation(),
     ),
@@ -3940,7 +3897,7 @@ export const makeDeleteAccessPointPolicyForObjectLambda = () =>
 
 /** Deletes an existing access point scope for a directory bucket. Success means AWS accepted the request. */
 export const makeDeleteAccessPointScope = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute3)(
       deleteAccessPointScopeOperation(),
     ),
@@ -3948,13 +3905,13 @@ export const makeDeleteAccessPointScope = () =>
 
 /** This action deletes an Amazon S3 on Outposts bucket. To delete an S3 bucket, see DeleteBucket in the Amazon S3 API Reference. Success means AWS accepted the request. */
 export const makeDeleteBucket = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(deleteBucketOperation()),
   );
 
 /** This action deletes an Amazon S3 on Outposts bucket's lifecycle configuration. To delete an S3 bucket's lifecycle configuration, see DeleteBucketLifecycle in the Amazon S3 API Reference. Success means AWS accepted the request. */
 export const makeDeleteBucketLifecycleConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       deleteBucketLifecycleConfigurationOperation(),
     ),
@@ -3962,13 +3919,13 @@ export const makeDeleteBucketLifecycleConfiguration = () =>
 
 /** This action deletes an Amazon S3 on Outposts bucket policy. To delete an S3 bucket policy, see DeleteBucketPolicy in the Amazon S3 API Reference. Success means AWS accepted the request. */
 export const makeDeleteBucketPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(deleteBucketPolicyOperation()),
   );
 
 /** This operation deletes an Amazon S3 on Outposts bucket's replication configuration. To delete an S3 bucket's replication configuration, see DeleteBucketReplication in the Amazon S3 API Reference. Success means AWS accepted the request. */
 export const makeDeleteBucketReplication = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       deleteBucketReplicationOperation(),
     ),
@@ -3976,19 +3933,19 @@ export const makeDeleteBucketReplication = () =>
 
 /** This action deletes an Amazon S3 on Outposts bucket's tags. To delete an S3 bucket tags, see DeleteBucketTagging in the Amazon S3 API Reference. Success means AWS accepted the request. */
 export const makeDeleteBucketTagging = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(deleteBucketTaggingOperation()),
   );
 
 /** Removes the entire tag set from the specified S3 Batch Operations job. */
 export const makeDeleteJobTagging = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(deleteJobTaggingOperation()),
   );
 
 /** This operation is not supported by directory buckets. */
 export const makeDeleteMultiRegionAccessPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       deleteMultiRegionAccessPointOperation(),
     ),
@@ -3996,7 +3953,7 @@ export const makeDeleteMultiRegionAccessPoint = () =>
 
 /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
 export const makeDeletePublicAccessBlock = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       deletePublicAccessBlockOperation(),
     ),
@@ -4004,7 +3961,7 @@ export const makeDeletePublicAccessBlock = () =>
 
 /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
 export const makeDeleteStorageLensConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       deleteStorageLensConfigurationOperation(),
     ),
@@ -4012,7 +3969,7 @@ export const makeDeleteStorageLensConfiguration = () =>
 
 /** This operation is not supported by directory buckets. */
 export const makeDeleteStorageLensConfigurationTagging = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       deleteStorageLensConfigurationTaggingOperation(),
     ),
@@ -4020,7 +3977,7 @@ export const makeDeleteStorageLensConfigurationTagging = () =>
 
 /** Deletes an existing S3 Storage Lens group. Success means AWS accepted the request. */
 export const makeDeleteStorageLensGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       deleteStorageLensGroupOperation(),
     ),
@@ -4028,13 +3985,13 @@ export const makeDeleteStorageLensGroup = () =>
 
 /** Retrieves the configuration parameters and status for a Batch Operations job. For more information, see S3 Batch Operations in the Amazon S3 User Guide. */
 export const makeDescribeJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(describeJobOperation()),
   );
 
 /** This operation is not supported by directory buckets. */
 export const makeDescribeMultiRegionAccessPointOperation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       describeMultiRegionAccessPointOperationOperation(),
     ),
@@ -4042,7 +3999,7 @@ export const makeDescribeMultiRegionAccessPointOperation = () =>
 
 /** Dissociates the Amazon Web Services IAM Identity Center instance from the S3 Access Grants instance. Success means AWS accepted the request. */
 export const makeDissociateAccessGrantsIdentityCenter = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       dissociateAccessGrantsIdentityCenterOperation(),
     ),
@@ -4050,13 +4007,13 @@ export const makeDissociateAccessGrantsIdentityCenter = () =>
 
 /** Get the details of an access grant from your S3 Access Grants instance. */
 export const makeGetAccessGrant = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(getAccessGrantOperation()),
   );
 
 /** Retrieves the S3 Access Grants instance for a Region in your account. */
 export const makeGetAccessGrantsInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getAccessGrantsInstanceOperation(),
     ),
@@ -4064,7 +4021,7 @@ export const makeGetAccessGrantsInstance = () =>
 
 /** Retrieve the S3 Access Grants instance that contains a particular prefix. */
 export const makeGetAccessGrantsInstanceForPrefix = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getAccessGrantsInstanceForPrefixOperation(),
     ),
@@ -4072,7 +4029,7 @@ export const makeGetAccessGrantsInstanceForPrefix = () =>
 
 /** Returns the resource policy of the S3 Access Grants instance. */
 export const makeGetAccessGrantsInstanceResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getAccessGrantsInstanceResourcePolicyOperation(),
     ),
@@ -4080,7 +4037,7 @@ export const makeGetAccessGrantsInstanceResourcePolicy = () =>
 
 /** Retrieves the details of a particular location registered in your S3 Access Grants instance. */
 export const makeGetAccessGrantsLocation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getAccessGrantsLocationOperation(),
     ),
@@ -4088,13 +4045,13 @@ export const makeGetAccessGrantsLocation = () =>
 
 /** Returns configuration information about the specified access point. */
 export const makeGetAccessPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(getAccessPointOperation()),
   );
 
 /** This operation is not supported by directory buckets. */
 export const makeGetAccessPointConfigurationForObjectLambda = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getAccessPointConfigurationForObjectLambdaOperation(),
     ),
@@ -4102,7 +4059,7 @@ export const makeGetAccessPointConfigurationForObjectLambda = () =>
 
 /** This operation is not supported by directory buckets. */
 export const makeGetAccessPointForObjectLambda = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getAccessPointForObjectLambdaOperation(),
     ),
@@ -4110,13 +4067,13 @@ export const makeGetAccessPointForObjectLambda = () =>
 
 /** Returns the access point policy associated with the specified access point. */
 export const makeGetAccessPointPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(getAccessPointPolicyOperation()),
   );
 
 /** This operation is not supported by directory buckets. */
 export const makeGetAccessPointPolicyForObjectLambda = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getAccessPointPolicyForObjectLambdaOperation(),
     ),
@@ -4124,7 +4081,7 @@ export const makeGetAccessPointPolicyForObjectLambda = () =>
 
 /** This operation is not supported by directory buckets. */
 export const makeGetAccessPointPolicyStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getAccessPointPolicyStatusOperation(),
     ),
@@ -4132,7 +4089,7 @@ export const makeGetAccessPointPolicyStatus = () =>
 
 /** This operation is not supported by directory buckets. */
 export const makeGetAccessPointPolicyStatusForObjectLambda = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getAccessPointPolicyStatusForObjectLambdaOperation(),
     ),
@@ -4140,19 +4097,19 @@ export const makeGetAccessPointPolicyStatusForObjectLambda = () =>
 
 /** Returns the access point scope for a directory bucket. */
 export const makeGetAccessPointScope = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute3)(getAccessPointScopeOperation()),
   );
 
 /** Gets an Amazon S3 on Outposts bucket. For more information, see Using Amazon S3 on Outposts in the Amazon S3 User Guide. */
 export const makeGetBucket = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(getBucketOperation()),
   );
 
 /** This action gets an Amazon S3 on Outposts bucket's lifecycle configuration. To get an S3 bucket's lifecycle configuration, see GetBucketLifecycleConfiguration in the Amazon S3 API Reference. */
 export const makeGetBucketLifecycleConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getBucketLifecycleConfigurationOperation(),
     ),
@@ -4160,43 +4117,43 @@ export const makeGetBucketLifecycleConfiguration = () =>
 
 /** This action gets a bucket policy for an Amazon S3 on Outposts bucket. To get a policy for an S3 bucket, see GetBucketPolicy in the Amazon S3 API Reference. */
 export const makeGetBucketPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(getBucketPolicyOperation()),
   );
 
 /** This operation gets an Amazon S3 on Outposts bucket's replication configuration. To get an S3 bucket's replication configuration, see GetBucketReplication in the Amazon S3 API Reference. */
 export const makeGetBucketReplication = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(getBucketReplicationOperation()),
   );
 
 /** This action gets an Amazon S3 on Outposts bucket's tags. To get an S3 bucket tags, see GetBucketTagging in the Amazon S3 API Reference. */
 export const makeGetBucketTagging = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(getBucketTaggingOperation()),
   );
 
 /** This operation returns the versioning state for S3 on Outposts buckets only. To return the versioning state for an S3 bucket, see GetBucketVersioning in the Amazon S3 API Reference. */
 export const makeGetBucketVersioning = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(getBucketVersioningOperation()),
   );
 
-/** Returns a temporary access credential from S3 Access Grants to the grantee or client application. The temporary credential is an Amazon Web Services STS token that grants them access to the S3 data. */
+/** Returns a temporary access credential from S3 Access Grants to the grantee or client application. The temporary credential is an Amazon Web Services STS token that grants them access to the S3 data. By default, S3 Access Grants searches for a matching grant in the instance of the Amazon Web Services account ID in the request. To also search instances shared with the caller through Amazon Web Services Resource Access Manager (RAM), set the InstanceScope parameter to ALL. */
 export const makeGetDataAccess = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(getDataAccessOperation()),
   );
 
 /** Returns the tags on an S3 Batch Operations job. */
 export const makeGetJobTagging = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(getJobTaggingOperation()),
   );
 
 /** This operation is not supported by directory buckets. */
 export const makeGetMultiRegionAccessPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getMultiRegionAccessPointOperation(),
     ),
@@ -4204,7 +4161,7 @@ export const makeGetMultiRegionAccessPoint = () =>
 
 /** This operation is not supported by directory buckets. */
 export const makeGetMultiRegionAccessPointPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getMultiRegionAccessPointPolicyOperation(),
     ),
@@ -4212,7 +4169,7 @@ export const makeGetMultiRegionAccessPointPolicy = () =>
 
 /** This operation is not supported by directory buckets. */
 export const makeGetMultiRegionAccessPointPolicyStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getMultiRegionAccessPointPolicyStatusOperation(),
     ),
@@ -4220,7 +4177,7 @@ export const makeGetMultiRegionAccessPointPolicyStatus = () =>
 
 /** This operation is not supported by directory buckets. */
 export const makeGetMultiRegionAccessPointRoutes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getMultiRegionAccessPointRoutesOperation(),
     ),
@@ -4228,13 +4185,13 @@ export const makeGetMultiRegionAccessPointRoutes = () =>
 
 /** This operation is not supported by directory buckets. */
 export const makeGetPublicAccessBlock = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(getPublicAccessBlockOperation()),
   );
 
 /** This operation is not supported by directory buckets. */
 export const makeGetStorageLensConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getStorageLensConfigurationOperation(),
     ),
@@ -4242,7 +4199,7 @@ export const makeGetStorageLensConfiguration = () =>
 
 /** This operation is not supported by directory buckets. */
 export const makeGetStorageLensConfigurationTagging = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       getStorageLensConfigurationTaggingOperation(),
     ),
@@ -4250,19 +4207,19 @@ export const makeGetStorageLensConfigurationTagging = () =>
 
 /** Retrieves the Storage Lens group configuration details. */
 export const makeGetStorageLensGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(getStorageLensGroupOperation()),
   );
 
 /** Returns the list of access grants in your S3 Access Grants instance. This call returns one page. Use listAccessGrantsPages to read subsequent pages. */
 export const makeListAccessGrants = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(listAccessGrantsOperation()),
   );
 
 /** Returns a list of S3 Access Grants instances. An S3 Access Grants instance serves as a logical grouping for your individual access grants. You can only have one S3 Access Grants instance per Region per account. This call returns one page. Use listAccessGrantsInstancesPages to read subsequent pages. */
 export const makeListAccessGrantsInstances = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       listAccessGrantsInstancesOperation(),
     ),
@@ -4270,7 +4227,7 @@ export const makeListAccessGrantsInstances = () =>
 
 /** Returns a list of the locations registered in your S3 Access Grants instance. This call returns one page. Use listAccessGrantsLocationsPages to read subsequent pages. */
 export const makeListAccessGrantsLocations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       listAccessGrantsLocationsOperation(),
     ),
@@ -4278,13 +4235,13 @@ export const makeListAccessGrantsLocations = () =>
 
 /** This operation is not supported by directory buckets. This call returns one page. Use listAccessPointsPages to read subsequent pages. */
 export const makeListAccessPoints = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(listAccessPointsOperation()),
   );
 
 /** Returns a list of the access points that are owned by the Amazon Web Services account and that are associated with the specified directory bucket. This call returns one page. Use listAccessPointsForDirectoryBucketsPages to read subsequent pages. */
 export const makeListAccessPointsForDirectoryBuckets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute3)(
       listAccessPointsForDirectoryBucketsOperation(),
     ),
@@ -4292,15 +4249,15 @@ export const makeListAccessPointsForDirectoryBuckets = () =>
 
 /** This operation is not supported by directory buckets. This call returns one page. Use listAccessPointsForObjectLambdaPages to read subsequent pages. */
 export const makeListAccessPointsForObjectLambda = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       listAccessPointsForObjectLambdaOperation(),
     ),
   );
 
-/** Use this API to list the access grants that grant the caller access to Amazon S3 data through S3 Access Grants. The caller (grantee) can be an Identity and Access Management (IAM) identity or Amazon Web Services Identity Center corporate directory identity. You must pass the Amazon Web Services account of the S3 data owner (grantor) in the request. You can, optionally, narrow the results by GrantScope, using a fragment of the data's S3 path, and S3 Access Grants will return only the grants with a path that contains the path fragment. You can also pass the AllowedByApplication filter in the request, which returns only the grants authorized for applications, whether the application is the caller's Identity Center application or any other application (ALL). For more information, see List the caller's access grants in the Amazon S3 User Guide. This call returns one page. Use listCallerAccessGrantsPages to read subsequent pages. */
+/** Use this API to list the access grants that grant the caller access to Amazon S3 data through S3 Access Grants. The caller (grantee) can be an Identity and Access Management (IAM) identity or a corporate directory identity from IAM Identity Center or IAM federation. You must pass the Amazon Web Services account of the S3 data owner (grantor) in the request. By default, S3 Access Grants returns grants from the instance of the Amazon Web Services account ID in the request. To return grants from all instances shared with the caller's account through Amazon Web Services Resource Access Manager (RAM), set the InstanceScope parameter to ALL. You can, optionally, narrow the results by GrantScope, using a fragment of the data's S3 path, and S3 Access Grants will return only the grants with a path that contains the path fragment. You can also pass the AllowedByApplication filter in the request, which returns only the grants authorized for applications, whether the application is the caller's Identity Center application or any other application (ALL). For more information, see List the caller's access grants in the Amazon S3 User Guide. This call returns one page. Use listCallerAccessGrantsPages to read subsequent pages. */
 export const makeListCallerAccessGrants = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       listCallerAccessGrantsOperation(),
     ),
@@ -4308,13 +4265,13 @@ export const makeListCallerAccessGrants = () =>
 
 /** Lists current S3 Batch Operations jobs as well as the jobs that have ended within the last 90 days for the Amazon Web Services account making the request. For more information, see S3 Batch Operations in the Amazon S3 User Guide. This call returns one page. Use listJobsPages to read subsequent pages. */
 export const makeListJobs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(listJobsOperation()),
   );
 
 /** This operation is not supported by directory buckets. This call returns one page. Use listMultiRegionAccessPointsPages to read subsequent pages. */
 export const makeListMultiRegionAccessPoints = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       listMultiRegionAccessPointsOperation(),
     ),
@@ -4322,13 +4279,13 @@ export const makeListMultiRegionAccessPoints = () =>
 
 /** This operation is not supported by directory buckets. This call returns one page. Use listRegionalBucketsPages to read subsequent pages. */
 export const makeListRegionalBuckets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(listRegionalBucketsOperation()),
   );
 
 /** This operation is not supported by directory buckets. This call returns one page. Use listStorageLensConfigurationsPages to read subsequent pages. */
 export const makeListStorageLensConfigurations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       listStorageLensConfigurationsOperation(),
     ),
@@ -4336,19 +4293,19 @@ export const makeListStorageLensConfigurations = () =>
 
 /** Lists all the Storage Lens groups in the specified home Region. This call returns one page. Use listStorageLensGroupsPages to read subsequent pages. */
 export const makeListStorageLensGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(listStorageLensGroupsOperation()),
   );
 
 /** This operation allows you to list all of the tags for a specified resource. Each tag is a label consisting of a key and value. Tags can help you organize, track costs for, and control access to resources. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(listTagsForResourceOperation()),
   );
 
 /** Updates the resource policy of the S3 Access Grants instance. */
 export const makePutAccessGrantsInstanceResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       putAccessGrantsInstanceResourcePolicyOperation(),
     ),
@@ -4356,7 +4313,7 @@ export const makePutAccessGrantsInstanceResourcePolicy = () =>
 
 /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
 export const makePutAccessPointConfigurationForObjectLambda = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       putAccessPointConfigurationForObjectLambdaOperation(),
     ),
@@ -4364,13 +4321,13 @@ export const makePutAccessPointConfigurationForObjectLambda = () =>
 
 /** Associates an access policy with the specified access point. Each access point can have only one policy, so a request made to this API replaces any existing policy associated with the specified access point. Success means AWS accepted the request. */
 export const makePutAccessPointPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(putAccessPointPolicyOperation()),
   );
 
 /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
 export const makePutAccessPointPolicyForObjectLambda = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       putAccessPointPolicyForObjectLambdaOperation(),
     ),
@@ -4378,13 +4335,13 @@ export const makePutAccessPointPolicyForObjectLambda = () =>
 
 /** Creates or replaces the access point scope for a directory bucket. You can use the access point scope to restrict access to specific prefixes, API operations, or a combination of both. Success means AWS accepted the request. */
 export const makePutAccessPointScope = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute3)(putAccessPointScopeOperation()),
   );
 
 /** This action puts a lifecycle configuration to an Amazon S3 on Outposts bucket. To put a lifecycle configuration to an S3 bucket, see PutBucketLifecycleConfiguration in the Amazon S3 API Reference. Success means AWS accepted the request. */
 export const makePutBucketLifecycleConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       putBucketLifecycleConfigurationOperation(),
     ),
@@ -4392,37 +4349,37 @@ export const makePutBucketLifecycleConfiguration = () =>
 
 /** This action puts a bucket policy to an Amazon S3 on Outposts bucket. To put a policy on an S3 bucket, see PutBucketPolicy in the Amazon S3 API Reference. Success means AWS accepted the request. */
 export const makePutBucketPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(putBucketPolicyOperation()),
   );
 
 /** This action creates an Amazon S3 on Outposts bucket's replication configuration. To create an S3 bucket's replication configuration, see PutBucketReplication in the Amazon S3 API Reference. Success means AWS accepted the request. */
 export const makePutBucketReplication = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(putBucketReplicationOperation()),
   );
 
 /** This action puts tags on an Amazon S3 on Outposts bucket. To put tags on an S3 bucket, see PutBucketTagging in the Amazon S3 API Reference. Success means AWS accepted the request. */
 export const makePutBucketTagging = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(putBucketTaggingOperation()),
   );
 
 /** This operation sets the versioning state for S3 on Outposts buckets only. To set the versioning state for an S3 bucket, see PutBucketVersioning in the Amazon S3 API Reference. Success means AWS accepted the request. */
 export const makePutBucketVersioning = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(putBucketVersioningOperation()),
   );
 
 /** Sets the supplied tag-set on an S3 Batch Operations job. */
 export const makePutJobTagging = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(putJobTaggingOperation()),
   );
 
 /** This operation is not supported by directory buckets. */
 export const makePutMultiRegionAccessPointPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       putMultiRegionAccessPointPolicyOperation(),
     ),
@@ -4430,13 +4387,13 @@ export const makePutMultiRegionAccessPointPolicy = () =>
 
 /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
 export const makePutPublicAccessBlock = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(putPublicAccessBlockOperation()),
   );
 
 /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
 export const makePutStorageLensConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       putStorageLensConfigurationOperation(),
     ),
@@ -4444,7 +4401,7 @@ export const makePutStorageLensConfiguration = () =>
 
 /** This operation is not supported by directory buckets. */
 export const makePutStorageLensConfigurationTagging = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       putStorageLensConfigurationTaggingOperation(),
     ),
@@ -4452,7 +4409,7 @@ export const makePutStorageLensConfigurationTagging = () =>
 
 /** This operation is not supported by directory buckets. */
 export const makeSubmitMultiRegionAccessPointRoutes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       submitMultiRegionAccessPointRoutesOperation(),
     ),
@@ -4460,19 +4417,19 @@ export const makeSubmitMultiRegionAccessPointRoutes = () =>
 
 /** Creates a new user-defined tag or updates an existing tag. Each tag is a label consisting of a key and value that is applied to your resource. Tags can help you organize, track costs for, and control access to your resources. You can add up to 50 Amazon Web Services resource tags for each S3 resource. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(tagResourceOperation()),
   );
 
 /** This operation removes the specified user-defined tags from an S3 resource. You can pass one or more tag keys. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(untagResourceOperation()),
   );
 
 /** Updates the IAM role of a registered location in your S3 Access Grants instance. */
 export const makeUpdateAccessGrantsLocation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       updateAccessGrantsLocationOperation(),
     ),
@@ -4480,398 +4437,382 @@ export const makeUpdateAccessGrantsLocation = () =>
 
 /** Updates an existing S3 Batch Operations job's priority. For more information, see S3 Batch Operations in the Amazon S3 User Guide. */
 export const makeUpdateJobPriority = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(updateJobPriorityOperation()),
   );
 
 /** Updates the status for the specified job. Use this operation to confirm that you want to run a job or to cancel an existing job. For more information, see S3 Batch Operations in the Amazon S3 User Guide. */
 export const makeUpdateJobStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(updateJobStatusOperation()),
   );
 
 /** Updates the existing Storage Lens group. Success means AWS accepted the request. */
 export const makeUpdateStorageLensGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ControlServiceRoute1)(
       updateStorageLensGroupOperation(),
     ),
   );
 
 /** The makeS3ControlClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeS3ControlClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(s3ControlService);
-    const bindOperationPages = aws.bindOperationPages(s3ControlService);
-    const listAccessGrantsOperationDefinition = listAccessGrantsOperation();
-    const listAccessGrantsInstancesOperationDefinition =
-      listAccessGrantsInstancesOperation();
-    const listAccessGrantsLocationsOperationDefinition =
-      listAccessGrantsLocationsOperation();
-    const listAccessPointsOperationDefinition = listAccessPointsOperation();
-    const listAccessPointsForDirectoryBucketsOperationDefinition =
-      listAccessPointsForDirectoryBucketsOperation();
-    const listAccessPointsForObjectLambdaOperationDefinition =
-      listAccessPointsForObjectLambdaOperation();
-    const listCallerAccessGrantsOperationDefinition =
-      listCallerAccessGrantsOperation();
-    const listJobsOperationDefinition = listJobsOperation();
-    const listMultiRegionAccessPointsOperationDefinition =
-      listMultiRegionAccessPointsOperation();
-    const listRegionalBucketsOperationDefinition =
-      listRegionalBucketsOperation();
-    const listStorageLensConfigurationsOperationDefinition =
-      listStorageLensConfigurationsOperation();
-    const listStorageLensGroupsOperationDefinition =
-      listStorageLensGroupsOperation();
-    return {
-      /** Associate your S3 Access Grants instance with an Amazon Web Services IAM Identity Center instance. Use this action if you want to create access grants for users or groups from your corporate identity directory. First, you must add your corporate identity directory to Amazon Web Services IAM Identity Center. Then, you can associate this IAM Identity Center instance with your S3 Access Grants instance. Success means AWS accepted the request. */
-      associateAccessGrantsIdentityCenter: bindOperation(
-        associateAccessGrantsIdentityCenterOperation(),
-      ),
-      /** Creates an access grant that gives a grantee access to your S3 data. The grantee can be an IAM user or role or a directory user, or group. Before you can create a grant, you must have an S3 Access Grants instance in the same Region as the S3 data. You can create an S3 Access Grants instance using the CreateAccessGrantsInstance. You must also have registered at least one S3 data location in your S3 Access Grants instance using CreateAccessGrantsLocation. */
-      createAccessGrant: bindOperation(createAccessGrantOperation()),
-      /** Creates an S3 Access Grants instance, which serves as a logical grouping for access grants. You can create one S3 Access Grants instance per Region per account. */
-      createAccessGrantsInstance: bindOperation(
-        createAccessGrantsInstanceOperation(),
-      ),
-      /** The S3 data location that you would like to register in your S3 Access Grants instance. Your S3 data must be in the same Region as your S3 Access Grants instance. The location can be one of the following: */
-      createAccessGrantsLocation: bindOperation(
-        createAccessGrantsLocationOperation(),
-      ),
-      /** Creates an access point and associates it to a specified bucket. For more information, see Managing access to shared datasets with access points or Managing access to shared datasets in directory buckets with access points in the Amazon S3 User Guide. */
-      createAccessPoint: bindOperation(createAccessPointOperation()),
-      /** This operation is not supported by directory buckets. */
-      createAccessPointForObjectLambda: bindOperation(
-        createAccessPointForObjectLambdaOperation(),
-      ),
-      /** This action creates an Amazon S3 on Outposts bucket. To create an S3 bucket, see Create Bucket in the Amazon S3 API Reference. */
-      createBucket: bindOperation(createBucketOperation()),
-      /** This operation creates an S3 Batch Operations job. */
-      createJob: bindOperation(createJobOperation()),
-      /** This operation is not supported by directory buckets. */
-      createMultiRegionAccessPoint: bindOperation(
-        createMultiRegionAccessPointOperation(),
-      ),
-      /** Creates a new S3 Storage Lens group and associates it with the specified Amazon Web Services account ID. An S3 Storage Lens group is a custom grouping of objects based on prefix, suffix, object tags, object size, object age, or a combination of these filters. For each Storage Lens group that you’ve created, you can also optionally add Amazon Web Services resource tags. For more information about S3 Storage Lens groups, see Working with S3 Storage Lens groups. Success means AWS accepted the request. */
-      createStorageLensGroup: bindOperation(createStorageLensGroupOperation()),
-      /** Deletes the access grant from the S3 Access Grants instance. You cannot undo an access grant deletion and the grantee will no longer have access to the S3 data. Success means AWS accepted the request. */
-      deleteAccessGrant: bindOperation(deleteAccessGrantOperation()),
-      /** Deletes your S3 Access Grants instance. You must first delete the access grants and locations before S3 Access Grants can delete the instance. See DeleteAccessGrant and DeleteAccessGrantsLocation. If you have associated an IAM Identity Center instance with your S3 Access Grants instance, you must first dissassociate the Identity Center instance from the S3 Access Grants instance before you can delete the S3 Access Grants instance. See AssociateAccessGrantsIdentityCenter and DissociateAccessGrantsIdentityCenter. Success means AWS accepted the request. */
-      deleteAccessGrantsInstance: bindOperation(
-        deleteAccessGrantsInstanceOperation(),
-      ),
-      /** Deletes the resource policy of the S3 Access Grants instance. The resource policy is used to manage cross-account access to your S3 Access Grants instance. By deleting the resource policy, you delete any cross-account permissions to your S3 Access Grants instance. Success means AWS accepted the request. */
-      deleteAccessGrantsInstanceResourcePolicy: bindOperation(
-        deleteAccessGrantsInstanceResourcePolicyOperation(),
-      ),
-      /** Deregisters a location from your S3 Access Grants instance. You can only delete a location registration from an S3 Access Grants instance if there are no grants associated with this location. See Delete a grant for information on how to delete grants. You need to have at least one registered location in your S3 Access Grants instance in order to create access grants. Success means AWS accepted the request. */
-      deleteAccessGrantsLocation: bindOperation(
-        deleteAccessGrantsLocationOperation(),
-      ),
-      /** Deletes the specified access point. Success means AWS accepted the request. */
-      deleteAccessPoint: bindOperation(deleteAccessPointOperation()),
-      /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
-      deleteAccessPointForObjectLambda: bindOperation(
-        deleteAccessPointForObjectLambdaOperation(),
-      ),
-      /** Deletes the access point policy for the specified access point. Success means AWS accepted the request. */
-      deleteAccessPointPolicy: bindOperation(
-        deleteAccessPointPolicyOperation(),
-      ),
-      /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
-      deleteAccessPointPolicyForObjectLambda: bindOperation(
-        deleteAccessPointPolicyForObjectLambdaOperation(),
-      ),
-      /** Deletes an existing access point scope for a directory bucket. Success means AWS accepted the request. */
-      deleteAccessPointScope: bindOperation(deleteAccessPointScopeOperation()),
-      /** This action deletes an Amazon S3 on Outposts bucket. To delete an S3 bucket, see DeleteBucket in the Amazon S3 API Reference. Success means AWS accepted the request. */
-      deleteBucket: bindOperation(deleteBucketOperation()),
-      /** This action deletes an Amazon S3 on Outposts bucket's lifecycle configuration. To delete an S3 bucket's lifecycle configuration, see DeleteBucketLifecycle in the Amazon S3 API Reference. Success means AWS accepted the request. */
-      deleteBucketLifecycleConfiguration: bindOperation(
-        deleteBucketLifecycleConfigurationOperation(),
-      ),
-      /** This action deletes an Amazon S3 on Outposts bucket policy. To delete an S3 bucket policy, see DeleteBucketPolicy in the Amazon S3 API Reference. Success means AWS accepted the request. */
-      deleteBucketPolicy: bindOperation(deleteBucketPolicyOperation()),
-      /** This operation deletes an Amazon S3 on Outposts bucket's replication configuration. To delete an S3 bucket's replication configuration, see DeleteBucketReplication in the Amazon S3 API Reference. Success means AWS accepted the request. */
-      deleteBucketReplication: bindOperation(
-        deleteBucketReplicationOperation(),
-      ),
-      /** This action deletes an Amazon S3 on Outposts bucket's tags. To delete an S3 bucket tags, see DeleteBucketTagging in the Amazon S3 API Reference. Success means AWS accepted the request. */
-      deleteBucketTagging: bindOperation(deleteBucketTaggingOperation()),
-      /** Removes the entire tag set from the specified S3 Batch Operations job. */
-      deleteJobTagging: bindOperation(deleteJobTaggingOperation()),
-      /** This operation is not supported by directory buckets. */
-      deleteMultiRegionAccessPoint: bindOperation(
-        deleteMultiRegionAccessPointOperation(),
-      ),
-      /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
-      deletePublicAccessBlock: bindOperation(
-        deletePublicAccessBlockOperation(),
-      ),
-      /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
-      deleteStorageLensConfiguration: bindOperation(
-        deleteStorageLensConfigurationOperation(),
-      ),
-      /** This operation is not supported by directory buckets. */
-      deleteStorageLensConfigurationTagging: bindOperation(
-        deleteStorageLensConfigurationTaggingOperation(),
-      ),
-      /** Deletes an existing S3 Storage Lens group. Success means AWS accepted the request. */
-      deleteStorageLensGroup: bindOperation(deleteStorageLensGroupOperation()),
-      /** Retrieves the configuration parameters and status for a Batch Operations job. For more information, see S3 Batch Operations in the Amazon S3 User Guide. */
-      describeJob: bindOperation(describeJobOperation()),
-      /** This operation is not supported by directory buckets. */
-      describeMultiRegionAccessPointOperation: bindOperation(
-        describeMultiRegionAccessPointOperationOperation(),
-      ),
-      /** Dissociates the Amazon Web Services IAM Identity Center instance from the S3 Access Grants instance. Success means AWS accepted the request. */
-      dissociateAccessGrantsIdentityCenter: bindOperation(
-        dissociateAccessGrantsIdentityCenterOperation(),
-      ),
-      /** Get the details of an access grant from your S3 Access Grants instance. */
-      getAccessGrant: bindOperation(getAccessGrantOperation()),
-      /** Retrieves the S3 Access Grants instance for a Region in your account. */
-      getAccessGrantsInstance: bindOperation(
-        getAccessGrantsInstanceOperation(),
-      ),
-      /** Retrieve the S3 Access Grants instance that contains a particular prefix. */
-      getAccessGrantsInstanceForPrefix: bindOperation(
-        getAccessGrantsInstanceForPrefixOperation(),
-      ),
-      /** Returns the resource policy of the S3 Access Grants instance. */
-      getAccessGrantsInstanceResourcePolicy: bindOperation(
-        getAccessGrantsInstanceResourcePolicyOperation(),
-      ),
-      /** Retrieves the details of a particular location registered in your S3 Access Grants instance. */
-      getAccessGrantsLocation: bindOperation(
-        getAccessGrantsLocationOperation(),
-      ),
-      /** Returns configuration information about the specified access point. */
-      getAccessPoint: bindOperation(getAccessPointOperation()),
-      /** This operation is not supported by directory buckets. */
-      getAccessPointConfigurationForObjectLambda: bindOperation(
-        getAccessPointConfigurationForObjectLambdaOperation(),
-      ),
-      /** This operation is not supported by directory buckets. */
-      getAccessPointForObjectLambda: bindOperation(
-        getAccessPointForObjectLambdaOperation(),
-      ),
-      /** Returns the access point policy associated with the specified access point. */
-      getAccessPointPolicy: bindOperation(getAccessPointPolicyOperation()),
-      /** This operation is not supported by directory buckets. */
-      getAccessPointPolicyForObjectLambda: bindOperation(
-        getAccessPointPolicyForObjectLambdaOperation(),
-      ),
-      /** This operation is not supported by directory buckets. */
-      getAccessPointPolicyStatus: bindOperation(
-        getAccessPointPolicyStatusOperation(),
-      ),
-      /** This operation is not supported by directory buckets. */
-      getAccessPointPolicyStatusForObjectLambda: bindOperation(
-        getAccessPointPolicyStatusForObjectLambdaOperation(),
-      ),
-      /** Returns the access point scope for a directory bucket. */
-      getAccessPointScope: bindOperation(getAccessPointScopeOperation()),
-      /** Gets an Amazon S3 on Outposts bucket. For more information, see Using Amazon S3 on Outposts in the Amazon S3 User Guide. */
-      getBucket: bindOperation(getBucketOperation()),
-      /** This action gets an Amazon S3 on Outposts bucket's lifecycle configuration. To get an S3 bucket's lifecycle configuration, see GetBucketLifecycleConfiguration in the Amazon S3 API Reference. */
-      getBucketLifecycleConfiguration: bindOperation(
-        getBucketLifecycleConfigurationOperation(),
-      ),
-      /** This action gets a bucket policy for an Amazon S3 on Outposts bucket. To get a policy for an S3 bucket, see GetBucketPolicy in the Amazon S3 API Reference. */
-      getBucketPolicy: bindOperation(getBucketPolicyOperation()),
-      /** This operation gets an Amazon S3 on Outposts bucket's replication configuration. To get an S3 bucket's replication configuration, see GetBucketReplication in the Amazon S3 API Reference. */
-      getBucketReplication: bindOperation(getBucketReplicationOperation()),
-      /** This action gets an Amazon S3 on Outposts bucket's tags. To get an S3 bucket tags, see GetBucketTagging in the Amazon S3 API Reference. */
-      getBucketTagging: bindOperation(getBucketTaggingOperation()),
-      /** This operation returns the versioning state for S3 on Outposts buckets only. To return the versioning state for an S3 bucket, see GetBucketVersioning in the Amazon S3 API Reference. */
-      getBucketVersioning: bindOperation(getBucketVersioningOperation()),
-      /** Returns a temporary access credential from S3 Access Grants to the grantee or client application. The temporary credential is an Amazon Web Services STS token that grants them access to the S3 data. */
-      getDataAccess: bindOperation(getDataAccessOperation()),
-      /** Returns the tags on an S3 Batch Operations job. */
-      getJobTagging: bindOperation(getJobTaggingOperation()),
-      /** This operation is not supported by directory buckets. */
-      getMultiRegionAccessPoint: bindOperation(
-        getMultiRegionAccessPointOperation(),
-      ),
-      /** This operation is not supported by directory buckets. */
-      getMultiRegionAccessPointPolicy: bindOperation(
-        getMultiRegionAccessPointPolicyOperation(),
-      ),
-      /** This operation is not supported by directory buckets. */
-      getMultiRegionAccessPointPolicyStatus: bindOperation(
-        getMultiRegionAccessPointPolicyStatusOperation(),
-      ),
-      /** This operation is not supported by directory buckets. */
-      getMultiRegionAccessPointRoutes: bindOperation(
-        getMultiRegionAccessPointRoutesOperation(),
-      ),
-      /** This operation is not supported by directory buckets. */
-      getPublicAccessBlock: bindOperation(getPublicAccessBlockOperation()),
-      /** This operation is not supported by directory buckets. */
-      getStorageLensConfiguration: bindOperation(
-        getStorageLensConfigurationOperation(),
-      ),
-      /** This operation is not supported by directory buckets. */
-      getStorageLensConfigurationTagging: bindOperation(
-        getStorageLensConfigurationTaggingOperation(),
-      ),
-      /** Retrieves the Storage Lens group configuration details. */
-      getStorageLensGroup: bindOperation(getStorageLensGroupOperation()),
-      /** Returns the list of access grants in your S3 Access Grants instance. This call returns one page. Use listAccessGrantsPages to read subsequent pages. */
-      listAccessGrants: bindOperation(listAccessGrantsOperationDefinition),
-      /** Returns a list of S3 Access Grants instances. An S3 Access Grants instance serves as a logical grouping for your individual access grants. You can only have one S3 Access Grants instance per Region per account. This call returns one page. Use listAccessGrantsInstancesPages to read subsequent pages. */
-      listAccessGrantsInstances: bindOperation(
-        listAccessGrantsInstancesOperationDefinition,
-      ),
-      /** Returns a list of the locations registered in your S3 Access Grants instance. This call returns one page. Use listAccessGrantsLocationsPages to read subsequent pages. */
-      listAccessGrantsLocations: bindOperation(
-        listAccessGrantsLocationsOperationDefinition,
-      ),
-      /** This operation is not supported by directory buckets. This call returns one page. Use listAccessPointsPages to read subsequent pages. */
-      listAccessPoints: bindOperation(listAccessPointsOperationDefinition),
-      /** Returns a list of the access points that are owned by the Amazon Web Services account and that are associated with the specified directory bucket. This call returns one page. Use listAccessPointsForDirectoryBucketsPages to read subsequent pages. */
-      listAccessPointsForDirectoryBuckets: bindOperation(
-        listAccessPointsForDirectoryBucketsOperationDefinition,
-      ),
-      /** This operation is not supported by directory buckets. This call returns one page. Use listAccessPointsForObjectLambdaPages to read subsequent pages. */
-      listAccessPointsForObjectLambda: bindOperation(
-        listAccessPointsForObjectLambdaOperationDefinition,
-      ),
-      /** Use this API to list the access grants that grant the caller access to Amazon S3 data through S3 Access Grants. The caller (grantee) can be an Identity and Access Management (IAM) identity or Amazon Web Services Identity Center corporate directory identity. You must pass the Amazon Web Services account of the S3 data owner (grantor) in the request. You can, optionally, narrow the results by GrantScope, using a fragment of the data's S3 path, and S3 Access Grants will return only the grants with a path that contains the path fragment. You can also pass the AllowedByApplication filter in the request, which returns only the grants authorized for applications, whether the application is the caller's Identity Center application or any other application (ALL). For more information, see List the caller's access grants in the Amazon S3 User Guide. This call returns one page. Use listCallerAccessGrantsPages to read subsequent pages. */
-      listCallerAccessGrants: bindOperation(
-        listCallerAccessGrantsOperationDefinition,
-      ),
-      /** Lists current S3 Batch Operations jobs as well as the jobs that have ended within the last 90 days for the Amazon Web Services account making the request. For more information, see S3 Batch Operations in the Amazon S3 User Guide. This call returns one page. Use listJobsPages to read subsequent pages. */
-      listJobs: bindOperation(listJobsOperationDefinition),
-      /** This operation is not supported by directory buckets. This call returns one page. Use listMultiRegionAccessPointsPages to read subsequent pages. */
-      listMultiRegionAccessPoints: bindOperation(
-        listMultiRegionAccessPointsOperationDefinition,
-      ),
-      /** This operation is not supported by directory buckets. This call returns one page. Use listRegionalBucketsPages to read subsequent pages. */
-      listRegionalBuckets: bindOperation(
-        listRegionalBucketsOperationDefinition,
-      ),
-      /** This operation is not supported by directory buckets. This call returns one page. Use listStorageLensConfigurationsPages to read subsequent pages. */
-      listStorageLensConfigurations: bindOperation(
-        listStorageLensConfigurationsOperationDefinition,
-      ),
-      /** Lists all the Storage Lens groups in the specified home Region. This call returns one page. Use listStorageLensGroupsPages to read subsequent pages. */
-      listStorageLensGroups: bindOperation(
-        listStorageLensGroupsOperationDefinition,
-      ),
-      /** This operation allows you to list all of the tags for a specified resource. Each tag is a label consisting of a key and value. Tags can help you organize, track costs for, and control access to resources. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Updates the resource policy of the S3 Access Grants instance. */
-      putAccessGrantsInstanceResourcePolicy: bindOperation(
-        putAccessGrantsInstanceResourcePolicyOperation(),
-      ),
-      /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
-      putAccessPointConfigurationForObjectLambda: bindOperation(
-        putAccessPointConfigurationForObjectLambdaOperation(),
-      ),
-      /** Associates an access policy with the specified access point. Each access point can have only one policy, so a request made to this API replaces any existing policy associated with the specified access point. Success means AWS accepted the request. */
-      putAccessPointPolicy: bindOperation(putAccessPointPolicyOperation()),
-      /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
-      putAccessPointPolicyForObjectLambda: bindOperation(
-        putAccessPointPolicyForObjectLambdaOperation(),
-      ),
-      /** Creates or replaces the access point scope for a directory bucket. You can use the access point scope to restrict access to specific prefixes, API operations, or a combination of both. Success means AWS accepted the request. */
-      putAccessPointScope: bindOperation(putAccessPointScopeOperation()),
-      /** This action puts a lifecycle configuration to an Amazon S3 on Outposts bucket. To put a lifecycle configuration to an S3 bucket, see PutBucketLifecycleConfiguration in the Amazon S3 API Reference. Success means AWS accepted the request. */
-      putBucketLifecycleConfiguration: bindOperation(
-        putBucketLifecycleConfigurationOperation(),
-      ),
-      /** This action puts a bucket policy to an Amazon S3 on Outposts bucket. To put a policy on an S3 bucket, see PutBucketPolicy in the Amazon S3 API Reference. Success means AWS accepted the request. */
-      putBucketPolicy: bindOperation(putBucketPolicyOperation()),
-      /** This action creates an Amazon S3 on Outposts bucket's replication configuration. To create an S3 bucket's replication configuration, see PutBucketReplication in the Amazon S3 API Reference. Success means AWS accepted the request. */
-      putBucketReplication: bindOperation(putBucketReplicationOperation()),
-      /** This action puts tags on an Amazon S3 on Outposts bucket. To put tags on an S3 bucket, see PutBucketTagging in the Amazon S3 API Reference. Success means AWS accepted the request. */
-      putBucketTagging: bindOperation(putBucketTaggingOperation()),
-      /** This operation sets the versioning state for S3 on Outposts buckets only. To set the versioning state for an S3 bucket, see PutBucketVersioning in the Amazon S3 API Reference. Success means AWS accepted the request. */
-      putBucketVersioning: bindOperation(putBucketVersioningOperation()),
-      /** Sets the supplied tag-set on an S3 Batch Operations job. */
-      putJobTagging: bindOperation(putJobTaggingOperation()),
-      /** This operation is not supported by directory buckets. */
-      putMultiRegionAccessPointPolicy: bindOperation(
-        putMultiRegionAccessPointPolicyOperation(),
-      ),
-      /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
-      putPublicAccessBlock: bindOperation(putPublicAccessBlockOperation()),
-      /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
-      putStorageLensConfiguration: bindOperation(
-        putStorageLensConfigurationOperation(),
-      ),
-      /** This operation is not supported by directory buckets. */
-      putStorageLensConfigurationTagging: bindOperation(
-        putStorageLensConfigurationTaggingOperation(),
-      ),
-      /** This operation is not supported by directory buckets. */
-      submitMultiRegionAccessPointRoutes: bindOperation(
-        submitMultiRegionAccessPointRoutesOperation(),
-      ),
-      /** Creates a new user-defined tag or updates an existing tag. Each tag is a label consisting of a key and value that is applied to your resource. Tags can help you organize, track costs for, and control access to your resources. You can add up to 50 Amazon Web Services resource tags for each S3 resource. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** This operation removes the specified user-defined tags from an S3 resource. You can pass one or more tag keys. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the IAM role of a registered location in your S3 Access Grants instance. */
-      updateAccessGrantsLocation: bindOperation(
-        updateAccessGrantsLocationOperation(),
-      ),
-      /** Updates an existing S3 Batch Operations job's priority. For more information, see S3 Batch Operations in the Amazon S3 User Guide. */
-      updateJobPriority: bindOperation(updateJobPriorityOperation()),
-      /** Updates the status for the specified job. Use this operation to confirm that you want to run a job or to cancel an existing job. For more information, see S3 Batch Operations in the Amazon S3 User Guide. */
-      updateJobStatus: bindOperation(updateJobStatusOperation()),
-      /** Updates the existing Storage Lens group. Success means AWS accepted the request. */
-      updateStorageLensGroup: bindOperation(updateStorageLensGroupOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAccessGrantsPages: bindOperationPages(
-        listAccessGrantsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAccessGrantsInstancesPages: bindOperationPages(
-        listAccessGrantsInstancesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAccessGrantsLocationsPages: bindOperationPages(
-        listAccessGrantsLocationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAccessPointsPages: bindOperationPages(
-        listAccessPointsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAccessPointsForDirectoryBucketsPages: bindOperationPages(
-        listAccessPointsForDirectoryBucketsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAccessPointsForObjectLambdaPages: bindOperationPages(
-        listAccessPointsForObjectLambdaOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCallerAccessGrantsPages: bindOperationPages(
-        listCallerAccessGrantsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listJobsPages: bindOperationPages(listJobsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMultiRegionAccessPointsPages: bindOperationPages(
-        listMultiRegionAccessPointsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRegionalBucketsPages: bindOperationPages(
-        listRegionalBucketsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listStorageLensConfigurationsPages: bindOperationPages(
-        listStorageLensConfigurationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listStorageLensGroupsPages: bindOperationPages(
-        listStorageLensGroupsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeS3ControlClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(s3ControlService);
+  const bindOperationPages = aws.bindOperationPages(s3ControlService);
+  const listAccessGrantsOperationDefinition = listAccessGrantsOperation();
+  const listAccessGrantsInstancesOperationDefinition =
+    listAccessGrantsInstancesOperation();
+  const listAccessGrantsLocationsOperationDefinition =
+    listAccessGrantsLocationsOperation();
+  const listAccessPointsOperationDefinition = listAccessPointsOperation();
+  const listAccessPointsForDirectoryBucketsOperationDefinition =
+    listAccessPointsForDirectoryBucketsOperation();
+  const listAccessPointsForObjectLambdaOperationDefinition =
+    listAccessPointsForObjectLambdaOperation();
+  const listCallerAccessGrantsOperationDefinition =
+    listCallerAccessGrantsOperation();
+  const listJobsOperationDefinition = listJobsOperation();
+  const listMultiRegionAccessPointsOperationDefinition =
+    listMultiRegionAccessPointsOperation();
+  const listRegionalBucketsOperationDefinition = listRegionalBucketsOperation();
+  const listStorageLensConfigurationsOperationDefinition =
+    listStorageLensConfigurationsOperation();
+  const listStorageLensGroupsOperationDefinition =
+    listStorageLensGroupsOperation();
+  return {
+    /** Associate your S3 Access Grants instance with an Amazon Web Services IAM Identity Center instance. IAM Identity Center instances, including new ones, use the legacy experience until you turn on the simplified experience for trusted identity propagation. You need this association only if your instance uses the legacy experience. If your instance uses the simplified experience, or if your users sign in through IAM federation, you don't need an association. Success means AWS accepted the request. */
+    associateAccessGrantsIdentityCenter: bindOperation(
+      associateAccessGrantsIdentityCenterOperation(),
+    ),
+    /** Creates an access grant that gives a grantee access to your S3 data. The grantee can be an IAM user or role, a directory user or group, or an attribute. Before you can create a grant, you must have an S3 Access Grants instance in the same Region as the S3 data. You can create an S3 Access Grants instance using the CreateAccessGrantsInstance. You must also have registered at least one S3 data location in your S3 Access Grants instance using CreateAccessGrantsLocation. */
+    createAccessGrant: bindOperation(createAccessGrantOperation()),
+    /** Creates an S3 Access Grants instance, which serves as a logical grouping for access grants. You can create one S3 Access Grants instance per Region per account. */
+    createAccessGrantsInstance: bindOperation(
+      createAccessGrantsInstanceOperation(),
+    ),
+    /** The S3 data location that you would like to register in your S3 Access Grants instance. Your S3 data must be in the same Region as your S3 Access Grants instance. The location can be one of the following: */
+    createAccessGrantsLocation: bindOperation(
+      createAccessGrantsLocationOperation(),
+    ),
+    /** Creates an access point and associates it to a specified bucket. For more information, see Managing access to shared datasets with access points or Managing access to shared datasets in directory buckets with access points in the Amazon S3 User Guide. */
+    createAccessPoint: bindOperation(createAccessPointOperation()),
+    /** This operation is not supported by directory buckets. */
+    createAccessPointForObjectLambda: bindOperation(
+      createAccessPointForObjectLambdaOperation(),
+    ),
+    /** This action creates an Amazon S3 on Outposts bucket. To create an S3 bucket, see Create Bucket in the Amazon S3 API Reference. */
+    createBucket: bindOperation(createBucketOperation()),
+    /** This operation creates an S3 Batch Operations job. */
+    createJob: bindOperation(createJobOperation()),
+    /** This operation is not supported by directory buckets. */
+    createMultiRegionAccessPoint: bindOperation(
+      createMultiRegionAccessPointOperation(),
+    ),
+    /** Creates a new S3 Storage Lens group and associates it with the specified Amazon Web Services account ID. An S3 Storage Lens group is a custom grouping of objects based on prefix, suffix, object tags, object size, object age, or a combination of these filters. For each Storage Lens group that you’ve created, you can also optionally add Amazon Web Services resource tags. For more information about S3 Storage Lens groups, see Working with S3 Storage Lens groups. Success means AWS accepted the request. */
+    createStorageLensGroup: bindOperation(createStorageLensGroupOperation()),
+    /** Deletes the access grant from the S3 Access Grants instance. You cannot undo an access grant deletion and the grantee will no longer have access to the S3 data. Success means AWS accepted the request. */
+    deleteAccessGrant: bindOperation(deleteAccessGrantOperation()),
+    /** Deletes your S3 Access Grants instance. You must first delete the access grants and locations before S3 Access Grants can delete the instance. See DeleteAccessGrant and DeleteAccessGrantsLocation. If you have associated an IAM Identity Center instance with your S3 Access Grants instance, you must first dissassociate the Identity Center instance from the S3 Access Grants instance before you can delete the S3 Access Grants instance. See AssociateAccessGrantsIdentityCenter and DissociateAccessGrantsIdentityCenter. Success means AWS accepted the request. */
+    deleteAccessGrantsInstance: bindOperation(
+      deleteAccessGrantsInstanceOperation(),
+    ),
+    /** Deletes the resource policy of the S3 Access Grants instance. The resource policy is used to manage cross-account access to your S3 Access Grants instance. By deleting the resource policy, you delete any cross-account permissions to your S3 Access Grants instance. Success means AWS accepted the request. */
+    deleteAccessGrantsInstanceResourcePolicy: bindOperation(
+      deleteAccessGrantsInstanceResourcePolicyOperation(),
+    ),
+    /** Deregisters a location from your S3 Access Grants instance. You can only delete a location registration from an S3 Access Grants instance if there are no grants associated with this location. See Delete a grant for information on how to delete grants. You need to have at least one registered location in your S3 Access Grants instance in order to create access grants. Success means AWS accepted the request. */
+    deleteAccessGrantsLocation: bindOperation(
+      deleteAccessGrantsLocationOperation(),
+    ),
+    /** Deletes the specified access point. Success means AWS accepted the request. */
+    deleteAccessPoint: bindOperation(deleteAccessPointOperation()),
+    /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
+    deleteAccessPointForObjectLambda: bindOperation(
+      deleteAccessPointForObjectLambdaOperation(),
+    ),
+    /** Deletes the access point policy for the specified access point. Success means AWS accepted the request. */
+    deleteAccessPointPolicy: bindOperation(deleteAccessPointPolicyOperation()),
+    /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
+    deleteAccessPointPolicyForObjectLambda: bindOperation(
+      deleteAccessPointPolicyForObjectLambdaOperation(),
+    ),
+    /** Deletes an existing access point scope for a directory bucket. Success means AWS accepted the request. */
+    deleteAccessPointScope: bindOperation(deleteAccessPointScopeOperation()),
+    /** This action deletes an Amazon S3 on Outposts bucket. To delete an S3 bucket, see DeleteBucket in the Amazon S3 API Reference. Success means AWS accepted the request. */
+    deleteBucket: bindOperation(deleteBucketOperation()),
+    /** This action deletes an Amazon S3 on Outposts bucket's lifecycle configuration. To delete an S3 bucket's lifecycle configuration, see DeleteBucketLifecycle in the Amazon S3 API Reference. Success means AWS accepted the request. */
+    deleteBucketLifecycleConfiguration: bindOperation(
+      deleteBucketLifecycleConfigurationOperation(),
+    ),
+    /** This action deletes an Amazon S3 on Outposts bucket policy. To delete an S3 bucket policy, see DeleteBucketPolicy in the Amazon S3 API Reference. Success means AWS accepted the request. */
+    deleteBucketPolicy: bindOperation(deleteBucketPolicyOperation()),
+    /** This operation deletes an Amazon S3 on Outposts bucket's replication configuration. To delete an S3 bucket's replication configuration, see DeleteBucketReplication in the Amazon S3 API Reference. Success means AWS accepted the request. */
+    deleteBucketReplication: bindOperation(deleteBucketReplicationOperation()),
+    /** This action deletes an Amazon S3 on Outposts bucket's tags. To delete an S3 bucket tags, see DeleteBucketTagging in the Amazon S3 API Reference. Success means AWS accepted the request. */
+    deleteBucketTagging: bindOperation(deleteBucketTaggingOperation()),
+    /** Removes the entire tag set from the specified S3 Batch Operations job. */
+    deleteJobTagging: bindOperation(deleteJobTaggingOperation()),
+    /** This operation is not supported by directory buckets. */
+    deleteMultiRegionAccessPoint: bindOperation(
+      deleteMultiRegionAccessPointOperation(),
+    ),
+    /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
+    deletePublicAccessBlock: bindOperation(deletePublicAccessBlockOperation()),
+    /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
+    deleteStorageLensConfiguration: bindOperation(
+      deleteStorageLensConfigurationOperation(),
+    ),
+    /** This operation is not supported by directory buckets. */
+    deleteStorageLensConfigurationTagging: bindOperation(
+      deleteStorageLensConfigurationTaggingOperation(),
+    ),
+    /** Deletes an existing S3 Storage Lens group. Success means AWS accepted the request. */
+    deleteStorageLensGroup: bindOperation(deleteStorageLensGroupOperation()),
+    /** Retrieves the configuration parameters and status for a Batch Operations job. For more information, see S3 Batch Operations in the Amazon S3 User Guide. */
+    describeJob: bindOperation(describeJobOperation()),
+    /** This operation is not supported by directory buckets. */
+    describeMultiRegionAccessPointOperation: bindOperation(
+      describeMultiRegionAccessPointOperationOperation(),
+    ),
+    /** Dissociates the Amazon Web Services IAM Identity Center instance from the S3 Access Grants instance. Success means AWS accepted the request. */
+    dissociateAccessGrantsIdentityCenter: bindOperation(
+      dissociateAccessGrantsIdentityCenterOperation(),
+    ),
+    /** Get the details of an access grant from your S3 Access Grants instance. */
+    getAccessGrant: bindOperation(getAccessGrantOperation()),
+    /** Retrieves the S3 Access Grants instance for a Region in your account. */
+    getAccessGrantsInstance: bindOperation(getAccessGrantsInstanceOperation()),
+    /** Retrieve the S3 Access Grants instance that contains a particular prefix. */
+    getAccessGrantsInstanceForPrefix: bindOperation(
+      getAccessGrantsInstanceForPrefixOperation(),
+    ),
+    /** Returns the resource policy of the S3 Access Grants instance. */
+    getAccessGrantsInstanceResourcePolicy: bindOperation(
+      getAccessGrantsInstanceResourcePolicyOperation(),
+    ),
+    /** Retrieves the details of a particular location registered in your S3 Access Grants instance. */
+    getAccessGrantsLocation: bindOperation(getAccessGrantsLocationOperation()),
+    /** Returns configuration information about the specified access point. */
+    getAccessPoint: bindOperation(getAccessPointOperation()),
+    /** This operation is not supported by directory buckets. */
+    getAccessPointConfigurationForObjectLambda: bindOperation(
+      getAccessPointConfigurationForObjectLambdaOperation(),
+    ),
+    /** This operation is not supported by directory buckets. */
+    getAccessPointForObjectLambda: bindOperation(
+      getAccessPointForObjectLambdaOperation(),
+    ),
+    /** Returns the access point policy associated with the specified access point. */
+    getAccessPointPolicy: bindOperation(getAccessPointPolicyOperation()),
+    /** This operation is not supported by directory buckets. */
+    getAccessPointPolicyForObjectLambda: bindOperation(
+      getAccessPointPolicyForObjectLambdaOperation(),
+    ),
+    /** This operation is not supported by directory buckets. */
+    getAccessPointPolicyStatus: bindOperation(
+      getAccessPointPolicyStatusOperation(),
+    ),
+    /** This operation is not supported by directory buckets. */
+    getAccessPointPolicyStatusForObjectLambda: bindOperation(
+      getAccessPointPolicyStatusForObjectLambdaOperation(),
+    ),
+    /** Returns the access point scope for a directory bucket. */
+    getAccessPointScope: bindOperation(getAccessPointScopeOperation()),
+    /** Gets an Amazon S3 on Outposts bucket. For more information, see Using Amazon S3 on Outposts in the Amazon S3 User Guide. */
+    getBucket: bindOperation(getBucketOperation()),
+    /** This action gets an Amazon S3 on Outposts bucket's lifecycle configuration. To get an S3 bucket's lifecycle configuration, see GetBucketLifecycleConfiguration in the Amazon S3 API Reference. */
+    getBucketLifecycleConfiguration: bindOperation(
+      getBucketLifecycleConfigurationOperation(),
+    ),
+    /** This action gets a bucket policy for an Amazon S3 on Outposts bucket. To get a policy for an S3 bucket, see GetBucketPolicy in the Amazon S3 API Reference. */
+    getBucketPolicy: bindOperation(getBucketPolicyOperation()),
+    /** This operation gets an Amazon S3 on Outposts bucket's replication configuration. To get an S3 bucket's replication configuration, see GetBucketReplication in the Amazon S3 API Reference. */
+    getBucketReplication: bindOperation(getBucketReplicationOperation()),
+    /** This action gets an Amazon S3 on Outposts bucket's tags. To get an S3 bucket tags, see GetBucketTagging in the Amazon S3 API Reference. */
+    getBucketTagging: bindOperation(getBucketTaggingOperation()),
+    /** This operation returns the versioning state for S3 on Outposts buckets only. To return the versioning state for an S3 bucket, see GetBucketVersioning in the Amazon S3 API Reference. */
+    getBucketVersioning: bindOperation(getBucketVersioningOperation()),
+    /** Returns a temporary access credential from S3 Access Grants to the grantee or client application. The temporary credential is an Amazon Web Services STS token that grants them access to the S3 data. By default, S3 Access Grants searches for a matching grant in the instance of the Amazon Web Services account ID in the request. To also search instances shared with the caller through Amazon Web Services Resource Access Manager (RAM), set the InstanceScope parameter to ALL. */
+    getDataAccess: bindOperation(getDataAccessOperation()),
+    /** Returns the tags on an S3 Batch Operations job. */
+    getJobTagging: bindOperation(getJobTaggingOperation()),
+    /** This operation is not supported by directory buckets. */
+    getMultiRegionAccessPoint: bindOperation(
+      getMultiRegionAccessPointOperation(),
+    ),
+    /** This operation is not supported by directory buckets. */
+    getMultiRegionAccessPointPolicy: bindOperation(
+      getMultiRegionAccessPointPolicyOperation(),
+    ),
+    /** This operation is not supported by directory buckets. */
+    getMultiRegionAccessPointPolicyStatus: bindOperation(
+      getMultiRegionAccessPointPolicyStatusOperation(),
+    ),
+    /** This operation is not supported by directory buckets. */
+    getMultiRegionAccessPointRoutes: bindOperation(
+      getMultiRegionAccessPointRoutesOperation(),
+    ),
+    /** This operation is not supported by directory buckets. */
+    getPublicAccessBlock: bindOperation(getPublicAccessBlockOperation()),
+    /** This operation is not supported by directory buckets. */
+    getStorageLensConfiguration: bindOperation(
+      getStorageLensConfigurationOperation(),
+    ),
+    /** This operation is not supported by directory buckets. */
+    getStorageLensConfigurationTagging: bindOperation(
+      getStorageLensConfigurationTaggingOperation(),
+    ),
+    /** Retrieves the Storage Lens group configuration details. */
+    getStorageLensGroup: bindOperation(getStorageLensGroupOperation()),
+    /** Returns the list of access grants in your S3 Access Grants instance. This call returns one page. Use listAccessGrantsPages to read subsequent pages. */
+    listAccessGrants: bindOperation(listAccessGrantsOperationDefinition),
+    /** Returns a list of S3 Access Grants instances. An S3 Access Grants instance serves as a logical grouping for your individual access grants. You can only have one S3 Access Grants instance per Region per account. This call returns one page. Use listAccessGrantsInstancesPages to read subsequent pages. */
+    listAccessGrantsInstances: bindOperation(
+      listAccessGrantsInstancesOperationDefinition,
+    ),
+    /** Returns a list of the locations registered in your S3 Access Grants instance. This call returns one page. Use listAccessGrantsLocationsPages to read subsequent pages. */
+    listAccessGrantsLocations: bindOperation(
+      listAccessGrantsLocationsOperationDefinition,
+    ),
+    /** This operation is not supported by directory buckets. This call returns one page. Use listAccessPointsPages to read subsequent pages. */
+    listAccessPoints: bindOperation(listAccessPointsOperationDefinition),
+    /** Returns a list of the access points that are owned by the Amazon Web Services account and that are associated with the specified directory bucket. This call returns one page. Use listAccessPointsForDirectoryBucketsPages to read subsequent pages. */
+    listAccessPointsForDirectoryBuckets: bindOperation(
+      listAccessPointsForDirectoryBucketsOperationDefinition,
+    ),
+    /** This operation is not supported by directory buckets. This call returns one page. Use listAccessPointsForObjectLambdaPages to read subsequent pages. */
+    listAccessPointsForObjectLambda: bindOperation(
+      listAccessPointsForObjectLambdaOperationDefinition,
+    ),
+    /** Use this API to list the access grants that grant the caller access to Amazon S3 data through S3 Access Grants. The caller (grantee) can be an Identity and Access Management (IAM) identity or a corporate directory identity from IAM Identity Center or IAM federation. You must pass the Amazon Web Services account of the S3 data owner (grantor) in the request. By default, S3 Access Grants returns grants from the instance of the Amazon Web Services account ID in the request. To return grants from all instances shared with the caller's account through Amazon Web Services Resource Access Manager (RAM), set the InstanceScope parameter to ALL. You can, optionally, narrow the results by GrantScope, using a fragment of the data's S3 path, and S3 Access Grants will return only the grants with a path that contains the path fragment. You can also pass the AllowedByApplication filter in the request, which returns only the grants authorized for applications, whether the application is the caller's Identity Center application or any other application (ALL). For more information, see List the caller's access grants in the Amazon S3 User Guide. This call returns one page. Use listCallerAccessGrantsPages to read subsequent pages. */
+    listCallerAccessGrants: bindOperation(
+      listCallerAccessGrantsOperationDefinition,
+    ),
+    /** Lists current S3 Batch Operations jobs as well as the jobs that have ended within the last 90 days for the Amazon Web Services account making the request. For more information, see S3 Batch Operations in the Amazon S3 User Guide. This call returns one page. Use listJobsPages to read subsequent pages. */
+    listJobs: bindOperation(listJobsOperationDefinition),
+    /** This operation is not supported by directory buckets. This call returns one page. Use listMultiRegionAccessPointsPages to read subsequent pages. */
+    listMultiRegionAccessPoints: bindOperation(
+      listMultiRegionAccessPointsOperationDefinition,
+    ),
+    /** This operation is not supported by directory buckets. This call returns one page. Use listRegionalBucketsPages to read subsequent pages. */
+    listRegionalBuckets: bindOperation(listRegionalBucketsOperationDefinition),
+    /** This operation is not supported by directory buckets. This call returns one page. Use listStorageLensConfigurationsPages to read subsequent pages. */
+    listStorageLensConfigurations: bindOperation(
+      listStorageLensConfigurationsOperationDefinition,
+    ),
+    /** Lists all the Storage Lens groups in the specified home Region. This call returns one page. Use listStorageLensGroupsPages to read subsequent pages. */
+    listStorageLensGroups: bindOperation(
+      listStorageLensGroupsOperationDefinition,
+    ),
+    /** This operation allows you to list all of the tags for a specified resource. Each tag is a label consisting of a key and value. Tags can help you organize, track costs for, and control access to resources. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Updates the resource policy of the S3 Access Grants instance. */
+    putAccessGrantsInstanceResourcePolicy: bindOperation(
+      putAccessGrantsInstanceResourcePolicyOperation(),
+    ),
+    /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
+    putAccessPointConfigurationForObjectLambda: bindOperation(
+      putAccessPointConfigurationForObjectLambdaOperation(),
+    ),
+    /** Associates an access policy with the specified access point. Each access point can have only one policy, so a request made to this API replaces any existing policy associated with the specified access point. Success means AWS accepted the request. */
+    putAccessPointPolicy: bindOperation(putAccessPointPolicyOperation()),
+    /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
+    putAccessPointPolicyForObjectLambda: bindOperation(
+      putAccessPointPolicyForObjectLambdaOperation(),
+    ),
+    /** Creates or replaces the access point scope for a directory bucket. You can use the access point scope to restrict access to specific prefixes, API operations, or a combination of both. Success means AWS accepted the request. */
+    putAccessPointScope: bindOperation(putAccessPointScopeOperation()),
+    /** This action puts a lifecycle configuration to an Amazon S3 on Outposts bucket. To put a lifecycle configuration to an S3 bucket, see PutBucketLifecycleConfiguration in the Amazon S3 API Reference. Success means AWS accepted the request. */
+    putBucketLifecycleConfiguration: bindOperation(
+      putBucketLifecycleConfigurationOperation(),
+    ),
+    /** This action puts a bucket policy to an Amazon S3 on Outposts bucket. To put a policy on an S3 bucket, see PutBucketPolicy in the Amazon S3 API Reference. Success means AWS accepted the request. */
+    putBucketPolicy: bindOperation(putBucketPolicyOperation()),
+    /** This action creates an Amazon S3 on Outposts bucket's replication configuration. To create an S3 bucket's replication configuration, see PutBucketReplication in the Amazon S3 API Reference. Success means AWS accepted the request. */
+    putBucketReplication: bindOperation(putBucketReplicationOperation()),
+    /** This action puts tags on an Amazon S3 on Outposts bucket. To put tags on an S3 bucket, see PutBucketTagging in the Amazon S3 API Reference. Success means AWS accepted the request. */
+    putBucketTagging: bindOperation(putBucketTaggingOperation()),
+    /** This operation sets the versioning state for S3 on Outposts buckets only. To set the versioning state for an S3 bucket, see PutBucketVersioning in the Amazon S3 API Reference. Success means AWS accepted the request. */
+    putBucketVersioning: bindOperation(putBucketVersioningOperation()),
+    /** Sets the supplied tag-set on an S3 Batch Operations job. */
+    putJobTagging: bindOperation(putJobTaggingOperation()),
+    /** This operation is not supported by directory buckets. */
+    putMultiRegionAccessPointPolicy: bindOperation(
+      putMultiRegionAccessPointPolicyOperation(),
+    ),
+    /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
+    putPublicAccessBlock: bindOperation(putPublicAccessBlockOperation()),
+    /** This operation is not supported by directory buckets. Success means AWS accepted the request. */
+    putStorageLensConfiguration: bindOperation(
+      putStorageLensConfigurationOperation(),
+    ),
+    /** This operation is not supported by directory buckets. */
+    putStorageLensConfigurationTagging: bindOperation(
+      putStorageLensConfigurationTaggingOperation(),
+    ),
+    /** This operation is not supported by directory buckets. */
+    submitMultiRegionAccessPointRoutes: bindOperation(
+      submitMultiRegionAccessPointRoutesOperation(),
+    ),
+    /** Creates a new user-defined tag or updates an existing tag. Each tag is a label consisting of a key and value that is applied to your resource. Tags can help you organize, track costs for, and control access to your resources. You can add up to 50 Amazon Web Services resource tags for each S3 resource. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** This operation removes the specified user-defined tags from an S3 resource. You can pass one or more tag keys. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the IAM role of a registered location in your S3 Access Grants instance. */
+    updateAccessGrantsLocation: bindOperation(
+      updateAccessGrantsLocationOperation(),
+    ),
+    /** Updates an existing S3 Batch Operations job's priority. For more information, see S3 Batch Operations in the Amazon S3 User Guide. */
+    updateJobPriority: bindOperation(updateJobPriorityOperation()),
+    /** Updates the status for the specified job. Use this operation to confirm that you want to run a job or to cancel an existing job. For more information, see S3 Batch Operations in the Amazon S3 User Guide. */
+    updateJobStatus: bindOperation(updateJobStatusOperation()),
+    /** Updates the existing Storage Lens group. Success means AWS accepted the request. */
+    updateStorageLensGroup: bindOperation(updateStorageLensGroupOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccessGrantsPages: bindOperationPages(
+      listAccessGrantsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccessGrantsInstancesPages: bindOperationPages(
+      listAccessGrantsInstancesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccessGrantsLocationsPages: bindOperationPages(
+      listAccessGrantsLocationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccessPointsPages: bindOperationPages(
+      listAccessPointsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccessPointsForDirectoryBucketsPages: bindOperationPages(
+      listAccessPointsForDirectoryBucketsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccessPointsForObjectLambdaPages: bindOperationPages(
+      listAccessPointsForObjectLambdaOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCallerAccessGrantsPages: bindOperationPages(
+      listCallerAccessGrantsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listJobsPages: bindOperationPages(listJobsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMultiRegionAccessPointsPages: bindOperationPages(
+      listMultiRegionAccessPointsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRegionalBucketsPages: bindOperationPages(
+      listRegionalBucketsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listStorageLensConfigurationsPages: bindOperationPages(
+      listStorageLensConfigurationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listStorageLensGroupsPages: bindOperationPages(
+      listStorageLensGroupsOperationDefinition,
+    ),
+  };
+});

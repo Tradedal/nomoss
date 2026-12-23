@@ -2,8 +2,8 @@
   "serviceName": "CodeDeploy",
   "smithy": {
     "specification": "refs/aws-api-models/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "935a9138b39c05a36d5f5c1d720212d01f939cedd4d7bad96c6a89e8cf71ccec",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "903fd36ffd19f03ffee1a986d7fcda63a7346e40300c10aed9c95f99d9075fde",
     "serviceId": "com.amazonaws.codedeploy#CodeDeploy_20141006"
   }
 }

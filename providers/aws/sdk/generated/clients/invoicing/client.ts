@@ -4,56 +4,58 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  BatchGetInvoiceProfileRequest as Schemas_BatchGetInvoiceProfileRequest,
-  BatchGetInvoiceProfileResponse as Schemas_BatchGetInvoiceProfileResponse,
-  ConflictException as Schemas_ConflictException,
-  CreateInvoiceUnitRequest as Schemas_CreateInvoiceUnitRequest,
-  CreateInvoiceUnitResponse as Schemas_CreateInvoiceUnitResponse,
-  CreateProcurementPortalPreferenceRequest as Schemas_CreateProcurementPortalPreferenceRequest,
-  CreateProcurementPortalPreferenceResponse as Schemas_CreateProcurementPortalPreferenceResponse,
-  DeleteInvoiceUnitRequest as Schemas_DeleteInvoiceUnitRequest,
-  DeleteInvoiceUnitResponse as Schemas_DeleteInvoiceUnitResponse,
-  DeleteProcurementPortalPreferenceRequest as Schemas_DeleteProcurementPortalPreferenceRequest,
-  DeleteProcurementPortalPreferenceResponse as Schemas_DeleteProcurementPortalPreferenceResponse,
-  GetInvoicePDFRequest as Schemas_GetInvoicePDFRequest,
-  GetInvoicePDFResponse as Schemas_GetInvoicePDFResponse,
-  GetInvoiceUnitRequest as Schemas_GetInvoiceUnitRequest,
-  GetInvoiceUnitResponse as Schemas_GetInvoiceUnitResponse,
-  GetProcurementPortalPreferenceRequest as Schemas_GetProcurementPortalPreferenceRequest,
-  GetProcurementPortalPreferenceResponse as Schemas_GetProcurementPortalPreferenceResponse,
-  InternalServerException as Schemas_InternalServerException,
-  ListInvoiceSummariesRequest as Schemas_ListInvoiceSummariesRequest,
-  ListInvoiceSummariesResponse as Schemas_ListInvoiceSummariesResponse,
-  ListInvoiceUnitsRequest as Schemas_ListInvoiceUnitsRequest,
-  ListInvoiceUnitsResponse as Schemas_ListInvoiceUnitsResponse,
-  ListProcurementPortalPreferencesRequest as Schemas_ListProcurementPortalPreferencesRequest,
-  ListProcurementPortalPreferencesResponse as Schemas_ListProcurementPortalPreferencesResponse,
-  ListProcurementPortalSuppliersRequest as Schemas_ListProcurementPortalSuppliersRequest,
-  ListProcurementPortalSuppliersResponse as Schemas_ListProcurementPortalSuppliersResponse,
-  ListProcurementPortalsRequest as Schemas_ListProcurementPortalsRequest,
-  ListProcurementPortalsResponse as Schemas_ListProcurementPortalsResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  PutProcurementPortalPreferenceRequest as Schemas_PutProcurementPortalPreferenceRequest,
-  PutProcurementPortalPreferenceResponse as Schemas_PutProcurementPortalPreferenceResponse,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  SendProcurementPortalValidationRequest as Schemas_SendProcurementPortalValidationRequest,
-  SendProcurementPortalValidationResponse as Schemas_SendProcurementPortalValidationResponse,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateInvoiceUnitRequest as Schemas_UpdateInvoiceUnitRequest,
-  UpdateInvoiceUnitResponse as Schemas_UpdateInvoiceUnitResponse,
-  UpdateProcurementPortalPreferenceStatusRequest as Schemas_UpdateProcurementPortalPreferenceStatusRequest,
-  UpdateProcurementPortalPreferenceStatusResponse as Schemas_UpdateProcurementPortalPreferenceStatusResponse,
-  ValidationException as Schemas_ValidationException,
-  VerifyProcurementPortalValidationRequest as Schemas_VerifyProcurementPortalValidationRequest,
-  VerifyProcurementPortalValidationResponse as Schemas_VerifyProcurementPortalValidationResponse,
+  AccessDeniedException,
+  BatchGetInvoiceProfileRequest,
+  BatchGetInvoiceProfileResponse,
+  ConflictException,
+  CreateInvoiceUnitRequest,
+  CreateInvoiceUnitResponse,
+  CreateProcurementPortalPreferenceRequest,
+  CreateProcurementPortalPreferenceResponse,
+  DeleteInvoiceUnitRequest,
+  DeleteInvoiceUnitResponse,
+  DeleteProcurementPortalPreferenceRequest,
+  DeleteProcurementPortalPreferenceResponse,
+  GetEinvoiceDocumentRequest,
+  GetEinvoiceDocumentResponse,
+  GetInvoicePDFRequest,
+  GetInvoicePDFResponse,
+  GetInvoiceUnitRequest,
+  GetInvoiceUnitResponse,
+  GetProcurementPortalPreferenceRequest,
+  GetProcurementPortalPreferenceResponse,
+  InternalServerException,
+  ListInvoiceSummariesRequest,
+  ListInvoiceSummariesResponse,
+  ListInvoiceUnitsRequest,
+  ListInvoiceUnitsResponse,
+  ListProcurementPortalPreferencesRequest,
+  ListProcurementPortalPreferencesResponse,
+  ListProcurementPortalSuppliersRequest,
+  ListProcurementPortalSuppliersResponse,
+  ListProcurementPortalsRequest,
+  ListProcurementPortalsResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  PutProcurementPortalPreferenceRequest,
+  PutProcurementPortalPreferenceResponse,
+  ResourceNotFoundException,
+  SendProcurementPortalValidationRequest,
+  SendProcurementPortalValidationResponse,
+  ServiceQuotaExceededException,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateInvoiceUnitRequest,
+  UpdateInvoiceUnitResponse,
+  UpdateProcurementPortalPreferenceStatusRequest,
+  UpdateProcurementPortalPreferenceStatusResponse,
+  ValidationException,
+  VerifyProcurementPortalValidationRequest,
+  VerifyProcurementPortalValidationResponse,
 } from "./schemas.js";
 
 export const invoicingService: AwsServiceDefinition = {
@@ -197,49 +199,49 @@ const invoicingErrorValidationException = {
   name: "ValidationException",
   code: "InvoicingValidation",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const invoicingErrorAccessDeniedException = {
   name: "AccessDeniedException",
   code: "InvoicingAccessDenied",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const invoicingErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   code: "InvoicingResourceNotFound",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const invoicingErrorThrottlingException = {
   name: "ThrottlingException",
   code: "InvoicingThrottling",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const invoicingErrorInternalServerException = {
   name: "InternalServerException",
   code: "InvoicingInternalServer",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const invoicingErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   code: "InvoicingServiceQuotaExceeded",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const invoicingErrorConflictException = {
   name: "ConflictException",
   code: "InvoicingConflict",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const batchGetInvoiceProfileOperation = () =>
@@ -252,14 +254,14 @@ const batchGetInvoiceProfileOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_BatchGetInvoiceProfileRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchGetInvoiceProfileRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_BatchGetInvoiceProfileRequest,
-    output: Schemas_BatchGetInvoiceProfileResponse,
+    input: BatchGetInvoiceProfileRequest,
+    output: BatchGetInvoiceProfileResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorAccessDeniedException,
@@ -280,14 +282,14 @@ const createInvoiceUnitOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CreateInvoiceUnitRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateInvoiceUnitRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateInvoiceUnitRequest,
-    output: Schemas_CreateInvoiceUnitResponse,
+    input: CreateInvoiceUnitRequest,
+    output: CreateInvoiceUnitResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorAccessDeniedException,
@@ -307,14 +309,14 @@ const createProcurementPortalPreferenceOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CreateProcurementPortalPreferenceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateProcurementPortalPreferenceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateProcurementPortalPreferenceRequest,
-    output: Schemas_CreateProcurementPortalPreferenceResponse,
+    input: CreateProcurementPortalPreferenceRequest,
+    output: CreateProcurementPortalPreferenceResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorServiceQuotaExceededException,
@@ -336,14 +338,14 @@ const deleteInvoiceUnitOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_DeleteInvoiceUnitRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteInvoiceUnitRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteInvoiceUnitRequest,
-    output: Schemas_DeleteInvoiceUnitResponse,
+    input: DeleteInvoiceUnitRequest,
+    output: DeleteInvoiceUnitResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorAccessDeniedException,
@@ -364,20 +366,47 @@ const deleteProcurementPortalPreferenceOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_DeleteProcurementPortalPreferenceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteProcurementPortalPreferenceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteProcurementPortalPreferenceRequest,
-    output: Schemas_DeleteProcurementPortalPreferenceResponse,
+    input: DeleteProcurementPortalPreferenceRequest,
+    output: DeleteProcurementPortalPreferenceResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorServiceQuotaExceededException,
       invoicingErrorAccessDeniedException,
       invoicingErrorResourceNotFoundException,
       invoicingErrorConflictException,
+      invoicingErrorThrottlingException,
+      invoicingErrorInternalServerException,
+    ],
+  }) as const;
+
+const getEinvoiceDocumentOperation = () =>
+  ({
+    name: "GetEinvoiceDocument",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Invoicing.GetEinvoiceDocument",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: GetEinvoiceDocumentRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: GetEinvoiceDocumentRequest,
+    output: GetEinvoiceDocumentResponse,
+    errors: [
+      invoicingErrorValidationException,
+      invoicingErrorAccessDeniedException,
+      invoicingErrorResourceNotFoundException,
       invoicingErrorThrottlingException,
       invoicingErrorInternalServerException,
     ],
@@ -393,14 +422,14 @@ const getInvoicePDFOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetInvoicePDFRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetInvoicePDFRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetInvoicePDFRequest,
-    output: Schemas_GetInvoicePDFResponse,
+    input: GetInvoicePDFRequest,
+    output: GetInvoicePDFResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorAccessDeniedException,
@@ -420,14 +449,14 @@ const getInvoiceUnitOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetInvoiceUnitRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetInvoiceUnitRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetInvoiceUnitRequest,
-    output: Schemas_GetInvoiceUnitResponse,
+    input: GetInvoiceUnitRequest,
+    output: GetInvoiceUnitResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorAccessDeniedException,
@@ -447,14 +476,14 @@ const getProcurementPortalPreferenceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetProcurementPortalPreferenceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetProcurementPortalPreferenceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetProcurementPortalPreferenceRequest,
-    output: Schemas_GetProcurementPortalPreferenceResponse,
+    input: GetProcurementPortalPreferenceRequest,
+    output: GetProcurementPortalPreferenceResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorServiceQuotaExceededException,
@@ -480,14 +509,14 @@ const listInvoiceSummariesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListInvoiceSummariesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListInvoiceSummariesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListInvoiceSummariesRequest,
-    output: Schemas_ListInvoiceSummariesResponse,
+    input: ListInvoiceSummariesRequest,
+    output: ListInvoiceSummariesResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorAccessDeniedException,
@@ -511,14 +540,14 @@ const listInvoiceUnitsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListInvoiceUnitsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListInvoiceUnitsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListInvoiceUnitsRequest,
-    output: Schemas_ListInvoiceUnitsResponse,
+    input: ListInvoiceUnitsRequest,
+    output: ListInvoiceUnitsResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorAccessDeniedException,
@@ -541,14 +570,14 @@ const listProcurementPortalPreferencesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListProcurementPortalPreferencesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListProcurementPortalPreferencesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListProcurementPortalPreferencesRequest,
-    output: Schemas_ListProcurementPortalPreferencesResponse,
+    input: ListProcurementPortalPreferencesRequest,
+    output: ListProcurementPortalPreferencesResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorServiceQuotaExceededException,
@@ -573,14 +602,14 @@ const listProcurementPortalSuppliersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListProcurementPortalSuppliersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListProcurementPortalSuppliersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListProcurementPortalSuppliersRequest,
-    output: Schemas_ListProcurementPortalSuppliersResponse,
+    input: ListProcurementPortalSuppliersRequest,
+    output: ListProcurementPortalSuppliersResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorAccessDeniedException,
@@ -604,14 +633,14 @@ const listProcurementPortalsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListProcurementPortalsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListProcurementPortalsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListProcurementPortalsRequest,
-    output: Schemas_ListProcurementPortalsResponse,
+    input: ListProcurementPortalsRequest,
+    output: ListProcurementPortalsResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorAccessDeniedException,
@@ -630,14 +659,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorAccessDeniedException,
@@ -658,14 +687,14 @@ const putProcurementPortalPreferenceOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_PutProcurementPortalPreferenceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: PutProcurementPortalPreferenceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_PutProcurementPortalPreferenceRequest,
-    output: Schemas_PutProcurementPortalPreferenceResponse,
+    input: PutProcurementPortalPreferenceRequest,
+    output: PutProcurementPortalPreferenceResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorServiceQuotaExceededException,
@@ -688,14 +717,14 @@ const sendProcurementPortalValidationOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_SendProcurementPortalValidationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: SendProcurementPortalValidationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_SendProcurementPortalValidationRequest,
-    output: Schemas_SendProcurementPortalValidationResponse,
+    input: SendProcurementPortalValidationRequest,
+    output: SendProcurementPortalValidationResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorAccessDeniedException,
@@ -715,13 +744,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       invoicingErrorValidationException,
@@ -743,13 +772,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       invoicingErrorValidationException,
@@ -771,14 +800,14 @@ const updateInvoiceUnitOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_UpdateInvoiceUnitRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateInvoiceUnitRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateInvoiceUnitRequest,
-    output: Schemas_UpdateInvoiceUnitResponse,
+    input: UpdateInvoiceUnitRequest,
+    output: UpdateInvoiceUnitResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorAccessDeniedException,
@@ -799,14 +828,14 @@ const updateProcurementPortalPreferenceStatusOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_UpdateProcurementPortalPreferenceStatusRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateProcurementPortalPreferenceStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateProcurementPortalPreferenceStatusRequest,
-    output: Schemas_UpdateProcurementPortalPreferenceStatusResponse,
+    input: UpdateProcurementPortalPreferenceStatusRequest,
+    output: UpdateProcurementPortalPreferenceStatusResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorServiceQuotaExceededException,
@@ -829,14 +858,14 @@ const verifyProcurementPortalValidationOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_VerifyProcurementPortalValidationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: VerifyProcurementPortalValidationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_VerifyProcurementPortalValidationRequest,
-    output: Schemas_VerifyProcurementPortalValidationResponse,
+    input: VerifyProcurementPortalValidationRequest,
+    output: VerifyProcurementPortalValidationResponse,
     errors: [
       invoicingErrorValidationException,
       invoicingErrorAccessDeniedException,
@@ -848,19 +877,19 @@ const verifyProcurementPortalValidationOperation = () =>
 
 /** This gets the invoice profile associated with a set of accounts. The accounts must be linked accounts under the requester management account organization. */
 export const makeBatchGetInvoiceProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(batchGetInvoiceProfileOperation()),
   );
 
 /** This creates a new invoice unit with the provided definition. */
 export const makeCreateInvoiceUnit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(createInvoiceUnitOperation()),
   );
 
 /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
 export const makeCreateProcurementPortalPreference = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(
       createProcurementPortalPreferenceOperation(),
     ),
@@ -868,33 +897,39 @@ export const makeCreateProcurementPortalPreference = () =>
 
 /** This deletes an invoice unit with the provided invoice unit ARN. */
 export const makeDeleteInvoiceUnit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(deleteInvoiceUnitOperation()),
   );
 
 /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
 export const makeDeleteProcurementPortalPreference = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(
       deleteProcurementPortalPreferenceOperation(),
     ),
   );
 
+/** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
+export const makeGetEinvoiceDocument = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(invoicingService)(getEinvoiceDocumentOperation()),
+  );
+
 /** Returns a URL to download the invoice document and supplemental documents associated with an invoice. The URLs are pre-signed and have expiration time. For special cases like Brazil, where Amazon Web Services generated invoice identifiers and government provided identifiers do not match, use the Amazon Web Services generated invoice identifier when making API requests. To grant IAM permission to use this operation, the caller needs the invoicing:GetInvoicePDF policy action. */
 export const makeGetInvoicePDF = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(getInvoicePDFOperation()),
   );
 
 /** This retrieves the invoice unit definition. */
 export const makeGetInvoiceUnit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(getInvoiceUnitOperation()),
   );
 
 /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
 export const makeGetProcurementPortalPreference = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(
       getProcurementPortalPreferenceOperation(),
     ),
@@ -902,27 +937,27 @@ export const makeGetProcurementPortalPreference = () =>
 
 /** Retrieves your invoice details programmatically, without line item details. This call returns one page. Use listInvoiceSummariesPages to read subsequent pages. */
 export const makeListInvoiceSummaries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(listInvoiceSummariesOperation()),
   );
 
 /** This fetches a list of all invoice unit definitions for a given account, as of the provided AsOf date. This call returns one page. Use listInvoiceUnitsPages to read subsequent pages. */
 export const makeListInvoiceUnits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(listInvoiceUnitsOperation()),
   );
 
 /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). This call returns one page. Use listProcurementPortalPreferencesPages to read subsequent pages. */
 export const makeListProcurementPortalPreferences = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(
       listProcurementPortalPreferencesOperation(),
     ),
   );
 
-/** Returns the suppliers configured for a specified procurement portal, including supplier identifiers and associated metadata. For faster, more reliable responses, use pagination. This call returns one page. Use listProcurementPortalSuppliersPages to read subsequent pages. */
+/** Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination. This call returns one page. Use listProcurementPortalSuppliersPages to read subsequent pages. */
 export const makeListProcurementPortalSuppliers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(
       listProcurementPortalSuppliersOperation(),
     ),
@@ -930,19 +965,19 @@ export const makeListProcurementPortalSuppliers = () =>
 
 /** Returns the Amazon Web Services-supported procurement portals for e-invoice delivery and purchase order retrieval. Each entry includes the portal identifier, name, and default feature configurations, which define the supported document and attachment types. For faster, more reliable responses, use pagination. This call returns one page. Use listProcurementPortalsPages to read subsequent pages. */
 export const makeListProcurementPortals = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(listProcurementPortalsOperation()),
   );
 
 /** Lists the tags for a resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(listTagsForResourceOperation()),
   );
 
 /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
 export const makePutProcurementPortalPreference = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(
       putProcurementPortalPreferenceOperation(),
     ),
@@ -950,7 +985,7 @@ export const makePutProcurementPortalPreference = () =>
 
 /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
 export const makeSendProcurementPortalValidation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(
       sendProcurementPortalValidationOperation(),
     ),
@@ -958,25 +993,25 @@ export const makeSendProcurementPortalValidation = () =>
 
 /** Adds a tag to a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(tagResourceOperation()),
   );
 
 /** Removes a tag from a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(untagResourceOperation()),
   );
 
 /** You can update the invoice unit configuration at any time, and Amazon Web Services will use the latest configuration at the end of the month. */
 export const makeUpdateInvoiceUnit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(updateInvoiceUnitOperation()),
   );
 
 /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
 export const makeUpdateProcurementPortalPreferenceStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(
       updateProcurementPortalPreferenceStatusOperation(),
     ),
@@ -984,112 +1019,111 @@ export const makeUpdateProcurementPortalPreferenceStatus = () =>
 
 /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
 export const makeVerifyProcurementPortalValidation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(invoicingService)(
       verifyProcurementPortalValidationOperation(),
     ),
   );
 
 /** The makeInvoicingClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeInvoicingClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(invoicingService);
-    const bindOperationPages = aws.bindOperationPages(invoicingService);
-    const listInvoiceSummariesOperationDefinition =
-      listInvoiceSummariesOperation();
-    const listInvoiceUnitsOperationDefinition = listInvoiceUnitsOperation();
-    const listProcurementPortalPreferencesOperationDefinition =
-      listProcurementPortalPreferencesOperation();
-    const listProcurementPortalSuppliersOperationDefinition =
-      listProcurementPortalSuppliersOperation();
-    const listProcurementPortalsOperationDefinition =
-      listProcurementPortalsOperation();
-    return {
-      /** This gets the invoice profile associated with a set of accounts. The accounts must be linked accounts under the requester management account organization. */
-      batchGetInvoiceProfile: bindOperation(batchGetInvoiceProfileOperation()),
-      /** This creates a new invoice unit with the provided definition. */
-      createInvoiceUnit: bindOperation(createInvoiceUnitOperation()),
-      /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
-      createProcurementPortalPreference: bindOperation(
-        createProcurementPortalPreferenceOperation(),
-      ),
-      /** This deletes an invoice unit with the provided invoice unit ARN. */
-      deleteInvoiceUnit: bindOperation(deleteInvoiceUnitOperation()),
-      /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
-      deleteProcurementPortalPreference: bindOperation(
-        deleteProcurementPortalPreferenceOperation(),
-      ),
-      /** Returns a URL to download the invoice document and supplemental documents associated with an invoice. The URLs are pre-signed and have expiration time. For special cases like Brazil, where Amazon Web Services generated invoice identifiers and government provided identifiers do not match, use the Amazon Web Services generated invoice identifier when making API requests. To grant IAM permission to use this operation, the caller needs the invoicing:GetInvoicePDF policy action. */
-      getInvoicePDF: bindOperation(getInvoicePDFOperation()),
-      /** This retrieves the invoice unit definition. */
-      getInvoiceUnit: bindOperation(getInvoiceUnitOperation()),
-      /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
-      getProcurementPortalPreference: bindOperation(
-        getProcurementPortalPreferenceOperation(),
-      ),
-      /** Retrieves your invoice details programmatically, without line item details. This call returns one page. Use listInvoiceSummariesPages to read subsequent pages. */
-      listInvoiceSummaries: bindOperation(
-        listInvoiceSummariesOperationDefinition,
-      ),
-      /** This fetches a list of all invoice unit definitions for a given account, as of the provided AsOf date. This call returns one page. Use listInvoiceUnitsPages to read subsequent pages. */
-      listInvoiceUnits: bindOperation(listInvoiceUnitsOperationDefinition),
-      /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). This call returns one page. Use listProcurementPortalPreferencesPages to read subsequent pages. */
-      listProcurementPortalPreferences: bindOperation(
-        listProcurementPortalPreferencesOperationDefinition,
-      ),
-      /** Returns the suppliers configured for a specified procurement portal, including supplier identifiers and associated metadata. For faster, more reliable responses, use pagination. This call returns one page. Use listProcurementPortalSuppliersPages to read subsequent pages. */
-      listProcurementPortalSuppliers: bindOperation(
-        listProcurementPortalSuppliersOperationDefinition,
-      ),
-      /** Returns the Amazon Web Services-supported procurement portals for e-invoice delivery and purchase order retrieval. Each entry includes the portal identifier, name, and default feature configurations, which define the supported document and attachment types. For faster, more reliable responses, use pagination. This call returns one page. Use listProcurementPortalsPages to read subsequent pages. */
-      listProcurementPortals: bindOperation(
-        listProcurementPortalsOperationDefinition,
-      ),
-      /** Lists the tags for a resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
-      putProcurementPortalPreference: bindOperation(
-        putProcurementPortalPreferenceOperation(),
-      ),
-      /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
-      sendProcurementPortalValidation: bindOperation(
-        sendProcurementPortalValidationOperation(),
-      ),
-      /** Adds a tag to a resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes a tag from a resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** You can update the invoice unit configuration at any time, and Amazon Web Services will use the latest configuration at the end of the month. */
-      updateInvoiceUnit: bindOperation(updateInvoiceUnitOperation()),
-      /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
-      updateProcurementPortalPreferenceStatus: bindOperation(
-        updateProcurementPortalPreferenceStatusOperation(),
-      ),
-      /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
-      verifyProcurementPortalValidation: bindOperation(
-        verifyProcurementPortalValidationOperation(),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listInvoiceSummariesPages: bindOperationPages(
-        listInvoiceSummariesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listInvoiceUnitsPages: bindOperationPages(
-        listInvoiceUnitsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listProcurementPortalPreferencesPages: bindOperationPages(
-        listProcurementPortalPreferencesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listProcurementPortalSuppliersPages: bindOperationPages(
-        listProcurementPortalSuppliersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listProcurementPortalsPages: bindOperationPages(
-        listProcurementPortalsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeInvoicingClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(invoicingService);
+  const bindOperationPages = aws.bindOperationPages(invoicingService);
+  const listInvoiceSummariesOperationDefinition =
+    listInvoiceSummariesOperation();
+  const listInvoiceUnitsOperationDefinition = listInvoiceUnitsOperation();
+  const listProcurementPortalPreferencesOperationDefinition =
+    listProcurementPortalPreferencesOperation();
+  const listProcurementPortalSuppliersOperationDefinition =
+    listProcurementPortalSuppliersOperation();
+  const listProcurementPortalsOperationDefinition =
+    listProcurementPortalsOperation();
+  return {
+    /** This gets the invoice profile associated with a set of accounts. The accounts must be linked accounts under the requester management account organization. */
+    batchGetInvoiceProfile: bindOperation(batchGetInvoiceProfileOperation()),
+    /** This creates a new invoice unit with the provided definition. */
+    createInvoiceUnit: bindOperation(createInvoiceUnitOperation()),
+    /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
+    createProcurementPortalPreference: bindOperation(
+      createProcurementPortalPreferenceOperation(),
+    ),
+    /** This deletes an invoice unit with the provided invoice unit ARN. */
+    deleteInvoiceUnit: bindOperation(deleteInvoiceUnitOperation()),
+    /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
+    deleteProcurementPortalPreference: bindOperation(
+      deleteProcurementPortalPreferenceOperation(),
+    ),
+    /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
+    getEinvoiceDocument: bindOperation(getEinvoiceDocumentOperation()),
+    /** Returns a URL to download the invoice document and supplemental documents associated with an invoice. The URLs are pre-signed and have expiration time. For special cases like Brazil, where Amazon Web Services generated invoice identifiers and government provided identifiers do not match, use the Amazon Web Services generated invoice identifier when making API requests. To grant IAM permission to use this operation, the caller needs the invoicing:GetInvoicePDF policy action. */
+    getInvoicePDF: bindOperation(getInvoicePDFOperation()),
+    /** This retrieves the invoice unit definition. */
+    getInvoiceUnit: bindOperation(getInvoiceUnitOperation()),
+    /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
+    getProcurementPortalPreference: bindOperation(
+      getProcurementPortalPreferenceOperation(),
+    ),
+    /** Retrieves your invoice details programmatically, without line item details. This call returns one page. Use listInvoiceSummariesPages to read subsequent pages. */
+    listInvoiceSummaries: bindOperation(
+      listInvoiceSummariesOperationDefinition,
+    ),
+    /** This fetches a list of all invoice unit definitions for a given account, as of the provided AsOf date. This call returns one page. Use listInvoiceUnitsPages to read subsequent pages. */
+    listInvoiceUnits: bindOperation(listInvoiceUnitsOperationDefinition),
+    /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). This call returns one page. Use listProcurementPortalPreferencesPages to read subsequent pages. */
+    listProcurementPortalPreferences: bindOperation(
+      listProcurementPortalPreferencesOperationDefinition,
+    ),
+    /** Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination. This call returns one page. Use listProcurementPortalSuppliersPages to read subsequent pages. */
+    listProcurementPortalSuppliers: bindOperation(
+      listProcurementPortalSuppliersOperationDefinition,
+    ),
+    /** Returns the Amazon Web Services-supported procurement portals for e-invoice delivery and purchase order retrieval. Each entry includes the portal identifier, name, and default feature configurations, which define the supported document and attachment types. For faster, more reliable responses, use pagination. This call returns one page. Use listProcurementPortalsPages to read subsequent pages. */
+    listProcurementPortals: bindOperation(
+      listProcurementPortalsOperationDefinition,
+    ),
+    /** Lists the tags for a resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
+    putProcurementPortalPreference: bindOperation(
+      putProcurementPortalPreferenceOperation(),
+    ),
+    /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
+    sendProcurementPortalValidation: bindOperation(
+      sendProcurementPortalValidationOperation(),
+    ),
+    /** Adds a tag to a resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes a tag from a resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** You can update the invoice unit configuration at any time, and Amazon Web Services will use the latest configuration at the end of the month. */
+    updateInvoiceUnit: bindOperation(updateInvoiceUnitOperation()),
+    /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
+    updateProcurementPortalPreferenceStatus: bindOperation(
+      updateProcurementPortalPreferenceStatusOperation(),
+    ),
+    /** This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews). */
+    verifyProcurementPortalValidation: bindOperation(
+      verifyProcurementPortalValidationOperation(),
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listInvoiceSummariesPages: bindOperationPages(
+      listInvoiceSummariesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listInvoiceUnitsPages: bindOperationPages(
+      listInvoiceUnitsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listProcurementPortalPreferencesPages: bindOperationPages(
+      listProcurementPortalPreferencesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listProcurementPortalSuppliersPages: bindOperationPages(
+      listProcurementPortalSuppliersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listProcurementPortalsPages: bindOperationPages(
+      listProcurementPortalsOperationDefinition,
+    ),
+  };
+});

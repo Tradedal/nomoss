@@ -2,8 +2,8 @@
   "serviceName": "BCMPricingCalculator",
   "smithy": {
     "specification": "refs/aws-api-models/models/bcm-pricing-calculator/service/2024-06-19/bcm-pricing-calculator-2024-06-19.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "d78eac849894bbaf2a4b4281a1ae13ffb75ab7be3da361781860ed7201ec5a22",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "9eeb2e780e8ab5052f3cf1681b47c93117fb2ff7ebc4365a42bec7614647b7a5",
     "serviceId": "com.amazonaws.bcmpricingcalculator#AWSBCMPricingCalculator"
   }
 }

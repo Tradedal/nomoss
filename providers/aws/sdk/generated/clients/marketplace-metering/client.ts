@@ -1,35 +1,35 @@
 import { awsHttpOperationClient as AwsClient } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  BatchMeterUsageRequest as Schemas_BatchMeterUsageRequest,
-  BatchMeterUsageResult as Schemas_BatchMeterUsageResult,
-  CustomerNotEntitledException as Schemas_CustomerNotEntitledException,
-  DisabledApiException as Schemas_DisabledApiException,
-  DuplicateRequestException as Schemas_DuplicateRequestException,
-  ExpiredTokenException as Schemas_ExpiredTokenException,
-  IdempotencyConflictException as Schemas_IdempotencyConflictException,
-  InternalServiceErrorException as Schemas_InternalServiceErrorException,
-  InvalidCustomerIdentifierException as Schemas_InvalidCustomerIdentifierException,
-  InvalidEndpointRegionException as Schemas_InvalidEndpointRegionException,
-  InvalidLicenseException as Schemas_InvalidLicenseException,
-  InvalidProductCodeException as Schemas_InvalidProductCodeException,
-  InvalidPublicKeyVersionException as Schemas_InvalidPublicKeyVersionException,
-  InvalidRegionException as Schemas_InvalidRegionException,
-  InvalidTagException as Schemas_InvalidTagException,
-  InvalidTokenException as Schemas_InvalidTokenException,
-  InvalidUsageAllocationsException as Schemas_InvalidUsageAllocationsException,
-  InvalidUsageDimensionException as Schemas_InvalidUsageDimensionException,
-  MeterUsageRequest as Schemas_MeterUsageRequest,
-  MeterUsageResult as Schemas_MeterUsageResult,
-  PlatformNotSupportedException as Schemas_PlatformNotSupportedException,
-  RegisterUsageRequest as Schemas_RegisterUsageRequest,
-  RegisterUsageResult as Schemas_RegisterUsageResult,
-  ResolveCustomerRequest as Schemas_ResolveCustomerRequest,
-  ResolveCustomerResult as Schemas_ResolveCustomerResult,
-  ThrottlingException as Schemas_ThrottlingException,
-  TimestampOutOfBoundsException as Schemas_TimestampOutOfBoundsException,
+  BatchMeterUsageRequest,
+  BatchMeterUsageResult,
+  CustomerNotEntitledException,
+  DisabledApiException,
+  DuplicateRequestException,
+  ExpiredTokenException,
+  IdempotencyConflictException,
+  InternalServiceErrorException,
+  InvalidCustomerIdentifierException,
+  InvalidEndpointRegionException,
+  InvalidLicenseException,
+  InvalidProductCodeException,
+  InvalidPublicKeyVersionException,
+  InvalidRegionException,
+  InvalidTagException,
+  InvalidTokenException,
+  InvalidUsageAllocationsException,
+  InvalidUsageDimensionException,
+  MeterUsageRequest,
+  MeterUsageResult,
+  PlatformNotSupportedException,
+  RegisterUsageRequest,
+  RegisterUsageResult,
+  ResolveCustomerRequest,
+  ResolveCustomerResult,
+  ThrottlingException,
+  TimestampOutOfBoundsException,
 } from "./schemas.js";
 
 export const marketplaceMeteringService: AwsServiceDefinition = {
@@ -162,115 +162,115 @@ export const marketplaceMeteringService: AwsServiceDefinition = {
 const marketplaceMeteringErrorDisabledApiException = {
   name: "DisabledApiException",
   retryable: null,
-  schema: Schemas_DisabledApiException,
+  schema: DisabledApiException,
 };
 
 const marketplaceMeteringErrorInvalidCustomerIdentifierException = {
   name: "InvalidCustomerIdentifierException",
   retryable: null,
-  schema: Schemas_InvalidCustomerIdentifierException,
+  schema: InvalidCustomerIdentifierException,
 };
 
 const marketplaceMeteringErrorInvalidLicenseException = {
   name: "InvalidLicenseException",
   retryable: null,
-  schema: Schemas_InvalidLicenseException,
+  schema: InvalidLicenseException,
 };
 
 const marketplaceMeteringErrorInvalidProductCodeException = {
   name: "InvalidProductCodeException",
   retryable: null,
-  schema: Schemas_InvalidProductCodeException,
+  schema: InvalidProductCodeException,
 };
 
 const marketplaceMeteringErrorInvalidTagException = {
   name: "InvalidTagException",
   retryable: null,
-  schema: Schemas_InvalidTagException,
+  schema: InvalidTagException,
 };
 
 const marketplaceMeteringErrorInvalidUsageAllocationsException = {
   name: "InvalidUsageAllocationsException",
   retryable: null,
-  schema: Schemas_InvalidUsageAllocationsException,
+  schema: InvalidUsageAllocationsException,
 };
 
 const marketplaceMeteringErrorInvalidUsageDimensionException = {
   name: "InvalidUsageDimensionException",
   retryable: null,
-  schema: Schemas_InvalidUsageDimensionException,
+  schema: InvalidUsageDimensionException,
 };
 
 const marketplaceMeteringErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const marketplaceMeteringErrorTimestampOutOfBoundsException = {
   name: "TimestampOutOfBoundsException",
   retryable: null,
-  schema: Schemas_TimestampOutOfBoundsException,
+  schema: TimestampOutOfBoundsException,
 };
 
 const marketplaceMeteringErrorInternalServiceErrorException = {
   name: "InternalServiceErrorException",
   retryable: null,
-  schema: Schemas_InternalServiceErrorException,
+  schema: InternalServiceErrorException,
 };
 
 const marketplaceMeteringErrorCustomerNotEntitledException = {
   name: "CustomerNotEntitledException",
   retryable: null,
-  schema: Schemas_CustomerNotEntitledException,
+  schema: CustomerNotEntitledException,
 };
 
 const marketplaceMeteringErrorDuplicateRequestException = {
   name: "DuplicateRequestException",
   retryable: null,
-  schema: Schemas_DuplicateRequestException,
+  schema: DuplicateRequestException,
 };
 
 const marketplaceMeteringErrorInvalidEndpointRegionException = {
   name: "InvalidEndpointRegionException",
   retryable: null,
-  schema: Schemas_InvalidEndpointRegionException,
+  schema: InvalidEndpointRegionException,
 };
 
 const marketplaceMeteringErrorIdempotencyConflictException = {
   name: "IdempotencyConflictException",
   retryable: null,
-  schema: Schemas_IdempotencyConflictException,
+  schema: IdempotencyConflictException,
 };
 
 const marketplaceMeteringErrorInvalidPublicKeyVersionException = {
   name: "InvalidPublicKeyVersionException",
   retryable: null,
-  schema: Schemas_InvalidPublicKeyVersionException,
+  schema: InvalidPublicKeyVersionException,
 };
 
 const marketplaceMeteringErrorInvalidRegionException = {
   name: "InvalidRegionException",
   retryable: null,
-  schema: Schemas_InvalidRegionException,
+  schema: InvalidRegionException,
 };
 
 const marketplaceMeteringErrorPlatformNotSupportedException = {
   name: "PlatformNotSupportedException",
   retryable: null,
-  schema: Schemas_PlatformNotSupportedException,
+  schema: PlatformNotSupportedException,
 };
 
 const marketplaceMeteringErrorExpiredTokenException = {
   name: "ExpiredTokenException",
   retryable: null,
-  schema: Schemas_ExpiredTokenException,
+  schema: ExpiredTokenException,
 };
 
 const marketplaceMeteringErrorInvalidTokenException = {
   name: "InvalidTokenException",
   retryable: null,
-  schema: Schemas_InvalidTokenException,
+  schema: InvalidTokenException,
 };
 
 const batchMeterUsageOperation = () =>
@@ -283,14 +283,14 @@ const batchMeterUsageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_BatchMeterUsageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchMeterUsageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_BatchMeterUsageRequest,
-    output: Schemas_BatchMeterUsageResult,
+    input: BatchMeterUsageRequest,
+    output: BatchMeterUsageResult,
     errors: [
       marketplaceMeteringErrorDisabledApiException,
       marketplaceMeteringErrorInvalidCustomerIdentifierException,
@@ -316,14 +316,14 @@ const meterUsageOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_MeterUsageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: MeterUsageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_MeterUsageRequest,
-    output: Schemas_MeterUsageResult,
+    input: MeterUsageRequest,
+    output: MeterUsageResult,
     errors: [
       marketplaceMeteringErrorCustomerNotEntitledException,
       marketplaceMeteringErrorDuplicateRequestException,
@@ -349,14 +349,14 @@ const registerUsageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RegisterUsageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RegisterUsageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RegisterUsageRequest,
-    output: Schemas_RegisterUsageResult,
+    input: RegisterUsageRequest,
+    output: RegisterUsageResult,
     errors: [
       marketplaceMeteringErrorCustomerNotEntitledException,
       marketplaceMeteringErrorDisabledApiException,
@@ -379,14 +379,14 @@ const resolveCustomerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ResolveCustomerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ResolveCustomerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ResolveCustomerRequest,
-    output: Schemas_ResolveCustomerResult,
+    input: ResolveCustomerRequest,
+    output: ResolveCustomerResult,
     errors: [
       marketplaceMeteringErrorDisabledApiException,
       marketplaceMeteringErrorExpiredTokenException,
@@ -398,30 +398,30 @@ const resolveCustomerOperation = () =>
 
 /** The Amazon Web Services Marketplace AI Metering Agent Skill (aws-marketplace-metering) helps an AI coding agent integrate your SaaS product's usage reporting with the BatchMeterUsage API. The skill is a curated package of instructions and reference material that guides your AI coding agent through building, deploying, and testing the metering integration. To get the skill on demand without checking it out locally, install the Amazon Web Services MCP Server in your coding agent; the agent then discovers and loads the skill at runtime. The skill source is also available on GitHub. For more information, see Get started with the Amazon Web Services Marketplace AI Metering Agent Skill on the Amazon Web Services Marketplace blog. */
 export const makeBatchMeterUsage = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(marketplaceMeteringService)(batchMeterUsageOperation()),
   );
 
 /** As a seller, your software hosted in the buyer's Amazon Web Services account uses this API action to emit metering records directly to Amazon Web Services Marketplace. You must use the following buyer Amazon Web Services account credentials to sign the API request. */
 export const makeMeterUsage = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(marketplaceMeteringService)(meterUsageOperation()),
   );
 
 /** Paid container software products sold through Amazon Web Services Marketplace must integrate with the Amazon Web Services Marketplace Metering Service and call the RegisterUsage operation for software entitlement and metering. Free and BYOL products for Amazon ECS or Amazon EKS aren't required to call RegisterUsage, but you may choose to do so if you would like to receive usage data in your seller reports. The sections below explain the behavior of RegisterUsage. RegisterUsage performs two primary functions: metering and entitlement. */
 export const makeRegisterUsage = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(marketplaceMeteringService)(registerUsageOperation()),
   );
 
 /** ResolveCustomer is called by a SaaS application during the registration process. When a buyer visits your website during the registration process, the buyer submits a registration token through their browser. The registration token is resolved through this API to obtain a CustomerIdentifier along with the CustomerAWSAccountId, ProductCode, and LicenseArn. */
 export const makeResolveCustomer = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(marketplaceMeteringService)(resolveCustomerOperation()),
   );
 
 /** The makeMarketplaceMeteringClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeMarketplaceMeteringClient = /* @__PURE__ */ FxEffect_map(
+export const makeMarketplaceMeteringClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(marketplaceMeteringService);

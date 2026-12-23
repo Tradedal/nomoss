@@ -2,20 +2,42 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
 import { apply } from "effect/Function";
-import * as Schema from "effect/Schema";
+import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  Literal,
+  Never,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  Record as Schema_Record,
+  String as Schema_String,
+  Struct,
+  suspend,
+  Union,
+} from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[A-za-z0-9_.-]{0,63}$", "u")),
+  isPattern(new globalThis.RegExp("^[A-za-z0-9_.-]{0,63}$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^(fs-[0-9a-f]{8,})$", "u")),
+  isPattern(new globalThis.RegExp("^(fs-[0-9a-f]{8,})$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{4,253}$",
       "u",
@@ -24,27 +46,27 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^(task-[0-9a-f]{17,})$", "u")),
+  isPattern(new globalThis.RegExp("^(task-[0-9a-f]{17,})$", "u")),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^(backup-[0-9a-f]{8,})$", "u")),
+  isPattern(new globalThis.RegExp("^(backup-[0-9a-f]{8,})$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-z0-9-]{1,20}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-z0-9-]{1,20}$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^.{1,2048}$", "u")),
+  isPattern(new globalThis.RegExp("^.{1,2048}$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^(fsvol-[0-9a-f]{17,})$", "u")),
+  isPattern(new globalThis.RegExp("^(fsvol-[0-9a-f]{17,})$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(?=[^:]+:fsx:[^:]+:\\d{12}:)((|(?=[a-z0-9-.]{1,63})(?!\\d{1,3}(\\.\\d{1,3}){3})(?![^:]*-{2})(?![^:]*-\\.)(?![^:]*\\.-)[a-z0-9].*(?<!-)):){4}(?!\\/).{0,1024}$",
       "u",
@@ -53,198 +75,13 @@ const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp("^(?=[a-z0-9])[a-z0-9-]{1,48}[a-z0-9]$", "u"),
   ),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,4096}$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{3,4357}$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{0,4096}$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[0-9](.[0-9]*)*$", "u")),
-);
-
-const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^(subnet-[0-9a-f]{8,})$", "u")),
-);
-
-const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^(sg-[0-9a-f]{8,})$", "u")),
-);
-
-const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^(rtb-[0-9a-f]{8,})$", "u")),
-);
-
-const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^d-[0-9a-f]{10}$", "u")),
-);
-
-const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9_:.-]{1,203}$", "u")),
-);
-
-const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,47}$", "u"),
-  ),
-);
-
-const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{8,50}$", "u"),
-  ),
-);
-
-const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,203}$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^(dra-[0-9a-f]{8,})$", "u")),
-);
-
-const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^(fc-[0-9a-f]{8,})$", "u")),
-);
-
-const schemaPattern_25 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^((fs)?volsnap-[0-9a-f]{8,})$", "u")),
-);
-
-const schemaPattern_26 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^(svm-[0-9a-f]{17,})$", "u")),
-);
-
-const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "^(?:[A-Za-z0-9+\\/]{4})*(?:[A-Za-z0-9+\\/]{2}==|[A-Za-z0-9+\\/]{3}=)?$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_28 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^([Tt][Rr][Uu][Ee]|[Ff][Aa][Ll][Ss][Ee])$", "u"),
-  ),
-);
-
-const schemaPattern_29 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-  ),
-);
-
-const schemaPattern_30 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
-);
-
-const schemaPattern_31 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^[1-7]:([01]\\d|2[0-3]):?([0-5]\\d)$", "u"),
-  ),
-);
-
-const schemaPattern_32 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^(vpc-[0-9a-f]{8,})$", "u")),
-);
-
-const schemaPattern_33 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^(eni-[0-9a-f]{8,})$", "u")),
-);
-
-const schemaPattern_34 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^((fs|fc)i?-[0-9a-f]{8,}\\..{4,253})$", "u"),
-  ),
-);
-
-const schemaPattern_35 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^([01]\\d|2[0-3]):?([0-5]\\d)$", "u"),
-  ),
-);
-
-const schemaPattern_36 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{9,17}$", "u"),
-  ),
-);
-
-const schemaPattern_37 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{4,43}$", "u"),
-  ),
-);
-
-const schemaPattern_38 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,255}$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_39 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,36}$", "u"),
-  ),
-);
-
-const schemaPattern_40 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^[0-9a-zA-Z\\*\\.\\\\/\\?\\-_]*$", "u"),
-  ),
-);
-
-const schemaPattern_41 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "^arn:[^:]{1,63}:[^:]{0,63}:[^:]{0,63}:(?:|\\d{12}):[^/].{0,1023}$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_42 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[0-9a-z\\\\-]{1,63}$", "u")),
-);
-
-const schemaPattern_43 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))$|^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$)$",
       "u",
@@ -252,34 +89,8 @@ const schemaPattern_43 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_44 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^([A-Za-z0-9_-]{1,8})$", "u")),
-);
-
-const schemaPattern_45 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,2000}$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_46 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,256}$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_47 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^.{1,256}$", "u")),
-);
-
-const schemaPattern_48 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:[^:]{1,63}:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[a-zA-Z0-9/_+=.@-]+-[a-zA-Z0-9]{6}$",
       "u",
@@ -287,12 +98,264 @@ const schemaPattern_48 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
+const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,44}$", "u"),
+  ),
+);
+
+const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(svm-[0-9a-f]{17,})$", "u")),
+);
+
+const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,4096}$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{3,4357}$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{0,4096}$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[0-9](.[0-9]*)*$", "u")),
+);
+
+const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(subnet-[0-9a-f]{8,})$", "u")),
+);
+
+const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(sg-[0-9a-f]{8,})$", "u")),
+);
+
+const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(rtb-[0-9a-f]{8,})$", "u")),
+);
+
+const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^d-[0-9a-f]{10}$", "u")),
+);
+
+const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_:.-]{0,256}$", "u")),
+);
+
+const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(snapmirrorpol-[0-9a-f]{17})$", "u")),
+);
+
+const schemaPattern_25 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_:.-]{1,203}$", "u")),
+);
+
+const schemaPattern_26 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,47}$", "u"),
+  ),
+);
+
+const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{8,50}$", "u"),
+  ),
+);
+
+const schemaPattern_28 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,41}$", "u"),
+  ),
+);
+
+const schemaPattern_29 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,203}$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_30 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(clusterpeer-[0-9a-f]{17})$", "u")),
+);
+
+const schemaPattern_31 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(dra-[0-9a-f]{8,})$", "u")),
+);
+
+const schemaPattern_32 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(fc-[0-9a-f]{8,})$", "u")),
+);
+
+const schemaPattern_33 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(snapmirror-[0-9a-f]{17})$", "u")),
+);
+
+const schemaPattern_34 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^((fs)?volsnap-[0-9a-f]{8,})$", "u")),
+);
+
+const schemaPattern_35 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^snapshotpol-[0-9a-f]{17}$", "u")),
+);
+
+const schemaPattern_36 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(svmpeer-[0-9a-f]{17})$", "u")),
+);
+
+const schemaPattern_37 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^(?:[A-Za-z0-9+\\/]{4})*(?:[A-Za-z0-9+\\/]{2}==|[A-Za-z0-9+\\/]{3}=)?$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_38 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^([Tt][Rr][Uu][Ee]|[Ff][Aa][Ll][Ss][Ee])$", "u"),
+  ),
+);
+
+const schemaPattern_39 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u")),
+);
+
+const schemaPattern_40 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
+);
+
+const schemaPattern_41 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,36}$", "u"),
+  ),
+);
+
+const schemaPattern_42 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[1-7]:([01]\\d|2[0-3]):?([0-5]\\d)$", "u")),
+);
+
+const schemaPattern_43 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(vpc-[0-9a-f]{8,})$", "u")),
+);
+
+const schemaPattern_44 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(eni-[0-9a-f]{8,})$", "u")),
+);
+
+const schemaPattern_45 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^((fs|fc)i?-[0-9a-f]{8,}\\..{4,253})$", "u"),
+  ),
+);
+
+const schemaPattern_46 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^([01]\\d|2[0-3]):?([0-5]\\d)$", "u")),
+);
+
+const schemaPattern_47 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{9,17}$", "u"),
+  ),
+);
+
+const schemaPattern_48 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{4,43}$", "u"),
+  ),
+);
+
 const schemaPattern_49 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^([0-9]{1,10}):([0-9]{1,10})$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_:.-]{1,256}$", "u")),
 );
 
 const schemaPattern_50 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
+    new globalThis.RegExp(
+      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,512}$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_51 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,255}$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_52 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[0-9a-zA-Z\\*\\.\\\\/\\?\\-_]*$", "u")),
+);
+
+const schemaPattern_53 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:[^:]{1,63}:[^:]{0,63}:[^:]{0,63}:(?:|\\d{12}):[^/].{0,1023}$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_54 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[0-9a-z\\\\-]{1,63}$", "u")),
+);
+
+const schemaPattern_55 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^([A-Za-z0-9_-]{1,8})$", "u")),
+);
+
+const schemaPattern_56 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,2000}$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_57 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,256}$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_58 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^.{1,256}$", "u")),
+);
+
+const schemaPattern_59 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^([0-9]{1,10}):([0-9]{1,10})$", "u")),
+);
+
+const schemaPattern_60 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^([0-9\\[\\]\\-]*\\.){3}([0-9\\[\\]\\-]*)@tcp$",
       "u",
@@ -300,106 +363,83 @@ const schemaPattern_50 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_51 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^(aggr[0-9]{1,2})$", "u")),
+const schemaPattern_61 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(aggr[0-9]{1,2})$", "u")),
 );
 
-const schemaPattern_52 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[A-za-z0-9_\\.:\\-\\/]*$", "u")),
+const schemaPattern_62 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[A-za-z0-9_\\.:\\-\\/]*$", "u")),
 );
 
-const schemaPattern_53 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[ -~]{1,128}$", "u")),
+const schemaPattern_63 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[ -~]{1,128}$", "u")),
 );
 
 export const DescribeSharedVpcConfigurationRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Record(Schema.String, Schema.Never),
-  );
+  /* @__PURE__ */ initializeSchema(() => Schema_Record(Schema_String, Never));
 
 export type DescribeSharedVpcConfigurationRequest = Readonly<
-  Record<typeof Schema.String.Type, typeof Schema.Never.Type>
+  Record<typeof Schema_String.Type, typeof Never.Type>
 >;
 
 export const ClientRequestToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(63).annotate({
-      expected: "a string with at most 63 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(63),
     schemaPattern.annotate({ identifier: "ClientRequestToken" }),
   ),
 );
 
-export type ClientRequestToken = typeof Schema.String.Type;
+export type ClientRequestToken = typeof Schema_String.Type;
 
 export const FileSystemId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(11).annotate({
-      expected: "a string with at least 11 code points",
-    }),
-    Schema.isMaxCodePoints(21).annotate({
-      expected: "a string with at most 21 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(11),
+    isMaxCodePoints(21),
     schemaPattern_2.annotate({ identifier: "FileSystemId" }),
   ),
 );
 
-export type FileSystemId = typeof Schema.String.Type;
+export type FileSystemId = typeof Schema_String.Type;
 
 export const AlternateDNSName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(4).annotate({
-      expected: "a string with at least 4 code points",
-    }),
-    Schema.isMaxCodePoints(253).annotate({
-      expected: "a string with at most 253 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(4),
+    isMaxCodePoints(253),
     schemaPattern_3.annotate({ identifier: "AlternateDNSName" }),
   ),
 );
 
-export type AlternateDNSName = typeof Schema.String.Type;
+export type AlternateDNSName = typeof Schema_String.Type;
 
 export const ErrorMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "ErrorMessage",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "ErrorMessage" }),
   ),
 );
 
-export type ErrorMessage = typeof Schema.String.Type;
+export type ErrorMessage = typeof Schema_String.Type;
 
 export const TaskId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(12).annotate({
-      expected: "a string with at least 12 code points",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(12),
+    isMaxCodePoints(128),
     schemaPattern_4.annotate({ identifier: "TaskId" }),
   ),
 );
 
-export type TaskId = typeof Schema.String.Type;
+export type TaskId = typeof Schema_String.Type;
 
 export const DataRepositoryTaskLifecycle = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("PENDING"),
-      Schema.Literal("EXECUTING"),
-      Schema.Literal("FAILED"),
-      Schema.Literal("SUCCEEDED"),
-      Schema.Literal("CANCELED"),
-      Schema.Literal("CANCELING"),
+    Union([
+      Literal("PENDING"),
+      Literal("EXECUTING"),
+      Literal("FAILED"),
+      Literal("SUCCEEDED"),
+      Literal("CANCELED"),
+      Literal("CANCELING"),
     ]).annotate({ identifier: "DataRepositoryTaskLifecycle" }),
 );
 
@@ -412,70 +452,53 @@ export type DataRepositoryTaskLifecycle =
   | "CANCELING";
 
 export const SourceBackupId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(12).annotate({
-      expected: "a string with at least 12 code points",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(12),
+    isMaxCodePoints(128),
     schemaPattern_5.annotate({ identifier: "SourceBackupId" }),
   ),
 );
 
-export type SourceBackupId = typeof Schema.String.Type;
+export type SourceBackupId = typeof Schema_String.Type;
 
 export const Region = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(20).annotate({
-      expected: "a string with at most 20 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(20),
     schemaPattern_6.annotate({ identifier: "Region" }),
   ),
 );
 
-export type Region = typeof Schema.String.Type;
+export type Region = typeof Schema_String.Type;
 
 export const KmsKeyId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2048),
     schemaPattern_7.annotate({ identifier: "KmsKeyId" }),
   ),
 );
 
-export type KmsKeyId = typeof Schema.String.Type;
+export type KmsKeyId = typeof Schema_String.Type;
 
 export const Parameter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      identifier: "Parameter",
-      expected: "a value with a length of at least 1",
-    }),
-  ),
+  Schema_String.check(isMinLength(1).annotate({ identifier: "Parameter" })),
 );
 
-export type Parameter = typeof Schema.String.Type;
+export type Parameter = typeof Schema_String.Type;
 
 export const ServiceLimit = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("FILE_SYSTEM_COUNT"),
-    Schema.Literal("TOTAL_THROUGHPUT_CAPACITY"),
-    Schema.Literal("TOTAL_STORAGE"),
-    Schema.Literal("TOTAL_USER_INITIATED_BACKUPS"),
-    Schema.Literal("TOTAL_USER_TAGS"),
-    Schema.Literal("TOTAL_IN_PROGRESS_COPY_BACKUPS"),
-    Schema.Literal("STORAGE_VIRTUAL_MACHINES_PER_FILE_SYSTEM"),
-    Schema.Literal("VOLUMES_PER_FILE_SYSTEM"),
-    Schema.Literal("TOTAL_SSD_IOPS"),
-    Schema.Literal("FILE_CACHE_COUNT"),
+  Union([
+    Literal("FILE_SYSTEM_COUNT"),
+    Literal("TOTAL_THROUGHPUT_CAPACITY"),
+    Literal("TOTAL_STORAGE"),
+    Literal("TOTAL_USER_INITIATED_BACKUPS"),
+    Literal("TOTAL_USER_TAGS"),
+    Literal("TOTAL_IN_PROGRESS_COPY_BACKUPS"),
+    Literal("STORAGE_VIRTUAL_MACHINES_PER_FILE_SYSTEM"),
+    Literal("VOLUMES_PER_FILE_SYSTEM"),
+    Literal("TOTAL_SSD_IOPS"),
+    Literal("FILE_CACHE_COUNT"),
   ]).annotate({ identifier: "ServiceLimit" }),
 );
 
@@ -492,62 +515,50 @@ export type ServiceLimit =
   | "FILE_CACHE_COUNT";
 
 export const BackupId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(12).annotate({
-      expected: "a string with at least 12 code points",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(12),
+    isMaxCodePoints(128),
     schemaPattern_5.annotate({ identifier: "BackupId" }),
   ),
 );
 
-export type BackupId = typeof Schema.String.Type;
+export type BackupId = typeof Schema_String.Type;
 
 export const VolumeId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(23).annotate({
-      expected: "a string with at least 23 code points",
-    }),
-    Schema.isMaxCodePoints(23).annotate({
-      expected: "a string with at most 23 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(23),
+    isMaxCodePoints(23),
     schemaPattern_8.annotate({ identifier: "VolumeId" }),
   ),
 );
 
-export type VolumeId = typeof Schema.String.Type;
+export type VolumeId = typeof Schema_String.Type;
 
 export const ResourceARN = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(8).annotate({
-      expected: "a string with at least 8 code points",
-    }),
-    Schema.isMaxCodePoints(512).annotate({
-      expected: "a string with at most 512 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(8),
+    isMaxCodePoints(512),
     schemaPattern_9.annotate({ identifier: "ResourceARN" }),
   ),
 );
 
-export type ResourceARN = typeof Schema.String.Type;
+export type ResourceARN = typeof Schema_String.Type;
 
 export const OpenZFSCopyStrategy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CLONE"),
-    Schema.Literal("FULL_COPY"),
-    Schema.Literal("INCREMENTAL_COPY"),
+  Union([
+    Literal("CLONE"),
+    Literal("FULL_COPY"),
+    Literal("INCREMENTAL_COPY"),
   ]).annotate({ identifier: "OpenZFSCopyStrategy" }),
 );
 
 export type OpenZFSCopyStrategy = "CLONE" | "FULL_COPY" | "INCREMENTAL_COPY";
 
 export const UpdateOpenZFSVolumeOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("DELETE_INTERMEDIATE_SNAPSHOTS"),
-    Schema.Literal("DELETE_CLONED_VOLUMES"),
-    Schema.Literal("DELETE_INTERMEDIATE_DATA"),
+  Union([
+    Literal("DELETE_INTERMEDIATE_SNAPSHOTS"),
+    Literal("DELETE_CLONED_VOLUMES"),
+    Literal("DELETE_INTERMEDIATE_DATA"),
   ]).annotate({ identifier: "UpdateOpenZFSVolumeOption" }),
 );
 
@@ -557,14 +568,14 @@ export type UpdateOpenZFSVolumeOption =
   | "DELETE_INTERMEDIATE_DATA";
 
 export const VolumeLifecycle = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CREATING"),
-    Schema.Literal("CREATED"),
-    Schema.Literal("DELETING"),
-    Schema.Literal("FAILED"),
-    Schema.Literal("MISCONFIGURED"),
-    Schema.Literal("PENDING"),
-    Schema.Literal("AVAILABLE"),
+  Union([
+    Literal("CREATING"),
+    Literal("CREATED"),
+    Literal("DELETING"),
+    Literal("FAILED"),
+    Literal("MISCONFIGURED"),
+    Literal("PENDING"),
+    Literal("AVAILABLE"),
   ]).annotate({ identifier: "VolumeLifecycle" }),
 );
 
@@ -579,76 +590,107 @@ export type VolumeLifecycle =
 
 export const S3AccessPointAttachmentName = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
+    Schema_String.check(
+      isMinCodePoints(3),
+      isMaxCodePoints(50),
       schemaPattern_10.annotate({ identifier: "S3AccessPointAttachmentName" }),
     ),
 );
 
-export type S3AccessPointAttachmentName = typeof Schema.String.Type;
+export type S3AccessPointAttachmentName = typeof Schema_String.Type;
 
 export const S3AccessPointAttachmentType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([Schema.Literal("OPENZFS"), Schema.Literal("ONTAP")]).annotate(
-      { identifier: "S3AccessPointAttachmentType" },
-    ),
+    Union([Literal("OPENZFS"), Literal("ONTAP")]).annotate({
+      identifier: "S3AccessPointAttachmentType",
+    }),
 );
 
 export type S3AccessPointAttachmentType = "OPENZFS" | "ONTAP";
 
 export const ErrorCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "ErrorCode",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "ErrorCode" }),
   ),
 );
 
-export type ErrorCode = typeof Schema.String.Type;
+export type ErrorCode = typeof Schema_String.Type;
+
+export const IpAddress = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(45),
+    schemaPattern_11.annotate({ identifier: "IpAddress" }),
+  ),
+);
+
+export type IpAddress = typeof Schema_String.Type;
+
+export const CustomerSecretsManagerARN = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(64),
+    isMaxCodePoints(1024),
+    schemaPattern_12.annotate({ identifier: "CustomerSecretsManagerARN" }),
+  ),
+);
+
+export type CustomerSecretsManagerARN = typeof Schema_String.Type;
+
+export const PeerClusterName = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(44),
+    schemaPattern_13.annotate({ identifier: "PeerClusterName" }),
+  ),
+);
+
+export type PeerClusterName = typeof Schema_String.Type;
+
+export const AllowedSvmMode = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("ALL"), Literal("NONE"), Literal("SPECIFIED")]).annotate({
+    identifier: "AllowedSvmMode",
+  }),
+);
+
+export type AllowedSvmMode = "ALL" | "NONE" | "SPECIFIED";
+
+export const StorageVirtualMachineId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(21),
+    isMaxCodePoints(21),
+    schemaPattern_14.annotate({ identifier: "StorageVirtualMachineId" }),
+  ),
+);
+
+export type StorageVirtualMachineId = typeof Schema_String.Type;
 
 export const Namespace = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(4096).annotate({
-      expected: "a string with at most 4096 code points",
-    }),
-    schemaPattern_11.annotate({ identifier: "Namespace" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(4096),
+    schemaPattern_15.annotate({ identifier: "Namespace" }),
   ),
 );
 
-export type Namespace = typeof Schema.String.Type;
+export type Namespace = typeof Schema_String.Type;
 
 export const ArchivePath = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(3).annotate({
-      expected: "a string with at least 3 code points",
-    }),
-    Schema.isMaxCodePoints(4357).annotate({
-      expected: "a string with at most 4357 code points",
-    }),
-    schemaPattern_12.annotate({ identifier: "ArchivePath" }),
+  Schema_String.check(
+    isMinCodePoints(3),
+    isMaxCodePoints(4357),
+    schemaPattern_16.annotate({ identifier: "ArchivePath" }),
   ),
 );
 
-export type ArchivePath = typeof Schema.String.Type;
+export type ArchivePath = typeof Schema_String.Type;
 
 export const DataRepositoryTaskType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("EXPORT_TO_REPOSITORY"),
-    Schema.Literal("IMPORT_METADATA_FROM_REPOSITORY"),
-    Schema.Literal("RELEASE_DATA_FROM_FILESYSTEM"),
-    Schema.Literal("AUTO_RELEASE_DATA"),
+  Union([
+    Literal("EXPORT_TO_REPOSITORY"),
+    Literal("IMPORT_METADATA_FROM_REPOSITORY"),
+    Literal("RELEASE_DATA_FROM_FILESYSTEM"),
+    Literal("AUTO_RELEASE_DATA"),
   ]).annotate({ identifier: "DataRepositoryTaskType" }),
 );
 
@@ -659,104 +701,84 @@ export type DataRepositoryTaskType =
   | "AUTO_RELEASE_DATA";
 
 export const DataRepositoryTaskPath = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(4096).annotate({
-      expected: "a string with at most 4096 code points",
-    }),
-    schemaPattern_13.annotate({ identifier: "DataRepositoryTaskPath" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(4096),
+    schemaPattern_17.annotate({ identifier: "DataRepositoryTaskPath" }),
   ),
 );
 
-export type DataRepositoryTaskPath = typeof Schema.String.Type;
+export type DataRepositoryTaskPath = typeof Schema_String.Type;
 
 export const FileCacheType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("LUSTRE").annotate({ identifier: "FileCacheType" }),
+  Literal("LUSTRE").annotate({ identifier: "FileCacheType" }),
 );
 
 export type FileCacheType = "LUSTRE";
 
 export const FileSystemTypeVersion = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(20).annotate({
-      expected: "a string with at most 20 code points",
-    }),
-    schemaPattern_14.annotate({ identifier: "FileSystemTypeVersion" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(20),
+    schemaPattern_18.annotate({ identifier: "FileSystemTypeVersion" }),
   ),
 );
 
-export type FileSystemTypeVersion = typeof Schema.String.Type;
+export type FileSystemTypeVersion = typeof Schema_String.Type;
 
 export const SubnetId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(15).annotate({
-      expected: "a string with at least 15 code points",
-    }),
-    Schema.isMaxCodePoints(24).annotate({
-      expected: "a string with at most 24 code points",
-    }),
-    schemaPattern_15.annotate({ identifier: "SubnetId" }),
+  Schema_String.check(
+    isMinCodePoints(15),
+    isMaxCodePoints(24),
+    schemaPattern_19.annotate({ identifier: "SubnetId" }),
   ),
 );
 
-export type SubnetId = typeof Schema.String.Type;
+export type SubnetId = typeof Schema_String.Type;
 
 export const SecurityGroupId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(11).annotate({
-      expected: "a string with at least 11 code points",
-    }),
-    Schema.isMaxCodePoints(20).annotate({
-      expected: "a string with at most 20 code points",
-    }),
-    schemaPattern_16.annotate({ identifier: "SecurityGroupId" }),
+  Schema_String.check(
+    isMinCodePoints(11),
+    isMaxCodePoints(20),
+    schemaPattern_20.annotate({ identifier: "SecurityGroupId" }),
   ),
 );
 
-export type SecurityGroupId = typeof Schema.String.Type;
+export type SecurityGroupId = typeof Schema_String.Type;
 
 export const RouteTableId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(12).annotate({
-      expected: "a string with at least 12 code points",
-    }),
-    Schema.isMaxCodePoints(21).annotate({
-      expected: "a string with at most 21 code points",
-    }),
-    schemaPattern_17.annotate({ identifier: "RouteTableId" }),
+  Schema_String.check(
+    isMinCodePoints(12),
+    isMaxCodePoints(21),
+    schemaPattern_21.annotate({ identifier: "RouteTableId" }),
   ),
 );
 
-export type RouteTableId = typeof Schema.String.Type;
+export type RouteTableId = typeof Schema_String.Type;
 
 export const FileSystemType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("WINDOWS"),
-    Schema.Literal("LUSTRE"),
-    Schema.Literal("ONTAP"),
-    Schema.Literal("OPENZFS"),
+  Union([
+    Literal("WINDOWS"),
+    Literal("LUSTRE"),
+    Literal("ONTAP"),
+    Literal("OPENZFS"),
   ]).annotate({ identifier: "FileSystemType" }),
 );
 
 export type FileSystemType = "WINDOWS" | "LUSTRE" | "ONTAP" | "OPENZFS";
 
 export const StorageType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("SSD"),
-    Schema.Literal("HDD"),
-    Schema.Literal("INTELLIGENT_TIERING"),
+  Union([
+    Literal("SSD"),
+    Literal("HDD"),
+    Literal("INTELLIGENT_TIERING"),
   ]).annotate({ identifier: "StorageType" }),
 );
 
 export type StorageType = "SSD" | "HDD" | "INTELLIGENT_TIERING";
 
 export const NetworkType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("IPV4"), Schema.Literal("DUAL")]).annotate({
+  Union([Literal("IPV4"), Literal("DUAL")]).annotate({
     identifier: "NetworkType",
   }),
 );
@@ -764,26 +786,22 @@ export const NetworkType = /* @__PURE__ */ initializeSchema(() =>
 export type NetworkType = "IPV4" | "DUAL";
 
 export const DirectoryId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(12).annotate({
-      expected: "a string with at least 12 code points",
-    }),
-    Schema.isMaxCodePoints(12).annotate({
-      expected: "a string with at most 12 code points",
-    }),
-    schemaPattern_18.annotate({ identifier: "DirectoryId" }),
+  Schema_String.check(
+    isMinCodePoints(12),
+    isMaxCodePoints(12),
+    schemaPattern_22.annotate({ identifier: "DirectoryId" }),
   ),
 );
 
-export type DirectoryId = typeof Schema.String.Type;
+export type DirectoryId = typeof Schema_String.Type;
 
 export const ActiveDirectoryErrorType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("DOMAIN_NOT_FOUND"),
-    Schema.Literal("INCOMPATIBLE_DOMAIN_MODE"),
-    Schema.Literal("WRONG_VPC"),
-    Schema.Literal("INVALID_NETWORK_TYPE"),
-    Schema.Literal("INVALID_DOMAIN_STAGE"),
+  Union([
+    Literal("DOMAIN_NOT_FOUND"),
+    Literal("INCOMPATIBLE_DOMAIN_MODE"),
+    Literal("WRONG_VPC"),
+    Literal("INVALID_NETWORK_TYPE"),
+    Literal("INVALID_DOMAIN_STAGE"),
   ]).annotate({ identifier: "ActiveDirectoryErrorType" }),
 );
 
@@ -794,55 +812,94 @@ export type ActiveDirectoryErrorType =
   | "INVALID_NETWORK_TYPE"
   | "INVALID_DOMAIN_STAGE";
 
-export const SnapshotName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(203).annotate({
-      expected: "a string with at most 203 code points",
-    }),
-    schemaPattern_19.annotate({ identifier: "SnapshotName" }),
+export const SnapmirrorPolicyName = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "SnapmirrorPolicyName" }),
   ),
 );
 
-export type SnapshotName = typeof Schema.String.Type;
+export type SnapmirrorPolicyName = typeof Schema_String.Type;
+
+export const SnapmirrorPolicySnapshotCopyMode =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("COPY_ALL_SOURCE_SNAPSHOTS"),
+      Literal("COPY_LATEST_SOURCE_SNAPSHOT"),
+      Literal("NO_CREATE_SNAPSHOT_ON_SOURCE"),
+    ]).annotate({ identifier: "SnapmirrorPolicySnapshotCopyMode" }),
+  );
+
+export type SnapmirrorPolicySnapshotCopyMode =
+  | "COPY_ALL_SOURCE_SNAPSHOTS"
+  | "COPY_LATEST_SOURCE_SNAPSHOT"
+  | "NO_CREATE_SNAPSHOT_ON_SOURCE";
+
+export const SnapmirrorTransferScheduleName = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.check(
+      isMinCodePoints(0),
+      isMaxCodePoints(256),
+      schemaPattern_23.annotate({
+        identifier: "SnapmirrorTransferScheduleName",
+      }),
+    ),
+);
+
+export type SnapmirrorTransferScheduleName = typeof Schema_String.Type;
+
+export const SnapmirrorPolicyId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    schemaPattern_24.annotate({ identifier: "SnapmirrorPolicyId" }),
+  ),
+);
+
+export type SnapmirrorPolicyId = typeof Schema_String.Type;
+
+export const SnapshotName = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(203),
+    schemaPattern_25.annotate({ identifier: "SnapshotName" }),
+  ),
+);
+
+export type SnapshotName = typeof Schema_String.Type;
+
+export const SnapshotPolicyName = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "SnapshotPolicyName" }),
+  ),
+);
+
+export type SnapshotPolicyName = typeof Schema_String.Type;
 
 export const StorageVirtualMachineName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(47).annotate({
-      expected: "a string with at most 47 code points",
-    }),
-    schemaPattern_20.annotate({ identifier: "StorageVirtualMachineName" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(47),
+    schemaPattern_26.annotate({ identifier: "StorageVirtualMachineName" }),
   ),
 );
 
-export type StorageVirtualMachineName = typeof Schema.String.Type;
+export type StorageVirtualMachineName = typeof Schema_String.Type;
 
 export const AdminPassword = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ format: "password" }).check(
-    Schema.isMinCodePoints(8).annotate({
-      expected: "a string with at least 8 code points",
-    }),
-    Schema.isMaxCodePoints(50).annotate({
-      expected: "a string with at most 50 code points",
-    }),
-    schemaPattern_21.annotate({ identifier: "AdminPassword" }),
+  Schema_String.annotate({ format: "password" }).check(
+    isMinCodePoints(8),
+    isMaxCodePoints(50),
+    schemaPattern_27.annotate({ identifier: "AdminPassword" }),
   ),
 );
 
-export type AdminPassword = typeof Schema.String.Type;
+export type AdminPassword = typeof Schema_String.Type;
 
 export const StorageVirtualMachineRootVolumeSecurityStyle =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("UNIX"),
-      Schema.Literal("NTFS"),
-      Schema.Literal("MIXED"),
-    ]).annotate({ identifier: "StorageVirtualMachineRootVolumeSecurityStyle" }),
+    Union([Literal("UNIX"), Literal("NTFS"), Literal("MIXED")]).annotate({
+      identifier: "StorageVirtualMachineRootVolumeSecurityStyle",
+    }),
   );
 
 export type StorageVirtualMachineRootVolumeSecurityStyle =
@@ -850,8 +907,44 @@ export type StorageVirtualMachineRootVolumeSecurityStyle =
   | "NTFS"
   | "MIXED";
 
+export const PeerSvmName = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(47),
+    schemaPattern_26.annotate({ identifier: "PeerSvmName" }),
+  ),
+);
+
+export type PeerSvmName = typeof Schema_String.Type;
+
+export const StorageVirtualMachinePeerApplication =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("SNAPMIRROR"),
+      Literal("FILE_COPY"),
+      Literal("LUN_COPY"),
+      Literal("FLEXCACHE"),
+    ]).annotate({ identifier: "StorageVirtualMachinePeerApplication" }),
+  );
+
+export type StorageVirtualMachinePeerApplication =
+  | "SNAPMIRROR"
+  | "FILE_COPY"
+  | "LUN_COPY"
+  | "FLEXCACHE";
+
+export const PeerSvmAlias = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(41),
+    schemaPattern_28.annotate({ identifier: "PeerSvmAlias" }),
+  ),
+);
+
+export type PeerSvmAlias = typeof Schema_String.Type;
+
 export const VolumeType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("ONTAP"), Schema.Literal("OPENZFS")]).annotate({
+  Union([Literal("ONTAP"), Literal("OPENZFS")]).annotate({
     identifier: "VolumeType",
   }),
 );
@@ -859,28 +952,24 @@ export const VolumeType = /* @__PURE__ */ initializeSchema(() =>
 export type VolumeType = "ONTAP" | "OPENZFS";
 
 export const VolumeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(203).annotate({
-      expected: "a string with at most 203 code points",
-    }),
-    schemaPattern_22.annotate({ identifier: "VolumeName" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(203),
+    schemaPattern_29.annotate({ identifier: "VolumeName" }),
   ),
 );
 
-export type VolumeName = typeof Schema.String.Type;
+export type VolumeName = typeof Schema_String.Type;
 
 export const BackupLifecycle = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("AVAILABLE"),
-    Schema.Literal("CREATING"),
-    Schema.Literal("TRANSFERRING"),
-    Schema.Literal("DELETED"),
-    Schema.Literal("FAILED"),
-    Schema.Literal("PENDING"),
-    Schema.Literal("COPYING"),
+  Union([
+    Literal("AVAILABLE"),
+    Literal("CREATING"),
+    Literal("TRANSFERRING"),
+    Literal("DELETED"),
+    Literal("FAILED"),
+    Literal("PENDING"),
+    Literal("COPYING"),
   ]).annotate({ identifier: "BackupLifecycle" }),
 );
 
@@ -893,29 +982,48 @@ export type BackupLifecycle =
   | "PENDING"
   | "COPYING";
 
+export const ClusterPeerId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    schemaPattern_30.annotate({ identifier: "ClusterPeerId" }),
+  ),
+);
+
+export type ClusterPeerId = typeof Schema_String.Type;
+
+export const ClusterPeerLifecycle = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("CREATING"),
+    Literal("CREATED"),
+    Literal("DELETING"),
+    Literal("FAILED"),
+  ]).annotate({ identifier: "ClusterPeerLifecycle" }),
+);
+
+export type ClusterPeerLifecycle =
+  | "CREATING"
+  | "CREATED"
+  | "DELETING"
+  | "FAILED";
+
 export const DataRepositoryAssociationId = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinCodePoints(13).annotate({
-        expected: "a string with at least 13 code points",
-      }),
-      Schema.isMaxCodePoints(23).annotate({
-        expected: "a string with at most 23 code points",
-      }),
-      schemaPattern_23.annotate({ identifier: "DataRepositoryAssociationId" }),
+    Schema_String.check(
+      isMinCodePoints(13),
+      isMaxCodePoints(23),
+      schemaPattern_31.annotate({ identifier: "DataRepositoryAssociationId" }),
     ),
 );
 
-export type DataRepositoryAssociationId = typeof Schema.String.Type;
+export type DataRepositoryAssociationId = typeof Schema_String.Type;
 
 export const DataRepositoryLifecycle = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CREATING"),
-    Schema.Literal("AVAILABLE"),
-    Schema.Literal("MISCONFIGURED"),
-    Schema.Literal("UPDATING"),
-    Schema.Literal("DELETING"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("CREATING"),
+    Literal("AVAILABLE"),
+    Literal("MISCONFIGURED"),
+    Literal("UPDATING"),
+    Literal("DELETING"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "DataRepositoryLifecycle" }),
 );
 
@@ -928,26 +1036,22 @@ export type DataRepositoryLifecycle =
   | "FAILED";
 
 export const FileCacheId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(11).annotate({
-      expected: "a string with at least 11 code points",
-    }),
-    Schema.isMaxCodePoints(21).annotate({
-      expected: "a string with at most 21 code points",
-    }),
-    schemaPattern_24.annotate({ identifier: "FileCacheId" }),
+  Schema_String.check(
+    isMinCodePoints(11),
+    isMaxCodePoints(21),
+    schemaPattern_32.annotate({ identifier: "FileCacheId" }),
   ),
 );
 
-export type FileCacheId = typeof Schema.String.Type;
+export type FileCacheId = typeof Schema_String.Type;
 
 export const FileCacheLifecycle = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("AVAILABLE"),
-    Schema.Literal("CREATING"),
-    Schema.Literal("DELETING"),
-    Schema.Literal("UPDATING"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("AVAILABLE"),
+    Literal("CREATING"),
+    Literal("DELETING"),
+    Literal("UPDATING"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "FileCacheLifecycle" }),
 );
 
@@ -959,14 +1063,14 @@ export type FileCacheLifecycle =
   | "FAILED";
 
 export const FileSystemLifecycle = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("AVAILABLE"),
-    Schema.Literal("CREATING"),
-    Schema.Literal("FAILED"),
-    Schema.Literal("DELETING"),
-    Schema.Literal("MISCONFIGURED"),
-    Schema.Literal("UPDATING"),
-    Schema.Literal("MISCONFIGURED_UNAVAILABLE"),
+  Union([
+    Literal("AVAILABLE"),
+    Literal("CREATING"),
+    Literal("FAILED"),
+    Literal("DELETING"),
+    Literal("MISCONFIGURED"),
+    Literal("UPDATING"),
+    Literal("MISCONFIGURED_UNAVAILABLE"),
   ]).annotate({ identifier: "FileSystemLifecycle" }),
 );
 
@@ -979,26 +1083,62 @@ export type FileSystemLifecycle =
   | "UPDATING"
   | "MISCONFIGURED_UNAVAILABLE";
 
-export const SnapshotId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(11).annotate({
-      expected: "a string with at least 11 code points",
-    }),
-    Schema.isMaxCodePoints(28).annotate({
-      expected: "a string with at most 28 code points",
-    }),
-    schemaPattern_25.annotate({ identifier: "SnapshotId" }),
+export const SnapmirrorPolicyLifecycle = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("CREATING"),
+    Literal("CREATED"),
+    Literal("DELETING"),
+    Literal("FAILED"),
+  ]).annotate({ identifier: "SnapmirrorPolicyLifecycle" }),
+);
+
+export type SnapmirrorPolicyLifecycle =
+  | "CREATING"
+  | "CREATED"
+  | "DELETING"
+  | "FAILED";
+
+export const SnapmirrorRelationshipId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    schemaPattern_33.annotate({ identifier: "SnapmirrorRelationshipId" }),
   ),
 );
 
-export type SnapshotId = typeof Schema.String.Type;
+export type SnapmirrorRelationshipId = typeof Schema_String.Type;
+
+export const SnapmirrorRelationshipLifecycle = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([
+      Literal("CREATING"),
+      Literal("CREATED"),
+      Literal("DELETING"),
+      Literal("FAILED"),
+    ]).annotate({ identifier: "SnapmirrorRelationshipLifecycle" }),
+);
+
+export type SnapmirrorRelationshipLifecycle =
+  | "CREATING"
+  | "CREATED"
+  | "DELETING"
+  | "FAILED";
+
+export const SnapshotId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(11),
+    isMaxCodePoints(28),
+    schemaPattern_34.annotate({ identifier: "SnapshotId" }),
+  ),
+);
+
+export type SnapshotId = typeof Schema_String.Type;
 
 export const SnapshotLifecycle = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PENDING"),
-    Schema.Literal("CREATING"),
-    Schema.Literal("DELETING"),
-    Schema.Literal("AVAILABLE"),
+  Union([
+    Literal("PENDING"),
+    Literal("CREATING"),
+    Literal("DELETING"),
+    Literal("AVAILABLE"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "SnapshotLifecycle" }),
 );
 
@@ -1006,31 +1146,43 @@ export type SnapshotLifecycle =
   | "PENDING"
   | "CREATING"
   | "DELETING"
-  | "AVAILABLE";
+  | "AVAILABLE"
+  | "FAILED";
 
-export const StorageVirtualMachineId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(21).annotate({
-      expected: "a string with at least 21 code points",
-    }),
-    Schema.isMaxCodePoints(21).annotate({
-      expected: "a string with at most 21 code points",
-    }),
-    schemaPattern_26.annotate({ identifier: "StorageVirtualMachineId" }),
+export const SnapshotPolicyId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(29),
+    isMaxCodePoints(29),
+    schemaPattern_35.annotate({ identifier: "SnapshotPolicyId" }),
   ),
 );
 
-export type StorageVirtualMachineId = typeof Schema.String.Type;
+export type SnapshotPolicyId = typeof Schema_String.Type;
+
+export const SnapshotPolicyLifecycle = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("CREATING"),
+    Literal("CREATED"),
+    Literal("DELETING"),
+    Literal("FAILED"),
+  ]).annotate({ identifier: "SnapshotPolicyLifecycle" }),
+);
+
+export type SnapshotPolicyLifecycle =
+  | "CREATING"
+  | "CREATED"
+  | "DELETING"
+  | "FAILED";
 
 export const StorageVirtualMachineLifecycle = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("CREATED"),
-      Schema.Literal("CREATING"),
-      Schema.Literal("DELETING"),
-      Schema.Literal("FAILED"),
-      Schema.Literal("MISCONFIGURED"),
-      Schema.Literal("PENDING"),
+    Union([
+      Literal("CREATED"),
+      Literal("CREATING"),
+      Literal("DELETING"),
+      Literal("FAILED"),
+      Literal("MISCONFIGURED"),
+      Literal("PENDING"),
     ]).annotate({ identifier: "StorageVirtualMachineLifecycle" }),
 );
 
@@ -1042,43 +1194,60 @@ export type StorageVirtualMachineLifecycle =
   | "MISCONFIGURED"
   | "PENDING";
 
+export const StorageVirtualMachinePeerId = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.check(
+      schemaPattern_36.annotate({ identifier: "StorageVirtualMachinePeerId" }),
+    ),
+);
+
+export type StorageVirtualMachinePeerId = typeof Schema_String.Type;
+
+export const StorageVirtualMachinePeerLifecycle =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("CREATING"),
+      Literal("CREATED"),
+      Literal("DELETING"),
+      Literal("FAILED"),
+    ]).annotate({ identifier: "StorageVirtualMachinePeerLifecycle" }),
+  );
+
+export type StorageVirtualMachinePeerLifecycle =
+  | "CREATING"
+  | "CREATED"
+  | "DELETING"
+  | "FAILED";
+
 export const NextToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-    schemaPattern_27.annotate({ identifier: "NextToken" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255),
+    schemaPattern_37.annotate({ identifier: "NextToken" }),
   ),
 );
 
-export type NextToken = typeof Schema.String.Type;
+export type NextToken = typeof Schema_String.Type;
 
 export const VerboseFlag = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(4).annotate({
-      expected: "a string with at least 4 code points",
-    }),
-    Schema.isMaxCodePoints(5).annotate({
-      expected: "a string with at most 5 code points",
-    }),
-    schemaPattern_28.annotate({ identifier: "VerboseFlag" }),
+  Schema_String.check(
+    isMinCodePoints(4),
+    isMaxCodePoints(5),
+    schemaPattern_38.annotate({ identifier: "VerboseFlag" }),
   ),
 );
 
-export type VerboseFlag = typeof Schema.String.Type;
+export type VerboseFlag = typeof Schema_String.Type;
 
 export const S3AccessPointAttachmentLifecycle =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("AVAILABLE"),
-      Schema.Literal("CREATING"),
-      Schema.Literal("DELETING"),
-      Schema.Literal("UPDATING"),
-      Schema.Literal("FAILED"),
-      Schema.Literal("MISCONFIGURED"),
+    Union([
+      Literal("AVAILABLE"),
+      Literal("CREATING"),
+      Literal("DELETING"),
+      Literal("UPDATING"),
+      Literal("FAILED"),
+      Literal("MISCONFIGURED"),
     ]).annotate({ identifier: "S3AccessPointAttachmentLifecycle" }),
   );
 
@@ -1091,9 +1260,9 @@ export type S3AccessPointAttachmentLifecycle =
   | "MISCONFIGURED";
 
 export const RestoreOpenZFSVolumeOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("DELETE_INTERMEDIATE_SNAPSHOTS"),
-    Schema.Literal("DELETE_CLONED_VOLUMES"),
+  Union([
+    Literal("DELETE_INTERMEDIATE_SNAPSHOTS"),
+    Literal("DELETE_CLONED_VOLUMES"),
   ]).annotate({ identifier: "RestoreOpenZFSVolumeOption" }),
 );
 
@@ -1102,26 +1271,50 @@ export type RestoreOpenZFSVolumeOption =
   | "DELETE_CLONED_VOLUMES";
 
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-    schemaPattern_29.annotate({ identifier: "TagKey" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_39.annotate({ identifier: "TagKey" }),
   ),
 );
 
-export type TagKey = typeof Schema.String.Type;
+export type TagKey = typeof Schema_String.Type;
+
+export const UpdatableSnapmirrorRelationshipState =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("SNAPMIRRORED"),
+      Literal("PAUSED"),
+      Literal("BROKEN_OFF"),
+    ]).annotate({ identifier: "UpdatableSnapmirrorRelationshipState" }),
+  );
+
+export type UpdatableSnapmirrorRelationshipState =
+  | "SNAPMIRRORED"
+  | "PAUSED"
+  | "BROKEN_OFF";
+
+export const StorageVirtualMachinePeerUpdateState =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("PEERED"),
+      Literal("REJECTED"),
+      Literal("SUSPENDED"),
+    ]).annotate({ identifier: "StorageVirtualMachinePeerUpdateState" }),
+  );
+
+export type StorageVirtualMachinePeerUpdateState =
+  | "PEERED"
+  | "REJECTED"
+  | "SUSPENDED";
 
 export const AliasLifecycle = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("AVAILABLE"),
-    Schema.Literal("CREATING"),
-    Schema.Literal("DELETING"),
-    Schema.Literal("CREATE_FAILED"),
-    Schema.Literal("DELETE_FAILED"),
+  Union([
+    Literal("AVAILABLE"),
+    Literal("CREATING"),
+    Literal("DELETING"),
+    Literal("CREATE_FAILED"),
+    Literal("DELETE_FAILED"),
   ]).annotate({ identifier: "AliasLifecycle" }),
 );
 
@@ -1133,69 +1326,61 @@ export type AliasLifecycle =
   | "DELETE_FAILED";
 
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-    schemaPattern_29.annotate({ identifier: "TagValue" }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
+    schemaPattern_39.annotate({ identifier: "TagValue" }),
   ),
 );
 
-export type TagValue = typeof Schema.String.Type;
+export type TagValue = typeof Schema_String.Type;
 
 export const BackupType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("AUTOMATIC"),
-    Schema.Literal("USER_INITIATED"),
-    Schema.Literal("AWS_BACKUP"),
+  Union([
+    Literal("AUTOMATIC"),
+    Literal("USER_INITIATED"),
+    Literal("AWS_BACKUP"),
   ]).annotate({ identifier: "BackupType" }),
 );
 
 export type BackupType = "AUTOMATIC" | "USER_INITIATED" | "AWS_BACKUP";
 
 export const AWSAccountId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(12).annotate({
-      expected: "a string with at least 12 code points",
-    }),
-    Schema.isMaxCodePoints(12).annotate({
-      expected: "a string with at most 12 code points",
-    }),
-    schemaPattern_30.annotate({ identifier: "AWSAccountId" }),
+  Schema_String.check(
+    isMinCodePoints(12),
+    isMaxCodePoints(12),
+    schemaPattern_40.annotate({ identifier: "AWSAccountId" }),
   ),
 );
 
-export type AWSAccountId = typeof Schema.String.Type;
+export type AWSAccountId = typeof Schema_String.Type;
 
 export const ResourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("FILE_SYSTEM"),
-    Schema.Literal("VOLUME"),
-  ]).annotate({ identifier: "ResourceType" }),
+  Union([Literal("FILE_SYSTEM"), Literal("VOLUME")]).annotate({
+    identifier: "ResourceType",
+  }),
 );
 
 export type ResourceType = "FILE_SYSTEM" | "VOLUME";
 
 export const AdministrativeActionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("FILE_SYSTEM_UPDATE"),
-    Schema.Literal("STORAGE_OPTIMIZATION"),
-    Schema.Literal("FILE_SYSTEM_ALIAS_ASSOCIATION"),
-    Schema.Literal("FILE_SYSTEM_ALIAS_DISASSOCIATION"),
-    Schema.Literal("VOLUME_UPDATE"),
-    Schema.Literal("SNAPSHOT_UPDATE"),
-    Schema.Literal("RELEASE_NFS_V3_LOCKS"),
-    Schema.Literal("VOLUME_RESTORE"),
-    Schema.Literal("THROUGHPUT_OPTIMIZATION"),
-    Schema.Literal("IOPS_OPTIMIZATION"),
-    Schema.Literal("STORAGE_TYPE_OPTIMIZATION"),
-    Schema.Literal("MISCONFIGURED_STATE_RECOVERY"),
-    Schema.Literal("VOLUME_UPDATE_WITH_SNAPSHOT"),
-    Schema.Literal("VOLUME_INITIALIZE_WITH_SNAPSHOT"),
-    Schema.Literal("DOWNLOAD_DATA_FROM_BACKUP"),
+  Union([
+    Literal("FILE_SYSTEM_UPDATE"),
+    Literal("STORAGE_OPTIMIZATION"),
+    Literal("FILE_SYSTEM_ALIAS_ASSOCIATION"),
+    Literal("FILE_SYSTEM_ALIAS_DISASSOCIATION"),
+    Literal("VOLUME_UPDATE"),
+    Literal("SNAPSHOT_UPDATE"),
+    Literal("RELEASE_NFS_V3_LOCKS"),
+    Literal("VOLUME_RESTORE"),
+    Literal("THROUGHPUT_OPTIMIZATION"),
+    Literal("IOPS_OPTIMIZATION"),
+    Literal("STORAGE_TYPE_OPTIMIZATION"),
+    Literal("MISCONFIGURED_STATE_RECOVERY"),
+    Literal("VOLUME_UPDATE_WITH_SNAPSHOT"),
+    Literal("VOLUME_INITIALIZE_WITH_SNAPSHOT"),
+    Literal("DOWNLOAD_DATA_FROM_BACKUP"),
+    Literal("VOLUME_CLONE_SPLIT"),
   ]).annotate({ identifier: "AdministrativeActionType" }),
 );
 
@@ -1214,18 +1399,19 @@ export type AdministrativeActionType =
   | "MISCONFIGURED_STATE_RECOVERY"
   | "VOLUME_UPDATE_WITH_SNAPSHOT"
   | "VOLUME_INITIALIZE_WITH_SNAPSHOT"
-  | "DOWNLOAD_DATA_FROM_BACKUP";
+  | "DOWNLOAD_DATA_FROM_BACKUP"
+  | "VOLUME_CLONE_SPLIT";
 
 export const Status = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("FAILED"),
-    Schema.Literal("IN_PROGRESS"),
-    Schema.Literal("PENDING"),
-    Schema.Literal("COMPLETED"),
-    Schema.Literal("UPDATED_OPTIMIZING"),
-    Schema.Literal("OPTIMIZING"),
-    Schema.Literal("PAUSED"),
-    Schema.Literal("CANCELLED"),
+  Union([
+    Literal("FAILED"),
+    Literal("IN_PROGRESS"),
+    Literal("PENDING"),
+    Literal("COMPLETED"),
+    Literal("UPDATED_OPTIMIZING"),
+    Literal("OPTIMIZING"),
+    Literal("PAUSED"),
+    Literal("CANCELLED"),
   ]).annotate({ identifier: "Status" }),
 );
 
@@ -1240,74 +1426,76 @@ export type Status =
   | "CANCELLED";
 
 export const AccessPointPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(200000).annotate({
-      identifier: "AccessPointPolicy",
-      expected: "a string with at most 200000 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(200000).annotate({ identifier: "AccessPointPolicy" }),
   ),
 );
 
-export type AccessPointPolicy = typeof Schema.String.Type;
+export type AccessPointPolicy = typeof Schema_String.Type;
+
+export const ClusterPeerStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(64).annotate({ identifier: "ClusterPeerStatus" }),
+  ),
+);
+
+export type ClusterPeerStatus = typeof Schema_String.Type;
+
+export const UUID = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(36),
+    schemaPattern_41.annotate({ identifier: "UUID" }),
+  ),
+);
+
+export type UUID = typeof Schema_String.Type;
 
 export const ReportFormat = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("REPORT_CSV_20191124").annotate({
-    identifier: "ReportFormat",
-  }),
+  Literal("REPORT_CSV_20191124").annotate({ identifier: "ReportFormat" }),
 );
 
 export type ReportFormat = "REPORT_CSV_20191124";
 
 export const ReportScope = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("FAILED_FILES_ONLY").annotate({ identifier: "ReportScope" }),
+  Literal("FAILED_FILES_ONLY").annotate({ identifier: "ReportScope" }),
 );
 
 export type ReportScope = "FAILED_FILES_ONLY";
 
 export const DataRepositoryTaskStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TotalCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    TotalCount: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    SucceededCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    SucceededCount: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    FailedCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    FailedCount: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    LastUpdatedTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    LastUpdatedTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ReleasedCapacity: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    ReleasedCapacity: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
   }).annotate({ identifier: "DataRepositoryTaskStatus" }),
 );
 
 export type DataRepositoryTaskStatus = {
-  readonly TotalCount?: typeof Schema.Number.Type;
-  readonly SucceededCount?: typeof Schema.Number.Type;
-  readonly FailedCount?: typeof Schema.Number.Type;
-  readonly LastUpdatedTime?: typeof Schema.Number.Type;
-  readonly ReleasedCapacity?: typeof Schema.Number.Type;
+  readonly TotalCount?: typeof Schema_Number.Type;
+  readonly SucceededCount?: typeof Schema_Number.Type;
+  readonly FailedCount?: typeof Schema_Number.Type;
+  readonly LastUpdatedTime?: typeof Schema_Number.Type;
+  readonly ReleasedCapacity?: typeof Schema_Number.Type;
 };
 
 export const FileCacheLustreDeploymentType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Literal("CACHE_1").annotate({
+    Literal("CACHE_1").annotate({
       identifier: "FileCacheLustreDeploymentType",
     }),
 );
@@ -1315,28 +1503,24 @@ export const FileCacheLustreDeploymentType = /* @__PURE__ */ initializeSchema(
 export type FileCacheLustreDeploymentType = "CACHE_1";
 
 export const WeeklyTime = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(7).annotate({
-      expected: "a string with at least 7 code points",
-    }),
-    Schema.isMaxCodePoints(7).annotate({
-      expected: "a string with at most 7 code points",
-    }),
-    schemaPattern_31.annotate({ identifier: "WeeklyTime" }),
+  Schema_String.check(
+    isMinCodePoints(7),
+    isMaxCodePoints(7),
+    schemaPattern_42.annotate({ identifier: "WeeklyTime" }),
   ),
 );
 
-export type WeeklyTime = typeof Schema.String.Type;
+export type WeeklyTime = typeof Schema_String.Type;
 
 export const FileCacheLustreMetadataConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      StorageCapacity: Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      StorageCapacity: Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
@@ -1344,56 +1528,44 @@ export const FileCacheLustreMetadataConfiguration =
   );
 
 export type FileCacheLustreMetadataConfiguration = {
-  readonly StorageCapacity: typeof Schema.Number.Type;
+  readonly StorageCapacity: typeof Schema_Number.Type;
 };
 
 export const VpcId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(12).annotate({
-      expected: "a string with at least 12 code points",
-    }),
-    Schema.isMaxCodePoints(21).annotate({
-      expected: "a string with at most 21 code points",
-    }),
-    schemaPattern_32.annotate({ identifier: "VpcId" }),
+  Schema_String.check(
+    isMinCodePoints(12),
+    isMaxCodePoints(21),
+    schemaPattern_43.annotate({ identifier: "VpcId" }),
   ),
 );
 
-export type VpcId = typeof Schema.String.Type;
+export type VpcId = typeof Schema_String.Type;
 
 export const NetworkInterfaceId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(12).annotate({
-      expected: "a string with at least 12 code points",
-    }),
-    Schema.isMaxCodePoints(21).annotate({
-      expected: "a string with at most 21 code points",
-    }),
-    schemaPattern_33.annotate({ identifier: "NetworkInterfaceId" }),
+  Schema_String.check(
+    isMinCodePoints(12),
+    isMaxCodePoints(21),
+    schemaPattern_44.annotate({ identifier: "NetworkInterfaceId" }),
   ),
 );
 
-export type NetworkInterfaceId = typeof Schema.String.Type;
+export type NetworkInterfaceId = typeof Schema_String.Type;
 
 export const DNSName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(16).annotate({
-      expected: "a string with at least 16 code points",
-    }),
-    Schema.isMaxCodePoints(275).annotate({
-      expected: "a string with at most 275 code points",
-    }),
-    schemaPattern_34.annotate({ identifier: "DNSName" }),
+  Schema_String.check(
+    isMinCodePoints(16),
+    isMaxCodePoints(275),
+    schemaPattern_45.annotate({ identifier: "DNSName" }),
   ),
 );
 
-export type DNSName = typeof Schema.String.Type;
+export type DNSName = typeof Schema_String.Type;
 
 export const WindowsDeploymentType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("MULTI_AZ_1"),
-    Schema.Literal("SINGLE_AZ_1"),
-    Schema.Literal("SINGLE_AZ_2"),
+  Union([
+    Literal("MULTI_AZ_1"),
+    Literal("SINGLE_AZ_1"),
+    Literal("SINGLE_AZ_2"),
   ]).annotate({ identifier: "WindowsDeploymentType" }),
 );
 
@@ -1403,25 +1575,21 @@ export type WindowsDeploymentType =
   | "SINGLE_AZ_2";
 
 export const DailyTime = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(5).annotate({
-      expected: "a string with at least 5 code points",
-    }),
-    Schema.isMaxCodePoints(5).annotate({
-      expected: "a string with at most 5 code points",
-    }),
-    schemaPattern_35.annotate({ identifier: "DailyTime" }),
+  Schema_String.check(
+    isMinCodePoints(5),
+    isMaxCodePoints(5),
+    schemaPattern_46.annotate({ identifier: "DailyTime" }),
   ),
 );
 
-export type DailyTime = typeof Schema.String.Type;
+export type DailyTime = typeof Schema_String.Type;
 
 export const LustreDeploymentType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("SCRATCH_1"),
-    Schema.Literal("SCRATCH_2"),
-    Schema.Literal("PERSISTENT_1"),
-    Schema.Literal("PERSISTENT_2"),
+  Union([
+    Literal("SCRATCH_1"),
+    Literal("SCRATCH_2"),
+    Literal("PERSISTENT_1"),
+    Literal("PERSISTENT_2"),
   ]).annotate({ identifier: "LustreDeploymentType" }),
 );
 
@@ -1432,11 +1600,11 @@ export type LustreDeploymentType =
   | "PERSISTENT_2";
 
 export const AutoImportPolicyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("NONE"),
-    Schema.Literal("NEW"),
-    Schema.Literal("NEW_CHANGED"),
-    Schema.Literal("NEW_CHANGED_DELETED"),
+  Union([
+    Literal("NONE"),
+    Literal("NEW"),
+    Literal("NEW_CHANGED"),
+    Literal("NEW_CHANGED_DELETED"),
   ]).annotate({ identifier: "AutoImportPolicyType" }),
 );
 
@@ -1447,7 +1615,7 @@ export type AutoImportPolicyType =
   | "NEW_CHANGED_DELETED";
 
 export const DriveCacheType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("NONE"), Schema.Literal("READ")]).annotate({
+  Union([Literal("NONE"), Literal("READ")]).annotate({
     identifier: "DriveCacheType",
   }),
 );
@@ -1455,7 +1623,7 @@ export const DriveCacheType = /* @__PURE__ */ initializeSchema(() =>
 export type DriveCacheType = "NONE" | "READ";
 
 export const DataCompressionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("NONE"), Schema.Literal("LZ4")]).annotate({
+  Union([Literal("NONE"), Literal("LZ4")]).annotate({
     identifier: "DataCompressionType",
   }),
 );
@@ -1463,11 +1631,13 @@ export const DataCompressionType = /* @__PURE__ */ initializeSchema(() =>
 export type DataCompressionType = "NONE" | "LZ4";
 
 export const OntapDeploymentType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("MULTI_AZ_1"),
-    Schema.Literal("SINGLE_AZ_1"),
-    Schema.Literal("SINGLE_AZ_2"),
-    Schema.Literal("MULTI_AZ_2"),
+  Union([
+    Literal("MULTI_AZ_1"),
+    Literal("SINGLE_AZ_1"),
+    Literal("SINGLE_AZ_2"),
+    Literal("MULTI_AZ_2"),
+    Literal("SINGLE_AZ_3"),
+    Literal("MULTI_AZ_3"),
   ]).annotate({ identifier: "OntapDeploymentType" }),
 );
 
@@ -1475,43 +1645,37 @@ export type OntapDeploymentType =
   | "MULTI_AZ_1"
   | "SINGLE_AZ_1"
   | "SINGLE_AZ_2"
-  | "MULTI_AZ_2";
+  | "MULTI_AZ_2"
+  | "SINGLE_AZ_3"
+  | "MULTI_AZ_3";
 
 export const IpAddressRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(9).annotate({
-      expected: "a string with at least 9 code points",
-    }),
-    Schema.isMaxCodePoints(17).annotate({
-      expected: "a string with at most 17 code points",
-    }),
-    schemaPattern_36.annotate({ identifier: "IpAddressRange" }),
+  Schema_String.check(
+    isMinCodePoints(9),
+    isMaxCodePoints(17),
+    schemaPattern_47.annotate({ identifier: "IpAddressRange" }),
   ),
 );
 
-export type IpAddressRange = typeof Schema.String.Type;
+export type IpAddressRange = typeof Schema_String.Type;
 
 export const Ipv6AddressRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(4).annotate({
-      expected: "a string with at least 4 code points",
-    }),
-    Schema.isMaxCodePoints(43).annotate({
-      expected: "a string with at most 43 code points",
-    }),
-    schemaPattern_37.annotate({ identifier: "Ipv6AddressRange" }),
+  Schema_String.check(
+    isMinCodePoints(4),
+    isMaxCodePoints(43),
+    schemaPattern_48.annotate({ identifier: "Ipv6AddressRange" }),
   ),
 );
 
-export type Ipv6AddressRange = typeof Schema.String.Type;
+export type Ipv6AddressRange = typeof Schema_String.Type;
 
 export const OpenZFSDeploymentType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("SINGLE_AZ_1"),
-    Schema.Literal("SINGLE_AZ_2"),
-    Schema.Literal("SINGLE_AZ_HA_1"),
-    Schema.Literal("SINGLE_AZ_HA_2"),
-    Schema.Literal("MULTI_AZ_1"),
+  Union([
+    Literal("SINGLE_AZ_1"),
+    Literal("SINGLE_AZ_2"),
+    Literal("SINGLE_AZ_HA_1"),
+    Literal("SINGLE_AZ_HA_2"),
+    Literal("MULTI_AZ_1"),
   ]).annotate({ identifier: "OpenZFSDeploymentType" }),
 );
 
@@ -1522,27 +1686,127 @@ export type OpenZFSDeploymentType =
   | "SINGLE_AZ_HA_2"
   | "MULTI_AZ_1";
 
-export const NetBiosAlias = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(15).annotate({
-      expected: "a string with at most 15 code points",
-    }),
-    schemaPattern_38.annotate({ identifier: "NetBiosAlias" }),
+export const SnapmirrorLabel = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(31).annotate({ identifier: "SnapmirrorLabel" }),
   ),
 );
 
-export type NetBiosAlias = typeof Schema.String.Type;
+export type SnapmirrorLabel = typeof Schema_String.Type;
+
+export const SnapmirrorPolicyCreationScheduleName =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_49.annotate({
+        identifier: "SnapmirrorPolicyCreationScheduleName",
+      }),
+    ),
+  );
+
+export type SnapmirrorPolicyCreationScheduleName = typeof Schema_String.Type;
+
+export const SnapmirrorPolicyScope = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("FILESYSTEM"), Literal("SVM")]).annotate({
+    identifier: "SnapmirrorPolicyScope",
+  }),
+);
+
+export type SnapmirrorPolicyScope = "FILESYSTEM" | "SVM";
+
+export const SnapmirrorPath = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(512),
+    schemaPattern_50.annotate({ identifier: "SnapmirrorPath" }),
+  ),
+);
+
+export type SnapmirrorPath = typeof Schema_String.Type;
+
+export const SnapmirrorRelationshipState = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([
+      Literal("UNINITIALIZED"),
+      Literal("TRANSFERRING"),
+      Literal("SNAPMIRRORED"),
+      Literal("PAUSED"),
+      Literal("BROKEN_OFF"),
+    ]).annotate({ identifier: "SnapmirrorRelationshipState" }),
+);
+
+export type SnapmirrorRelationshipState =
+  | "UNINITIALIZED"
+  | "TRANSFERRING"
+  | "SNAPMIRRORED"
+  | "PAUSED"
+  | "BROKEN_OFF";
+
+export const SnapmirrorUnhealthyReason = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(1024).annotate({ identifier: "SnapmirrorUnhealthyReason" }),
+  ),
+);
+
+export type SnapmirrorUnhealthyReason = typeof Schema_String.Type;
+
+export const SnapshotType = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("ONTAP"), Literal("OPENZFS")]).annotate({
+    identifier: "SnapshotType",
+  }),
+);
+
+export type SnapshotType = "ONTAP" | "OPENZFS";
+
+export const SnapshotPolicyScheduleName = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "SnapshotPolicyScheduleName" }),
+  ),
+);
+
+export type SnapshotPolicyScheduleName = typeof Schema_String.Type;
+
+export const SnapshotPolicySchedulePrefix = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255).annotate({
+        identifier: "SnapshotPolicySchedulePrefix",
+      }),
+    ),
+);
+
+export type SnapshotPolicySchedulePrefix = typeof Schema_String.Type;
+
+export const SnapshotPolicyScope = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("FILESYSTEM"), Literal("SVM")]).annotate({
+    identifier: "SnapshotPolicyScope",
+  }),
+);
+
+export type SnapshotPolicyScope = "FILESYSTEM" | "SVM";
+
+export const NetBiosAlias = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(15),
+    schemaPattern_51.annotate({ identifier: "NetBiosAlias" }),
+  ),
+);
+
+export type NetBiosAlias = typeof Schema_String.Type;
 
 export const StorageVirtualMachineSubtype = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("DEFAULT"),
-      Schema.Literal("DP_DESTINATION"),
-      Schema.Literal("SYNC_DESTINATION"),
-      Schema.Literal("SYNC_SOURCE"),
+    Union([
+      Literal("DEFAULT"),
+      Literal("DP_DESTINATION"),
+      Literal("SYNC_DESTINATION"),
+      Literal("SYNC_SOURCE"),
     ]).annotate({ identifier: "StorageVirtualMachineSubtype" }),
 );
 
@@ -1552,88 +1816,71 @@ export type StorageVirtualMachineSubtype =
   | "SYNC_DESTINATION"
   | "SYNC_SOURCE";
 
-export const UUID = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(36).annotate({
-      expected: "a string with at most 36 code points",
-    }),
-    schemaPattern_39.annotate({ identifier: "UUID" }),
-  ),
+export const StorageVirtualMachinePeerState = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([
+      Literal("PEERED"),
+      Literal("REJECTED"),
+      Literal("SUSPENDED"),
+      Literal("INITIATED"),
+      Literal("PENDING"),
+      Literal("INITIALIZING"),
+    ]).annotate({ identifier: "StorageVirtualMachinePeerState" }),
 );
 
-export type UUID = typeof Schema.String.Type;
+export type StorageVirtualMachinePeerState =
+  | "PEERED"
+  | "REJECTED"
+  | "SUSPENDED"
+  | "INITIATED"
+  | "PENDING"
+  | "INITIALIZING";
 
 export const JunctionPath = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-    schemaPattern_38.annotate({ identifier: "JunctionPath" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255),
+    schemaPattern_51.annotate({ identifier: "JunctionPath" }),
   ),
 );
 
-export type JunctionPath = typeof Schema.String.Type;
+export type JunctionPath = typeof Schema_String.Type;
 
 export const SecurityStyle = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("UNIX"),
-    Schema.Literal("NTFS"),
-    Schema.Literal("MIXED"),
-  ]).annotate({ identifier: "SecurityStyle" }),
+  Union([Literal("UNIX"), Literal("NTFS"), Literal("MIXED")]).annotate({
+    identifier: "SecurityStyle",
+  }),
 );
 
 export type SecurityStyle = "UNIX" | "NTFS" | "MIXED";
 
 export const InputOntapVolumeType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("RW"), Schema.Literal("DP")]).annotate({
+  Union([Literal("RW"), Literal("DP")]).annotate({
     identifier: "InputOntapVolumeType",
   }),
 );
 
 export type InputOntapVolumeType = "RW" | "DP";
 
-export const SnapshotPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "SnapshotPolicy",
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-);
-
-export type SnapshotPolicy = typeof Schema.String.Type;
-
 export const VolumeStyle = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("FLEXVOL"),
-    Schema.Literal("FLEXGROUP"),
-  ]).annotate({ identifier: "VolumeStyle" }),
+  Union([Literal("FLEXVOL"), Literal("FLEXGROUP")]).annotate({
+    identifier: "VolumeStyle",
+  }),
 );
 
 export type VolumeStyle = "FLEXVOL" | "FLEXGROUP";
 
 export const OpenZFSDataCompressionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("NONE"),
-    Schema.Literal("ZSTD"),
-    Schema.Literal("LZ4"),
-  ]).annotate({ identifier: "OpenZFSDataCompressionType" }),
+  Union([Literal("NONE"), Literal("ZSTD"), Literal("LZ4")]).annotate({
+    identifier: "OpenZFSDataCompressionType",
+  }),
 );
 
 export type OpenZFSDataCompressionType = "NONE" | "ZSTD" | "LZ4";
 
 export const DeleteFileSystemOpenZFSOption = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Literal("DELETE_CHILD_VOLUMES_AND_SNAPSHOTS").annotate({
+    Literal("DELETE_CHILD_VOLUMES_AND_SNAPSHOTS").annotate({
       identifier: "DeleteFileSystemOpenZFSOption",
     }),
 );
@@ -1642,7 +1889,7 @@ export type DeleteFileSystemOpenZFSOption =
   "DELETE_CHILD_VOLUMES_AND_SNAPSHOTS";
 
 export const DeleteOpenZFSVolumeOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("DELETE_CHILD_VOLUMES_AND_SNAPSHOTS").annotate({
+  Literal("DELETE_CHILD_VOLUMES_AND_SNAPSHOTS").annotate({
     identifier: "DeleteOpenZFSVolumeOption",
   }),
 );
@@ -1650,14 +1897,14 @@ export const DeleteOpenZFSVolumeOption = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteOpenZFSVolumeOption = "DELETE_CHILD_VOLUMES_AND_SNAPSHOTS";
 
 export const FilterName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("file-system-id"),
-    Schema.Literal("backup-type"),
-    Schema.Literal("file-system-type"),
-    Schema.Literal("volume-id"),
-    Schema.Literal("data-repository-type"),
-    Schema.Literal("file-cache-id"),
-    Schema.Literal("file-cache-type"),
+  Union([
+    Literal("file-system-id"),
+    Literal("backup-type"),
+    Literal("file-system-type"),
+    Literal("volume-id"),
+    Literal("data-repository-type"),
+    Literal("file-cache-id"),
+    Literal("file-cache-type"),
   ]).annotate({ identifier: "FilterName" }),
 );
 
@@ -1671,26 +1918,38 @@ export type FilterName =
   | "file-cache-type";
 
 export const FilterValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-    schemaPattern_40.annotate({ identifier: "FilterValue" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_52.annotate({ identifier: "FilterValue" }),
   ),
 );
 
-export type FilterValue = typeof Schema.String.Type;
+export type FilterValue = typeof Schema_String.Type;
+
+export const ClusterPeerFilterName = /* @__PURE__ */ initializeSchema(() =>
+  Literal("file-system-id").annotate({ identifier: "ClusterPeerFilterName" }),
+);
+
+export type ClusterPeerFilterName = "file-system-id";
+
+export const ClusterPeerFilterValue = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_52.annotate({ identifier: "ClusterPeerFilterValue" }),
+  ),
+);
+
+export type ClusterPeerFilterValue = typeof Schema_String.Type;
 
 export const DataRepositoryTaskFilterName = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("file-system-id"),
-      Schema.Literal("task-lifecycle"),
-      Schema.Literal("data-repository-association-id"),
-      Schema.Literal("file-cache-id"),
+    Union([
+      Literal("file-system-id"),
+      Literal("task-lifecycle"),
+      Literal("data-repository-association-id"),
+      Literal("file-cache-id"),
     ]).annotate({ identifier: "DataRepositoryTaskFilterName" }),
 );
 
@@ -1702,27 +1961,23 @@ export type DataRepositoryTaskFilterName =
 
 export const DataRepositoryTaskFilterValue = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-      schemaPattern_40.annotate({
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128),
+      schemaPattern_52.annotate({
         identifier: "DataRepositoryTaskFilterValue",
       }),
     ),
 );
 
-export type DataRepositoryTaskFilterValue = typeof Schema.String.Type;
+export type DataRepositoryTaskFilterValue = typeof Schema_String.Type;
 
 export const S3AccessPointAttachmentsFilterName =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("file-system-id"),
-      Schema.Literal("volume-id"),
-      Schema.Literal("type"),
+    Union([
+      Literal("file-system-id"),
+      Literal("volume-id"),
+      Literal("type"),
     ]).annotate({ identifier: "S3AccessPointAttachmentsFilterName" }),
   );
 
@@ -1733,47 +1988,131 @@ export type S3AccessPointAttachmentsFilterName =
 
 export const S3AccessPointAttachmentsFilterValue =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-      schemaPattern_40.annotate({
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128),
+      schemaPattern_52.annotate({
         identifier: "S3AccessPointAttachmentsFilterValue",
       }),
     ),
   );
 
-export type S3AccessPointAttachmentsFilterValue = typeof Schema.String.Type;
+export type S3AccessPointAttachmentsFilterValue = typeof Schema_String.Type;
+
+export const SnapmirrorPolicyFilterName = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("file-system-id"),
+    Literal("storage-virtual-machine-id"),
+  ]).annotate({ identifier: "SnapmirrorPolicyFilterName" }),
+);
+
+export type SnapmirrorPolicyFilterName =
+  | "file-system-id"
+  | "storage-virtual-machine-id";
+
+export const SnapmirrorPolicyFilterValue = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128),
+      schemaPattern_52.annotate({ identifier: "SnapmirrorPolicyFilterValue" }),
+    ),
+);
+
+export type SnapmirrorPolicyFilterValue = typeof Schema_String.Type;
+
+export const SnapmirrorRelationshipFilterName =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("file-system-id"),
+      Literal("destination-volume-id"),
+    ]).annotate({ identifier: "SnapmirrorRelationshipFilterName" }),
+  );
+
+export type SnapmirrorRelationshipFilterName =
+  | "file-system-id"
+  | "destination-volume-id";
+
+export const SnapmirrorRelationshipFilterValue =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128),
+      schemaPattern_52.annotate({
+        identifier: "SnapmirrorRelationshipFilterValue",
+      }),
+    ),
+  );
+
+export type SnapmirrorRelationshipFilterValue = typeof Schema_String.Type;
+
+export const SnapshotPolicyFilterName = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("file-system-id"),
+    Literal("storage-virtual-machine-id"),
+  ]).annotate({ identifier: "SnapshotPolicyFilterName" }),
+);
+
+export type SnapshotPolicyFilterName =
+  | "file-system-id"
+  | "storage-virtual-machine-id";
+
+export const SnapshotPolicyFilterValue = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_52.annotate({ identifier: "SnapshotPolicyFilterValue" }),
+  ),
+);
+
+export type SnapshotPolicyFilterValue = typeof Schema_String.Type;
 
 export const SnapshotFilterName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("file-system-id"),
-    Schema.Literal("volume-id"),
-  ]).annotate({ identifier: "SnapshotFilterName" }),
+  Union([Literal("file-system-id"), Literal("volume-id")]).annotate({
+    identifier: "SnapshotFilterName",
+  }),
 );
 
 export type SnapshotFilterName = "file-system-id" | "volume-id";
 
 export const SnapshotFilterValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-    schemaPattern_40.annotate({ identifier: "SnapshotFilterValue" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_52.annotate({ identifier: "SnapshotFilterValue" }),
   ),
 );
 
-export type SnapshotFilterValue = typeof Schema.String.Type;
+export type SnapshotFilterValue = typeof Schema_String.Type;
+
+export const StorageVirtualMachinePeerFilterName =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("file-system-id"),
+      Literal("storage-virtual-machine-id"),
+    ]).annotate({ identifier: "StorageVirtualMachinePeerFilterName" }),
+  );
+
+export type StorageVirtualMachinePeerFilterName =
+  | "file-system-id"
+  | "storage-virtual-machine-id";
+
+export const StorageVirtualMachinePeerFilterValue =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128),
+      schemaPattern_52.annotate({
+        identifier: "StorageVirtualMachinePeerFilterValue",
+      }),
+    ),
+  );
+
+export type StorageVirtualMachinePeerFilterValue = typeof Schema_String.Type;
 
 export const StorageVirtualMachineFilterName = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Literal("file-system-id").annotate({
+    Literal("file-system-id").annotate({
       identifier: "StorageVirtualMachineFilterName",
     }),
 );
@@ -1782,118 +2121,99 @@ export type StorageVirtualMachineFilterName = "file-system-id";
 
 export const StorageVirtualMachineFilterValue =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-      schemaPattern_40.annotate({
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128),
+      schemaPattern_52.annotate({
         identifier: "StorageVirtualMachineFilterValue",
       }),
     ),
   );
 
-export type StorageVirtualMachineFilterValue = typeof Schema.String.Type;
+export type StorageVirtualMachineFilterValue = typeof Schema_String.Type;
 
 export const VolumeFilterName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("file-system-id"),
-    Schema.Literal("storage-virtual-machine-id"),
+  Union([
+    Literal("file-system-id"),
+    Literal("storage-virtual-machine-id"),
   ]).annotate({ identifier: "VolumeFilterName" }),
 );
 
 export type VolumeFilterName = "file-system-id" | "storage-virtual-machine-id";
 
 export const VolumeFilterValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-    schemaPattern_40.annotate({ identifier: "VolumeFilterValue" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_52.annotate({ identifier: "VolumeFilterValue" }),
   ),
 );
 
-export type VolumeFilterValue = typeof Schema.String.Type;
+export type VolumeFilterValue = typeof Schema_String.Type;
 
 export const ActiveDirectoryFullyQualifiedName =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-      schemaPattern_38.annotate({
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_51.annotate({
         identifier: "ActiveDirectoryFullyQualifiedName",
       }),
     ),
   );
 
-export type ActiveDirectoryFullyQualifiedName = typeof Schema.String.Type;
+export type ActiveDirectoryFullyQualifiedName = typeof Schema_String.Type;
 
 export const OpenZFSFileSystemUserType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("POSIX").annotate({ identifier: "OpenZFSFileSystemUserType" }),
+  Literal("POSIX").annotate({ identifier: "OpenZFSFileSystemUserType" }),
 );
 
 export type OpenZFSFileSystemUserType = "POSIX";
 
 export const OpenZFSPosixFileSystemUser = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Uid: Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    Uid: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema.isLessThanOrEqualTo(4294967295).annotate({
+      isLessThanOrEqualTo(4294967295).annotate({
         expected: "a value less than or equal to 4294967295",
       }),
     ),
-    Gid: Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(0).annotate({
+    Gid: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema.isLessThanOrEqualTo(4294967295).annotate({
+      isLessThanOrEqualTo(4294967295).annotate({
         expected: "a value less than or equal to 4294967295",
       }),
     ),
-    SecondaryGids: Schema.optionalKey(
-      Schema.Array(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    SecondaryGids: optionalKey(
+      Schema_Array(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(4294967295).annotate({
+          isLessThanOrEqualTo(4294967295).annotate({
             expected: "a value less than or equal to 4294967295",
           }),
         ),
-      ).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(15).annotate({
-          expected: "a value with a length of at most 15",
-        }),
-      ),
+      ).check(isMinLength(0), isMaxLength(15)),
     ),
   }).annotate({ identifier: "OpenZFSPosixFileSystemUser" }),
 );
 
 export type OpenZFSPosixFileSystemUser = {
-  readonly Uid: typeof Schema.Number.Type;
-  readonly Gid: typeof Schema.Number.Type;
-  readonly SecondaryGids?: ReadonlyArray<typeof Schema.Number.Type>;
+  readonly Uid: typeof Schema_Number.Type;
+  readonly Gid: typeof Schema_Number.Type;
+  readonly SecondaryGids?: ReadonlyArray<typeof Schema_Number.Type>;
 };
 
 export const OntapFileSystemUserType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("UNIX"), Schema.Literal("WINDOWS")]).annotate({
+  Union([Literal("UNIX"), Literal("WINDOWS")]).annotate({
     identifier: "OntapFileSystemUserType",
   }),
 );
@@ -1901,165 +2221,131 @@ export const OntapFileSystemUserType = /* @__PURE__ */ initializeSchema(() =>
 export type OntapFileSystemUserType = "UNIX" | "WINDOWS";
 
 export const GeneralARN = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(8).annotate({
-      expected: "a string with at least 8 code points",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      expected: "a string with at most 1024 code points",
-    }),
-    schemaPattern_41.annotate({ identifier: "GeneralARN" }),
+  Schema_String.check(
+    isMinCodePoints(8),
+    isMaxCodePoints(1024),
+    schemaPattern_53.annotate({ identifier: "GeneralARN" }),
   ),
 );
 
-export type GeneralARN = typeof Schema.String.Type;
+export type GeneralARN = typeof Schema_String.Type;
 
 export const S3AccessPointAlias = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(63).annotate({
-      expected: "a string with at most 63 code points",
-    }),
-    schemaPattern_42.annotate({ identifier: "S3AccessPointAlias" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(63),
+    schemaPattern_54.annotate({ identifier: "S3AccessPointAlias" }),
   ),
 );
 
-export type S3AccessPointAlias = typeof Schema.String.Type;
+export type S3AccessPointAlias = typeof Schema_String.Type;
+
+export const ClusterPeerAuthenticationState = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(64).annotate({
+        identifier: "ClusterPeerAuthenticationState",
+      }),
+    ),
+);
+
+export type ClusterPeerAuthenticationState = typeof Schema_String.Type;
+
+export const ClusterPeerAuthenticationInUse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(64).annotate({
+        identifier: "ClusterPeerAuthenticationInUse",
+      }),
+    ),
+);
+
+export type ClusterPeerAuthenticationInUse = typeof Schema_String.Type;
 
 export const EventType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("NEW"),
-    Schema.Literal("CHANGED"),
-    Schema.Literal("DELETED"),
-  ]).annotate({ identifier: "EventType" }),
+  Union([Literal("NEW"), Literal("CHANGED"), Literal("DELETED")]).annotate({
+    identifier: "EventType",
+  }),
 );
 
 export type EventType = "NEW" | "CHANGED" | "DELETED";
 
 export const NfsVersion = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("NFS3").annotate({ identifier: "NfsVersion" }),
+  Literal("NFS3").annotate({ identifier: "NfsVersion" }),
 );
 
 export type NfsVersion = "NFS3";
 
-export const IpAddress = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(45).annotate({
-      expected: "a string with at most 45 code points",
-    }),
-    schemaPattern_43.annotate({ identifier: "IpAddress" }),
-  ),
-);
-
-export type IpAddress = typeof Schema.String.Type;
-
 export const Unit = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("DAYS").annotate({ identifier: "Unit" }),
+  Literal("DAYS").annotate({ identifier: "Unit" }),
 );
 
 export type Unit = "DAYS";
 
 export const LustreFileSystemMountName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(8).annotate({
-      expected: "a string with at most 8 code points",
-    }),
-    schemaPattern_44.annotate({ identifier: "LustreFileSystemMountName" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(8),
+    schemaPattern_55.annotate({ identifier: "LustreFileSystemMountName" }),
   ),
 );
 
-export type LustreFileSystemMountName = typeof Schema.String.Type;
+export type LustreFileSystemMountName = typeof Schema_String.Type;
 
 export const OrganizationalUnitDistinguishedName =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(2000).annotate({
-        expected: "a string with at most 2000 code points",
-      }),
-      schemaPattern_45.annotate({
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(2000),
+      schemaPattern_56.annotate({
         identifier: "OrganizationalUnitDistinguishedName",
       }),
     ),
   );
 
-export type OrganizationalUnitDistinguishedName = typeof Schema.String.Type;
+export type OrganizationalUnitDistinguishedName = typeof Schema_String.Type;
 
 export const FileSystemAdministratorsGroupName =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-      schemaPattern_46.annotate({
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_57.annotate({
         identifier: "FileSystemAdministratorsGroupName",
       }),
     ),
   );
 
-export type FileSystemAdministratorsGroupName = typeof Schema.String.Type;
+export type FileSystemAdministratorsGroupName = typeof Schema_String.Type;
 
 export const DirectoryUserName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-    schemaPattern_46.annotate({ identifier: "DirectoryUserName" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256),
+    schemaPattern_57.annotate({ identifier: "DirectoryUserName" }),
   ),
 );
 
-export type DirectoryUserName = typeof Schema.String.Type;
+export type DirectoryUserName = typeof Schema_String.Type;
 
 export const DirectoryPassword = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ format: "password" }).check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-    schemaPattern_47.annotate({ identifier: "DirectoryPassword" }),
+  Schema_String.annotate({ format: "password" }).check(
+    isMinLength(1),
+    isMaxCodePoints(256),
+    schemaPattern_58.annotate({ identifier: "DirectoryPassword" }),
   ),
 );
 
-export type DirectoryPassword = typeof Schema.String.Type;
-
-export const CustomerSecretsManagerARN = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(64).annotate({
-      expected: "a string with at least 64 code points",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      expected: "a string with at most 1024 code points",
-    }),
-    schemaPattern_48.annotate({ identifier: "CustomerSecretsManagerARN" }),
-  ),
-);
-
-export type CustomerSecretsManagerARN = typeof Schema.String.Type;
+export type DirectoryPassword = typeof Schema_String.Type;
 
 export const WindowsAccessAuditLogLevel = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("DISABLED"),
-    Schema.Literal("SUCCESS_ONLY"),
-    Schema.Literal("FAILURE_ONLY"),
-    Schema.Literal("SUCCESS_AND_FAILURE"),
+  Union([
+    Literal("DISABLED"),
+    Literal("SUCCESS_ONLY"),
+    Literal("FAILURE_ONLY"),
+    Literal("SUCCESS_AND_FAILURE"),
   ]).annotate({ identifier: "WindowsAccessAuditLogLevel" }),
 );
 
@@ -2070,20 +2356,19 @@ export type WindowsAccessAuditLogLevel =
   | "SUCCESS_AND_FAILURE";
 
 export const DiskIopsConfigurationMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("AUTOMATIC"),
-    Schema.Literal("USER_PROVISIONED"),
-  ]).annotate({ identifier: "DiskIopsConfigurationMode" }),
+  Union([Literal("AUTOMATIC"), Literal("USER_PROVISIONED")]).annotate({
+    identifier: "DiskIopsConfigurationMode",
+  }),
 );
 
 export type DiskIopsConfigurationMode = "AUTOMATIC" | "USER_PROVISIONED";
 
 export const LustreAccessAuditLogLevel = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("DISABLED"),
-    Schema.Literal("WARN_ONLY"),
-    Schema.Literal("ERROR_ONLY"),
-    Schema.Literal("WARN_ERROR"),
+  Union([
+    Literal("DISABLED"),
+    Literal("WARN_ONLY"),
+    Literal("ERROR_ONLY"),
+    Literal("WARN_ERROR"),
   ]).annotate({ identifier: "LustreAccessAuditLogLevel" }),
 );
 
@@ -2094,47 +2379,38 @@ export type LustreAccessAuditLogLevel =
   | "WARN_ERROR";
 
 export const LustreRootSquash = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(3).annotate({
-      expected: "a string with at least 3 code points",
-    }),
-    Schema.isMaxCodePoints(21).annotate({
-      expected: "a string with at most 21 code points",
-    }),
-    schemaPattern_49.annotate({ identifier: "LustreRootSquash" }),
+  Schema_String.check(
+    isMinCodePoints(3),
+    isMaxCodePoints(21),
+    schemaPattern_59.annotate({ identifier: "LustreRootSquash" }),
   ),
 );
 
-export type LustreRootSquash = typeof Schema.String.Type;
+export type LustreRootSquash = typeof Schema_String.Type;
 
 export const LustreNoSquashNid = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(11).annotate({
-      expected: "a string with at least 11 code points",
-    }),
-    Schema.isMaxCodePoints(43).annotate({
-      expected: "a string with at most 43 code points",
-    }),
-    schemaPattern_50.annotate({ identifier: "LustreNoSquashNid" }),
+  Schema_String.check(
+    isMinCodePoints(11),
+    isMaxCodePoints(43),
+    schemaPattern_60.annotate({ identifier: "LustreNoSquashNid" }),
   ),
 );
 
-export type LustreNoSquashNid = typeof Schema.String.Type;
+export type LustreNoSquashNid = typeof Schema_String.Type;
 
 export const MetadataConfigurationMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("AUTOMATIC"),
-    Schema.Literal("USER_PROVISIONED"),
-  ]).annotate({ identifier: "MetadataConfigurationMode" }),
+  Union([Literal("AUTOMATIC"), Literal("USER_PROVISIONED")]).annotate({
+    identifier: "MetadataConfigurationMode",
+  }),
 );
 
 export type MetadataConfigurationMode = "AUTOMATIC" | "USER_PROVISIONED";
 
 export const LustreReadCacheSizingMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("NO_CACHE"),
-    Schema.Literal("USER_PROVISIONED"),
-    Schema.Literal("PROPORTIONAL_TO_THROUGHPUT_CAPACITY"),
+  Union([
+    Literal("NO_CACHE"),
+    Literal("USER_PROVISIONED"),
+    Literal("PROPORTIONAL_TO_THROUGHPUT_CAPACITY"),
   ]).annotate({ identifier: "LustreReadCacheSizingMode" }),
 );
 
@@ -2144,10 +2420,10 @@ export type LustreReadCacheSizingMode =
   | "PROPORTIONAL_TO_THROUGHPUT_CAPACITY";
 
 export const OpenZFSReadCacheSizingMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("NO_CACHE"),
-    Schema.Literal("USER_PROVISIONED"),
-    Schema.Literal("PROPORTIONAL_TO_THROUGHPUT_CAPACITY"),
+  Union([
+    Literal("NO_CACHE"),
+    Literal("USER_PROVISIONED"),
+    Literal("PROPORTIONAL_TO_THROUGHPUT_CAPACITY"),
   ]).annotate({ identifier: "OpenZFSReadCacheSizingMode" }),
 );
 
@@ -2158,60 +2434,115 @@ export type OpenZFSReadCacheSizingMode =
 
 export const FileSystemMaintenanceOperation = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("PATCHING"),
-      Schema.Literal("BACKING_UP"),
-    ]).annotate({ identifier: "FileSystemMaintenanceOperation" }),
+    Union([Literal("PATCHING"), Literal("BACKING_UP")]).annotate({
+      identifier: "FileSystemMaintenanceOperation",
+    }),
 );
 
 export type FileSystemMaintenanceOperation = "PATCHING" | "BACKING_UP";
 
+export const SnapmirrorExportedSnapshotName = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.check(
+      isMinCodePoints(0),
+      isMaxCodePoints(255).annotate({
+        identifier: "SnapmirrorExportedSnapshotName",
+      }),
+    ),
+);
+
+export type SnapmirrorExportedSnapshotName = typeof Schema_String.Type;
+
+export const SnapmirrorTransferStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(64).annotate({ identifier: "SnapmirrorTransferStatus" }),
+  ),
+);
+
+export type SnapmirrorTransferStatus = typeof Schema_String.Type;
+
+export const SnapmirrorTransferType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(64).annotate({ identifier: "SnapmirrorTransferType" }),
+  ),
+);
+
+export type SnapmirrorTransferType = typeof Schema_String.Type;
+
+export const SnapmirrorTransferDuration = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(64).annotate({ identifier: "SnapmirrorTransferDuration" }),
+  ),
+);
+
+export type SnapmirrorTransferDuration = typeof Schema_String.Type;
+
+export const SnapshotPolicyRetentionPeriodType =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("SECONDS"),
+      Literal("MINUTES"),
+      Literal("HOURS"),
+      Literal("DAYS"),
+      Literal("MONTHS"),
+      Literal("YEARS"),
+      Literal("INFINITE"),
+    ]).annotate({ identifier: "SnapshotPolicyRetentionPeriodType" }),
+  );
+
+export type SnapshotPolicyRetentionPeriodType =
+  | "SECONDS"
+  | "MINUTES"
+  | "HOURS"
+  | "DAYS"
+  | "MONTHS"
+  | "YEARS"
+  | "INFINITE";
+
 export const TieringPolicyName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("SNAPSHOT_ONLY"),
-    Schema.Literal("AUTO"),
-    Schema.Literal("ALL"),
-    Schema.Literal("NONE"),
+  Union([
+    Literal("SNAPSHOT_ONLY"),
+    Literal("AUTO"),
+    Literal("ALL"),
+    Literal("NONE"),
   ]).annotate({ identifier: "TieringPolicyName" }),
 );
 
 export type TieringPolicyName = "SNAPSHOT_ONLY" | "AUTO" | "ALL" | "NONE";
 
 export const PrivilegedDelete = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("DISABLED"),
-    Schema.Literal("ENABLED"),
-    Schema.Literal("PERMANENTLY_DISABLED"),
+  Union([
+    Literal("DISABLED"),
+    Literal("ENABLED"),
+    Literal("PERMANENTLY_DISABLED"),
   ]).annotate({ identifier: "PrivilegedDelete" }),
 );
 
 export type PrivilegedDelete = "DISABLED" | "ENABLED" | "PERMANENTLY_DISABLED";
 
 export const SnaplockType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("COMPLIANCE"),
-    Schema.Literal("ENTERPRISE"),
-  ]).annotate({ identifier: "SnaplockType" }),
+  Union([Literal("COMPLIANCE"), Literal("ENTERPRISE")]).annotate({
+    identifier: "SnaplockType",
+  }),
 );
 
 export type SnaplockType = "COMPLIANCE" | "ENTERPRISE";
 
 export const Aggregate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(5).annotate({
-      expected: "a string with at least 5 code points",
-    }),
-    Schema.isMaxCodePoints(6).annotate({
-      expected: "a string with at most 6 code points",
-    }),
-    schemaPattern_51.annotate({ identifier: "Aggregate" }),
+  Schema_String.check(
+    isMinCodePoints(5),
+    isMaxCodePoints(6),
+    schemaPattern_61.annotate({ identifier: "Aggregate" }),
   ),
 );
 
-export type Aggregate = typeof Schema.String.Type;
+export type Aggregate = typeof Schema_String.Type;
 
 export const OpenZFSQuotaType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("USER"), Schema.Literal("GROUP")]).annotate({
+  Union([Literal("USER"), Literal("GROUP")]).annotate({
     identifier: "OpenZFSQuotaType",
   }),
 );
@@ -2219,61 +2550,55 @@ export const OpenZFSQuotaType = /* @__PURE__ */ initializeSchema(() =>
 export type OpenZFSQuotaType = "USER" | "GROUP";
 
 export const FlexCacheEndpointType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("NONE"),
-    Schema.Literal("ORIGIN"),
-    Schema.Literal("CACHE"),
-  ]).annotate({ identifier: "FlexCacheEndpointType" }),
+  Union([Literal("NONE"), Literal("ORIGIN"), Literal("CACHE")]).annotate({
+    identifier: "FlexCacheEndpointType",
+  }),
 );
 
 export type FlexCacheEndpointType = "NONE" | "ORIGIN" | "CACHE";
 
 export const OntapVolumeType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("RW"),
-    Schema.Literal("DP"),
-    Schema.Literal("LS"),
-  ]).annotate({ identifier: "OntapVolumeType" }),
+  Union([Literal("RW"), Literal("DP"), Literal("LS")]).annotate({
+    identifier: "OntapVolumeType",
+  }),
 );
 
 export type OntapVolumeType = "RW" | "DP" | "LS";
 
 export const VolumePath = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-    schemaPattern_52.annotate({ identifier: "VolumePath" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2048),
+    schemaPattern_62.annotate({ identifier: "VolumePath" }),
   ),
 );
 
-export type VolumePath = typeof Schema.String.Type;
+export type VolumePath = typeof Schema_String.Type;
+
+export const CloneSplitAction = /* @__PURE__ */ initializeSchema(() =>
+  Literal("START").annotate({ identifier: "CloneSplitAction" }),
+);
+
+export type CloneSplitAction = "START";
 
 export const OntapFileSystemUserName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-    schemaPattern_46.annotate({ identifier: "OntapFileSystemUserName" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256),
+    schemaPattern_57.annotate({ identifier: "OntapFileSystemUserName" }),
   ),
 );
 
-export type OntapFileSystemUserName = typeof Schema.String.Type;
+export type OntapFileSystemUserName = typeof Schema_String.Type;
 
 export const AutocommitPeriodType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("MINUTES"),
-    Schema.Literal("HOURS"),
-    Schema.Literal("DAYS"),
-    Schema.Literal("MONTHS"),
-    Schema.Literal("YEARS"),
-    Schema.Literal("NONE"),
+  Union([
+    Literal("MINUTES"),
+    Literal("HOURS"),
+    Literal("DAYS"),
+    Literal("MONTHS"),
+    Literal("YEARS"),
+    Literal("NONE"),
   ]).annotate({ identifier: "AutocommitPeriodType" }),
 );
 
@@ -2286,43 +2611,35 @@ export type AutocommitPeriodType =
   | "NONE";
 
 export const OpenZFSClients = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-    schemaPattern_53.annotate({ identifier: "OpenZFSClients" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_63.annotate({ identifier: "OpenZFSClients" }),
   ),
 );
 
-export type OpenZFSClients = typeof Schema.String.Type;
+export type OpenZFSClients = typeof Schema_String.Type;
 
 export const OpenZFSNfsExportOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-    schemaPattern_53.annotate({ identifier: "OpenZFSNfsExportOption" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_63.annotate({ identifier: "OpenZFSNfsExportOption" }),
   ),
 );
 
-export type OpenZFSNfsExportOption = typeof Schema.String.Type;
+export type OpenZFSNfsExportOption = typeof Schema_String.Type;
 
 export const RetentionPeriodType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("SECONDS"),
-    Schema.Literal("MINUTES"),
-    Schema.Literal("HOURS"),
-    Schema.Literal("DAYS"),
-    Schema.Literal("MONTHS"),
-    Schema.Literal("YEARS"),
-    Schema.Literal("INFINITE"),
-    Schema.Literal("UNSPECIFIED"),
+  Union([
+    Literal("SECONDS"),
+    Literal("MINUTES"),
+    Literal("HOURS"),
+    Literal("DAYS"),
+    Literal("MONTHS"),
+    Literal("YEARS"),
+    Literal("INFINITE"),
+    Literal("UNSPECIFIED"),
   ]).annotate({ identifier: "RetentionPeriodType" }),
 );
 
@@ -2338,9 +2655,9 @@ export type RetentionPeriodType =
 
 export const ReleaseFileSystemNfsV3LocksRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       FileSystemId: FileSystemId,
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+      ClientRequestToken: optionalKey(ClientRequestToken),
     }),
   );
 
@@ -2351,8 +2668,8 @@ export type ReleaseFileSystemNfsV3LocksRequest = {
 
 export const StartMisconfiguredStateRecoveryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
       FileSystemId: FileSystemId,
     }),
   );
@@ -2364,16 +2681,12 @@ export type StartMisconfiguredStateRecoveryRequest = {
 
 export const AssociateFileSystemAliasesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
       FileSystemId: FileSystemId,
-      Aliases: Schema.Array(AlternateDNSName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
+      Aliases: Schema_Array(AlternateDNSName).check(
+        isMinLength(0),
+        isMaxLength(50),
       ),
     }),
   );
@@ -2394,8 +2707,8 @@ export type DisassociateFileSystemAliasesRequest = {
 };
 
 export const BadRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.optionalKey(ErrorMessage),
+  Struct({
+    Message: optionalKey(ErrorMessage),
   }),
 );
 
@@ -2511,28 +2824,34 @@ export type MissingFileSystemConfiguration = {
   readonly Message?: ErrorMessage;
 };
 
-export const MissingVolumeConfiguration = BadRequest;
-
-export type MissingVolumeConfiguration = {
-  readonly Message?: ErrorMessage;
-};
-
 export const StorageVirtualMachineNotFound = BadRequest;
 
 export type StorageVirtualMachineNotFound = {
   readonly Message?: ErrorMessage;
 };
 
+export const MissingVolumeConfiguration = BadRequest;
+
+export type MissingVolumeConfiguration = {
+  readonly Message?: ErrorMessage;
+};
+
 export const BackupRestoring = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.optionalKey(ErrorMessage),
-    FileSystemId: Schema.optionalKey(FileSystemId),
+  Struct({
+    Message: optionalKey(ErrorMessage),
+    FileSystemId: optionalKey(FileSystemId),
   }),
 );
 
 export type BackupRestoring = {
   readonly Message?: ErrorMessage;
   readonly FileSystemId?: FileSystemId;
+};
+
+export const ClusterPeerNotFound = BadRequest;
+
+export type ClusterPeerNotFound = {
+  readonly Message?: ErrorMessage;
 };
 
 export const DataRepositoryAssociationNotFound = BadRequest;
@@ -2547,9 +2866,33 @@ export type FileCacheNotFound = {
   readonly Message?: ErrorMessage;
 };
 
+export const SnapmirrorPolicyNotFound = BadRequest;
+
+export type SnapmirrorPolicyNotFound = {
+  readonly Message?: ErrorMessage;
+};
+
+export const SnapmirrorRelationshipNotFound = BadRequest;
+
+export type SnapmirrorRelationshipNotFound = {
+  readonly Message?: ErrorMessage;
+};
+
 export const SnapshotNotFound = BadRequest;
 
 export type SnapshotNotFound = {
+  readonly Message?: ErrorMessage;
+};
+
+export const SnapshotPolicyNotFound = BadRequest;
+
+export type SnapshotPolicyNotFound = {
+  readonly Message?: ErrorMessage;
+};
+
+export const StorageVirtualMachinePeerNotFound = BadRequest;
+
+export type StorageVirtualMachinePeerNotFound = {
   readonly Message?: ErrorMessage;
 };
 
@@ -2566,8 +2909,8 @@ export type S3AccessPointAttachmentNotFound = {
 };
 
 export const BackupFailureDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.optionalKey(ErrorMessage),
+  Struct({
+    Message: optionalKey(ErrorMessage),
   }).annotate({ identifier: "BackupFailureDetails" }),
 );
 
@@ -2577,8 +2920,8 @@ export type BackupFailureDetails = {
 
 export const AdministrativeActionFailureDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Message: Schema.optionalKey(ErrorMessage),
+    Struct({
+      Message: optionalKey(ErrorMessage),
     }).annotate({ identifier: "AdministrativeActionFailureDetails" }),
   );
 
@@ -2586,20 +2929,10 @@ export type AdministrativeActionFailureDetails = {
   readonly Message?: ErrorMessage;
 };
 
-export const LifecycleTransitionReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.optionalKey(ErrorMessage),
-  }).annotate({ identifier: "LifecycleTransitionReason" }),
-);
-
-export type LifecycleTransitionReason = {
-  readonly Message?: ErrorMessage;
-};
-
 export const DataRepositoryFailureDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Message: Schema.optionalKey(ErrorMessage),
+    Struct({
+      Message: optionalKey(ErrorMessage),
     }).annotate({ identifier: "DataRepositoryFailureDetails" }),
 );
 
@@ -2609,8 +2942,8 @@ export type DataRepositoryFailureDetails = {
 
 export const DataRepositoryTaskFailureDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Message: Schema.optionalKey(ErrorMessage),
+    Struct({
+      Message: optionalKey(ErrorMessage),
     }).annotate({ identifier: "DataRepositoryTaskFailureDetails" }),
   );
 
@@ -2619,8 +2952,8 @@ export type DataRepositoryTaskFailureDetails = {
 };
 
 export const FileCacheFailureDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.optionalKey(ErrorMessage),
+  Struct({
+    Message: optionalKey(ErrorMessage),
   }).annotate({ identifier: "FileCacheFailureDetails" }),
 );
 
@@ -2629,8 +2962,8 @@ export type FileCacheFailureDetails = {
 };
 
 export const FileSystemFailureDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.optionalKey(ErrorMessage),
+  Struct({
+    Message: optionalKey(ErrorMessage),
   }).annotate({ identifier: "FileSystemFailureDetails" }),
 );
 
@@ -2640,7 +2973,7 @@ export type FileSystemFailureDetails = {
 
 export const CancelDataRepositoryTaskRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       TaskId: TaskId,
     }),
 );
@@ -2651,9 +2984,9 @@ export type CancelDataRepositoryTaskRequest = {
 
 export const CancelDataRepositoryTaskResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Lifecycle: Schema.optionalKey(DataRepositoryTaskLifecycle),
-      TaskId: Schema.optionalKey(TaskId),
+    Struct({
+      Lifecycle: optionalKey(DataRepositoryTaskLifecycle),
+      TaskId: optionalKey(TaskId),
     }),
   );
 
@@ -2663,9 +2996,9 @@ export type CancelDataRepositoryTaskResponse = {
 };
 
 export const IncompatibleParameterError = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Parameter: Parameter,
-    Message: Schema.optionalKey(ErrorMessage),
+    Message: optionalKey(ErrorMessage),
   }),
 );
 
@@ -2675,9 +3008,9 @@ export type IncompatibleParameterError = {
 };
 
 export const ServiceLimitExceeded = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Limit: ServiceLimit,
-    Message: Schema.optionalKey(ErrorMessage),
+    Message: optionalKey(ErrorMessage),
   }),
 );
 
@@ -2687,9 +3020,9 @@ export type ServiceLimitExceeded = {
 };
 
 export const SourceBackupUnavailable = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.optionalKey(ErrorMessage),
-    BackupId: Schema.optionalKey(BackupId),
+  Struct({
+    Message: optionalKey(ErrorMessage),
+    BackupId: optionalKey(BackupId),
   }),
 );
 
@@ -2699,9 +3032,9 @@ export type SourceBackupUnavailable = {
 };
 
 export const DeleteBackupRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     BackupId: BackupId,
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+    ClientRequestToken: optionalKey(ClientRequestToken),
   }),
 );
 
@@ -2717,10 +3050,21 @@ export type BackupBeingCopied = {
   readonly BackupId?: BackupId;
 };
 
+export const CreateSnapmirrorDestination = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      VolumeId: VolumeId,
+    }).annotate({ identifier: "CreateSnapmirrorDestination" }),
+);
+
+export type CreateSnapmirrorDestination = {
+  readonly VolumeId: VolumeId;
+};
+
 export const NotServiceResourceError = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceARN: ResourceARN,
-    Message: Schema.optionalKey(ErrorMessage),
+    Message: optionalKey(ErrorMessage),
   }),
 );
 
@@ -2745,7 +3089,7 @@ export type ResourceNotFound = {
 
 export const CreateOpenZFSOriginSnapshotConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       SnapshotARN: ResourceARN,
       CopyStrategy: OpenZFSCopyStrategy,
     }).annotate({ identifier: "CreateOpenZFSOriginSnapshotConfiguration" }),
@@ -2758,9 +3102,9 @@ export type CreateOpenZFSOriginSnapshotConfiguration = {
 
 export const OpenZFSOriginSnapshotConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SnapshotARN: Schema.optionalKey(ResourceARN),
-      CopyStrategy: Schema.optionalKey(OpenZFSCopyStrategy),
+    Struct({
+      SnapshotARN: optionalKey(ResourceARN),
+      CopyStrategy: optionalKey(OpenZFSCopyStrategy),
     }).annotate({ identifier: "OpenZFSOriginSnapshotConfiguration" }),
   );
 
@@ -2771,12 +3115,12 @@ export type OpenZFSOriginSnapshotConfiguration = {
 
 export const CopySnapshotAndUpdateVolumeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
       VolumeId: VolumeId,
       SourceSnapshotARN: ResourceARN,
-      CopyStrategy: Schema.optionalKey(OpenZFSCopyStrategy),
-      Options: Schema.optionalKey(Schema.Array(UpdateOpenZFSVolumeOption)),
+      CopyStrategy: optionalKey(OpenZFSCopyStrategy),
+      Options: optionalKey(Schema_Array(UpdateOpenZFSVolumeOption)),
     }),
   );
 
@@ -2790,8 +3134,8 @@ export type CopySnapshotAndUpdateVolumeRequest = {
 
 export const DetachAndDeleteS3AccessPointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
       Name: S3AccessPointAttachmentName,
     }),
   );
@@ -2802,9 +3146,9 @@ export type DetachAndDeleteS3AccessPointRequest = {
 };
 
 export const InvalidAccessPoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ErrorCode: Schema.optionalKey(ErrorCode),
-    Message: Schema.optionalKey(ErrorMessage),
+  Struct({
+    ErrorCode: optionalKey(ErrorCode),
+    Message: optionalKey(ErrorMessage),
   }),
 );
 
@@ -2834,12 +3178,37 @@ export type AccessPointAlreadyOwnedByYou = {
   readonly Message?: ErrorMessage;
 };
 
+export const OntapError = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Message: optionalKey(ErrorMessage),
+    Code: optionalKey(ErrorCode),
+  }).annotate({ identifier: "OntapError" }),
+);
+
+export type OntapError = {
+  readonly Message?: ErrorMessage;
+  readonly Code?: ErrorCode;
+};
+
+export const DeleteStorageVirtualMachineRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      StorageVirtualMachineId: StorageVirtualMachineId,
+    }),
+  );
+
+export type DeleteStorageVirtualMachineRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly StorageVirtualMachineId: StorageVirtualMachineId;
+};
+
 export const InvalidNetworkSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.optionalKey(ErrorMessage),
-    InvalidSubnetId: Schema.optionalKey(SubnetId),
-    InvalidSecurityGroupId: Schema.optionalKey(SecurityGroupId),
-    InvalidRouteTableId: Schema.optionalKey(RouteTableId),
+  Struct({
+    Message: optionalKey(ErrorMessage),
+    InvalidSubnetId: optionalKey(SubnetId),
+    InvalidSecurityGroupId: optionalKey(SecurityGroupId),
+    InvalidRouteTableId: optionalKey(RouteTableId),
   }),
 );
 
@@ -2851,10 +3220,10 @@ export type InvalidNetworkSettings = {
 };
 
 export const ActiveDirectoryError = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ActiveDirectoryId: DirectoryId,
-    Type: Schema.optionalKey(ActiveDirectoryErrorType),
-    Message: Schema.optionalKey(ErrorMessage),
+    Type: optionalKey(ActiveDirectoryErrorType),
+    Message: optionalKey(ErrorMessage),
   }),
 );
 
@@ -2864,10 +3233,36 @@ export type ActiveDirectoryError = {
   readonly Message?: ErrorMessage;
 };
 
+export const DeleteSnapmirrorPolicyRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      SnapmirrorPolicyId: SnapmirrorPolicyId,
+    }),
+);
+
+export type DeleteSnapmirrorPolicyRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly SnapmirrorPolicyId: SnapmirrorPolicyId;
+};
+
+export const SnapmirrorRelationshipPolicy = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      PolicyId: optionalKey(SnapmirrorPolicyId),
+      PolicyName: optionalKey(SnapmirrorPolicyName),
+    }).annotate({ identifier: "SnapmirrorRelationshipPolicy" }),
+);
+
+export type SnapmirrorRelationshipPolicy = {
+  readonly PolicyId?: SnapmirrorPolicyId;
+  readonly PolicyName?: SnapmirrorPolicyName;
+};
+
 export const DeleteBackupResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupId: Schema.optionalKey(BackupId),
-    Lifecycle: Schema.optionalKey(BackupLifecycle),
+  Struct({
+    BackupId: optionalKey(BackupId),
+    Lifecycle: optionalKey(BackupLifecycle),
   }),
 );
 
@@ -2876,40 +3271,82 @@ export type DeleteBackupResponse = {
   readonly Lifecycle?: BackupLifecycle;
 };
 
+export const DeleteClusterPeerRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ClientRequestToken: optionalKey(ClientRequestToken),
+    ClusterPeerId: ClusterPeerId,
+  }),
+);
+
+export type DeleteClusterPeerRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly ClusterPeerId: ClusterPeerId;
+};
+
+export const UpdateClusterPeerRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ClientRequestToken: optionalKey(ClientRequestToken),
+    ClusterPeerId: ClusterPeerId,
+    PeerClusterName: optionalKey(PeerClusterName),
+    PeerAddresses: optionalKey(
+      Schema_Array(IpAddress).check(isMinLength(1), isMaxLength(288)),
+    ),
+  }),
+);
+
+export type UpdateClusterPeerRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly ClusterPeerId: ClusterPeerId;
+  readonly PeerClusterName?: PeerClusterName;
+  readonly PeerAddresses?: ReadonlyArray<IpAddress>;
+};
+
+export const DeleteClusterPeerResponse = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ClusterPeerId: optionalKey(ClusterPeerId),
+    Lifecycle: optionalKey(ClusterPeerLifecycle),
+  }),
+);
+
+export type DeleteClusterPeerResponse = {
+  readonly ClusterPeerId?: ClusterPeerId;
+  readonly Lifecycle?: ClusterPeerLifecycle;
+};
+
 export const DeleteDataRepositoryAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       AssociationId: DataRepositoryAssociationId,
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
-      DeleteDataInFileSystem: Schema.optionalKey(Schema.Boolean),
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      DeleteDataInFileSystem: optionalKey(Schema_Boolean),
     }),
   );
 
 export type DeleteDataRepositoryAssociationRequest = {
   readonly AssociationId: DataRepositoryAssociationId;
   readonly ClientRequestToken?: ClientRequestToken;
-  readonly DeleteDataInFileSystem?: typeof Schema.Boolean.Type;
+  readonly DeleteDataInFileSystem?: typeof Schema_Boolean.Type;
 };
 
 export const DeleteDataRepositoryAssociationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AssociationId: Schema.optionalKey(DataRepositoryAssociationId),
-      Lifecycle: Schema.optionalKey(DataRepositoryLifecycle),
-      DeleteDataInFileSystem: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      AssociationId: optionalKey(DataRepositoryAssociationId),
+      Lifecycle: optionalKey(DataRepositoryLifecycle),
+      DeleteDataInFileSystem: optionalKey(Schema_Boolean),
     }),
   );
 
 export type DeleteDataRepositoryAssociationResponse = {
   readonly AssociationId?: DataRepositoryAssociationId;
   readonly Lifecycle?: DataRepositoryLifecycle;
-  readonly DeleteDataInFileSystem?: typeof Schema.Boolean.Type;
+  readonly DeleteDataInFileSystem?: typeof Schema_Boolean.Type;
 };
 
 export const DeleteFileCacheRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     FileCacheId: FileCacheId,
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+    ClientRequestToken: optionalKey(ClientRequestToken),
   }),
 );
 
@@ -2919,9 +3356,9 @@ export type DeleteFileCacheRequest = {
 };
 
 export const DeleteFileCacheResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FileCacheId: Schema.optionalKey(FileCacheId),
-    Lifecycle: Schema.optionalKey(FileCacheLifecycle),
+  Struct({
+    FileCacheId: optionalKey(FileCacheId),
+    Lifecycle: optionalKey(FileCacheLifecycle),
   }),
 );
 
@@ -2930,9 +3367,48 @@ export type DeleteFileCacheResponse = {
   readonly Lifecycle?: FileCacheLifecycle;
 };
 
+export const DeleteSnapmirrorPolicyResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      SnapmirrorPolicyId: optionalKey(SnapmirrorPolicyId),
+      Lifecycle: optionalKey(SnapmirrorPolicyLifecycle),
+    }),
+);
+
+export type DeleteSnapmirrorPolicyResponse = {
+  readonly SnapmirrorPolicyId?: SnapmirrorPolicyId;
+  readonly Lifecycle?: SnapmirrorPolicyLifecycle;
+};
+
+export const DeleteSnapmirrorRelationshipRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      SnapmirrorRelationshipId: SnapmirrorRelationshipId,
+    }),
+  );
+
+export type DeleteSnapmirrorRelationshipRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly SnapmirrorRelationshipId: SnapmirrorRelationshipId;
+};
+
+export const DeleteSnapmirrorRelationshipResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      SnapmirrorRelationshipId: optionalKey(SnapmirrorRelationshipId),
+      Lifecycle: optionalKey(SnapmirrorRelationshipLifecycle),
+    }),
+  );
+
+export type DeleteSnapmirrorRelationshipResponse = {
+  readonly SnapmirrorRelationshipId?: SnapmirrorRelationshipId;
+  readonly Lifecycle?: SnapmirrorRelationshipLifecycle;
+};
+
 export const DeleteSnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+  Struct({
+    ClientRequestToken: optionalKey(ClientRequestToken),
     SnapshotId: SnapshotId,
   }),
 );
@@ -2942,24 +3418,34 @@ export type DeleteSnapshotRequest = {
   readonly SnapshotId: SnapshotId;
 };
 
-export const UpdateSnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
-    Name: SnapshotName,
-    SnapshotId: SnapshotId,
-  }),
+export const CreateCloneConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ParentVolumeId: VolumeId,
+    SnapshotId: optionalKey(SnapshotId),
+  }).annotate({ identifier: "CreateCloneConfiguration" }),
 );
 
-export type UpdateSnapshotRequest = {
-  readonly ClientRequestToken?: ClientRequestToken;
-  readonly Name: SnapshotName;
-  readonly SnapshotId: SnapshotId;
+export type CreateCloneConfiguration = {
+  readonly ParentVolumeId: VolumeId;
+  readonly SnapshotId?: SnapshotId;
+};
+
+export const CloneConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ParentVolumeId: optionalKey(VolumeId),
+    SnapshotId: optionalKey(SnapshotId),
+  }).annotate({ identifier: "CloneConfiguration" }),
+);
+
+export type CloneConfiguration = {
+  readonly ParentVolumeId?: VolumeId;
+  readonly SnapshotId?: SnapshotId;
 };
 
 export const DeleteSnapshotResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SnapshotId: Schema.optionalKey(SnapshotId),
-    Lifecycle: Schema.optionalKey(SnapshotLifecycle),
+  Struct({
+    SnapshotId: optionalKey(SnapshotId),
+    Lifecycle: optionalKey(SnapshotLifecycle),
   }),
 );
 
@@ -2968,24 +3454,52 @@ export type DeleteSnapshotResponse = {
   readonly Lifecycle?: SnapshotLifecycle;
 };
 
-export const DeleteStorageVirtualMachineRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
-      StorageVirtualMachineId: StorageVirtualMachineId,
+export const DeleteSnapshotPolicyRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      SnapshotPolicyId: SnapshotPolicyId,
     }),
-  );
+);
 
-export type DeleteStorageVirtualMachineRequest = {
+export type DeleteSnapshotPolicyRequest = {
   readonly ClientRequestToken?: ClientRequestToken;
-  readonly StorageVirtualMachineId: StorageVirtualMachineId;
+  readonly SnapshotPolicyId: SnapshotPolicyId;
+};
+
+export const UpdateSnapshotPolicyRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      SnapshotPolicyId: SnapshotPolicyId,
+      Enabled: optionalKey(Schema_Boolean),
+    }),
+);
+
+export type UpdateSnapshotPolicyRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly SnapshotPolicyId: SnapshotPolicyId;
+  readonly Enabled?: typeof Schema_Boolean.Type;
+};
+
+export const DeleteSnapshotPolicyResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      SnapshotPolicyId: optionalKey(SnapshotPolicyId),
+      Lifecycle: optionalKey(SnapshotPolicyLifecycle),
+    }),
+);
+
+export type DeleteSnapshotPolicyResponse = {
+  readonly SnapshotPolicyId?: SnapshotPolicyId;
+  readonly Lifecycle?: SnapshotPolicyLifecycle;
 };
 
 export const DeleteStorageVirtualMachineResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      StorageVirtualMachineId: Schema.optionalKey(StorageVirtualMachineId),
-      Lifecycle: Schema.optionalKey(StorageVirtualMachineLifecycle),
+    Struct({
+      StorageVirtualMachineId: optionalKey(StorageVirtualMachineId),
+      Lifecycle: optionalKey(StorageVirtualMachineLifecycle),
     }),
   );
 
@@ -2994,128 +3508,140 @@ export type DeleteStorageVirtualMachineResponse = {
   readonly Lifecycle?: StorageVirtualMachineLifecycle;
 };
 
+export const DeleteStorageVirtualMachinePeerRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      StorageVirtualMachinePeerId: StorageVirtualMachinePeerId,
+    }),
+  );
+
+export type DeleteStorageVirtualMachinePeerRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly StorageVirtualMachinePeerId: StorageVirtualMachinePeerId;
+};
+
+export const DeleteStorageVirtualMachinePeerResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      StorageVirtualMachinePeerId: optionalKey(StorageVirtualMachinePeerId),
+      Lifecycle: optionalKey(StorageVirtualMachinePeerLifecycle),
+    }),
+  );
+
+export type DeleteStorageVirtualMachinePeerResponse = {
+  readonly StorageVirtualMachinePeerId?: StorageVirtualMachinePeerId;
+  readonly Lifecycle?: StorageVirtualMachinePeerLifecycle;
+};
+
 export const DescribeFileCachesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FileCacheIds: Schema.optionalKey(
-      Schema.Array(FileCacheId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+  Struct({
+    FileCacheIds: optionalKey(
+      Schema_Array(FileCacheId).check(isMinLength(0), isMaxLength(50)),
     ),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(NextToken),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
 export type DescribeFileCachesRequest = {
   readonly FileCacheIds?: ReadonlyArray<FileCacheId>;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly NextToken?: NextToken;
 };
 
 export const DescribeFileSystemAliasesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
       FileSystemId: FileSystemId,
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
 export type DescribeFileSystemAliasesRequest = {
   readonly ClientRequestToken?: ClientRequestToken;
   readonly FileSystemId: FileSystemId;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly NextToken?: NextToken;
 };
 
 export const DescribeFileSystemsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FileSystemIds: Schema.optionalKey(
-      Schema.Array(FileSystemId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+  Struct({
+    FileSystemIds: optionalKey(
+      Schema_Array(FileSystemId).check(isMinLength(0), isMaxLength(50)),
     ),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(NextToken),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
 export type DescribeFileSystemsRequest = {
   readonly FileSystemIds?: ReadonlyArray<FileSystemId>;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly NextToken?: NextToken;
 };
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceARN: ResourceARN,
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(NextToken),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
 export type ListTagsForResourceRequest = {
   readonly ResourceARN: ResourceARN;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly NextToken?: NextToken;
 };
 
 export const DescribeSharedVpcConfigurationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       EnableFsxRouteTableUpdatesFromParticipantAccounts:
-        Schema.optionalKey(VerboseFlag),
+        optionalKey(VerboseFlag),
     }),
   );
 
@@ -3125,10 +3651,10 @@ export type DescribeSharedVpcConfigurationResponse = {
 
 export const UpdateSharedVpcConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       EnableFsxRouteTableUpdatesFromParticipantAccounts:
-        Schema.optionalKey(VerboseFlag),
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+        optionalKey(VerboseFlag),
+      ClientRequestToken: optionalKey(ClientRequestToken),
     }),
   );
 
@@ -3146,9 +3672,9 @@ export type UpdateSharedVpcConfigurationResponse = {
 
 export const DetachAndDeleteS3AccessPointResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Lifecycle: Schema.optionalKey(S3AccessPointAttachmentLifecycle),
-      Name: Schema.optionalKey(S3AccessPointAttachmentName),
+    Struct({
+      Lifecycle: optionalKey(S3AccessPointAttachmentLifecycle),
+      Name: optionalKey(S3AccessPointAttachmentName),
     }),
   );
 
@@ -3159,18 +3685,14 @@ export type DetachAndDeleteS3AccessPointResponse = {
 
 export const RestoreVolumeFromSnapshotRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
       VolumeId: VolumeId,
       SnapshotId: SnapshotId,
-      Options: Schema.optionalKey(
-        Schema.Array(RestoreOpenZFSVolumeOption).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(2).annotate({
-            expected: "a value with a length of at most 2",
-          }),
+      Options: optionalKey(
+        Schema_Array(RestoreOpenZFSVolumeOption).check(
+          isMinLength(0),
+          isMaxLength(2),
         ),
       ),
     }),
@@ -3184,16 +3706,9 @@ export type RestoreVolumeFromSnapshotRequest = {
 };
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceARN: ResourceARN,
-    TagKeys: Schema.Array(TagKey).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+    TagKeys: Schema_Array(TagKey).check(isMinLength(1), isMaxLength(50)),
   }),
 );
 
@@ -3202,10 +3717,62 @@ export type UntagResourceRequest = {
   readonly TagKeys: ReadonlyArray<TagKey>;
 };
 
+export const UpdateSnapmirrorRelationshipRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      SnapmirrorRelationshipId: SnapmirrorRelationshipId,
+      PolicyId: optionalKey(SnapmirrorPolicyId),
+      TransferSchedule: optionalKey(SnapmirrorTransferScheduleName),
+      ThrottleInKbps: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
+      ),
+      State: optionalKey(UpdatableSnapmirrorRelationshipState),
+    }),
+  );
+
+export type UpdateSnapmirrorRelationshipRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly SnapmirrorRelationshipId: SnapmirrorRelationshipId;
+  readonly PolicyId?: SnapmirrorPolicyId;
+  readonly TransferSchedule?: SnapmirrorTransferScheduleName;
+  readonly ThrottleInKbps?: typeof Schema_Number.Type;
+  readonly State?: UpdatableSnapmirrorRelationshipState;
+};
+
+export const UpdateStorageVirtualMachinePeerRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      StorageVirtualMachinePeerId: StorageVirtualMachinePeerId,
+      Applications: optionalKey(
+        Schema_Array(StorageVirtualMachinePeerApplication).check(
+          isMinLength(1),
+          isMaxLength(4),
+        ),
+      ),
+      PeerSvmAlias: optionalKey(PeerSvmAlias),
+      State: optionalKey(StorageVirtualMachinePeerUpdateState),
+    }),
+  );
+
+export type UpdateStorageVirtualMachinePeerRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly StorageVirtualMachinePeerId: StorageVirtualMachinePeerId;
+  readonly Applications?: ReadonlyArray<StorageVirtualMachinePeerApplication>;
+  readonly PeerSvmAlias?: PeerSvmAlias;
+  readonly State?: StorageVirtualMachinePeerUpdateState;
+};
+
 export const Alias = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.optionalKey(AlternateDNSName),
-    Lifecycle: Schema.optionalKey(AliasLifecycle),
+  Struct({
+    Name: optionalKey(AlternateDNSName),
+    Lifecycle: optionalKey(AliasLifecycle),
   }).annotate({ identifier: "Alias" }),
 );
 
@@ -3215,7 +3782,7 @@ export type Alias = {
 };
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Key: TagKey,
     Value: TagValue,
   }).annotate({ identifier: "Tag" }),
@@ -3227,16 +3794,16 @@ export type Tag = {
 };
 
 export const CompletionReport = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Enabled: Schema.Boolean,
-    Path: Schema.optionalKey(ArchivePath),
-    Format: Schema.optionalKey(ReportFormat),
-    Scope: Schema.optionalKey(ReportScope),
+  Struct({
+    Enabled: Schema_Boolean,
+    Path: optionalKey(ArchivePath),
+    Format: optionalKey(ReportFormat),
+    Scope: optionalKey(ReportScope),
   }).annotate({ identifier: "CompletionReport" }),
 );
 
 export type CompletionReport = {
-  readonly Enabled: typeof Schema.Boolean.Type;
+  readonly Enabled: typeof Schema_Boolean.Type;
   readonly Path?: ArchivePath;
   readonly Format?: ReportFormat;
   readonly Scope?: ReportScope;
@@ -3244,8 +3811,8 @@ export type CompletionReport = {
 
 export const UpdateFileCacheLustreConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
+    Struct({
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
     }).annotate({ identifier: "UpdateFileCacheLustreConfiguration" }),
   );
 
@@ -3255,26 +3822,26 @@ export type UpdateFileCacheLustreConfiguration = {
 
 export const CreateFileCacheLustreConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      PerUnitStorageThroughput: Schema.Number.annotate({
+    Struct({
+      PerUnitStorageThroughput: Schema_Number.annotate({
         format: "int32",
       }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(12).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(12).annotate({
           expected: "a value greater than or equal to 12",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
       DeploymentType: FileCacheLustreDeploymentType,
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
       MetadataConfiguration: FileCacheLustreMetadataConfiguration,
     }).annotate({ identifier: "CreateFileCacheLustreConfiguration" }),
   );
 
 export type CreateFileCacheLustreConfiguration = {
-  readonly PerUnitStorageThroughput: typeof Schema.Number.Type;
+  readonly PerUnitStorageThroughput: typeof Schema_Number.Type;
   readonly DeploymentType: FileCacheLustreDeploymentType;
   readonly WeeklyMaintenanceStartTime?: WeeklyTime;
   readonly MetadataConfiguration: FileCacheLustreMetadataConfiguration;
@@ -3282,8 +3849,8 @@ export type CreateFileCacheLustreConfiguration = {
 
 export const S3AccessPointVpcConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      VpcId: Schema.optionalKey(VpcId),
+    Struct({
+      VpcId: optionalKey(VpcId),
     }).annotate({ identifier: "S3AccessPointVpcConfiguration" }),
 );
 
@@ -3291,17 +3858,171 @@ export type S3AccessPointVpcConfiguration = {
   readonly VpcId?: VpcId;
 };
 
+export const SvmEndpoint = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    DNSName: optionalKey(DNSName),
+    IpAddresses: optionalKey(
+      Schema_Array(IpAddress).check(isMinLength(1), isMaxLength(24)),
+    ),
+    Ipv6Addresses: optionalKey(
+      Schema_Array(IpAddress).check(isMinLength(1), isMaxLength(24)),
+    ),
+  }).annotate({ identifier: "SvmEndpoint" }),
+);
+
+export type SvmEndpoint = {
+  readonly DNSName?: DNSName;
+  readonly IpAddresses?: ReadonlyArray<IpAddress>;
+  readonly Ipv6Addresses?: ReadonlyArray<IpAddress>;
+};
+
+export const FileSystemEndpoint = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    DNSName: optionalKey(DNSName),
+    IpAddresses: optionalKey(
+      Schema_Array(IpAddress).check(isMinLength(1), isMaxLength(24)),
+    ),
+    Ipv6Addresses: optionalKey(
+      Schema_Array(IpAddress).check(isMinLength(1), isMaxLength(24)),
+    ),
+  }).annotate({ identifier: "FileSystemEndpoint" }),
+);
+
+export type FileSystemEndpoint = {
+  readonly DNSName?: DNSName;
+  readonly IpAddresses?: ReadonlyArray<IpAddress>;
+  readonly Ipv6Addresses?: ReadonlyArray<IpAddress>;
+};
+
+export const CreateOntapSnapshotConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      SnapmirrorLabel: optionalKey(SnapmirrorLabel),
+      ExpiryTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+      SnaplockExpiryTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    }).annotate({ identifier: "CreateOntapSnapshotConfiguration" }),
+  );
+
+export type CreateOntapSnapshotConfiguration = {
+  readonly SnapmirrorLabel?: SnapmirrorLabel;
+  readonly ExpiryTime?: typeof Schema_Number.Type;
+  readonly SnaplockExpiryTime?: typeof Schema_Number.Type;
+};
+
+export const UpdateOntapSnapshotConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      SnapmirrorLabel: optionalKey(SnapmirrorLabel),
+      ExpiryTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+      SnaplockExpiryTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    }).annotate({ identifier: "UpdateOntapSnapshotConfiguration" }),
+  );
+
+export type UpdateOntapSnapshotConfiguration = {
+  readonly SnapmirrorLabel?: SnapmirrorLabel;
+  readonly ExpiryTime?: typeof Schema_Number.Type;
+  readonly SnaplockExpiryTime?: typeof Schema_Number.Type;
+};
+
+export const OntapSnapshotConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    SizeInMegabytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    SnapmirrorLabel: optionalKey(SnapmirrorLabel),
+    ExpiryTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    SnaplockExpiryTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    UUID: optionalKey(UUID),
+  }).annotate({ identifier: "OntapSnapshotConfiguration" }),
+);
+
+export type OntapSnapshotConfiguration = {
+  readonly SizeInMegabytes?: typeof Schema_Number.Type;
+  readonly SnapmirrorLabel?: SnapmirrorLabel;
+  readonly ExpiryTime?: typeof Schema_Number.Type;
+  readonly SnaplockExpiryTime?: typeof Schema_Number.Type;
+  readonly UUID?: UUID;
+};
+
+export const SnapmirrorPolicyRetentionRule = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Label: SnapmirrorLabel,
+      Count: Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        isLessThanOrEqualTo(1019).annotate({
+          expected: "a value less than or equal to 1019",
+        }),
+      ),
+      CreationSchedule: optionalKey(SnapmirrorPolicyCreationScheduleName),
+    }).annotate({ identifier: "SnapmirrorPolicyRetentionRule" }),
+);
+
+export type SnapmirrorPolicyRetentionRule = {
+  readonly Label: SnapmirrorLabel;
+  readonly Count: typeof Schema_Number.Type;
+  readonly CreationSchedule?: SnapmirrorPolicyCreationScheduleName;
+};
+
+export const CreateSnapmirrorSource = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Path: SnapmirrorPath,
+  }).annotate({ identifier: "CreateSnapmirrorSource" }),
+);
+
+export type CreateSnapmirrorSource = {
+  readonly Path: SnapmirrorPath;
+};
+
+export const SnapmirrorSource = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Path: optionalKey(SnapmirrorPath),
+  }).annotate({ identifier: "SnapmirrorSource" }),
+);
+
+export type SnapmirrorSource = {
+  readonly Path?: SnapmirrorPath;
+};
+
+export const SnapmirrorDestination = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Path: optionalKey(SnapmirrorPath),
+    VolumeId: optionalKey(VolumeId),
+  }).annotate({ identifier: "SnapmirrorDestination" }),
+);
+
+export type SnapmirrorDestination = {
+  readonly Path?: SnapmirrorPath;
+  readonly VolumeId?: VolumeId;
+};
+
 export const DeleteVolumeOpenZFSConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Options: Schema.optionalKey(
-        Schema.Array(DeleteOpenZFSVolumeOption).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
+    Struct({
+      Options: optionalKey(
+        Schema_Array(DeleteOpenZFSVolumeOption).check(
+          isMinLength(0),
+          isMaxLength(1),
         ),
       ),
     }).annotate({ identifier: "DeleteVolumeOpenZFSConfiguration" }),
@@ -3312,17 +4033,10 @@ export type DeleteVolumeOpenZFSConfiguration = {
 };
 
 export const Filter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.optionalKey(FilterName),
-    Values: Schema.optionalKey(
-      Schema.Array(FilterValue).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(20).annotate({
-          expected: "a value with a length of at most 20",
-        }),
-      ),
+  Struct({
+    Name: optionalKey(FilterName),
+    Values: optionalKey(
+      Schema_Array(FilterValue).check(isMinLength(0), isMaxLength(20)),
     ),
   }).annotate({ identifier: "Filter" }),
 );
@@ -3332,17 +4046,30 @@ export type Filter = {
   readonly Values?: ReadonlyArray<FilterValue>;
 };
 
+export const ClusterPeerFilter = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: optionalKey(ClusterPeerFilterName),
+    Values: optionalKey(
+      Schema_Array(ClusterPeerFilterValue).check(
+        isMinLength(0),
+        isMaxLength(20),
+      ),
+    ),
+  }).annotate({ identifier: "ClusterPeerFilter" }),
+);
+
+export type ClusterPeerFilter = {
+  readonly Name?: ClusterPeerFilterName;
+  readonly Values?: ReadonlyArray<ClusterPeerFilterValue>;
+};
+
 export const DataRepositoryTaskFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.optionalKey(DataRepositoryTaskFilterName),
-    Values: Schema.optionalKey(
-      Schema.Array(DataRepositoryTaskFilterValue).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(20).annotate({
-          expected: "a value with a length of at most 20",
-        }),
+  Struct({
+    Name: optionalKey(DataRepositoryTaskFilterName),
+    Values: optionalKey(
+      Schema_Array(DataRepositoryTaskFilterValue).check(
+        isMinLength(0),
+        isMaxLength(20),
       ),
     ),
   }).annotate({ identifier: "DataRepositoryTaskFilter" }),
@@ -3355,16 +4082,12 @@ export type DataRepositoryTaskFilter = {
 
 export const S3AccessPointAttachmentsFilter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Name: Schema.optionalKey(S3AccessPointAttachmentsFilterName),
-      Values: Schema.optionalKey(
-        Schema.Array(S3AccessPointAttachmentsFilterValue).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(20).annotate({
-            expected: "a value with a length of at most 20",
-          }),
+    Struct({
+      Name: optionalKey(S3AccessPointAttachmentsFilterName),
+      Values: optionalKey(
+        Schema_Array(S3AccessPointAttachmentsFilterValue).check(
+          isMinLength(0),
+          isMaxLength(20),
         ),
       ),
     }).annotate({ identifier: "S3AccessPointAttachmentsFilter" }),
@@ -3375,18 +4098,63 @@ export type S3AccessPointAttachmentsFilter = {
   readonly Values?: ReadonlyArray<S3AccessPointAttachmentsFilterValue>;
 };
 
-export const SnapshotFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.optionalKey(SnapshotFilterName),
-    Values: Schema.optionalKey(
-      Schema.Array(SnapshotFilterValue).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(20).annotate({
-          expected: "a value with a length of at most 20",
-        }),
+export const SnapmirrorPolicyFilter = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: optionalKey(SnapmirrorPolicyFilterName),
+    Values: optionalKey(
+      Schema_Array(SnapmirrorPolicyFilterValue).check(
+        isMinLength(0),
+        isMaxLength(20),
       ),
+    ),
+  }).annotate({ identifier: "SnapmirrorPolicyFilter" }),
+);
+
+export type SnapmirrorPolicyFilter = {
+  readonly Name?: SnapmirrorPolicyFilterName;
+  readonly Values?: ReadonlyArray<SnapmirrorPolicyFilterValue>;
+};
+
+export const SnapmirrorRelationshipFilter = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Name: optionalKey(SnapmirrorRelationshipFilterName),
+      Values: optionalKey(
+        Schema_Array(SnapmirrorRelationshipFilterValue).check(
+          isMinLength(0),
+          isMaxLength(20),
+        ),
+      ),
+    }).annotate({ identifier: "SnapmirrorRelationshipFilter" }),
+);
+
+export type SnapmirrorRelationshipFilter = {
+  readonly Name?: SnapmirrorRelationshipFilterName;
+  readonly Values?: ReadonlyArray<SnapmirrorRelationshipFilterValue>;
+};
+
+export const SnapshotPolicyFilter = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: optionalKey(SnapshotPolicyFilterName),
+    Values: optionalKey(
+      Schema_Array(SnapshotPolicyFilterValue).check(
+        isMinLength(0),
+        isMaxLength(20),
+      ),
+    ),
+  }).annotate({ identifier: "SnapshotPolicyFilter" }),
+);
+
+export type SnapshotPolicyFilter = {
+  readonly Name?: SnapshotPolicyFilterName;
+  readonly Values?: ReadonlyArray<SnapshotPolicyFilterValue>;
+};
+
+export const SnapshotFilter = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: optionalKey(SnapshotFilterName),
+    Values: optionalKey(
+      Schema_Array(SnapshotFilterValue).check(isMinLength(0), isMaxLength(20)),
     ),
   }).annotate({ identifier: "SnapshotFilter" }),
 );
@@ -3396,18 +4164,32 @@ export type SnapshotFilter = {
   readonly Values?: ReadonlyArray<SnapshotFilterValue>;
 };
 
+export const StorageVirtualMachinePeerFilter = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Name: optionalKey(StorageVirtualMachinePeerFilterName),
+      Values: optionalKey(
+        Schema_Array(StorageVirtualMachinePeerFilterValue).check(
+          isMinLength(0),
+          isMaxLength(20),
+        ),
+      ),
+    }).annotate({ identifier: "StorageVirtualMachinePeerFilter" }),
+);
+
+export type StorageVirtualMachinePeerFilter = {
+  readonly Name?: StorageVirtualMachinePeerFilterName;
+  readonly Values?: ReadonlyArray<StorageVirtualMachinePeerFilterValue>;
+};
+
 export const StorageVirtualMachineFilter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Name: Schema.optionalKey(StorageVirtualMachineFilterName),
-      Values: Schema.optionalKey(
-        Schema.Array(StorageVirtualMachineFilterValue).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(20).annotate({
-            expected: "a value with a length of at most 20",
-          }),
+    Struct({
+      Name: optionalKey(StorageVirtualMachineFilterName),
+      Values: optionalKey(
+        Schema_Array(StorageVirtualMachineFilterValue).check(
+          isMinLength(0),
+          isMaxLength(20),
         ),
       ),
     }).annotate({ identifier: "StorageVirtualMachineFilter" }),
@@ -3419,17 +4201,10 @@ export type StorageVirtualMachineFilter = {
 };
 
 export const VolumeFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.optionalKey(VolumeFilterName),
-    Values: Schema.optionalKey(
-      Schema.Array(VolumeFilterValue).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(20).annotate({
-          expected: "a value with a length of at most 20",
-        }),
-      ),
+  Struct({
+    Name: optionalKey(VolumeFilterName),
+    Values: optionalKey(
+      Schema_Array(VolumeFilterValue).check(isMinLength(0), isMaxLength(20)),
     ),
   }).annotate({ identifier: "VolumeFilter" }),
 );
@@ -3441,10 +4216,10 @@ export type VolumeFilter = {
 
 export const ActiveDirectoryBackupAttributes = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DomainName: Schema.optionalKey(ActiveDirectoryFullyQualifiedName),
-      ActiveDirectoryId: Schema.optionalKey(DirectoryId),
-      ResourceARN: Schema.optionalKey(ResourceARN),
+    Struct({
+      DomainName: optionalKey(ActiveDirectoryFullyQualifiedName),
+      ActiveDirectoryId: optionalKey(DirectoryId),
+      ResourceARN: optionalKey(ResourceARN),
     }).annotate({ identifier: "ActiveDirectoryBackupAttributes" }),
 );
 
@@ -3455,9 +4230,9 @@ export type ActiveDirectoryBackupAttributes = {
 };
 
 export const OpenZFSFileSystemIdentity = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Type: OpenZFSFileSystemUserType,
-    PosixUser: Schema.optionalKey(OpenZFSPosixFileSystemUser),
+    PosixUser: optionalKey(OpenZFSPosixFileSystemUser),
   }).annotate({ identifier: "OpenZFSFileSystemIdentity" }),
 );
 
@@ -3467,28 +4242,34 @@ export type OpenZFSFileSystemIdentity = {
 };
 
 export const WindowsFsrmConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FsrmServiceEnabled: Schema.Boolean,
-    EventLogDestination: Schema.optionalKey(GeneralARN),
+  Struct({
+    FsrmServiceEnabled: Schema_Boolean,
+    EventLogDestination: optionalKey(GeneralARN),
   }).annotate({ identifier: "WindowsFsrmConfiguration" }),
 );
 
 export type WindowsFsrmConfiguration = {
-  readonly FsrmServiceEnabled: typeof Schema.Boolean.Type;
+  readonly FsrmServiceEnabled: typeof Schema_Boolean.Type;
   readonly EventLogDestination?: GeneralARN;
 };
 
+export const ClusterPeerAuthenticationStatus = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      State: optionalKey(ClusterPeerAuthenticationState),
+      InUse: optionalKey(ClusterPeerAuthenticationInUse),
+    }).annotate({ identifier: "ClusterPeerAuthenticationStatus" }),
+);
+
+export type ClusterPeerAuthenticationStatus = {
+  readonly State?: ClusterPeerAuthenticationState;
+  readonly InUse?: ClusterPeerAuthenticationInUse;
+};
+
 export const AutoImportPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Events: Schema.optionalKey(
-      Schema.Array(EventType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(3).annotate({
-          expected: "a value with a length of at most 3",
-        }),
-      ),
+  Struct({
+    Events: optionalKey(
+      Schema_Array(EventType).check(isMinLength(0), isMaxLength(3)),
     ),
   }).annotate({ identifier: "AutoImportPolicy" }),
 );
@@ -3498,16 +4279,9 @@ export type AutoImportPolicy = {
 };
 
 export const AutoExportPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Events: Schema.optionalKey(
-      Schema.Array(EventType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(3).annotate({
-          expected: "a value with a length of at most 3",
-        }),
-      ),
+  Struct({
+    Events: optionalKey(
+      Schema_Array(EventType).check(isMinLength(0), isMaxLength(3)),
     ),
   }).annotate({ identifier: "AutoExportPolicy" }),
 );
@@ -3517,17 +4291,10 @@ export type AutoExportPolicy = {
 };
 
 export const FileCacheNFSConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Version: NfsVersion,
-    DnsIps: Schema.optionalKey(
-      Schema.Array(IpAddress).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    DnsIps: optionalKey(
+      Schema_Array(IpAddress).check(isMinLength(0), isMaxLength(10)),
     ),
   }).annotate({ identifier: "FileCacheNFSConfiguration" }),
 );
@@ -3537,77 +4304,13 @@ export type FileCacheNFSConfiguration = {
   readonly DnsIps?: ReadonlyArray<IpAddress>;
 };
 
-export const SvmEndpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DNSName: Schema.optionalKey(DNSName),
-    IpAddresses: Schema.optionalKey(
-      Schema.Array(IpAddress).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(24).annotate({
-          expected: "a value with a length of at most 24",
-        }),
-      ),
-    ),
-    Ipv6Addresses: Schema.optionalKey(
-      Schema.Array(IpAddress).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(24).annotate({
-          expected: "a value with a length of at most 24",
-        }),
-      ),
-    ),
-  }).annotate({ identifier: "SvmEndpoint" }),
-);
-
-export type SvmEndpoint = {
-  readonly DNSName?: DNSName;
-  readonly IpAddresses?: ReadonlyArray<IpAddress>;
-  readonly Ipv6Addresses?: ReadonlyArray<IpAddress>;
-};
-
-export const FileSystemEndpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DNSName: Schema.optionalKey(DNSName),
-    IpAddresses: Schema.optionalKey(
-      Schema.Array(IpAddress).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(24).annotate({
-          expected: "a value with a length of at most 24",
-        }),
-      ),
-    ),
-    Ipv6Addresses: Schema.optionalKey(
-      Schema.Array(IpAddress).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(24).annotate({
-          expected: "a value with a length of at most 24",
-        }),
-      ),
-    ),
-  }).annotate({ identifier: "FileSystemEndpoint" }),
-);
-
-export type FileSystemEndpoint = {
-  readonly DNSName?: DNSName;
-  readonly IpAddresses?: ReadonlyArray<IpAddress>;
-  readonly Ipv6Addresses?: ReadonlyArray<IpAddress>;
-};
-
 export const DurationSinceLastAccess = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Unit: Schema.optionalKey(Unit),
-    Value: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    Unit: optionalKey(Unit),
+    Value: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
@@ -3617,32 +4320,50 @@ export const DurationSinceLastAccess = /* @__PURE__ */ initializeSchema(() =>
 
 export type DurationSinceLastAccess = {
   readonly Unit?: Unit;
-  readonly Value?: typeof Schema.Number.Type;
+  readonly Value?: typeof Schema_Number.Type;
+};
+
+export const SelfManagedActiveDirectoryAttributes =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      DomainName: optionalKey(ActiveDirectoryFullyQualifiedName),
+      OrganizationalUnitDistinguishedName: optionalKey(
+        OrganizationalUnitDistinguishedName,
+      ),
+      FileSystemAdministratorsGroup: optionalKey(
+        FileSystemAdministratorsGroupName,
+      ),
+      UserName: optionalKey(DirectoryUserName),
+      DnsIps: optionalKey(
+        Schema_Array(IpAddress).check(isMinLength(1), isMaxLength(3)),
+      ),
+      DomainJoinServiceAccountSecret: optionalKey(CustomerSecretsManagerARN),
+    }).annotate({ identifier: "SelfManagedActiveDirectoryAttributes" }),
+  );
+
+export type SelfManagedActiveDirectoryAttributes = {
+  readonly DomainName?: ActiveDirectoryFullyQualifiedName;
+  readonly OrganizationalUnitDistinguishedName?: OrganizationalUnitDistinguishedName;
+  readonly FileSystemAdministratorsGroup?: FileSystemAdministratorsGroupName;
+  readonly UserName?: DirectoryUserName;
+  readonly DnsIps?: ReadonlyArray<IpAddress>;
+  readonly DomainJoinServiceAccountSecret?: CustomerSecretsManagerARN;
 };
 
 export const SelfManagedActiveDirectoryConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       DomainName: ActiveDirectoryFullyQualifiedName,
-      OrganizationalUnitDistinguishedName: Schema.optionalKey(
+      OrganizationalUnitDistinguishedName: optionalKey(
         OrganizationalUnitDistinguishedName,
       ),
-      FileSystemAdministratorsGroup: Schema.optionalKey(
+      FileSystemAdministratorsGroup: optionalKey(
         FileSystemAdministratorsGroupName,
       ),
-      UserName: Schema.optionalKey(DirectoryUserName),
-      Password: Schema.optionalKey(DirectoryPassword),
-      DnsIps: Schema.Array(IpAddress).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(3).annotate({
-          expected: "a value with a length of at most 3",
-        }),
-      ),
-      DomainJoinServiceAccountSecret: Schema.optionalKey(
-        CustomerSecretsManagerARN,
-      ),
+      UserName: optionalKey(DirectoryUserName),
+      Password: optionalKey(DirectoryPassword),
+      DnsIps: Schema_Array(IpAddress).check(isMinLength(1), isMaxLength(3)),
+      DomainJoinServiceAccountSecret: optionalKey(CustomerSecretsManagerARN),
     }).annotate({ identifier: "SelfManagedActiveDirectoryConfiguration" }),
   );
 
@@ -3658,29 +4379,20 @@ export type SelfManagedActiveDirectoryConfiguration = {
 
 export const SelfManagedActiveDirectoryConfigurationUpdates =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      UserName: Schema.optionalKey(DirectoryUserName),
-      Password: Schema.optionalKey(DirectoryPassword),
-      DnsIps: Schema.optionalKey(
-        Schema.Array(IpAddress).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(3).annotate({
-            expected: "a value with a length of at most 3",
-          }),
-        ),
+    Struct({
+      UserName: optionalKey(DirectoryUserName),
+      Password: optionalKey(DirectoryPassword),
+      DnsIps: optionalKey(
+        Schema_Array(IpAddress).check(isMinLength(1), isMaxLength(3)),
       ),
-      DomainName: Schema.optionalKey(ActiveDirectoryFullyQualifiedName),
-      OrganizationalUnitDistinguishedName: Schema.optionalKey(
+      DomainName: optionalKey(ActiveDirectoryFullyQualifiedName),
+      OrganizationalUnitDistinguishedName: optionalKey(
         OrganizationalUnitDistinguishedName,
       ),
-      FileSystemAdministratorsGroup: Schema.optionalKey(
+      FileSystemAdministratorsGroup: optionalKey(
         FileSystemAdministratorsGroupName,
       ),
-      DomainJoinServiceAccountSecret: Schema.optionalKey(
-        CustomerSecretsManagerARN,
-      ),
+      DomainJoinServiceAccountSecret: optionalKey(CustomerSecretsManagerARN),
     }).annotate({
       identifier: "SelfManagedActiveDirectoryConfigurationUpdates",
     }),
@@ -3696,48 +4408,12 @@ export type SelfManagedActiveDirectoryConfigurationUpdates = {
   readonly DomainJoinServiceAccountSecret?: CustomerSecretsManagerARN;
 };
 
-export const SelfManagedActiveDirectoryAttributes =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DomainName: Schema.optionalKey(ActiveDirectoryFullyQualifiedName),
-      OrganizationalUnitDistinguishedName: Schema.optionalKey(
-        OrganizationalUnitDistinguishedName,
-      ),
-      FileSystemAdministratorsGroup: Schema.optionalKey(
-        FileSystemAdministratorsGroupName,
-      ),
-      UserName: Schema.optionalKey(DirectoryUserName),
-      DnsIps: Schema.optionalKey(
-        Schema.Array(IpAddress).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(3).annotate({
-            expected: "a value with a length of at most 3",
-          }),
-        ),
-      ),
-      DomainJoinServiceAccountSecret: Schema.optionalKey(
-        CustomerSecretsManagerARN,
-      ),
-    }).annotate({ identifier: "SelfManagedActiveDirectoryAttributes" }),
-  );
-
-export type SelfManagedActiveDirectoryAttributes = {
-  readonly DomainName?: ActiveDirectoryFullyQualifiedName;
-  readonly OrganizationalUnitDistinguishedName?: OrganizationalUnitDistinguishedName;
-  readonly FileSystemAdministratorsGroup?: FileSystemAdministratorsGroupName;
-  readonly UserName?: DirectoryUserName;
-  readonly DnsIps?: ReadonlyArray<IpAddress>;
-  readonly DomainJoinServiceAccountSecret?: CustomerSecretsManagerARN;
-};
-
 export const WindowsAuditLogCreateConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       FileAccessAuditLogLevel: WindowsAccessAuditLogLevel,
       FileShareAccessAuditLogLevel: WindowsAccessAuditLogLevel,
-      AuditLogDestination: Schema.optionalKey(GeneralARN),
+      AuditLogDestination: optionalKey(GeneralARN),
     }).annotate({ identifier: "WindowsAuditLogCreateConfiguration" }),
   );
 
@@ -3749,10 +4425,10 @@ export type WindowsAuditLogCreateConfiguration = {
 
 export const WindowsAuditLogConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       FileAccessAuditLogLevel: WindowsAccessAuditLogLevel,
       FileShareAccessAuditLogLevel: WindowsAccessAuditLogLevel,
-      AuditLogDestination: Schema.optionalKey(GeneralARN),
+      AuditLogDestination: optionalKey(GeneralARN),
     }).annotate({ identifier: "WindowsAuditLogConfiguration" }),
 );
 
@@ -3763,15 +4439,15 @@ export type WindowsAuditLogConfiguration = {
 };
 
 export const DiskIopsConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Mode: Schema.optionalKey(DiskIopsConfigurationMode),
-    Iops: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    Mode: optionalKey(DiskIopsConfigurationMode),
+    Iops: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
@@ -3781,14 +4457,14 @@ export const DiskIopsConfiguration = /* @__PURE__ */ initializeSchema(() =>
 
 export type DiskIopsConfiguration = {
   readonly Mode?: DiskIopsConfigurationMode;
-  readonly Iops?: typeof Schema.Number.Type;
+  readonly Iops?: typeof Schema_Number.Type;
 };
 
 export const LustreLogCreateConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       Level: LustreAccessAuditLogLevel,
-      Destination: Schema.optionalKey(GeneralARN),
+      Destination: optionalKey(GeneralARN),
     }).annotate({ identifier: "LustreLogCreateConfiguration" }),
 );
 
@@ -3798,9 +4474,9 @@ export type LustreLogCreateConfiguration = {
 };
 
 export const LustreLogConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Level: LustreAccessAuditLogLevel,
-    Destination: Schema.optionalKey(GeneralARN),
+    Destination: optionalKey(GeneralARN),
   }).annotate({ identifier: "LustreLogConfiguration" }),
 );
 
@@ -3811,17 +4487,10 @@ export type LustreLogConfiguration = {
 
 export const LustreRootSquashConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RootSquash: Schema.optionalKey(LustreRootSquash),
-      NoSquashNids: Schema.optionalKey(
-        Schema.Array(LustreNoSquashNid).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(64).annotate({
-            expected: "a value with a length of at most 64",
-          }),
-        ),
+    Struct({
+      RootSquash: optionalKey(LustreRootSquash),
+      NoSquashNids: optionalKey(
+        Schema_Array(LustreNoSquashNid).check(isMinLength(0), isMaxLength(64)),
       ),
     }).annotate({ identifier: "LustreRootSquashConfiguration" }),
 );
@@ -3833,14 +4502,14 @@ export type LustreRootSquashConfiguration = {
 
 export const CreateFileSystemLustreMetadataConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Iops: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1500).annotate({
+    Struct({
+      Iops: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1500).annotate({
             expected: "a value greater than or equal to 1500",
           }),
-          Schema.isLessThanOrEqualTo(192000).annotate({
+          isLessThanOrEqualTo(192000).annotate({
             expected: "a value less than or equal to 192000",
           }),
         ),
@@ -3850,43 +4519,43 @@ export const CreateFileSystemLustreMetadataConfiguration =
   );
 
 export type CreateFileSystemLustreMetadataConfiguration = {
-  readonly Iops?: typeof Schema.Number.Type;
+  readonly Iops?: typeof Schema_Number.Type;
   readonly Mode: MetadataConfigurationMode;
 };
 
 export const UpdateFileSystemLustreMetadataConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Iops: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1500).annotate({
+    Struct({
+      Iops: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1500).annotate({
             expected: "a value greater than or equal to 1500",
           }),
-          Schema.isLessThanOrEqualTo(192000).annotate({
+          isLessThanOrEqualTo(192000).annotate({
             expected: "a value less than or equal to 192000",
           }),
         ),
       ),
-      Mode: Schema.optionalKey(MetadataConfigurationMode),
+      Mode: optionalKey(MetadataConfigurationMode),
     }).annotate({ identifier: "UpdateFileSystemLustreMetadataConfiguration" }),
   );
 
 export type UpdateFileSystemLustreMetadataConfiguration = {
-  readonly Iops?: typeof Schema.Number.Type;
+  readonly Iops?: typeof Schema_Number.Type;
   readonly Mode?: MetadataConfigurationMode;
 };
 
 export const FileSystemLustreMetadataConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Iops: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1500).annotate({
+    Struct({
+      Iops: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1500).annotate({
             expected: "a value greater than or equal to 1500",
           }),
-          Schema.isLessThanOrEqualTo(192000).annotate({
+          isLessThanOrEqualTo(192000).annotate({
             expected: "a value less than or equal to 192000",
           }),
         ),
@@ -3896,21 +4565,21 @@ export const FileSystemLustreMetadataConfiguration =
   );
 
 export type FileSystemLustreMetadataConfiguration = {
-  readonly Iops?: typeof Schema.Number.Type;
+  readonly Iops?: typeof Schema_Number.Type;
   readonly Mode: MetadataConfigurationMode;
 };
 
 export const LustreReadCacheConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      SizingMode: Schema.optionalKey(LustreReadCacheSizingMode),
-      SizeGiB: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      SizingMode: optionalKey(LustreReadCacheSizingMode),
+      SizeGiB: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -3920,20 +4589,20 @@ export const LustreReadCacheConfiguration = /* @__PURE__ */ initializeSchema(
 
 export type LustreReadCacheConfiguration = {
   readonly SizingMode?: LustreReadCacheSizingMode;
-  readonly SizeGiB?: typeof Schema.Number.Type;
+  readonly SizeGiB?: typeof Schema_Number.Type;
 };
 
 export const OpenZFSReadCacheConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      SizingMode: Schema.optionalKey(OpenZFSReadCacheSizingMode),
-      SizeGiB: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      SizingMode: optionalKey(OpenZFSReadCacheSizingMode),
+      SizeGiB: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -3943,51 +4612,106 @@ export const OpenZFSReadCacheConfiguration = /* @__PURE__ */ initializeSchema(
 
 export type OpenZFSReadCacheConfiguration = {
   readonly SizingMode?: OpenZFSReadCacheSizingMode;
-  readonly SizeGiB?: typeof Schema.Number.Type;
+  readonly SizeGiB?: typeof Schema_Number.Type;
+};
+
+export const SnapmirrorExportedSnapshot = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    SnapshotId: optionalKey(SnapshotId),
+    SnapshotName: optionalKey(SnapmirrorExportedSnapshotName),
+  }).annotate({ identifier: "SnapmirrorExportedSnapshot" }),
+);
+
+export type SnapmirrorExportedSnapshot = {
+  readonly SnapshotId?: SnapshotId;
+  readonly SnapshotName?: SnapmirrorExportedSnapshotName;
+};
+
+export const SnapmirrorTransferState = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    State: optionalKey(SnapmirrorTransferStatus),
+    Type: optionalKey(SnapmirrorTransferType),
+    BytesTransferred: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    Duration: optionalKey(SnapmirrorTransferDuration),
+    EndTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+  }).annotate({ identifier: "SnapmirrorTransferState" }),
+);
+
+export type SnapmirrorTransferState = {
+  readonly State?: SnapmirrorTransferStatus;
+  readonly Type?: SnapmirrorTransferType;
+  readonly BytesTransferred?: typeof Schema_Number.Type;
+  readonly Duration?: SnapmirrorTransferDuration;
+  readonly EndTime?: typeof Schema_Number.Type;
+};
+
+export const SnapshotPolicyRetentionPeriod = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Type: SnapshotPolicyRetentionPeriodType,
+      Value: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+          isLessThanOrEqualTo(65535).annotate({
+            expected: "a value less than or equal to 65535",
+          }),
+        ),
+      ),
+    }).annotate({ identifier: "SnapshotPolicyRetentionPeriod" }),
+);
+
+export type SnapshotPolicyRetentionPeriod = {
+  readonly Type: SnapshotPolicyRetentionPeriodType;
+  readonly Value?: typeof Schema_Number.Type;
 };
 
 export const TieringPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CoolingPeriod: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(2).annotate({
+  Struct({
+    CoolingPeriod: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(2).annotate({
           expected: "a value greater than or equal to 2",
         }),
-        Schema.isLessThanOrEqualTo(183).annotate({
+        isLessThanOrEqualTo(183).annotate({
           expected: "a value less than or equal to 183",
         }),
       ),
     ),
-    Name: Schema.optionalKey(TieringPolicyName),
+    Name: optionalKey(TieringPolicyName),
   }).annotate({ identifier: "TieringPolicy" }),
 );
 
 export type TieringPolicy = {
-  readonly CoolingPeriod?: typeof Schema.Number.Type;
+  readonly CoolingPeriod?: typeof Schema_Number.Type;
   readonly Name?: TieringPolicyName;
 };
 
 export const CreateAggregateConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Aggregates: Schema.optionalKey(
-        Schema.Array(Aggregate).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(6).annotate({
-            expected: "a value with a length of at most 6",
-          }),
-        ),
+    Struct({
+      Aggregates: optionalKey(
+        Schema_Array(Aggregate).check(isMinLength(0), isMaxLength(6)),
       ),
-      ConstituentsPerAggregate: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      ConstituentsPerAggregate: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(200).annotate({
+          isLessThanOrEqualTo(200).annotate({
             expected: "a value less than or equal to 200",
           }),
         ),
@@ -3997,28 +4721,21 @@ export const CreateAggregateConfiguration = /* @__PURE__ */ initializeSchema(
 
 export type CreateAggregateConfiguration = {
   readonly Aggregates?: ReadonlyArray<Aggregate>;
-  readonly ConstituentsPerAggregate?: typeof Schema.Number.Type;
+  readonly ConstituentsPerAggregate?: typeof Schema_Number.Type;
 };
 
 export const AggregateConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Aggregates: Schema.optionalKey(
-      Schema.Array(Aggregate).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(6).annotate({
-          expected: "a value with a length of at most 6",
-        }),
-      ),
+  Struct({
+    Aggregates: optionalKey(
+      Schema_Array(Aggregate).check(isMinLength(0), isMaxLength(6)),
     ),
-    TotalConstituents: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    TotalConstituents: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(200).annotate({
+        isLessThanOrEqualTo(200).annotate({
           expected: "a value less than or equal to 200",
         }),
       ),
@@ -4028,27 +4745,27 @@ export const AggregateConfiguration = /* @__PURE__ */ initializeSchema(() =>
 
 export type AggregateConfiguration = {
   readonly Aggregates?: ReadonlyArray<Aggregate>;
-  readonly TotalConstituents?: typeof Schema.Number.Type;
+  readonly TotalConstituents?: typeof Schema_Number.Type;
 };
 
 export const OpenZFSUserOrGroupQuota = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Type: OpenZFSQuotaType,
-    Id: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(0).annotate({
+    Id: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema.isLessThanOrEqualTo(2147483647).annotate({
+      isLessThanOrEqualTo(2147483647).annotate({
         expected: "a value less than or equal to 2147483647",
       }),
     ),
-    StorageCapacityQuotaGiB: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(0).annotate({
+    StorageCapacityQuotaGiB: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema.isLessThanOrEqualTo(2147483647).annotate({
+      isLessThanOrEqualTo(2147483647).annotate({
         expected: "a value less than or equal to 2147483647",
       }),
     ),
@@ -4057,12 +4774,22 @@ export const OpenZFSUserOrGroupQuota = /* @__PURE__ */ initializeSchema(() =>
 
 export type OpenZFSUserOrGroupQuota = {
   readonly Type: OpenZFSQuotaType;
-  readonly Id: typeof Schema.Number.Type;
-  readonly StorageCapacityQuotaGiB: typeof Schema.Number.Type;
+  readonly Id: typeof Schema_Number.Type;
+  readonly StorageCapacityQuotaGiB: typeof Schema_Number.Type;
+};
+
+export const UpdateCloneConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    SplitAction: optionalKey(CloneSplitAction),
+  }).annotate({ identifier: "UpdateCloneConfiguration" }),
+);
+
+export type UpdateCloneConfiguration = {
+  readonly SplitAction?: CloneSplitAction;
 };
 
 export const OntapUnixFileSystemUser = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Name: OntapFileSystemUserName,
   }).annotate({ identifier: "OntapUnixFileSystemUser" }),
 );
@@ -4072,7 +4799,7 @@ export type OntapUnixFileSystemUser = {
 };
 
 export const OntapWindowsFileSystemUser = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Name: OntapFileSystemUserName,
   }).annotate({ identifier: "OntapWindowsFileSystemUser" }),
 );
@@ -4082,15 +4809,15 @@ export type OntapWindowsFileSystemUser = {
 };
 
 export const AutocommitPeriod = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Type: AutocommitPeriodType,
-    Value: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    Value: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
@@ -4100,19 +4827,15 @@ export const AutocommitPeriod = /* @__PURE__ */ initializeSchema(() =>
 
 export type AutocommitPeriod = {
   readonly Type: AutocommitPeriodType;
-  readonly Value?: typeof Schema.Number.Type;
+  readonly Value?: typeof Schema_Number.Type;
 };
 
 export const OpenZFSClientConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Clients: OpenZFSClients,
-    Options: Schema.Array(OpenZFSNfsExportOption).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(20).annotate({
-        expected: "a value with a length of at most 20",
-      }),
+    Options: Schema_Array(OpenZFSNfsExportOption).check(
+      isMinLength(1),
+      isMaxLength(20),
     ),
   }).annotate({ identifier: "OpenZFSClientConfiguration" }),
 );
@@ -4123,15 +4846,15 @@ export type OpenZFSClientConfiguration = {
 };
 
 export const RetentionPeriod = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Type: RetentionPeriodType,
-    Value: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    Value: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
@@ -4141,28 +4864,28 @@ export const RetentionPeriod = /* @__PURE__ */ initializeSchema(() =>
 
 export type RetentionPeriod = {
   readonly Type: RetentionPeriodType;
-  readonly Value?: typeof Schema.Number.Type;
+  readonly Value?: typeof Schema_Number.Type;
 };
 
 export const DataRepositoryConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Lifecycle: Schema.optionalKey(DataRepositoryLifecycle),
-      ImportPath: Schema.optionalKey(ArchivePath),
-      ExportPath: Schema.optionalKey(ArchivePath),
-      ImportedFileChunkSize: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      Lifecycle: optionalKey(DataRepositoryLifecycle),
+      ImportPath: optionalKey(ArchivePath),
+      ExportPath: optionalKey(ArchivePath),
+      ImportedFileChunkSize: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(512000).annotate({
+          isLessThanOrEqualTo(512000).annotate({
             expected: "a value less than or equal to 512000",
           }),
         ),
       ),
-      AutoImportPolicy: Schema.optionalKey(AutoImportPolicyType),
-      FailureDetails: Schema.optionalKey(DataRepositoryFailureDetails),
+      AutoImportPolicy: optionalKey(AutoImportPolicyType),
+      FailureDetails: optionalKey(DataRepositoryFailureDetails),
     }).annotate({ identifier: "DataRepositoryConfiguration" }),
 );
 
@@ -4170,23 +4893,28 @@ export type DataRepositoryConfiguration = {
   readonly Lifecycle?: DataRepositoryLifecycle;
   readonly ImportPath?: ArchivePath;
   readonly ExportPath?: ArchivePath;
-  readonly ImportedFileChunkSize?: typeof Schema.Number.Type;
+  readonly ImportedFileChunkSize?: typeof Schema_Number.Type;
   readonly AutoImportPolicy?: AutoImportPolicyType;
   readonly FailureDetails?: DataRepositoryFailureDetails;
 };
 
+export const LifecycleTransitionReason = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Message: optionalKey(ErrorMessage),
+    OntapError: optionalKey(OntapError),
+  }).annotate({ identifier: "LifecycleTransitionReason" }),
+);
+
+export type LifecycleTransitionReason = {
+  readonly Message?: ErrorMessage;
+  readonly OntapError?: OntapError;
+};
+
 export const AssociateFileSystemAliasesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Aliases: Schema.optionalKey(
-        Schema.Array(Alias).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      Aliases: optionalKey(
+        Schema_Array(Alias).check(isMinLength(0), isMaxLength(50)),
       ),
     }),
   );
@@ -4197,18 +4925,11 @@ export type AssociateFileSystemAliasesResponse = {
 
 export const DescribeFileSystemAliasesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Aliases: Schema.optionalKey(
-        Schema.Array(Alias).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      Aliases: optionalKey(
+        Schema_Array(Alias).check(isMinLength(0), isMaxLength(50)),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
@@ -4225,22 +4946,13 @@ export type DisassociateFileSystemAliasesResponse = {
 };
 
 export const CopyBackupRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+  Struct({
+    ClientRequestToken: optionalKey(ClientRequestToken),
     SourceBackupId: SourceBackupId,
-    SourceRegion: Schema.optionalKey(Region),
-    KmsKeyId: Schema.optionalKey(KmsKeyId),
-    CopyTags: Schema.optionalKey(Schema.Boolean),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
+    SourceRegion: optionalKey(Region),
+    KmsKeyId: optionalKey(KmsKeyId),
+    CopyTags: optionalKey(Schema_Boolean),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
   }),
 );
 
@@ -4249,25 +4961,16 @@ export type CopyBackupRequest = {
   readonly SourceBackupId: SourceBackupId;
   readonly SourceRegion?: Region;
   readonly KmsKeyId?: KmsKeyId;
-  readonly CopyTags?: typeof Schema.Boolean.Type;
+  readonly CopyTags?: typeof Schema_Boolean.Type;
   readonly Tags?: ReadonlyArray<Tag>;
 };
 
 export const CreateBackupRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FileSystemId: Schema.optionalKey(FileSystemId),
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    VolumeId: Schema.optionalKey(VolumeId),
+  Struct({
+    FileSystemId: optionalKey(FileSystemId),
+    ClientRequestToken: optionalKey(ClientRequestToken),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    VolumeId: optionalKey(VolumeId),
   }),
 );
 
@@ -4278,45 +4981,73 @@ export type CreateBackupRequest = {
   readonly VolumeId?: VolumeId;
 };
 
-export const CreateSnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
-    Name: SnapshotName,
-    VolumeId: VolumeId,
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
+export const CreateClusterPeerRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ClientRequestToken: optionalKey(ClientRequestToken),
+    FileSystemId: FileSystemId,
+    PeerAddresses: Schema_Array(IpAddress).check(
+      isMinLength(1),
+      isMaxLength(288),
+    ),
+    PassphraseSecretArn: CustomerSecretsManagerARN,
+    PeerClusterName: optionalKey(PeerClusterName),
+    AllowedSvmMode: AllowedSvmMode,
+    AllowedSvmIds: optionalKey(
+      Schema_Array(StorageVirtualMachineId).check(
+        isMinLength(0),
+        isMaxLength(24),
       ),
     ),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
   }),
 );
 
-export type CreateSnapshotRequest = {
+export type CreateClusterPeerRequest = {
   readonly ClientRequestToken?: ClientRequestToken;
-  readonly Name: SnapshotName;
-  readonly VolumeId: VolumeId;
+  readonly FileSystemId: FileSystemId;
+  readonly PeerAddresses: ReadonlyArray<IpAddress>;
+  readonly PassphraseSecretArn: CustomerSecretsManagerARN;
+  readonly PeerClusterName?: PeerClusterName;
+  readonly AllowedSvmMode: AllowedSvmMode;
+  readonly AllowedSvmIds?: ReadonlyArray<StorageVirtualMachineId>;
+  readonly Tags?: ReadonlyArray<Tag>;
+};
+
+export const CreateStorageVirtualMachinePeerRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      StorageVirtualMachineId: StorageVirtualMachineId,
+      PeerSvmName: PeerSvmName,
+      PeerClusterName: optionalKey(PeerClusterName),
+      Applications: Schema_Array(StorageVirtualMachinePeerApplication).check(
+        isMinLength(1),
+        isMaxLength(4),
+      ),
+      PeerSvmAlias: optionalKey(PeerSvmAlias),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
+      ),
+    }),
+  );
+
+export type CreateStorageVirtualMachinePeerRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly StorageVirtualMachineId: StorageVirtualMachineId;
+  readonly PeerSvmName: PeerSvmName;
+  readonly PeerClusterName?: PeerClusterName;
+  readonly Applications: ReadonlyArray<StorageVirtualMachinePeerApplication>;
+  readonly PeerSvmAlias?: PeerSvmAlias;
   readonly Tags?: ReadonlyArray<Tag>;
 };
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
 );
 
@@ -4326,16 +5057,9 @@ export type ListTagsForResourceResponse = {
 };
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceARN: ResourceARN,
-    Tags: Schema.Array(Tag).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+    Tags: Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
   }),
 );
 
@@ -4344,148 +5068,64 @@ export type TagResourceRequest = {
   readonly Tags: ReadonlyArray<Tag>;
 };
 
-export const Snapshot = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceARN: Schema.optionalKey(ResourceARN),
-    SnapshotId: Schema.optionalKey(SnapshotId),
-    Name: Schema.optionalKey(SnapshotName),
-    VolumeId: Schema.optionalKey(VolumeId),
-    CreationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    Lifecycle: Schema.optionalKey(SnapshotLifecycle),
-    LifecycleTransitionReason: Schema.optionalKey(LifecycleTransitionReason),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    AdministrativeActions: Schema.optionalKey(
-      Schema.Array(
-        Schema.suspend(
-          (): Schema.Codec<AdministrativeAction> => AdministrativeAction,
-        ),
-      ).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-  }).annotate({ identifier: "Snapshot" }),
-);
-
-export type Snapshot = {
-  readonly ResourceARN?: ResourceARN;
-  readonly SnapshotId?: SnapshotId;
-  readonly Name?: SnapshotName;
-  readonly VolumeId?: VolumeId;
-  readonly CreationTime?: typeof Schema.Number.Type;
-  readonly Lifecycle?: SnapshotLifecycle;
-  readonly LifecycleTransitionReason?: LifecycleTransitionReason;
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly AdministrativeActions?: ReadonlyArray<AdministrativeAction>;
-};
-
 export const DeleteFileSystemWindowsConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SkipFinalBackup: Schema.optionalKey(Schema.Boolean),
-      FinalBackupTags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      SkipFinalBackup: optionalKey(Schema_Boolean),
+      FinalBackupTags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
     }).annotate({ identifier: "DeleteFileSystemWindowsConfiguration" }),
   );
 
 export type DeleteFileSystemWindowsConfiguration = {
-  readonly SkipFinalBackup?: typeof Schema.Boolean.Type;
+  readonly SkipFinalBackup?: typeof Schema_Boolean.Type;
   readonly FinalBackupTags?: ReadonlyArray<Tag>;
 };
 
 export const DeleteFileSystemLustreConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SkipFinalBackup: Schema.optionalKey(Schema.Boolean),
-      FinalBackupTags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      SkipFinalBackup: optionalKey(Schema_Boolean),
+      FinalBackupTags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
     }).annotate({ identifier: "DeleteFileSystemLustreConfiguration" }),
   );
 
 export type DeleteFileSystemLustreConfiguration = {
-  readonly SkipFinalBackup?: typeof Schema.Boolean.Type;
+  readonly SkipFinalBackup?: typeof Schema_Boolean.Type;
   readonly FinalBackupTags?: ReadonlyArray<Tag>;
 };
 
 export const DeleteFileSystemOpenZFSConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SkipFinalBackup: Schema.optionalKey(Schema.Boolean),
-      FinalBackupTags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      SkipFinalBackup: optionalKey(Schema_Boolean),
+      FinalBackupTags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
-      Options: Schema.optionalKey(
-        Schema.Array(DeleteFileSystemOpenZFSOption).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
+      Options: optionalKey(
+        Schema_Array(DeleteFileSystemOpenZFSOption).check(
+          isMinLength(0),
+          isMaxLength(1),
         ),
       ),
     }).annotate({ identifier: "DeleteFileSystemOpenZFSConfiguration" }),
   );
 
 export type DeleteFileSystemOpenZFSConfiguration = {
-  readonly SkipFinalBackup?: typeof Schema.Boolean.Type;
+  readonly SkipFinalBackup?: typeof Schema_Boolean.Type;
   readonly FinalBackupTags?: ReadonlyArray<Tag>;
   readonly Options?: ReadonlyArray<DeleteFileSystemOpenZFSOption>;
 };
 
 export const DeleteFileSystemWindowsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      FinalBackupId: Schema.optionalKey(BackupId),
-      FinalBackupTags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      FinalBackupId: optionalKey(BackupId),
+      FinalBackupTags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
     }).annotate({ identifier: "DeleteFileSystemWindowsResponse" }),
 );
@@ -4497,17 +5137,10 @@ export type DeleteFileSystemWindowsResponse = {
 
 export const DeleteFileSystemLustreResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      FinalBackupId: Schema.optionalKey(BackupId),
-      FinalBackupTags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      FinalBackupId: optionalKey(BackupId),
+      FinalBackupTags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
     }).annotate({ identifier: "DeleteFileSystemLustreResponse" }),
 );
@@ -4519,17 +5152,10 @@ export type DeleteFileSystemLustreResponse = {
 
 export const DeleteFileSystemOpenZFSResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      FinalBackupId: Schema.optionalKey(BackupId),
-      FinalBackupTags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      FinalBackupId: optionalKey(BackupId),
+      FinalBackupTags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
     }).annotate({ identifier: "DeleteFileSystemOpenZFSResponse" }),
 );
@@ -4541,40 +5167,26 @@ export type DeleteFileSystemOpenZFSResponse = {
 
 export const DeleteVolumeOntapConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      SkipFinalBackup: Schema.optionalKey(Schema.Boolean),
-      FinalBackupTags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      SkipFinalBackup: optionalKey(Schema_Boolean),
+      FinalBackupTags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
-      BypassSnaplockEnterpriseRetention: Schema.optionalKey(Schema.Boolean),
+      BypassSnaplockEnterpriseRetention: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "DeleteVolumeOntapConfiguration" }),
 );
 
 export type DeleteVolumeOntapConfiguration = {
-  readonly SkipFinalBackup?: typeof Schema.Boolean.Type;
+  readonly SkipFinalBackup?: typeof Schema_Boolean.Type;
   readonly FinalBackupTags?: ReadonlyArray<Tag>;
-  readonly BypassSnaplockEnterpriseRetention?: typeof Schema.Boolean.Type;
+  readonly BypassSnaplockEnterpriseRetention?: typeof Schema_Boolean.Type;
 };
 
 export const DeleteVolumeOntapResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FinalBackupId: Schema.optionalKey(BackupId),
-    FinalBackupTags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+  Struct({
+    FinalBackupId: optionalKey(BackupId),
+    FinalBackupTags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
     ),
   }).annotate({ identifier: "DeleteVolumeOntapResponse" }),
 );
@@ -4585,10 +5197,10 @@ export type DeleteVolumeOntapResponse = {
 };
 
 export const UpdateFileCacheRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     FileCacheId: FileCacheId,
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
-    LustreConfiguration: Schema.optionalKey(UpdateFileCacheLustreConfiguration),
+    ClientRequestToken: optionalKey(ClientRequestToken),
+    LustreConfiguration: optionalKey(UpdateFileCacheLustreConfiguration),
   }),
 );
 
@@ -4600,9 +5212,9 @@ export type UpdateFileCacheRequest = {
 
 export const CreateAndAttachS3AccessPointS3Configuration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VpcConfiguration: Schema.optionalKey(S3AccessPointVpcConfiguration),
-      Policy: Schema.optionalKey(AccessPointPolicy),
+    Struct({
+      VpcConfiguration: optionalKey(S3AccessPointVpcConfiguration),
+      Policy: optionalKey(AccessPointPolicy),
     }).annotate({ identifier: "CreateAndAttachS3AccessPointS3Configuration" }),
   );
 
@@ -4612,10 +5224,10 @@ export type CreateAndAttachS3AccessPointS3Configuration = {
 };
 
 export const S3AccessPoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceARN: Schema.optionalKey(GeneralARN),
-    Alias: Schema.optionalKey(S3AccessPointAlias),
-    VpcConfiguration: Schema.optionalKey(S3AccessPointVpcConfiguration),
+  Struct({
+    ResourceARN: optionalKey(GeneralARN),
+    Alias: optionalKey(S3AccessPointAlias),
+    VpcConfiguration: optionalKey(S3AccessPointVpcConfiguration),
   }).annotate({ identifier: "S3AccessPoint" }),
 );
 
@@ -4625,323 +5237,586 @@ export type S3AccessPoint = {
   readonly VpcConfiguration?: S3AccessPointVpcConfiguration;
 };
 
+export const SvmEndpoints = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Iscsi: optionalKey(SvmEndpoint),
+    Management: optionalKey(SvmEndpoint),
+    Nfs: optionalKey(SvmEndpoint),
+    Smb: optionalKey(SvmEndpoint),
+  }).annotate({ identifier: "SvmEndpoints" }),
+);
+
+export type SvmEndpoints = {
+  readonly Iscsi?: SvmEndpoint;
+  readonly Management?: SvmEndpoint;
+  readonly Nfs?: SvmEndpoint;
+  readonly Smb?: SvmEndpoint;
+};
+
+export const FileSystemEndpoints = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Intercluster: optionalKey(FileSystemEndpoint),
+    Management: optionalKey(FileSystemEndpoint),
+  }).annotate({ identifier: "FileSystemEndpoints" }),
+);
+
+export type FileSystemEndpoints = {
+  readonly Intercluster?: FileSystemEndpoint;
+  readonly Management?: FileSystemEndpoint;
+};
+
+export const CreateSnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ClientRequestToken: optionalKey(ClientRequestToken),
+    Name: SnapshotName,
+    VolumeId: VolumeId,
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    OntapConfiguration: optionalKey(CreateOntapSnapshotConfiguration),
+  }),
+);
+
+export type CreateSnapshotRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly Name: SnapshotName;
+  readonly VolumeId: VolumeId;
+  readonly Tags?: ReadonlyArray<Tag>;
+  readonly OntapConfiguration?: CreateOntapSnapshotConfiguration;
+};
+
+export const UpdateSnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ClientRequestToken: optionalKey(ClientRequestToken),
+    Name: optionalKey(SnapshotName),
+    SnapshotId: SnapshotId,
+    OntapConfiguration: optionalKey(UpdateOntapSnapshotConfiguration),
+  }),
+);
+
+export type UpdateSnapshotRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly Name?: SnapshotName;
+  readonly SnapshotId: SnapshotId;
+  readonly OntapConfiguration?: UpdateOntapSnapshotConfiguration;
+};
+
+export const CreateSnapmirrorPolicyRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      FileSystemId: optionalKey(FileSystemId),
+      StorageVirtualMachineId: optionalKey(StorageVirtualMachineId),
+      Name: SnapmirrorPolicyName,
+      SnapshotCopyMode: optionalKey(SnapmirrorPolicySnapshotCopyMode),
+      RetentionRules: optionalKey(
+        Schema_Array(SnapmirrorPolicyRetentionRule).check(
+          isMinLength(0),
+          isMaxLength(10),
+        ),
+      ),
+      TransferSchedule: optionalKey(SnapmirrorTransferScheduleName),
+      NetworkCompressionEnabled: optionalKey(Schema_Boolean),
+      ThrottleInKbps: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
+      ),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
+      ),
+    }),
+);
+
+export type CreateSnapmirrorPolicyRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly FileSystemId?: FileSystemId;
+  readonly StorageVirtualMachineId?: StorageVirtualMachineId;
+  readonly Name: SnapmirrorPolicyName;
+  readonly SnapshotCopyMode?: SnapmirrorPolicySnapshotCopyMode;
+  readonly RetentionRules?: ReadonlyArray<SnapmirrorPolicyRetentionRule>;
+  readonly TransferSchedule?: SnapmirrorTransferScheduleName;
+  readonly NetworkCompressionEnabled?: typeof Schema_Boolean.Type;
+  readonly ThrottleInKbps?: typeof Schema_Number.Type;
+  readonly Tags?: ReadonlyArray<Tag>;
+};
+
+export const UpdateSnapmirrorPolicyRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      SnapmirrorPolicyId: SnapmirrorPolicyId,
+      RetentionRules: optionalKey(
+        Schema_Array(SnapmirrorPolicyRetentionRule).check(
+          isMinLength(0),
+          isMaxLength(10),
+        ),
+      ),
+      TransferSchedule: optionalKey(SnapmirrorTransferScheduleName),
+      NetworkCompressionEnabled: optionalKey(Schema_Boolean),
+      ThrottleInKbps: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
+      ),
+    }),
+);
+
+export type UpdateSnapmirrorPolicyRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly SnapmirrorPolicyId: SnapmirrorPolicyId;
+  readonly RetentionRules?: ReadonlyArray<SnapmirrorPolicyRetentionRule>;
+  readonly TransferSchedule?: SnapmirrorTransferScheduleName;
+  readonly NetworkCompressionEnabled?: typeof Schema_Boolean.Type;
+  readonly ThrottleInKbps?: typeof Schema_Number.Type;
+};
+
+export const CreateSnapmirrorRelationshipRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      Source: CreateSnapmirrorSource,
+      Destination: CreateSnapmirrorDestination,
+      PolicyId: optionalKey(SnapmirrorPolicyId),
+      TransferSchedule: optionalKey(SnapmirrorTransferScheduleName),
+      ThrottleInKbps: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
+      ),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
+      ),
+    }),
+  );
+
+export type CreateSnapmirrorRelationshipRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly Source: CreateSnapmirrorSource;
+  readonly Destination: CreateSnapmirrorDestination;
+  readonly PolicyId?: SnapmirrorPolicyId;
+  readonly TransferSchedule?: SnapmirrorTransferScheduleName;
+  readonly ThrottleInKbps?: typeof Schema_Number.Type;
+  readonly Tags?: ReadonlyArray<Tag>;
+};
+
 export const DescribeBackupsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupIds: Schema.optionalKey(
-      Schema.Array(BackupId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+  Struct({
+    BackupIds: optionalKey(
+      Schema_Array(BackupId).check(isMinLength(0), isMaxLength(50)),
     ),
-    Filters: Schema.optionalKey(
-      Schema.Array(Filter).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    Filters: optionalKey(
+      Schema_Array(Filter).check(isMinLength(0), isMaxLength(10)),
     ),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(NextToken),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
 export type DescribeBackupsRequest = {
   readonly BackupIds?: ReadonlyArray<BackupId>;
   readonly Filters?: ReadonlyArray<Filter>;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly NextToken?: NextToken;
 };
 
 export const DescribeDataRepositoryAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AssociationIds: Schema.optionalKey(
-        Schema.Array(DataRepositoryAssociationId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
+    Struct({
+      AssociationIds: optionalKey(
+        Schema_Array(DataRepositoryAssociationId).check(
+          isMinLength(0),
+          isMaxLength(50),
         ),
       ),
-      Filters: Schema.optionalKey(
-        Schema.Array(Filter).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(10).annotate({
-            expected: "a value with a length of at most 10",
-          }),
-        ),
+      Filters: optionalKey(
+        Schema_Array(Filter).check(isMinLength(0), isMaxLength(10)),
       ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(25).annotate({
+          isLessThanOrEqualTo(25).annotate({
             expected: "a value less than or equal to 25",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
 export type DescribeDataRepositoryAssociationsRequest = {
   readonly AssociationIds?: ReadonlyArray<DataRepositoryAssociationId>;
   readonly Filters?: ReadonlyArray<Filter>;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: NextToken;
+};
+
+export const DescribeClusterPeersRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ClusterPeerIds: optionalKey(
+        Schema_Array(ClusterPeerId).check(isMinLength(0), isMaxLength(50)),
+      ),
+      Filters: optionalKey(
+        Schema_Array(ClusterPeerFilter).check(isMinLength(0), isMaxLength(1)),
+      ),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(2147483647).annotate({
+            expected: "a value less than or equal to 2147483647",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(NextToken),
+    }),
+);
+
+export type DescribeClusterPeersRequest = {
+  readonly ClusterPeerIds?: ReadonlyArray<ClusterPeerId>;
+  readonly Filters?: ReadonlyArray<ClusterPeerFilter>;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly NextToken?: NextToken;
 };
 
 export const DescribeDataRepositoryTasksRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TaskIds: Schema.optionalKey(
-        Schema.Array(TaskId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
+    Struct({
+      TaskIds: optionalKey(
+        Schema_Array(TaskId).check(isMinLength(0), isMaxLength(50)),
+      ),
+      Filters: optionalKey(
+        Schema_Array(DataRepositoryTaskFilter).check(
+          isMinLength(0),
+          isMaxLength(3),
         ),
       ),
-      Filters: Schema.optionalKey(
-        Schema.Array(DataRepositoryTaskFilter).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(3).annotate({
-            expected: "a value with a length of at most 3",
-          }),
-        ),
-      ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
 export type DescribeDataRepositoryTasksRequest = {
   readonly TaskIds?: ReadonlyArray<TaskId>;
   readonly Filters?: ReadonlyArray<DataRepositoryTaskFilter>;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly NextToken?: NextToken;
 };
 
 export const DescribeS3AccessPointAttachmentsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Names: Schema.optionalKey(
-        Schema.Array(S3AccessPointAttachmentName).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
+    Struct({
+      Names: optionalKey(
+        Schema_Array(S3AccessPointAttachmentName).check(
+          isMinLength(0),
+          isMaxLength(50),
         ),
       ),
-      Filters: Schema.optionalKey(
-        Schema.Array(S3AccessPointAttachmentsFilter).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(2).annotate({
-            expected: "a value with a length of at most 2",
-          }),
+      Filters: optionalKey(
+        Schema_Array(S3AccessPointAttachmentsFilter).check(
+          isMinLength(0),
+          isMaxLength(2),
         ),
       ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
 export type DescribeS3AccessPointAttachmentsRequest = {
   readonly Names?: ReadonlyArray<S3AccessPointAttachmentName>;
   readonly Filters?: ReadonlyArray<S3AccessPointAttachmentsFilter>;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: NextToken;
+};
+
+export const DescribeSnapmirrorPoliciesRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      SnapmirrorPolicyIds: optionalKey(
+        Schema_Array(SnapmirrorPolicyId).check(isMinLength(0), isMaxLength(50)),
+      ),
+      Filters: optionalKey(
+        Schema_Array(SnapmirrorPolicyFilter).check(
+          isMinLength(0),
+          isMaxLength(1),
+        ),
+      ),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(2147483647).annotate({
+            expected: "a value less than or equal to 2147483647",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(NextToken),
+    }),
+  );
+
+export type DescribeSnapmirrorPoliciesRequest = {
+  readonly SnapmirrorPolicyIds?: ReadonlyArray<SnapmirrorPolicyId>;
+  readonly Filters?: ReadonlyArray<SnapmirrorPolicyFilter>;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: NextToken;
+};
+
+export const DescribeSnapmirrorRelationshipsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      SnapmirrorRelationshipIds: optionalKey(
+        Schema_Array(SnapmirrorRelationshipId).check(
+          isMinLength(0),
+          isMaxLength(50),
+        ),
+      ),
+      Filters: optionalKey(
+        Schema_Array(SnapmirrorRelationshipFilter).check(
+          isMinLength(0),
+          isMaxLength(1),
+        ),
+      ),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(2147483647).annotate({
+            expected: "a value less than or equal to 2147483647",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(NextToken),
+    }),
+  );
+
+export type DescribeSnapmirrorRelationshipsRequest = {
+  readonly SnapmirrorRelationshipIds?: ReadonlyArray<SnapmirrorRelationshipId>;
+  readonly Filters?: ReadonlyArray<SnapmirrorRelationshipFilter>;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: NextToken;
+};
+
+export const DescribeSnapshotPoliciesRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      SnapshotPolicyIds: optionalKey(
+        Schema_Array(SnapshotPolicyId).check(isMinLength(0), isMaxLength(50)),
+      ),
+      Filters: optionalKey(
+        Schema_Array(SnapshotPolicyFilter).check(
+          isMinLength(0),
+          isMaxLength(1),
+        ),
+      ),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(2147483647).annotate({
+            expected: "a value less than or equal to 2147483647",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(NextToken),
+    }),
+);
+
+export type DescribeSnapshotPoliciesRequest = {
+  readonly SnapshotPolicyIds?: ReadonlyArray<SnapshotPolicyId>;
+  readonly Filters?: ReadonlyArray<SnapshotPolicyFilter>;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly NextToken?: NextToken;
 };
 
 export const DescribeSnapshotsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SnapshotIds: Schema.optionalKey(
-      Schema.Array(SnapshotId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+  Struct({
+    SnapshotIds: optionalKey(
+      Schema_Array(SnapshotId).check(isMinLength(0), isMaxLength(50)),
     ),
-    Filters: Schema.optionalKey(
-      Schema.Array(SnapshotFilter).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(2).annotate({
-          expected: "a value with a length of at most 2",
-        }),
-      ),
+    Filters: optionalKey(
+      Schema_Array(SnapshotFilter).check(isMinLength(0), isMaxLength(2)),
     ),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(NextToken),
-    IncludeShared: Schema.optionalKey(Schema.Boolean),
+    NextToken: optionalKey(NextToken),
+    IncludeShared: optionalKey(Schema_Boolean),
   }),
 );
 
 export type DescribeSnapshotsRequest = {
   readonly SnapshotIds?: ReadonlyArray<SnapshotId>;
   readonly Filters?: ReadonlyArray<SnapshotFilter>;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly NextToken?: NextToken;
-  readonly IncludeShared?: typeof Schema.Boolean.Type;
+  readonly IncludeShared?: typeof Schema_Boolean.Type;
 };
 
-export const DescribeStorageVirtualMachinesRequest =
+export const DescribeStorageVirtualMachinePeersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      StorageVirtualMachineIds: Schema.optionalKey(
-        Schema.Array(StorageVirtualMachineId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
+    Struct({
+      StorageVirtualMachinePeerIds: optionalKey(
+        Schema_Array(StorageVirtualMachinePeerId).check(
+          isMinLength(0),
+          isMaxLength(50),
         ),
       ),
-      Filters: Schema.optionalKey(
-        Schema.Array(StorageVirtualMachineFilter).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
+      Filters: optionalKey(
+        Schema_Array(StorageVirtualMachinePeerFilter).check(
+          isMinLength(0),
+          isMaxLength(1),
         ),
       ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
+    }),
+  );
+
+export type DescribeStorageVirtualMachinePeersRequest = {
+  readonly StorageVirtualMachinePeerIds?: ReadonlyArray<StorageVirtualMachinePeerId>;
+  readonly Filters?: ReadonlyArray<StorageVirtualMachinePeerFilter>;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: NextToken;
+};
+
+export const DescribeStorageVirtualMachinesRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      StorageVirtualMachineIds: optionalKey(
+        Schema_Array(StorageVirtualMachineId).check(
+          isMinLength(0),
+          isMaxLength(50),
+        ),
+      ),
+      Filters: optionalKey(
+        Schema_Array(StorageVirtualMachineFilter).check(
+          isMinLength(0),
+          isMaxLength(1),
+        ),
+      ),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(2147483647).annotate({
+            expected: "a value less than or equal to 2147483647",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
 export type DescribeStorageVirtualMachinesRequest = {
   readonly StorageVirtualMachineIds?: ReadonlyArray<StorageVirtualMachineId>;
   readonly Filters?: ReadonlyArray<StorageVirtualMachineFilter>;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly NextToken?: NextToken;
 };
 
 export const DescribeVolumesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    VolumeIds: Schema.optionalKey(
-      Schema.Array(VolumeId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+  Struct({
+    VolumeIds: optionalKey(
+      Schema_Array(VolumeId).check(isMinLength(0), isMaxLength(50)),
     ),
-    Filters: Schema.optionalKey(
-      Schema.Array(VolumeFilter).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(2).annotate({
-          expected: "a value with a length of at most 2",
-        }),
-      ),
+    Filters: optionalKey(
+      Schema_Array(VolumeFilter).check(isMinLength(0), isMaxLength(2)),
     ),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(NextToken),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
 export type DescribeVolumesRequest = {
   readonly VolumeIds?: ReadonlyArray<VolumeId>;
   readonly Filters?: ReadonlyArray<VolumeFilter>;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly NextToken?: NextToken;
 };
 
 export const CreateAndAttachS3AccessPointOpenZFSConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       VolumeId: VolumeId,
       FileSystemIdentity: OpenZFSFileSystemIdentity,
     }).annotate({
@@ -4956,9 +5831,9 @@ export type CreateAndAttachS3AccessPointOpenZFSConfiguration = {
 
 export const S3AccessPointOpenZFSConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VolumeId: Schema.optionalKey(VolumeId),
-      FileSystemIdentity: Schema.optionalKey(OpenZFSFileSystemIdentity),
+    Struct({
+      VolumeId: optionalKey(VolumeId),
+      FileSystemIdentity: optionalKey(OpenZFSFileSystemIdentity),
     }).annotate({ identifier: "S3AccessPointOpenZFSConfiguration" }),
   );
 
@@ -4969,9 +5844,9 @@ export type S3AccessPointOpenZFSConfiguration = {
 
 export const S3DataRepositoryConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AutoImportPolicy: Schema.optionalKey(AutoImportPolicy),
-      AutoExportPolicy: Schema.optionalKey(AutoExportPolicy),
+    Struct({
+      AutoImportPolicy: optionalKey(AutoImportPolicy),
+      AutoExportPolicy: optionalKey(AutoExportPolicy),
     }).annotate({ identifier: "S3DataRepositoryConfiguration" }),
 );
 
@@ -4982,19 +5857,12 @@ export type S3DataRepositoryConfiguration = {
 
 export const NFSDataRepositoryConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       Version: NfsVersion,
-      DnsIps: Schema.optionalKey(
-        Schema.Array(IpAddress).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(10).annotate({
-            expected: "a value with a length of at most 10",
-          }),
-        ),
+      DnsIps: optionalKey(
+        Schema_Array(IpAddress).check(isMinLength(0), isMaxLength(10)),
       ),
-      AutoExportPolicy: Schema.optionalKey(AutoExportPolicy),
+      AutoExportPolicy: optionalKey(AutoExportPolicy),
     }).annotate({ identifier: "NFSDataRepositoryConfiguration" }),
 );
 
@@ -5006,20 +5874,13 @@ export type NFSDataRepositoryConfiguration = {
 
 export const FileCacheDataRepositoryAssociation =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       FileCachePath: Namespace,
       DataRepositoryPath: ArchivePath,
-      DataRepositorySubdirectories: Schema.optionalKey(
-        Schema.Array(Namespace).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(500).annotate({
-            expected: "a value with a length of at most 500",
-          }),
-        ),
+      DataRepositorySubdirectories: optionalKey(
+        Schema_Array(Namespace).check(isMinLength(0), isMaxLength(500)),
       ),
-      NFS: Schema.optionalKey(FileCacheNFSConfiguration),
+      NFS: optionalKey(FileCacheNFSConfiguration),
     }).annotate({ identifier: "FileCacheDataRepositoryAssociation" }),
   );
 
@@ -5030,37 +5891,9 @@ export type FileCacheDataRepositoryAssociation = {
   readonly NFS?: FileCacheNFSConfiguration;
 };
 
-export const SvmEndpoints = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Iscsi: Schema.optionalKey(SvmEndpoint),
-    Management: Schema.optionalKey(SvmEndpoint),
-    Nfs: Schema.optionalKey(SvmEndpoint),
-    Smb: Schema.optionalKey(SvmEndpoint),
-  }).annotate({ identifier: "SvmEndpoints" }),
-);
-
-export type SvmEndpoints = {
-  readonly Iscsi?: SvmEndpoint;
-  readonly Management?: SvmEndpoint;
-  readonly Nfs?: SvmEndpoint;
-  readonly Smb?: SvmEndpoint;
-};
-
-export const FileSystemEndpoints = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Intercluster: Schema.optionalKey(FileSystemEndpoint),
-    Management: Schema.optionalKey(FileSystemEndpoint),
-  }).annotate({ identifier: "FileSystemEndpoints" }),
-);
-
-export type FileSystemEndpoints = {
-  readonly Intercluster?: FileSystemEndpoint;
-  readonly Management?: FileSystemEndpoint;
-};
-
 export const ReleaseConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DurationSinceLastAccess: Schema.optionalKey(DurationSinceLastAccess),
+  Struct({
+    DurationSinceLastAccess: optionalKey(DurationSinceLastAccess),
   }).annotate({ identifier: "ReleaseConfiguration" }),
 );
 
@@ -5068,11 +5901,26 @@ export type ReleaseConfiguration = {
   readonly DurationSinceLastAccess?: DurationSinceLastAccess;
 };
 
+export const SvmActiveDirectoryConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      NetBiosName: optionalKey(NetBiosAlias),
+      SelfManagedActiveDirectoryConfiguration: optionalKey(
+        SelfManagedActiveDirectoryAttributes,
+      ),
+    }).annotate({ identifier: "SvmActiveDirectoryConfiguration" }),
+);
+
+export type SvmActiveDirectoryConfiguration = {
+  readonly NetBiosName?: NetBiosAlias;
+  readonly SelfManagedActiveDirectoryConfiguration?: SelfManagedActiveDirectoryAttributes;
+};
+
 export const CreateSvmActiveDirectoryConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       NetBiosName: NetBiosAlias,
-      SelfManagedActiveDirectoryConfiguration: Schema.optionalKey(
+      SelfManagedActiveDirectoryConfiguration: optionalKey(
         SelfManagedActiveDirectoryConfiguration,
       ),
     }).annotate({ identifier: "CreateSvmActiveDirectoryConfiguration" }),
@@ -5085,11 +5933,11 @@ export type CreateSvmActiveDirectoryConfiguration = {
 
 export const UpdateSvmActiveDirectoryConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SelfManagedActiveDirectoryConfiguration: Schema.optionalKey(
+    Struct({
+      SelfManagedActiveDirectoryConfiguration: optionalKey(
         SelfManagedActiveDirectoryConfigurationUpdates,
       ),
-      NetBiosName: Schema.optionalKey(NetBiosAlias),
+      NetBiosName: optionalKey(NetBiosAlias),
     }).annotate({ identifier: "UpdateSvmActiveDirectoryConfiguration" }),
   );
 
@@ -5098,68 +5946,44 @@ export type UpdateSvmActiveDirectoryConfiguration = {
   readonly NetBiosName?: NetBiosAlias;
 };
 
-export const SvmActiveDirectoryConfiguration = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Struct({
-      NetBiosName: Schema.optionalKey(NetBiosAlias),
-      SelfManagedActiveDirectoryConfiguration: Schema.optionalKey(
-        SelfManagedActiveDirectoryAttributes,
-      ),
-    }).annotate({ identifier: "SvmActiveDirectoryConfiguration" }),
-);
-
-export type SvmActiveDirectoryConfiguration = {
-  readonly NetBiosName?: NetBiosAlias;
-  readonly SelfManagedActiveDirectoryConfiguration?: SelfManagedActiveDirectoryAttributes;
-};
-
 export const CreateFileSystemWindowsConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ActiveDirectoryId: Schema.optionalKey(DirectoryId),
-      SelfManagedActiveDirectoryConfiguration: Schema.optionalKey(
+    Struct({
+      ActiveDirectoryId: optionalKey(DirectoryId),
+      SelfManagedActiveDirectoryConfiguration: optionalKey(
         SelfManagedActiveDirectoryConfiguration,
       ),
-      DeploymentType: Schema.optionalKey(WindowsDeploymentType),
-      PreferredSubnetId: Schema.optionalKey(SubnetId),
-      ThroughputCapacity: Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(8).annotate({
+      DeploymentType: optionalKey(WindowsDeploymentType),
+      PreferredSubnetId: optionalKey(SubnetId),
+      ThroughputCapacity: Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(8).annotate({
           expected: "a value greater than or equal to 8",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
-      DailyAutomaticBackupStartTime: Schema.optionalKey(DailyTime),
-      AutomaticBackupRetentionDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
+      DailyAutomaticBackupStartTime: optionalKey(DailyTime),
+      AutomaticBackupRetentionDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(90).annotate({
+          isLessThanOrEqualTo(90).annotate({
             expected: "a value less than or equal to 90",
           }),
         ),
       ),
-      CopyTagsToBackups: Schema.optionalKey(Schema.Boolean),
-      Aliases: Schema.optionalKey(
-        Schema.Array(AlternateDNSName).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      CopyTagsToBackups: optionalKey(Schema_Boolean),
+      Aliases: optionalKey(
+        Schema_Array(AlternateDNSName).check(isMinLength(0), isMaxLength(50)),
       ),
-      AuditLogConfiguration: Schema.optionalKey(
-        WindowsAuditLogCreateConfiguration,
-      ),
-      DiskIopsConfiguration: Schema.optionalKey(DiskIopsConfiguration),
-      FsrmConfiguration: Schema.optionalKey(WindowsFsrmConfiguration),
+      AuditLogConfiguration: optionalKey(WindowsAuditLogCreateConfiguration),
+      DiskIopsConfiguration: optionalKey(DiskIopsConfiguration),
+      FsrmConfiguration: optionalKey(WindowsFsrmConfiguration),
     }).annotate({ identifier: "CreateFileSystemWindowsConfiguration" }),
   );
 
@@ -5168,11 +5992,11 @@ export type CreateFileSystemWindowsConfiguration = {
   readonly SelfManagedActiveDirectoryConfiguration?: SelfManagedActiveDirectoryConfiguration;
   readonly DeploymentType?: WindowsDeploymentType;
   readonly PreferredSubnetId?: SubnetId;
-  readonly ThroughputCapacity: typeof Schema.Number.Type;
+  readonly ThroughputCapacity: typeof Schema_Number.Type;
   readonly WeeklyMaintenanceStartTime?: WeeklyTime;
   readonly DailyAutomaticBackupStartTime?: DailyTime;
-  readonly AutomaticBackupRetentionDays?: typeof Schema.Number.Type;
-  readonly CopyTagsToBackups?: typeof Schema.Boolean.Type;
+  readonly AutomaticBackupRetentionDays?: typeof Schema_Number.Type;
+  readonly CopyTagsToBackups?: typeof Schema_Boolean.Type;
   readonly Aliases?: ReadonlyArray<AlternateDNSName>;
   readonly AuditLogConfiguration?: WindowsAuditLogCreateConfiguration;
   readonly DiskIopsConfiguration?: DiskIopsConfiguration;
@@ -5181,74 +6005,67 @@ export type CreateFileSystemWindowsConfiguration = {
 
 export const CreateFileSystemOntapConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AutomaticBackupRetentionDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      AutomaticBackupRetentionDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(90).annotate({
+          isLessThanOrEqualTo(90).annotate({
             expected: "a value less than or equal to 90",
           }),
         ),
       ),
-      DailyAutomaticBackupStartTime: Schema.optionalKey(DailyTime),
+      DailyAutomaticBackupStartTime: optionalKey(DailyTime),
       DeploymentType: OntapDeploymentType,
-      EndpointIpAddressRange: Schema.optionalKey(IpAddressRange),
-      FsxAdminPassword: Schema.optionalKey(AdminPassword),
-      DiskIopsConfiguration: Schema.optionalKey(DiskIopsConfiguration),
-      PreferredSubnetId: Schema.optionalKey(SubnetId),
-      RouteTableIds: Schema.optionalKey(
-        Schema.Array(RouteTableId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      EndpointIpAddressRange: optionalKey(IpAddressRange),
+      FsxAdminPassword: optionalKey(AdminPassword),
+      DiskIopsConfiguration: optionalKey(DiskIopsConfiguration),
+      PreferredSubnetId: optionalKey(SubnetId),
+      RouteTableIds: optionalKey(
+        Schema_Array(RouteTableId).check(isMinLength(0), isMaxLength(50)),
       ),
-      ThroughputCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(8).annotate({
+      ThroughputCapacity: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(8).annotate({
             expected: "a value greater than or equal to 8",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
-      HAPairs: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
+      HAPairs: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(12).annotate({
+          isLessThanOrEqualTo(12).annotate({
             expected: "a value less than or equal to 12",
           }),
         ),
       ),
-      ThroughputCapacityPerHAPair: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(128).annotate({
+      ThroughputCapacityPerHAPair: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(128).annotate({
             expected: "a value greater than or equal to 128",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      EndpointIpv6AddressRange: Schema.optionalKey(Ipv6AddressRange),
+      EndpointIpv6AddressRange: optionalKey(Ipv6AddressRange),
     }).annotate({ identifier: "CreateFileSystemOntapConfiguration" }),
   );
 
 export type CreateFileSystemOntapConfiguration = {
-  readonly AutomaticBackupRetentionDays?: typeof Schema.Number.Type;
+  readonly AutomaticBackupRetentionDays?: typeof Schema_Number.Type;
   readonly DailyAutomaticBackupStartTime?: DailyTime;
   readonly DeploymentType: OntapDeploymentType;
   readonly EndpointIpAddressRange?: IpAddressRange;
@@ -5256,56 +6073,54 @@ export type CreateFileSystemOntapConfiguration = {
   readonly DiskIopsConfiguration?: DiskIopsConfiguration;
   readonly PreferredSubnetId?: SubnetId;
   readonly RouteTableIds?: ReadonlyArray<RouteTableId>;
-  readonly ThroughputCapacity?: typeof Schema.Number.Type;
+  readonly ThroughputCapacity?: typeof Schema_Number.Type;
   readonly WeeklyMaintenanceStartTime?: WeeklyTime;
-  readonly HAPairs?: typeof Schema.Number.Type;
-  readonly ThroughputCapacityPerHAPair?: typeof Schema.Number.Type;
+  readonly HAPairs?: typeof Schema_Number.Type;
+  readonly ThroughputCapacityPerHAPair?: typeof Schema_Number.Type;
   readonly EndpointIpv6AddressRange?: Ipv6AddressRange;
 };
 
 export const UpdateFileSystemWindowsConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
-      DailyAutomaticBackupStartTime: Schema.optionalKey(DailyTime),
-      AutomaticBackupRetentionDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
+      DailyAutomaticBackupStartTime: optionalKey(DailyTime),
+      AutomaticBackupRetentionDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(90).annotate({
+          isLessThanOrEqualTo(90).annotate({
             expected: "a value less than or equal to 90",
           }),
         ),
       ),
-      ThroughputCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(8).annotate({
+      ThroughputCapacity: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(8).annotate({
             expected: "a value greater than or equal to 8",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      SelfManagedActiveDirectoryConfiguration: Schema.optionalKey(
+      SelfManagedActiveDirectoryConfiguration: optionalKey(
         SelfManagedActiveDirectoryConfigurationUpdates,
       ),
-      AuditLogConfiguration: Schema.optionalKey(
-        WindowsAuditLogCreateConfiguration,
-      ),
-      DiskIopsConfiguration: Schema.optionalKey(DiskIopsConfiguration),
-      FsrmConfiguration: Schema.optionalKey(WindowsFsrmConfiguration),
+      AuditLogConfiguration: optionalKey(WindowsAuditLogCreateConfiguration),
+      DiskIopsConfiguration: optionalKey(DiskIopsConfiguration),
+      FsrmConfiguration: optionalKey(WindowsFsrmConfiguration),
     }).annotate({ identifier: "UpdateFileSystemWindowsConfiguration" }),
   );
 
 export type UpdateFileSystemWindowsConfiguration = {
   readonly WeeklyMaintenanceStartTime?: WeeklyTime;
   readonly DailyAutomaticBackupStartTime?: DailyTime;
-  readonly AutomaticBackupRetentionDays?: typeof Schema.Number.Type;
-  readonly ThroughputCapacity?: typeof Schema.Number.Type;
+  readonly AutomaticBackupRetentionDays?: typeof Schema_Number.Type;
+  readonly ThroughputCapacity?: typeof Schema_Number.Type;
   readonly SelfManagedActiveDirectoryConfiguration?: SelfManagedActiveDirectoryConfigurationUpdates;
   readonly AuditLogConfiguration?: WindowsAuditLogCreateConfiguration;
   readonly DiskIopsConfiguration?: DiskIopsConfiguration;
@@ -5314,153 +6129,128 @@ export type UpdateFileSystemWindowsConfiguration = {
 
 export const UpdateFileSystemOntapConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AutomaticBackupRetentionDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      AutomaticBackupRetentionDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(90).annotate({
+          isLessThanOrEqualTo(90).annotate({
             expected: "a value less than or equal to 90",
           }),
         ),
       ),
-      DailyAutomaticBackupStartTime: Schema.optionalKey(DailyTime),
-      FsxAdminPassword: Schema.optionalKey(AdminPassword),
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
-      DiskIopsConfiguration: Schema.optionalKey(DiskIopsConfiguration),
-      ThroughputCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(8).annotate({
+      DailyAutomaticBackupStartTime: optionalKey(DailyTime),
+      FsxAdminPassword: optionalKey(AdminPassword),
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
+      DiskIopsConfiguration: optionalKey(DiskIopsConfiguration),
+      ThroughputCapacity: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(8).annotate({
             expected: "a value greater than or equal to 8",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      AddRouteTableIds: Schema.optionalKey(
-        Schema.Array(RouteTableId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      AddRouteTableIds: optionalKey(
+        Schema_Array(RouteTableId).check(isMinLength(0), isMaxLength(50)),
       ),
-      RemoveRouteTableIds: Schema.optionalKey(
-        Schema.Array(RouteTableId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      RemoveRouteTableIds: optionalKey(
+        Schema_Array(RouteTableId).check(isMinLength(0), isMaxLength(50)),
       ),
-      ThroughputCapacityPerHAPair: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(128).annotate({
+      ThroughputCapacityPerHAPair: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(128).annotate({
             expected: "a value greater than or equal to 128",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      HAPairs: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      HAPairs: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(12).annotate({
+          isLessThanOrEqualTo(12).annotate({
             expected: "a value less than or equal to 12",
           }),
         ),
       ),
-      EndpointIpv6AddressRange: Schema.optionalKey(Ipv6AddressRange),
+      EndpointIpv6AddressRange: optionalKey(Ipv6AddressRange),
     }).annotate({ identifier: "UpdateFileSystemOntapConfiguration" }),
   );
 
 export type UpdateFileSystemOntapConfiguration = {
-  readonly AutomaticBackupRetentionDays?: typeof Schema.Number.Type;
+  readonly AutomaticBackupRetentionDays?: typeof Schema_Number.Type;
   readonly DailyAutomaticBackupStartTime?: DailyTime;
   readonly FsxAdminPassword?: AdminPassword;
   readonly WeeklyMaintenanceStartTime?: WeeklyTime;
   readonly DiskIopsConfiguration?: DiskIopsConfiguration;
-  readonly ThroughputCapacity?: typeof Schema.Number.Type;
+  readonly ThroughputCapacity?: typeof Schema_Number.Type;
   readonly AddRouteTableIds?: ReadonlyArray<RouteTableId>;
   readonly RemoveRouteTableIds?: ReadonlyArray<RouteTableId>;
-  readonly ThroughputCapacityPerHAPair?: typeof Schema.Number.Type;
-  readonly HAPairs?: typeof Schema.Number.Type;
+  readonly ThroughputCapacityPerHAPair?: typeof Schema_Number.Type;
+  readonly HAPairs?: typeof Schema_Number.Type;
   readonly EndpointIpv6AddressRange?: Ipv6AddressRange;
 };
 
 export const WindowsFileSystemConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ActiveDirectoryId: Schema.optionalKey(DirectoryId),
-      SelfManagedActiveDirectoryConfiguration: Schema.optionalKey(
+    Struct({
+      ActiveDirectoryId: optionalKey(DirectoryId),
+      SelfManagedActiveDirectoryConfiguration: optionalKey(
         SelfManagedActiveDirectoryAttributes,
       ),
-      DeploymentType: Schema.optionalKey(WindowsDeploymentType),
-      RemoteAdministrationEndpoint: Schema.optionalKey(DNSName),
-      PreferredSubnetId: Schema.optionalKey(SubnetId),
-      PreferredFileServerIp: Schema.optionalKey(IpAddress),
-      ThroughputCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(8).annotate({
+      DeploymentType: optionalKey(WindowsDeploymentType),
+      RemoteAdministrationEndpoint: optionalKey(DNSName),
+      PreferredSubnetId: optionalKey(SubnetId),
+      PreferredFileServerIp: optionalKey(IpAddress),
+      ThroughputCapacity: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(8).annotate({
             expected: "a value greater than or equal to 8",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      MaintenanceOperationsInProgress: Schema.optionalKey(
-        Schema.Array(FileSystemMaintenanceOperation).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(20).annotate({
-            expected: "a value with a length of at most 20",
-          }),
+      MaintenanceOperationsInProgress: optionalKey(
+        Schema_Array(FileSystemMaintenanceOperation).check(
+          isMinLength(0),
+          isMaxLength(20),
         ),
       ),
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
-      DailyAutomaticBackupStartTime: Schema.optionalKey(DailyTime),
-      AutomaticBackupRetentionDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
+      DailyAutomaticBackupStartTime: optionalKey(DailyTime),
+      AutomaticBackupRetentionDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(90).annotate({
+          isLessThanOrEqualTo(90).annotate({
             expected: "a value less than or equal to 90",
           }),
         ),
       ),
-      CopyTagsToBackups: Schema.optionalKey(Schema.Boolean),
-      Aliases: Schema.optionalKey(
-        Schema.Array(Alias).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      CopyTagsToBackups: optionalKey(Schema_Boolean),
+      Aliases: optionalKey(
+        Schema_Array(Alias).check(isMinLength(0), isMaxLength(50)),
       ),
-      AuditLogConfiguration: Schema.optionalKey(WindowsAuditLogConfiguration),
-      DiskIopsConfiguration: Schema.optionalKey(DiskIopsConfiguration),
-      PreferredFileServerIpv6: Schema.optionalKey(IpAddress),
-      FsrmConfiguration: Schema.optionalKey(WindowsFsrmConfiguration),
+      AuditLogConfiguration: optionalKey(WindowsAuditLogConfiguration),
+      DiskIopsConfiguration: optionalKey(DiskIopsConfiguration),
+      PreferredFileServerIpv6: optionalKey(IpAddress),
+      FsrmConfiguration: optionalKey(WindowsFsrmConfiguration),
     }).annotate({ identifier: "WindowsFileSystemConfiguration" }),
 );
 
@@ -5471,12 +6261,12 @@ export type WindowsFileSystemConfiguration = {
   readonly RemoteAdministrationEndpoint?: DNSName;
   readonly PreferredSubnetId?: SubnetId;
   readonly PreferredFileServerIp?: IpAddress;
-  readonly ThroughputCapacity?: typeof Schema.Number.Type;
+  readonly ThroughputCapacity?: typeof Schema_Number.Type;
   readonly MaintenanceOperationsInProgress?: ReadonlyArray<FileSystemMaintenanceOperation>;
   readonly WeeklyMaintenanceStartTime?: WeeklyTime;
   readonly DailyAutomaticBackupStartTime?: DailyTime;
-  readonly AutomaticBackupRetentionDays?: typeof Schema.Number.Type;
-  readonly CopyTagsToBackups?: typeof Schema.Boolean.Type;
+  readonly AutomaticBackupRetentionDays?: typeof Schema_Number.Type;
+  readonly CopyTagsToBackups?: typeof Schema_Boolean.Type;
   readonly Aliases?: ReadonlyArray<Alias>;
   readonly AuditLogConfiguration?: WindowsAuditLogConfiguration;
   readonly DiskIopsConfiguration?: DiskIopsConfiguration;
@@ -5486,30 +6276,28 @@ export type WindowsFileSystemConfiguration = {
 
 export const FileCacheLustreConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      PerUnitStorageThroughput: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(12).annotate({
+    Struct({
+      PerUnitStorageThroughput: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(12).annotate({
             expected: "a value greater than or equal to 12",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      DeploymentType: Schema.optionalKey(FileCacheLustreDeploymentType),
-      MountName: Schema.optionalKey(LustreFileSystemMountName),
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
-      MetadataConfiguration: Schema.optionalKey(
-        FileCacheLustreMetadataConfiguration,
-      ),
-      LogConfiguration: Schema.optionalKey(LustreLogConfiguration),
+      DeploymentType: optionalKey(FileCacheLustreDeploymentType),
+      MountName: optionalKey(LustreFileSystemMountName),
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
+      MetadataConfiguration: optionalKey(FileCacheLustreMetadataConfiguration),
+      LogConfiguration: optionalKey(LustreLogConfiguration),
     }).annotate({ identifier: "FileCacheLustreConfiguration" }),
 );
 
 export type FileCacheLustreConfiguration = {
-  readonly PerUnitStorageThroughput?: typeof Schema.Number.Type;
+  readonly PerUnitStorageThroughput?: typeof Schema_Number.Type;
   readonly DeploymentType?: FileCacheLustreDeploymentType;
   readonly MountName?: LustreFileSystemMountName;
   readonly WeeklyMaintenanceStartTime?: WeeklyTime;
@@ -5519,71 +6307,67 @@ export type FileCacheLustreConfiguration = {
 
 export const CreateFileSystemLustreConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
-      ImportPath: Schema.optionalKey(ArchivePath),
-      ExportPath: Schema.optionalKey(ArchivePath),
-      ImportedFileChunkSize: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
+      ImportPath: optionalKey(ArchivePath),
+      ExportPath: optionalKey(ArchivePath),
+      ImportedFileChunkSize: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(512000).annotate({
+          isLessThanOrEqualTo(512000).annotate({
             expected: "a value less than or equal to 512000",
           }),
         ),
       ),
-      DeploymentType: Schema.optionalKey(LustreDeploymentType),
-      AutoImportPolicy: Schema.optionalKey(AutoImportPolicyType),
-      PerUnitStorageThroughput: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(12).annotate({
+      DeploymentType: optionalKey(LustreDeploymentType),
+      AutoImportPolicy: optionalKey(AutoImportPolicyType),
+      PerUnitStorageThroughput: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(12).annotate({
             expected: "a value greater than or equal to 12",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      DailyAutomaticBackupStartTime: Schema.optionalKey(DailyTime),
-      AutomaticBackupRetentionDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      DailyAutomaticBackupStartTime: optionalKey(DailyTime),
+      AutomaticBackupRetentionDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(90).annotate({
+          isLessThanOrEqualTo(90).annotate({
             expected: "a value less than or equal to 90",
           }),
         ),
       ),
-      CopyTagsToBackups: Schema.optionalKey(Schema.Boolean),
-      DriveCacheType: Schema.optionalKey(DriveCacheType),
-      DataCompressionType: Schema.optionalKey(DataCompressionType),
-      EfaEnabled: Schema.optionalKey(Schema.Boolean),
-      LogConfiguration: Schema.optionalKey(LustreLogCreateConfiguration),
-      RootSquashConfiguration: Schema.optionalKey(
-        LustreRootSquashConfiguration,
-      ),
-      MetadataConfiguration: Schema.optionalKey(
+      CopyTagsToBackups: optionalKey(Schema_Boolean),
+      DriveCacheType: optionalKey(DriveCacheType),
+      DataCompressionType: optionalKey(DataCompressionType),
+      EfaEnabled: optionalKey(Schema_Boolean),
+      LogConfiguration: optionalKey(LustreLogCreateConfiguration),
+      RootSquashConfiguration: optionalKey(LustreRootSquashConfiguration),
+      MetadataConfiguration: optionalKey(
         CreateFileSystemLustreMetadataConfiguration,
       ),
-      ThroughputCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(4000).annotate({
+      ThroughputCapacity: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(4000).annotate({
             expected: "a value greater than or equal to 4000",
           }),
-          Schema.isLessThanOrEqualTo(2000000).annotate({
+          isLessThanOrEqualTo(2000000).annotate({
             expected: "a value less than or equal to 2000000",
           }),
         ),
       ),
-      DataReadCacheConfiguration: Schema.optionalKey(
-        LustreReadCacheConfiguration,
-      ),
+      DataReadCacheConfiguration: optionalKey(LustreReadCacheConfiguration),
     }).annotate({ identifier: "CreateFileSystemLustreConfiguration" }),
   );
 
@@ -5591,151 +6375,133 @@ export type CreateFileSystemLustreConfiguration = {
   readonly WeeklyMaintenanceStartTime?: WeeklyTime;
   readonly ImportPath?: ArchivePath;
   readonly ExportPath?: ArchivePath;
-  readonly ImportedFileChunkSize?: typeof Schema.Number.Type;
+  readonly ImportedFileChunkSize?: typeof Schema_Number.Type;
   readonly DeploymentType?: LustreDeploymentType;
   readonly AutoImportPolicy?: AutoImportPolicyType;
-  readonly PerUnitStorageThroughput?: typeof Schema.Number.Type;
+  readonly PerUnitStorageThroughput?: typeof Schema_Number.Type;
   readonly DailyAutomaticBackupStartTime?: DailyTime;
-  readonly AutomaticBackupRetentionDays?: typeof Schema.Number.Type;
-  readonly CopyTagsToBackups?: typeof Schema.Boolean.Type;
+  readonly AutomaticBackupRetentionDays?: typeof Schema_Number.Type;
+  readonly CopyTagsToBackups?: typeof Schema_Boolean.Type;
   readonly DriveCacheType?: DriveCacheType;
   readonly DataCompressionType?: DataCompressionType;
-  readonly EfaEnabled?: typeof Schema.Boolean.Type;
+  readonly EfaEnabled?: typeof Schema_Boolean.Type;
   readonly LogConfiguration?: LustreLogCreateConfiguration;
   readonly RootSquashConfiguration?: LustreRootSquashConfiguration;
   readonly MetadataConfiguration?: CreateFileSystemLustreMetadataConfiguration;
-  readonly ThroughputCapacity?: typeof Schema.Number.Type;
+  readonly ThroughputCapacity?: typeof Schema_Number.Type;
   readonly DataReadCacheConfiguration?: LustreReadCacheConfiguration;
 };
 
 export const UpdateFileSystemLustreConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
-      DailyAutomaticBackupStartTime: Schema.optionalKey(DailyTime),
-      AutomaticBackupRetentionDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
+      DailyAutomaticBackupStartTime: optionalKey(DailyTime),
+      AutomaticBackupRetentionDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(90).annotate({
+          isLessThanOrEqualTo(90).annotate({
             expected: "a value less than or equal to 90",
           }),
         ),
       ),
-      AutoImportPolicy: Schema.optionalKey(AutoImportPolicyType),
-      DataCompressionType: Schema.optionalKey(DataCompressionType),
-      LogConfiguration: Schema.optionalKey(LustreLogCreateConfiguration),
-      RootSquashConfiguration: Schema.optionalKey(
-        LustreRootSquashConfiguration,
-      ),
-      PerUnitStorageThroughput: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(12).annotate({
+      AutoImportPolicy: optionalKey(AutoImportPolicyType),
+      DataCompressionType: optionalKey(DataCompressionType),
+      LogConfiguration: optionalKey(LustreLogCreateConfiguration),
+      RootSquashConfiguration: optionalKey(LustreRootSquashConfiguration),
+      PerUnitStorageThroughput: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(12).annotate({
             expected: "a value greater than or equal to 12",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      MetadataConfiguration: Schema.optionalKey(
+      MetadataConfiguration: optionalKey(
         UpdateFileSystemLustreMetadataConfiguration,
       ),
-      ThroughputCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(4000).annotate({
+      ThroughputCapacity: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(4000).annotate({
             expected: "a value greater than or equal to 4000",
           }),
-          Schema.isLessThanOrEqualTo(2000000).annotate({
+          isLessThanOrEqualTo(2000000).annotate({
             expected: "a value less than or equal to 2000000",
           }),
         ),
       ),
-      DataReadCacheConfiguration: Schema.optionalKey(
-        LustreReadCacheConfiguration,
-      ),
+      DataReadCacheConfiguration: optionalKey(LustreReadCacheConfiguration),
     }).annotate({ identifier: "UpdateFileSystemLustreConfiguration" }),
   );
 
 export type UpdateFileSystemLustreConfiguration = {
   readonly WeeklyMaintenanceStartTime?: WeeklyTime;
   readonly DailyAutomaticBackupStartTime?: DailyTime;
-  readonly AutomaticBackupRetentionDays?: typeof Schema.Number.Type;
+  readonly AutomaticBackupRetentionDays?: typeof Schema_Number.Type;
   readonly AutoImportPolicy?: AutoImportPolicyType;
   readonly DataCompressionType?: DataCompressionType;
   readonly LogConfiguration?: LustreLogCreateConfiguration;
   readonly RootSquashConfiguration?: LustreRootSquashConfiguration;
-  readonly PerUnitStorageThroughput?: typeof Schema.Number.Type;
+  readonly PerUnitStorageThroughput?: typeof Schema_Number.Type;
   readonly MetadataConfiguration?: UpdateFileSystemLustreMetadataConfiguration;
-  readonly ThroughputCapacity?: typeof Schema.Number.Type;
+  readonly ThroughputCapacity?: typeof Schema_Number.Type;
   readonly DataReadCacheConfiguration?: LustreReadCacheConfiguration;
 };
 
 export const UpdateFileSystemOpenZFSConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AutomaticBackupRetentionDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      AutomaticBackupRetentionDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(90).annotate({
+          isLessThanOrEqualTo(90).annotate({
             expected: "a value less than or equal to 90",
           }),
         ),
       ),
-      CopyTagsToBackups: Schema.optionalKey(Schema.Boolean),
-      CopyTagsToVolumes: Schema.optionalKey(Schema.Boolean),
-      DailyAutomaticBackupStartTime: Schema.optionalKey(DailyTime),
-      ThroughputCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(8).annotate({
+      CopyTagsToBackups: optionalKey(Schema_Boolean),
+      CopyTagsToVolumes: optionalKey(Schema_Boolean),
+      DailyAutomaticBackupStartTime: optionalKey(DailyTime),
+      ThroughputCapacity: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(8).annotate({
             expected: "a value greater than or equal to 8",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
-      DiskIopsConfiguration: Schema.optionalKey(DiskIopsConfiguration),
-      AddRouteTableIds: Schema.optionalKey(
-        Schema.Array(RouteTableId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
+      DiskIopsConfiguration: optionalKey(DiskIopsConfiguration),
+      AddRouteTableIds: optionalKey(
+        Schema_Array(RouteTableId).check(isMinLength(0), isMaxLength(50)),
       ),
-      RemoveRouteTableIds: Schema.optionalKey(
-        Schema.Array(RouteTableId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      RemoveRouteTableIds: optionalKey(
+        Schema_Array(RouteTableId).check(isMinLength(0), isMaxLength(50)),
       ),
-      ReadCacheConfiguration: Schema.optionalKey(OpenZFSReadCacheConfiguration),
-      EndpointIpv6AddressRange: Schema.optionalKey(Ipv6AddressRange),
+      ReadCacheConfiguration: optionalKey(OpenZFSReadCacheConfiguration),
+      EndpointIpv6AddressRange: optionalKey(Ipv6AddressRange),
     }).annotate({ identifier: "UpdateFileSystemOpenZFSConfiguration" }),
   );
 
 export type UpdateFileSystemOpenZFSConfiguration = {
-  readonly AutomaticBackupRetentionDays?: typeof Schema.Number.Type;
-  readonly CopyTagsToBackups?: typeof Schema.Boolean.Type;
-  readonly CopyTagsToVolumes?: typeof Schema.Boolean.Type;
+  readonly AutomaticBackupRetentionDays?: typeof Schema_Number.Type;
+  readonly CopyTagsToBackups?: typeof Schema_Boolean.Type;
+  readonly CopyTagsToVolumes?: typeof Schema_Boolean.Type;
   readonly DailyAutomaticBackupStartTime?: DailyTime;
-  readonly ThroughputCapacity?: typeof Schema.Number.Type;
+  readonly ThroughputCapacity?: typeof Schema_Number.Type;
   readonly WeeklyMaintenanceStartTime?: WeeklyTime;
   readonly DiskIopsConfiguration?: DiskIopsConfiguration;
   readonly AddRouteTableIds?: ReadonlyArray<RouteTableId>;
@@ -5746,62 +6512,55 @@ export type UpdateFileSystemOpenZFSConfiguration = {
 
 export const OpenZFSFileSystemConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AutomaticBackupRetentionDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      AutomaticBackupRetentionDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(90).annotate({
+          isLessThanOrEqualTo(90).annotate({
             expected: "a value less than or equal to 90",
           }),
         ),
       ),
-      CopyTagsToBackups: Schema.optionalKey(Schema.Boolean),
-      CopyTagsToVolumes: Schema.optionalKey(Schema.Boolean),
-      DailyAutomaticBackupStartTime: Schema.optionalKey(DailyTime),
-      DeploymentType: Schema.optionalKey(OpenZFSDeploymentType),
-      ThroughputCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(8).annotate({
+      CopyTagsToBackups: optionalKey(Schema_Boolean),
+      CopyTagsToVolumes: optionalKey(Schema_Boolean),
+      DailyAutomaticBackupStartTime: optionalKey(DailyTime),
+      DeploymentType: optionalKey(OpenZFSDeploymentType),
+      ThroughputCapacity: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(8).annotate({
             expected: "a value greater than or equal to 8",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
-      DiskIopsConfiguration: Schema.optionalKey(DiskIopsConfiguration),
-      RootVolumeId: Schema.optionalKey(VolumeId),
-      PreferredSubnetId: Schema.optionalKey(SubnetId),
-      EndpointIpAddressRange: Schema.optionalKey(IpAddressRange),
-      EndpointIpv6AddressRange: Schema.optionalKey(Ipv6AddressRange),
-      RouteTableIds: Schema.optionalKey(
-        Schema.Array(RouteTableId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
+      DiskIopsConfiguration: optionalKey(DiskIopsConfiguration),
+      RootVolumeId: optionalKey(VolumeId),
+      PreferredSubnetId: optionalKey(SubnetId),
+      EndpointIpAddressRange: optionalKey(IpAddressRange),
+      EndpointIpv6AddressRange: optionalKey(Ipv6AddressRange),
+      RouteTableIds: optionalKey(
+        Schema_Array(RouteTableId).check(isMinLength(0), isMaxLength(50)),
       ),
-      EndpointIpAddress: Schema.optionalKey(IpAddress),
-      EndpointIpv6Address: Schema.optionalKey(IpAddress),
-      ReadCacheConfiguration: Schema.optionalKey(OpenZFSReadCacheConfiguration),
+      EndpointIpAddress: optionalKey(IpAddress),
+      EndpointIpv6Address: optionalKey(IpAddress),
+      ReadCacheConfiguration: optionalKey(OpenZFSReadCacheConfiguration),
     }).annotate({ identifier: "OpenZFSFileSystemConfiguration" }),
 );
 
 export type OpenZFSFileSystemConfiguration = {
-  readonly AutomaticBackupRetentionDays?: typeof Schema.Number.Type;
-  readonly CopyTagsToBackups?: typeof Schema.Boolean.Type;
-  readonly CopyTagsToVolumes?: typeof Schema.Boolean.Type;
+  readonly AutomaticBackupRetentionDays?: typeof Schema_Number.Type;
+  readonly CopyTagsToBackups?: typeof Schema_Boolean.Type;
+  readonly CopyTagsToVolumes?: typeof Schema_Boolean.Type;
   readonly DailyAutomaticBackupStartTime?: DailyTime;
   readonly DeploymentType?: OpenZFSDeploymentType;
-  readonly ThroughputCapacity?: typeof Schema.Number.Type;
+  readonly ThroughputCapacity?: typeof Schema_Number.Type;
   readonly WeeklyMaintenanceStartTime?: WeeklyTime;
   readonly DiskIopsConfiguration?: DiskIopsConfiguration;
   readonly RootVolumeId?: VolumeId;
@@ -5814,11 +6573,37 @@ export type OpenZFSFileSystemConfiguration = {
   readonly ReadCacheConfiguration?: OpenZFSReadCacheConfiguration;
 };
 
+export const SnapshotPolicySchedule = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: SnapshotPolicyScheduleName,
+    Count: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+      isLessThanOrEqualTo(1023).annotate({
+        expected: "a value less than or equal to 1023",
+      }),
+    ),
+    Prefix: optionalKey(SnapshotPolicySchedulePrefix),
+    SnapmirrorLabel: optionalKey(SnapmirrorLabel),
+    RetentionPeriod: optionalKey(SnapshotPolicyRetentionPeriod),
+  }).annotate({ identifier: "SnapshotPolicySchedule" }),
+);
+
+export type SnapshotPolicySchedule = {
+  readonly Name: SnapshotPolicyScheduleName;
+  readonly Count: typeof Schema_Number.Type;
+  readonly Prefix?: SnapshotPolicySchedulePrefix;
+  readonly SnapmirrorLabel?: SnapmirrorLabel;
+  readonly RetentionPeriod?: SnapshotPolicyRetentionPeriod;
+};
+
 export const OntapFileSystemIdentity = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Type: OntapFileSystemUserType,
-    UnixUser: Schema.optionalKey(OntapUnixFileSystemUser),
-    WindowsUser: Schema.optionalKey(OntapWindowsFileSystemUser),
+    UnixUser: optionalKey(OntapUnixFileSystemUser),
+    WindowsUser: optionalKey(OntapWindowsFileSystemUser),
   }).annotate({ identifier: "OntapFileSystemIdentity" }),
 );
 
@@ -5829,14 +6614,10 @@ export type OntapFileSystemIdentity = {
 };
 
 export const OpenZFSNfsExport = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClientConfigurations: Schema.Array(OpenZFSClientConfiguration).check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-      Schema.isMaxLength(25).annotate({
-        expected: "a value with a length of at most 25",
-      }),
+  Struct({
+    ClientConfigurations: Schema_Array(OpenZFSClientConfiguration).check(
+      isMinLength(0),
+      isMaxLength(25),
     ),
   }).annotate({ identifier: "OpenZFSNfsExport" }),
 );
@@ -5846,7 +6627,7 @@ export type OpenZFSNfsExport = {
 };
 
 export const SnaplockRetentionPeriod = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     DefaultRetention: RetentionPeriod,
     MinimumRetention: RetentionPeriod,
     MaximumRetention: RetentionPeriod,
@@ -5861,61 +6642,53 @@ export type SnaplockRetentionPeriod = {
 
 export const LustreFileSystemConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
-      DataRepositoryConfiguration: Schema.optionalKey(
-        DataRepositoryConfiguration,
-      ),
-      DeploymentType: Schema.optionalKey(LustreDeploymentType),
-      PerUnitStorageThroughput: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(12).annotate({
+    Struct({
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
+      DataRepositoryConfiguration: optionalKey(DataRepositoryConfiguration),
+      DeploymentType: optionalKey(LustreDeploymentType),
+      PerUnitStorageThroughput: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(12).annotate({
             expected: "a value greater than or equal to 12",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      MountName: Schema.optionalKey(LustreFileSystemMountName),
-      DailyAutomaticBackupStartTime: Schema.optionalKey(DailyTime),
-      AutomaticBackupRetentionDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      MountName: optionalKey(LustreFileSystemMountName),
+      DailyAutomaticBackupStartTime: optionalKey(DailyTime),
+      AutomaticBackupRetentionDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(90).annotate({
+          isLessThanOrEqualTo(90).annotate({
             expected: "a value less than or equal to 90",
           }),
         ),
       ),
-      CopyTagsToBackups: Schema.optionalKey(Schema.Boolean),
-      DriveCacheType: Schema.optionalKey(DriveCacheType),
-      DataCompressionType: Schema.optionalKey(DataCompressionType),
-      LogConfiguration: Schema.optionalKey(LustreLogConfiguration),
-      RootSquashConfiguration: Schema.optionalKey(
-        LustreRootSquashConfiguration,
-      ),
-      MetadataConfiguration: Schema.optionalKey(
-        FileSystemLustreMetadataConfiguration,
-      ),
-      EfaEnabled: Schema.optionalKey(Schema.Boolean),
-      ThroughputCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(4000).annotate({
+      CopyTagsToBackups: optionalKey(Schema_Boolean),
+      DriveCacheType: optionalKey(DriveCacheType),
+      DataCompressionType: optionalKey(DataCompressionType),
+      LogConfiguration: optionalKey(LustreLogConfiguration),
+      RootSquashConfiguration: optionalKey(LustreRootSquashConfiguration),
+      MetadataConfiguration: optionalKey(FileSystemLustreMetadataConfiguration),
+      EfaEnabled: optionalKey(Schema_Boolean),
+      ThroughputCapacity: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(4000).annotate({
             expected: "a value greater than or equal to 4000",
           }),
-          Schema.isLessThanOrEqualTo(2000000).annotate({
+          isLessThanOrEqualTo(2000000).annotate({
             expected: "a value less than or equal to 2000000",
           }),
         ),
       ),
-      DataReadCacheConfiguration: Schema.optionalKey(
-        LustreReadCacheConfiguration,
-      ),
+      DataReadCacheConfiguration: optionalKey(LustreReadCacheConfiguration),
     }).annotate({ identifier: "LustreFileSystemConfiguration" }),
 );
 
@@ -5923,71 +6696,254 @@ export type LustreFileSystemConfiguration = {
   readonly WeeklyMaintenanceStartTime?: WeeklyTime;
   readonly DataRepositoryConfiguration?: DataRepositoryConfiguration;
   readonly DeploymentType?: LustreDeploymentType;
-  readonly PerUnitStorageThroughput?: typeof Schema.Number.Type;
+  readonly PerUnitStorageThroughput?: typeof Schema_Number.Type;
   readonly MountName?: LustreFileSystemMountName;
   readonly DailyAutomaticBackupStartTime?: DailyTime;
-  readonly AutomaticBackupRetentionDays?: typeof Schema.Number.Type;
-  readonly CopyTagsToBackups?: typeof Schema.Boolean.Type;
+  readonly AutomaticBackupRetentionDays?: typeof Schema_Number.Type;
+  readonly CopyTagsToBackups?: typeof Schema_Boolean.Type;
   readonly DriveCacheType?: DriveCacheType;
   readonly DataCompressionType?: DataCompressionType;
   readonly LogConfiguration?: LustreLogConfiguration;
   readonly RootSquashConfiguration?: LustreRootSquashConfiguration;
   readonly MetadataConfiguration?: FileSystemLustreMetadataConfiguration;
-  readonly EfaEnabled?: typeof Schema.Boolean.Type;
-  readonly ThroughputCapacity?: typeof Schema.Number.Type;
+  readonly EfaEnabled?: typeof Schema_Boolean.Type;
+  readonly ThroughputCapacity?: typeof Schema_Number.Type;
   readonly DataReadCacheConfiguration?: LustreReadCacheConfiguration;
 };
 
-export const CreateSnapshotResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Snapshot: Schema.optionalKey(Snapshot),
-  }),
+export const ClusterPeer = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceARN: optionalKey(ResourceARN),
+    ClusterPeerId: optionalKey(ClusterPeerId),
+    FileSystemId: optionalKey(FileSystemId),
+    Lifecycle: optionalKey(ClusterPeerLifecycle),
+    LifecycleTransitionReason: optionalKey(LifecycleTransitionReason),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    PeerAddresses: optionalKey(
+      Schema_Array(IpAddress).check(isMinLength(1), isMaxLength(288)),
+    ),
+    PeerClusterName: optionalKey(PeerClusterName),
+    PassphraseSecretArn: optionalKey(CustomerSecretsManagerARN),
+    AllowedSvmMode: optionalKey(AllowedSvmMode),
+    AllowedSvmIds: optionalKey(
+      Schema_Array(StorageVirtualMachineId).check(
+        isMinLength(0),
+        isMaxLength(24),
+      ),
+    ),
+    Status: optionalKey(ClusterPeerStatus),
+    UUID: optionalKey(UUID),
+    AuthenticationStatus: optionalKey(ClusterPeerAuthenticationStatus),
+  }).annotate({ identifier: "ClusterPeer" }),
 );
 
-export type CreateSnapshotResponse = {
-  readonly Snapshot?: Snapshot;
+export type ClusterPeer = {
+  readonly ResourceARN?: ResourceARN;
+  readonly ClusterPeerId?: ClusterPeerId;
+  readonly FileSystemId?: FileSystemId;
+  readonly Lifecycle?: ClusterPeerLifecycle;
+  readonly LifecycleTransitionReason?: LifecycleTransitionReason;
+  readonly Tags?: ReadonlyArray<Tag>;
+  readonly PeerAddresses?: ReadonlyArray<IpAddress>;
+  readonly PeerClusterName?: PeerClusterName;
+  readonly PassphraseSecretArn?: CustomerSecretsManagerARN;
+  readonly AllowedSvmMode?: AllowedSvmMode;
+  readonly AllowedSvmIds?: ReadonlyArray<StorageVirtualMachineId>;
+  readonly Status?: ClusterPeerStatus;
+  readonly UUID?: UUID;
+  readonly AuthenticationStatus?: ClusterPeerAuthenticationStatus;
 };
 
-export const DescribeSnapshotsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Snapshots: Schema.optionalKey(
-      Schema.Array(Snapshot).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
+export const SnapmirrorPolicy = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceARN: optionalKey(ResourceARN),
+    SnapmirrorPolicyId: optionalKey(SnapmirrorPolicyId),
+    FileSystemId: optionalKey(FileSystemId),
+    StorageVirtualMachineId: optionalKey(StorageVirtualMachineId),
+    Name: optionalKey(SnapmirrorPolicyName),
+    SnapshotCopyMode: optionalKey(SnapmirrorPolicySnapshotCopyMode),
+    RetentionRules: optionalKey(
+      Schema_Array(SnapmirrorPolicyRetentionRule).check(
+        isMinLength(0),
+        isMaxLength(10),
+      ),
+    ),
+    TransferSchedule: optionalKey(SnapmirrorTransferScheduleName),
+    NetworkCompressionEnabled: optionalKey(Schema_Boolean),
+    ThrottleInKbps: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(NextToken),
-  }),
+    Scope: optionalKey(SnapmirrorPolicyScope),
+    Lifecycle: optionalKey(SnapmirrorPolicyLifecycle),
+    UUID: optionalKey(UUID),
+    LifecycleTransitionReason: optionalKey(LifecycleTransitionReason),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+  }).annotate({ identifier: "SnapmirrorPolicy" }),
 );
 
-export type DescribeSnapshotsResponse = {
-  readonly Snapshots?: ReadonlyArray<Snapshot>;
-  readonly NextToken?: NextToken;
+export type SnapmirrorPolicy = {
+  readonly ResourceARN?: ResourceARN;
+  readonly SnapmirrorPolicyId?: SnapmirrorPolicyId;
+  readonly FileSystemId?: FileSystemId;
+  readonly StorageVirtualMachineId?: StorageVirtualMachineId;
+  readonly Name?: SnapmirrorPolicyName;
+  readonly SnapshotCopyMode?: SnapmirrorPolicySnapshotCopyMode;
+  readonly RetentionRules?: ReadonlyArray<SnapmirrorPolicyRetentionRule>;
+  readonly TransferSchedule?: SnapmirrorTransferScheduleName;
+  readonly NetworkCompressionEnabled?: typeof Schema_Boolean.Type;
+  readonly ThrottleInKbps?: typeof Schema_Number.Type;
+  readonly Scope?: SnapmirrorPolicyScope;
+  readonly Lifecycle?: SnapmirrorPolicyLifecycle;
+  readonly UUID?: UUID;
+  readonly LifecycleTransitionReason?: LifecycleTransitionReason;
+  readonly Tags?: ReadonlyArray<Tag>;
 };
 
-export const UpdateSnapshotResponse = CreateSnapshotResponse;
+export const SnapmirrorRelationship = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceARN: optionalKey(ResourceARN),
+    SnapmirrorRelationshipId: optionalKey(SnapmirrorRelationshipId),
+    FileSystemId: optionalKey(FileSystemId),
+    Lifecycle: optionalKey(SnapmirrorRelationshipLifecycle),
+    LifecycleTransitionReason: optionalKey(LifecycleTransitionReason),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    Source: optionalKey(SnapmirrorSource),
+    Destination: optionalKey(SnapmirrorDestination),
+    SnapmirrorPolicy: optionalKey(SnapmirrorRelationshipPolicy),
+    TransferSchedule: optionalKey(SnapmirrorTransferScheduleName),
+    ThrottleInKbps: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    State: optionalKey(SnapmirrorRelationshipState),
+    Healthy: optionalKey(Schema_Boolean),
+    UnhealthyReason: optionalKey(SnapmirrorUnhealthyReason),
+    LagTimeInMinutes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    ExportedSnapshot: optionalKey(SnapmirrorExportedSnapshot),
+    TransferState: optionalKey(SnapmirrorTransferState),
+    UUID: optionalKey(UUID),
+  }).annotate({ identifier: "SnapmirrorRelationship" }),
+);
 
-export type UpdateSnapshotResponse = {
-  readonly Snapshot?: Snapshot;
+export type SnapmirrorRelationship = {
+  readonly ResourceARN?: ResourceARN;
+  readonly SnapmirrorRelationshipId?: SnapmirrorRelationshipId;
+  readonly FileSystemId?: FileSystemId;
+  readonly Lifecycle?: SnapmirrorRelationshipLifecycle;
+  readonly LifecycleTransitionReason?: LifecycleTransitionReason;
+  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Source?: SnapmirrorSource;
+  readonly Destination?: SnapmirrorDestination;
+  readonly SnapmirrorPolicy?: SnapmirrorRelationshipPolicy;
+  readonly TransferSchedule?: SnapmirrorTransferScheduleName;
+  readonly ThrottleInKbps?: typeof Schema_Number.Type;
+  readonly State?: SnapmirrorRelationshipState;
+  readonly Healthy?: typeof Schema_Boolean.Type;
+  readonly UnhealthyReason?: SnapmirrorUnhealthyReason;
+  readonly LagTimeInMinutes?: typeof Schema_Number.Type;
+  readonly ExportedSnapshot?: SnapmirrorExportedSnapshot;
+  readonly TransferState?: SnapmirrorTransferState;
+  readonly UUID?: UUID;
+};
+
+export const Snapshot = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceARN: optionalKey(ResourceARN),
+    SnapshotId: optionalKey(SnapshotId),
+    Name: optionalKey(SnapshotName),
+    VolumeId: optionalKey(VolumeId),
+    CreationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    Lifecycle: optionalKey(SnapshotLifecycle),
+    SnapshotType: optionalKey(SnapshotType),
+    LifecycleTransitionReason: optionalKey(LifecycleTransitionReason),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    AdministrativeActions: optionalKey(
+      Schema_Array(
+        suspend((): Codec<AdministrativeAction> => AdministrativeAction),
+      ).check(isMinLength(0), isMaxLength(50)),
+    ),
+    OntapConfiguration: optionalKey(OntapSnapshotConfiguration),
+  }).annotate({ identifier: "Snapshot" }),
+);
+
+export type Snapshot = {
+  readonly ResourceARN?: ResourceARN;
+  readonly SnapshotId?: SnapshotId;
+  readonly Name?: SnapshotName;
+  readonly VolumeId?: VolumeId;
+  readonly CreationTime?: typeof Schema_Number.Type;
+  readonly Lifecycle?: SnapshotLifecycle;
+  readonly SnapshotType?: SnapshotType;
+  readonly LifecycleTransitionReason?: LifecycleTransitionReason;
+  readonly Tags?: ReadonlyArray<Tag>;
+  readonly AdministrativeActions?: ReadonlyArray<AdministrativeAction>;
+  readonly OntapConfiguration?: OntapSnapshotConfiguration;
+};
+
+export const StorageVirtualMachinePeer = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceARN: optionalKey(ResourceARN),
+    StorageVirtualMachinePeerId: optionalKey(StorageVirtualMachinePeerId),
+    StorageVirtualMachineId: optionalKey(StorageVirtualMachineId),
+    FileSystemId: optionalKey(FileSystemId),
+    Lifecycle: optionalKey(StorageVirtualMachinePeerLifecycle),
+    LifecycleTransitionReason: optionalKey(LifecycleTransitionReason),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    PeerSvmName: optionalKey(PeerSvmName),
+    PeerSvmAlias: optionalKey(PeerSvmAlias),
+    PeerClusterName: optionalKey(PeerClusterName),
+    Applications: optionalKey(
+      Schema_Array(StorageVirtualMachinePeerApplication).check(
+        isMinLength(1),
+        isMaxLength(4),
+      ),
+    ),
+    State: optionalKey(StorageVirtualMachinePeerState),
+    UUID: optionalKey(UUID),
+  }).annotate({ identifier: "StorageVirtualMachinePeer" }),
+);
+
+export type StorageVirtualMachinePeer = {
+  readonly ResourceARN?: ResourceARN;
+  readonly StorageVirtualMachinePeerId?: StorageVirtualMachinePeerId;
+  readonly StorageVirtualMachineId?: StorageVirtualMachineId;
+  readonly FileSystemId?: FileSystemId;
+  readonly Lifecycle?: StorageVirtualMachinePeerLifecycle;
+  readonly LifecycleTransitionReason?: LifecycleTransitionReason;
+  readonly Tags?: ReadonlyArray<Tag>;
+  readonly PeerSvmName?: PeerSvmName;
+  readonly PeerSvmAlias?: PeerSvmAlias;
+  readonly PeerClusterName?: PeerClusterName;
+  readonly Applications?: ReadonlyArray<StorageVirtualMachinePeerApplication>;
+  readonly State?: StorageVirtualMachinePeerState;
+  readonly UUID?: UUID;
 };
 
 export const DeleteFileSystemRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     FileSystemId: FileSystemId,
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
-    WindowsConfiguration: Schema.optionalKey(
-      DeleteFileSystemWindowsConfiguration,
-    ),
-    LustreConfiguration: Schema.optionalKey(
-      DeleteFileSystemLustreConfiguration,
-    ),
-    OpenZFSConfiguration: Schema.optionalKey(
-      DeleteFileSystemOpenZFSConfiguration,
-    ),
+    ClientRequestToken: optionalKey(ClientRequestToken),
+    WindowsConfiguration: optionalKey(DeleteFileSystemWindowsConfiguration),
+    LustreConfiguration: optionalKey(DeleteFileSystemLustreConfiguration),
+    OpenZFSConfiguration: optionalKey(DeleteFileSystemOpenZFSConfiguration),
   }),
 );
 
@@ -6000,12 +6956,12 @@ export type DeleteFileSystemRequest = {
 };
 
 export const DeleteFileSystemResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FileSystemId: Schema.optionalKey(FileSystemId),
-    Lifecycle: Schema.optionalKey(FileSystemLifecycle),
-    WindowsResponse: Schema.optionalKey(DeleteFileSystemWindowsResponse),
-    LustreResponse: Schema.optionalKey(DeleteFileSystemLustreResponse),
-    OpenZFSResponse: Schema.optionalKey(DeleteFileSystemOpenZFSResponse),
+  Struct({
+    FileSystemId: optionalKey(FileSystemId),
+    Lifecycle: optionalKey(FileSystemLifecycle),
+    WindowsResponse: optionalKey(DeleteFileSystemWindowsResponse),
+    LustreResponse: optionalKey(DeleteFileSystemLustreResponse),
+    OpenZFSResponse: optionalKey(DeleteFileSystemOpenZFSResponse),
   }),
 );
 
@@ -6018,11 +6974,11 @@ export type DeleteFileSystemResponse = {
 };
 
 export const DeleteVolumeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+  Struct({
+    ClientRequestToken: optionalKey(ClientRequestToken),
     VolumeId: VolumeId,
-    OntapConfiguration: Schema.optionalKey(DeleteVolumeOntapConfiguration),
-    OpenZFSConfiguration: Schema.optionalKey(DeleteVolumeOpenZFSConfiguration),
+    OntapConfiguration: optionalKey(DeleteVolumeOntapConfiguration),
+    OpenZFSConfiguration: optionalKey(DeleteVolumeOpenZFSConfiguration),
   }),
 );
 
@@ -6034,10 +6990,10 @@ export type DeleteVolumeRequest = {
 };
 
 export const DeleteVolumeResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    VolumeId: Schema.optionalKey(VolumeId),
-    Lifecycle: Schema.optionalKey(VolumeLifecycle),
-    OntapResponse: Schema.optionalKey(DeleteVolumeOntapResponse),
+  Struct({
+    VolumeId: optionalKey(VolumeId),
+    Lifecycle: optionalKey(VolumeLifecycle),
+    OntapResponse: optionalKey(DeleteVolumeOntapResponse),
   }),
 );
 
@@ -6047,35 +7003,107 @@ export type DeleteVolumeResponse = {
   readonly OntapResponse?: DeleteVolumeOntapResponse;
 };
 
-export const CreateDataRepositoryAssociationRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      FileSystemId: FileSystemId,
-      FileSystemPath: Schema.optionalKey(Namespace),
-      DataRepositoryPath: ArchivePath,
-      BatchImportMetaDataOnCreate: Schema.optionalKey(Schema.Boolean),
-      ImportedFileChunkSize: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+export const OntapFileSystemConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      AutomaticBackupRetentionDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+          isLessThanOrEqualTo(90).annotate({
+            expected: "a value less than or equal to 90",
+          }),
+        ),
+      ),
+      DailyAutomaticBackupStartTime: optionalKey(DailyTime),
+      DeploymentType: optionalKey(OntapDeploymentType),
+      EndpointIpAddressRange: optionalKey(IpAddressRange),
+      Endpoints: optionalKey(FileSystemEndpoints),
+      DiskIopsConfiguration: optionalKey(DiskIopsConfiguration),
+      PreferredSubnetId: optionalKey(SubnetId),
+      RouteTableIds: optionalKey(
+        Schema_Array(RouteTableId).check(isMinLength(0), isMaxLength(50)),
+      ),
+      ThroughputCapacity: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(8).annotate({
+            expected: "a value greater than or equal to 8",
+          }),
+          isLessThanOrEqualTo(2147483647).annotate({
+            expected: "a value less than or equal to 2147483647",
+          }),
+        ),
+      ),
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
+      FsxAdminPassword: optionalKey(AdminPassword),
+      HAPairs: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(512000).annotate({
+          isLessThanOrEqualTo(12).annotate({
+            expected: "a value less than or equal to 12",
+          }),
+        ),
+      ),
+      ThroughputCapacityPerHAPair: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(128).annotate({
+            expected: "a value greater than or equal to 128",
+          }),
+          isLessThanOrEqualTo(2147483647).annotate({
+            expected: "a value less than or equal to 2147483647",
+          }),
+        ),
+      ),
+      EndpointIpv6AddressRange: optionalKey(Ipv6AddressRange),
+    }).annotate({ identifier: "OntapFileSystemConfiguration" }),
+);
+
+export type OntapFileSystemConfiguration = {
+  readonly AutomaticBackupRetentionDays?: typeof Schema_Number.Type;
+  readonly DailyAutomaticBackupStartTime?: DailyTime;
+  readonly DeploymentType?: OntapDeploymentType;
+  readonly EndpointIpAddressRange?: IpAddressRange;
+  readonly Endpoints?: FileSystemEndpoints;
+  readonly DiskIopsConfiguration?: DiskIopsConfiguration;
+  readonly PreferredSubnetId?: SubnetId;
+  readonly RouteTableIds?: ReadonlyArray<RouteTableId>;
+  readonly ThroughputCapacity?: typeof Schema_Number.Type;
+  readonly WeeklyMaintenanceStartTime?: WeeklyTime;
+  readonly FsxAdminPassword?: AdminPassword;
+  readonly HAPairs?: typeof Schema_Number.Type;
+  readonly ThroughputCapacityPerHAPair?: typeof Schema_Number.Type;
+  readonly EndpointIpv6AddressRange?: Ipv6AddressRange;
+};
+
+export const CreateDataRepositoryAssociationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      FileSystemId: FileSystemId,
+      FileSystemPath: optionalKey(Namespace),
+      DataRepositoryPath: ArchivePath,
+      BatchImportMetaDataOnCreate: optionalKey(Schema_Boolean),
+      ImportedFileChunkSize: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(512000).annotate({
             expected: "a value less than or equal to 512000",
           }),
         ),
       ),
-      S3: Schema.optionalKey(S3DataRepositoryConfiguration),
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      S3: optionalKey(S3DataRepositoryConfiguration),
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
     }),
   );
@@ -6084,8 +7112,8 @@ export type CreateDataRepositoryAssociationRequest = {
   readonly FileSystemId: FileSystemId;
   readonly FileSystemPath?: Namespace;
   readonly DataRepositoryPath: ArchivePath;
-  readonly BatchImportMetaDataOnCreate?: typeof Schema.Boolean.Type;
-  readonly ImportedFileChunkSize?: typeof Schema.Number.Type;
+  readonly BatchImportMetaDataOnCreate?: typeof Schema_Boolean.Type;
+  readonly ImportedFileChunkSize?: typeof Schema_Number.Type;
   readonly S3?: S3DataRepositoryConfiguration;
   readonly ClientRequestToken?: ClientRequestToken;
   readonly Tags?: ReadonlyArray<Tag>;
@@ -6093,81 +7121,63 @@ export type CreateDataRepositoryAssociationRequest = {
 
 export const UpdateDataRepositoryAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       AssociationId: DataRepositoryAssociationId,
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
-      ImportedFileChunkSize: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      ImportedFileChunkSize: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(512000).annotate({
+          isLessThanOrEqualTo(512000).annotate({
             expected: "a value less than or equal to 512000",
           }),
         ),
       ),
-      S3: Schema.optionalKey(S3DataRepositoryConfiguration),
+      S3: optionalKey(S3DataRepositoryConfiguration),
     }),
   );
 
 export type UpdateDataRepositoryAssociationRequest = {
   readonly AssociationId: DataRepositoryAssociationId;
   readonly ClientRequestToken?: ClientRequestToken;
-  readonly ImportedFileChunkSize?: typeof Schema.Number.Type;
+  readonly ImportedFileChunkSize?: typeof Schema_Number.Type;
   readonly S3?: S3DataRepositoryConfiguration;
 };
 
 export const DataRepositoryAssociation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AssociationId: Schema.optionalKey(DataRepositoryAssociationId),
-    ResourceARN: Schema.optionalKey(ResourceARN),
-    FileSystemId: Schema.optionalKey(FileSystemId),
-    Lifecycle: Schema.optionalKey(DataRepositoryLifecycle),
-    FailureDetails: Schema.optionalKey(DataRepositoryFailureDetails),
-    FileSystemPath: Schema.optionalKey(Namespace),
-    DataRepositoryPath: Schema.optionalKey(ArchivePath),
-    BatchImportMetaDataOnCreate: Schema.optionalKey(Schema.Boolean),
-    ImportedFileChunkSize: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    AssociationId: optionalKey(DataRepositoryAssociationId),
+    ResourceARN: optionalKey(ResourceARN),
+    FileSystemId: optionalKey(FileSystemId),
+    Lifecycle: optionalKey(DataRepositoryLifecycle),
+    FailureDetails: optionalKey(DataRepositoryFailureDetails),
+    FileSystemPath: optionalKey(Namespace),
+    DataRepositoryPath: optionalKey(ArchivePath),
+    BatchImportMetaDataOnCreate: optionalKey(Schema_Boolean),
+    ImportedFileChunkSize: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(512000).annotate({
+        isLessThanOrEqualTo(512000).annotate({
           expected: "a value less than or equal to 512000",
         }),
       ),
     ),
-    S3: Schema.optionalKey(S3DataRepositoryConfiguration),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    S3: optionalKey(S3DataRepositoryConfiguration),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    CreationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CreationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    FileCacheId: optionalKey(FileCacheId),
+    FileCachePath: optionalKey(Namespace),
+    DataRepositorySubdirectories: optionalKey(
+      Schema_Array(Namespace).check(isMinLength(0), isMaxLength(500)),
     ),
-    FileCacheId: Schema.optionalKey(FileCacheId),
-    FileCachePath: Schema.optionalKey(Namespace),
-    DataRepositorySubdirectories: Schema.optionalKey(
-      Schema.Array(Namespace).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(500).annotate({
-          expected: "a value with a length of at most 500",
-        }),
-      ),
-    ),
-    NFS: Schema.optionalKey(NFSDataRepositoryConfiguration),
+    NFS: optionalKey(NFSDataRepositoryConfiguration),
   }).annotate({ identifier: "DataRepositoryAssociation" }),
 );
 
@@ -6179,11 +7189,11 @@ export type DataRepositoryAssociation = {
   readonly FailureDetails?: DataRepositoryFailureDetails;
   readonly FileSystemPath?: Namespace;
   readonly DataRepositoryPath?: ArchivePath;
-  readonly BatchImportMetaDataOnCreate?: typeof Schema.Boolean.Type;
-  readonly ImportedFileChunkSize?: typeof Schema.Number.Type;
+  readonly BatchImportMetaDataOnCreate?: typeof Schema_Boolean.Type;
+  readonly ImportedFileChunkSize?: typeof Schema_Number.Type;
   readonly S3?: S3DataRepositoryConfiguration;
   readonly Tags?: ReadonlyArray<Tag>;
-  readonly CreationTime?: typeof Schema.Number.Type;
+  readonly CreationTime?: typeof Schema_Number.Type;
   readonly FileCacheId?: FileCacheId;
   readonly FileCachePath?: Namespace;
   readonly DataRepositorySubdirectories?: ReadonlyArray<Namespace>;
@@ -6191,58 +7201,31 @@ export type DataRepositoryAssociation = {
 };
 
 export const CreateFileCacheRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+  Struct({
+    ClientRequestToken: optionalKey(ClientRequestToken),
     FileCacheType: FileCacheType,
     FileCacheTypeVersion: FileSystemTypeVersion,
-    StorageCapacity: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(0).annotate({
+    StorageCapacity: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema.isLessThanOrEqualTo(2147483647).annotate({
+      isLessThanOrEqualTo(2147483647).annotate({
         expected: "a value less than or equal to 2147483647",
       }),
     ),
-    SubnetIds: Schema.Array(SubnetId).check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
+    SubnetIds: Schema_Array(SubnetId).check(isMinLength(0), isMaxLength(50)),
+    SecurityGroupIds: optionalKey(
+      Schema_Array(SecurityGroupId).check(isMinLength(0), isMaxLength(50)),
     ),
-    SecurityGroupIds: Schema.optionalKey(
-      Schema.Array(SecurityGroupId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    CopyTagsToDataRepositoryAssociations: Schema.optionalKey(Schema.Boolean),
-    KmsKeyId: Schema.optionalKey(KmsKeyId),
-    LustreConfiguration: Schema.optionalKey(CreateFileCacheLustreConfiguration),
-    DataRepositoryAssociations: Schema.optionalKey(
-      Schema.Array(FileCacheDataRepositoryAssociation).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(8).annotate({
-          expected: "a value with a length of at most 8",
-        }),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    CopyTagsToDataRepositoryAssociations: optionalKey(Schema_Boolean),
+    KmsKeyId: optionalKey(KmsKeyId),
+    LustreConfiguration: optionalKey(CreateFileCacheLustreConfiguration),
+    DataRepositoryAssociations: optionalKey(
+      Schema_Array(FileCacheDataRepositoryAssociation).check(
+        isMinLength(0),
+        isMaxLength(8),
       ),
     ),
   }),
@@ -6252,141 +7235,44 @@ export type CreateFileCacheRequest = {
   readonly ClientRequestToken?: ClientRequestToken;
   readonly FileCacheType: FileCacheType;
   readonly FileCacheTypeVersion: FileSystemTypeVersion;
-  readonly StorageCapacity: typeof Schema.Number.Type;
+  readonly StorageCapacity: typeof Schema_Number.Type;
   readonly SubnetIds: ReadonlyArray<SubnetId>;
   readonly SecurityGroupIds?: ReadonlyArray<SecurityGroupId>;
   readonly Tags?: ReadonlyArray<Tag>;
-  readonly CopyTagsToDataRepositoryAssociations?: typeof Schema.Boolean.Type;
+  readonly CopyTagsToDataRepositoryAssociations?: typeof Schema_Boolean.Type;
   readonly KmsKeyId?: KmsKeyId;
   readonly LustreConfiguration?: CreateFileCacheLustreConfiguration;
   readonly DataRepositoryAssociations?: ReadonlyArray<FileCacheDataRepositoryAssociation>;
 };
 
-export const OntapFileSystemConfiguration = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Struct({
-      AutomaticBackupRetentionDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
-            expected: "a value greater than or equal to 0",
-          }),
-          Schema.isLessThanOrEqualTo(90).annotate({
-            expected: "a value less than or equal to 90",
-          }),
-        ),
-      ),
-      DailyAutomaticBackupStartTime: Schema.optionalKey(DailyTime),
-      DeploymentType: Schema.optionalKey(OntapDeploymentType),
-      EndpointIpAddressRange: Schema.optionalKey(IpAddressRange),
-      Endpoints: Schema.optionalKey(FileSystemEndpoints),
-      DiskIopsConfiguration: Schema.optionalKey(DiskIopsConfiguration),
-      PreferredSubnetId: Schema.optionalKey(SubnetId),
-      RouteTableIds: Schema.optionalKey(
-        Schema.Array(RouteTableId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
-      ),
-      ThroughputCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(8).annotate({
-            expected: "a value greater than or equal to 8",
-          }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
-            expected: "a value less than or equal to 2147483647",
-          }),
-        ),
-      ),
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
-      FsxAdminPassword: Schema.optionalKey(AdminPassword),
-      HAPairs: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
-            expected: "a value greater than or equal to 1",
-          }),
-          Schema.isLessThanOrEqualTo(12).annotate({
-            expected: "a value less than or equal to 12",
-          }),
-        ),
-      ),
-      ThroughputCapacityPerHAPair: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(128).annotate({
-            expected: "a value greater than or equal to 128",
-          }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
-            expected: "a value less than or equal to 2147483647",
-          }),
-        ),
-      ),
-      EndpointIpv6AddressRange: Schema.optionalKey(Ipv6AddressRange),
-    }).annotate({ identifier: "OntapFileSystemConfiguration" }),
-);
-
-export type OntapFileSystemConfiguration = {
-  readonly AutomaticBackupRetentionDays?: typeof Schema.Number.Type;
-  readonly DailyAutomaticBackupStartTime?: DailyTime;
-  readonly DeploymentType?: OntapDeploymentType;
-  readonly EndpointIpAddressRange?: IpAddressRange;
-  readonly Endpoints?: FileSystemEndpoints;
-  readonly DiskIopsConfiguration?: DiskIopsConfiguration;
-  readonly PreferredSubnetId?: SubnetId;
-  readonly RouteTableIds?: ReadonlyArray<RouteTableId>;
-  readonly ThroughputCapacity?: typeof Schema.Number.Type;
-  readonly WeeklyMaintenanceStartTime?: WeeklyTime;
-  readonly FsxAdminPassword?: AdminPassword;
-  readonly HAPairs?: typeof Schema.Number.Type;
-  readonly ThroughputCapacityPerHAPair?: typeof Schema.Number.Type;
-  readonly EndpointIpv6AddressRange?: Ipv6AddressRange;
-};
-
 export const CreateDataRepositoryTaskRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       Type: DataRepositoryTaskType,
-      Paths: Schema.optionalKey(
-        Schema.Array(DataRepositoryTaskPath).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
+      Paths: optionalKey(
+        Schema_Array(DataRepositoryTaskPath).check(
+          isMinLength(0),
+          isMaxLength(100),
         ),
       ),
       FileSystemId: FileSystemId,
       Report: CompletionReport,
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
-      CapacityToRelease: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      CapacityToRelease: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      ReleaseConfiguration: Schema.optionalKey(ReleaseConfiguration),
+      ReleaseConfiguration: optionalKey(ReleaseConfiguration),
     }),
 );
 
@@ -6397,66 +7283,49 @@ export type CreateDataRepositoryTaskRequest = {
   readonly Report: CompletionReport;
   readonly ClientRequestToken?: ClientRequestToken;
   readonly Tags?: ReadonlyArray<Tag>;
-  readonly CapacityToRelease?: typeof Schema.Number.Type;
+  readonly CapacityToRelease?: typeof Schema_Number.Type;
   readonly ReleaseConfiguration?: ReleaseConfiguration;
 };
 
 export const DataRepositoryTask = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TaskId: TaskId,
     Lifecycle: DataRepositoryTaskLifecycle,
     Type: DataRepositoryTaskType,
-    CreationTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    CreationTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    StartTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    StartTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    EndTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    ResourceARN: optionalKey(ResourceARN),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    FileSystemId: optionalKey(FileSystemId),
+    Paths: optionalKey(
+      Schema_Array(DataRepositoryTaskPath).check(
+        isMinLength(0),
+        isMaxLength(100),
       ),
     ),
-    EndTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    ResourceARN: Schema.optionalKey(ResourceARN),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    FileSystemId: Schema.optionalKey(FileSystemId),
-    Paths: Schema.optionalKey(
-      Schema.Array(DataRepositoryTaskPath).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-    ),
-    FailureDetails: Schema.optionalKey(DataRepositoryTaskFailureDetails),
-    Status: Schema.optionalKey(DataRepositoryTaskStatus),
-    Report: Schema.optionalKey(CompletionReport),
-    CapacityToRelease: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    FailureDetails: optionalKey(DataRepositoryTaskFailureDetails),
+    Status: optionalKey(DataRepositoryTaskStatus),
+    Report: optionalKey(CompletionReport),
+    CapacityToRelease: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    FileCacheId: Schema.optionalKey(FileCacheId),
-    ReleaseConfiguration: Schema.optionalKey(ReleaseConfiguration),
+    FileCacheId: optionalKey(FileCacheId),
+    ReleaseConfiguration: optionalKey(ReleaseConfiguration),
   }).annotate({ identifier: "DataRepositoryTask" }),
 );
 
@@ -6464,9 +7333,9 @@ export type DataRepositoryTask = {
   readonly TaskId: TaskId;
   readonly Lifecycle: DataRepositoryTaskLifecycle;
   readonly Type: DataRepositoryTaskType;
-  readonly CreationTime: typeof Schema.Number.Type;
-  readonly StartTime?: typeof Schema.Number.Type;
-  readonly EndTime?: typeof Schema.Number.Type;
+  readonly CreationTime: typeof Schema_Number.Type;
+  readonly StartTime?: typeof Schema_Number.Type;
+  readonly EndTime?: typeof Schema_Number.Type;
   readonly ResourceARN?: ResourceARN;
   readonly Tags?: ReadonlyArray<Tag>;
   readonly FileSystemId?: FileSystemId;
@@ -6474,32 +7343,63 @@ export type DataRepositoryTask = {
   readonly FailureDetails?: DataRepositoryTaskFailureDetails;
   readonly Status?: DataRepositoryTaskStatus;
   readonly Report?: CompletionReport;
-  readonly CapacityToRelease?: typeof Schema.Number.Type;
+  readonly CapacityToRelease?: typeof Schema_Number.Type;
   readonly FileCacheId?: FileCacheId;
   readonly ReleaseConfiguration?: ReleaseConfiguration;
 };
 
+export const StorageVirtualMachine = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ActiveDirectoryConfiguration: optionalKey(SvmActiveDirectoryConfiguration),
+    CreationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    Endpoints: optionalKey(SvmEndpoints),
+    FileSystemId: optionalKey(FileSystemId),
+    Lifecycle: optionalKey(StorageVirtualMachineLifecycle),
+    Name: optionalKey(StorageVirtualMachineName),
+    ResourceARN: optionalKey(ResourceARN),
+    StorageVirtualMachineId: optionalKey(StorageVirtualMachineId),
+    Subtype: optionalKey(StorageVirtualMachineSubtype),
+    UUID: optionalKey(UUID),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    LifecycleTransitionReason: optionalKey(LifecycleTransitionReason),
+    RootVolumeSecurityStyle: optionalKey(
+      StorageVirtualMachineRootVolumeSecurityStyle,
+    ),
+  }).annotate({ identifier: "StorageVirtualMachine" }),
+);
+
+export type StorageVirtualMachine = {
+  readonly ActiveDirectoryConfiguration?: SvmActiveDirectoryConfiguration;
+  readonly CreationTime?: typeof Schema_Number.Type;
+  readonly Endpoints?: SvmEndpoints;
+  readonly FileSystemId?: FileSystemId;
+  readonly Lifecycle?: StorageVirtualMachineLifecycle;
+  readonly Name?: StorageVirtualMachineName;
+  readonly ResourceARN?: ResourceARN;
+  readonly StorageVirtualMachineId?: StorageVirtualMachineId;
+  readonly Subtype?: StorageVirtualMachineSubtype;
+  readonly UUID?: UUID;
+  readonly Tags?: ReadonlyArray<Tag>;
+  readonly LifecycleTransitionReason?: LifecycleTransitionReason;
+  readonly RootVolumeSecurityStyle?: StorageVirtualMachineRootVolumeSecurityStyle;
+};
+
 export const CreateStorageVirtualMachineRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ActiveDirectoryConfiguration: Schema.optionalKey(
+    Struct({
+      ActiveDirectoryConfiguration: optionalKey(
         CreateSvmActiveDirectoryConfiguration,
       ),
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+      ClientRequestToken: optionalKey(ClientRequestToken),
       FileSystemId: FileSystemId,
       Name: StorageVirtualMachineName,
-      SvmAdminPassword: Schema.optionalKey(AdminPassword),
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      SvmAdminPassword: optionalKey(AdminPassword),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
-      RootVolumeSecurityStyle: Schema.optionalKey(
+      RootVolumeSecurityStyle: optionalKey(
         StorageVirtualMachineRootVolumeSecurityStyle,
       ),
     }),
@@ -6517,13 +7417,13 @@ export type CreateStorageVirtualMachineRequest = {
 
 export const UpdateStorageVirtualMachineRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ActiveDirectoryConfiguration: Schema.optionalKey(
+    Struct({
+      ActiveDirectoryConfiguration: optionalKey(
         UpdateSvmActiveDirectoryConfiguration,
       ),
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+      ClientRequestToken: optionalKey(ClientRequestToken),
       StorageVirtualMachineId: StorageVirtualMachineId,
-      SvmAdminPassword: Schema.optionalKey(AdminPassword),
+      SvmAdminPassword: optionalKey(AdminPassword),
     }),
   );
 
@@ -6534,125 +7434,45 @@ export type UpdateStorageVirtualMachineRequest = {
   readonly SvmAdminPassword?: AdminPassword;
 };
 
-export const StorageVirtualMachine = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ActiveDirectoryConfiguration: Schema.optionalKey(
-      SvmActiveDirectoryConfiguration,
-    ),
-    CreationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    Endpoints: Schema.optionalKey(SvmEndpoints),
-    FileSystemId: Schema.optionalKey(FileSystemId),
-    Lifecycle: Schema.optionalKey(StorageVirtualMachineLifecycle),
-    Name: Schema.optionalKey(StorageVirtualMachineName),
-    ResourceARN: Schema.optionalKey(ResourceARN),
-    StorageVirtualMachineId: Schema.optionalKey(StorageVirtualMachineId),
-    Subtype: Schema.optionalKey(StorageVirtualMachineSubtype),
-    UUID: Schema.optionalKey(UUID),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    LifecycleTransitionReason: Schema.optionalKey(LifecycleTransitionReason),
-    RootVolumeSecurityStyle: Schema.optionalKey(
-      StorageVirtualMachineRootVolumeSecurityStyle,
-    ),
-  }).annotate({ identifier: "StorageVirtualMachine" }),
-);
-
-export type StorageVirtualMachine = {
-  readonly ActiveDirectoryConfiguration?: SvmActiveDirectoryConfiguration;
-  readonly CreationTime?: typeof Schema.Number.Type;
-  readonly Endpoints?: SvmEndpoints;
-  readonly FileSystemId?: FileSystemId;
-  readonly Lifecycle?: StorageVirtualMachineLifecycle;
-  readonly Name?: StorageVirtualMachineName;
-  readonly ResourceARN?: ResourceARN;
-  readonly StorageVirtualMachineId?: StorageVirtualMachineId;
-  readonly Subtype?: StorageVirtualMachineSubtype;
-  readonly UUID?: UUID;
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly LifecycleTransitionReason?: LifecycleTransitionReason;
-  readonly RootVolumeSecurityStyle?: StorageVirtualMachineRootVolumeSecurityStyle;
-};
-
 export const FileCacheCreating = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    OwnerId: Schema.optionalKey(AWSAccountId),
-    CreationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    OwnerId: optionalKey(AWSAccountId),
+    CreationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    FileCacheId: Schema.optionalKey(FileCacheId),
-    FileCacheType: Schema.optionalKey(FileCacheType),
-    FileCacheTypeVersion: Schema.optionalKey(FileSystemTypeVersion),
-    Lifecycle: Schema.optionalKey(FileCacheLifecycle),
-    FailureDetails: Schema.optionalKey(FileCacheFailureDetails),
-    StorageCapacity: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    FileCacheId: optionalKey(FileCacheId),
+    FileCacheType: optionalKey(FileCacheType),
+    FileCacheTypeVersion: optionalKey(FileSystemTypeVersion),
+    Lifecycle: optionalKey(FileCacheLifecycle),
+    FailureDetails: optionalKey(FileCacheFailureDetails),
+    StorageCapacity: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    VpcId: Schema.optionalKey(VpcId),
-    SubnetIds: Schema.optionalKey(
-      Schema.Array(SubnetId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    VpcId: optionalKey(VpcId),
+    SubnetIds: optionalKey(
+      Schema_Array(SubnetId).check(isMinLength(0), isMaxLength(50)),
     ),
-    NetworkInterfaceIds: Schema.optionalKey(
-      Schema.Array(NetworkInterfaceId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    NetworkInterfaceIds: optionalKey(
+      Schema_Array(NetworkInterfaceId).check(isMinLength(0), isMaxLength(50)),
     ),
-    DNSName: Schema.optionalKey(DNSName),
-    KmsKeyId: Schema.optionalKey(KmsKeyId),
-    ResourceARN: Schema.optionalKey(ResourceARN),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    CopyTagsToDataRepositoryAssociations: Schema.optionalKey(Schema.Boolean),
-    LustreConfiguration: Schema.optionalKey(FileCacheLustreConfiguration),
-    DataRepositoryAssociationIds: Schema.optionalKey(
-      Schema.Array(DataRepositoryAssociationId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
+    DNSName: optionalKey(DNSName),
+    KmsKeyId: optionalKey(KmsKeyId),
+    ResourceARN: optionalKey(ResourceARN),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    CopyTagsToDataRepositoryAssociations: optionalKey(Schema_Boolean),
+    LustreConfiguration: optionalKey(FileCacheLustreConfiguration),
+    DataRepositoryAssociationIds: optionalKey(
+      Schema_Array(DataRepositoryAssociationId).check(
+        isMinLength(0),
+        isMaxLength(50),
       ),
     ),
   }).annotate({ identifier: "FileCacheCreating" }),
@@ -6660,13 +7480,13 @@ export const FileCacheCreating = /* @__PURE__ */ initializeSchema(() =>
 
 export type FileCacheCreating = {
   readonly OwnerId?: AWSAccountId;
-  readonly CreationTime?: typeof Schema.Number.Type;
+  readonly CreationTime?: typeof Schema_Number.Type;
   readonly FileCacheId?: FileCacheId;
   readonly FileCacheType?: FileCacheType;
   readonly FileCacheTypeVersion?: FileSystemTypeVersion;
   readonly Lifecycle?: FileCacheLifecycle;
   readonly FailureDetails?: FileCacheFailureDetails;
-  readonly StorageCapacity?: typeof Schema.Number.Type;
+  readonly StorageCapacity?: typeof Schema_Number.Type;
   readonly VpcId?: VpcId;
   readonly SubnetIds?: ReadonlyArray<SubnetId>;
   readonly NetworkInterfaceIds?: ReadonlyArray<NetworkInterfaceId>;
@@ -6674,68 +7494,48 @@ export type FileCacheCreating = {
   readonly KmsKeyId?: KmsKeyId;
   readonly ResourceARN?: ResourceARN;
   readonly Tags?: ReadonlyArray<Tag>;
-  readonly CopyTagsToDataRepositoryAssociations?: typeof Schema.Boolean.Type;
+  readonly CopyTagsToDataRepositoryAssociations?: typeof Schema_Boolean.Type;
   readonly LustreConfiguration?: FileCacheLustreConfiguration;
   readonly DataRepositoryAssociationIds?: ReadonlyArray<DataRepositoryAssociationId>;
 };
 
 export const FileCache = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    OwnerId: Schema.optionalKey(AWSAccountId),
-    CreationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    OwnerId: optionalKey(AWSAccountId),
+    CreationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    FileCacheId: Schema.optionalKey(FileCacheId),
-    FileCacheType: Schema.optionalKey(FileCacheType),
-    FileCacheTypeVersion: Schema.optionalKey(FileSystemTypeVersion),
-    Lifecycle: Schema.optionalKey(FileCacheLifecycle),
-    FailureDetails: Schema.optionalKey(FileCacheFailureDetails),
-    StorageCapacity: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    FileCacheId: optionalKey(FileCacheId),
+    FileCacheType: optionalKey(FileCacheType),
+    FileCacheTypeVersion: optionalKey(FileSystemTypeVersion),
+    Lifecycle: optionalKey(FileCacheLifecycle),
+    FailureDetails: optionalKey(FileCacheFailureDetails),
+    StorageCapacity: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    VpcId: Schema.optionalKey(VpcId),
-    SubnetIds: Schema.optionalKey(
-      Schema.Array(SubnetId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    VpcId: optionalKey(VpcId),
+    SubnetIds: optionalKey(
+      Schema_Array(SubnetId).check(isMinLength(0), isMaxLength(50)),
     ),
-    NetworkInterfaceIds: Schema.optionalKey(
-      Schema.Array(NetworkInterfaceId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    NetworkInterfaceIds: optionalKey(
+      Schema_Array(NetworkInterfaceId).check(isMinLength(0), isMaxLength(50)),
     ),
-    DNSName: Schema.optionalKey(DNSName),
-    KmsKeyId: Schema.optionalKey(KmsKeyId),
-    ResourceARN: Schema.optionalKey(ResourceARN),
-    LustreConfiguration: Schema.optionalKey(FileCacheLustreConfiguration),
-    DataRepositoryAssociationIds: Schema.optionalKey(
-      Schema.Array(DataRepositoryAssociationId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
+    DNSName: optionalKey(DNSName),
+    KmsKeyId: optionalKey(KmsKeyId),
+    ResourceARN: optionalKey(ResourceARN),
+    LustreConfiguration: optionalKey(FileCacheLustreConfiguration),
+    DataRepositoryAssociationIds: optionalKey(
+      Schema_Array(DataRepositoryAssociationId).check(
+        isMinLength(0),
+        isMaxLength(50),
       ),
     ),
   }).annotate({ identifier: "FileCache" }),
@@ -6743,13 +7543,13 @@ export const FileCache = /* @__PURE__ */ initializeSchema(() =>
 
 export type FileCache = {
   readonly OwnerId?: AWSAccountId;
-  readonly CreationTime?: typeof Schema.Number.Type;
+  readonly CreationTime?: typeof Schema_Number.Type;
   readonly FileCacheId?: FileCacheId;
   readonly FileCacheType?: FileCacheType;
   readonly FileCacheTypeVersion?: FileSystemTypeVersion;
   readonly Lifecycle?: FileCacheLifecycle;
   readonly FailureDetails?: FileCacheFailureDetails;
-  readonly StorageCapacity?: typeof Schema.Number.Type;
+  readonly StorageCapacity?: typeof Schema_Number.Type;
   readonly VpcId?: VpcId;
   readonly SubnetIds?: ReadonlyArray<SubnetId>;
   readonly NetworkInterfaceIds?: ReadonlyArray<NetworkInterfaceId>;
@@ -6761,40 +7561,34 @@ export type FileCache = {
 };
 
 export const UpdateFileSystemRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     FileSystemId: FileSystemId,
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
-    StorageCapacity: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    ClientRequestToken: optionalKey(ClientRequestToken),
+    StorageCapacity: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    WindowsConfiguration: Schema.optionalKey(
-      UpdateFileSystemWindowsConfiguration,
-    ),
-    LustreConfiguration: Schema.optionalKey(
-      UpdateFileSystemLustreConfiguration,
-    ),
-    OntapConfiguration: Schema.optionalKey(UpdateFileSystemOntapConfiguration),
-    OpenZFSConfiguration: Schema.optionalKey(
-      UpdateFileSystemOpenZFSConfiguration,
-    ),
-    StorageType: Schema.optionalKey(StorageType),
-    FileSystemTypeVersion: Schema.optionalKey(FileSystemTypeVersion),
-    NetworkType: Schema.optionalKey(NetworkType),
+    WindowsConfiguration: optionalKey(UpdateFileSystemWindowsConfiguration),
+    LustreConfiguration: optionalKey(UpdateFileSystemLustreConfiguration),
+    OntapConfiguration: optionalKey(UpdateFileSystemOntapConfiguration),
+    OpenZFSConfiguration: optionalKey(UpdateFileSystemOpenZFSConfiguration),
+    StorageType: optionalKey(StorageType),
+    FileSystemTypeVersion: optionalKey(FileSystemTypeVersion),
+    NetworkType: optionalKey(NetworkType),
   }),
 );
 
 export type UpdateFileSystemRequest = {
   readonly FileSystemId: FileSystemId;
   readonly ClientRequestToken?: ClientRequestToken;
-  readonly StorageCapacity?: typeof Schema.Number.Type;
+  readonly StorageCapacity?: typeof Schema_Number.Type;
   readonly WindowsConfiguration?: UpdateFileSystemWindowsConfiguration;
   readonly LustreConfiguration?: UpdateFileSystemLustreConfiguration;
   readonly OntapConfiguration?: UpdateFileSystemOntapConfiguration;
@@ -6804,9 +7598,74 @@ export type UpdateFileSystemRequest = {
   readonly NetworkType?: NetworkType;
 };
 
+export const CreateSnapshotPolicyRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      FileSystemId: optionalKey(FileSystemId),
+      StorageVirtualMachineId: optionalKey(StorageVirtualMachineId),
+      Name: SnapshotPolicyName,
+      Enabled: optionalKey(Schema_Boolean),
+      Schedules: Schema_Array(SnapshotPolicySchedule).check(
+        isMinLength(1),
+        isMaxLength(5),
+      ),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
+      ),
+    }),
+);
+
+export type CreateSnapshotPolicyRequest = {
+  readonly ClientRequestToken?: ClientRequestToken;
+  readonly FileSystemId?: FileSystemId;
+  readonly StorageVirtualMachineId?: StorageVirtualMachineId;
+  readonly Name: SnapshotPolicyName;
+  readonly Enabled?: typeof Schema_Boolean.Type;
+  readonly Schedules: ReadonlyArray<SnapshotPolicySchedule>;
+  readonly Tags?: ReadonlyArray<Tag>;
+};
+
+export const SnapshotPolicy = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceARN: optionalKey(ResourceARN),
+    SnapshotPolicyId: optionalKey(SnapshotPolicyId),
+    FileSystemId: optionalKey(FileSystemId),
+    StorageVirtualMachineId: optionalKey(StorageVirtualMachineId),
+    Name: optionalKey(SnapshotPolicyName),
+    Enabled: optionalKey(Schema_Boolean),
+    Schedules: optionalKey(
+      Schema_Array(SnapshotPolicySchedule).check(
+        isMinLength(1),
+        isMaxLength(5),
+      ),
+    ),
+    Scope: optionalKey(SnapshotPolicyScope),
+    Lifecycle: optionalKey(SnapshotPolicyLifecycle),
+    UUID: optionalKey(UUID),
+    LifecycleTransitionReason: optionalKey(LifecycleTransitionReason),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+  }).annotate({ identifier: "SnapshotPolicy" }),
+);
+
+export type SnapshotPolicy = {
+  readonly ResourceARN?: ResourceARN;
+  readonly SnapshotPolicyId?: SnapshotPolicyId;
+  readonly FileSystemId?: FileSystemId;
+  readonly StorageVirtualMachineId?: StorageVirtualMachineId;
+  readonly Name?: SnapshotPolicyName;
+  readonly Enabled?: typeof Schema_Boolean.Type;
+  readonly Schedules?: ReadonlyArray<SnapshotPolicySchedule>;
+  readonly Scope?: SnapshotPolicyScope;
+  readonly Lifecycle?: SnapshotPolicyLifecycle;
+  readonly UUID?: UUID;
+  readonly LifecycleTransitionReason?: LifecycleTransitionReason;
+  readonly Tags?: ReadonlyArray<Tag>;
+};
+
 export const CreateAndAttachS3AccessPointOntapConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       VolumeId: VolumeId,
       FileSystemIdentity: OntapFileSystemIdentity,
     }).annotate({
@@ -6821,9 +7680,9 @@ export type CreateAndAttachS3AccessPointOntapConfiguration = {
 
 export const S3AccessPointOntapConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      VolumeId: Schema.optionalKey(VolumeId),
-      FileSystemIdentity: Schema.optionalKey(OntapFileSystemIdentity),
+    Struct({
+      VolumeId: optionalKey(VolumeId),
+      FileSystemIdentity: optionalKey(OntapFileSystemIdentity),
     }).annotate({ identifier: "S3AccessPointOntapConfiguration" }),
 );
 
@@ -6834,65 +7693,52 @@ export type S3AccessPointOntapConfiguration = {
 
 export const CreateOpenZFSVolumeConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ParentVolumeId: VolumeId,
-      StorageCapacityReservationGiB: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(-1).annotate({
+      StorageCapacityReservationGiB: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(-1).annotate({
             expected: "a value greater than or equal to -1",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      StorageCapacityQuotaGiB: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(-1).annotate({
+      StorageCapacityQuotaGiB: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(-1).annotate({
             expected: "a value greater than or equal to -1",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      RecordSizeKiB: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(4).annotate({
+      RecordSizeKiB: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(4).annotate({
             expected: "a value greater than or equal to 4",
           }),
-          Schema.isLessThanOrEqualTo(4096).annotate({
+          isLessThanOrEqualTo(4096).annotate({
             expected: "a value less than or equal to 4096",
           }),
         ),
       ),
-      DataCompressionType: Schema.optionalKey(OpenZFSDataCompressionType),
-      CopyTagsToSnapshots: Schema.optionalKey(Schema.Boolean),
-      OriginSnapshot: Schema.optionalKey(
-        CreateOpenZFSOriginSnapshotConfiguration,
+      DataCompressionType: optionalKey(OpenZFSDataCompressionType),
+      CopyTagsToSnapshots: optionalKey(Schema_Boolean),
+      OriginSnapshot: optionalKey(CreateOpenZFSOriginSnapshotConfiguration),
+      ReadOnly: optionalKey(Schema_Boolean),
+      NfsExports: optionalKey(
+        Schema_Array(OpenZFSNfsExport).check(isMinLength(0), isMaxLength(1)),
       ),
-      ReadOnly: Schema.optionalKey(Schema.Boolean),
-      NfsExports: Schema.optionalKey(
-        Schema.Array(OpenZFSNfsExport).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
-        ),
-      ),
-      UserAndGroupQuotas: Schema.optionalKey(
-        Schema.Array(OpenZFSUserOrGroupQuota).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(500).annotate({
-            expected: "a value with a length of at most 500",
-          }),
+      UserAndGroupQuotas: optionalKey(
+        Schema_Array(OpenZFSUserOrGroupQuota).check(
+          isMinLength(0),
+          isMaxLength(500),
         ),
       ),
     }).annotate({ identifier: "CreateOpenZFSVolumeConfiguration" }),
@@ -6900,224 +7746,191 @@ export const CreateOpenZFSVolumeConfiguration =
 
 export type CreateOpenZFSVolumeConfiguration = {
   readonly ParentVolumeId: VolumeId;
-  readonly StorageCapacityReservationGiB?: typeof Schema.Number.Type;
-  readonly StorageCapacityQuotaGiB?: typeof Schema.Number.Type;
-  readonly RecordSizeKiB?: typeof Schema.Number.Type;
+  readonly StorageCapacityReservationGiB?: typeof Schema_Number.Type;
+  readonly StorageCapacityQuotaGiB?: typeof Schema_Number.Type;
+  readonly RecordSizeKiB?: typeof Schema_Number.Type;
   readonly DataCompressionType?: OpenZFSDataCompressionType;
-  readonly CopyTagsToSnapshots?: typeof Schema.Boolean.Type;
+  readonly CopyTagsToSnapshots?: typeof Schema_Boolean.Type;
   readonly OriginSnapshot?: CreateOpenZFSOriginSnapshotConfiguration;
-  readonly ReadOnly?: typeof Schema.Boolean.Type;
+  readonly ReadOnly?: typeof Schema_Boolean.Type;
   readonly NfsExports?: ReadonlyArray<OpenZFSNfsExport>;
   readonly UserAndGroupQuotas?: ReadonlyArray<OpenZFSUserOrGroupQuota>;
 };
 
 export const UpdateOpenZFSVolumeConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      StorageCapacityReservationGiB: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(-1).annotate({
+    Struct({
+      StorageCapacityReservationGiB: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(-1).annotate({
             expected: "a value greater than or equal to -1",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      StorageCapacityQuotaGiB: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(-1).annotate({
+      StorageCapacityQuotaGiB: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(-1).annotate({
             expected: "a value greater than or equal to -1",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      RecordSizeKiB: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(4).annotate({
+      RecordSizeKiB: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(4).annotate({
             expected: "a value greater than or equal to 4",
           }),
-          Schema.isLessThanOrEqualTo(4096).annotate({
+          isLessThanOrEqualTo(4096).annotate({
             expected: "a value less than or equal to 4096",
           }),
         ),
       ),
-      DataCompressionType: Schema.optionalKey(OpenZFSDataCompressionType),
-      NfsExports: Schema.optionalKey(
-        Schema.Array(OpenZFSNfsExport).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
+      DataCompressionType: optionalKey(OpenZFSDataCompressionType),
+      NfsExports: optionalKey(
+        Schema_Array(OpenZFSNfsExport).check(isMinLength(0), isMaxLength(1)),
+      ),
+      UserAndGroupQuotas: optionalKey(
+        Schema_Array(OpenZFSUserOrGroupQuota).check(
+          isMinLength(0),
+          isMaxLength(500),
         ),
       ),
-      UserAndGroupQuotas: Schema.optionalKey(
-        Schema.Array(OpenZFSUserOrGroupQuota).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(500).annotate({
-            expected: "a value with a length of at most 500",
-          }),
-        ),
-      ),
-      ReadOnly: Schema.optionalKey(Schema.Boolean),
+      ReadOnly: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "UpdateOpenZFSVolumeConfiguration" }),
   );
 
 export type UpdateOpenZFSVolumeConfiguration = {
-  readonly StorageCapacityReservationGiB?: typeof Schema.Number.Type;
-  readonly StorageCapacityQuotaGiB?: typeof Schema.Number.Type;
-  readonly RecordSizeKiB?: typeof Schema.Number.Type;
+  readonly StorageCapacityReservationGiB?: typeof Schema_Number.Type;
+  readonly StorageCapacityQuotaGiB?: typeof Schema_Number.Type;
+  readonly RecordSizeKiB?: typeof Schema_Number.Type;
   readonly DataCompressionType?: OpenZFSDataCompressionType;
   readonly NfsExports?: ReadonlyArray<OpenZFSNfsExport>;
   readonly UserAndGroupQuotas?: ReadonlyArray<OpenZFSUserOrGroupQuota>;
-  readonly ReadOnly?: typeof Schema.Boolean.Type;
+  readonly ReadOnly?: typeof Schema_Boolean.Type;
 };
 
 export const OpenZFSCreateRootVolumeConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RecordSizeKiB: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(4).annotate({
+    Struct({
+      RecordSizeKiB: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(4).annotate({
             expected: "a value greater than or equal to 4",
           }),
-          Schema.isLessThanOrEqualTo(4096).annotate({
+          isLessThanOrEqualTo(4096).annotate({
             expected: "a value less than or equal to 4096",
           }),
         ),
       ),
-      DataCompressionType: Schema.optionalKey(OpenZFSDataCompressionType),
-      NfsExports: Schema.optionalKey(
-        Schema.Array(OpenZFSNfsExport).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
+      DataCompressionType: optionalKey(OpenZFSDataCompressionType),
+      NfsExports: optionalKey(
+        Schema_Array(OpenZFSNfsExport).check(isMinLength(0), isMaxLength(1)),
+      ),
+      UserAndGroupQuotas: optionalKey(
+        Schema_Array(OpenZFSUserOrGroupQuota).check(
+          isMinLength(0),
+          isMaxLength(500),
         ),
       ),
-      UserAndGroupQuotas: Schema.optionalKey(
-        Schema.Array(OpenZFSUserOrGroupQuota).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(500).annotate({
-            expected: "a value with a length of at most 500",
-          }),
-        ),
-      ),
-      CopyTagsToSnapshots: Schema.optionalKey(Schema.Boolean),
-      ReadOnly: Schema.optionalKey(Schema.Boolean),
+      CopyTagsToSnapshots: optionalKey(Schema_Boolean),
+      ReadOnly: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "OpenZFSCreateRootVolumeConfiguration" }),
   );
 
 export type OpenZFSCreateRootVolumeConfiguration = {
-  readonly RecordSizeKiB?: typeof Schema.Number.Type;
+  readonly RecordSizeKiB?: typeof Schema_Number.Type;
   readonly DataCompressionType?: OpenZFSDataCompressionType;
   readonly NfsExports?: ReadonlyArray<OpenZFSNfsExport>;
   readonly UserAndGroupQuotas?: ReadonlyArray<OpenZFSUserOrGroupQuota>;
-  readonly CopyTagsToSnapshots?: typeof Schema.Boolean.Type;
-  readonly ReadOnly?: typeof Schema.Boolean.Type;
+  readonly CopyTagsToSnapshots?: typeof Schema_Boolean.Type;
+  readonly ReadOnly?: typeof Schema_Boolean.Type;
 };
 
 export const OpenZFSVolumeConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ParentVolumeId: Schema.optionalKey(VolumeId),
-    VolumePath: Schema.optionalKey(VolumePath),
-    StorageCapacityReservationGiB: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    ParentVolumeId: optionalKey(VolumeId),
+    VolumePath: optionalKey(VolumePath),
+    StorageCapacityReservationGiB: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    StorageCapacityQuotaGiB: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    StorageCapacityQuotaGiB: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    RecordSizeKiB: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(4).annotate({
+    RecordSizeKiB: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(4).annotate({
           expected: "a value greater than or equal to 4",
         }),
-        Schema.isLessThanOrEqualTo(4096).annotate({
+        isLessThanOrEqualTo(4096).annotate({
           expected: "a value less than or equal to 4096",
         }),
       ),
     ),
-    DataCompressionType: Schema.optionalKey(OpenZFSDataCompressionType),
-    CopyTagsToSnapshots: Schema.optionalKey(Schema.Boolean),
-    OriginSnapshot: Schema.optionalKey(OpenZFSOriginSnapshotConfiguration),
-    ReadOnly: Schema.optionalKey(Schema.Boolean),
-    NfsExports: Schema.optionalKey(
-      Schema.Array(OpenZFSNfsExport).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(1).annotate({
-          expected: "a value with a length of at most 1",
-        }),
+    DataCompressionType: optionalKey(OpenZFSDataCompressionType),
+    CopyTagsToSnapshots: optionalKey(Schema_Boolean),
+    OriginSnapshot: optionalKey(OpenZFSOriginSnapshotConfiguration),
+    ReadOnly: optionalKey(Schema_Boolean),
+    NfsExports: optionalKey(
+      Schema_Array(OpenZFSNfsExport).check(isMinLength(0), isMaxLength(1)),
+    ),
+    UserAndGroupQuotas: optionalKey(
+      Schema_Array(OpenZFSUserOrGroupQuota).check(
+        isMinLength(0),
+        isMaxLength(500),
       ),
     ),
-    UserAndGroupQuotas: Schema.optionalKey(
-      Schema.Array(OpenZFSUserOrGroupQuota).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(500).annotate({
-          expected: "a value with a length of at most 500",
-        }),
-      ),
-    ),
-    RestoreToSnapshot: Schema.optionalKey(SnapshotId),
-    DeleteIntermediateSnaphots: Schema.optionalKey(Schema.Boolean),
-    DeleteClonedVolumes: Schema.optionalKey(Schema.Boolean),
-    DeleteIntermediateData: Schema.optionalKey(Schema.Boolean),
-    SourceSnapshotARN: Schema.optionalKey(ResourceARN),
-    DestinationSnapshot: Schema.optionalKey(SnapshotId),
-    CopyStrategy: Schema.optionalKey(OpenZFSCopyStrategy),
+    RestoreToSnapshot: optionalKey(SnapshotId),
+    DeleteIntermediateSnaphots: optionalKey(Schema_Boolean),
+    DeleteClonedVolumes: optionalKey(Schema_Boolean),
+    DeleteIntermediateData: optionalKey(Schema_Boolean),
+    SourceSnapshotARN: optionalKey(ResourceARN),
+    DestinationSnapshot: optionalKey(SnapshotId),
+    CopyStrategy: optionalKey(OpenZFSCopyStrategy),
   }).annotate({ identifier: "OpenZFSVolumeConfiguration" }),
 );
 
 export type OpenZFSVolumeConfiguration = {
   readonly ParentVolumeId?: VolumeId;
   readonly VolumePath?: VolumePath;
-  readonly StorageCapacityReservationGiB?: typeof Schema.Number.Type;
-  readonly StorageCapacityQuotaGiB?: typeof Schema.Number.Type;
-  readonly RecordSizeKiB?: typeof Schema.Number.Type;
+  readonly StorageCapacityReservationGiB?: typeof Schema_Number.Type;
+  readonly StorageCapacityQuotaGiB?: typeof Schema_Number.Type;
+  readonly RecordSizeKiB?: typeof Schema_Number.Type;
   readonly DataCompressionType?: OpenZFSDataCompressionType;
-  readonly CopyTagsToSnapshots?: typeof Schema.Boolean.Type;
+  readonly CopyTagsToSnapshots?: typeof Schema_Boolean.Type;
   readonly OriginSnapshot?: OpenZFSOriginSnapshotConfiguration;
-  readonly ReadOnly?: typeof Schema.Boolean.Type;
+  readonly ReadOnly?: typeof Schema_Boolean.Type;
   readonly NfsExports?: ReadonlyArray<OpenZFSNfsExport>;
   readonly UserAndGroupQuotas?: ReadonlyArray<OpenZFSUserOrGroupQuota>;
   readonly RestoreToSnapshot?: SnapshotId;
-  readonly DeleteIntermediateSnaphots?: typeof Schema.Boolean.Type;
-  readonly DeleteClonedVolumes?: typeof Schema.Boolean.Type;
-  readonly DeleteIntermediateData?: typeof Schema.Boolean.Type;
+  readonly DeleteIntermediateSnaphots?: typeof Schema_Boolean.Type;
+  readonly DeleteClonedVolumes?: typeof Schema_Boolean.Type;
+  readonly DeleteIntermediateData?: typeof Schema_Boolean.Type;
   readonly SourceSnapshotARN?: ResourceARN;
   readonly DestinationSnapshot?: SnapshotId;
   readonly CopyStrategy?: OpenZFSCopyStrategy;
@@ -7125,68 +7938,233 @@ export type OpenZFSVolumeConfiguration = {
 
 export const CreateSnaplockConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AuditLogVolume: Schema.optionalKey(Schema.Boolean),
-      AutocommitPeriod: Schema.optionalKey(AutocommitPeriod),
-      PrivilegedDelete: Schema.optionalKey(PrivilegedDelete),
-      RetentionPeriod: Schema.optionalKey(SnaplockRetentionPeriod),
+    Struct({
+      AuditLogVolume: optionalKey(Schema_Boolean),
+      AutocommitPeriod: optionalKey(AutocommitPeriod),
+      PrivilegedDelete: optionalKey(PrivilegedDelete),
+      RetentionPeriod: optionalKey(SnaplockRetentionPeriod),
       SnaplockType: SnaplockType,
-      VolumeAppendModeEnabled: Schema.optionalKey(Schema.Boolean),
+      VolumeAppendModeEnabled: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "CreateSnaplockConfiguration" }),
 );
 
 export type CreateSnaplockConfiguration = {
-  readonly AuditLogVolume?: typeof Schema.Boolean.Type;
+  readonly AuditLogVolume?: typeof Schema_Boolean.Type;
   readonly AutocommitPeriod?: AutocommitPeriod;
   readonly PrivilegedDelete?: PrivilegedDelete;
   readonly RetentionPeriod?: SnaplockRetentionPeriod;
   readonly SnaplockType: SnaplockType;
-  readonly VolumeAppendModeEnabled?: typeof Schema.Boolean.Type;
+  readonly VolumeAppendModeEnabled?: typeof Schema_Boolean.Type;
 };
 
 export const UpdateSnaplockConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AuditLogVolume: Schema.optionalKey(Schema.Boolean),
-      AutocommitPeriod: Schema.optionalKey(AutocommitPeriod),
-      PrivilegedDelete: Schema.optionalKey(PrivilegedDelete),
-      RetentionPeriod: Schema.optionalKey(SnaplockRetentionPeriod),
-      VolumeAppendModeEnabled: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      AuditLogVolume: optionalKey(Schema_Boolean),
+      AutocommitPeriod: optionalKey(AutocommitPeriod),
+      PrivilegedDelete: optionalKey(PrivilegedDelete),
+      RetentionPeriod: optionalKey(SnaplockRetentionPeriod),
+      VolumeAppendModeEnabled: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "UpdateSnaplockConfiguration" }),
 );
 
 export type UpdateSnaplockConfiguration = {
-  readonly AuditLogVolume?: typeof Schema.Boolean.Type;
+  readonly AuditLogVolume?: typeof Schema_Boolean.Type;
   readonly AutocommitPeriod?: AutocommitPeriod;
   readonly PrivilegedDelete?: PrivilegedDelete;
   readonly RetentionPeriod?: SnaplockRetentionPeriod;
-  readonly VolumeAppendModeEnabled?: typeof Schema.Boolean.Type;
+  readonly VolumeAppendModeEnabled?: typeof Schema_Boolean.Type;
 };
 
 export const SnaplockConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AuditLogVolume: Schema.optionalKey(Schema.Boolean),
-    AutocommitPeriod: Schema.optionalKey(AutocommitPeriod),
-    PrivilegedDelete: Schema.optionalKey(PrivilegedDelete),
-    RetentionPeriod: Schema.optionalKey(SnaplockRetentionPeriod),
-    SnaplockType: Schema.optionalKey(SnaplockType),
-    VolumeAppendModeEnabled: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    AuditLogVolume: optionalKey(Schema_Boolean),
+    AutocommitPeriod: optionalKey(AutocommitPeriod),
+    PrivilegedDelete: optionalKey(PrivilegedDelete),
+    RetentionPeriod: optionalKey(SnaplockRetentionPeriod),
+    SnaplockType: optionalKey(SnaplockType),
+    VolumeAppendModeEnabled: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "SnaplockConfiguration" }),
 );
 
 export type SnaplockConfiguration = {
-  readonly AuditLogVolume?: typeof Schema.Boolean.Type;
+  readonly AuditLogVolume?: typeof Schema_Boolean.Type;
   readonly AutocommitPeriod?: AutocommitPeriod;
   readonly PrivilegedDelete?: PrivilegedDelete;
   readonly RetentionPeriod?: SnaplockRetentionPeriod;
   readonly SnaplockType?: SnaplockType;
-  readonly VolumeAppendModeEnabled?: typeof Schema.Boolean.Type;
+  readonly VolumeAppendModeEnabled?: typeof Schema_Boolean.Type;
+};
+
+export const CreateClusterPeerResponse = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ClusterPeer: optionalKey(ClusterPeer),
+  }),
+);
+
+export type CreateClusterPeerResponse = {
+  readonly ClusterPeer?: ClusterPeer;
+};
+
+export const DescribeClusterPeersResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ClusterPeers: optionalKey(
+        Schema_Array(ClusterPeer).check(isMinLength(0), isMaxLength(50)),
+      ),
+      NextToken: optionalKey(NextToken),
+    }),
+);
+
+export type DescribeClusterPeersResponse = {
+  readonly ClusterPeers?: ReadonlyArray<ClusterPeer>;
+  readonly NextToken?: NextToken;
+};
+
+export const UpdateClusterPeerResponse = CreateClusterPeerResponse;
+
+export type UpdateClusterPeerResponse = {
+  readonly ClusterPeer?: ClusterPeer;
+};
+
+export const CreateSnapmirrorPolicyResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      SnapmirrorPolicy: optionalKey(SnapmirrorPolicy),
+    }),
+);
+
+export type CreateSnapmirrorPolicyResponse = {
+  readonly SnapmirrorPolicy?: SnapmirrorPolicy;
+};
+
+export const DescribeSnapmirrorPoliciesResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      SnapmirrorPolicies: optionalKey(
+        Schema_Array(SnapmirrorPolicy).check(isMinLength(0), isMaxLength(50)),
+      ),
+      NextToken: optionalKey(NextToken),
+    }),
+  );
+
+export type DescribeSnapmirrorPoliciesResponse = {
+  readonly SnapmirrorPolicies?: ReadonlyArray<SnapmirrorPolicy>;
+  readonly NextToken?: NextToken;
+};
+
+export const UpdateSnapmirrorPolicyResponse = CreateSnapmirrorPolicyResponse;
+
+export type UpdateSnapmirrorPolicyResponse = {
+  readonly SnapmirrorPolicy?: SnapmirrorPolicy;
+};
+
+export const CreateSnapmirrorRelationshipResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      SnapmirrorRelationship: optionalKey(SnapmirrorRelationship),
+    }),
+  );
+
+export type CreateSnapmirrorRelationshipResponse = {
+  readonly SnapmirrorRelationship?: SnapmirrorRelationship;
+};
+
+export const DescribeSnapmirrorRelationshipsResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      SnapmirrorRelationships: optionalKey(
+        Schema_Array(SnapmirrorRelationship).check(
+          isMinLength(0),
+          isMaxLength(50),
+        ),
+      ),
+      NextToken: optionalKey(NextToken),
+    }),
+  );
+
+export type DescribeSnapmirrorRelationshipsResponse = {
+  readonly SnapmirrorRelationships?: ReadonlyArray<SnapmirrorRelationship>;
+  readonly NextToken?: NextToken;
+};
+
+export const UpdateSnapmirrorRelationshipResponse =
+  CreateSnapmirrorRelationshipResponse;
+
+export type UpdateSnapmirrorRelationshipResponse = {
+  readonly SnapmirrorRelationship?: SnapmirrorRelationship;
+};
+
+export const CreateSnapshotResponse = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Snapshot: optionalKey(Snapshot),
+  }),
+);
+
+export type CreateSnapshotResponse = {
+  readonly Snapshot?: Snapshot;
+};
+
+export const DescribeSnapshotsResponse = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Snapshots: optionalKey(
+      Schema_Array(Snapshot).check(isMinLength(0), isMaxLength(50)),
+    ),
+    NextToken: optionalKey(NextToken),
+  }),
+);
+
+export type DescribeSnapshotsResponse = {
+  readonly Snapshots?: ReadonlyArray<Snapshot>;
+  readonly NextToken?: NextToken;
+};
+
+export const UpdateSnapshotResponse = CreateSnapshotResponse;
+
+export type UpdateSnapshotResponse = {
+  readonly Snapshot?: Snapshot;
+};
+
+export const CreateStorageVirtualMachinePeerResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      StorageVirtualMachinePeer: optionalKey(StorageVirtualMachinePeer),
+    }),
+  );
+
+export type CreateStorageVirtualMachinePeerResponse = {
+  readonly StorageVirtualMachinePeer?: StorageVirtualMachinePeer;
+};
+
+export const DescribeStorageVirtualMachinePeersResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      StorageVirtualMachinePeers: optionalKey(
+        Schema_Array(StorageVirtualMachinePeer).check(
+          isMinLength(0),
+          isMaxLength(50),
+        ),
+      ),
+      NextToken: optionalKey(NextToken),
+    }),
+  );
+
+export type DescribeStorageVirtualMachinePeersResponse = {
+  readonly StorageVirtualMachinePeers?: ReadonlyArray<StorageVirtualMachinePeer>;
+  readonly NextToken?: NextToken;
+};
+
+export const UpdateStorageVirtualMachinePeerResponse =
+  CreateStorageVirtualMachinePeerResponse;
+
+export type UpdateStorageVirtualMachinePeerResponse = {
+  readonly StorageVirtualMachinePeer?: StorageVirtualMachinePeer;
 };
 
 export const CreateDataRepositoryAssociationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Association: Schema.optionalKey(DataRepositoryAssociation),
+    Struct({
+      Association: optionalKey(DataRepositoryAssociation),
     }),
   );
 
@@ -7196,18 +8174,14 @@ export type CreateDataRepositoryAssociationResponse = {
 
 export const DescribeDataRepositoryAssociationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Associations: Schema.optionalKey(
-        Schema.Array(DataRepositoryAssociation).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
+    Struct({
+      Associations: optionalKey(
+        Schema_Array(DataRepositoryAssociation).check(
+          isMinLength(0),
+          isMaxLength(100),
         ),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
@@ -7225,8 +8199,8 @@ export type UpdateDataRepositoryAssociationResponse = {
 
 export const CreateDataRepositoryTaskResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DataRepositoryTask: Schema.optionalKey(DataRepositoryTask),
+    Struct({
+      DataRepositoryTask: optionalKey(DataRepositoryTask),
     }),
   );
 
@@ -7236,18 +8210,11 @@ export type CreateDataRepositoryTaskResponse = {
 
 export const DescribeDataRepositoryTasksResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DataRepositoryTasks: Schema.optionalKey(
-        Schema.Array(DataRepositoryTask).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      DataRepositoryTasks: optionalKey(
+        Schema_Array(DataRepositoryTask).check(isMinLength(0), isMaxLength(50)),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
@@ -7258,8 +8225,8 @@ export type DescribeDataRepositoryTasksResponse = {
 
 export const CreateStorageVirtualMachineResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      StorageVirtualMachine: Schema.optionalKey(StorageVirtualMachine),
+    Struct({
+      StorageVirtualMachine: optionalKey(StorageVirtualMachine),
     }),
   );
 
@@ -7269,18 +8236,14 @@ export type CreateStorageVirtualMachineResponse = {
 
 export const DescribeStorageVirtualMachinesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      StorageVirtualMachines: Schema.optionalKey(
-        Schema.Array(StorageVirtualMachine).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
+    Struct({
+      StorageVirtualMachines: optionalKey(
+        Schema_Array(StorageVirtualMachine).check(
+          isMinLength(0),
+          isMaxLength(50),
         ),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
@@ -7297,8 +8260,8 @@ export type UpdateStorageVirtualMachineResponse = {
 };
 
 export const CreateFileCacheResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FileCache: Schema.optionalKey(FileCacheCreating),
+  Struct({
+    FileCache: optionalKey(FileCacheCreating),
   }),
 );
 
@@ -7307,18 +8270,11 @@ export type CreateFileCacheResponse = {
 };
 
 export const DescribeFileCachesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FileCaches: Schema.optionalKey(
-      Schema.Array(FileCache).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+  Struct({
+    FileCaches: optionalKey(
+      Schema_Array(FileCache).check(isMinLength(0), isMaxLength(50)),
     ),
-    NextToken: Schema.optionalKey(NextToken),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
@@ -7328,8 +8284,8 @@ export type DescribeFileCachesResponse = {
 };
 
 export const UpdateFileCacheResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FileCache: Schema.optionalKey(FileCache),
+  Struct({
+    FileCache: optionalKey(FileCache),
   }),
 );
 
@@ -7337,21 +8293,51 @@ export type UpdateFileCacheResponse = {
   readonly FileCache?: FileCache;
 };
 
+export const CreateSnapshotPolicyResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      SnapshotPolicy: optionalKey(SnapshotPolicy),
+    }),
+);
+
+export type CreateSnapshotPolicyResponse = {
+  readonly SnapshotPolicy?: SnapshotPolicy;
+};
+
+export const DescribeSnapshotPoliciesResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      SnapshotPolicies: optionalKey(
+        Schema_Array(SnapshotPolicy).check(isMinLength(0), isMaxLength(50)),
+      ),
+      NextToken: optionalKey(NextToken),
+    }),
+  );
+
+export type DescribeSnapshotPoliciesResponse = {
+  readonly SnapshotPolicies?: ReadonlyArray<SnapshotPolicy>;
+  readonly NextToken?: NextToken;
+};
+
+export const UpdateSnapshotPolicyResponse = CreateSnapshotPolicyResponse;
+
+export type UpdateSnapshotPolicyResponse = {
+  readonly SnapshotPolicy?: SnapshotPolicy;
+};
+
 export const CreateAndAttachS3AccessPointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+    Struct({
+      ClientRequestToken: optionalKey(ClientRequestToken),
       Name: S3AccessPointAttachmentName,
       Type: S3AccessPointAttachmentType,
-      OpenZFSConfiguration: Schema.optionalKey(
+      OpenZFSConfiguration: optionalKey(
         CreateAndAttachS3AccessPointOpenZFSConfiguration,
       ),
-      OntapConfiguration: Schema.optionalKey(
+      OntapConfiguration: optionalKey(
         CreateAndAttachS3AccessPointOntapConfiguration,
       ),
-      S3AccessPoint: Schema.optionalKey(
-        CreateAndAttachS3AccessPointS3Configuration,
-      ),
+      S3AccessPoint: optionalKey(CreateAndAttachS3AccessPointS3Configuration),
     }),
   );
 
@@ -7365,26 +8351,24 @@ export type CreateAndAttachS3AccessPointRequest = {
 };
 
 export const S3AccessPointAttachment = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Lifecycle: Schema.optionalKey(S3AccessPointAttachmentLifecycle),
-    LifecycleTransitionReason: Schema.optionalKey(LifecycleTransitionReason),
-    CreationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    Lifecycle: optionalKey(S3AccessPointAttachmentLifecycle),
+    LifecycleTransitionReason: optionalKey(LifecycleTransitionReason),
+    CreationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Name: Schema.optionalKey(S3AccessPointAttachmentName),
-    Type: Schema.optionalKey(S3AccessPointAttachmentType),
-    OpenZFSConfiguration: Schema.optionalKey(S3AccessPointOpenZFSConfiguration),
-    OntapConfiguration: Schema.optionalKey(S3AccessPointOntapConfiguration),
-    S3AccessPoint: Schema.optionalKey(S3AccessPoint),
+    Name: optionalKey(S3AccessPointAttachmentName),
+    Type: optionalKey(S3AccessPointAttachmentType),
+    OpenZFSConfiguration: optionalKey(S3AccessPointOpenZFSConfiguration),
+    OntapConfiguration: optionalKey(S3AccessPointOntapConfiguration),
+    S3AccessPoint: optionalKey(S3AccessPoint),
   }).annotate({ identifier: "S3AccessPointAttachment" }),
 );
 
 export type S3AccessPointAttachment = {
   readonly Lifecycle?: S3AccessPointAttachmentLifecycle;
   readonly LifecycleTransitionReason?: LifecycleTransitionReason;
-  readonly CreationTime?: typeof Schema.Number.Type;
+  readonly CreationTime?: typeof Schema_Number.Type;
   readonly Name?: S3AccessPointAttachmentName;
   readonly Type?: S3AccessPointAttachmentType;
   readonly OpenZFSConfiguration?: S3AccessPointOpenZFSConfiguration;
@@ -7394,60 +8378,53 @@ export type S3AccessPointAttachment = {
 
 export const CreateFileSystemOpenZFSConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AutomaticBackupRetentionDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      AutomaticBackupRetentionDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(90).annotate({
+          isLessThanOrEqualTo(90).annotate({
             expected: "a value less than or equal to 90",
           }),
         ),
       ),
-      CopyTagsToBackups: Schema.optionalKey(Schema.Boolean),
-      CopyTagsToVolumes: Schema.optionalKey(Schema.Boolean),
-      DailyAutomaticBackupStartTime: Schema.optionalKey(DailyTime),
+      CopyTagsToBackups: optionalKey(Schema_Boolean),
+      CopyTagsToVolumes: optionalKey(Schema_Boolean),
+      DailyAutomaticBackupStartTime: optionalKey(DailyTime),
       DeploymentType: OpenZFSDeploymentType,
-      ThroughputCapacity: Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(8).annotate({
+      ThroughputCapacity: Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(8).annotate({
           expected: "a value greater than or equal to 8",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
-      WeeklyMaintenanceStartTime: Schema.optionalKey(WeeklyTime),
-      DiskIopsConfiguration: Schema.optionalKey(DiskIopsConfiguration),
-      RootVolumeConfiguration: Schema.optionalKey(
+      WeeklyMaintenanceStartTime: optionalKey(WeeklyTime),
+      DiskIopsConfiguration: optionalKey(DiskIopsConfiguration),
+      RootVolumeConfiguration: optionalKey(
         OpenZFSCreateRootVolumeConfiguration,
       ),
-      PreferredSubnetId: Schema.optionalKey(SubnetId),
-      EndpointIpAddressRange: Schema.optionalKey(IpAddressRange),
-      EndpointIpv6AddressRange: Schema.optionalKey(Ipv6AddressRange),
-      RouteTableIds: Schema.optionalKey(
-        Schema.Array(RouteTableId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      PreferredSubnetId: optionalKey(SubnetId),
+      EndpointIpAddressRange: optionalKey(IpAddressRange),
+      EndpointIpv6AddressRange: optionalKey(Ipv6AddressRange),
+      RouteTableIds: optionalKey(
+        Schema_Array(RouteTableId).check(isMinLength(0), isMaxLength(50)),
       ),
-      ReadCacheConfiguration: Schema.optionalKey(OpenZFSReadCacheConfiguration),
+      ReadCacheConfiguration: optionalKey(OpenZFSReadCacheConfiguration),
     }).annotate({ identifier: "CreateFileSystemOpenZFSConfiguration" }),
   );
 
 export type CreateFileSystemOpenZFSConfiguration = {
-  readonly AutomaticBackupRetentionDays?: typeof Schema.Number.Type;
-  readonly CopyTagsToBackups?: typeof Schema.Boolean.Type;
-  readonly CopyTagsToVolumes?: typeof Schema.Boolean.Type;
+  readonly AutomaticBackupRetentionDays?: typeof Schema_Number.Type;
+  readonly CopyTagsToBackups?: typeof Schema_Boolean.Type;
+  readonly CopyTagsToVolumes?: typeof Schema_Boolean.Type;
   readonly DailyAutomaticBackupStartTime?: DailyTime;
   readonly DeploymentType: OpenZFSDeploymentType;
-  readonly ThroughputCapacity: typeof Schema.Number.Type;
+  readonly ThroughputCapacity: typeof Schema_Number.Type;
   readonly WeeklyMaintenanceStartTime?: WeeklyTime;
   readonly DiskIopsConfiguration?: DiskIopsConfiguration;
   readonly RootVolumeConfiguration?: OpenZFSCreateRootVolumeConfiguration;
@@ -7460,144 +8437,149 @@ export type CreateFileSystemOpenZFSConfiguration = {
 
 export const CreateOntapVolumeConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      JunctionPath: Schema.optionalKey(JunctionPath),
-      SecurityStyle: Schema.optionalKey(SecurityStyle),
-      SizeInMegabytes: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      JunctionPath: optionalKey(JunctionPath),
+      SecurityStyle: optionalKey(SecurityStyle),
+      SizeInMegabytes: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      StorageEfficiencyEnabled: Schema.optionalKey(Schema.Boolean),
+      StorageEfficiencyEnabled: optionalKey(Schema_Boolean),
       StorageVirtualMachineId: StorageVirtualMachineId,
-      TieringPolicy: Schema.optionalKey(TieringPolicy),
-      OntapVolumeType: Schema.optionalKey(InputOntapVolumeType),
-      SnapshotPolicy: Schema.optionalKey(SnapshotPolicy),
-      CopyTagsToBackups: Schema.optionalKey(Schema.Boolean),
-      SnaplockConfiguration: Schema.optionalKey(CreateSnaplockConfiguration),
-      VolumeStyle: Schema.optionalKey(VolumeStyle),
-      AggregateConfiguration: Schema.optionalKey(CreateAggregateConfiguration),
-      SizeInBytes: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      TieringPolicy: optionalKey(TieringPolicy),
+      OntapVolumeType: optionalKey(InputOntapVolumeType),
+      SnapshotPolicy: optionalKey(SnapshotPolicyName),
+      CopyTagsToBackups: optionalKey(Schema_Boolean),
+      SnaplockConfiguration: optionalKey(CreateSnaplockConfiguration),
+      VolumeStyle: optionalKey(VolumeStyle),
+      AggregateConfiguration: optionalKey(CreateAggregateConfiguration),
+      SizeInBytes: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(22517998000000000).annotate({
+          isLessThanOrEqualTo(22517998000000000).annotate({
             expected: "a value less than or equal to 22517998000000000",
           }),
         ),
       ),
+      CloneConfiguration: optionalKey(CreateCloneConfiguration),
     }).annotate({ identifier: "CreateOntapVolumeConfiguration" }),
 );
 
 export type CreateOntapVolumeConfiguration = {
   readonly JunctionPath?: JunctionPath;
   readonly SecurityStyle?: SecurityStyle;
-  readonly SizeInMegabytes?: typeof Schema.Number.Type;
-  readonly StorageEfficiencyEnabled?: typeof Schema.Boolean.Type;
+  readonly SizeInMegabytes?: typeof Schema_Number.Type;
+  readonly StorageEfficiencyEnabled?: typeof Schema_Boolean.Type;
   readonly StorageVirtualMachineId: StorageVirtualMachineId;
   readonly TieringPolicy?: TieringPolicy;
   readonly OntapVolumeType?: InputOntapVolumeType;
-  readonly SnapshotPolicy?: SnapshotPolicy;
-  readonly CopyTagsToBackups?: typeof Schema.Boolean.Type;
+  readonly SnapshotPolicy?: SnapshotPolicyName;
+  readonly CopyTagsToBackups?: typeof Schema_Boolean.Type;
   readonly SnaplockConfiguration?: CreateSnaplockConfiguration;
   readonly VolumeStyle?: VolumeStyle;
   readonly AggregateConfiguration?: CreateAggregateConfiguration;
-  readonly SizeInBytes?: typeof Schema.Number.Type;
+  readonly SizeInBytes?: typeof Schema_Number.Type;
+  readonly CloneConfiguration?: CreateCloneConfiguration;
 };
 
 export const UpdateOntapVolumeConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      JunctionPath: Schema.optionalKey(JunctionPath),
-      SecurityStyle: Schema.optionalKey(SecurityStyle),
-      SizeInMegabytes: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      JunctionPath: optionalKey(JunctionPath),
+      SecurityStyle: optionalKey(SecurityStyle),
+      SizeInMegabytes: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      StorageEfficiencyEnabled: Schema.optionalKey(Schema.Boolean),
-      TieringPolicy: Schema.optionalKey(TieringPolicy),
-      SnapshotPolicy: Schema.optionalKey(SnapshotPolicy),
-      CopyTagsToBackups: Schema.optionalKey(Schema.Boolean),
-      SnaplockConfiguration: Schema.optionalKey(UpdateSnaplockConfiguration),
-      SizeInBytes: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      StorageEfficiencyEnabled: optionalKey(Schema_Boolean),
+      TieringPolicy: optionalKey(TieringPolicy),
+      SnapshotPolicy: optionalKey(SnapshotPolicyName),
+      CopyTagsToBackups: optionalKey(Schema_Boolean),
+      SnaplockConfiguration: optionalKey(UpdateSnaplockConfiguration),
+      SizeInBytes: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(22517998000000000).annotate({
+          isLessThanOrEqualTo(22517998000000000).annotate({
             expected: "a value less than or equal to 22517998000000000",
           }),
         ),
       ),
+      CloneConfiguration: optionalKey(UpdateCloneConfiguration),
     }).annotate({ identifier: "UpdateOntapVolumeConfiguration" }),
 );
 
 export type UpdateOntapVolumeConfiguration = {
   readonly JunctionPath?: JunctionPath;
   readonly SecurityStyle?: SecurityStyle;
-  readonly SizeInMegabytes?: typeof Schema.Number.Type;
-  readonly StorageEfficiencyEnabled?: typeof Schema.Boolean.Type;
+  readonly SizeInMegabytes?: typeof Schema_Number.Type;
+  readonly StorageEfficiencyEnabled?: typeof Schema_Boolean.Type;
   readonly TieringPolicy?: TieringPolicy;
-  readonly SnapshotPolicy?: SnapshotPolicy;
-  readonly CopyTagsToBackups?: typeof Schema.Boolean.Type;
+  readonly SnapshotPolicy?: SnapshotPolicyName;
+  readonly CopyTagsToBackups?: typeof Schema_Boolean.Type;
   readonly SnaplockConfiguration?: UpdateSnaplockConfiguration;
-  readonly SizeInBytes?: typeof Schema.Number.Type;
+  readonly SizeInBytes?: typeof Schema_Number.Type;
+  readonly CloneConfiguration?: UpdateCloneConfiguration;
 };
 
 export const OntapVolumeConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FlexCacheEndpointType: Schema.optionalKey(FlexCacheEndpointType),
-    JunctionPath: Schema.optionalKey(JunctionPath),
-    SecurityStyle: Schema.optionalKey(SecurityStyle),
-    SizeInMegabytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    FlexCacheEndpointType: optionalKey(FlexCacheEndpointType),
+    JunctionPath: optionalKey(JunctionPath),
+    SecurityStyle: optionalKey(SecurityStyle),
+    SizeInMegabytes: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    StorageEfficiencyEnabled: Schema.optionalKey(Schema.Boolean),
-    StorageVirtualMachineId: Schema.optionalKey(StorageVirtualMachineId),
-    StorageVirtualMachineRoot: Schema.optionalKey(Schema.Boolean),
-    TieringPolicy: Schema.optionalKey(TieringPolicy),
-    UUID: Schema.optionalKey(UUID),
-    OntapVolumeType: Schema.optionalKey(OntapVolumeType),
-    SnapshotPolicy: Schema.optionalKey(SnapshotPolicy),
-    CopyTagsToBackups: Schema.optionalKey(Schema.Boolean),
-    SnaplockConfiguration: Schema.optionalKey(SnaplockConfiguration),
-    VolumeStyle: Schema.optionalKey(VolumeStyle),
-    AggregateConfiguration: Schema.optionalKey(AggregateConfiguration),
-    SizeInBytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    StorageEfficiencyEnabled: optionalKey(Schema_Boolean),
+    StorageVirtualMachineId: optionalKey(StorageVirtualMachineId),
+    StorageVirtualMachineRoot: optionalKey(Schema_Boolean),
+    TieringPolicy: optionalKey(TieringPolicy),
+    UUID: optionalKey(UUID),
+    OntapVolumeType: optionalKey(OntapVolumeType),
+    SnapshotPolicy: optionalKey(SnapshotPolicyName),
+    CopyTagsToBackups: optionalKey(Schema_Boolean),
+    SnaplockConfiguration: optionalKey(SnaplockConfiguration),
+    VolumeStyle: optionalKey(VolumeStyle),
+    AggregateConfiguration: optionalKey(AggregateConfiguration),
+    SizeInBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(22517998000000000).annotate({
+        isLessThanOrEqualTo(22517998000000000).annotate({
           expected: "a value less than or equal to 22517998000000000",
         }),
       ),
     ),
+    CloneConfiguration: optionalKey(CloneConfiguration),
   }).annotate({ identifier: "OntapVolumeConfiguration" }),
 );
 
@@ -7605,25 +8587,26 @@ export type OntapVolumeConfiguration = {
   readonly FlexCacheEndpointType?: FlexCacheEndpointType;
   readonly JunctionPath?: JunctionPath;
   readonly SecurityStyle?: SecurityStyle;
-  readonly SizeInMegabytes?: typeof Schema.Number.Type;
-  readonly StorageEfficiencyEnabled?: typeof Schema.Boolean.Type;
+  readonly SizeInMegabytes?: typeof Schema_Number.Type;
+  readonly StorageEfficiencyEnabled?: typeof Schema_Boolean.Type;
   readonly StorageVirtualMachineId?: StorageVirtualMachineId;
-  readonly StorageVirtualMachineRoot?: typeof Schema.Boolean.Type;
+  readonly StorageVirtualMachineRoot?: typeof Schema_Boolean.Type;
   readonly TieringPolicy?: TieringPolicy;
   readonly UUID?: UUID;
   readonly OntapVolumeType?: OntapVolumeType;
-  readonly SnapshotPolicy?: SnapshotPolicy;
-  readonly CopyTagsToBackups?: typeof Schema.Boolean.Type;
+  readonly SnapshotPolicy?: SnapshotPolicyName;
+  readonly CopyTagsToBackups?: typeof Schema_Boolean.Type;
   readonly SnaplockConfiguration?: SnaplockConfiguration;
   readonly VolumeStyle?: VolumeStyle;
   readonly AggregateConfiguration?: AggregateConfiguration;
-  readonly SizeInBytes?: typeof Schema.Number.Type;
+  readonly SizeInBytes?: typeof Schema_Number.Type;
+  readonly CloneConfiguration?: CloneConfiguration;
 };
 
 export const CreateAndAttachS3AccessPointResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      S3AccessPointAttachment: Schema.optionalKey(S3AccessPointAttachment),
+    Struct({
+      S3AccessPointAttachment: optionalKey(S3AccessPointAttachment),
     }),
   );
 
@@ -7633,18 +8616,14 @@ export type CreateAndAttachS3AccessPointResponse = {
 
 export const DescribeS3AccessPointAttachmentsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      S3AccessPointAttachments: Schema.optionalKey(
-        Schema.Array(S3AccessPointAttachment).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1000).annotate({
-            expected: "a value with a length of at most 1000",
-          }),
+    Struct({
+      S3AccessPointAttachments: optionalKey(
+        Schema_Array(S3AccessPointAttachment).check(
+          isMinLength(0),
+          isMaxLength(1000),
         ),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
@@ -7654,69 +8633,40 @@ export type DescribeS3AccessPointAttachmentsResponse = {
 };
 
 export const CreateFileSystemRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+  Struct({
+    ClientRequestToken: optionalKey(ClientRequestToken),
     FileSystemType: FileSystemType,
-    StorageCapacity: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    StorageCapacity: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    StorageType: Schema.optionalKey(StorageType),
-    SubnetIds: Schema.Array(SubnetId).check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
+    StorageType: optionalKey(StorageType),
+    SubnetIds: Schema_Array(SubnetId).check(isMinLength(0), isMaxLength(50)),
+    SecurityGroupIds: optionalKey(
+      Schema_Array(SecurityGroupId).check(isMinLength(0), isMaxLength(50)),
     ),
-    SecurityGroupIds: Schema.optionalKey(
-      Schema.Array(SecurityGroupId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    KmsKeyId: Schema.optionalKey(KmsKeyId),
-    WindowsConfiguration: Schema.optionalKey(
-      CreateFileSystemWindowsConfiguration,
-    ),
-    LustreConfiguration: Schema.optionalKey(
-      CreateFileSystemLustreConfiguration,
-    ),
-    OntapConfiguration: Schema.optionalKey(CreateFileSystemOntapConfiguration),
-    FileSystemTypeVersion: Schema.optionalKey(FileSystemTypeVersion),
-    OpenZFSConfiguration: Schema.optionalKey(
-      CreateFileSystemOpenZFSConfiguration,
-    ),
-    NetworkType: Schema.optionalKey(NetworkType),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    KmsKeyId: optionalKey(KmsKeyId),
+    WindowsConfiguration: optionalKey(CreateFileSystemWindowsConfiguration),
+    LustreConfiguration: optionalKey(CreateFileSystemLustreConfiguration),
+    OntapConfiguration: optionalKey(CreateFileSystemOntapConfiguration),
+    FileSystemTypeVersion: optionalKey(FileSystemTypeVersion),
+    OpenZFSConfiguration: optionalKey(CreateFileSystemOpenZFSConfiguration),
+    NetworkType: optionalKey(NetworkType),
   }),
 );
 
 export type CreateFileSystemRequest = {
   readonly ClientRequestToken?: ClientRequestToken;
   readonly FileSystemType: FileSystemType;
-  readonly StorageCapacity?: typeof Schema.Number.Type;
+  readonly StorageCapacity?: typeof Schema_Number.Type;
   readonly StorageType?: StorageType;
   readonly SubnetIds: ReadonlyArray<SubnetId>;
   readonly SecurityGroupIds?: ReadonlyArray<SecurityGroupId>;
@@ -7732,61 +8682,34 @@ export type CreateFileSystemRequest = {
 
 export const CreateFileSystemFromBackupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       BackupId: BackupId,
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
-      SubnetIds: Schema.Array(SubnetId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
+      ClientRequestToken: optionalKey(ClientRequestToken),
+      SubnetIds: Schema_Array(SubnetId).check(isMinLength(0), isMaxLength(50)),
+      SecurityGroupIds: optionalKey(
+        Schema_Array(SecurityGroupId).check(isMinLength(0), isMaxLength(50)),
       ),
-      SecurityGroupIds: Schema.optionalKey(
-        Schema.Array(SecurityGroupId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
-      ),
-      WindowsConfiguration: Schema.optionalKey(
-        CreateFileSystemWindowsConfiguration,
-      ),
-      LustreConfiguration: Schema.optionalKey(
-        CreateFileSystemLustreConfiguration,
-      ),
-      StorageType: Schema.optionalKey(StorageType),
-      KmsKeyId: Schema.optionalKey(KmsKeyId),
-      FileSystemTypeVersion: Schema.optionalKey(FileSystemTypeVersion),
-      OpenZFSConfiguration: Schema.optionalKey(
-        CreateFileSystemOpenZFSConfiguration,
-      ),
-      StorageCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      WindowsConfiguration: optionalKey(CreateFileSystemWindowsConfiguration),
+      LustreConfiguration: optionalKey(CreateFileSystemLustreConfiguration),
+      StorageType: optionalKey(StorageType),
+      KmsKeyId: optionalKey(KmsKeyId),
+      FileSystemTypeVersion: optionalKey(FileSystemTypeVersion),
+      OpenZFSConfiguration: optionalKey(CreateFileSystemOpenZFSConfiguration),
+      StorageCapacity: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      NetworkType: Schema.optionalKey(NetworkType),
+      NetworkType: optionalKey(NetworkType),
     }),
   );
 
@@ -7802,27 +8725,18 @@ export type CreateFileSystemFromBackupRequest = {
   readonly KmsKeyId?: KmsKeyId;
   readonly FileSystemTypeVersion?: FileSystemTypeVersion;
   readonly OpenZFSConfiguration?: CreateFileSystemOpenZFSConfiguration;
-  readonly StorageCapacity?: typeof Schema.Number.Type;
+  readonly StorageCapacity?: typeof Schema_Number.Type;
   readonly NetworkType?: NetworkType;
 };
 
 export const CreateVolumeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+  Struct({
+    ClientRequestToken: optionalKey(ClientRequestToken),
     VolumeType: VolumeType,
     Name: VolumeName,
-    OntapConfiguration: Schema.optionalKey(CreateOntapVolumeConfiguration),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    OpenZFSConfiguration: Schema.optionalKey(CreateOpenZFSVolumeConfiguration),
+    OntapConfiguration: optionalKey(CreateOntapVolumeConfiguration),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    OpenZFSConfiguration: optionalKey(CreateOpenZFSVolumeConfiguration),
   }),
 );
 
@@ -7837,20 +8751,13 @@ export type CreateVolumeRequest = {
 
 export const CreateVolumeFromBackupRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       BackupId: BackupId,
-      ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+      ClientRequestToken: optionalKey(ClientRequestToken),
       Name: VolumeName,
-      OntapConfiguration: Schema.optionalKey(CreateOntapVolumeConfiguration),
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      OntapConfiguration: optionalKey(CreateOntapVolumeConfiguration),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
     }),
 );
@@ -7864,12 +8771,12 @@ export type CreateVolumeFromBackupRequest = {
 };
 
 export const UpdateVolumeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+  Struct({
+    ClientRequestToken: optionalKey(ClientRequestToken),
     VolumeId: VolumeId,
-    OntapConfiguration: Schema.optionalKey(UpdateOntapVolumeConfiguration),
-    Name: Schema.optionalKey(VolumeName),
-    OpenZFSConfiguration: Schema.optionalKey(UpdateOpenZFSVolumeConfiguration),
+    OntapConfiguration: optionalKey(UpdateOntapVolumeConfiguration),
+    Name: optionalKey(VolumeName),
+    OpenZFSConfiguration: optionalKey(UpdateOpenZFSVolumeConfiguration),
   }),
 );
 
@@ -7882,50 +8789,30 @@ export type UpdateVolumeRequest = {
 };
 
 export const Volume = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CreationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    CreationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    FileSystemId: Schema.optionalKey(FileSystemId),
-    Lifecycle: Schema.optionalKey(VolumeLifecycle),
-    Name: Schema.optionalKey(VolumeName),
-    OntapConfiguration: Schema.optionalKey(OntapVolumeConfiguration),
-    ResourceARN: Schema.optionalKey(ResourceARN),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    FileSystemId: optionalKey(FileSystemId),
+    Lifecycle: optionalKey(VolumeLifecycle),
+    Name: optionalKey(VolumeName),
+    OntapConfiguration: optionalKey(OntapVolumeConfiguration),
+    ResourceARN: optionalKey(ResourceARN),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    VolumeId: optionalKey(VolumeId),
+    VolumeType: optionalKey(VolumeType),
+    LifecycleTransitionReason: optionalKey(LifecycleTransitionReason),
+    AdministrativeActions: optionalKey(
+      Schema_Array(
+        suspend((): Codec<AdministrativeAction> => AdministrativeAction),
+      ).check(isMinLength(0), isMaxLength(50)),
     ),
-    VolumeId: Schema.optionalKey(VolumeId),
-    VolumeType: Schema.optionalKey(VolumeType),
-    LifecycleTransitionReason: Schema.optionalKey(LifecycleTransitionReason),
-    AdministrativeActions: Schema.optionalKey(
-      Schema.Array(
-        Schema.suspend(
-          (): Schema.Codec<AdministrativeAction> => AdministrativeAction,
-        ),
-      ).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    OpenZFSConfiguration: Schema.optionalKey(OpenZFSVolumeConfiguration),
+    OpenZFSConfiguration: optionalKey(OpenZFSVolumeConfiguration),
   }).annotate({ identifier: "Volume" }),
 );
 
 export type Volume = {
-  readonly CreationTime?: typeof Schema.Number.Type;
+  readonly CreationTime?: typeof Schema_Number.Type;
   readonly FileSystemId?: FileSystemId;
   readonly Lifecycle?: VolumeLifecycle;
   readonly Name?: VolumeName;
@@ -7940,8 +8827,8 @@ export type Volume = {
 };
 
 export const CreateVolumeResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Volume: Schema.optionalKey(Volume),
+  Struct({
+    Volume: optionalKey(Volume),
   }),
 );
 
@@ -7956,18 +8843,11 @@ export type CreateVolumeFromBackupResponse = {
 };
 
 export const DescribeVolumesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Volumes: Schema.optionalKey(
-      Schema.Array(Volume).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+  Struct({
+    Volumes: optionalKey(
+      Schema_Array(Volume).check(isMinLength(0), isMaxLength(50)),
     ),
-    NextToken: Schema.optionalKey(NextToken),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
@@ -7982,80 +8862,74 @@ export type UpdateVolumeResponse = {
   readonly Volume?: Volume;
 };
 
-export const AdministrativeAction: Schema.Codec<AdministrativeAction> =
+export const AdministrativeAction: Codec<AdministrativeAction> =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AdministrativeActionType: Schema.optionalKey(AdministrativeActionType),
-      ProgressPercent: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      AdministrativeActionType: optionalKey(AdministrativeActionType),
+      ProgressPercent: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      RequestTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      RequestTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Status: Schema.optionalKey(Status),
-      TargetFileSystemValues: Schema.optionalKey(
-        Schema.suspend((): Schema.Codec<FileSystem> => FileSystem),
+      Status: optionalKey(Status),
+      TargetFileSystemValues: optionalKey(
+        suspend((): Codec<FileSystem> => FileSystem),
       ),
-      FailureDetails: Schema.optionalKey(AdministrativeActionFailureDetails),
-      TargetVolumeValues: Schema.optionalKey(Volume),
-      TargetSnapshotValues: Schema.optionalKey(Snapshot),
-      TotalTransferBytes: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      FailureDetails: optionalKey(AdministrativeActionFailureDetails),
+      TargetVolumeValues: optionalKey(Volume),
+      TargetSnapshotValues: optionalKey(Snapshot),
+      TotalTransferBytes: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
-      RemainingTransferBytes: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      RemainingTransferBytes: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
-      Message: Schema.optionalKey(ErrorMessage),
+      Message: optionalKey(ErrorMessage),
     }).annotate({ identifier: "AdministrativeAction" }),
   );
 
 export type AdministrativeAction = {
   readonly AdministrativeActionType?: AdministrativeActionType;
-  readonly ProgressPercent?: typeof Schema.Number.Type;
-  readonly RequestTime?: typeof Schema.Number.Type;
+  readonly ProgressPercent?: typeof Schema_Number.Type;
+  readonly RequestTime?: typeof Schema_Number.Type;
   readonly Status?: Status;
   readonly TargetFileSystemValues?: FileSystem;
   readonly FailureDetails?: AdministrativeActionFailureDetails;
   readonly TargetVolumeValues?: Volume;
   readonly TargetSnapshotValues?: Snapshot;
-  readonly TotalTransferBytes?: typeof Schema.Number.Type;
-  readonly RemainingTransferBytes?: typeof Schema.Number.Type;
+  readonly TotalTransferBytes?: typeof Schema_Number.Type;
+  readonly RemainingTransferBytes?: typeof Schema_Number.Type;
   readonly Message?: ErrorMessage;
 };
 
 export const CopySnapshotAndUpdateVolumeResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VolumeId: Schema.optionalKey(VolumeId),
-      Lifecycle: Schema.optionalKey(VolumeLifecycle),
-      AdministrativeActions: Schema.optionalKey(
-        Schema.Array(AdministrativeAction).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
+    Struct({
+      VolumeId: optionalKey(VolumeId),
+      Lifecycle: optionalKey(VolumeLifecycle),
+      AdministrativeActions: optionalKey(
+        Schema_Array(AdministrativeAction).check(
+          isMinLength(0),
+          isMaxLength(50),
         ),
       ),
     }),
@@ -8076,92 +8950,65 @@ export type RestoreVolumeFromSnapshotResponse = {
   readonly AdministrativeActions?: ReadonlyArray<AdministrativeAction>;
 };
 
-export const FileSystem: Schema.Codec<FileSystem> =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OwnerId: Schema.optionalKey(AWSAccountId),
-      CreationTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+export const FileSystem: Codec<FileSystem> = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      OwnerId: optionalKey(AWSAccountId),
+      CreationTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      FileSystemId: Schema.optionalKey(FileSystemId),
-      FileSystemType: Schema.optionalKey(FileSystemType),
-      Lifecycle: Schema.optionalKey(FileSystemLifecycle),
-      FailureDetails: Schema.optionalKey(FileSystemFailureDetails),
-      StorageCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      FileSystemId: optionalKey(FileSystemId),
+      FileSystemType: optionalKey(FileSystemType),
+      Lifecycle: optionalKey(FileSystemLifecycle),
+      FailureDetails: optionalKey(FileSystemFailureDetails),
+      StorageCapacity: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
-      StorageType: Schema.optionalKey(StorageType),
-      VpcId: Schema.optionalKey(VpcId),
-      SubnetIds: Schema.optionalKey(
-        Schema.Array(SubnetId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
+      StorageType: optionalKey(StorageType),
+      VpcId: optionalKey(VpcId),
+      SubnetIds: optionalKey(
+        Schema_Array(SubnetId).check(isMinLength(0), isMaxLength(50)),
+      ),
+      NetworkInterfaceIds: optionalKey(
+        Schema_Array(NetworkInterfaceId).check(isMinLength(0), isMaxLength(50)),
+      ),
+      DNSName: optionalKey(DNSName),
+      KmsKeyId: optionalKey(KmsKeyId),
+      ResourceARN: optionalKey(ResourceARN),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
+      ),
+      WindowsConfiguration: optionalKey(WindowsFileSystemConfiguration),
+      LustreConfiguration: optionalKey(LustreFileSystemConfiguration),
+      AdministrativeActions: optionalKey(
+        Schema_Array(AdministrativeAction).check(
+          isMinLength(0),
+          isMaxLength(50),
         ),
       ),
-      NetworkInterfaceIds: Schema.optionalKey(
-        Schema.Array(NetworkInterfaceId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
-      ),
-      DNSName: Schema.optionalKey(DNSName),
-      KmsKeyId: Schema.optionalKey(KmsKeyId),
-      ResourceARN: Schema.optionalKey(ResourceARN),
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
-      ),
-      WindowsConfiguration: Schema.optionalKey(WindowsFileSystemConfiguration),
-      LustreConfiguration: Schema.optionalKey(LustreFileSystemConfiguration),
-      AdministrativeActions: Schema.optionalKey(
-        Schema.Array(AdministrativeAction).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
-      ),
-      OntapConfiguration: Schema.optionalKey(OntapFileSystemConfiguration),
-      FileSystemTypeVersion: Schema.optionalKey(FileSystemTypeVersion),
-      OpenZFSConfiguration: Schema.optionalKey(OpenZFSFileSystemConfiguration),
-      NetworkType: Schema.optionalKey(NetworkType),
+      OntapConfiguration: optionalKey(OntapFileSystemConfiguration),
+      FileSystemTypeVersion: optionalKey(FileSystemTypeVersion),
+      OpenZFSConfiguration: optionalKey(OpenZFSFileSystemConfiguration),
+      NetworkType: optionalKey(NetworkType),
     }).annotate({ identifier: "FileSystem" }),
-  );
+);
 
 export type FileSystem = {
   readonly OwnerId?: AWSAccountId;
-  readonly CreationTime?: typeof Schema.Number.Type;
+  readonly CreationTime?: typeof Schema_Number.Type;
   readonly FileSystemId?: FileSystemId;
   readonly FileSystemType?: FileSystemType;
   readonly Lifecycle?: FileSystemLifecycle;
   readonly FailureDetails?: FileSystemFailureDetails;
-  readonly StorageCapacity?: typeof Schema.Number.Type;
+  readonly StorageCapacity?: typeof Schema_Number.Type;
   readonly StorageType?: StorageType;
   readonly VpcId?: VpcId;
   readonly SubnetIds?: ReadonlyArray<SubnetId>;
@@ -8180,8 +9027,8 @@ export type FileSystem = {
 };
 
 export const CreateFileSystemResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FileSystem: Schema.optionalKey(FileSystem),
+  Struct({
+    FileSystem: optionalKey(FileSystem),
   }),
 );
 
@@ -8197,18 +9044,11 @@ export type CreateFileSystemFromBackupResponse = {
 
 export const DescribeFileSystemsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      FileSystems: Schema.optionalKey(
-        Schema.Array(FileSystem).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      FileSystems: optionalKey(
+        Schema_Array(FileSystem).check(isMinLength(0), isMaxLength(50)),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
 );
 
@@ -8236,48 +9076,39 @@ export type UpdateFileSystemResponse = {
 };
 
 export const Backup = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     BackupId: BackupId,
     Lifecycle: BackupLifecycle,
-    FailureDetails: Schema.optionalKey(BackupFailureDetails),
+    FailureDetails: optionalKey(BackupFailureDetails),
     Type: BackupType,
-    ProgressPercent: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    ProgressPercent: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    CreationTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    CreationTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    KmsKeyId: Schema.optionalKey(KmsKeyId),
-    ResourceARN: Schema.optionalKey(ResourceARN),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
+    KmsKeyId: optionalKey(KmsKeyId),
+    ResourceARN: optionalKey(ResourceARN),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
     FileSystem: FileSystem,
-    DirectoryInformation: Schema.optionalKey(ActiveDirectoryBackupAttributes),
-    OwnerId: Schema.optionalKey(AWSAccountId),
-    SourceBackupId: Schema.optionalKey(BackupId),
-    SourceBackupRegion: Schema.optionalKey(Region),
-    ResourceType: Schema.optionalKey(ResourceType),
-    Volume: Schema.optionalKey(Volume),
-    SizeInBytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    DirectoryInformation: optionalKey(ActiveDirectoryBackupAttributes),
+    OwnerId: optionalKey(AWSAccountId),
+    SourceBackupId: optionalKey(BackupId),
+    SourceBackupRegion: optionalKey(Region),
+    ResourceType: optionalKey(ResourceType),
+    Volume: optionalKey(Volume),
+    SizeInBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
@@ -8290,8 +9121,8 @@ export type Backup = {
   readonly Lifecycle: BackupLifecycle;
   readonly FailureDetails?: BackupFailureDetails;
   readonly Type: BackupType;
-  readonly ProgressPercent?: typeof Schema.Number.Type;
-  readonly CreationTime: typeof Schema.Number.Type;
+  readonly ProgressPercent?: typeof Schema_Number.Type;
+  readonly CreationTime: typeof Schema_Number.Type;
   readonly KmsKeyId?: KmsKeyId;
   readonly ResourceARN?: ResourceARN;
   readonly Tags?: ReadonlyArray<Tag>;
@@ -8302,12 +9133,12 @@ export type Backup = {
   readonly SourceBackupRegion?: Region;
   readonly ResourceType?: ResourceType;
   readonly Volume?: Volume;
-  readonly SizeInBytes?: typeof Schema.Number.Type;
+  readonly SizeInBytes?: typeof Schema_Number.Type;
 };
 
 export const CopyBackupResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Backup: Schema.optionalKey(Backup),
+  Struct({
+    Backup: optionalKey(Backup),
   }),
 );
 
@@ -8322,18 +9153,11 @@ export type CreateBackupResponse = {
 };
 
 export const DescribeBackupsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Backups: Schema.optionalKey(
-      Schema.Array(Backup).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+  Struct({
+    Backups: optionalKey(
+      Schema_Array(Backup).check(isMinLength(0), isMaxLength(50)),
     ),
-    NextToken: Schema.optionalKey(NextToken),
+    NextToken: optionalKey(NextToken),
   }),
 );
 

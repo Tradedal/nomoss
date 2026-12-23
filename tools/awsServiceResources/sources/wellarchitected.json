@@ -2,8 +2,8 @@
   "serviceName": "WellArchitected",
   "smithy": {
     "specification": "refs/aws-api-models/models/wellarchitected/service/2020-03-31/wellarchitected-2020-03-31.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "fab58a6fbf789aa439915828e36b08aaf077738e1111ce390bb6ca858e4b1c99",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "62fdc5801044d28366d7a297fcba0c8764253f4cc70558b155e7408ff5f7c164",
     "serviceId": "com.amazonaws.wellarchitected#WellArchitectedApiServiceLambda"
   }
 }

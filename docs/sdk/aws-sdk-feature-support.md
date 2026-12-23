@@ -40,7 +40,7 @@ The [environment credential provider](../../providers/aws/sdk/README.md#configur
 
 ### Request signatures
 
-The SDK signs each request with current credentials. It uses SigV4 for regional requests and supports SigV4a for multi-region requests. Browser support for SigV4a remains unverified. The system clock must be accurate because the SDK does not correct clock skew.
+The SDK signs each request according to the service's authentication rules. For example, S3 Outposts uses SigV4a even for a regional access point. Browser support for SigV4a remains unverified. The system clock must be accurate because the SDK does not correct clock skew.
 
 For CodeCatalyst bearer authentication, supply [`AwsBearerToken`](../../providers/aws/sdk/client-core/awsClientConfig.ts) with `Effect.provideService` and `Option.some(Redacted.make(token))`.
 

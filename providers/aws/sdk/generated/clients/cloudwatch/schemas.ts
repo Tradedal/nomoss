@@ -2,16 +2,40 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
 import { apply } from "effect/Function";
-import * as Schema from "effect/Schema";
+import {
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  Json,
+  Literal,
+  Never,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  Record as Schema_Record,
+  String as Schema_String,
+  Struct,
+  Union,
+} from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[^:]", "u")),
+  isPattern(new globalThis.RegExp("^[^:]", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(SampleCount|Average|Sum|Minimum|Maximum|IQM|(p|tc|tm|ts|wm)(\\d{1,2}(\\.\\d{0,10})?|100)|[ou]\\d+(\\.\\d*)?)(_E|_L|_H)?|(TM|TC|TS|WM)\\(((((\\d{1,2})(\\.\\d{0,10})?|100(\\.0{0,10})?)%)?:((\\d{1,2})(\\.\\d{0,10})?|100(\\.0{0,10})?)%|((\\d{1,2})(\\.\\d{0,10})?|100(\\.0{0,10})?)%:(((\\d{1,2})(\\.\\d{0,10})?|100(\\.0{0,10})?)%)?)\\)|(TM|TC|TS|WM|PR)\\(((\\d+(\\.\\d{0,10})?|(\\d+(\\.\\d{0,10})?[Ee][+-]?\\d+)):((\\d+(\\.\\d{0,10})?|(\\d+(\\.\\d{0,10})?[Ee][+-]?\\d+)))?|((\\d+(\\.\\d{0,10})?|(\\d+(\\.\\d{0,10})?[Ee][+-]?\\d+)))?:(\\d+(\\.\\d{0,10})?|(\\d+(\\.\\d{0,10})?[Ee][+-]?\\d+)))\\)$",
       "u",
@@ -20,7 +44,7 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(default|arn:[a-zA-Z0-9-]+:cloudwatch:[a-zA-Z0-9-]*:\\d{12}:dataset\\/default)$",
       "u",
@@ -29,7 +53,7 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:[a-zA-Z0-9-]+:kms:[a-zA-Z0-9-]+:\\d{12}:key\\/[a-f0-9-]+$",
       "u",
@@ -38,7 +62,7 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:[a-zA-Z0-9-]+:[a-zA-Z0-9-]+:[a-zA-Z0-9-]*:\\d{12}:.+$",
       "u",
@@ -47,19 +71,23 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[A-Za-z0-9_./:%()+-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9_./:%()+-]+$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[\\x20-\\x7E]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\x20-\\x7E]+$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^default$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9-]{1,64}$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(new globalThis.RegExp("^default$", "u")),
+);
+
+const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:[a-zA-Z0-9-]+:cloudwatch:[a-zA-Z0-9-]*:\\d{12}:dataset\\/default$",
       "u",
@@ -67,23 +95,33 @@ const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[\\x00-\\x7F]+$", "u")),
-);
-
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^[0-9A-Za-z][-._0-9A-Za-z]{0,126}[0-9A-Za-z]$", "u"),
+  isPattern(
+    new globalThis.RegExp("^[\\p{L}\\p{M}\\p{N}\\p{P}\\p{S}\\p{Zs}]+$", "u"),
   ),
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp(".*", "u")),
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9_-]+$", "u")),
+);
+
+const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[\\x00-\\x7F]+$", "u")),
+);
+
+const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^[0-9A-Za-z][-._0-9A-Za-z]{0,126}[0-9A-Za-z]$", "u"),
+  ),
+);
+
+const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp(".*", "u")),
 );
 
 export const KmsAccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.String,
+  Struct({
+    Message: Schema_String,
   }),
 );
 
@@ -98,10 +136,10 @@ export const KmsKeyNotFoundException = KmsAccessDeniedException;
 export type KmsKeyNotFoundException = typeof KmsKeyNotFoundException.Type;
 
 export const ResourceNotFoundException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceType: Schema.optionalKey(Schema.String),
-    ResourceId: Schema.optionalKey(Schema.String),
-    Message: Schema.optionalKey(Schema.String),
+  Struct({
+    ResourceType: optionalKey(Schema_String),
+    ResourceId: optionalKey(Schema_String),
+    Message: optionalKey(Schema_String),
   }),
 );
 
@@ -109,8 +147,8 @@ export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
 
 export const InvalidParameterCombinationException =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      message: Schema.optionalKey(Schema.String),
+    Struct({
+      message: optionalKey(Schema_String),
     }),
   );
 
@@ -130,31 +168,31 @@ export type MissingRequiredParameterException =
   typeof MissingRequiredParameterException.Type;
 
 export const InternalServiceFault = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.optionalKey(Schema.String),
+  Struct({
+    Message: optionalKey(Schema_String),
   }),
 );
 
 export type InternalServiceFault = typeof InternalServiceFault.Type;
 
 export const DeleteDashboardsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DashboardNames: Schema.Array(Schema.String),
+  Struct({
+    DashboardNames: Schema_Array(Schema_String),
   }),
 );
 
 export type DeleteDashboardsInput = typeof DeleteDashboardsInput.Type;
 
 export const DescribeInsightRulesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(500).annotate({
+        isLessThanOrEqualTo(500).annotate({
           expected: "a value less than or equal to 500",
         }),
       ),
@@ -169,18 +207,18 @@ export const LimitExceededException = InternalServiceFault;
 export type LimitExceededException = typeof LimitExceededException.Type;
 
 export const GetDashboardInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DashboardName: Schema.String,
+  Struct({
+    DashboardName: Schema_String,
   }),
 );
 
 export type GetDashboardInput = typeof GetDashboardInput.Type;
 
 export const GetDashboardOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DashboardArn: Schema.optionalKey(Schema.String),
-    DashboardBody: Schema.optionalKey(Schema.String),
-    DashboardName: Schema.optionalKey(Schema.String),
+  Struct({
+    DashboardArn: optionalKey(Schema_String),
+    DashboardBody: optionalKey(Schema_String),
+    DashboardName: optionalKey(Schema_String),
   }),
 );
 
@@ -191,32 +229,32 @@ export const DashboardNotFoundError = InvalidParameterCombinationException;
 export type DashboardNotFoundError = typeof DashboardNotFoundError.Type;
 
 export const GetMetricWidgetImageInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MetricWidget: Schema.String,
-    OutputFormat: Schema.optionalKey(Schema.String),
+  Struct({
+    MetricWidget: Schema_String,
+    OutputFormat: optionalKey(Schema_String),
   }),
 );
 
 export type GetMetricWidgetImageInput = typeof GetMetricWidgetImageInput.Type;
 
 export const GetMetricWidgetImageOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MetricWidgetImage: Schema.optionalKey(Schema.String),
+  Struct({
+    MetricWidgetImage: optionalKey(Schema_String),
   }),
 );
 
 export type GetMetricWidgetImageOutput = typeof GetMetricWidgetImageOutput.Type;
 
 export const GetOTelEnrichmentInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.Never),
+  Schema_Record(Schema_String, Never),
 );
 
 export type GetOTelEnrichmentInput = typeof GetOTelEnrichmentInput.Type;
 
 export const ListDashboardsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DashboardNamePrefix: Schema.optionalKey(Schema.String),
-    NextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    DashboardNamePrefix: optionalKey(Schema_String),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -240,13 +278,9 @@ export const StopOTelEnrichmentInput = GetOTelEnrichmentInput;
 export type StopOTelEnrichmentInput = typeof StopOTelEnrichmentInput.Type;
 
 export const DatasetIdentifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2048),
     schemaPattern_3.annotate({ identifier: "DatasetIdentifier" }),
   ),
 );
@@ -254,13 +288,9 @@ export const DatasetIdentifier = /* @__PURE__ */ initializeSchema(() =>
 export type DatasetIdentifier = typeof DatasetIdentifier.Type;
 
 export const KmsKeyArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
     schemaPattern_4.annotate({ identifier: "KmsKeyArn" }),
   ),
 );
@@ -268,27 +298,18 @@ export const KmsKeyArn = /* @__PURE__ */ initializeSchema(() =>
 export type KmsKeyArn = typeof KmsKeyArn.Type;
 
 export const ErrorMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "ErrorMessage",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "ErrorMessage" }),
   ),
 );
 
 export type ErrorMessage = typeof ErrorMessage.Type;
 
 export const ResourceArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
     schemaPattern_5.annotate({ identifier: "ResourceArn" }),
   ),
 );
@@ -296,41 +317,27 @@ export const ResourceArn = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceArn = typeof ResourceArn.Type;
 
 export const Name = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "Name",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "Name" }),
   ),
 );
 
 export type Name = typeof Name.Type;
 
 export const AlarmName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "AlarmName",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "AlarmName" }),
   ),
 );
 
 export type AlarmName = typeof AlarmName.Type;
 
 export const AnomalyDetectorId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_6.annotate({ identifier: "AnomalyDetectorId" }),
   ),
 );
@@ -338,13 +345,9 @@ export const AnomalyDetectorId = /* @__PURE__ */ initializeSchema(() =>
 export type AnomalyDetectorId = typeof AnomalyDetectorId.Type;
 
 export const InsightRuleName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_7.annotate({ identifier: "InsightRuleName" }),
   ),
 );
@@ -352,135 +355,116 @@ export const InsightRuleName = /* @__PURE__ */ initializeSchema(() =>
 export type InsightRuleName = typeof InsightRuleName.Type;
 
 export const PartialFailure = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FailureResource: Schema.optionalKey(Schema.String),
-    ExceptionType: Schema.optionalKey(Schema.String),
-    FailureCode: Schema.optionalKey(Schema.String),
-    FailureDescription: Schema.optionalKey(Schema.String),
+  Struct({
+    FailureResource: optionalKey(Schema_String),
+    ExceptionType: optionalKey(Schema_String),
+    FailureCode: optionalKey(Schema_String),
+    FailureDescription: optionalKey(Schema_String),
   }).annotate({ identifier: "PartialFailure" }),
 );
 
 export type PartialFailure = typeof PartialFailure.Type;
 
+export const DefinitionId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(64),
+    schemaPattern_8.annotate({ identifier: "DefinitionId" }),
+  ),
+);
+
+export type DefinitionId = typeof DefinitionId.Type;
+
 export const MetricStreamName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "MetricStreamName",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "MetricStreamName" }),
   ),
 );
 
 export type MetricStreamName = typeof MetricStreamName.Type;
 
 export const ContributorId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(16).annotate({
-      identifier: "ContributorId",
-      expected: "a string with at most 16 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(16).annotate({ identifier: "ContributorId" }),
   ),
 );
 
 export type ContributorId = typeof ContributorId.Type;
 
 export const AlarmType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CompositeAlarm"),
-    Schema.Literal("MetricAlarm"),
-    Schema.Literal("LogAlarm"),
+  Union([
+    Literal("CompositeAlarm"),
+    Literal("MetricAlarm"),
+    Literal("LogAlarm"),
   ]).annotate({ identifier: "AlarmType" }),
 );
 
 export type AlarmType = typeof AlarmType.Type;
 
 export const HistoryItemType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ConfigurationUpdate"),
-    Schema.Literal("StateUpdate"),
-    Schema.Literal("Action"),
-    Schema.Literal("AlarmContributorStateUpdate"),
-    Schema.Literal("AlarmContributorAction"),
+  Union([
+    Literal("ConfigurationUpdate"),
+    Literal("StateUpdate"),
+    Literal("Action"),
+    Literal("AlarmContributorStateUpdate"),
+    Literal("AlarmContributorAction"),
   ]).annotate({ identifier: "HistoryItemType" }),
 );
 
 export type HistoryItemType = typeof HistoryItemType.Type;
 
 export const ScanBy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("TimestampDescending"),
-    Schema.Literal("TimestampAscending"),
+  Union([
+    Literal("TimestampDescending"),
+    Literal("TimestampAscending"),
   ]).annotate({ identifier: "ScanBy" }),
 );
 
 export type ScanBy = typeof ScanBy.Type;
 
 export const AlarmNamePrefix = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "AlarmNamePrefix",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "AlarmNamePrefix" }),
   ),
 );
 
 export type AlarmNamePrefix = typeof AlarmNamePrefix.Type;
 
 export const StateValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("OK"),
-    Schema.Literal("ALARM"),
-    Schema.Literal("INSUFFICIENT_DATA"),
+  Union([
+    Literal("OK"),
+    Literal("ALARM"),
+    Literal("INSUFFICIENT_DATA"),
   ]).annotate({ identifier: "StateValue" }),
 );
 
 export type StateValue = typeof StateValue.Type;
 
 export const ActionPrefix = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "ActionPrefix",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024).annotate({ identifier: "ActionPrefix" }),
   ),
 );
 
 export type ActionPrefix = typeof ActionPrefix.Type;
 
 export const MetricName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "MetricName",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "MetricName" }),
   ),
 );
 
 export type MetricName = typeof MetricName.Type;
 
 export const Namespace = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255),
     schemaPattern.annotate({ identifier: "Namespace" }),
   ),
 );
@@ -488,134 +472,109 @@ export const Namespace = /* @__PURE__ */ initializeSchema(() =>
 export type Namespace = typeof Namespace.Type;
 
 export const Statistic = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("SampleCount"),
-    Schema.Literal("Average"),
-    Schema.Literal("Sum"),
-    Schema.Literal("Minimum"),
-    Schema.Literal("Maximum"),
+  Union([
+    Literal("SampleCount"),
+    Literal("Average"),
+    Literal("Sum"),
+    Literal("Minimum"),
+    Literal("Maximum"),
   ]).annotate({ identifier: "Statistic" }),
 );
 
 export type Statistic = typeof Statistic.Type;
 
 export const StandardUnit = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("Seconds"),
-    Schema.Literal("Microseconds"),
-    Schema.Literal("Milliseconds"),
-    Schema.Literal("Bytes"),
-    Schema.Literal("Kilobytes"),
-    Schema.Literal("Megabytes"),
-    Schema.Literal("Gigabytes"),
-    Schema.Literal("Terabytes"),
-    Schema.Literal("Bits"),
-    Schema.Literal("Kilobits"),
-    Schema.Literal("Megabits"),
-    Schema.Literal("Gigabits"),
-    Schema.Literal("Terabits"),
-    Schema.Literal("Percent"),
-    Schema.Literal("Count"),
-    Schema.Literal("Bytes/Second"),
-    Schema.Literal("Kilobytes/Second"),
-    Schema.Literal("Megabytes/Second"),
-    Schema.Literal("Gigabytes/Second"),
-    Schema.Literal("Terabytes/Second"),
-    Schema.Literal("Bits/Second"),
-    Schema.Literal("Kilobits/Second"),
-    Schema.Literal("Megabits/Second"),
-    Schema.Literal("Gigabits/Second"),
-    Schema.Literal("Terabits/Second"),
-    Schema.Literal("Count/Second"),
-    Schema.Literal("None"),
+  Union([
+    Literal("Seconds"),
+    Literal("Microseconds"),
+    Literal("Milliseconds"),
+    Literal("Bytes"),
+    Literal("Kilobytes"),
+    Literal("Megabytes"),
+    Literal("Gigabytes"),
+    Literal("Terabytes"),
+    Literal("Bits"),
+    Literal("Kilobits"),
+    Literal("Megabits"),
+    Literal("Gigabits"),
+    Literal("Terabits"),
+    Literal("Percent"),
+    Literal("Count"),
+    Literal("Bytes/Second"),
+    Literal("Kilobytes/Second"),
+    Literal("Megabytes/Second"),
+    Literal("Gigabytes/Second"),
+    Literal("Terabytes/Second"),
+    Literal("Bits/Second"),
+    Literal("Kilobits/Second"),
+    Literal("Megabits/Second"),
+    Literal("Gigabits/Second"),
+    Literal("Terabits/Second"),
+    Literal("Count/Second"),
+    Literal("None"),
   ]).annotate({ identifier: "StandardUnit" }),
 );
 
 export type StandardUnit = typeof StandardUnit.Type;
 
 export const AnomalyDetectorType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("SINGLE_METRIC"),
-    Schema.Literal("METRIC_MATH"),
-  ]).annotate({ identifier: "AnomalyDetectorType" }),
+  Union([Literal("SINGLE_METRIC"), Literal("METRIC_MATH")]).annotate({
+    identifier: "AnomalyDetectorType",
+  }),
 );
 
 export type AnomalyDetectorType = typeof AnomalyDetectorType.Type;
 
 export const Arn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1600).annotate({
-      identifier: "Arn",
-      expected: "a string with at most 1600 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1600).annotate({ identifier: "Arn" }),
   ),
 );
 
 export type Arn = typeof Arn.Type;
 
 export const AlarmDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "AlarmDescription",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(1024).annotate({ identifier: "AlarmDescription" }),
   ),
 );
 
 export type AlarmDescription = typeof AlarmDescription.Type;
 
 export const AlarmMuteRuleStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("SCHEDULED"),
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("EXPIRED"),
-  ]).annotate({ identifier: "AlarmMuteRuleStatus" }),
+  Union([Literal("SCHEDULED"), Literal("ACTIVE"), Literal("EXPIRED")]).annotate(
+    { identifier: "AlarmMuteRuleStatus" },
+  ),
 );
 
 export type AlarmMuteRuleStatus = typeof AlarmMuteRuleStatus.Type;
 
 export const DatasetId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(7).annotate({
-      expected: "a string with at least 7 code points",
-    }),
-    Schema.isMaxCodePoints(7).annotate({
-      expected: "a string with at most 7 code points",
-    }),
-    schemaPattern_8.annotate({ identifier: "DatasetId" }),
+  Schema_String.check(
+    isMinCodePoints(7),
+    isMaxCodePoints(7),
+    schemaPattern_9.annotate({ identifier: "DatasetId" }),
   ),
 );
 
 export type DatasetId = typeof DatasetId.Type;
 
 export const DatasetArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-    schemaPattern_9.annotate({ identifier: "DatasetArn" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2048),
+    schemaPattern_10.annotate({ identifier: "DatasetArn" }),
   ),
 );
 
 export type DatasetArn = typeof DatasetArn.Type;
 
 export const InsightRuleMetricName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(32).annotate({
-      expected: "a string with at most 32 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(32),
     schemaPattern_7.annotate({ identifier: "InsightRuleMetricName" }),
   ),
 );
@@ -623,13 +582,9 @@ export const InsightRuleMetricName = /* @__PURE__ */ initializeSchema(() =>
 export type InsightRuleMetricName = typeof InsightRuleMetricName.Type;
 
 export const InsightRuleOrderBy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(32).annotate({
-      expected: "a string with at most 32 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(32),
     schemaPattern_7.annotate({ identifier: "InsightRuleOrderBy" }),
   ),
 );
@@ -637,44 +592,30 @@ export const InsightRuleOrderBy = /* @__PURE__ */ initializeSchema(() =>
 export type InsightRuleOrderBy = typeof InsightRuleOrderBy.Type;
 
 export const InsightRuleMetricDatapoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Timestamp: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    Timestamp: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    UniqueContributors: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    UniqueContributors: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    MaxContributorValue: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    MaxContributorValue: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    SampleCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    SampleCount: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Average: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Average: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Sum: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Sum: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Minimum: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Minimum: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Maximum: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Maximum: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "InsightRuleMetricDatapoint" }),
 );
@@ -682,160 +623,168 @@ export const InsightRuleMetricDatapoint = /* @__PURE__ */ initializeSchema(() =>
 export type InsightRuleMetricDatapoint = typeof InsightRuleMetricDatapoint.Type;
 
 export const LabelOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Timezone: Schema.optionalKey(Schema.String),
+  Struct({
+    Timezone: optionalKey(Schema_String),
   }).annotate({ identifier: "LabelOptions" }),
 );
 
 export type LabelOptions = typeof LabelOptions.Type;
 
 export const MessageData = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Code: Schema.optionalKey(Schema.String),
-    Value: Schema.optionalKey(Schema.String),
+  Struct({
+    Code: optionalKey(Schema_String),
+    Value: optionalKey(Schema_String),
   }).annotate({ identifier: "MessageData" }),
 );
 
 export type MessageData = typeof MessageData.Type;
 
 export const AmazonResourceName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "AmazonResourceName",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024).annotate({ identifier: "AmazonResourceName" }),
   ),
 );
 
 export type AmazonResourceName = typeof AmazonResourceName.Type;
 
+export const DefinitionPath = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024),
+    schemaPattern_11.annotate({ identifier: "DefinitionPath" }),
+  ),
+);
+
+export type DefinitionPath = typeof DefinitionPath.Type;
+
+export const MetricExpressionString = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ format: "password" }).check(
+    isMinLength(1),
+    isMaxCodePoints(65536).annotate({ identifier: "MetricExpressionString" }),
+  ),
+);
+
+export type MetricExpressionString = typeof MetricExpressionString.Type;
+
+export const QueryType = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("PROMQL"), Literal("SQL"), Literal("METRIC_MATH")]).annotate({
+    identifier: "QueryType",
+  }),
+);
+
+export type QueryType = typeof QueryType.Type;
+
 export const MetricStreamOutputFormat = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("json"),
-    Schema.Literal("opentelemetry0.7"),
-    Schema.Literal("opentelemetry1.0"),
+  Union([
+    Literal("json"),
+    Literal("opentelemetry0.7"),
+    Literal("opentelemetry1.0"),
   ]).annotate({ identifier: "MetricStreamOutputFormat" }),
 );
 
 export type MetricStreamOutputFormat = typeof MetricStreamOutputFormat.Type;
 
 export const OTelEnrichmentStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("Running"), Schema.Literal("Stopped")]).annotate(
-    { identifier: "OTelEnrichmentStatus" },
-  ),
+  Union([Literal("Running"), Literal("Stopped")]).annotate({
+    identifier: "OTelEnrichmentStatus",
+  }),
 );
 
 export type OTelEnrichmentStatus = typeof OTelEnrichmentStatus.Type;
 
 export const DashboardEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DashboardName: Schema.optionalKey(Schema.String),
-    DashboardArn: Schema.optionalKey(Schema.String),
-    LastModified: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    DashboardName: optionalKey(Schema_String),
+    DashboardArn: optionalKey(Schema_String),
+    LastModified: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Size: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    Size: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
   }).annotate({ identifier: "DashboardEntry" }),
 );
 
 export type DashboardEntry = typeof DashboardEntry.Type;
 
+export const MetricDataQueryDefinitionNextToken =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_12.annotate({
+        identifier: "MetricDataQueryDefinitionNextToken",
+      }),
+    ),
+  );
+
+export type MetricDataQueryDefinitionNextToken =
+  typeof MetricDataQueryDefinitionNextToken.Type;
+
 export const RecentlyActive = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("PT3H").annotate({ identifier: "RecentlyActive" }),
+  Literal("PT3H").annotate({ identifier: "RecentlyActive" }),
 );
 
 export type RecentlyActive = typeof RecentlyActive.Type;
 
 export const AccountId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "AccountId",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "AccountId" }),
   ),
 );
 
 export type AccountId = typeof AccountId.Type;
 
 export const MetricCharacteristics = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    PeriodicSpikes: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    PeriodicSpikes: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "MetricCharacteristics" }),
 );
 
 export type MetricCharacteristics = typeof MetricCharacteristics.Type;
 
 export const ResourceName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "ResourceName",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024).annotate({ identifier: "ResourceName" }),
   ),
 );
 
 export type ResourceName = typeof ResourceName.Type;
 
 export const AlarmRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(10240).annotate({
-      identifier: "AlarmRule",
-      expected: "a string with at most 10240 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(10240).annotate({ identifier: "AlarmRule" }),
   ),
 );
 
 export type AlarmRule = typeof AlarmRule.Type;
 
 export const AlarmArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1600).annotate({
-      identifier: "AlarmArn",
-      expected: "a string with at most 1600 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1600).annotate({ identifier: "AlarmArn" }),
   ),
 );
 
 export type AlarmArn = typeof AlarmArn.Type;
 
 export const DashboardValidationMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DataPath: Schema.optionalKey(Schema.String),
-    Message: Schema.optionalKey(Schema.String),
+  Struct({
+    DataPath: optionalKey(Schema_String),
+    Message: optionalKey(Schema_String),
   }).annotate({ identifier: "DashboardValidationMessage" }),
 );
 
 export type DashboardValidationMessage = typeof DashboardValidationMessage.Type;
 
 export const InsightRuleState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(32).annotate({
-      expected: "a string with at most 32 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(32),
     schemaPattern_7.annotate({ identifier: "InsightRuleState" }),
   ),
 );
@@ -843,63 +792,52 @@ export const InsightRuleState = /* @__PURE__ */ initializeSchema(() =>
 export type InsightRuleState = typeof InsightRuleState.Type;
 
 export const InsightRuleDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(8192).annotate({
-      expected: "a string with at most 8192 code points",
-    }),
-    schemaPattern_10.annotate({ identifier: "InsightRuleDefinition" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(8192),
+    schemaPattern_13.annotate({ identifier: "InsightRuleDefinition" }),
   ),
 );
 
 export type InsightRuleDefinition = typeof InsightRuleDefinition.Type;
 
 export const ComparisonOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("GreaterThanOrEqualToThreshold"),
-    Schema.Literal("GreaterThanThreshold"),
-    Schema.Literal("LessThanThreshold"),
-    Schema.Literal("LessThanOrEqualToThreshold"),
-    Schema.Literal("LessThanLowerOrGreaterThanUpperThreshold"),
-    Schema.Literal("LessThanLowerThreshold"),
-    Schema.Literal("GreaterThanUpperThreshold"),
+  Union([
+    Literal("GreaterThanOrEqualToThreshold"),
+    Literal("GreaterThanThreshold"),
+    Literal("LessThanThreshold"),
+    Literal("LessThanOrEqualToThreshold"),
+    Literal("LessThanLowerOrGreaterThanUpperThreshold"),
+    Literal("LessThanLowerThreshold"),
+    Literal("GreaterThanUpperThreshold"),
   ]).annotate({ identifier: "ComparisonOperator" }),
 );
 
 export type ComparisonOperator = typeof ComparisonOperator.Type;
 
 export const TreatMissingData = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "TreatMissingData",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "TreatMissingData" }),
   ),
 );
 
 export type TreatMissingData = typeof TreatMissingData.Type;
 
 export const WarmUpConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    WarmUpPeriodDurationInMinutes: Schema.Number.annotate({
+  Struct({
+    WarmUpPeriodDurationInMinutes: Schema_Number.annotate({
       format: "int32",
     }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema.isLessThanOrEqualTo(2880).annotate({
+      isLessThanOrEqualTo(2880).annotate({
         expected: "a value less than or equal to 2880",
       }),
     ),
-    OnlyStartEvaluatingAfterWarmUpPeriodEnds: Schema.optionalKey(
-      Schema.Boolean,
-    ),
+    OnlyStartEvaluatingAfterWarmUpPeriodEnds: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "WarmUpConfiguration" }),
 );
 
@@ -907,13 +845,10 @@ export type WarmUpConfiguration = typeof WarmUpConfiguration.Type;
 
 export const EvaluateLowSampleCountPercentile =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(255).annotate({
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255).annotate({
         identifier: "EvaluateLowSampleCountPercentile",
-        expected: "a string with at most 255 code points",
       }),
     ),
   );
@@ -922,97 +857,63 @@ export type EvaluateLowSampleCountPercentile =
   typeof EvaluateLowSampleCountPercentile.Type;
 
 export const MetricId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "MetricId",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "MetricId" }),
   ),
 );
 
 export type MetricId = typeof MetricId.Type;
 
 export const StateReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(1023).annotate({
-      identifier: "StateReason",
-      expected: "a string with at most 1023 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(1023).annotate({ identifier: "StateReason" }),
   ),
 );
 
 export type StateReason = typeof StateReason.Type;
 
 export const StateReasonData = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(4000).annotate({
-      identifier: "StateReasonData",
-      expected: "a string with at most 4000 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(4000).annotate({ identifier: "StateReasonData" }),
   ),
 );
 
 export type StateReasonData = typeof StateReasonData.Type;
 
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "TagKey",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "TagKey" }),
   ),
 );
 
 export type TagKey = typeof TagKey.Type;
 
 export const DimensionName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "DimensionName",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "DimensionName" }),
   ),
 );
 
 export type DimensionName = typeof DimensionName.Type;
 
 export const DimensionValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "DimensionValue",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024).annotate({ identifier: "DimensionValue" }),
   ),
 );
 
 export type DimensionValue = typeof DimensionValue.Type;
 
 export const AnomalyDetectorMetricStat = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(50).annotate({
-      expected: "a string with at most 50 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(50),
     schemaPattern_2.annotate({ identifier: "AnomalyDetectorMetricStat" }),
   ),
 );
@@ -1020,72 +921,57 @@ export const AnomalyDetectorMetricStat = /* @__PURE__ */ initializeSchema(() =>
 export type AnomalyDetectorMetricStat = typeof AnomalyDetectorMetricStat.Type;
 
 export const HistorySummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "HistorySummary",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "HistorySummary" }),
   ),
 );
 
 export type HistorySummary = typeof HistorySummary.Type;
 
 export const HistoryData = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(4095).annotate({
-      identifier: "HistoryData",
-      expected: "a string with at most 4095 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(4095).annotate({ identifier: "HistoryData" }),
   ),
 );
 
 export type HistoryData = typeof HistoryData.Type;
 
 export const ActionsSuppressedBy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("WaitPeriod"),
-    Schema.Literal("ExtensionPeriod"),
-    Schema.Literal("Alarm"),
+  Union([
+    Literal("WaitPeriod"),
+    Literal("ExtensionPeriod"),
+    Literal("Alarm"),
   ]).annotate({ identifier: "ActionsSuppressedBy" }),
 );
 
 export type ActionsSuppressedBy = typeof ActionsSuppressedBy.Type;
 
 export const ActionsSuppressedReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "ActionsSuppressedReason",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(1024).annotate({ identifier: "ActionsSuppressedReason" }),
   ),
 );
 
 export type ActionsSuppressedReason = typeof ActionsSuppressedReason.Type;
 
 export const EvaluationState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PARTIAL_DATA"),
-    Schema.Literal("EVALUATION_FAILURE"),
-    Schema.Literal("EVALUATION_ERROR"),
+  Union([
+    Literal("PARTIAL_DATA"),
+    Literal("EVALUATION_FAILURE"),
+    Literal("EVALUATION_ERROR"),
   ]).annotate({ identifier: "EvaluationState" }),
 );
 
 export type EvaluationState = typeof EvaluationState.Type;
 
 export const AnomalyDetectorStateValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PENDING_TRAINING"),
-    Schema.Literal("TRAINED_INSUFFICIENT_DATA"),
-    Schema.Literal("TRAINED"),
+  Union([
+    Literal("PENDING_TRAINING"),
+    Literal("TRAINED_INSUFFICIENT_DATA"),
+    Literal("TRAINED"),
   ]).annotate({ identifier: "AnomalyDetectorStateValue" }),
 );
 
@@ -1093,12 +979,12 @@ export type AnomalyDetectorStateValue = typeof AnomalyDetectorStateValue.Type;
 
 export const InsightRuleContributorDatapoint = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Timestamp: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    Struct({
+      Timestamp: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      ApproximateValue: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ApproximateValue: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
     }).annotate({ identifier: "InsightRuleContributorDatapoint" }),
 );
@@ -1107,38 +993,31 @@ export type InsightRuleContributorDatapoint =
   typeof InsightRuleContributorDatapoint.Type;
 
 export const MetricExpression = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      identifier: "MetricExpression",
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2048).annotate({ identifier: "MetricExpression" }),
   ),
 );
 
 export type MetricExpression = typeof MetricExpression.Type;
 
 export const StatusCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("Complete"),
-    Schema.Literal("InternalError"),
-    Schema.Literal("PartialData"),
-    Schema.Literal("Forbidden"),
+  Union([
+    Literal("Complete"),
+    Literal("InternalError"),
+    Literal("PartialData"),
+    Literal("Forbidden"),
   ]).annotate({ identifier: "StatusCode" }),
 );
 
 export type StatusCode = typeof StatusCode.Type;
 
 export const DatapointValueMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(
-    Schema.String,
-    Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
+  Schema_Record(
+    Schema_String,
+    Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
   ).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "DatapointValueMap",
       expected: "an object with property names matching the schema",
     }),
@@ -1148,40 +1027,31 @@ export const DatapointValueMap = /* @__PURE__ */ initializeSchema(() =>
 export type DatapointValueMap = typeof DatapointValueMap.Type;
 
 export const TemplateName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-    schemaPattern_11.annotate({ identifier: "TemplateName" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_14.annotate({ identifier: "TemplateName" }),
   ),
 );
 
 export type TemplateName = typeof TemplateName.Type;
 
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "TagValue",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(256).annotate({ identifier: "TagValue" }),
   ),
 );
 
 export type TagValue = typeof TagValue.Type;
 
 export const Range = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    StartTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    StartTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    EndTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    EndTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
   }).annotate({ identifier: "Range" }),
 );
@@ -1190,14 +1060,10 @@ export type Range = typeof Range.Type;
 
 export const AnomalyDetectorMetricTimezone = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-      schemaPattern_12.annotate({
+    Schema_String.check(
+      isMinCodePoints(0),
+      isMaxCodePoints(50),
+      schemaPattern_15.annotate({
         identifier: "AnomalyDetectorMetricTimezone",
       }),
     ),
@@ -1208,11 +1074,9 @@ export type AnomalyDetectorMetricTimezone =
 
 export const AnomalyDetectorAdaptationSpeed = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("FAST"),
-      Schema.Literal("NORMAL"),
-      Schema.Literal("SLOW"),
-    ]).annotate({ identifier: "AnomalyDetectorAdaptationSpeed" }),
+    Union([Literal("FAST"), Literal("NORMAL"), Literal("SLOW")]).annotate({
+      identifier: "AnomalyDetectorAdaptationSpeed",
+    }),
 );
 
 export type AnomalyDetectorAdaptationSpeed =
@@ -1220,10 +1084,10 @@ export type AnomalyDetectorAdaptationSpeed =
 
 export const AnomalyDetectorOutlierFilteringStrength =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("MINIMAL"),
-      Schema.Literal("MODERATE"),
-      Schema.Literal("STRICT"),
+    Union([
+      Literal("MINIMAL"),
+      Literal("MODERATE"),
+      Literal("STRICT"),
     ]).annotate({ identifier: "AnomalyDetectorOutlierFilteringStrength" }),
   );
 
@@ -1231,55 +1095,43 @@ export type AnomalyDetectorOutlierFilteringStrength =
   typeof AnomalyDetectorOutlierFilteringStrength.Type;
 
 export const QueryString = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(10000).annotate({
-      identifier: "QueryString",
-      expected: "a string with at most 10000 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(10000).annotate({ identifier: "QueryString" }),
   ),
 );
 
 export type QueryString = typeof QueryString.Type;
 
 export const AggregationExpression = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      identifier: "AggregationExpression",
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2048).annotate({ identifier: "AggregationExpression" }),
   ),
 );
 
 export type AggregationExpression = typeof AggregationExpression.Type;
 
 export const SlidingWindow = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
+  Schema_Record(
+    Schema_String,
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "SlidingWindow" }),
 );
 
 export type SlidingWindow = typeof SlidingWindow.Type;
 
 export const StatisticSet = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SampleCount: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    SampleCount: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    Sum: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    Sum: Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    Minimum: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    Minimum: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-    Maximum: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    Maximum: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
   }).annotate({ identifier: "StatisticSet" }),
 );
@@ -1287,98 +1139,63 @@ export const StatisticSet = /* @__PURE__ */ initializeSchema(() =>
 export type StatisticSet = typeof StatisticSet.Type;
 
 export const AttributeValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "AttributeValue",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024).annotate({ identifier: "AttributeValue" }),
   ),
 );
 
 export type AttributeValue = typeof AttributeValue.Type;
 
 export const Expression = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "Expression",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "Expression" }),
   ),
 );
 
 export type Expression = typeof Expression.Type;
 
 export const Duration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(50).annotate({
-      identifier: "Duration",
-      expected: "a string with at most 50 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(50).annotate({ identifier: "Duration" }),
   ),
 );
 
 export type Duration = typeof Duration.Type;
 
 export const Timezone = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(50).annotate({
-      identifier: "Timezone",
-      expected: "a string with at most 50 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(50).annotate({ identifier: "Timezone" }),
   ),
 );
 
 export type Timezone = typeof Timezone.Type;
 
 export const AlarmTagsPropagationTagKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "AlarmTagsPropagationTagKey",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "AlarmTagsPropagationTagKey" }),
   ),
 );
 
 export type AlarmTagsPropagationTagKey = typeof AlarmTagsPropagationTagKey.Type;
 
 export const ScheduleExpression = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "ScheduleExpression",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "ScheduleExpression" }),
   ),
 );
 
 export type ScheduleExpression = typeof ScheduleExpression.Type;
 
 export const Query = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(10000).annotate({
-      identifier: "Query",
-      expected: "a string with at most 10000 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(10000).annotate({ identifier: "Query" }),
   ),
 );
 
@@ -1386,13 +1203,10 @@ export type Query = typeof Query.Type;
 
 export const EntityKeyAttributesMapValueString =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(2048).annotate({
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(2048).annotate({
         identifier: "EntityKeyAttributesMapValueString",
-        expected: "a string with at most 2048 code points",
       }),
     ),
   );
@@ -1402,13 +1216,10 @@ export type EntityKeyAttributesMapValueString =
 
 export const EntityAttributesMapValueString = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(2048).annotate({
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(2048).annotate({
         identifier: "EntityAttributesMapValueString",
-        expected: "a string with at most 2048 code points",
       }),
     ),
 );
@@ -1418,7 +1229,7 @@ export type EntityAttributesMapValueString =
 
 export const DisassociateDatasetKmsKeyInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       DatasetIdentifier: DatasetIdentifier,
     }),
 );
@@ -1432,7 +1243,7 @@ export type GetDatasetInput = typeof GetDatasetInput.Type;
 
 export const AssociateDatasetKmsKeyInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       DatasetIdentifier: DatasetIdentifier,
       KmsKeyArn: KmsKeyArn,
     }),
@@ -1442,16 +1253,16 @@ export type AssociateDatasetKmsKeyInput =
   typeof AssociateDatasetKmsKeyInput.Type;
 
 export const ConflictException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.optionalKey(ErrorMessage),
+  Struct({
+    Message: optionalKey(ErrorMessage),
   }),
 );
 
 export type ConflictException = typeof ConflictException.Type;
 
 export const ResourceNotFound = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    message: Schema.optionalKey(ErrorMessage),
+  Struct({
+    message: optionalKey(ErrorMessage),
   }),
 );
 
@@ -1475,7 +1286,7 @@ export type InvalidFormatFault = typeof InvalidFormatFault.Type;
 
 export const DeleteResourceMetricsConfigurationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ResourceArn: ResourceArn,
     }),
   );
@@ -1490,7 +1301,7 @@ export type GetResourceMetricsConfigurationInput =
   typeof GetResourceMetricsConfigurationInput.Type;
 
 export const DeleteAlarmMuteRuleInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AlarmMuteRuleName: Name,
   }),
 );
@@ -1502,30 +1313,16 @@ export const GetAlarmMuteRuleInput = DeleteAlarmMuteRuleInput;
 export type GetAlarmMuteRuleInput = typeof GetAlarmMuteRuleInput.Type;
 
 export const MuteTargets = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AlarmNames: Schema.Array(Name).check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
-    ),
+  Struct({
+    AlarmNames: Schema_Array(Name).check(isMinLength(0), isMaxLength(100)),
   }).annotate({ identifier: "MuteTargets" }),
 );
 
 export type MuteTargets = typeof MuteTargets.Type;
 
 export const DeleteAlarmsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AlarmNames: Schema.Array(AlarmName).check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
-    ),
+  Struct({
+    AlarmNames: Schema_Array(AlarmName).check(isMinLength(0), isMaxLength(100)),
   }),
 );
 
@@ -1533,9 +1330,9 @@ export type DeleteAlarmsInput = typeof DeleteAlarmsInput.Type;
 
 export const DescribeAlarmContributorsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       AlarmName: AlarmName,
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -1551,16 +1348,16 @@ export const EnableAlarmActionsInput = DeleteAlarmsInput;
 export type EnableAlarmActionsInput = typeof EnableAlarmActionsInput.Type;
 
 export const PutAnomalyDetectorOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AnomalyDetectorId: Schema.optionalKey(AnomalyDetectorId),
+  Struct({
+    AnomalyDetectorId: optionalKey(AnomalyDetectorId),
   }),
 );
 
 export type PutAnomalyDetectorOutput = typeof PutAnomalyDetectorOutput.Type;
 
 export const DeleteInsightRulesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RuleNames: Schema.Array(InsightRuleName),
+  Struct({
+    RuleNames: Schema_Array(InsightRuleName),
   }),
 );
 
@@ -1575,8 +1372,8 @@ export const EnableInsightRulesInput = DeleteInsightRulesInput;
 export type EnableInsightRulesInput = typeof EnableInsightRulesInput.Type;
 
 export const DeleteInsightRulesOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Failures: Schema.optionalKey(Schema.Array(PartialFailure)),
+  Struct({
+    Failures: optionalKey(Schema_Array(PartialFailure)),
   }),
 );
 
@@ -1595,8 +1392,24 @@ export const PutManagedInsightRulesOutput = DeleteInsightRulesOutput;
 export type PutManagedInsightRulesOutput =
   typeof PutManagedInsightRulesOutput.Type;
 
+export const DeleteMetricDataQueryDefinitionInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Id: DefinitionId,
+    }),
+  );
+
+export type DeleteMetricDataQueryDefinitionInput =
+  typeof DeleteMetricDataQueryDefinitionInput.Type;
+
+export const GetMetricDataQueryDefinitionInput =
+  DeleteMetricDataQueryDefinitionInput;
+
+export type GetMetricDataQueryDefinitionInput =
+  typeof GetMetricDataQueryDefinitionInput.Type;
+
 export const DeleteMetricStreamInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Name: MetricStreamName,
   }),
 );
@@ -1608,8 +1421,8 @@ export const GetMetricStreamInput = DeleteMetricStreamInput;
 export type GetMetricStreamInput = typeof GetMetricStreamInput.Type;
 
 export const StartMetricStreamsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Names: Schema.Array(MetricStreamName),
+  Struct({
+    Names: Schema_Array(MetricStreamName),
   }),
 );
 
@@ -1620,83 +1433,68 @@ export const StopMetricStreamsInput = StartMetricStreamsInput;
 export type StopMetricStreamsInput = typeof StopMetricStreamsInput.Type;
 
 export const DescribeAlarmHistoryInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AlarmName: Schema.optionalKey(AlarmName),
-    AlarmContributorId: Schema.optionalKey(ContributorId),
-    AlarmTypes: Schema.optionalKey(Schema.Array(AlarmType)),
-    HistoryItemType: Schema.optionalKey(HistoryItemType),
-    StartDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    AlarmName: optionalKey(AlarmName),
+    AlarmContributorId: optionalKey(ContributorId),
+    AlarmTypes: optionalKey(Schema_Array(AlarmType)),
+    HistoryItemType: optionalKey(HistoryItemType),
+    StartDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    EndDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    EndDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    MaxRecords: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    MaxRecords: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
-    ScanBy: Schema.optionalKey(ScanBy),
+    NextToken: optionalKey(Schema_String),
+    ScanBy: optionalKey(ScanBy),
   }),
 );
 
 export type DescribeAlarmHistoryInput = typeof DescribeAlarmHistoryInput.Type;
 
 export const DescribeAlarmsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AlarmNames: Schema.optionalKey(
-      Schema.Array(AlarmName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
+  Struct({
+    AlarmNames: optionalKey(
+      Schema_Array(AlarmName).check(isMinLength(0), isMaxLength(100)),
     ),
-    AlarmNamePrefix: Schema.optionalKey(AlarmNamePrefix),
-    AlarmTypes: Schema.optionalKey(Schema.Array(AlarmType)),
-    ChildrenOfAlarmName: Schema.optionalKey(AlarmName),
-    ParentsOfAlarmName: Schema.optionalKey(AlarmName),
-    StateValue: Schema.optionalKey(StateValue),
-    ActionPrefix: Schema.optionalKey(ActionPrefix),
-    MaxRecords: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    AlarmNamePrefix: optionalKey(AlarmNamePrefix),
+    AlarmTypes: optionalKey(Schema_Array(AlarmType)),
+    ChildrenOfAlarmName: optionalKey(AlarmName),
+    ParentsOfAlarmName: optionalKey(AlarmName),
+    StateValue: optionalKey(StateValue),
+    ActionPrefix: optionalKey(ActionPrefix),
+    MaxRecords: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
 export type DescribeAlarmsInput = typeof DescribeAlarmsInput.Type;
 
 export const ResourceMetricSelection = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    IncludeMetrics: Schema.Array(MetricName).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(500).annotate({
-        expected: "a value with a length of at most 500",
-      }),
+  Struct({
+    IncludeMetrics: Schema_Array(MetricName).check(
+      isMinLength(1),
+      isMaxLength(500),
     ),
   }).annotate({ identifier: "ResourceMetricSelection" }),
 );
@@ -1704,9 +1502,9 @@ export const ResourceMetricSelection = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceMetricSelection = typeof ResourceMetricSelection.Type;
 
 export const MetricStreamFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Namespace: Schema.optionalKey(Namespace),
-    MetricNames: Schema.optionalKey(Schema.Array(MetricName)),
+  Struct({
+    Namespace: optionalKey(Namespace),
+    MetricNames: optionalKey(Schema_Array(MetricName)),
   }).annotate({ identifier: "MetricStreamFilter" }),
 );
 
@@ -1714,17 +1512,10 @@ export type MetricStreamFilter = typeof MetricStreamFilter.Type;
 
 export const OTelEnrichmentMetricSelector = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       Namespace: Namespace,
-      MetricNames: Schema.optionalKey(
-        Schema.Array(MetricName).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
-        ),
+      MetricNames: optionalKey(
+        Schema_Array(MetricName).check(isMinLength(0), isMaxLength(100)),
       ),
     }).annotate({ identifier: "OTelEnrichmentMetricSelector" }),
 );
@@ -1734,7 +1525,7 @@ export type OTelEnrichmentMetricSelector =
 
 export const MetricStreamStatisticsMetric = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       Namespace: Namespace,
       MetricName: MetricName,
     }).annotate({ identifier: "MetricStreamStatisticsMetric" }),
@@ -1744,40 +1535,36 @@ export type MetricStreamStatisticsMetric =
   typeof MetricStreamStatisticsMetric.Type;
 
 export const ListAlarmMuteRulesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AlarmName: Schema.optionalKey(Name),
-    Statuses: Schema.optionalKey(Schema.Array(AlarmMuteRuleStatus)),
-    MaxRecords: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    AlarmName: optionalKey(Name),
+    Statuses: optionalKey(Schema_Array(AlarmMuteRuleStatus)),
+    MaxRecords: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListAlarmMuteRulesInput = typeof ListAlarmMuteRulesInput.Type;
 
 export const AlarmMuteRuleSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AlarmMuteRuleArn: Schema.optionalKey(Arn),
-    ExpireDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    AlarmMuteRuleArn: optionalKey(Arn),
+    ExpireDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Status: Schema.optionalKey(AlarmMuteRuleStatus),
-    MuteType: Schema.optionalKey(Schema.String),
-    LastUpdatedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Status: optionalKey(AlarmMuteRuleStatus),
+    MuteType: optionalKey(Schema_String),
+    LastUpdatedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "AlarmMuteRuleSummary" }),
 );
@@ -1785,37 +1572,35 @@ export const AlarmMuteRuleSummary = /* @__PURE__ */ initializeSchema(() =>
 export type AlarmMuteRuleSummary = typeof AlarmMuteRuleSummary.Type;
 
 export const GetDatasetOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     DatasetId: DatasetId,
     Arn: DatasetArn,
-    KmsKeyArn: Schema.optionalKey(KmsKeyArn),
+    KmsKeyArn: optionalKey(KmsKeyArn),
   }),
 );
 
 export type GetDatasetOutput = typeof GetDatasetOutput.Type;
 
 export const GetInsightRuleReportInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     RuleName: InsightRuleName,
-    StartTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    StartTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    EndTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    EndTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    Period: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+    Period: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
-    MaxContributorCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    MaxContributorCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    Metrics: Schema.optionalKey(Schema.Array(InsightRuleMetricName)),
-    OrderBy: Schema.optionalKey(InsightRuleOrderBy),
+    Metrics: optionalKey(Schema_Array(InsightRuleMetricName)),
+    OrderBy: optionalKey(InsightRuleOrderBy),
   }),
 );
 
@@ -1823,16 +1608,16 @@ export type GetInsightRuleReportInput = typeof GetInsightRuleReportInput.Type;
 
 export const ListManagedInsightRulesInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ResourceARN: AmazonResourceName,
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -1844,7 +1629,7 @@ export type ListManagedInsightRulesInput =
   typeof ListManagedInsightRulesInput.Type;
 
 export const ListTagsForResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceARN: AmazonResourceName,
   }),
 );
@@ -1852,48 +1637,106 @@ export const ListTagsForResourceInput = /* @__PURE__ */ initializeSchema(() =>
 export type ListTagsForResourceInput = typeof ListTagsForResourceInput.Type;
 
 export const PutMetricStreamOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Arn: Schema.optionalKey(AmazonResourceName),
+  Struct({
+    Arn: optionalKey(AmazonResourceName),
   }),
 );
 
 export type PutMetricStreamOutput = typeof PutMetricStreamOutput.Type;
 
+export const GetMetricDataQueryDefinitionOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Id: DefinitionId,
+      Arn: AmazonResourceName,
+      Path: DefinitionPath,
+      Expression: MetricExpressionString,
+      Type: QueryType,
+      CreatedAt: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
+      ),
+      UpdatedAt: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
+      ),
+    }),
+  );
+
+export type GetMetricDataQueryDefinitionOutput =
+  typeof GetMetricDataQueryDefinitionOutput.Type;
+
+export const PutMetricDataQueryDefinitionOutput =
+  GetMetricDataQueryDefinitionOutput;
+
+export type PutMetricDataQueryDefinitionOutput =
+  typeof PutMetricDataQueryDefinitionOutput.Type;
+
+export const MetricDataQueryDefinitionSummary =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Id: DefinitionId,
+      Path: DefinitionPath,
+      Type: QueryType,
+      UpdatedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    }).annotate({ identifier: "MetricDataQueryDefinitionSummary" }),
+  );
+
+export type MetricDataQueryDefinitionSummary =
+  typeof MetricDataQueryDefinitionSummary.Type;
+
 export const MetricStreamEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Arn: Schema.optionalKey(AmazonResourceName),
-    CreationDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    Arn: optionalKey(AmazonResourceName),
+    CreationDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastUpdateDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    LastUpdateDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Name: Schema.optionalKey(MetricStreamName),
-    FirehoseArn: Schema.optionalKey(AmazonResourceName),
-    State: Schema.optionalKey(Schema.String),
-    OutputFormat: Schema.optionalKey(MetricStreamOutputFormat),
+    Name: optionalKey(MetricStreamName),
+    FirehoseArn: optionalKey(AmazonResourceName),
+    State: optionalKey(Schema_String),
+    OutputFormat: optionalKey(MetricStreamOutputFormat),
   }).annotate({ identifier: "MetricStreamEntry" }),
 );
 
 export type MetricStreamEntry = typeof MetricStreamEntry.Type;
 
 export const ListDashboardsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DashboardEntries: Schema.optionalKey(Schema.Array(DashboardEntry)),
-    NextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    DashboardEntries: optionalKey(Schema_Array(DashboardEntry)),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListDashboardsOutput = typeof ListDashboardsOutput.Type;
 
+export const ListMetricDataQueryDefinitionsInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(MetricDataQueryDefinitionNextToken),
+    }),
+  );
+
+export type ListMetricDataQueryDefinitionsInput =
+  typeof ListMetricDataQueryDefinitionsInput.Type;
+
 export const PutDashboardOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DashboardValidationMessages: Schema.optionalKey(
-      Schema.Array(DashboardValidationMessage),
+  Struct({
+    DashboardValidationMessages: optionalKey(
+      Schema_Array(DashboardValidationMessage),
     ),
   }),
 );
@@ -1901,10 +1744,10 @@ export const PutDashboardOutput = /* @__PURE__ */ initializeSchema(() =>
 export type PutDashboardOutput = typeof PutDashboardOutput.Type;
 
 export const DashboardInvalidInputError = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    message: Schema.optionalKey(Schema.String),
-    dashboardValidationMessages: Schema.optionalKey(
-      Schema.Array(DashboardValidationMessage),
+  Struct({
+    message: optionalKey(Schema_String),
+    dashboardValidationMessages: optionalKey(
+      Schema_Array(DashboardValidationMessage),
     ),
   }),
 );
@@ -1912,7 +1755,7 @@ export const DashboardInvalidInputError = /* @__PURE__ */ initializeSchema(() =>
 export type DashboardInvalidInputError = typeof DashboardInvalidInputError.Type;
 
 export const ManagedRuleState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     RuleName: InsightRuleName,
     State: InsightRuleState,
   }).annotate({ identifier: "ManagedRuleState" }),
@@ -1921,40 +1764,40 @@ export const ManagedRuleState = /* @__PURE__ */ initializeSchema(() =>
 export type ManagedRuleState = typeof ManagedRuleState.Type;
 
 export const InsightRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Name: InsightRuleName,
     State: InsightRuleState,
-    Schema: Schema.String,
+    Schema: Schema_String,
     Definition: InsightRuleDefinition,
-    ManagedRule: Schema.optionalKey(Schema.Boolean),
-    ApplyOnTransformedLogs: Schema.optionalKey(Schema.Boolean),
+    ManagedRule: optionalKey(Schema_Boolean),
+    ApplyOnTransformedLogs: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "InsightRule" }),
 );
 
 export type InsightRule = typeof InsightRule.Type;
 
 export const SetAlarmStateInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AlarmName: AlarmName,
     StateValue: StateValue,
     StateReason: StateReason,
-    StateReasonData: Schema.optionalKey(StateReasonData),
+    StateReasonData: optionalKey(StateReasonData),
   }),
 );
 
 export type SetAlarmStateInput = typeof SetAlarmStateInput.Type;
 
 export const UntagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceARN: AmazonResourceName,
-    TagKeys: Schema.Array(TagKey),
+    TagKeys: Schema_Array(TagKey),
   }),
 );
 
 export type UntagResourceInput = typeof UntagResourceInput.Type;
 
 export const Dimension = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Name: DimensionName,
     Value: DimensionValue,
   }).annotate({ identifier: "Dimension" }),
@@ -1963,92 +1806,76 @@ export const Dimension = /* @__PURE__ */ initializeSchema(() =>
 export type Dimension = typeof Dimension.Type;
 
 export const DimensionFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Name: DimensionName,
-    Value: Schema.optionalKey(DimensionValue),
+    Value: optionalKey(DimensionValue),
   }).annotate({ identifier: "DimensionFilter" }),
 );
 
 export type DimensionFilter = typeof DimensionFilter.Type;
 
 export const InsightRuleContributor = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Keys: Schema.Array(Schema.String),
-    ApproximateAggregateValue: Schema.Number.annotate({
+  Struct({
+    Keys: Schema_Array(Schema_String),
+    ApproximateAggregateValue: Schema_Number.annotate({
       format: "double",
-    }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
-    Datapoints: Schema.Array(InsightRuleContributorDatapoint),
+    }).check(Schema_isFinite()),
+    Datapoints: Schema_Array(InsightRuleContributorDatapoint),
   }).annotate({ identifier: "InsightRuleContributor" }),
 );
 
 export type InsightRuleContributor = typeof InsightRuleContributor.Type;
 
 export const MetricDataResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Id: Schema.optionalKey(MetricId),
-    Label: Schema.optionalKey(Schema.String),
-    Timestamps: Schema.optionalKey(
-      Schema.Array(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+  Struct({
+    Id: optionalKey(MetricId),
+    Label: optionalKey(Schema_String),
+    Timestamps: optionalKey(
+      Schema_Array(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Values: Schema.optionalKey(
-      Schema.Array(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Values: optionalKey(
+      Schema_Array(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    StatusCode: Schema.optionalKey(StatusCode),
-    Messages: Schema.optionalKey(Schema.Array(MessageData)),
+    StatusCode: optionalKey(StatusCode),
+    Messages: optionalKey(Schema_Array(MessageData)),
   }).annotate({ identifier: "MetricDataResult" }),
 );
 
 export type MetricDataResult = typeof MetricDataResult.Type;
 
 export const Datapoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Timestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    Timestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    SampleCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    SampleCount: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Average: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Average: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Sum: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Sum: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Minimum: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Minimum: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Maximum: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Maximum: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Unit: Schema.optionalKey(StandardUnit),
-    ExtendedStatistics: Schema.optionalKey(DatapointValueMap),
+    Unit: optionalKey(StandardUnit),
+    ExtendedStatistics: optionalKey(DatapointValueMap),
   }).annotate({ identifier: "Datapoint" }),
 );
 
 export type Datapoint = typeof Datapoint.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Key: TagKey,
     Value: TagValue,
   }).annotate({ identifier: "Tag" }),
@@ -2058,11 +1885,11 @@ export type Tag = typeof Tag.Type;
 
 export const AnomalyDetectorConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ExcludedTimeRanges: Schema.optionalKey(Schema.Array(Range)),
-      MetricTimezone: Schema.optionalKey(AnomalyDetectorMetricTimezone),
-      AdaptationSpeed: Schema.optionalKey(AnomalyDetectorAdaptationSpeed),
-      OutlierFilteringStrength: Schema.optionalKey(
+    Struct({
+      ExcludedTimeRanges: optionalKey(Schema_Array(Range)),
+      MetricTimezone: optionalKey(AnomalyDetectorMetricTimezone),
+      AdaptationSpeed: optionalKey(AnomalyDetectorAdaptationSpeed),
+      OutlierFilteringStrength: optionalKey(
         AnomalyDetectorOutlierFilteringStrength,
       ),
     }).annotate({ identifier: "AnomalyDetectorConfiguration" }),
@@ -2072,22 +1899,15 @@ export type AnomalyDetectorConfiguration =
   typeof AnomalyDetectorConfiguration.Type;
 
 export const ContributorAttributes = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, AttributeValue).check(
-    Schema.isMinProperties(0).annotate({
+  Schema_Record(Schema_String, AttributeValue).check(
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema.isMaxProperties(150).annotate({
+    isMaxProperties(150).annotate({
       expected: "a value with at most 150 entries",
     }),
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
     ).annotate({
       identifier: "ContributorAttributes",
       expected: "an object with property names matching the schema",
@@ -2098,44 +1918,36 @@ export const ContributorAttributes = /* @__PURE__ */ initializeSchema(() =>
 export type ContributorAttributes = typeof ContributorAttributes.Type;
 
 export const Schedule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Expression: Expression,
     Duration: Duration,
-    Timezone: Schema.optionalKey(Timezone),
+    Timezone: optionalKey(Timezone),
   }).annotate({ identifier: "Schedule" }),
 );
 
 export type Schedule = typeof Schedule.Type;
 
 export const WallClockWindow = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Timezone: Schema.optionalKey(Timezone),
+  Struct({
+    Timezone: optionalKey(Timezone),
   }).annotate({ identifier: "WallClockWindow" }),
 );
 
 export type WallClockWindow = typeof WallClockWindow.Type;
 
 export const AlarmTagsPropagation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Enabled: Schema.Boolean,
-    IncludedTagKeys: Schema.optionalKey(
-      Schema.Array(AlarmTagsPropagationTagKey).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
+  Struct({
+    Enabled: Schema_Boolean,
+    IncludedTagKeys: optionalKey(
+      Schema_Array(AlarmTagsPropagationTagKey).check(
+        isMinLength(1),
+        isMaxLength(50),
       ),
     ),
-    ExcludedTagKeys: Schema.optionalKey(
-      Schema.Array(AlarmTagsPropagationTagKey).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
+    ExcludedTagKeys: optionalKey(
+      Schema_Array(AlarmTagsPropagationTagKey).check(
+        isMinLength(1),
+        isMaxLength(50),
       ),
     ),
   }).annotate({ identifier: "AlarmTagsPropagation" }),
@@ -2144,24 +1956,24 @@ export const AlarmTagsPropagation = /* @__PURE__ */ initializeSchema(() =>
 export type AlarmTagsPropagation = typeof AlarmTagsPropagation.Type;
 
 export const ScheduleConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ScheduleExpression: ScheduleExpression,
-    StartTimeOffset: Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+    StartTimeOffset: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema.isLessThanOrEqualTo(2592000).annotate({
+      isLessThanOrEqualTo(2592000).annotate({
         expected: "a value less than or equal to 2592000",
       }),
     ),
-    EndTimeOffset: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    EndTimeOffset: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2592000).annotate({
+        isLessThanOrEqualTo(2592000).annotate({
           expected: "a value less than or equal to 2592000",
         }),
       ),
@@ -2172,26 +1984,26 @@ export const ScheduleConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type ScheduleConfiguration = typeof ScheduleConfiguration.Type;
 
 export const AlarmPromQLCriteria = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Query: Query,
-    PendingPeriod: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    PendingPeriod: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(86400).annotate({
+        isLessThanOrEqualTo(86400).annotate({
           expected: "a value less than or equal to 86400",
         }),
       ),
     ),
-    RecoveryPeriod: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    RecoveryPeriod: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(86400).annotate({
+        isLessThanOrEqualTo(86400).annotate({
           expected: "a value less than or equal to 86400",
         }),
       ),
@@ -2202,22 +2014,13 @@ export const AlarmPromQLCriteria = /* @__PURE__ */ initializeSchema(() =>
 export type AlarmPromQLCriteria = typeof AlarmPromQLCriteria.Type;
 
 export const EntityKeyAttributesMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, EntityKeyAttributesMapValueString).check(
-    Schema.isMinProperties(2).annotate({
+  Schema_Record(Schema_String, EntityKeyAttributesMapValueString).check(
+    isMinProperties(2).annotate({
       expected: "a value with at least 2 entries",
     }),
-    Schema.isMaxProperties(4).annotate({
-      expected: "a value with at most 4 entries",
-    }),
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(32).annotate({
-          expected: "a string with at most 32 code points",
-        }),
-      ),
+    isMaxProperties(4).annotate({ expected: "a value with at most 4 entries" }),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(32)),
     ).annotate({
       identifier: "EntityKeyAttributesMap",
       expected: "an object with property names matching the schema",
@@ -2228,22 +2031,15 @@ export const EntityKeyAttributesMap = /* @__PURE__ */ initializeSchema(() =>
 export type EntityKeyAttributesMap = typeof EntityKeyAttributesMap.Type;
 
 export const EntityAttributesMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, EntityAttributesMapValueString).check(
-    Schema.isMinProperties(0).annotate({
+  Schema_Record(Schema_String, EntityAttributesMapValueString).check(
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema.isMaxProperties(10).annotate({
+    isMaxProperties(10).annotate({
       expected: "a value with at most 10 entries",
     }),
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     ).annotate({
       identifier: "EntityAttributesMap",
       expected: "an object with property names matching the schema",
@@ -2255,16 +2051,12 @@ export type EntityAttributesMap = typeof EntityAttributesMap.Type;
 
 export const CreateResourceMetricsConfigurationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ResourceArn: ResourceArn,
-      MetricSelections: Schema.optionalKey(
-        Schema.Array(ResourceMetricSelection).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
+      MetricSelections: optionalKey(
+        Schema_Array(ResourceMetricSelection).check(
+          isMinLength(1),
+          isMaxLength(1),
         ),
       ),
     }),
@@ -2281,22 +2073,18 @@ export type UpdateResourceMetricsConfigurationInput =
 
 export const ResourceMetricsConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ResourceArn: ResourceArn,
-      CreatedAt: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      CreatedAt: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      UpdatedAt: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      UpdatedAt: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      MetricSelections: Schema.optionalKey(
-        Schema.Array(ResourceMetricSelection).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
+      MetricSelections: optionalKey(
+        Schema_Array(ResourceMetricSelection).check(
+          isMinLength(1),
+          isMaxLength(1),
         ),
       ),
     }).annotate({ identifier: "ResourceMetricsConfiguration" }),
@@ -2306,102 +2094,73 @@ export type ResourceMetricsConfiguration =
   typeof ResourceMetricsConfiguration.Type;
 
 export const GetOTelEnrichmentOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Status: OTelEnrichmentStatus,
-    IncludeFilters: Schema.optionalKey(
-      Schema.Array(OTelEnrichmentMetricSelector).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+    IncludeFilters: optionalKey(
+      Schema_Array(OTelEnrichmentMetricSelector).check(
+        isMinLength(0),
+        isMaxLength(100),
       ),
     ),
-    ExcludeFilters: Schema.optionalKey(
-      Schema.Array(OTelEnrichmentMetricSelector).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+    ExcludeFilters: optionalKey(
+      Schema_Array(OTelEnrichmentMetricSelector).check(
+        isMinLength(0),
+        isMaxLength(100),
       ),
     ),
-    CreatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    CreatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    UpdatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    UpdatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
+    EnableTagEnrichment: optionalKey(Schema_Boolean),
   }),
 );
 
 export type GetOTelEnrichmentOutput = typeof GetOTelEnrichmentOutput.Type;
 
 export const StartOTelEnrichmentInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    IncludeFilters: Schema.optionalKey(
-      Schema.Array(OTelEnrichmentMetricSelector).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+  Struct({
+    IncludeFilters: optionalKey(
+      Schema_Array(OTelEnrichmentMetricSelector).check(
+        isMinLength(0),
+        isMaxLength(100),
       ),
     ),
-    ExcludeFilters: Schema.optionalKey(
-      Schema.Array(OTelEnrichmentMetricSelector).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+    ExcludeFilters: optionalKey(
+      Schema_Array(OTelEnrichmentMetricSelector).check(
+        isMinLength(0),
+        isMaxLength(100),
       ),
     ),
+    EnableTagEnrichment: optionalKey(Schema_Boolean),
   }),
 );
 
 export type StartOTelEnrichmentInput = typeof StartOTelEnrichmentInput.Type;
 
 export const StartOTelEnrichmentOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    IncludeFilters: Schema.optionalKey(
-      Schema.Array(OTelEnrichmentMetricSelector).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+  Struct({
+    IncludeFilters: optionalKey(
+      Schema_Array(OTelEnrichmentMetricSelector).check(
+        isMinLength(0),
+        isMaxLength(100),
       ),
     ),
-    ExcludeFilters: Schema.optionalKey(
-      Schema.Array(OTelEnrichmentMetricSelector).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+    ExcludeFilters: optionalKey(
+      Schema_Array(OTelEnrichmentMetricSelector).check(
+        isMinLength(0),
+        isMaxLength(100),
       ),
     ),
-    CreatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    CreatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    UpdatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    UpdatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
+    EnableTagEnrichment: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -2417,9 +2176,9 @@ export type UpdateOTelEnrichmentOutput = typeof UpdateOTelEnrichmentOutput.Type;
 
 export const MetricStreamStatisticsConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      IncludeMetrics: Schema.Array(MetricStreamStatisticsMetric),
-      AdditionalStatistics: Schema.Array(Schema.String),
+    Struct({
+      IncludeMetrics: Schema_Array(MetricStreamStatisticsMetric),
+      AdditionalStatistics: Schema_Array(Schema_String),
     }).annotate({ identifier: "MetricStreamStatisticsConfiguration" }),
   );
 
@@ -2427,39 +2186,48 @@ export type MetricStreamStatisticsConfiguration =
   typeof MetricStreamStatisticsConfiguration.Type;
 
 export const ListAlarmMuteRulesOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AlarmMuteRuleSummaries: Schema.optionalKey(
-      Schema.Array(AlarmMuteRuleSummary),
-    ),
-    NextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    AlarmMuteRuleSummaries: optionalKey(Schema_Array(AlarmMuteRuleSummary)),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListAlarmMuteRulesOutput = typeof ListAlarmMuteRulesOutput.Type;
 
+export const ListMetricDataQueryDefinitionsOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Items: Schema_Array(MetricDataQueryDefinitionSummary),
+      NextToken: optionalKey(MetricDataQueryDefinitionNextToken),
+    }),
+  );
+
+export type ListMetricDataQueryDefinitionsOutput =
+  typeof ListMetricDataQueryDefinitionsOutput.Type;
+
 export const ListMetricStreamsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(Schema.String),
-    Entries: Schema.optionalKey(Schema.Array(MetricStreamEntry)),
+  Struct({
+    NextToken: optionalKey(Schema_String),
+    Entries: optionalKey(Schema_Array(MetricStreamEntry)),
   }),
 );
 
 export type ListMetricStreamsOutput = typeof ListMetricStreamsOutput.Type;
 
 export const ManagedRuleDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TemplateName: Schema.optionalKey(TemplateName),
-    ResourceARN: Schema.optionalKey(AmazonResourceName),
-    RuleState: Schema.optionalKey(ManagedRuleState),
+  Struct({
+    TemplateName: optionalKey(TemplateName),
+    ResourceARN: optionalKey(AmazonResourceName),
+    RuleState: optionalKey(ManagedRuleState),
   }).annotate({ identifier: "ManagedRuleDescription" }),
 );
 
 export type ManagedRuleDescription = typeof ManagedRuleDescription.Type;
 
 export const DescribeInsightRulesOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(Schema.String),
-    InsightRules: Schema.optionalKey(Schema.Array(InsightRule)),
+  Struct({
+    NextToken: optionalKey(Schema_String),
+    InsightRules: optionalKey(Schema_Array(InsightRule)),
   }),
 );
 
@@ -2467,30 +2235,23 @@ export type DescribeInsightRulesOutput = typeof DescribeInsightRulesOutput.Type;
 
 export const DescribeAlarmsForMetricInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       MetricName: MetricName,
       Namespace: Namespace,
-      Statistic: Schema.optionalKey(Statistic),
-      ExtendedStatistic: Schema.optionalKey(Schema.String),
-      Dimensions: Schema.optionalKey(
-        Schema.Array(Dimension).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(30).annotate({
-            expected: "a value with a length of at most 30",
-          }),
-        ),
+      Statistic: optionalKey(Statistic),
+      ExtendedStatistic: optionalKey(Schema_String),
+      Dimensions: optionalKey(
+        Schema_Array(Dimension).check(isMinLength(0), isMaxLength(30)),
       ),
-      Period: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      Period: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      Unit: Schema.optionalKey(StandardUnit),
+      Unit: optionalKey(StandardUnit),
     }),
 );
 
@@ -2499,47 +2260,26 @@ export type DescribeAlarmsForMetricInput =
 
 export const DescribeAnomalyDetectorsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AnomalyDetectorIds: Schema.optionalKey(
-        Schema.Array(AnomalyDetectorId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      AnomalyDetectorIds: optionalKey(
+        Schema_Array(AnomalyDetectorId).check(isMinLength(0), isMaxLength(50)),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      Namespace: Schema.optionalKey(Namespace),
-      MetricName: Schema.optionalKey(MetricName),
-      Dimensions: Schema.optionalKey(
-        Schema.Array(Dimension).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(30).annotate({
-            expected: "a value with a length of at most 30",
-          }),
-        ),
+      Namespace: optionalKey(Namespace),
+      MetricName: optionalKey(MetricName),
+      Dimensions: optionalKey(
+        Schema_Array(Dimension).check(isMinLength(0), isMaxLength(30)),
       ),
-      AnomalyDetectorTypes: Schema.optionalKey(
-        Schema.Array(AnomalyDetectorType).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(2).annotate({
-            expected: "a value with a length of at most 2",
-          }),
-        ),
+      AnomalyDetectorTypes: optionalKey(
+        Schema_Array(AnomalyDetectorType).check(isMinLength(0), isMaxLength(2)),
       ),
     }),
 );
@@ -2548,52 +2288,31 @@ export type DescribeAnomalyDetectorsInput =
   typeof DescribeAnomalyDetectorsInput.Type;
 
 export const GetMetricStatisticsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Namespace: Namespace,
     MetricName: MetricName,
-    Dimensions: Schema.optionalKey(
-      Schema.Array(Dimension).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(30).annotate({
-          expected: "a value with a length of at most 30",
-        }),
-      ),
+    Dimensions: optionalKey(
+      Schema_Array(Dimension).check(isMinLength(0), isMaxLength(30)),
     ),
-    StartTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    StartTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    EndTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    EndTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    Period: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+    Period: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
-    Statistics: Schema.optionalKey(
-      Schema.Array(Statistic).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    Statistics: optionalKey(
+      Schema_Array(Statistic).check(isMinLength(1), isMaxLength(5)),
     ),
-    ExtendedStatistics: Schema.optionalKey(
-      Schema.Array(Schema.String).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    ExtendedStatistics: optionalKey(
+      Schema_Array(Schema_String).check(isMinLength(1), isMaxLength(10)),
     ),
-    Unit: Schema.optionalKey(StandardUnit),
+    Unit: optionalKey(StandardUnit),
   }),
 );
 
@@ -2601,21 +2320,14 @@ export type GetMetricStatisticsInput = typeof GetMetricStatisticsInput.Type;
 
 export const SingleMetricAnomalyDetector = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AccountId: Schema.optionalKey(AccountId),
-      Namespace: Schema.optionalKey(Namespace),
-      MetricName: Schema.optionalKey(MetricName),
-      Dimensions: Schema.optionalKey(
-        Schema.Array(Dimension).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(30).annotate({
-            expected: "a value with a length of at most 30",
-          }),
-        ),
+    Struct({
+      AccountId: optionalKey(AccountId),
+      Namespace: optionalKey(Namespace),
+      MetricName: optionalKey(MetricName),
+      Dimensions: optionalKey(
+        Schema_Array(Dimension).check(isMinLength(0), isMaxLength(30)),
       ),
-      Stat: Schema.optionalKey(AnomalyDetectorMetricStat),
+      Stat: optionalKey(AnomalyDetectorMetricStat),
     }).annotate({ identifier: "SingleMetricAnomalyDetector" }),
 );
 
@@ -2623,18 +2335,11 @@ export type SingleMetricAnomalyDetector =
   typeof SingleMetricAnomalyDetector.Type;
 
 export const Metric = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Namespace: Schema.optionalKey(Namespace),
-    MetricName: Schema.optionalKey(MetricName),
-    Dimensions: Schema.optionalKey(
-      Schema.Array(Dimension).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(30).annotate({
-          expected: "a value with a length of at most 30",
-        }),
-      ),
+  Struct({
+    Namespace: optionalKey(Namespace),
+    MetricName: optionalKey(MetricName),
+    Dimensions: optionalKey(
+      Schema_Array(Dimension).check(isMinLength(0), isMaxLength(30)),
     ),
   }).annotate({ identifier: "Metric" }),
 );
@@ -2642,48 +2347,33 @@ export const Metric = /* @__PURE__ */ initializeSchema(() =>
 export type Metric = typeof Metric.Type;
 
 export const MetricDatum = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     MetricName: MetricName,
-    Dimensions: Schema.optionalKey(
-      Schema.Array(Dimension).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(30).annotate({
-          expected: "a value with a length of at most 30",
-        }),
+    Dimensions: optionalKey(
+      Schema_Array(Dimension).check(isMinLength(0), isMaxLength(30)),
+    ),
+    Timestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    Value: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    StatisticValues: optionalKey(StatisticSet),
+    Values: optionalKey(
+      Schema_Array(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Timestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    Counts: optionalKey(
+      Schema_Array(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Value: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    StatisticValues: Schema.optionalKey(StatisticSet),
-    Values: Schema.optionalKey(
-      Schema.Array(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    Counts: Schema.optionalKey(
-      Schema.Array(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    Unit: Schema.optionalKey(StandardUnit),
-    StorageResolution: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    Unit: optionalKey(StandardUnit),
+    StorageResolution: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
@@ -2694,128 +2384,127 @@ export const MetricDatum = /* @__PURE__ */ initializeSchema(() =>
 export type MetricDatum = typeof MetricDatum.Type;
 
 export const ListMetricsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Namespace: Schema.optionalKey(Namespace),
-    MetricName: Schema.optionalKey(MetricName),
-    Dimensions: Schema.optionalKey(
-      Schema.Array(DimensionFilter).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+  Struct({
+    Namespace: optionalKey(Namespace),
+    MetricName: optionalKey(MetricName),
+    Dimensions: optionalKey(
+      Schema_Array(DimensionFilter).check(isMinLength(0), isMaxLength(10)),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
-    RecentlyActive: Schema.optionalKey(RecentlyActive),
-    IncludeLinkedAccounts: Schema.optionalKey(Schema.Boolean),
-    OwningAccount: Schema.optionalKey(AccountId),
+    NextToken: optionalKey(Schema_String),
+    RecentlyActive: optionalKey(RecentlyActive),
+    IncludeLinkedAccounts: optionalKey(Schema_Boolean),
+    OwningAccount: optionalKey(AccountId),
   }),
 );
 
 export type ListMetricsInput = typeof ListMetricsInput.Type;
 
 export const GetInsightRuleReportOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyLabels: Schema.optionalKey(Schema.Array(Schema.String)),
-    AggregationStatistic: Schema.optionalKey(Schema.String),
-    AggregateValue: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    KeyLabels: optionalKey(Schema_Array(Schema_String)),
+    AggregationStatistic: optionalKey(Schema_String),
+    AggregateValue: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ApproximateUniqueCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    ApproximateUniqueCount: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    Contributors: Schema.optionalKey(Schema.Array(InsightRuleContributor)),
-    MetricDatapoints: Schema.optionalKey(
-      Schema.Array(InsightRuleMetricDatapoint),
-    ),
+    Contributors: optionalKey(Schema_Array(InsightRuleContributor)),
+    MetricDatapoints: optionalKey(Schema_Array(InsightRuleMetricDatapoint)),
   }),
 );
 
 export type GetInsightRuleReportOutput = typeof GetInsightRuleReportOutput.Type;
 
 export const GetMetricDataOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MetricDataResults: Schema.optionalKey(Schema.Array(MetricDataResult)),
-    NextToken: Schema.optionalKey(Schema.String),
-    Messages: Schema.optionalKey(Schema.Array(MessageData)),
+  Struct({
+    MetricDataResults: optionalKey(Schema_Array(MetricDataResult)),
+    NextToken: optionalKey(Schema_String),
+    Messages: optionalKey(Schema_Array(MessageData)),
   }),
 );
 
 export type GetMetricDataOutput = typeof GetMetricDataOutput.Type;
 
 export const GetMetricStatisticsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Label: Schema.optionalKey(Schema.String),
-    Datapoints: Schema.optionalKey(Schema.Array(Datapoint)),
+  Struct({
+    Label: optionalKey(Schema_String),
+    Datapoints: optionalKey(Schema_Array(Datapoint)),
   }),
 );
 
 export type GetMetricStatisticsOutput = typeof GetMetricStatisticsOutput.Type;
 
 export const ListTagsForResourceOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
+  Struct({
+    Tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
 export type ListTagsForResourceOutput = typeof ListTagsForResourceOutput.Type;
 
 export const PutDashboardInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DashboardName: Schema.String,
-    DashboardBody: Schema.String,
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
+  Struct({
+    DashboardName: Schema_String,
+    DashboardBody: Schema_String,
+    Tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
 export type PutDashboardInput = typeof PutDashboardInput.Type;
 
 export const PutInsightRuleInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     RuleName: InsightRuleName,
-    RuleState: Schema.optionalKey(InsightRuleState),
+    RuleState: optionalKey(InsightRuleState),
     RuleDefinition: InsightRuleDefinition,
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-    ApplyOnTransformedLogs: Schema.optionalKey(Schema.Boolean),
+    Tags: optionalKey(Schema_Array(Tag)),
+    ApplyOnTransformedLogs: optionalKey(Schema_Boolean),
   }),
 );
 
 export type PutInsightRuleInput = typeof PutInsightRuleInput.Type;
 
+export const PutMetricDataQueryDefinitionInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Id: optionalKey(DefinitionId),
+      Path: DefinitionPath,
+      Expression: MetricExpressionString,
+      Type: QueryType,
+      Tags: optionalKey(Schema_Array(Tag)),
+    }),
+  );
+
+export type PutMetricDataQueryDefinitionInput =
+  typeof PutMetricDataQueryDefinitionInput.Type;
+
 export const TagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceARN: AmazonResourceName,
-    Tags: Schema.Array(Tag),
+    Tags: Schema_Array(Tag),
   }),
 );
 
 export type TagResourceInput = typeof TagResourceInput.Type;
 
 export const ManagedRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TemplateName: TemplateName,
     ResourceARN: AmazonResourceName,
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
+    Tags: optionalKey(Schema_Array(Tag)),
   }).annotate({ identifier: "ManagedRule" }),
 );
 
 export type ManagedRule = typeof ManagedRule.Type;
 
 export const AlarmContributor = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ContributorId: ContributorId,
     ContributorAttributes: ContributorAttributes,
     StateReason: StateReason,
-    StateTransitionedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    StateTransitionedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "AlarmContributor" }),
 );
@@ -2823,26 +2512,24 @@ export const AlarmContributor = /* @__PURE__ */ initializeSchema(() =>
 export type AlarmContributor = typeof AlarmContributor.Type;
 
 export const AlarmHistoryItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AlarmName: Schema.optionalKey(AlarmName),
-    AlarmContributorId: Schema.optionalKey(ContributorId),
-    AlarmType: Schema.optionalKey(AlarmType),
-    Timestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    AlarmName: optionalKey(AlarmName),
+    AlarmContributorId: optionalKey(ContributorId),
+    AlarmType: optionalKey(AlarmType),
+    Timestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    HistoryItemType: Schema.optionalKey(HistoryItemType),
-    HistorySummary: Schema.optionalKey(HistorySummary),
-    HistoryData: Schema.optionalKey(HistoryData),
-    AlarmContributorAttributes: Schema.optionalKey(ContributorAttributes),
+    HistoryItemType: optionalKey(HistoryItemType),
+    HistorySummary: optionalKey(HistorySummary),
+    HistoryData: optionalKey(HistoryData),
+    AlarmContributorAttributes: optionalKey(ContributorAttributes),
   }).annotate({ identifier: "AlarmHistoryItem" }),
 );
 
 export type AlarmHistoryItem = typeof AlarmHistoryItem.Type;
 
 export const Rule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Schedule: Schedule,
   }).annotate({ identifier: "Rule" }),
 );
@@ -2850,12 +2537,12 @@ export const Rule = /* @__PURE__ */ initializeSchema(() =>
 export type Rule = typeof Rule.Type;
 
 export const EvaluationWindow = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+  Union(
     [
-      Schema.Struct({
+      Struct({
         WallClockWindow: WallClockWindow,
       }).annotate({ title: "WallClockWindow" }),
-      Schema.Struct({
+      Struct({
         SlidingWindow: SlidingWindow,
       }).annotate({ title: "SlidingWindow" }),
     ],
@@ -2868,8 +2555,8 @@ export const EvaluationWindow = /* @__PURE__ */ initializeSchema(() =>
 export type EvaluationWindow = typeof EvaluationWindow.Type;
 
 export const ActionConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AlarmTagsPropagation: Schema.optionalKey(AlarmTagsPropagation),
+  Struct({
+    AlarmTagsPropagation: optionalKey(AlarmTagsPropagation),
   }).annotate({ identifier: "ActionConfiguration" }),
 );
 
@@ -2877,23 +2564,16 @@ export type ActionConfiguration = typeof ActionConfiguration.Type;
 
 export const ScheduledQueryConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       QueryString: QueryString,
-      LogGroupIdentifiers: Schema.optionalKey(
-        Schema.Array(AmazonResourceName).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      LogGroupIdentifiers: optionalKey(
+        Schema_Array(AmazonResourceName).check(isMinLength(1), isMaxLength(50)),
       ),
-      QueryARN: Schema.optionalKey(AmazonResourceName),
+      QueryARN: optionalKey(AmazonResourceName),
       ScheduledQueryRoleARN: AmazonResourceName,
       ScheduleConfiguration: ScheduleConfiguration,
       AggregationExpression: AggregationExpression,
-      Tags: Schema.optionalKey(Schema.Array(Tag)),
+      Tags: optionalKey(Schema_Array(Tag)),
     }).annotate({ identifier: "ScheduledQueryConfiguration" }),
 );
 
@@ -2901,9 +2581,9 @@ export type ScheduledQueryConfiguration =
   typeof ScheduledQueryConfiguration.Type;
 
 export const EvaluationCriteria = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+  Union(
     [
-      Schema.Struct({
+      Struct({
         PromQLCriteria: AlarmPromQLCriteria,
       }).annotate({ title: "PromQLCriteria" }),
     ],
@@ -2916,9 +2596,9 @@ export const EvaluationCriteria = /* @__PURE__ */ initializeSchema(() =>
 export type EvaluationCriteria = typeof EvaluationCriteria.Type;
 
 export const Entity = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyAttributes: Schema.optionalKey(EntityKeyAttributesMap),
-    Attributes: Schema.optionalKey(EntityAttributesMap),
+  Struct({
+    KeyAttributes: optionalKey(EntityKeyAttributesMap),
+    Attributes: optionalKey(EntityAttributesMap),
   }).annotate({ identifier: "Entity" }),
 );
 
@@ -2926,7 +2606,7 @@ export type Entity = typeof Entity.Type;
 
 export const CreateResourceMetricsConfigurationOutput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ResourceMetricsConfiguration: ResourceMetricsConfiguration,
     }),
   );
@@ -2947,47 +2627,43 @@ export type UpdateResourceMetricsConfigurationOutput =
   typeof UpdateResourceMetricsConfigurationOutput.Type;
 
 export const GetMetricStreamOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Arn: Schema.optionalKey(AmazonResourceName),
-    Name: Schema.optionalKey(MetricStreamName),
-    IncludeFilters: Schema.optionalKey(Schema.Array(MetricStreamFilter)),
-    ExcludeFilters: Schema.optionalKey(Schema.Array(MetricStreamFilter)),
-    FirehoseArn: Schema.optionalKey(AmazonResourceName),
-    RoleArn: Schema.optionalKey(AmazonResourceName),
-    State: Schema.optionalKey(Schema.String),
-    CreationDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    Arn: optionalKey(AmazonResourceName),
+    Name: optionalKey(MetricStreamName),
+    IncludeFilters: optionalKey(Schema_Array(MetricStreamFilter)),
+    ExcludeFilters: optionalKey(Schema_Array(MetricStreamFilter)),
+    FirehoseArn: optionalKey(AmazonResourceName),
+    RoleArn: optionalKey(AmazonResourceName),
+    State: optionalKey(Schema_String),
+    CreationDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastUpdateDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    LastUpdateDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    OutputFormat: Schema.optionalKey(MetricStreamOutputFormat),
-    StatisticsConfigurations: Schema.optionalKey(
-      Schema.Array(MetricStreamStatisticsConfiguration),
+    OutputFormat: optionalKey(MetricStreamOutputFormat),
+    StatisticsConfigurations: optionalKey(
+      Schema_Array(MetricStreamStatisticsConfiguration),
     ),
-    IncludeLinkedAccountsMetrics: Schema.optionalKey(Schema.Boolean),
+    IncludeLinkedAccountsMetrics: optionalKey(Schema_Boolean),
   }),
 );
 
 export type GetMetricStreamOutput = typeof GetMetricStreamOutput.Type;
 
 export const PutMetricStreamInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Name: MetricStreamName,
-    IncludeFilters: Schema.optionalKey(Schema.Array(MetricStreamFilter)),
-    ExcludeFilters: Schema.optionalKey(Schema.Array(MetricStreamFilter)),
+    IncludeFilters: optionalKey(Schema_Array(MetricStreamFilter)),
+    ExcludeFilters: optionalKey(Schema_Array(MetricStreamFilter)),
     FirehoseArn: AmazonResourceName,
     RoleArn: AmazonResourceName,
     OutputFormat: MetricStreamOutputFormat,
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-    StatisticsConfigurations: Schema.optionalKey(
-      Schema.Array(MetricStreamStatisticsConfiguration),
+    Tags: optionalKey(Schema_Array(Tag)),
+    StatisticsConfigurations: optionalKey(
+      Schema_Array(MetricStreamStatisticsConfiguration),
     ),
-    IncludeLinkedAccountsMetrics: Schema.optionalKey(Schema.Boolean),
+    IncludeLinkedAccountsMetrics: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -2995,9 +2671,9 @@ export type PutMetricStreamInput = typeof PutMetricStreamInput.Type;
 
 export const ListManagedInsightRulesOutput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ManagedRules: Schema.optionalKey(Schema.Array(ManagedRuleDescription)),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      ManagedRules: optionalKey(Schema_Array(ManagedRuleDescription)),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -3005,26 +2681,26 @@ export type ListManagedInsightRulesOutput =
   typeof ListManagedInsightRulesOutput.Type;
 
 export const ListMetricsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Metrics: Schema.optionalKey(Schema.Array(Metric)),
-    NextToken: Schema.optionalKey(Schema.String),
-    OwningAccounts: Schema.optionalKey(Schema.Array(AccountId)),
+  Struct({
+    Metrics: optionalKey(Schema_Array(Metric)),
+    NextToken: optionalKey(Schema_String),
+    OwningAccounts: optionalKey(Schema_Array(AccountId)),
   }),
 );
 
 export type ListMetricsOutput = typeof ListMetricsOutput.Type;
 
 export const MetricStat = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Metric: Metric,
-    Period: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+    Period: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
-    Stat: Schema.String,
-    Unit: Schema.optionalKey(StandardUnit),
+    Stat: Schema_String,
+    Unit: optionalKey(StandardUnit),
   }).annotate({ identifier: "MetricStat" }),
 );
 
@@ -3032,8 +2708,8 @@ export type MetricStat = typeof MetricStat.Type;
 
 export const PutManagedInsightRulesInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ManagedRules: Schema.Array(ManagedRule),
+    Struct({
+      ManagedRules: Schema_Array(ManagedRule),
     }),
 );
 
@@ -3042,9 +2718,9 @@ export type PutManagedInsightRulesInput =
 
 export const DescribeAlarmContributorsOutput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AlarmContributors: Schema.Array(AlarmContributor),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      AlarmContributors: Schema_Array(AlarmContributor),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -3052,59 +2728,49 @@ export type DescribeAlarmContributorsOutput =
   typeof DescribeAlarmContributorsOutput.Type;
 
 export const DescribeAlarmHistoryOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AlarmHistoryItems: Schema.optionalKey(Schema.Array(AlarmHistoryItem)),
-    NextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    AlarmHistoryItems: optionalKey(Schema_Array(AlarmHistoryItem)),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
 export type DescribeAlarmHistoryOutput = typeof DescribeAlarmHistoryOutput.Type;
 
 export const GetAlarmMuteRuleOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.optionalKey(Name),
-    AlarmMuteRuleArn: Schema.optionalKey(Arn),
-    Description: Schema.optionalKey(AlarmDescription),
-    Rule: Schema.optionalKey(Rule),
-    MuteTargets: Schema.optionalKey(MuteTargets),
-    StartDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    Name: optionalKey(Name),
+    AlarmMuteRuleArn: optionalKey(Arn),
+    Description: optionalKey(AlarmDescription),
+    Rule: optionalKey(Rule),
+    MuteTargets: optionalKey(MuteTargets),
+    StartDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ExpireDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    ExpireDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Status: Schema.optionalKey(AlarmMuteRuleStatus),
-    LastUpdatedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Status: optionalKey(AlarmMuteRuleStatus),
+    LastUpdatedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    MuteType: Schema.optionalKey(Schema.String),
+    MuteType: optionalKey(Schema_String),
   }),
 );
 
 export type GetAlarmMuteRuleOutput = typeof GetAlarmMuteRuleOutput.Type;
 
 export const PutAlarmMuteRuleInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Name: Name,
-    Description: Schema.optionalKey(AlarmDescription),
+    Description: optionalKey(AlarmDescription),
     Rule: Rule,
-    MuteTargets: Schema.optionalKey(MuteTargets),
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-    StartDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    MuteTargets: optionalKey(MuteTargets),
+    Tags: optionalKey(Schema_Array(Tag)),
+    StartDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ExpireDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    ExpireDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }),
 );
@@ -3112,770 +2778,506 @@ export const PutAlarmMuteRuleInput = /* @__PURE__ */ initializeSchema(() =>
 export type PutAlarmMuteRuleInput = typeof PutAlarmMuteRuleInput.Type;
 
 export const PutCompositeAlarmInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ActionsEnabled: Schema.optionalKey(Schema.Boolean),
-    AlarmActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+  Struct({
+    ActionsEnabled: optionalKey(Schema_Boolean),
+    AlarmActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    AlarmDescription: Schema.optionalKey(AlarmDescription),
+    AlarmDescription: optionalKey(AlarmDescription),
     AlarmName: AlarmName,
     AlarmRule: AlarmRule,
-    InsufficientDataActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    InsufficientDataActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    OKActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    OKActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-    ActionsSuppressor: Schema.optionalKey(AlarmArn),
-    ActionsSuppressorWaitPeriod: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    Tags: optionalKey(Schema_Array(Tag)),
+    ActionsSuppressor: optionalKey(AlarmArn),
+    ActionsSuppressorWaitPeriod: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ActionsSuppressorExtensionPeriod: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    ActionsSuppressorExtensionPeriod: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ActionConfiguration: Schema.optionalKey(ActionConfiguration),
+    ActionConfiguration: optionalKey(ActionConfiguration),
   }),
 );
 
 export type PutCompositeAlarmInput = typeof PutCompositeAlarmInput.Type;
 
 export const CompositeAlarm = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ActionsEnabled: Schema.optionalKey(Schema.Boolean),
-    AlarmActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+  Struct({
+    ActionsEnabled: optionalKey(Schema_Boolean),
+    AlarmActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    AlarmArn: Schema.optionalKey(AlarmArn),
-    AlarmConfigurationUpdatedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    AlarmArn: optionalKey(AlarmArn),
+    AlarmConfigurationUpdatedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    AlarmDescription: Schema.optionalKey(AlarmDescription),
-    AlarmName: Schema.optionalKey(AlarmName),
-    AlarmRule: Schema.optionalKey(AlarmRule),
-    InsufficientDataActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    AlarmDescription: optionalKey(AlarmDescription),
+    AlarmName: optionalKey(AlarmName),
+    AlarmRule: optionalKey(AlarmRule),
+    InsufficientDataActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    OKActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    OKActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    StateReason: Schema.optionalKey(StateReason),
-    StateReasonData: Schema.optionalKey(StateReasonData),
-    StateUpdatedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    StateReason: optionalKey(StateReason),
+    StateReasonData: optionalKey(StateReasonData),
+    StateUpdatedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    StateValue: Schema.optionalKey(StateValue),
-    StateTransitionedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    StateValue: optionalKey(StateValue),
+    StateTransitionedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ActionsSuppressedBy: Schema.optionalKey(ActionsSuppressedBy),
-    ActionsSuppressedReason: Schema.optionalKey(ActionsSuppressedReason),
-    ActionsSuppressor: Schema.optionalKey(AlarmArn),
-    ActionsSuppressorWaitPeriod: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    ActionsSuppressedBy: optionalKey(ActionsSuppressedBy),
+    ActionsSuppressedReason: optionalKey(ActionsSuppressedReason),
+    ActionsSuppressor: optionalKey(AlarmArn),
+    ActionsSuppressorWaitPeriod: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ActionsSuppressorExtensionPeriod: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    ActionsSuppressorExtensionPeriod: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ActionConfiguration: Schema.optionalKey(ActionConfiguration),
+    ActionConfiguration: optionalKey(ActionConfiguration),
   }).annotate({ identifier: "CompositeAlarm" }),
 );
 
 export type CompositeAlarm = typeof CompositeAlarm.Type;
 
 export const PutLogAlarmInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AlarmName: AlarmName,
-    AlarmDescription: Schema.optionalKey(AlarmDescription),
+    AlarmDescription: optionalKey(AlarmDescription),
     ScheduledQueryConfiguration: ScheduledQueryConfiguration,
-    ActionLogLineCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    ActionLogLineCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ActionLogLineRoleArn: Schema.optionalKey(Schema.String),
-    ActionsEnabled: Schema.optionalKey(Schema.Boolean),
-    OKActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    ActionLogLineRoleArn: optionalKey(Schema_String),
+    ActionsEnabled: optionalKey(Schema_Boolean),
+    OKActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    AlarmActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    AlarmActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    InsufficientDataActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    InsufficientDataActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    QueryResultsToEvaluate: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+    QueryResultsToEvaluate: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
-    QueryResultsToAlarm: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+    QueryResultsToAlarm: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
-    Threshold: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    Threshold: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
     ComparisonOperator: ComparisonOperator,
-    TreatMissingData: Schema.optionalKey(TreatMissingData),
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-    WarmUpConfiguration: Schema.optionalKey(WarmUpConfiguration),
-    ActionConfiguration: Schema.optionalKey(ActionConfiguration),
+    TreatMissingData: optionalKey(TreatMissingData),
+    Tags: optionalKey(Schema_Array(Tag)),
+    WarmUpConfiguration: optionalKey(WarmUpConfiguration),
+    ActionConfiguration: optionalKey(ActionConfiguration),
   }),
 );
 
 export type PutLogAlarmInput = typeof PutLogAlarmInput.Type;
 
 export const LogAlarm = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AlarmName: Schema.optionalKey(AlarmName),
-    AlarmArn: Schema.optionalKey(AlarmArn),
-    AlarmDescription: Schema.optionalKey(AlarmDescription),
-    AlarmConfigurationUpdatedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    AlarmName: optionalKey(AlarmName),
+    AlarmArn: optionalKey(AlarmArn),
+    AlarmDescription: optionalKey(AlarmDescription),
+    AlarmConfigurationUpdatedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ActionsEnabled: Schema.optionalKey(Schema.Boolean),
-    OKActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    ActionsEnabled: optionalKey(Schema_Boolean),
+    OKActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    AlarmActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    AlarmActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    InsufficientDataActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    InsufficientDataActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    StateValue: Schema.optionalKey(StateValue),
-    StateReason: Schema.optionalKey(StateReason),
-    StateReasonData: Schema.optionalKey(StateReasonData),
-    StateUpdatedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    StateValue: optionalKey(StateValue),
+    StateReason: optionalKey(StateReason),
+    StateReasonData: optionalKey(StateReasonData),
+    StateUpdatedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ScheduledQueryConfiguration: Schema.optionalKey(
-      ScheduledQueryConfiguration,
-    ),
-    QueryResultsToEvaluate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    ScheduledQueryConfiguration: optionalKey(ScheduledQueryConfiguration),
+    QueryResultsToEvaluate: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    QueryResultsToAlarm: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    QueryResultsToAlarm: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    Threshold: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Threshold: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ComparisonOperator: Schema.optionalKey(ComparisonOperator),
-    TreatMissingData: Schema.optionalKey(TreatMissingData),
-    StateTransitionedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    ComparisonOperator: optionalKey(ComparisonOperator),
+    TreatMissingData: optionalKey(TreatMissingData),
+    StateTransitionedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    EvaluationState: Schema.optionalKey(EvaluationState),
-    ActionLogLineCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    EvaluationState: optionalKey(EvaluationState),
+    ActionLogLineCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ActionLogLineRoleArn: Schema.optionalKey(Schema.String),
-    WarmUpConfiguration: Schema.optionalKey(WarmUpConfiguration),
-    ActionConfiguration: Schema.optionalKey(ActionConfiguration),
+    ActionLogLineRoleArn: optionalKey(Schema_String),
+    WarmUpConfiguration: optionalKey(WarmUpConfiguration),
+    ActionConfiguration: optionalKey(ActionConfiguration),
   }).annotate({ identifier: "LogAlarm" }),
 );
 
 export type LogAlarm = typeof LogAlarm.Type;
 
 export const EntityMetricData = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Entity: Schema.optionalKey(Entity),
-    MetricData: Schema.optionalKey(Schema.Array(MetricDatum)),
+  Struct({
+    Entity: optionalKey(Entity),
+    MetricData: optionalKey(Schema_Array(MetricDatum)),
   }).annotate({ identifier: "EntityMetricData" }),
 );
 
 export type EntityMetricData = typeof EntityMetricData.Type;
 
 export const MetricDataQuery = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Id: MetricId,
-    MetricStat: Schema.optionalKey(MetricStat),
-    Expression: Schema.optionalKey(MetricExpression),
-    Label: Schema.optionalKey(Schema.String),
-    ReturnData: Schema.optionalKey(Schema.Boolean),
-    Period: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    MetricStat: optionalKey(MetricStat),
+    Expression: optionalKey(MetricExpression),
+    Label: optionalKey(Schema_String),
+    ReturnData: optionalKey(Schema_Boolean),
+    Period: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    AccountId: Schema.optionalKey(AccountId),
+    AccountId: optionalKey(AccountId),
   }).annotate({ identifier: "MetricDataQuery" }),
 );
 
 export type MetricDataQuery = typeof MetricDataQuery.Type;
 
 export const PutMetricDataInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Namespace: Namespace,
-    MetricData: Schema.optionalKey(Schema.Array(MetricDatum)),
-    EntityMetricData: Schema.optionalKey(Schema.Array(EntityMetricData)),
-    StrictEntityValidation: Schema.optionalKey(Schema.Boolean),
+    MetricData: optionalKey(Schema_Array(MetricDatum)),
+    EntityMetricData: optionalKey(Schema_Array(EntityMetricData)),
+    StrictEntityValidation: optionalKey(Schema_Boolean),
   }),
 );
 
 export type PutMetricDataInput = typeof PutMetricDataInput.Type;
 
 export const GetMetricDataInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MetricDataQueries: Schema.Array(MetricDataQuery),
-    StartTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    MetricDataQueries: Schema_Array(MetricDataQuery),
+    StartTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    EndTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    EndTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
-    ScanBy: Schema.optionalKey(ScanBy),
-    MaxDatapoints: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    NextToken: optionalKey(Schema_String),
+    ScanBy: optionalKey(ScanBy),
+    MaxDatapoints: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    LabelOptions: Schema.optionalKey(LabelOptions),
+    LabelOptions: optionalKey(LabelOptions),
   }),
 );
 
 export type GetMetricDataInput = typeof GetMetricDataInput.Type;
 
 export const PutMetricAlarmInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AlarmName: AlarmName,
-    AlarmDescription: Schema.optionalKey(AlarmDescription),
-    ActionsEnabled: Schema.optionalKey(Schema.Boolean),
-    OKActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    AlarmDescription: optionalKey(AlarmDescription),
+    ActionsEnabled: optionalKey(Schema_Boolean),
+    OKActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    AlarmActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    AlarmActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    InsufficientDataActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    InsufficientDataActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    MetricName: Schema.optionalKey(MetricName),
-    Namespace: Schema.optionalKey(Namespace),
-    Statistic: Schema.optionalKey(Statistic),
-    ExtendedStatistic: Schema.optionalKey(Schema.String),
-    Dimensions: Schema.optionalKey(
-      Schema.Array(Dimension).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(30).annotate({
-          expected: "a value with a length of at most 30",
-        }),
-      ),
+    MetricName: optionalKey(MetricName),
+    Namespace: optionalKey(Namespace),
+    Statistic: optionalKey(Statistic),
+    ExtendedStatistic: optionalKey(Schema_String),
+    Dimensions: optionalKey(
+      Schema_Array(Dimension).check(isMinLength(0), isMaxLength(30)),
     ),
-    Period: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    Period: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    Unit: Schema.optionalKey(StandardUnit),
-    EvaluationPeriods: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    Unit: optionalKey(StandardUnit),
+    EvaluationPeriods: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    DatapointsToAlarm: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    DatapointsToAlarm: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    Threshold: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Threshold: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ComparisonOperator: Schema.optionalKey(ComparisonOperator),
-    TreatMissingData: Schema.optionalKey(TreatMissingData),
-    EvaluateLowSampleCountPercentile: Schema.optionalKey(
+    ComparisonOperator: optionalKey(ComparisonOperator),
+    TreatMissingData: optionalKey(TreatMissingData),
+    EvaluateLowSampleCountPercentile: optionalKey(
       EvaluateLowSampleCountPercentile,
     ),
-    Metrics: Schema.optionalKey(Schema.Array(MetricDataQuery)),
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-    ThresholdMetricId: Schema.optionalKey(MetricId),
-    EvaluationWindow: Schema.optionalKey(EvaluationWindow),
-    WarmUpConfiguration: Schema.optionalKey(WarmUpConfiguration),
-    EvaluationCriteria: Schema.optionalKey(EvaluationCriteria),
-    EvaluationInterval: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(10).annotate({
+    Metrics: optionalKey(Schema_Array(MetricDataQuery)),
+    Tags: optionalKey(Schema_Array(Tag)),
+    ThresholdMetricId: optionalKey(MetricId),
+    EvaluationWindow: optionalKey(EvaluationWindow),
+    WarmUpConfiguration: optionalKey(WarmUpConfiguration),
+    EvaluationCriteria: optionalKey(EvaluationCriteria),
+    EvaluationInterval: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema.isLessThanOrEqualTo(3600).annotate({
+        isLessThanOrEqualTo(3600).annotate({
           expected: "a value less than or equal to 3600",
         }),
       ),
     ),
-    ActionConfiguration: Schema.optionalKey(ActionConfiguration),
+    ActionConfiguration: optionalKey(ActionConfiguration),
   }),
 );
 
 export type PutMetricAlarmInput = typeof PutMetricAlarmInput.Type;
 
 export const MetricMathAnomalyDetector = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MetricDataQueries: Schema.optionalKey(Schema.Array(MetricDataQuery)),
+  Struct({
+    MetricDataQueries: optionalKey(Schema_Array(MetricDataQuery)),
   }).annotate({ identifier: "MetricMathAnomalyDetector" }),
 );
 
 export type MetricMathAnomalyDetector = typeof MetricMathAnomalyDetector.Type;
 
 export const MetricAlarm = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AlarmName: Schema.optionalKey(AlarmName),
-    AlarmArn: Schema.optionalKey(AlarmArn),
-    AlarmDescription: Schema.optionalKey(AlarmDescription),
-    AlarmConfigurationUpdatedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    AlarmName: optionalKey(AlarmName),
+    AlarmArn: optionalKey(AlarmArn),
+    AlarmDescription: optionalKey(AlarmDescription),
+    AlarmConfigurationUpdatedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ActionsEnabled: Schema.optionalKey(Schema.Boolean),
-    OKActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    ActionsEnabled: optionalKey(Schema_Boolean),
+    OKActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    AlarmActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    AlarmActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    InsufficientDataActions: Schema.optionalKey(
-      Schema.Array(ResourceName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    InsufficientDataActions: optionalKey(
+      Schema_Array(ResourceName).check(isMinLength(0), isMaxLength(5)),
     ),
-    StateValue: Schema.optionalKey(StateValue),
-    StateReason: Schema.optionalKey(StateReason),
-    StateReasonData: Schema.optionalKey(StateReasonData),
-    StateUpdatedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    StateValue: optionalKey(StateValue),
+    StateReason: optionalKey(StateReason),
+    StateReasonData: optionalKey(StateReasonData),
+    StateUpdatedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    MetricName: Schema.optionalKey(MetricName),
-    Namespace: Schema.optionalKey(Namespace),
-    Statistic: Schema.optionalKey(Statistic),
-    ExtendedStatistic: Schema.optionalKey(Schema.String),
-    Dimensions: Schema.optionalKey(
-      Schema.Array(Dimension).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(30).annotate({
-          expected: "a value with a length of at most 30",
-        }),
-      ),
+    MetricName: optionalKey(MetricName),
+    Namespace: optionalKey(Namespace),
+    Statistic: optionalKey(Statistic),
+    ExtendedStatistic: optionalKey(Schema_String),
+    Dimensions: optionalKey(
+      Schema_Array(Dimension).check(isMinLength(0), isMaxLength(30)),
     ),
-    Period: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    Period: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    Unit: Schema.optionalKey(StandardUnit),
-    EvaluationPeriods: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    Unit: optionalKey(StandardUnit),
+    EvaluationPeriods: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    DatapointsToAlarm: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    DatapointsToAlarm: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    Threshold: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Threshold: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ComparisonOperator: Schema.optionalKey(ComparisonOperator),
-    TreatMissingData: Schema.optionalKey(TreatMissingData),
-    EvaluateLowSampleCountPercentile: Schema.optionalKey(
+    ComparisonOperator: optionalKey(ComparisonOperator),
+    TreatMissingData: optionalKey(TreatMissingData),
+    EvaluateLowSampleCountPercentile: optionalKey(
       EvaluateLowSampleCountPercentile,
     ),
-    Metrics: Schema.optionalKey(Schema.Array(MetricDataQuery)),
-    ThresholdMetricId: Schema.optionalKey(MetricId),
-    EvaluationState: Schema.optionalKey(EvaluationState),
-    StateTransitionedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Metrics: optionalKey(Schema_Array(MetricDataQuery)),
+    ThresholdMetricId: optionalKey(MetricId),
+    EvaluationState: optionalKey(EvaluationState),
+    StateTransitionedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    EvaluationWindow: Schema.optionalKey(EvaluationWindow),
-    WarmUpConfiguration: Schema.optionalKey(WarmUpConfiguration),
-    EvaluationCriteria: Schema.optionalKey(EvaluationCriteria),
-    EvaluationInterval: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(10).annotate({
+    EvaluationWindow: optionalKey(EvaluationWindow),
+    WarmUpConfiguration: optionalKey(WarmUpConfiguration),
+    EvaluationCriteria: optionalKey(EvaluationCriteria),
+    EvaluationInterval: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema.isLessThanOrEqualTo(3600).annotate({
+        isLessThanOrEqualTo(3600).annotate({
           expected: "a value less than or equal to 3600",
         }),
       ),
     ),
-    ActionConfiguration: Schema.optionalKey(ActionConfiguration),
+    ActionConfiguration: optionalKey(ActionConfiguration),
   }).annotate({ identifier: "MetricAlarm" }),
 );
 
 export type MetricAlarm = typeof MetricAlarm.Type;
 
 export const DeleteAnomalyDetectorInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AnomalyDetectorId: Schema.optionalKey(AnomalyDetectorId),
-    Namespace: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-        schemaPattern,
-      ),
+  Struct({
+    AnomalyDetectorId: optionalKey(AnomalyDetectorId),
+    Namespace: optionalKey(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(255), schemaPattern),
     ),
-    MetricName: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      ),
+    MetricName: optionalKey(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
     ),
-    Dimensions: Schema.optionalKey(
-      Schema.Array(Dimension).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(30).annotate({
-          expected: "a value with a length of at most 30",
-        }),
-      ),
+    Dimensions: optionalKey(
+      Schema_Array(Dimension).check(isMinLength(0), isMaxLength(30)),
     ),
-    Stat: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-        Schema.isMaxCodePoints(50).annotate({
-          expected: "a string with at most 50 code points",
-        }),
+    Stat: optionalKey(
+      Schema_String.check(
+        isMinCodePoints(0),
+        isMaxCodePoints(50),
         schemaPattern_2,
       ),
     ),
-    SingleMetricAnomalyDetector: Schema.optionalKey(
-      SingleMetricAnomalyDetector,
-    ),
-    MetricMathAnomalyDetector: Schema.optionalKey(MetricMathAnomalyDetector),
+    SingleMetricAnomalyDetector: optionalKey(SingleMetricAnomalyDetector),
+    MetricMathAnomalyDetector: optionalKey(MetricMathAnomalyDetector),
   }),
 );
 
 export type DeleteAnomalyDetectorInput = typeof DeleteAnomalyDetectorInput.Type;
 
 export const PutAnomalyDetectorInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Namespace: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-        schemaPattern,
-      ),
+  Struct({
+    Namespace: optionalKey(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(255), schemaPattern),
     ),
-    MetricName: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      ),
+    MetricName: optionalKey(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
     ),
-    Dimensions: Schema.optionalKey(
-      Schema.Array(Dimension).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(30).annotate({
-          expected: "a value with a length of at most 30",
-        }),
-      ),
+    Dimensions: optionalKey(
+      Schema_Array(Dimension).check(isMinLength(0), isMaxLength(30)),
     ),
-    Stat: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-        Schema.isMaxCodePoints(50).annotate({
-          expected: "a string with at most 50 code points",
-        }),
+    Stat: optionalKey(
+      Schema_String.check(
+        isMinCodePoints(0),
+        isMaxCodePoints(50),
         schemaPattern_2,
       ),
     ),
-    Configuration: Schema.optionalKey(AnomalyDetectorConfiguration),
-    MetricCharacteristics: Schema.optionalKey(MetricCharacteristics),
-    SingleMetricAnomalyDetector: Schema.optionalKey(
-      SingleMetricAnomalyDetector,
-    ),
-    MetricMathAnomalyDetector: Schema.optionalKey(MetricMathAnomalyDetector),
+    Configuration: optionalKey(AnomalyDetectorConfiguration),
+    MetricCharacteristics: optionalKey(MetricCharacteristics),
+    SingleMetricAnomalyDetector: optionalKey(SingleMetricAnomalyDetector),
+    MetricMathAnomalyDetector: optionalKey(MetricMathAnomalyDetector),
   }),
 );
 
 export type PutAnomalyDetectorInput = typeof PutAnomalyDetectorInput.Type;
 
 export const AnomalyDetector = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AnomalyDetectorId: Schema.optionalKey(AnomalyDetectorId),
-    Namespace: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-        schemaPattern,
-      ),
+  Struct({
+    AnomalyDetectorId: optionalKey(AnomalyDetectorId),
+    Namespace: optionalKey(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(255), schemaPattern),
     ),
-    MetricName: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      ),
+    MetricName: optionalKey(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
     ),
-    Dimensions: Schema.optionalKey(
-      Schema.Array(Dimension).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(30).annotate({
-          expected: "a value with a length of at most 30",
-        }),
-      ),
+    Dimensions: optionalKey(
+      Schema_Array(Dimension).check(isMinLength(0), isMaxLength(30)),
     ),
-    Stat: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-        Schema.isMaxCodePoints(50).annotate({
-          expected: "a string with at most 50 code points",
-        }),
+    Stat: optionalKey(
+      Schema_String.check(
+        isMinCodePoints(0),
+        isMaxCodePoints(50),
         schemaPattern_2,
       ),
     ),
-    Configuration: Schema.optionalKey(AnomalyDetectorConfiguration),
-    StateValue: Schema.optionalKey(AnomalyDetectorStateValue),
-    MetricCharacteristics: Schema.optionalKey(MetricCharacteristics),
-    SingleMetricAnomalyDetector: Schema.optionalKey(
-      SingleMetricAnomalyDetector,
-    ),
-    MetricMathAnomalyDetector: Schema.optionalKey(MetricMathAnomalyDetector),
+    Configuration: optionalKey(AnomalyDetectorConfiguration),
+    StateValue: optionalKey(AnomalyDetectorStateValue),
+    MetricCharacteristics: optionalKey(MetricCharacteristics),
+    SingleMetricAnomalyDetector: optionalKey(SingleMetricAnomalyDetector),
+    MetricMathAnomalyDetector: optionalKey(MetricMathAnomalyDetector),
   }).annotate({ identifier: "AnomalyDetector" }),
 );
 
 export type AnomalyDetector = typeof AnomalyDetector.Type;
 
 export const DescribeAlarmsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CompositeAlarms: Schema.optionalKey(Schema.Array(CompositeAlarm)),
-    MetricAlarms: Schema.optionalKey(Schema.Array(MetricAlarm)),
-    LogAlarms: Schema.optionalKey(Schema.Array(LogAlarm)),
-    NextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    CompositeAlarms: optionalKey(Schema_Array(CompositeAlarm)),
+    MetricAlarms: optionalKey(Schema_Array(MetricAlarm)),
+    LogAlarms: optionalKey(Schema_Array(LogAlarm)),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -3883,8 +3285,8 @@ export type DescribeAlarmsOutput = typeof DescribeAlarmsOutput.Type;
 
 export const DescribeAlarmsForMetricOutput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      MetricAlarms: Schema.optionalKey(Schema.Array(MetricAlarm)),
+    Struct({
+      MetricAlarms: optionalKey(Schema_Array(MetricAlarm)),
     }),
 );
 
@@ -3893,9 +3295,9 @@ export type DescribeAlarmsForMetricOutput =
 
 export const DescribeAnomalyDetectorsOutput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AnomalyDetectors: Schema.optionalKey(Schema.Array(AnomalyDetector)),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      AnomalyDetectors: optionalKey(Schema_Array(AnomalyDetector)),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 

@@ -1,9 +1,111 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as FxStruct from "effect/Struct";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
+import {
+  AcceptResourceShareInvitationRequest,
+  AcceptResourceShareInvitationResponseContent,
+  AssociateResourceSharePermissionRequest,
+  AssociateResourceSharePermissionResponseContent,
+  AssociateResourceShareRequest,
+  AssociateResourceShareResponseContent,
+  CreatePermissionRequest,
+  CreatePermissionResponseContent,
+  CreatePermissionVersionRequest,
+  CreatePermissionVersionResponseContent,
+  CreateResourceShareRequest,
+  CreateResourceShareResponseContent,
+  DeletePermissionRequest,
+  DeletePermissionResponseContent,
+  DeletePermissionVersionRequest,
+  DeletePermissionVersionResponseContent,
+  DeleteResourceShareRequest,
+  DeleteResourceShareResponseContent,
+  DisassociateResourceSharePermissionRequest,
+  DisassociateResourceSharePermissionResponseContent,
+  DisassociateResourceShareRequest,
+  DisassociateResourceShareResponseContent,
+  EnableSharingWithAwsOrganizationRequest,
+  EnableSharingWithAwsOrganizationResponseContent,
+  GetPermissionRequest,
+  GetPermissionResponseContent,
+  GetResourcePoliciesRequest,
+  GetResourcePoliciesResponseContent,
+  GetResourceShareAssociationsRequest,
+  GetResourceShareAssociationsResponseContent,
+  GetResourceShareInvitationsRequest,
+  GetResourceShareInvitationsResponseContent,
+  GetResourceSharesRequest,
+  GetResourceSharesResponseContent,
+  IdempotentParameterMismatchException,
+  InvalidClientTokenException,
+  InvalidMaxResultsException,
+  InvalidNextTokenException,
+  InvalidParameterException,
+  InvalidPolicyException,
+  InvalidResourceTypeException,
+  InvalidStateTransitionException,
+  ListPendingInvitationResourcesRequest,
+  ListPendingInvitationResourcesResponseContent,
+  ListPermissionAssociationsRequest,
+  ListPermissionAssociationsResponseContent,
+  ListPermissionsRequest,
+  ListPermissionsResponseContent,
+  ListPermissionVersionsRequest,
+  ListPermissionVersionsResponseContent,
+  ListPrincipalsRequest,
+  ListPrincipalsResponseContent,
+  ListReplacePermissionAssociationsWorkRequest,
+  ListReplacePermissionAssociationsWorkResponseContent,
+  ListResourceSharePermissionsRequest,
+  ListResourceSharePermissionsResponseContent,
+  ListResourcesRequest,
+  ListResourcesResponseContent,
+  ListResourceTypesRequest,
+  ListResourceTypesResponseContent,
+  ListSourceAssociationsRequest,
+  ListSourceAssociationsResponseContent,
+  MalformedArnException,
+  MalformedPolicyTemplateException,
+  MissingRequiredParameterException,
+  OperationNotPermittedException,
+  PermissionAlreadyExistsException,
+  PermissionLimitExceededException,
+  PermissionVersionsLimitExceededException,
+  PromotePermissionCreatedFromPolicyRequest,
+  PromotePermissionCreatedFromPolicyResponseContent,
+  PromoteResourceShareCreatedFromPolicyRequest,
+  PromoteResourceShareCreatedFromPolicyResponseContent,
+  RejectResourceShareInvitationRequest,
+  RejectResourceShareInvitationResponseContent,
+  ReplacePermissionAssociationsRequest,
+  ReplacePermissionAssociationsResponseContent,
+  ResourceArnNotFoundException,
+  ResourceShareInvitationAlreadyAcceptedException,
+  ResourceShareInvitationAlreadyRejectedException,
+  ResourceShareInvitationArnNotFoundException,
+  ResourceShareInvitationExpiredException,
+  ResourceShareLimitExceededException,
+  ServerInternalException,
+  ServiceUnavailableException,
+  SetDefaultPermissionVersionRequest,
+  SetDefaultPermissionVersionResponseContent,
+  TagLimitExceededException,
+  TagPolicyViolationException,
+  TagResourceRequest,
+  ThrottlingException,
+  UnknownResourceException,
+  UnmatchedPolicyPermissionException,
+  UntagResourceRequest,
+  UpdatePermissionRequest,
+  UpdatePermissionResponseContent,
+  UpdateResourceShareRequest,
+  UpdateResourceShareResponseContent,
+} from "./schemas.js";
 
 export const ramService: AwsServiceDefinition = {
   service: "com.amazonaws.ram#AmazonResourceSharing",
@@ -140,196 +242,196 @@ const ramErrorIdempotentParameterMismatchException = {
   name: "IdempotentParameterMismatchException",
   code: "IdempotentParameterMismatch",
   retryable: null,
-  schema: Schemas.IdempotentParameterMismatchException,
+  schema: IdempotentParameterMismatchException,
 };
 
 const ramErrorInvalidClientTokenException = {
   name: "InvalidClientTokenException",
   code: "InvalidClientToken",
   retryable: null,
-  schema: Schemas.InvalidClientTokenException,
+  schema: InvalidClientTokenException,
 };
 
 const ramErrorMalformedArnException = {
   name: "MalformedArnException",
   code: "InvalidArn.Malformed",
   retryable: null,
-  schema: Schemas.MalformedArnException,
+  schema: MalformedArnException,
 };
 
 const ramErrorOperationNotPermittedException = {
   name: "OperationNotPermittedException",
   code: "OperationNotPermitted",
   retryable: null,
-  schema: Schemas.OperationNotPermittedException,
+  schema: OperationNotPermittedException,
 };
 
 const ramErrorResourceShareInvitationAlreadyAcceptedException = {
   name: "ResourceShareInvitationAlreadyAcceptedException",
   code: "InvalidResourceShareInvitationArn.AlreadyAccepted",
   retryable: null,
-  schema: Schemas.ResourceShareInvitationAlreadyAcceptedException,
+  schema: ResourceShareInvitationAlreadyAcceptedException,
 };
 
 const ramErrorResourceShareInvitationAlreadyRejectedException = {
   name: "ResourceShareInvitationAlreadyRejectedException",
   code: "InvalidResourceShareInvitationArn.AlreadyRejected",
   retryable: null,
-  schema: Schemas.ResourceShareInvitationAlreadyRejectedException,
+  schema: ResourceShareInvitationAlreadyRejectedException,
 };
 
 const ramErrorResourceShareInvitationArnNotFoundException = {
   name: "ResourceShareInvitationArnNotFoundException",
   code: "InvalidResourceShareInvitationArn.NotFound",
   retryable: null,
-  schema: Schemas.ResourceShareInvitationArnNotFoundException,
+  schema: ResourceShareInvitationArnNotFoundException,
 };
 
 const ramErrorResourceShareInvitationExpiredException = {
   name: "ResourceShareInvitationExpiredException",
   code: "InvalidResourceShareInvitationArn.Expired",
   retryable: null,
-  schema: Schemas.ResourceShareInvitationExpiredException,
+  schema: ResourceShareInvitationExpiredException,
 };
 
 const ramErrorServerInternalException = {
   name: "ServerInternalException",
   code: "InternalError",
   retryable: null,
-  schema: Schemas.ServerInternalException,
+  schema: ServerInternalException,
 };
 
 const ramErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   code: "Unavailable",
   retryable: null,
-  schema: Schemas.ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const ramErrorInvalidParameterException = {
   name: "InvalidParameterException",
   code: "InvalidParameter",
   retryable: null,
-  schema: Schemas.InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const ramErrorInvalidStateTransitionException = {
   name: "InvalidStateTransitionException",
   code: "InvalidStateTransitionException.Unknown",
   retryable: null,
-  schema: Schemas.InvalidStateTransitionException,
+  schema: InvalidStateTransitionException,
 };
 
 const ramErrorResourceShareLimitExceededException = {
   name: "ResourceShareLimitExceededException",
   code: "ResourceShareLimitExceeded",
   retryable: null,
-  schema: Schemas.ResourceShareLimitExceededException,
+  schema: ResourceShareLimitExceededException,
 };
 
 const ramErrorThrottlingException = {
   name: "ThrottlingException",
   code: "ThrottlingException",
   retryable: null,
-  schema: Schemas.ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const ramErrorUnknownResourceException = {
   name: "UnknownResourceException",
   code: "InvalidResourceShareArn.NotFound",
   retryable: null,
-  schema: Schemas.UnknownResourceException,
+  schema: UnknownResourceException,
 };
 
 const ramErrorInvalidPolicyException = {
   name: "InvalidPolicyException",
   code: "InvalidPolicy",
   retryable: null,
-  schema: Schemas.InvalidPolicyException,
+  schema: InvalidPolicyException,
 };
 
 const ramErrorMalformedPolicyTemplateException = {
   name: "MalformedPolicyTemplateException",
   code: "MalformedPolicyTemplateException",
   retryable: null,
-  schema: Schemas.MalformedPolicyTemplateException,
+  schema: MalformedPolicyTemplateException,
 };
 
 const ramErrorPermissionAlreadyExistsException = {
   name: "PermissionAlreadyExistsException",
   code: "PermissionAlreadyExistsException",
   retryable: null,
-  schema: Schemas.PermissionAlreadyExistsException,
+  schema: PermissionAlreadyExistsException,
 };
 
 const ramErrorPermissionLimitExceededException = {
   name: "PermissionLimitExceededException",
   code: "PermissionLimitExceededException",
   retryable: null,
-  schema: Schemas.PermissionLimitExceededException,
+  schema: PermissionLimitExceededException,
 };
 
 const ramErrorPermissionVersionsLimitExceededException = {
   name: "PermissionVersionsLimitExceededException",
   code: "PermissionVersionsLimitExceededException",
   retryable: null,
-  schema: Schemas.PermissionVersionsLimitExceededException,
+  schema: PermissionVersionsLimitExceededException,
 };
 
 const ramErrorTagLimitExceededException = {
   name: "TagLimitExceededException",
   code: "TagLimitExceeded",
   retryable: null,
-  schema: Schemas.TagLimitExceededException,
+  schema: TagLimitExceededException,
 };
 
 const ramErrorTagPolicyViolationException = {
   name: "TagPolicyViolationException",
   code: "TagPolicyViolation",
   retryable: null,
-  schema: Schemas.TagPolicyViolationException,
+  schema: TagPolicyViolationException,
 };
 
 const ramErrorInvalidNextTokenException = {
   name: "InvalidNextTokenException",
   code: "InvalidNextToken",
   retryable: null,
-  schema: Schemas.InvalidNextTokenException,
+  schema: InvalidNextTokenException,
 };
 
 const ramErrorResourceArnNotFoundException = {
   name: "ResourceArnNotFoundException",
   code: "InvalidResourceArn.NotFound",
   retryable: null,
-  schema: Schemas.ResourceArnNotFoundException,
+  schema: ResourceArnNotFoundException,
 };
 
 const ramErrorInvalidMaxResultsException = {
   name: "InvalidMaxResultsException",
   code: "InvalidMaxResults",
   retryable: null,
-  schema: Schemas.InvalidMaxResultsException,
+  schema: InvalidMaxResultsException,
 };
 
 const ramErrorMissingRequiredParameterException = {
   name: "MissingRequiredParameterException",
   code: "MissingRequiredParameter",
   retryable: null,
-  schema: Schemas.MissingRequiredParameterException,
+  schema: MissingRequiredParameterException,
 };
 
 const ramErrorInvalidResourceTypeException = {
   name: "InvalidResourceTypeException",
   code: "InvalidResourceType.Unknown",
   retryable: null,
-  schema: Schemas.InvalidResourceTypeException,
+  schema: InvalidResourceTypeException,
 };
 
 const ramErrorUnmatchedPolicyPermissionException = {
   name: "UnmatchedPolicyPermissionException",
   code: "UnmatchedPolicyPermissionException",
   retryable: null,
-  schema: Schemas.UnmatchedPolicyPermissionException,
+  schema: UnmatchedPolicyPermissionException,
 };
 
 const acceptResourceShareInvitationOperation = () =>
@@ -341,12 +443,12 @@ const acceptResourceShareInvitationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.AcceptResourceShareInvitationRequest.mapFields(
-        FxStruct.pick(["clientToken", "resourceShareInvitationArn"]),
+      payload: AcceptResourceShareInvitationRequest.mapFields(
+        pick(["clientToken", "resourceShareInvitationArn"]),
       ),
     },
-    input: Schemas.AcceptResourceShareInvitationRequest,
-    output: Schemas.AcceptResourceShareInvitationResponseContent,
+    input: AcceptResourceShareInvitationRequest,
+    output: AcceptResourceShareInvitationResponseContent,
     errors: [
       ramErrorIdempotentParameterMismatchException,
       ramErrorInvalidClientTokenException,
@@ -370,8 +472,8 @@ const associateResourceShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.AssociateResourceShareRequest.mapFields(
-        FxStruct.pick([
+      payload: AssociateResourceShareRequest.mapFields(
+        pick([
           "sources",
           "resourceShareArn",
           "clientToken",
@@ -380,8 +482,8 @@ const associateResourceShareOperation = () =>
         ]),
       ),
     },
-    input: Schemas.AssociateResourceShareRequest,
-    output: Schemas.AssociateResourceShareResponseContent,
+    input: AssociateResourceShareRequest,
+    output: AssociateResourceShareResponseContent,
     errors: [
       ramErrorIdempotentParameterMismatchException,
       ramErrorInvalidClientTokenException,
@@ -406,18 +508,19 @@ const associateResourceSharePermissionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.AssociateResourceSharePermissionRequest.mapFields(
-        FxStruct.pick([
+      payload: AssociateResourceSharePermissionRequest.mapFields(
+        pick([
           "resourceShareArn",
           "clientToken",
           "replace",
           "permissionArn",
+          "permissionTemplateParameters",
           "permissionVersion",
         ]),
       ),
     },
-    input: Schemas.AssociateResourceSharePermissionRequest,
-    output: Schemas.AssociateResourceSharePermissionResponseContent,
+    input: AssociateResourceSharePermissionRequest,
+    output: AssociateResourceSharePermissionResponseContent,
     errors: [
       ramErrorInvalidClientTokenException,
       ramErrorInvalidParameterException,
@@ -438,18 +541,19 @@ const createPermissionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreatePermissionRequest.mapFields(
-        FxStruct.pick([
+      payload: CreatePermissionRequest.mapFields(
+        pick([
           "clientToken",
           "policyTemplate",
           "name",
+          "permissionTemplateParameters",
           "resourceType",
           "tags",
         ]),
       ),
     },
-    input: Schemas.CreatePermissionRequest,
-    output: Schemas.CreatePermissionResponseContent,
+    input: CreatePermissionRequest,
+    output: CreatePermissionResponseContent,
     errors: [
       ramErrorIdempotentParameterMismatchException,
       ramErrorInvalidClientTokenException,
@@ -473,12 +577,17 @@ const createPermissionVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreatePermissionVersionRequest.mapFields(
-        FxStruct.pick(["clientToken", "policyTemplate", "permissionArn"]),
+      payload: CreatePermissionVersionRequest.mapFields(
+        pick([
+          "clientToken",
+          "policyTemplate",
+          "permissionArn",
+          "permissionTemplateParameters",
+        ]),
       ),
     },
-    input: Schemas.CreatePermissionVersionRequest,
-    output: Schemas.CreatePermissionVersionResponseContent,
+    input: CreatePermissionVersionRequest,
+    output: CreatePermissionVersionResponseContent,
     errors: [
       ramErrorIdempotentParameterMismatchException,
       ramErrorInvalidClientTokenException,
@@ -486,6 +595,7 @@ const createPermissionVersionOperation = () =>
       ramErrorInvalidPolicyException,
       ramErrorMalformedArnException,
       ramErrorMalformedPolicyTemplateException,
+      ramErrorOperationNotPermittedException,
       ramErrorPermissionVersionsLimitExceededException,
       ramErrorServerInternalException,
       ramErrorServiceUnavailableException,
@@ -502,8 +612,8 @@ const createResourceShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreateResourceShareRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateResourceShareRequest.mapFields(
+        pick([
           "sources",
           "resourceShareConfiguration",
           "clientToken",
@@ -511,13 +621,14 @@ const createResourceShareOperation = () =>
           "resourceArns",
           "principals",
           "permissionArns",
+          "permissionTemplateParameters",
           "allowExternalPrincipals",
           "tags",
         ]),
       ),
     },
-    input: Schemas.CreateResourceShareRequest,
-    output: Schemas.CreateResourceShareResponseContent,
+    input: CreateResourceShareRequest,
+    output: CreateResourceShareResponseContent,
     errors: [
       ramErrorIdempotentParameterMismatchException,
       ramErrorInvalidClientTokenException,
@@ -544,12 +655,12 @@ const deletePermissionOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.DeletePermissionRequest.mapFields(
-        FxStruct.pick(["clientToken", "permissionArn"]),
+      query: DeletePermissionRequest.mapFields(
+        pick(["clientToken", "permissionArn"]),
       ),
     },
-    input: Schemas.DeletePermissionRequest,
-    output: Schemas.DeletePermissionResponseContent,
+    input: DeletePermissionRequest,
+    output: DeletePermissionResponseContent,
     errors: [
       ramErrorIdempotentParameterMismatchException,
       ramErrorInvalidClientTokenException,
@@ -570,12 +681,12 @@ const deletePermissionVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.DeletePermissionVersionRequest.mapFields(
-        FxStruct.pick(["clientToken", "permissionArn", "permissionVersion"]),
+      query: DeletePermissionVersionRequest.mapFields(
+        pick(["clientToken", "permissionArn", "permissionVersion"]),
       ),
     },
-    input: Schemas.DeletePermissionVersionRequest,
-    output: Schemas.DeletePermissionVersionResponseContent,
+    input: DeletePermissionVersionRequest,
+    output: DeletePermissionVersionResponseContent,
     errors: [
       ramErrorIdempotentParameterMismatchException,
       ramErrorInvalidClientTokenException,
@@ -597,12 +708,12 @@ const deleteResourceShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.DeleteResourceShareRequest.mapFields(
-        FxStruct.pick(["resourceShareArn", "clientToken"]),
+      query: DeleteResourceShareRequest.mapFields(
+        pick(["resourceShareArn", "clientToken"]),
       ),
     },
-    input: Schemas.DeleteResourceShareRequest,
-    output: Schemas.DeleteResourceShareResponseContent,
+    input: DeleteResourceShareRequest,
+    output: DeleteResourceShareResponseContent,
     errors: [
       ramErrorIdempotentParameterMismatchException,
       ramErrorInvalidClientTokenException,
@@ -626,8 +737,8 @@ const disassociateResourceShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.DisassociateResourceShareRequest.mapFields(
-        FxStruct.pick([
+      payload: DisassociateResourceShareRequest.mapFields(
+        pick([
           "sources",
           "resourceShareArn",
           "clientToken",
@@ -636,8 +747,8 @@ const disassociateResourceShareOperation = () =>
         ]),
       ),
     },
-    input: Schemas.DisassociateResourceShareRequest,
-    output: Schemas.DisassociateResourceShareResponseContent,
+    input: DisassociateResourceShareRequest,
+    output: DisassociateResourceShareResponseContent,
     errors: [
       ramErrorIdempotentParameterMismatchException,
       ramErrorInvalidClientTokenException,
@@ -662,12 +773,12 @@ const disassociateResourceSharePermissionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.DisassociateResourceSharePermissionRequest.mapFields(
-        FxStruct.pick(["resourceShareArn", "clientToken", "permissionArn"]),
+      payload: DisassociateResourceSharePermissionRequest.mapFields(
+        pick(["resourceShareArn", "clientToken", "permissionArn"]),
       ),
     },
-    input: Schemas.DisassociateResourceSharePermissionRequest,
-    output: Schemas.DisassociateResourceSharePermissionResponseContent,
+    input: DisassociateResourceSharePermissionRequest,
+    output: DisassociateResourceSharePermissionResponseContent,
     errors: [
       ramErrorInvalidClientTokenException,
       ramErrorInvalidParameterException,
@@ -689,8 +800,8 @@ const enableSharingWithAwsOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas.EnableSharingWithAwsOrganizationRequest,
-    output: Schemas.EnableSharingWithAwsOrganizationResponseContent,
+    input: EnableSharingWithAwsOrganizationRequest,
+    output: EnableSharingWithAwsOrganizationResponseContent,
     errors: [
       ramErrorOperationNotPermittedException,
       ramErrorServerInternalException,
@@ -707,12 +818,16 @@ const getPermissionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.GetPermissionRequest.mapFields(
-        FxStruct.pick(["permissionArn", "permissionVersion"]),
+      payload: GetPermissionRequest.mapFields(
+        pick([
+          "permissionArn",
+          "permissionVersion",
+          "permissionTemplateParameters",
+        ]),
       ),
     },
-    input: Schemas.GetPermissionRequest,
-    output: Schemas.GetPermissionResponseContent,
+    input: GetPermissionRequest,
+    output: GetPermissionResponseContent,
     errors: [
       ramErrorInvalidParameterException,
       ramErrorMalformedArnException,
@@ -736,12 +851,12 @@ const getResourcePoliciesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.GetResourcePoliciesRequest.mapFields(
-        FxStruct.pick(["principal", "nextToken", "maxResults", "resourceArns"]),
+      payload: GetResourcePoliciesRequest.mapFields(
+        pick(["principal", "nextToken", "maxResults", "resourceArns"]),
       ),
     },
-    input: Schemas.GetResourcePoliciesRequest,
-    output: Schemas.GetResourcePoliciesResponseContent,
+    input: GetResourcePoliciesRequest,
+    output: GetResourcePoliciesResponseContent,
     errors: [
       ramErrorInvalidNextTokenException,
       ramErrorInvalidParameterException,
@@ -765,8 +880,8 @@ const getResourceShareAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.GetResourceShareAssociationsRequest.mapFields(
-        FxStruct.pick([
+      payload: GetResourceShareAssociationsRequest.mapFields(
+        pick([
           "principal",
           "resourceShareArns",
           "nextToken",
@@ -777,8 +892,8 @@ const getResourceShareAssociationsOperation = () =>
         ]),
       ),
     },
-    input: Schemas.GetResourceShareAssociationsRequest,
-    output: Schemas.GetResourceShareAssociationsResponseContent,
+    input: GetResourceShareAssociationsRequest,
+    output: GetResourceShareAssociationsResponseContent,
     errors: [
       ramErrorInvalidNextTokenException,
       ramErrorInvalidParameterException,
@@ -803,8 +918,8 @@ const getResourceShareInvitationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.GetResourceShareInvitationsRequest.mapFields(
-        FxStruct.pick([
+      payload: GetResourceShareInvitationsRequest.mapFields(
+        pick([
           "resourceShareInvitationArns",
           "resourceShareArns",
           "nextToken",
@@ -812,8 +927,8 @@ const getResourceShareInvitationsOperation = () =>
         ]),
       ),
     },
-    input: Schemas.GetResourceShareInvitationsRequest,
-    output: Schemas.GetResourceShareInvitationsResponseContent,
+    input: GetResourceShareInvitationsRequest,
+    output: GetResourceShareInvitationsResponseContent,
     errors: [
       ramErrorInvalidMaxResultsException,
       ramErrorInvalidNextTokenException,
@@ -839,8 +954,8 @@ const getResourceSharesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.GetResourceSharesRequest.mapFields(
-        FxStruct.pick([
+      payload: GetResourceSharesRequest.mapFields(
+        pick([
           "resourceShareStatus",
           "resourceShareArns",
           "resourceOwner",
@@ -853,8 +968,8 @@ const getResourceSharesOperation = () =>
         ]),
       ),
     },
-    input: Schemas.GetResourceSharesRequest,
-    output: Schemas.GetResourceSharesResponseContent,
+    input: GetResourceSharesRequest,
+    output: GetResourceSharesResponseContent,
     errors: [
       ramErrorInvalidNextTokenException,
       ramErrorInvalidParameterException,
@@ -878,8 +993,8 @@ const listPendingInvitationResourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.ListPendingInvitationResourcesRequest.mapFields(
-        FxStruct.pick([
+      payload: ListPendingInvitationResourcesRequest.mapFields(
+        pick([
           "resourceRegionScope",
           "nextToken",
           "maxResults",
@@ -887,8 +1002,8 @@ const listPendingInvitationResourcesOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListPendingInvitationResourcesRequest,
-    output: Schemas.ListPendingInvitationResourcesResponseContent,
+    input: ListPendingInvitationResourcesRequest,
+    output: ListPendingInvitationResourcesResponseContent,
     errors: [
       ramErrorInvalidNextTokenException,
       ramErrorInvalidParameterException,
@@ -915,8 +1030,10 @@ const listPermissionAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.ListPermissionAssociationsRequest.mapFields(
-        FxStruct.pick([
+      payload: ListPermissionAssociationsRequest.mapFields(
+        pick([
+          "resourceOwner",
+          "resourceShareArn",
           "nextToken",
           "maxResults",
           "featureSet",
@@ -928,8 +1045,8 @@ const listPermissionAssociationsOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListPermissionAssociationsRequest,
-    output: Schemas.ListPermissionAssociationsResponseContent,
+    input: ListPermissionAssociationsRequest,
+    output: ListPermissionAssociationsResponseContent,
     errors: [
       ramErrorInvalidNextTokenException,
       ramErrorInvalidParameterException,
@@ -952,12 +1069,12 @@ const listPermissionVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.ListPermissionVersionsRequest.mapFields(
-        FxStruct.pick(["nextToken", "maxResults", "permissionArn"]),
+      payload: ListPermissionVersionsRequest.mapFields(
+        pick(["nextToken", "maxResults", "permissionArn"]),
       ),
     },
-    input: Schemas.ListPermissionVersionsRequest,
-    output: Schemas.ListPermissionVersionsResponseContent,
+    input: ListPermissionVersionsRequest,
+    output: ListPermissionVersionsResponseContent,
     errors: [
       ramErrorInvalidNextTokenException,
       ramErrorInvalidParameterException,
@@ -982,17 +1099,19 @@ const listPermissionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.ListPermissionsRequest.mapFields(
-        FxStruct.pick([
+      payload: ListPermissionsRequest.mapFields(
+        pick([
           "permissionType",
+          "resourceOwner",
           "nextToken",
           "maxResults",
+          "permissionStatus",
           "resourceType",
         ]),
       ),
     },
-    input: Schemas.ListPermissionsRequest,
-    output: Schemas.ListPermissionsResponseContent,
+    input: ListPermissionsRequest,
+    output: ListPermissionsResponseContent,
     errors: [
       ramErrorInvalidNextTokenException,
       ramErrorInvalidParameterException,
@@ -1015,8 +1134,8 @@ const listPrincipalsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.ListPrincipalsRequest.mapFields(
-        FxStruct.pick([
+      payload: ListPrincipalsRequest.mapFields(
+        pick([
           "resourceShareArns",
           "resourceOwner",
           "nextToken",
@@ -1027,8 +1146,8 @@ const listPrincipalsOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListPrincipalsRequest,
-    output: Schemas.ListPrincipalsResponseContent,
+    input: ListPrincipalsRequest,
+    output: ListPrincipalsResponseContent,
     errors: [
       ramErrorInvalidNextTokenException,
       ramErrorInvalidParameterException,
@@ -1052,12 +1171,12 @@ const listReplacePermissionAssociationsWorkOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.ListReplacePermissionAssociationsWorkRequest.mapFields(
-        FxStruct.pick(["workIds", "nextToken", "maxResults", "status"]),
+      payload: ListReplacePermissionAssociationsWorkRequest.mapFields(
+        pick(["workIds", "nextToken", "maxResults", "status"]),
       ),
     },
-    input: Schemas.ListReplacePermissionAssociationsWorkRequest,
-    output: Schemas.ListReplacePermissionAssociationsWorkResponseContent,
+    input: ListReplacePermissionAssociationsWorkRequest,
+    output: ListReplacePermissionAssociationsWorkResponseContent,
     errors: [
       ramErrorInvalidNextTokenException,
       ramErrorInvalidParameterException,
@@ -1079,12 +1198,12 @@ const listResourceSharePermissionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.ListResourceSharePermissionsRequest.mapFields(
-        FxStruct.pick(["resourceShareArn", "nextToken", "maxResults"]),
+      payload: ListResourceSharePermissionsRequest.mapFields(
+        pick(["resourceShareArn", "nextToken", "maxResults"]),
       ),
     },
-    input: Schemas.ListResourceSharePermissionsRequest,
-    output: Schemas.ListResourceSharePermissionsResponseContent,
+    input: ListResourceSharePermissionsRequest,
+    output: ListResourceSharePermissionsResponseContent,
     errors: [
       ramErrorInvalidNextTokenException,
       ramErrorInvalidParameterException,
@@ -1109,12 +1228,12 @@ const listResourceTypesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.ListResourceTypesRequest.mapFields(
-        FxStruct.pick(["resourceRegionScope", "nextToken", "maxResults"]),
+      payload: ListResourceTypesRequest.mapFields(
+        pick(["resourceRegionScope", "nextToken", "maxResults"]),
       ),
     },
-    input: Schemas.ListResourceTypesRequest,
-    output: Schemas.ListResourceTypesResponseContent,
+    input: ListResourceTypesRequest,
+    output: ListResourceTypesResponseContent,
     errors: [
       ramErrorInvalidNextTokenException,
       ramErrorInvalidParameterException,
@@ -1136,8 +1255,8 @@ const listResourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.ListResourcesRequest.mapFields(
-        FxStruct.pick([
+      payload: ListResourcesRequest.mapFields(
+        pick([
           "principal",
           "resourceRegionScope",
           "resourceShareArns",
@@ -1149,8 +1268,8 @@ const listResourcesOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListResourcesRequest,
-    output: Schemas.ListResourcesResponseContent,
+    input: ListResourcesRequest,
+    output: ListResourcesResponseContent,
     errors: [
       ramErrorInvalidNextTokenException,
       ramErrorInvalidParameterException,
@@ -1175,8 +1294,8 @@ const listSourceAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.ListSourceAssociationsRequest.mapFields(
-        FxStruct.pick([
+      payload: ListSourceAssociationsRequest.mapFields(
+        pick([
           "sourceId",
           "resourceShareArns",
           "sourceType",
@@ -1186,8 +1305,8 @@ const listSourceAssociationsOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListSourceAssociationsRequest,
-    output: Schemas.ListSourceAssociationsResponseContent,
+    input: ListSourceAssociationsRequest,
+    output: ListSourceAssociationsResponseContent,
     errors: [
       ramErrorInvalidNextTokenException,
       ramErrorInvalidParameterException,
@@ -1207,12 +1326,12 @@ const promotePermissionCreatedFromPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.PromotePermissionCreatedFromPolicyRequest.mapFields(
-        FxStruct.pick(["clientToken", "name", "permissionArn"]),
+      payload: PromotePermissionCreatedFromPolicyRequest.mapFields(
+        pick(["clientToken", "name", "permissionArn"]),
       ),
     },
-    input: Schemas.PromotePermissionCreatedFromPolicyRequest,
-    output: Schemas.PromotePermissionCreatedFromPolicyResponseContent,
+    input: PromotePermissionCreatedFromPolicyRequest,
+    output: PromotePermissionCreatedFromPolicyResponseContent,
     errors: [
       ramErrorInvalidParameterException,
       ramErrorInvalidPolicyException,
@@ -1234,12 +1353,12 @@ const promoteResourceShareCreatedFromPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.PromoteResourceShareCreatedFromPolicyRequest.mapFields(
-        FxStruct.pick(["resourceShareArn"]),
+      query: PromoteResourceShareCreatedFromPolicyRequest.mapFields(
+        pick(["resourceShareArn"]),
       ),
     },
-    input: Schemas.PromoteResourceShareCreatedFromPolicyRequest,
-    output: Schemas.PromoteResourceShareCreatedFromPolicyResponseContent,
+    input: PromoteResourceShareCreatedFromPolicyRequest,
+    output: PromoteResourceShareCreatedFromPolicyResponseContent,
     errors: [
       ramErrorInvalidParameterException,
       ramErrorInvalidStateTransitionException,
@@ -1263,12 +1382,12 @@ const rejectResourceShareInvitationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.RejectResourceShareInvitationRequest.mapFields(
-        FxStruct.pick(["clientToken", "resourceShareInvitationArn"]),
+      payload: RejectResourceShareInvitationRequest.mapFields(
+        pick(["clientToken", "resourceShareInvitationArn"]),
       ),
     },
-    input: Schemas.RejectResourceShareInvitationRequest,
-    output: Schemas.RejectResourceShareInvitationResponseContent,
+    input: RejectResourceShareInvitationRequest,
+    output: RejectResourceShareInvitationResponseContent,
     errors: [
       ramErrorIdempotentParameterMismatchException,
       ramErrorInvalidClientTokenException,
@@ -1292,17 +1411,18 @@ const replacePermissionAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.ReplacePermissionAssociationsRequest.mapFields(
-        FxStruct.pick([
+      payload: ReplacePermissionAssociationsRequest.mapFields(
+        pick([
           "clientToken",
           "fromPermissionVersion",
+          "permissionTemplateParameters",
           "fromPermissionArn",
           "toPermissionArn",
         ]),
       ),
     },
-    input: Schemas.ReplacePermissionAssociationsRequest,
-    output: Schemas.ReplacePermissionAssociationsResponseContent,
+    input: ReplacePermissionAssociationsRequest,
+    output: ReplacePermissionAssociationsResponseContent,
     errors: [
       ramErrorIdempotentParameterMismatchException,
       ramErrorInvalidClientTokenException,
@@ -1324,12 +1444,12 @@ const setDefaultPermissionVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.SetDefaultPermissionVersionRequest.mapFields(
-        FxStruct.pick(["clientToken", "permissionArn", "permissionVersion"]),
+      payload: SetDefaultPermissionVersionRequest.mapFields(
+        pick(["clientToken", "permissionArn", "permissionVersion"]),
       ),
     },
-    input: Schemas.SetDefaultPermissionVersionRequest,
-    output: Schemas.SetDefaultPermissionVersionResponseContent,
+    input: SetDefaultPermissionVersionRequest,
+    output: SetDefaultPermissionVersionResponseContent,
     errors: [
       ramErrorIdempotentParameterMismatchException,
       ramErrorInvalidClientTokenException,
@@ -1350,12 +1470,12 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.TagResourceRequest.mapFields(
-        FxStruct.pick(["resourceShareArn", "resourceArn", "tags"]),
+      payload: TagResourceRequest.mapFields(
+        pick(["resourceShareArn", "resourceArn", "tags"]),
       ),
     },
-    input: Schemas.TagResourceRequest,
-    output: HttpApiSchema.Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       ramErrorInvalidParameterException,
       ramErrorMalformedArnException,
@@ -1377,15 +1497,43 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.UntagResourceRequest.mapFields(
-        FxStruct.pick(["resourceShareArn", "tagKeys", "resourceArn"]),
+      payload: UntagResourceRequest.mapFields(
+        pick(["resourceShareArn", "tagKeys", "resourceArn"]),
       ),
     },
-    input: Schemas.UntagResourceRequest,
-    output: HttpApiSchema.Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       ramErrorInvalidParameterException,
       ramErrorMalformedArnException,
+      ramErrorServerInternalException,
+      ramErrorServiceUnavailableException,
+      ramErrorUnknownResourceException,
+    ],
+  }) as const;
+
+const updatePermissionOperation = () =>
+  ({
+    name: "UpdatePermission",
+    method: "POST",
+    path: "/updatepermission",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: UpdatePermissionRequest.mapFields(
+        pick(["clientToken", "permissionArn", "status"]),
+      ),
+    },
+    input: UpdatePermissionRequest,
+    output: UpdatePermissionResponseContent,
+    errors: [
+      ramErrorIdempotentParameterMismatchException,
+      ramErrorInvalidClientTokenException,
+      ramErrorInvalidParameterException,
+      ramErrorMalformedArnException,
+      ramErrorOperationNotPermittedException,
+      ramErrorPermissionLimitExceededException,
       ramErrorServerInternalException,
       ramErrorServiceUnavailableException,
       ramErrorUnknownResourceException,
@@ -1401,8 +1549,8 @@ const updateResourceShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.UpdateResourceShareRequest.mapFields(
-        FxStruct.pick([
+      payload: UpdateResourceShareRequest.mapFields(
+        pick([
           "resourceShareArn",
           "clientToken",
           "name",
@@ -1410,8 +1558,8 @@ const updateResourceShareOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateResourceShareRequest,
-    output: Schemas.UpdateResourceShareResponseContent,
+    input: UpdateResourceShareRequest,
+    output: UpdateResourceShareResponseContent,
     errors: [
       ramErrorIdempotentParameterMismatchException,
       ramErrorInvalidClientTokenException,
@@ -1427,67 +1575,67 @@ const updateResourceShareOperation = () =>
 
 /** Accepts an invitation to a resource share from another Amazon Web Services account. After you accept the invitation, the resources included in the resource share are available to interact with in the relevant Amazon Web Services Management Consoles and tools. */
 export const makeAcceptResourceShareInvitation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(acceptResourceShareInvitationOperation()),
   );
 
 /** Adds the specified list of principals, resources, and source constraints to a resource share. Principals that already have access to this resource share immediately receive access to the added resources. Newly added principals immediately receive access to the resources shared in this resource share. */
 export const makeAssociateResourceShare = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(associateResourceShareOperation()),
   );
 
 /** Adds or replaces the RAM permission for a resource type included in a resource share. You can have exactly one permission associated with each resource type in the resource share. You can add a new RAM permission only if there are currently no resources of that resource type currently in the resource share. */
 export const makeAssociateResourceSharePermission = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(associateResourceSharePermissionOperation()),
   );
 
 /** Creates a customer managed permission for a specified resource type that you can attach to resource shares. It is created in the Amazon Web Services Region in which you call the operation. */
 export const makeCreatePermission = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(createPermissionOperation()),
   );
 
 /** Creates a new version of the specified customer managed permission. The new version is automatically set as the default version of the customer managed permission. New resource shares automatically use the default permission. Existing resource shares continue to use their original permission versions, but you can use ReplacePermissionAssociations to update them. */
 export const makeCreatePermissionVersion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(createPermissionVersionOperation()),
   );
 
 /** Creates a resource share. You can provide a list of the Amazon Resource Names (ARNs) for the resources that you want to share, a list of principals you want to share the resources with, the permissions to grant those principals, and optionally source constraints to enhance security for service principal sharing. */
 export const makeCreateResourceShare = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(createResourceShareOperation()),
   );
 
 /** Deletes the specified customer managed permission in the Amazon Web Services Region in which you call this operation. You can delete a customer managed permission only if it isn't attached to any resource share. The operation deletes all versions associated with the customer managed permission. */
 export const makeDeletePermission = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(deletePermissionOperation()),
   );
 
 /** Deletes one version of a customer managed permission. The version you specify must not be attached to any resource share and must not be the default version for the permission. */
 export const makeDeletePermissionVersion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(deletePermissionVersionOperation()),
   );
 
 /** Deletes the specified resource share. */
 export const makeDeleteResourceShare = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(deleteResourceShareOperation()),
   );
 
 /** Removes the specified principals, resources, or source constraints from participating in the specified resource share. */
 export const makeDisassociateResourceShare = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(disassociateResourceShareOperation()),
   );
 
 /** Removes a managed permission from a resource share. Permission changes take effect immediately. You can remove a managed permission from a resource share only if there are currently no resources of the relevant resource type currently attached to the resource share. */
 export const makeDisassociateResourceSharePermission = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(
       disassociateResourceSharePermissionOperation(),
     ),
@@ -1495,73 +1643,73 @@ export const makeDisassociateResourceSharePermission = () =>
 
 /** Enables resource sharing within your organization in Organizations. This operation creates a service-linked role called AWSServiceRoleForResourceAccessManager that has the IAM managed policy named AWSResourceAccessManagerServiceRolePolicy attached. This role permits RAM to retrieve information about the organization and its structure. This lets you share resources with all of the accounts in the calling account's organization by specifying the organization ID, or all of the accounts in an organizational unit (OU) by specifying the OU ID. Until you enable sharing within the organization, you can specify only individual Amazon Web Services accounts, or for supported resource types, IAM roles and users. */
 export const makeEnableSharingWithAwsOrganization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(enableSharingWithAwsOrganizationOperation()),
   );
 
 /** Retrieves the contents of a managed permission in JSON format. */
 export const makeGetPermission = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(getPermissionOperation()),
   );
 
 /** Retrieves the resource policies for the specified resources that you own and have shared. This call returns one page. Use getResourcePoliciesPages to read subsequent pages. */
 export const makeGetResourcePolicies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(getResourcePoliciesOperation()),
   );
 
 /** Retrieves the lists of resources and principals that associated for resource shares that you own. This call returns one page. Use getResourceShareAssociationsPages to read subsequent pages. */
 export const makeGetResourceShareAssociations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(getResourceShareAssociationsOperation()),
   );
 
 /** Retrieves details about invitations that you have received for resource shares. This call returns one page. Use getResourceShareInvitationsPages to read subsequent pages. */
 export const makeGetResourceShareInvitations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(getResourceShareInvitationsOperation()),
   );
 
 /** Retrieves details about the resource shares that you own or that are shared with you. This call returns one page. Use getResourceSharesPages to read subsequent pages. */
 export const makeGetResourceShares = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(getResourceSharesOperation()),
   );
 
 /** Lists the resources in a resource share that is shared with you but for which the invitation is still PENDING. That means that you haven't accepted or rejected the invitation and the invitation hasn't expired. This call returns one page. Use listPendingInvitationResourcesPages to read subsequent pages. */
 export const makeListPendingInvitationResources = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(listPendingInvitationResourcesOperation()),
   );
 
 /** Lists information about the managed permission and its associations to any resource shares that use this managed permission. This lets you see which resource shares use which versions of the specified managed permission. This call returns one page. Use listPermissionAssociationsPages to read subsequent pages. */
 export const makeListPermissionAssociations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(listPermissionAssociationsOperation()),
   );
 
 /** Lists the available versions of the specified RAM permission. This call returns one page. Use listPermissionVersionsPages to read subsequent pages. */
 export const makeListPermissionVersions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(listPermissionVersionsOperation()),
   );
 
 /** Retrieves a list of available RAM permissions that you can use for the supported resource types. This call returns one page. Use listPermissionsPages to read subsequent pages. */
 export const makeListPermissions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(listPermissionsOperation()),
   );
 
 /** Lists the principals that you are sharing resources with or that are sharing resources with you. This call returns one page. Use listPrincipalsPages to read subsequent pages. */
 export const makeListPrincipals = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(listPrincipalsOperation()),
   );
 
 /** Retrieves the current status of the asynchronous tasks performed by RAM when you perform the ReplacePermissionAssociationsWork operation. This call returns one page. Use listReplacePermissionAssociationsWorkPages to read subsequent pages. */
 export const makeListReplacePermissionAssociationsWork = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(
       listReplacePermissionAssociationsWorkOperation(),
     ),
@@ -1569,31 +1717,31 @@ export const makeListReplacePermissionAssociationsWork = () =>
 
 /** Lists the RAM permissions that are associated with a resource share. This call returns one page. Use listResourceSharePermissionsPages to read subsequent pages. */
 export const makeListResourceSharePermissions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(listResourceSharePermissionsOperation()),
   );
 
 /** Lists the resource types that can be shared by RAM. This call returns one page. Use listResourceTypesPages to read subsequent pages. */
 export const makeListResourceTypes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(listResourceTypesOperation()),
   );
 
 /** Lists the resources that you added to a resource share or the resources that are shared with you. This call returns one page. Use listResourcesPages to read subsequent pages. */
 export const makeListResources = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(listResourcesOperation()),
   );
 
 /** Lists source associations for resource shares. Source associations control which sources can be used with service principals in resource shares. This operation provides visibility into source associations for resource share owners. This call returns one page. Use listSourceAssociationsPages to read subsequent pages. */
 export const makeListSourceAssociations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(listSourceAssociationsOperation()),
   );
 
 /** When you attach a resource-based policy to a resource, RAM automatically creates a resource share of featureSet=CREATED_FROM_POLICY with a managed permission that has the same IAM permissions as the original resource-based policy. However, this type of managed permission is visible to only the resource share owner, and the associated resource share can't be modified by using RAM. */
 export const makePromotePermissionCreatedFromPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(
       promotePermissionCreatedFromPolicyOperation(),
     ),
@@ -1601,7 +1749,7 @@ export const makePromotePermissionCreatedFromPolicy = () =>
 
 /** When you attach a resource-based policy to a resource, RAM automatically creates a resource share of featureSet=CREATED_FROM_POLICY with a managed permission that has the same IAM permissions as the original resource-based policy. However, this type of managed permission is visible to only the resource share owner, and the associated resource share can't be modified by using RAM. */
 export const makePromoteResourceShareCreatedFromPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(
       promoteResourceShareCreatedFromPolicyOperation(),
     ),
@@ -1609,42 +1757,48 @@ export const makePromoteResourceShareCreatedFromPolicy = () =>
 
 /** Rejects an invitation to a resource share from another Amazon Web Services account. */
 export const makeRejectResourceShareInvitation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(rejectResourceShareInvitationOperation()),
   );
 
 /** Updates all resource shares that use a managed permission to a different managed permission. This operation always applies the default version of the target managed permission. You can optionally specify that the update applies to only resource shares that currently use a specified version. This enables you to update to the latest version, without changing the which managed permission is used. */
 export const makeReplacePermissionAssociations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(replacePermissionAssociationsOperation()),
   );
 
 /** Designates the specified version number as the default version for the specified customer managed permission. New resource shares automatically use this new default permission. Existing resource shares continue to use their original permission version, but you can use ReplacePermissionAssociations to update them. */
 export const makeSetDefaultPermissionVersion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(setDefaultPermissionVersionOperation()),
   );
 
 /** Adds the specified tag keys and values to a resource share or managed permission. If you choose a resource share, the tags are attached to only the resource share, not to the resources that are in the resource share. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(tagResourceOperation()),
   );
 
 /** Removes the specified tag key and value pairs from the specified resource share or managed permission. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(untagResourceOperation()),
+  );
+
+/** Updates the status of the specified customer managed permission. */
+export const makeUpdatePermission = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(ramService)(updatePermissionOperation()),
   );
 
 /** Modifies some of the properties of the specified resource share. */
 export const makeUpdateResourceShare = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ramService)(updateResourceShareOperation()),
   );
 
 /** The makeRAMClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeRAMClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
+export const makeRAMClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(ramService);
   const bindOperationPages = aws.bindOperationPages(ramService);
   const getResourcePoliciesOperationDefinition = getResourcePoliciesOperation();
@@ -1774,6 +1928,8 @@ export const makeRAMClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     tagResource: bindOperation(tagResourceOperation()),
     /** Removes the specified tag key and value pairs from the specified resource share or managed permission. Success means AWS accepted the request. */
     untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the status of the specified customer managed permission. */
+    updatePermission: bindOperation(updatePermissionOperation()),
     /** Modifies some of the properties of the specified resource share. */
     updateResourceShare: bindOperation(updateResourceShareOperation()),
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */

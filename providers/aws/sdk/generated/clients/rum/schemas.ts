@@ -4,40 +4,38 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
+  Struct,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(?!\\.)[\\.\\-_#A-Za-z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^(?!\\.)[\\.\\-_#A-Za-z0-9]+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("arn:[^:]*:[^:]*:[^:]*:[^:]*:.*", "u"),
-  ),
+  isPattern(new globalThis.RegExp("arn:[^:]*:[^:]*:[^:]*:[^:]*:.*", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(localhost)$|^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$|(?=^[a-zA-Z0-9\\.\\*-]{4,253}$)(?!.*\\.-)(?!.*-\\.)(?!.*\\.\\.)(?!.*[^\\.]{64,})^(\\*\\.)?(?![-\\.\\*])[^\\*]{1,}\\.(\\*|(?!.*--)(?=.*[a-zA-Z])[^\\*]{1,}[^\\*-])$",
       "u",
@@ -46,7 +44,7 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
       "u",
@@ -55,19 +53,19 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(?!aws:)[a-zA-Z+-=._:/]+$", "u")),
+  isPattern(new globalThis.RegExp("^(?!aws:)[a-zA-Z+-=._:/]+$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("[a-zA-Z0-9-._/#:]+$", "u")),
+  isPattern(new globalThis.RegExp("[a-zA-Z0-9-._/#:]+$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("[\\w-]+:[0-9a-f-]+", "u")),
+  isPattern(new globalThis.RegExp("[\\w-]+:[0-9a-f-]+", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&*//=]*)",
       "u",
@@ -76,11 +74,11 @@ const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(?!:).*[^\\s].*", "u")),
+  isPattern(new globalThis.RegExp("^(?!:).*[^\\s].*", "u")),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^s3:\\/\\/[a-z0-9][-.a-z0-9]{1,62}(?:\\/[-!_*'().a-z0-9A-Z]+(?:\\/[-!_*'().a-z0-9A-Z]+)*)?\\/?$",
       "u",
@@ -89,7 +87,7 @@ const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
   }),
 );
@@ -97,19 +95,19 @@ export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
 export type AccessDeniedException = typeof AccessDeniedException.Type;
 
 export const ConflictException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
     resourceName: Schema_String,
-    resourceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ConflictException = typeof ConflictException.Type;
 
 export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    retryAfterSeconds: Schema_optionalKey(
+    retryAfterSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -127,11 +125,11 @@ export type ServiceQuotaExceededException =
   typeof ServiceQuotaExceededException.Type;
 
 export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    serviceCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    quotaCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    retryAfterSeconds: Schema_optionalKey(
+    serviceCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    quotaCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    retryAfterSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -145,12 +143,12 @@ export type ValidationException = typeof ValidationException.Type;
 
 export const CreateAppMonitorResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Id: Schema_optionalKey(
+    Struct({
+      Id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(36),
-            Schema_isMaxCodePoints(36),
+            isMinCodePoints(36),
+            isMaxCodePoints(36),
             schemaPattern_4,
           ),
         ),
@@ -162,10 +160,10 @@ export type CreateAppMonitorResponseContent =
   typeof CreateAppMonitorResponseContent.Type;
 
 export const DeleteAppMonitorRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern,
     ),
   }),
@@ -175,18 +173,15 @@ export type DeleteAppMonitorRequest = typeof DeleteAppMonitorRequest.Type;
 
 export const DeleteResourcePolicyRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern,
       ),
-      PolicyRevisionId: Schema_optionalKey(
+      PolicyRevisionId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(255),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
         ),
       ),
     }),
@@ -197,13 +192,10 @@ export type DeleteResourcePolicyRequest =
 
 export const DeleteResourcePolicyResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      PolicyRevisionId: Schema_optionalKey(
+    Struct({
+      PolicyRevisionId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(255),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
         ),
       ),
     }),
@@ -227,11 +219,9 @@ export type GetAppMonitorRequest = typeof GetAppMonitorRequest.Type;
 
 export const GetAppMonitorDataResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Events: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(Schema_String)),
-      ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      Events: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -244,14 +234,11 @@ export type GetResourcePolicyRequest = typeof GetResourcePolicyRequest.Type;
 
 export const GetResourcePolicyResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      PolicyDocument: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      PolicyRevisionId: Schema_optionalKey(
+    Struct({
+      PolicyDocument: optionalKey(optionalRestJsonMember(Schema_String)),
+      PolicyRevisionId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(255),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
         ),
       ),
     }),
@@ -261,21 +248,21 @@ export type GetResourcePolicyResponseContent =
   typeof GetResourcePolicyResponseContent.Type;
 
 export const ListAppMonitorsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -283,26 +270,26 @@ export type ListAppMonitorsRequest = typeof ListAppMonitorsRequest.Type;
 
 export const ListRumMetricsDestinationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AppMonitorName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern,
       ),
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -310,7 +297,7 @@ export type ListRumMetricsDestinationsRequest =
   typeof ListRumMetricsDestinationsRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Schema_String.check(schemaPattern_2),
   }),
 );
@@ -318,16 +305,16 @@ export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
 
 export const PutResourcePolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern,
     ),
     PolicyDocument: Schema_String,
-    PolicyRevisionId: Schema_optionalKey(
+    PolicyRevisionId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(255)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
       ),
     ),
   }),
@@ -352,15 +339,15 @@ export type PolicySizeLimitExceededException =
   typeof PolicySizeLimitExceededException.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Schema_String.check(schemaPattern_2),
     TagKeys: Schema_Array(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_5,
       ),
-    ).check(Schema_isMinLength(0), Schema_isMaxLength(50)),
+    ).check(isMinLength(0), isMaxLength(50)),
   }),
 );
 
@@ -374,10 +361,10 @@ export type MetricDestination = typeof MetricDestination.Type;
 
 export const BatchDeleteRumMetricDefinitionsError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       MetricDefinitionId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
       ),
       ErrorCode: Schema_String,
       ErrorMessage: Schema_String,
@@ -390,12 +377,12 @@ export type BatchDeleteRumMetricDefinitionsError =
 export const TagMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMinCodePoints(0), Schema_isMaxCodePoints(256)),
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
   ).check(
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_5,
       ),
     ).annotate({
@@ -414,9 +401,9 @@ export const AppMonitorPlatform = /* @__PURE__ */ initializeSchema(() =>
 export type AppMonitorPlatform = typeof AppMonitorPlatform.Type;
 
 export const TimeRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     After: Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
-    Before: Schema_optionalKey(
+    Before: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
@@ -427,42 +414,40 @@ export const TimeRange = /* @__PURE__ */ initializeSchema(() =>
 export type TimeRange = typeof TimeRange.Type;
 
 export const QueryFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Values: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
+  Struct({
+    Name: optionalKey(optionalRestJsonMember(Schema_String)),
+    Values: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }).annotate({ identifier: "QueryFilter" }),
 );
 
 export type QueryFilter = typeof QueryFilter.Type;
 
 export const AppMonitorDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    version: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    version: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "AppMonitorDetails" }),
 );
 
 export type AppMonitorDetails = typeof AppMonitorDetails.Type;
 
 export const UserDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    userId: Schema_optionalKey(
+  Struct({
+    userId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(36),
-          Schema_isMaxCodePoints(36),
+          isMinCodePoints(36),
+          isMaxCodePoints(36),
           schemaPattern_4,
         ),
       ),
     ),
-    sessionId: Schema_optionalKey(
+    sessionId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(36),
-          Schema_isMaxCodePoints(36),
+          isMinCodePoints(36),
+          isMaxCodePoints(36),
           schemaPattern_4,
         ),
       ),
@@ -473,17 +458,17 @@ export const UserDetails = /* @__PURE__ */ initializeSchema(() =>
 export type UserDetails = typeof UserDetails.Type;
 
 export const RumEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinCodePoints(36),
-      Schema_isMaxCodePoints(36),
+      isMinCodePoints(36),
+      isMaxCodePoints(36),
       schemaPattern_4,
     ),
     timestamp: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
     type: Schema_String,
-    metadata: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    metadata: optionalKey(optionalRestJsonMember(Schema_String)),
     details: Schema_String,
   }).annotate({ identifier: "RumEvent" }),
 );
@@ -493,20 +478,16 @@ export type RumEvent = typeof RumEvent.Type;
 export const DimensionKeysMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
-      schemaPattern_9,
-    ),
+    Schema_String.check(isMinLength(1), isMaxCodePoints(255), schemaPattern_9),
   ).check(
-    Schema_isMinProperties(0).annotate({
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema_isMaxProperties(29).annotate({
+    isMaxProperties(29).annotate({
       expected: "a value with at most 29 entries",
     }),
-    Schema_isPropertyNames(
-      Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(280)),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(280)),
     ).annotate({
       identifier: "DimensionKeysMap",
       expected: "an object with property names matching the schema",
@@ -541,9 +522,9 @@ export const DeobfuscationStatus = /* @__PURE__ */ initializeSchema(() =>
 export type DeobfuscationStatus = typeof DeobfuscationStatus.Type;
 
 export const CwLog = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CwLogEnabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    CwLogGroup: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    CwLogEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    CwLogGroup: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "CwLog" }),
 );
 
@@ -551,24 +532,24 @@ export type CwLog = typeof CwLog.Type;
 
 export const BatchDeleteRumMetricDefinitionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AppMonitorName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern,
       ),
       Destination: MetricDestination,
-      DestinationArn: Schema_optionalKey(
+      DestinationArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(0),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
         ),
       ),
       MetricDefinitionIds: Schema_Array(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(255)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
       ),
     }),
   );
@@ -578,36 +559,36 @@ export type BatchDeleteRumMetricDefinitionsRequest =
 
 export const BatchGetRumMetricDefinitionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AppMonitorName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern,
       ),
       Destination: MetricDestination,
-      DestinationArn: Schema_optionalKey(
+      DestinationArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(0),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
         ),
       ),
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -616,18 +597,18 @@ export type BatchGetRumMetricDefinitionsRequest =
 
 export const DeleteRumMetricsDestinationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AppMonitorName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern,
       ),
       Destination: MetricDestination,
-      DestinationArn: Schema_optionalKey(
+      DestinationArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(0),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
         ),
@@ -640,23 +621,23 @@ export type DeleteRumMetricsDestinationRequest =
 
 export const PutRumMetricsDestinationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       AppMonitorName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern,
       ),
       Destination: MetricDestination,
-      DestinationArn: Schema_optionalKey(
+      DestinationArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(0),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
         ),
       ),
-      IamRoleArn: Schema_optionalKey(
+      IamRoleArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
       ),
     }),
@@ -666,18 +647,18 @@ export type PutRumMetricsDestinationRequest =
   typeof PutRumMetricsDestinationRequest.Type;
 
 export const MetricDestinationSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Destination: Schema_optionalKey(optionalRestJsonMember(MetricDestination)),
-    DestinationArn: Schema_optionalKey(
+  Struct({
+    Destination: optionalKey(optionalRestJsonMember(MetricDestination)),
+    DestinationArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(0),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    IamRoleArn: Schema_optionalKey(
+    IamRoleArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
     ),
   }).annotate({ identifier: "MetricDestinationSummary" }),
@@ -687,15 +668,12 @@ export type MetricDestinationSummary = typeof MetricDestinationSummary.Type;
 
 export const BatchDeleteRumMetricDefinitionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Errors: Schema_Array(BatchDeleteRumMetricDefinitionsError),
-      MetricDefinitionIds: Schema_optionalKey(
+      MetricDefinitionIds: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(255),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
           ),
         ),
       ),
@@ -707,7 +685,7 @@ export type BatchDeleteRumMetricDefinitionsResponseContent =
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ResourceArn: Schema_String.check(schemaPattern_2),
       Tags: TagMap,
     }),
@@ -721,90 +699,83 @@ export const TagResourceRequest = ListTagsForResourceResponseContent;
 export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const GetAppMonitorDataRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern,
     ),
     TimeRange: TimeRange,
-    Filters: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(QueryFilter)),
-    ),
-    MaxResults: Schema_optionalKey(
+    Filters: optionalKey(optionalRestJsonMember(Schema_Array(QueryFilter))),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type GetAppMonitorDataRequest = typeof GetAppMonitorDataRequest.Type;
 
 export const PutRumEventsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Id: Schema_String.check(
-      Schema_isMinCodePoints(36),
-      Schema_isMaxCodePoints(36),
+      isMinCodePoints(36),
+      isMaxCodePoints(36),
       schemaPattern_4,
     ),
     BatchId: Schema_String.check(
-      Schema_isMinCodePoints(36),
-      Schema_isMaxCodePoints(36),
+      isMinCodePoints(36),
+      isMaxCodePoints(36),
       schemaPattern_4,
     ),
     AppMonitorDetails: AppMonitorDetails,
     UserDetails: UserDetails,
     RumEvents: Schema_Array(RumEvent),
-    Alias: Schema_optionalKey(
+    Alias: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(255)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
       ),
     ),
+    SessionMetadata: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type PutRumEventsRequest = typeof PutRumEventsRequest.Type;
 
 export const MetricDefinitionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
-    ),
-    ValueKey: Schema_optionalKey(
+  Struct({
+    Name: Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
+    ValueKey: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(280)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(280)),
       ),
     ),
-    UnitLabel: Schema_optionalKey(
+    UnitLabel: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    DimensionKeys: Schema_optionalKey(optionalRestJsonMember(DimensionKeysMap)),
-    EventPattern: Schema_optionalKey(
+    DimensionKeys: optionalKey(optionalRestJsonMember(DimensionKeysMap)),
+    EventPattern: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4000)),
+      ),
+    ),
+    Namespace: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(4000),
-        ),
-      ),
-    ),
-    Namespace: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(237),
+          isMinLength(1),
+          isMaxCodePoints(237),
           schemaPattern_6,
         ),
       ),
@@ -815,39 +786,33 @@ export const MetricDefinitionRequest = /* @__PURE__ */ initializeSchema(() =>
 export type MetricDefinitionRequest = typeof MetricDefinitionRequest.Type;
 
 export const MetricDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     MetricDefinitionId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
     ),
-    Name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
-    ),
-    ValueKey: Schema_optionalKey(
+    Name: Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
+    ValueKey: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(280)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(280)),
       ),
     ),
-    UnitLabel: Schema_optionalKey(
+    UnitLabel: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    DimensionKeys: Schema_optionalKey(optionalRestJsonMember(DimensionKeysMap)),
-    EventPattern: Schema_optionalKey(
+    DimensionKeys: optionalKey(optionalRestJsonMember(DimensionKeysMap)),
+    EventPattern: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4000)),
+      ),
+    ),
+    Namespace: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(4000),
-        ),
-      ),
-    ),
-    Namespace: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(237),
+          isMinLength(1),
+          isMaxCodePoints(237),
           schemaPattern_6,
         ),
       ),
@@ -858,131 +823,120 @@ export const MetricDefinition = /* @__PURE__ */ initializeSchema(() =>
 export type MetricDefinition = typeof MetricDefinition.Type;
 
 export const AppMonitorConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    IdentityPoolId: Schema_optionalKey(
+  Struct({
+    IdentityPoolId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(55),
+          isMinLength(1),
+          isMaxCodePoints(55),
           schemaPattern_7,
         ),
       ),
     ),
-    ExcludedPages: Schema_optionalKey(
+    ExcludedPages: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1260),
+            isMinLength(1),
+            isMaxCodePoints(1260),
             schemaPattern_8,
           ),
-        ).check(Schema_isMinLength(0), Schema_isMaxLength(50)),
+        ).check(isMinLength(0), isMaxLength(50)),
       ),
     ),
-    IncludedPages: Schema_optionalKey(
+    IncludedPages: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1260),
+            isMinLength(1),
+            isMaxCodePoints(1260),
             schemaPattern_8,
           ),
-        ).check(Schema_isMinLength(0), Schema_isMaxLength(50)),
+        ).check(isMinLength(0), isMaxLength(50)),
       ),
     ),
-    FavoritePages: Schema_optionalKey(
+    FavoritePages: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(Schema_String).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(50),
-        ),
+        Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(50)),
       ),
     ),
-    SessionSampleRate: Schema_optionalKey(
+    SessionSampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double", default: 0 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1).annotate({
+          isLessThanOrEqualTo(1).annotate({
             expected: "a value less than or equal to 1",
           }),
         ),
       ),
     ),
-    GuestRoleArn: Schema_optionalKey(
+    GuestRoleArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
     ),
-    AllowCookies: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    Telemetries: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Telemetry)),
-    ),
-    EnableXRay: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    AllowCookies: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Telemetries: optionalKey(optionalRestJsonMember(Schema_Array(Telemetry))),
+    EnableXRay: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "AppMonitorConfiguration" }),
 );
 
 export type AppMonitorConfiguration = typeof AppMonitorConfiguration.Type;
 
 export const CustomEvents = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Status: Schema_optionalKey(optionalRestJsonMember(CustomEventsStatus)),
+  Struct({
+    Status: optionalKey(optionalRestJsonMember(CustomEventsStatus)),
   }).annotate({ identifier: "CustomEvents" }),
 );
 
 export type CustomEvents = typeof CustomEvents.Type;
 
 export const AppMonitorSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(255),
+          isMinLength(1),
+          isMaxCodePoints(255),
           schemaPattern,
         ),
       ),
     ),
-    Id: Schema_optionalKey(
+    Id: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(36),
-          Schema_isMaxCodePoints(36),
+          isMinCodePoints(36),
+          isMaxCodePoints(36),
           schemaPattern_4,
         ),
       ),
     ),
-    Created: Schema_optionalKey(
+    Created: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(19),
-          Schema_isMaxCodePoints(19),
-        ),
+        Schema_String.check(isMinCodePoints(19), isMaxCodePoints(19)),
       ),
     ),
-    LastModified: Schema_optionalKey(
+    LastModified: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(19),
-          Schema_isMaxCodePoints(19),
-        ),
+        Schema_String.check(isMinCodePoints(19), isMaxCodePoints(19)),
       ),
     ),
-    State: Schema_optionalKey(optionalRestJsonMember(StateEnum)),
-    Platform: Schema_optionalKey(optionalRestJsonMember(AppMonitorPlatform)),
+    State: optionalKey(optionalRestJsonMember(StateEnum)),
+    Platform: optionalKey(optionalRestJsonMember(AppMonitorPlatform)),
   }).annotate({ identifier: "AppMonitorSummary" }),
 );
 
 export type AppMonitorSummary = typeof AppMonitorSummary.Type;
 
 export const JavaScriptSourceMaps = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Status: DeobfuscationStatus,
-    S3Uri: Schema_optionalKey(
+    S3Uri: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_10,
         ),
       ),
@@ -993,8 +947,8 @@ export const JavaScriptSourceMaps = /* @__PURE__ */ initializeSchema(() =>
 export type JavaScriptSourceMaps = typeof JavaScriptSourceMaps.Type;
 
 export const DataStorage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CwLog: Schema_optionalKey(optionalRestJsonMember(CwLog)),
+  Struct({
+    CwLog: optionalKey(optionalRestJsonMember(CwLog)),
   }).annotate({ identifier: "DataStorage" }),
 );
 
@@ -1002,11 +956,11 @@ export type DataStorage = typeof DataStorage.Type;
 
 export const ListRumMetricsDestinationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Destinations: Schema_optionalKey(
+    Struct({
+      Destinations: optionalKey(
         optionalRestJsonMember(Schema_Array(MetricDestinationSummary)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -1015,18 +969,18 @@ export type ListRumMetricsDestinationsResponseContent =
 
 export const BatchCreateRumMetricDefinitionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AppMonitorName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern,
       ),
       Destination: MetricDestination,
-      DestinationArn: Schema_optionalKey(
+      DestinationArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(0),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
         ),
@@ -1040,26 +994,26 @@ export type BatchCreateRumMetricDefinitionsRequest =
 
 export const UpdateRumMetricDefinitionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AppMonitorName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern,
       ),
       Destination: MetricDestination,
-      DestinationArn: Schema_optionalKey(
+      DestinationArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(0),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
         ),
       ),
       MetricDefinition: MetricDefinitionRequest,
       MetricDefinitionId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
       ),
     }),
   );
@@ -1069,7 +1023,7 @@ export type UpdateRumMetricDefinitionRequest =
 
 export const BatchCreateRumMetricDefinitionsError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       MetricDefinition: MetricDefinitionRequest,
       ErrorCode: Schema_String,
       ErrorMessage: Schema_String,
@@ -1081,11 +1035,11 @@ export type BatchCreateRumMetricDefinitionsError =
 
 export const BatchGetRumMetricDefinitionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      MetricDefinitions: Schema_optionalKey(
+    Struct({
+      MetricDefinitions: optionalKey(
         optionalRestJsonMember(Schema_Array(MetricDefinition)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -1094,9 +1048,9 @@ export type BatchGetRumMetricDefinitionsResponseContent =
 
 export const ListAppMonitorsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      AppMonitorSummaries: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      AppMonitorSummaries: optionalKey(
         optionalRestJsonMember(Schema_Array(AppMonitorSummary)),
       ),
     }),
@@ -1106,8 +1060,8 @@ export type ListAppMonitorsResponseContent =
   typeof ListAppMonitorsResponseContent.Type;
 
 export const DeobfuscationConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    JavaScriptSourceMaps: Schema_optionalKey(
+  Struct({
+    JavaScriptSourceMaps: optionalKey(
       optionalRestJsonMember(JavaScriptSourceMaps),
     ),
   }).annotate({ identifier: "DeobfuscationConfiguration" }),
@@ -1117,9 +1071,9 @@ export type DeobfuscationConfiguration = typeof DeobfuscationConfiguration.Type;
 
 export const BatchCreateRumMetricDefinitionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Errors: Schema_Array(BatchCreateRumMetricDefinitionsError),
-      MetricDefinitions: Schema_optionalKey(
+      MetricDefinitions: optionalKey(
         optionalRestJsonMember(Schema_Array(MetricDefinition)),
       ),
     }),
@@ -1129,80 +1083,80 @@ export type BatchCreateRumMetricDefinitionsResponseContent =
   typeof BatchCreateRumMetricDefinitionsResponseContent.Type;
 
 export const CreateAppMonitorRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern,
     ),
-    Domain: Schema_optionalKey(
+    Domain: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(253),
+          isMinLength(1),
+          isMaxCodePoints(253),
           schemaPattern_3,
         ),
       ),
     ),
-    DomainList: Schema_optionalKey(
+    DomainList: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(253),
+            isMinLength(1),
+            isMaxCodePoints(253),
             schemaPattern_3,
           ),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(5)),
+        ).check(isMinLength(1), isMaxLength(5)),
       ),
     ),
-    Tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-    AppMonitorConfiguration: Schema_optionalKey(
+    Tags: optionalKey(optionalRestJsonMember(TagMap)),
+    AppMonitorConfiguration: optionalKey(
       optionalRestJsonMember(AppMonitorConfiguration),
     ),
-    CwLogEnabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    CustomEvents: Schema_optionalKey(optionalRestJsonMember(CustomEvents)),
-    DeobfuscationConfiguration: Schema_optionalKey(
+    CwLogEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    CustomEvents: optionalKey(optionalRestJsonMember(CustomEvents)),
+    DeobfuscationConfiguration: optionalKey(
       optionalRestJsonMember(DeobfuscationConfiguration),
     ),
-    Platform: Schema_optionalKey(optionalRestJsonMember(AppMonitorPlatform)),
+    Platform: optionalKey(optionalRestJsonMember(AppMonitorPlatform)),
   }),
 );
 
 export type CreateAppMonitorRequest = typeof CreateAppMonitorRequest.Type;
 
 export const UpdateAppMonitorRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern,
     ),
-    Domain: Schema_optionalKey(
+    Domain: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(253),
+          isMinLength(1),
+          isMaxCodePoints(253),
           schemaPattern_3,
         ),
       ),
     ),
-    DomainList: Schema_optionalKey(
+    DomainList: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(253),
+            isMinLength(1),
+            isMaxCodePoints(253),
             schemaPattern_3,
           ),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(5)),
+        ).check(isMinLength(1), isMaxLength(5)),
       ),
     ),
-    AppMonitorConfiguration: Schema_optionalKey(
+    AppMonitorConfiguration: optionalKey(
       optionalRestJsonMember(AppMonitorConfiguration),
     ),
-    CwLogEnabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    CustomEvents: Schema_optionalKey(optionalRestJsonMember(CustomEvents)),
-    DeobfuscationConfiguration: Schema_optionalKey(
+    CwLogEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    CustomEvents: optionalKey(optionalRestJsonMember(CustomEvents)),
+    DeobfuscationConfiguration: optionalKey(
       optionalRestJsonMember(DeobfuscationConfiguration),
     ),
   }),
@@ -1211,72 +1165,66 @@ export const UpdateAppMonitorRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateAppMonitorRequest = typeof UpdateAppMonitorRequest.Type;
 
 export const AppMonitor = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(255),
+          isMinLength(1),
+          isMaxCodePoints(255),
           schemaPattern,
         ),
       ),
     ),
-    Domain: Schema_optionalKey(
+    Domain: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(253),
+          isMinLength(1),
+          isMaxCodePoints(253),
           schemaPattern_3,
         ),
       ),
     ),
-    DomainList: Schema_optionalKey(
+    DomainList: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(253),
+            isMinLength(1),
+            isMaxCodePoints(253),
             schemaPattern_3,
           ),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(5)),
+        ).check(isMinLength(1), isMaxLength(5)),
       ),
     ),
-    Id: Schema_optionalKey(
+    Id: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(36),
-          Schema_isMaxCodePoints(36),
+          isMinCodePoints(36),
+          isMaxCodePoints(36),
           schemaPattern_4,
         ),
       ),
     ),
-    Created: Schema_optionalKey(
+    Created: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(19),
-          Schema_isMaxCodePoints(19),
-        ),
+        Schema_String.check(isMinCodePoints(19), isMaxCodePoints(19)),
       ),
     ),
-    LastModified: Schema_optionalKey(
+    LastModified: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(19),
-          Schema_isMaxCodePoints(19),
-        ),
+        Schema_String.check(isMinCodePoints(19), isMaxCodePoints(19)),
       ),
     ),
-    Tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-    State: Schema_optionalKey(optionalRestJsonMember(StateEnum)),
-    AppMonitorConfiguration: Schema_optionalKey(
+    Tags: optionalKey(optionalRestJsonMember(TagMap)),
+    State: optionalKey(optionalRestJsonMember(StateEnum)),
+    AppMonitorConfiguration: optionalKey(
       optionalRestJsonMember(AppMonitorConfiguration),
     ),
-    DataStorage: Schema_optionalKey(optionalRestJsonMember(DataStorage)),
-    CustomEvents: Schema_optionalKey(optionalRestJsonMember(CustomEvents)),
-    DeobfuscationConfiguration: Schema_optionalKey(
+    DataStorage: optionalKey(optionalRestJsonMember(DataStorage)),
+    CustomEvents: optionalKey(optionalRestJsonMember(CustomEvents)),
+    DeobfuscationConfiguration: optionalKey(
       optionalRestJsonMember(DeobfuscationConfiguration),
     ),
-    Platform: Schema_optionalKey(optionalRestJsonMember(AppMonitorPlatform)),
+    Platform: optionalKey(optionalRestJsonMember(AppMonitorPlatform)),
   }).annotate({ identifier: "AppMonitor" }),
 );
 
@@ -1284,8 +1232,8 @@ export type AppMonitor = typeof AppMonitor.Type;
 
 export const GetAppMonitorResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      AppMonitor: Schema_optionalKey(optionalRestJsonMember(AppMonitor)),
+    Struct({
+      AppMonitor: optionalKey(optionalRestJsonMember(AppMonitor)),
     }),
 );
 

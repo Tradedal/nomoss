@@ -4,45 +4,45 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9a-z]+$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9a-z]+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("\\S", "u")),
+  isPattern(new globalThis.RegExp("\\S", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\.\\-_/#A-Za-z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\.\\-_/#A-Za-z0-9]+$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(arn:(aws[a-zA-Z0-9-]*):kms:.+:(\\d{12})?:key\\/[(0-9a-zA-Z)-?]+|\\$\\{[a-zA-Z]\\w*\\})$",
       "u",
@@ -51,7 +51,7 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z0-9-]*):emr-containers:.+:(\\d{12}):\\/jobtemplates\\/[0-9a-zA-Z]+$",
       "u",
@@ -60,11 +60,11 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\.\\-_/A-Za-z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\.\\-_/A-Za-z0-9]+$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z0-9-]*):iam::(\\d{12})?:(role((\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F))[\\w+=,.@-]+)$",
       "u",
@@ -73,7 +73,7 @@ const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z0-9-]*):acm:.+:(\\d{12}):certificate\\/.+$",
       "u",
@@ -82,7 +82,7 @@ const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z0-9-]*):emr-containers:.+:(\\d{12}):\\/virtualclusters\\/[0-9a-zA-Z]+\\/endpoints\\/[0-9a-zA-Z]+$",
       "u",
@@ -91,7 +91,7 @@ const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z0-9-]*):emr-containers:.+:(\\d{12}):\\/securityconfigurations\\/[0-9a-zA-Z]+$",
       "u",
@@ -100,7 +100,7 @@ const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z0-9-]*):emr-containers:.+:(\\d{12}):\\/virtualclusters\\/[0-9a-zA-Z]+$",
       "u",
@@ -109,11 +109,11 @@ const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^.*\\S.*$", "u")),
+  isPattern(new globalThis.RegExp("^.*\\S.*$", "u")),
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^((?!.*-s3alias)(?!xn--.*)[a-z0-9][-a-z0-9.]*)?[a-z0-9]$",
       "u",
@@ -122,7 +122,7 @@ const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z0-9-]*):emr-containers:.+:(\\d{12}):\\/virtualclusters\\/.+$",
       "u",
@@ -131,7 +131,7 @@ const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z0-9-]*):emr-containers:.+:(\\d{12}):\\/virtualclusters\\/[0-9a-zA-Z]+\\/jobruns\\/[0-9a-zA-Z]+$",
       "u",
@@ -140,7 +140,7 @@ const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(^arn:(aws[a-zA-Z0-9-]*):iam::(\\d{12})?:(role((\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F))[\\w+=,.@-]+)$)|([\\.\\-_#A-Za-z0-9\\$\\{\\}]+)$",
       "u",
@@ -149,7 +149,7 @@ const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^([\\.\\-_/A-Za-z0-9]+|\\$\\{[a-zA-Z]\\w*\\})$",
       "u",
@@ -158,11 +158,11 @@ const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9A-Za-z][A-Za-z0-9\\-_]*$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9A-Za-z][A-Za-z0-9\\-_]*$", "u")),
 );
 
 const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z0-9-]*):(iam|sts)::(\\d{12})?:[\\w/+=,.@-]+$",
       "u",
@@ -171,7 +171,7 @@ const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\r\\n\\t]*$",
       "u",
@@ -180,11 +180,11 @@ const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\.\\-_#A-Za-z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\.\\-_#A-Za-z0-9]+$", "u")),
 );
 
 const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{4}|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{2}==)?$",
       "u",
@@ -193,33 +193,27 @@ const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[\\.\\-_/#A-Za-z0-9\\$\\{\\}]+$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[\\.\\-_/#A-Za-z0-9\\$\\{\\}]+$", "u")),
 );
 
 const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\d+(\\.\\d+)?[KMG][Bb]?$", "u")),
+  isPattern(new globalThis.RegExp("^\\d+(\\.\\d+)?[KMG][Bb]?$", "u")),
 );
 
 const schemaPattern_25 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$", "u")),
 );
 
 const schemaPattern_26 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$", "u")),
 );
 
 const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\.\\-_/#A-Za-z0-9 ]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\.\\-_/#A-Za-z0-9 ]+$", "u")),
 );
 
 const schemaPattern_28 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z0-9-]*):sso:::instance\\/ssoins-[0-9a-zA-Z/\\\\-_]+$",
       "u",
@@ -228,7 +222,7 @@ const schemaPattern_28 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_29 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z0-9-]*):sso:::application\\/ssoins-[0-9a-zA-Z/\\\\-_]+\\/apl-[0-9a-zA-Z/\\\\-_]+$",
       "u",
@@ -237,7 +231,7 @@ const schemaPattern_29 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_30 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z0-9-]*):secretsmanager:.+:(\\d{12}):secret:[0-9a-zA-Z/_+=.@-]+$",
       "u",
@@ -246,15 +240,11 @@ const schemaPattern_30 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export const CancelJobRunRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-      schemaPattern,
-    ),
+  Struct({
+    id: Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
     virtualClusterId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern,
     ),
   }),
@@ -267,21 +257,21 @@ export type CancelJobRunRequest = {
 
 export const CancelJobRunResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      id: Schema_optionalKey(
+    Struct({
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
       ),
-      virtualClusterId: Schema_optionalKey(
+      virtualClusterId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
@@ -295,12 +285,12 @@ export type CancelJobRunResponseContent = {
 };
 
 export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(
+  Struct({
+    message: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_2,
         ),
       ),
@@ -320,35 +310,35 @@ export type ValidationException = {
 
 export const CreateJobTemplateResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(
+    Struct({
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
       ),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_3,
           ),
         ),
       ),
-      arn: Schema_optionalKey(
+      arn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(60),
-            Schema_isMaxCodePoints(1024),
+            isMinCodePoints(60),
+            isMaxCodePoints(1024),
             schemaPattern_5,
           ),
         ),
       ),
-      createdAt: Schema_optionalKey(
+      createdAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
     }),
@@ -369,39 +359,39 @@ export type ResourceNotFoundException = {
 
 export const CreateManagedEndpointResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(
+    Struct({
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
       ),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_3,
           ),
         ),
       ),
-      arn: Schema_optionalKey(
+      arn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(60),
-            Schema_isMaxCodePoints(1024),
+            isMinCodePoints(60),
+            isMaxCodePoints(1024),
             schemaPattern_9,
           ),
         ),
       ),
-      virtualClusterId: Schema_optionalKey(
+      virtualClusterId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
@@ -418,30 +408,30 @@ export type CreateManagedEndpointResponseContent = {
 
 export const CreateSecurityConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(
+    Struct({
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
       ),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_3,
           ),
         ),
       ),
-      arn: Schema_optionalKey(
+      arn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(60),
-            Schema_isMaxCodePoints(1024),
+            isMinCodePoints(60),
+            isMaxCodePoints(1024),
             schemaPattern_10,
           ),
         ),
@@ -457,30 +447,30 @@ export type CreateSecurityConfigurationResponseContent = {
 
 export const CreateVirtualClusterResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(
+    Struct({
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
       ),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_3,
           ),
         ),
       ),
-      arn: Schema_optionalKey(
+      arn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(60),
-            Schema_isMaxCodePoints(1024),
+            isMinCodePoints(60),
+            isMaxCodePoints(1024),
             schemaPattern_11,
           ),
         ),
@@ -501,12 +491,8 @@ export type EKSRequestThrottledException = {
 };
 
 export const DeleteJobTemplateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-      schemaPattern,
-    ),
+  Struct({
+    id: Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
   }),
 );
 
@@ -516,12 +502,12 @@ export type DeleteJobTemplateRequest = {
 
 export const DeleteJobTemplateResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(
+    Struct({
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
@@ -607,44 +593,44 @@ export type DescribeVirtualClusterRequest = {
 
 export const GetManagedEndpointSessionCredentialsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       endpointIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern_2,
       ),
       virtualClusterIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern_2,
       ),
       executionRoleArn: Schema_String.check(
-        Schema_isMinCodePoints(20),
-        Schema_isMaxCodePoints(2048),
+        isMinCodePoints(20),
+        isMaxCodePoints(2048),
         schemaPattern_7,
       ),
       credentialType: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_12,
       ),
-      durationInSeconds: Schema_optionalKey(
+      durationInSeconds: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      logContext: Schema_optionalKey(
+      logContext: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(3),
-            Schema_isMaxCodePoints(63),
+            isMinCodePoints(3),
+            isMaxCodePoints(63),
             schemaPattern_13,
           ),
         ),
       ),
-      clientToken: Schema_optionalKey(
+      clientToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_2,
           ),
         ),
@@ -669,21 +655,21 @@ export type RequestThrottledException = {
 };
 
 export const ListJobTemplatesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    createdAfter: Schema_optionalKey(
+  Struct({
+    createdAfter: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    createdBefore: Schema_optionalKey(
+    createdBefore: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    maxResults: Schema_optionalKey(
+    maxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_2,
         ),
       ),
@@ -708,10 +694,10 @@ export type ListSecurityConfigurationsRequest = {
 };
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinCodePoints(60),
-      Schema_isMaxCodePoints(500),
+      isMinCodePoints(60),
+      isMaxCodePoints(500),
       schemaPattern_14,
     ),
   }),
@@ -722,41 +708,33 @@ export type ListTagsForResourceRequest = {
 };
 
 export const StartJobRunResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(
+  Struct({
+    id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern,
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
       ),
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_3,
         ),
       ),
     ),
-    arn: Schema_optionalKey(
+    arn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(60),
-          Schema_isMaxCodePoints(1024),
+          isMinCodePoints(60),
+          isMaxCodePoints(1024),
           schemaPattern_15,
         ),
       ),
     ),
-    virtualClusterId: Schema_optionalKey(
+    virtualClusterId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern,
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
       ),
     ),
   }),
@@ -770,19 +748,19 @@ export type StartJobRunResponseContent = {
 };
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinCodePoints(60),
-      Schema_isMaxCodePoints(500),
+      isMinCodePoints(60),
+      isMaxCodePoints(500),
       schemaPattern_14,
     ),
     tagKeys: Schema_Array(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_2,
       ),
-    ).check(Schema_isMinLength(0), Schema_isMaxLength(50)),
+    ).check(isMinLength(0), isMaxLength(50)),
   }),
 );
 
@@ -795,21 +773,21 @@ export const TagMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
     Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
+      isMinCodePoints(0),
+      isMaxCodePoints(256),
       schemaPattern_2,
     ),
   ).check(
-    Schema_isMinProperties(0).annotate({
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema_isMaxProperties(50).annotate({
+    isMaxProperties(50).annotate({
       expected: "a value with at most 50 entries",
     }),
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_2,
       ),
     ).annotate({
@@ -824,29 +802,29 @@ export type TagMap = Readonly<
 >;
 
 export const SchedulerConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxInQueueJobRuns: Schema_optionalKey(
+  Struct({
+    maxInQueueJobRuns: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(100).annotate({
-            expected: "a value greater than or equal to 100",
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(10000).annotate({
-            expected: "a value less than or equal to 10000",
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    maxConcurrentJobRuns: Schema_optionalKey(
+    maxConcurrentJobRuns: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(10000).annotate({
-            expected: "a value less than or equal to 10000",
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
           }),
         ),
       ),
@@ -860,11 +838,11 @@ export type SchedulerConfiguration = {
 };
 
 export const Credentials = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         token: Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
+          isMinLength(1),
           schemaPattern_12,
         ),
       }).annotate({ title: "token" }),
@@ -906,22 +884,18 @@ export type VirtualClusterState = typeof Schema_String.Type;
 export const TemplateParameterInputMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-      schemaPattern_2,
-    ),
+    Schema_String.check(isMinLength(1), isMaxCodePoints(1024), schemaPattern_2),
   ).check(
-    Schema_isMinProperties(0).annotate({
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema_isMaxProperties(100).annotate({
+    isMaxProperties(100).annotate({
       expected: "a value with at most 100 entries",
     }),
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(512),
+        isMinLength(1),
+        isMaxCodePoints(512),
         schemaPattern_21,
       ),
     ).annotate({
@@ -936,7 +910,7 @@ export type TemplateParameterInputMap = Readonly<
 >;
 
 export const RetryPolicyConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     maxAttempts: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "RetryPolicyConfiguration" }),
 );
@@ -952,7 +926,7 @@ export const FailureReason = /* @__PURE__ */ initializeSchema(() =>
 export type FailureReason = typeof Schema_String.Type;
 
 export const RetryPolicyExecution = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     currentAttemptCount: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "RetryPolicyExecution" }),
 );
@@ -962,21 +936,21 @@ export type RetryPolicyExecution = {
 };
 
 export const Certificate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    certificateArn: Schema_optionalKey(
+  Struct({
+    certificateArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(44),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(44),
+          isMaxCodePoints(2048),
           schemaPattern_8,
         ),
       ),
     ),
-    certificateData: Schema_optionalKey(
+    certificateData: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(5000),
+          isMinCodePoints(0),
+          isMaxCodePoints(5000),
           schemaPattern_22,
         ),
       ),
@@ -990,22 +964,22 @@ export type Certificate = {
 };
 
 export const SchedulerStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    currentInQueueJobRuns: Schema_optionalKey(
+  Struct({
+    currentInQueueJobRuns: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
-    currentConcurrentJobRuns: Schema_optionalKey(
+    currentConcurrentJobRuns: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
@@ -1020,28 +994,28 @@ export type SchedulerStatus = {
 };
 
 export const SparkSubmitJobDriver = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     entryPoint: Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_2,
     ),
-    entryPointArguments: Schema_optionalKey(
+    entryPointArguments: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.annotate({ format: "password" }).check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(10280),
+            isMinLength(1),
+            isMaxCodePoints(10280),
             schemaPattern_2,
           ),
         ),
       ),
     ),
-    sparkSubmitParameters: Schema_optionalKey(
+    sparkSubmitParameters: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(102400),
+          isMinLength(1),
+          isMaxCodePoints(102400),
           schemaPattern_2,
         ),
       ),
@@ -1056,21 +1030,21 @@ export type SparkSubmitJobDriver = {
 };
 
 export const SparkSqlJobDriver = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    entryPoint: Schema_optionalKey(
+  Struct({
+    entryPoint: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_2,
         ),
       ),
     ),
-    sparkSqlParameters: Schema_optionalKey(
+    sparkSqlParameters: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(102400),
+          isMinLength(1),
+          isMaxCodePoints(102400),
           schemaPattern_2,
         ),
       ),
@@ -1086,24 +1060,20 @@ export type SparkSqlJobDriver = {
 export const SensitivePropertiesMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-      schemaPattern_2,
-    ),
+    Schema_String.check(isMinLength(1), isMaxCodePoints(1024), schemaPattern_2),
   )
     .annotate({ format: "password" })
     .check(
-      Schema_isMinProperties(0).annotate({
+      isMinProperties(0).annotate({
         expected: "a value with at least 0 entries",
       }),
-      Schema_isMaxProperties(100).annotate({
+      isMaxProperties(100).annotate({
         expected: "a value with at most 100 entries",
       }),
-      Schema_isPropertyNames(
+      isPropertyNames(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_2,
         ),
       ).annotate({
@@ -1125,17 +1095,17 @@ export type PersistentAppUI = typeof Schema_String.Type;
 
 export const CloudWatchMonitoringConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       logGroupName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(512),
+        isMinLength(1),
+        isMaxCodePoints(512),
         schemaPattern_3,
       ),
-      logStreamNamePrefix: Schema_optionalKey(
+      logStreamNamePrefix: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_2,
           ),
         ),
@@ -1149,17 +1119,17 @@ export type CloudWatchMonitoringConfiguration = {
 };
 
 export const S3MonitoringConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     logUri: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(10280),
+      isMinLength(1),
+      isMaxCodePoints(10280),
       schemaPattern_20,
     ),
-    encryptionKeyArn: Schema_optionalKey(
+    encryptionKeyArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(3),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(3),
+          isMaxCodePoints(2048),
           schemaPattern_4,
         ),
       ),
@@ -1174,18 +1144,18 @@ export type S3MonitoringConfiguration = {
 
 export const ContainerLogRotationConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       rotationSize: Schema_String.check(
-        Schema_isMinCodePoints(3),
-        Schema_isMaxCodePoints(12),
+        isMinCodePoints(3),
+        isMaxCodePoints(12),
         schemaPattern_24,
       ),
       maxFilesToKeep: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(50).annotate({
+        isLessThanOrEqualTo(50).annotate({
           expected: "a value less than or equal to 50",
         }),
       ),
@@ -1198,21 +1168,21 @@ export type ContainerLogRotationConfiguration = {
 };
 
 export const EksInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    namespace: Schema_optionalKey(
+  Struct({
+    namespace: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(63),
+          isMinLength(1),
+          isMaxCodePoints(63),
           schemaPattern_25,
         ),
       ),
     ),
-    nodeLabel: Schema_optionalKey(
+    nodeLabel: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_26,
         ),
       ),
@@ -1227,23 +1197,21 @@ export type EksInfo = {
 
 export const IdentityCenterConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      enableIdentityCenter: Schema_optionalKey(
+    Struct({
+      enableIdentityCenter: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      identityCenterApplicationAssignmentRequired: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      identityCenterApplicationAssignmentRequired: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      identityCenterInstanceARN: Schema_optionalKey(
+      identityCenterInstanceARN: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(10),
-            Schema_isMaxCodePoints(1224),
+            isMinCodePoints(10),
+            isMaxCodePoints(1224),
             schemaPattern_28,
           ),
         ),
       ),
-      emrIdentityCenterApplicationARN: Schema_optionalKey(
+      emrIdentityCenterApplicationARN: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_29)),
       ),
     }).annotate({ identifier: "IdentityCenterConfiguration" }),
@@ -1257,12 +1225,12 @@ export type IdentityCenterConfiguration = {
 };
 
 export const IAMConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    systemRole: Schema_optionalKey(
+  Struct({
+    systemRole: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_7,
         ),
       ),
@@ -1276,21 +1244,21 @@ export type IAMConfiguration = {
 
 export const ParametricCloudWatchMonitoringConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      logGroupName: Schema_optionalKey(
+    Struct({
+      logGroupName: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(512),
+            isMinLength(1),
+            isMaxCodePoints(512),
             schemaPattern_23,
           ),
         ),
       ),
-      logStreamNamePrefix: Schema_optionalKey(
+      logStreamNamePrefix: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_2,
           ),
         ),
@@ -1305,12 +1273,12 @@ export type ParametricCloudWatchMonitoringConfiguration = {
 
 export const ParametricS3MonitoringConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      logUri: Schema_optionalKey(
+    Struct({
+      logUri: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(10280),
+            isMinLength(1),
+            isMaxCodePoints(10280),
             schemaPattern_20,
           ),
         ),
@@ -1335,21 +1303,21 @@ export const AllowAWSToRetainLogs = /* @__PURE__ */ initializeSchema(() =>
 export type AllowAWSToRetainLogs = typeof Schema_String.Type;
 
 export const SecureNamespaceInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clusterId: Schema_optionalKey(
+  Struct({
+    clusterId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(100),
+          isMinLength(1),
+          isMaxCodePoints(100),
           schemaPattern_18,
         ),
       ),
     ),
-    namespace: Schema_optionalKey(
+    namespace: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(63),
+          isMinLength(1),
+          isMaxCodePoints(63),
           schemaPattern_25,
         ),
       ),
@@ -1370,8 +1338,8 @@ export type CertificateProviderType = typeof Schema_String.Type;
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    Struct({
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
     }),
   );
 
@@ -1380,10 +1348,10 @@ export type ListTagsForResourceResponseContent = {
 };
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinCodePoints(60),
-      Schema_isMaxCodePoints(500),
+      isMinCodePoints(60),
+      isMaxCodePoints(500),
       schemaPattern_14,
     ),
     tags: TagMap,
@@ -1397,18 +1365,18 @@ export type TagResourceRequest = {
 
 export const UpdateVirtualClusterRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern,
       ),
-      schedulerConfiguration: Schema_optionalKey(
+      schedulerConfiguration: optionalKey(
         optionalRestJsonMember(SchedulerConfiguration),
       ),
       clientToken: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
     }),
@@ -1422,21 +1390,19 @@ export type UpdateVirtualClusterRequest = {
 
 export const GetManagedEndpointSessionCredentialsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(
+    Struct({
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
       ),
-      credentials: Schema_optionalKey(optionalRestJsonMember(Credentials)),
-      endpointCredentials: Schema_optionalKey(
-        optionalRestJsonMember(Credentials),
-      ),
-      expiresAt: Schema_optionalKey(
+      credentials: optionalKey(optionalRestJsonMember(Credentials)),
+      endpointCredentials: optionalKey(optionalRestJsonMember(Credentials)),
+      expiresAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
     }),
@@ -1450,43 +1416,40 @@ export type GetManagedEndpointSessionCredentialsResponseContent = {
 };
 
 export const ListJobRunsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     virtualClusterId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern,
     ),
-    createdBefore: Schema_optionalKey(
+    createdBefore: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    createdAfter: Schema_optionalKey(
+    createdAfter: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_3,
         ),
       ),
     ),
-    states: Schema_optionalKey(
+    states: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(JobRunState).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(10),
-        ),
+        Schema_Array(JobRunState).check(isMinLength(0), isMaxLength(10)),
       ),
     ),
-    maxResults: Schema_optionalKey(
+    maxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_2,
         ),
       ),
@@ -1506,45 +1469,42 @@ export type ListJobRunsRequest = {
 
 export const ListManagedEndpointsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       virtualClusterId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern,
       ),
-      createdBefore: Schema_optionalKey(
+      createdBefore: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      createdAfter: Schema_optionalKey(
+      createdAfter: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      types: Schema_optionalKey(
+      types: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
             Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(64),
+              isMinLength(1),
+              isMaxCodePoints(64),
               schemaPattern_2,
             ),
-          ).check(Schema_isMinLength(0), Schema_isMaxLength(10)),
+          ).check(isMinLength(0), isMaxLength(10)),
         ),
       ),
-      states: Schema_optionalKey(
+      states: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(EndpointState).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(10),
-          ),
+          Schema_Array(EndpointState).check(isMinLength(0), isMaxLength(10)),
         ),
       ),
-      maxResults: Schema_optionalKey(
+      maxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1024),
+            isMinLength(1),
+            isMaxCodePoints(1024),
             schemaPattern_2,
           ),
         ),
@@ -1563,46 +1523,46 @@ export type ListManagedEndpointsRequest = {
 };
 
 export const ListVirtualClustersRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    containerProviderId: Schema_optionalKey(
+  Struct({
+    containerProviderId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_2,
         ),
       ),
     ),
-    containerProviderType: Schema_optionalKey(
+    containerProviderType: optionalKey(
       optionalRestJsonMember(ContainerProviderType),
     ),
-    createdAfter: Schema_optionalKey(
+    createdAfter: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    createdBefore: Schema_optionalKey(
+    createdBefore: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    states: Schema_optionalKey(
+    states: optionalKey(
       optionalRestJsonMember(
         Schema_Array(VirtualClusterState).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(10),
+          isMinLength(0),
+          isMaxLength(10),
         ),
       ),
     ),
-    maxResults: Schema_optionalKey(
+    maxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_2,
         ),
       ),
     ),
-    eksAccessEntryIntegrated: Schema_optionalKey(
+    eksAccessEntryIntegrated: optionalKey(
       optionalRestJsonMember(Schema_Boolean),
     ),
   }),
@@ -1620,13 +1580,11 @@ export type ListVirtualClustersRequest = {
 };
 
 export const JobDriver = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sparkSubmitJobDriver: Schema_optionalKey(
+  Struct({
+    sparkSubmitJobDriver: optionalKey(
       optionalRestJsonMember(SparkSubmitJobDriver),
     ),
-    sparkSqlJobDriver: Schema_optionalKey(
-      optionalRestJsonMember(SparkSqlJobDriver),
-    ),
+    sparkSqlJobDriver: optionalKey(optionalRestJsonMember(SparkSqlJobDriver)),
   }).annotate({ identifier: "JobDriver" }),
 );
 
@@ -1635,22 +1593,20 @@ export type JobDriver = {
   readonly sparkSqlJobDriver?: SparkSqlJobDriver;
 };
 
-export const Configuration: Schema_Codec<Configuration> =
+export const Configuration: Codec<Configuration> =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       classification: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
+        isMinLength(1),
+        isMaxCodePoints(1024),
         schemaPattern_2,
       ),
-      properties: Schema_optionalKey(
-        optionalRestJsonMember(SensitivePropertiesMap),
-      ),
-      configurations: Schema_optionalKey(
+      properties: optionalKey(optionalRestJsonMember(SensitivePropertiesMap)),
+      configurations: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_suspend((): Schema_Codec<Configuration> => Configuration),
-          ).check(Schema_isMinLength(0), Schema_isMaxLength(100)),
+            suspend((): Codec<Configuration> => Configuration),
+          ).check(isMinLength(0), isMaxLength(100)),
         ),
       ),
     }).annotate({ identifier: "Configuration" }),
@@ -1663,9 +1619,9 @@ export type Configuration = {
 };
 
 export const ContainerInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         eksInfo: EksInfo,
       }).annotate({ title: "eksInfo" }),
     ],
@@ -1681,13 +1637,11 @@ export type ContainerInfo = {
 
 export const AuthenticationConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      identityCenterConfiguration: Schema_optionalKey(
+    Struct({
+      identityCenterConfiguration: optionalKey(
         optionalRestJsonMember(IdentityCenterConfiguration),
       ),
-      iamConfiguration: Schema_optionalKey(
-        optionalRestJsonMember(IAMConfiguration),
-      ),
+      iamConfiguration: optionalKey(optionalRestJsonMember(IAMConfiguration)),
     }).annotate({ identifier: "AuthenticationConfiguration" }),
 );
 
@@ -1698,20 +1652,20 @@ export type AuthenticationConfiguration = {
 
 export const ParametricMonitoringConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      persistentAppUI: Schema_optionalKey(
+    Struct({
+      persistentAppUI: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(512),
+            isMinLength(1),
+            isMaxCodePoints(512),
             schemaPattern_23,
           ),
         ),
       ),
-      cloudWatchMonitoringConfiguration: Schema_optionalKey(
+      cloudWatchMonitoringConfiguration: optionalKey(
         optionalRestJsonMember(ParametricCloudWatchMonitoringConfiguration),
       ),
-      s3MonitoringConfiguration: Schema_optionalKey(
+      s3MonitoringConfiguration: optionalKey(
         optionalRestJsonMember(ParametricS3MonitoringConfiguration),
       ),
     }).annotate({ identifier: "ParametricMonitoringConfiguration" }),
@@ -1725,15 +1679,13 @@ export type ParametricMonitoringConfiguration = {
 
 export const TemplateParameterConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      type: Schema_optionalKey(
-        optionalRestJsonMember(TemplateParameterDataType),
-      ),
-      defaultValue: Schema_optionalKey(
+    Struct({
+      type: optionalKey(optionalRestJsonMember(TemplateParameterDataType)),
+      defaultValue: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1024),
+            isMinLength(1),
+            isMaxCodePoints(1024),
             schemaPattern_2,
           ),
         ),
@@ -1747,15 +1699,15 @@ export type TemplateParameterConfiguration = {
 };
 
 export const ManagedLogs = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    allowAWSToRetainLogs: Schema_optionalKey(
+  Struct({
+    allowAWSToRetainLogs: optionalKey(
       optionalRestJsonMember(AllowAWSToRetainLogs),
     ),
-    encryptionKeyArn: Schema_optionalKey(
+    encryptionKeyArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(3),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(3),
+          isMaxCodePoints(2048),
           schemaPattern_4,
         ),
       ),
@@ -1769,24 +1721,24 @@ export type ManagedLogs = {
 };
 
 export const LakeFormationConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    authorizedSessionTagValue: Schema_optionalKey(
+  Struct({
+    authorizedSessionTagValue: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_27,
         ),
       ),
     ),
-    secureNamespaceInfo: Schema_optionalKey(
+    secureNamespaceInfo: optionalKey(
       optionalRestJsonMember(SecureNamespaceInfo),
     ),
-    queryEngineRoleArn: Schema_optionalKey(
+    queryEngineRoleArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_7,
         ),
       ),
@@ -1802,24 +1754,24 @@ export type LakeFormationConfiguration = {
 
 export const TLSCertificateConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      certificateProviderType: Schema_optionalKey(
+    Struct({
+      certificateProviderType: optionalKey(
         optionalRestJsonMember(CertificateProviderType),
       ),
-      publicCertificateSecretArn: Schema_optionalKey(
+      publicCertificateSecretArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(3),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(3),
+            isMaxCodePoints(2048),
             schemaPattern_30,
           ),
         ),
       ),
-      privateCertificateSecretArn: Schema_optionalKey(
+      privateCertificateSecretArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(3),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(3),
+            isMaxCodePoints(2048),
             schemaPattern_30,
           ),
         ),
@@ -1834,14 +1786,14 @@ export type TLSCertificateConfiguration = {
 };
 
 export const ContainerProvider = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     type: ContainerProviderType,
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
+      isMinLength(1),
+      isMaxCodePoints(100),
       schemaPattern_18,
     ),
-    info: Schema_optionalKey(optionalRestJsonMember(ContainerInfo)),
+    info: optionalKey(optionalRestJsonMember(ContainerInfo)),
   }).annotate({ identifier: "ContainerProvider" }),
 );
 
@@ -1853,16 +1805,13 @@ export type ContainerProvider = {
 
 export const ParametricConfigurationOverrides =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      applicationConfiguration: Schema_optionalKey(
+    Struct({
+      applicationConfiguration: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Configuration).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(100),
-          ),
+          Schema_Array(Configuration).check(isMinLength(0), isMaxLength(100)),
         ),
       ),
-      monitoringConfiguration: Schema_optionalKey(
+      monitoringConfiguration: optionalKey(
         optionalRestJsonMember(ParametricMonitoringConfiguration),
       ),
     }).annotate({ identifier: "ParametricConfigurationOverrides" }),
@@ -1876,16 +1825,16 @@ export type ParametricConfigurationOverrides = {
 export const TemplateParameterConfigurationMap =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(Schema_String, TemplateParameterConfiguration).check(
-      Schema_isMinProperties(0).annotate({
+      isMinProperties(0).annotate({
         expected: "a value with at least 0 entries",
       }),
-      Schema_isMaxProperties(100).annotate({
+      isMaxProperties(100).annotate({
         expected: "a value with at most 100 entries",
       }),
-      Schema_isPropertyNames(
+      isPropertyNames(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_21,
         ),
       ).annotate({
@@ -1900,18 +1849,16 @@ export type TemplateParameterConfigurationMap = Readonly<
 >;
 
 export const MonitoringConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    managedLogs: Schema_optionalKey(optionalRestJsonMember(ManagedLogs)),
-    persistentAppUI: Schema_optionalKey(
-      optionalRestJsonMember(PersistentAppUI),
-    ),
-    cloudWatchMonitoringConfiguration: Schema_optionalKey(
+  Struct({
+    managedLogs: optionalKey(optionalRestJsonMember(ManagedLogs)),
+    persistentAppUI: optionalKey(optionalRestJsonMember(PersistentAppUI)),
+    cloudWatchMonitoringConfiguration: optionalKey(
       optionalRestJsonMember(CloudWatchMonitoringConfiguration),
     ),
-    s3MonitoringConfiguration: Schema_optionalKey(
+    s3MonitoringConfiguration: optionalKey(
       optionalRestJsonMember(S3MonitoringConfiguration),
     ),
-    containerLogRotationConfiguration: Schema_optionalKey(
+    containerLogRotationConfiguration: optionalKey(
       optionalRestJsonMember(ContainerLogRotationConfiguration),
     ),
   }).annotate({ identifier: "MonitoringConfiguration" }),
@@ -1927,8 +1874,8 @@ export type MonitoringConfiguration = {
 
 export const InTransitEncryptionConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tlsCertificateConfiguration: Schema_optionalKey(
+    Struct({
+      tlsCertificateConfiguration: optionalKey(
         optionalRestJsonMember(TLSCertificateConfiguration),
       ),
     }).annotate({ identifier: "InTransitEncryptionConfiguration" }),
@@ -1940,32 +1887,30 @@ export type InTransitEncryptionConfiguration = {
 
 export const CreateVirtualClusterRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       containerProvider: ContainerProvider,
       clientToken: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-      securityConfigurationId: Schema_optionalKey(
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
+      securityConfigurationId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
       ),
-      sessionEnabled: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      schedulerConfiguration: Schema_optionalKey(
+      sessionEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      schedulerConfiguration: optionalKey(
         optionalRestJsonMember(SchedulerConfiguration),
       ),
     }),
@@ -1982,58 +1927,56 @@ export type CreateVirtualClusterRequest = {
 };
 
 export const VirtualCluster = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(
+  Struct({
+    id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern,
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
       ),
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_3,
         ),
       ),
     ),
-    arn: Schema_optionalKey(
+    arn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(60),
-          Schema_isMaxCodePoints(1024),
+          isMinCodePoints(60),
+          isMaxCodePoints(1024),
           schemaPattern_11,
         ),
       ),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(VirtualClusterState)),
-    containerProvider: Schema_optionalKey(
-      optionalRestJsonMember(ContainerProvider),
-    ),
-    createdAt: Schema_optionalKey(
+    state: optionalKey(optionalRestJsonMember(VirtualClusterState)),
+    containerProvider: optionalKey(optionalRestJsonMember(ContainerProvider)),
+    createdAt: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-    securityConfigurationId: Schema_optionalKey(
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    securityConfigurationId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
+      ),
+    ),
+    sessionEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    schedulerConfiguration: optionalKey(
+      optionalRestJsonMember(SchedulerConfiguration),
+    ),
+    schedulerStatus: optionalKey(optionalRestJsonMember(SchedulerStatus)),
+    stateDetails: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern,
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern_2,
         ),
       ),
     ),
-    sessionEnabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    schedulerConfiguration: Schema_optionalKey(
-      optionalRestJsonMember(SchedulerConfiguration),
-    ),
-    schedulerStatus: Schema_optionalKey(
-      optionalRestJsonMember(SchedulerStatus),
-    ),
+    failureReason: optionalKey(optionalRestJsonMember(FailureReason)),
   }).annotate({ identifier: "VirtualCluster" }),
 );
 
@@ -2049,28 +1992,30 @@ export type VirtualCluster = {
   readonly sessionEnabled?: typeof Schema_Boolean.Type;
   readonly schedulerConfiguration?: SchedulerConfiguration;
   readonly schedulerStatus?: SchedulerStatus;
+  readonly stateDetails?: typeof Schema_String.Type;
+  readonly failureReason?: FailureReason;
 };
 
 export const JobTemplateData = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     executionRoleArn: Schema_String.check(
-      Schema_isMinCodePoints(4),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(4),
+      isMaxCodePoints(2048),
       schemaPattern_16,
     ),
     releaseLabel: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_17,
     ),
-    configurationOverrides: Schema_optionalKey(
+    configurationOverrides: optionalKey(
       optionalRestJsonMember(ParametricConfigurationOverrides),
     ),
     jobDriver: JobDriver,
-    parameterConfiguration: Schema_optionalKey(
+    parameterConfiguration: optionalKey(
       optionalRestJsonMember(TemplateParameterConfigurationMap),
     ),
-    jobTags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    jobTags: optionalKey(optionalRestJsonMember(TagMap)),
   }).annotate({ identifier: "JobTemplateData" }),
 );
 
@@ -2084,16 +2029,13 @@ export type JobTemplateData = {
 };
 
 export const ConfigurationOverrides = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    applicationConfiguration: Schema_optionalKey(
+  Struct({
+    applicationConfiguration: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(Configuration).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(100),
-        ),
+        Schema_Array(Configuration).check(isMinLength(0), isMaxLength(100)),
       ),
     ),
-    monitoringConfiguration: Schema_optionalKey(
+    monitoringConfiguration: optionalKey(
       optionalRestJsonMember(MonitoringConfiguration),
     ),
   }).annotate({ identifier: "ConfigurationOverrides" }),
@@ -2105,8 +2047,8 @@ export type ConfigurationOverrides = {
 };
 
 export const EncryptionConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    inTransitEncryptionConfiguration: Schema_optionalKey(
+  Struct({
+    inTransitEncryptionConfiguration: optionalKey(
       optionalRestJsonMember(InTransitEncryptionConfiguration),
     ),
   }).annotate({ identifier: "EncryptionConfiguration" }),
@@ -2118,10 +2060,8 @@ export type EncryptionConfiguration = {
 
 export const DescribeVirtualClusterResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      virtualCluster: Schema_optionalKey(
-        optionalRestJsonMember(VirtualCluster),
-      ),
+    Struct({
+      virtualCluster: optionalKey(optionalRestJsonMember(VirtualCluster)),
     }),
   );
 
@@ -2131,15 +2071,15 @@ export type DescribeVirtualClusterResponseContent = {
 
 export const ListVirtualClustersResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      virtualClusters: Schema_optionalKey(
+    Struct({
+      virtualClusters: optionalKey(
         optionalRestJsonMember(Schema_Array(VirtualCluster)),
       ),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1024),
+            isMinLength(1),
+            isMaxCodePoints(1024),
             schemaPattern_2,
           ),
         ),
@@ -2160,24 +2100,24 @@ export type UpdateVirtualClusterResponseContent = {
 };
 
 export const CreateJobTemplateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     clientToken: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_2,
     ),
     jobTemplateData: JobTemplateData,
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-    kmsKeyArn: Schema_optionalKey(
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    kmsKeyArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(3),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(3),
+          isMaxCodePoints(2048),
           schemaPattern_4,
         ),
       ),
@@ -2194,62 +2134,58 @@ export type CreateJobTemplateRequest = {
 };
 
 export const JobTemplate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(
+  Struct({
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_3,
         ),
       ),
     ),
-    id: Schema_optionalKey(
+    id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern,
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
       ),
     ),
-    arn: Schema_optionalKey(
+    arn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(60),
-          Schema_isMaxCodePoints(1024),
+          isMinCodePoints(60),
+          isMaxCodePoints(1024),
           schemaPattern_5,
         ),
       ),
     ),
-    createdAt: Schema_optionalKey(
+    createdAt: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    createdBy: Schema_optionalKey(
+    createdBy: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_19,
         ),
       ),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
     jobTemplateData: JobTemplateData,
-    kmsKeyArn: Schema_optionalKey(
+    kmsKeyArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(3),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(3),
+          isMaxCodePoints(2048),
           schemaPattern_4,
         ),
       ),
     ),
-    decryptionError: Schema_optionalKey(
+    decryptionError: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+          isMinLength(1),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
@@ -2271,51 +2207,51 @@ export type JobTemplate = {
 
 export const CreateManagedEndpointRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       virtualClusterId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern,
       ),
       type: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
       releaseLabel: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_6,
       ),
       executionRoleArn: Schema_String.check(
-        Schema_isMinCodePoints(20),
-        Schema_isMaxCodePoints(2048),
+        isMinCodePoints(20),
+        isMaxCodePoints(2048),
         schemaPattern_7,
       ),
-      certificateArn: Schema_optionalKey(
+      certificateArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(44),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(44),
+            isMaxCodePoints(2048),
             schemaPattern_8,
           ),
         ),
       ),
-      configurationOverrides: Schema_optionalKey(
+      configurationOverrides: optionalKey(
         optionalRestJsonMember(ConfigurationOverrides),
       ),
       clientToken: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-      sessionIdleTimeoutInMinutes: Schema_optionalKey(
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
+      sessionIdleTimeoutInMinutes: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
         ),
@@ -2337,62 +2273,58 @@ export type CreateManagedEndpointRequest = {
 };
 
 export const StartJobRunRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(
+  Struct({
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_3,
         ),
       ),
     ),
     virtualClusterId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern,
     ),
     clientToken: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_2,
     ),
-    executionRoleArn: Schema_optionalKey(
+    executionRoleArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_7,
         ),
       ),
     ),
-    releaseLabel: Schema_optionalKey(
+    releaseLabel: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_6,
         ),
       ),
     ),
-    jobDriver: Schema_optionalKey(optionalRestJsonMember(JobDriver)),
-    configurationOverrides: Schema_optionalKey(
+    jobDriver: optionalKey(optionalRestJsonMember(JobDriver)),
+    configurationOverrides: optionalKey(
       optionalRestJsonMember(ConfigurationOverrides),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-    jobTemplateId: Schema_optionalKey(
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    jobTemplateId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern,
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
       ),
     ),
-    jobTemplateParameters: Schema_optionalKey(
+    jobTemplateParameters: optionalKey(
       optionalRestJsonMember(TemplateParameterInputMap),
     ),
-    retryPolicyConfiguration: Schema_optionalKey(
+    retryPolicyConfiguration: optionalKey(
       optionalRestJsonMember(RetryPolicyConfiguration),
     ),
   }),
@@ -2413,105 +2345,97 @@ export type StartJobRunRequest = {
 };
 
 export const JobRun = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(
+  Struct({
+    id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern,
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
       ),
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_3,
         ),
       ),
     ),
-    virtualClusterId: Schema_optionalKey(
+    virtualClusterId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern,
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
       ),
     ),
-    arn: Schema_optionalKey(
+    arn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(60),
-          Schema_isMaxCodePoints(1024),
+          isMinCodePoints(60),
+          isMaxCodePoints(1024),
           schemaPattern_15,
         ),
       ),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(JobRunState)),
-    clientToken: Schema_optionalKey(
+    state: optionalKey(optionalRestJsonMember(JobRunState)),
+    clientToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_2,
         ),
       ),
     ),
-    executionRoleArn: Schema_optionalKey(
+    executionRoleArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_7,
         ),
       ),
     ),
-    releaseLabel: Schema_optionalKey(
+    releaseLabel: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_6,
         ),
       ),
     ),
-    configurationOverrides: Schema_optionalKey(
+    configurationOverrides: optionalKey(
       optionalRestJsonMember(ConfigurationOverrides),
     ),
-    jobDriver: Schema_optionalKey(optionalRestJsonMember(JobDriver)),
-    createdAt: Schema_optionalKey(
+    jobDriver: optionalKey(optionalRestJsonMember(JobDriver)),
+    createdAt: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    createdBy: Schema_optionalKey(
+    createdBy: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_19,
         ),
       ),
     ),
-    finishedAt: Schema_optionalKey(
+    finishedAt: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    stateDetails: Schema_optionalKey(
+    stateDetails: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_2,
         ),
       ),
     ),
-    failureReason: Schema_optionalKey(optionalRestJsonMember(FailureReason)),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-    retryPolicyConfiguration: Schema_optionalKey(
+    failureReason: optionalKey(optionalRestJsonMember(FailureReason)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    retryPolicyConfiguration: optionalKey(
       optionalRestJsonMember(RetryPolicyConfiguration),
     ),
-    retryPolicyExecution: Schema_optionalKey(
+    retryPolicyExecution: optionalKey(
       optionalRestJsonMember(RetryPolicyExecution),
     ),
   }).annotate({ identifier: "JobRun" }),
@@ -2539,138 +2463,128 @@ export type JobRun = {
 };
 
 export const Endpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(
+  Struct({
+    id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern,
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
       ),
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_3,
         ),
       ),
     ),
-    arn: Schema_optionalKey(
+    arn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(60),
-          Schema_isMaxCodePoints(1024),
+          isMinCodePoints(60),
+          isMaxCodePoints(1024),
           schemaPattern_9,
         ),
       ),
     ),
-    virtualClusterId: Schema_optionalKey(
+    virtualClusterId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern,
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
       ),
     ),
-    type: Schema_optionalKey(
+    type: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_2,
         ),
       ),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(EndpointState)),
-    releaseLabel: Schema_optionalKey(
+    state: optionalKey(optionalRestJsonMember(EndpointState)),
+    releaseLabel: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_6,
         ),
       ),
     ),
-    executionRoleArn: Schema_optionalKey(
+    executionRoleArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_7,
         ),
       ),
     ),
-    certificateArn: Schema_optionalKey(
+    certificateArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(44),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(44),
+          isMaxCodePoints(2048),
           schemaPattern_8,
         ),
       ),
     ),
-    certificateAuthority: Schema_optionalKey(
-      optionalRestJsonMember(Certificate),
-    ),
-    configurationOverrides: Schema_optionalKey(
+    certificateAuthority: optionalKey(optionalRestJsonMember(Certificate)),
+    configurationOverrides: optionalKey(
       optionalRestJsonMember(ConfigurationOverrides),
     ),
-    serverUrl: Schema_optionalKey(
+    serverUrl: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(10280),
+          isMinLength(1),
+          isMaxCodePoints(10280),
           schemaPattern_20,
         ),
       ),
     ),
-    authProxyUrl: Schema_optionalKey(
+    authProxyUrl: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(10280),
+          isMinLength(1),
+          isMaxCodePoints(10280),
           schemaPattern_20,
         ),
       ),
     ),
-    createdAt: Schema_optionalKey(
+    createdAt: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    securityGroup: Schema_optionalKey(
+    securityGroup: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_2,
         ),
       ),
     ),
-    subnetIds: Schema_optionalKey(
+    subnetIds: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_2,
           ),
         ),
       ),
     ),
-    stateDetails: Schema_optionalKey(
+    stateDetails: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_2,
         ),
       ),
     ),
-    failureReason: Schema_optionalKey(optionalRestJsonMember(FailureReason)),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    failureReason: optionalKey(optionalRestJsonMember(FailureReason)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
   }).annotate({ identifier: "Endpoint" }),
 );
 
@@ -2697,11 +2611,11 @@ export type Endpoint = {
 };
 
 export const AuthorizationConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    lakeFormationConfiguration: Schema_optionalKey(
+  Struct({
+    lakeFormationConfiguration: optionalKey(
       optionalRestJsonMember(LakeFormationConfiguration),
     ),
-    encryptionConfiguration: Schema_optionalKey(
+    encryptionConfiguration: optionalKey(
       optionalRestJsonMember(EncryptionConfiguration),
     ),
   }).annotate({ identifier: "AuthorizationConfiguration" }),
@@ -2714,8 +2628,8 @@ export type AuthorizationConfiguration = {
 
 export const DescribeJobTemplateResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      jobTemplate: Schema_optionalKey(optionalRestJsonMember(JobTemplate)),
+    Struct({
+      jobTemplate: optionalKey(optionalRestJsonMember(JobTemplate)),
     }),
   );
 
@@ -2725,15 +2639,13 @@ export type DescribeJobTemplateResponseContent = {
 
 export const ListJobTemplatesResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      templates: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(JobTemplate)),
-      ),
-      nextToken: Schema_optionalKey(
+    Struct({
+      templates: optionalKey(optionalRestJsonMember(Schema_Array(JobTemplate))),
+      nextToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1024),
+            isMinLength(1),
+            isMaxCodePoints(1024),
             schemaPattern_2,
           ),
         ),
@@ -2748,8 +2660,8 @@ export type ListJobTemplatesResponseContent = {
 
 export const DescribeJobRunResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      jobRun: Schema_optionalKey(optionalRestJsonMember(JobRun)),
+    Struct({
+      jobRun: optionalKey(optionalRestJsonMember(JobRun)),
     }),
 );
 
@@ -2758,13 +2670,13 @@ export type DescribeJobRunResponseContent = {
 };
 
 export const ListJobRunsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    jobRuns: Schema_optionalKey(optionalRestJsonMember(Schema_Array(JobRun))),
-    nextToken: Schema_optionalKey(
+  Struct({
+    jobRuns: optionalKey(optionalRestJsonMember(Schema_Array(JobRun))),
+    nextToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_2,
         ),
       ),
@@ -2779,8 +2691,8 @@ export type ListJobRunsResponseContent = {
 
 export const DescribeManagedEndpointResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      endpoint: Schema_optionalKey(optionalRestJsonMember(Endpoint)),
+    Struct({
+      endpoint: optionalKey(optionalRestJsonMember(Endpoint)),
     }),
   );
 
@@ -2790,15 +2702,13 @@ export type DescribeManagedEndpointResponseContent = {
 
 export const ListManagedEndpointsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      endpoints: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(Endpoint)),
-      ),
-      nextToken: Schema_optionalKey(
+    Struct({
+      endpoints: optionalKey(optionalRestJsonMember(Schema_Array(Endpoint))),
+      nextToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1024),
+            isMinLength(1),
+            isMaxCodePoints(1024),
             schemaPattern_2,
           ),
         ),
@@ -2812,11 +2722,11 @@ export type ListManagedEndpointsResponseContent = {
 };
 
 export const SecurityConfigurationData = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    authorizationConfiguration: Schema_optionalKey(
+  Struct({
+    authorizationConfiguration: optionalKey(
       optionalRestJsonMember(AuthorizationConfiguration),
     ),
-    authenticationConfiguration: Schema_optionalKey(
+    authenticationConfiguration: optionalKey(
       optionalRestJsonMember(AuthenticationConfiguration),
     ),
   }).annotate({ identifier: "SecurityConfigurationData" }),
@@ -2829,22 +2739,20 @@ export type SecurityConfigurationData = {
 
 export const CreateSecurityConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       clientToken: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
-      containerProvider: Schema_optionalKey(
-        optionalRestJsonMember(ContainerProvider),
-      ),
+      containerProvider: optionalKey(optionalRestJsonMember(ContainerProvider)),
       securityConfigurationData: SecurityConfigurationData,
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
     }),
   );
 
@@ -2857,50 +2765,46 @@ export type CreateSecurityConfigurationRequest = {
 };
 
 export const SecurityConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(
+  Struct({
+    id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern,
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
       ),
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_3,
         ),
       ),
     ),
-    arn: Schema_optionalKey(
+    arn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(60),
-          Schema_isMaxCodePoints(1024),
+          isMinCodePoints(60),
+          isMaxCodePoints(1024),
           schemaPattern_10,
         ),
       ),
     ),
-    createdAt: Schema_optionalKey(
+    createdAt: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    createdBy: Schema_optionalKey(
+    createdBy: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_19,
         ),
       ),
     ),
-    securityConfigurationData: Schema_optionalKey(
+    securityConfigurationData: optionalKey(
       optionalRestJsonMember(SecurityConfigurationData),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
   }).annotate({ identifier: "SecurityConfiguration" }),
 );
 
@@ -2916,8 +2820,8 @@ export type SecurityConfiguration = {
 
 export const DescribeSecurityConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      securityConfiguration: Schema_optionalKey(
+    Struct({
+      securityConfiguration: optionalKey(
         optionalRestJsonMember(SecurityConfiguration),
       ),
     }),
@@ -2929,15 +2833,15 @@ export type DescribeSecurityConfigurationResponseContent = {
 
 export const ListSecurityConfigurationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      securityConfigurations: Schema_optionalKey(
+    Struct({
+      securityConfigurations: optionalKey(
         optionalRestJsonMember(Schema_Array(SecurityConfiguration)),
       ),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1024),
+            isMinLength(1),
+            isMaxCodePoints(1024),
             schemaPattern_2,
           ),
         ),

@@ -3,152 +3,170 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  BadRequestException as Schemas_BadRequestException,
-  BatchAssociateScramSecretRequest as Schemas_BatchAssociateScramSecretRequest,
-  BatchAssociateScramSecretResponseContent as Schemas_BatchAssociateScramSecretResponseContent,
-  BatchDisassociateScramSecretRequest as Schemas_BatchDisassociateScramSecretRequest,
-  BatchDisassociateScramSecretResponseContent as Schemas_BatchDisassociateScramSecretResponseContent,
-  ClusterConnectivityException as Schemas_ClusterConnectivityException,
-  ConflictException as Schemas_ConflictException,
-  ControllerMovedException as Schemas_ControllerMovedException,
-  CreateChannelRequest as Schemas_CreateChannelRequest,
-  CreateChannelResponseContent as Schemas_CreateChannelResponseContent,
-  CreateClusterRequest as Schemas_CreateClusterRequest,
-  CreateClusterResponseContent as Schemas_CreateClusterResponseContent,
-  CreateClusterV2Request as Schemas_CreateClusterV2Request,
-  CreateClusterV2ResponseContent as Schemas_CreateClusterV2ResponseContent,
-  CreateConfigurationRequest as Schemas_CreateConfigurationRequest,
-  CreateConfigurationResponseContent as Schemas_CreateConfigurationResponseContent,
-  CreateReplicatorRequest as Schemas_CreateReplicatorRequest,
-  CreateReplicatorResponseContent as Schemas_CreateReplicatorResponseContent,
-  CreateTopicRequest as Schemas_CreateTopicRequest,
-  CreateTopicResponseContent as Schemas_CreateTopicResponseContent,
-  CreateVpcConnectionRequest as Schemas_CreateVpcConnectionRequest,
-  CreateVpcConnectionResponseContent as Schemas_CreateVpcConnectionResponseContent,
-  DeleteChannelRequest as Schemas_DeleteChannelRequest,
-  DeleteChannelResponseContent as Schemas_DeleteChannelResponseContent,
-  DeleteClusterPolicyRequest as Schemas_DeleteClusterPolicyRequest,
-  DeleteClusterRequest as Schemas_DeleteClusterRequest,
-  DeleteClusterResponseContent as Schemas_DeleteClusterResponseContent,
-  DeleteConfigurationRequest as Schemas_DeleteConfigurationRequest,
-  DeleteConfigurationResponseContent as Schemas_DeleteConfigurationResponseContent,
-  DeleteReplicatorRequest as Schemas_DeleteReplicatorRequest,
-  DeleteReplicatorResponseContent as Schemas_DeleteReplicatorResponseContent,
-  DeleteTopicRequest as Schemas_DeleteTopicRequest,
-  DeleteTopicResponseContent as Schemas_DeleteTopicResponseContent,
-  DeleteVpcConnectionRequest as Schemas_DeleteVpcConnectionRequest,
-  DeleteVpcConnectionResponseContent as Schemas_DeleteVpcConnectionResponseContent,
-  DescribeChannelRequest as Schemas_DescribeChannelRequest,
-  DescribeChannelResponseContent as Schemas_DescribeChannelResponseContent,
-  DescribeClusterOperationRequest as Schemas_DescribeClusterOperationRequest,
-  DescribeClusterOperationResponseContent as Schemas_DescribeClusterOperationResponseContent,
-  DescribeClusterOperationV2Request as Schemas_DescribeClusterOperationV2Request,
-  DescribeClusterOperationV2ResponseContent as Schemas_DescribeClusterOperationV2ResponseContent,
-  DescribeClusterRequest as Schemas_DescribeClusterRequest,
-  DescribeClusterResponseContent as Schemas_DescribeClusterResponseContent,
-  DescribeClusterV2Request as Schemas_DescribeClusterV2Request,
-  DescribeClusterV2ResponseContent as Schemas_DescribeClusterV2ResponseContent,
-  DescribeConfigurationRequest as Schemas_DescribeConfigurationRequest,
-  DescribeConfigurationResponseContent as Schemas_DescribeConfigurationResponseContent,
-  DescribeConfigurationRevisionRequest as Schemas_DescribeConfigurationRevisionRequest,
-  DescribeConfigurationRevisionResponseContent as Schemas_DescribeConfigurationRevisionResponseContent,
-  DescribeReplicatorRequest as Schemas_DescribeReplicatorRequest,
-  DescribeReplicatorResponseContent as Schemas_DescribeReplicatorResponseContent,
-  DescribeTopicPartitionsRequest as Schemas_DescribeTopicPartitionsRequest,
-  DescribeTopicPartitionsResponseContent as Schemas_DescribeTopicPartitionsResponseContent,
-  DescribeTopicRequest as Schemas_DescribeTopicRequest,
-  DescribeTopicResponseContent as Schemas_DescribeTopicResponseContent,
-  DescribeVpcConnectionRequest as Schemas_DescribeVpcConnectionRequest,
-  DescribeVpcConnectionResponseContent as Schemas_DescribeVpcConnectionResponseContent,
-  ForbiddenException as Schemas_ForbiddenException,
-  GetBootstrapBrokersRequest as Schemas_GetBootstrapBrokersRequest,
-  GetBootstrapBrokersResponseContent as Schemas_GetBootstrapBrokersResponseContent,
-  GetClusterPolicyRequest as Schemas_GetClusterPolicyRequest,
-  GetClusterPolicyResponseContent as Schemas_GetClusterPolicyResponseContent,
-  GetCompatibleKafkaVersionsRequest as Schemas_GetCompatibleKafkaVersionsRequest,
-  GetCompatibleKafkaVersionsResponseContent as Schemas_GetCompatibleKafkaVersionsResponseContent,
-  GroupSubscribedToTopicException as Schemas_GroupSubscribedToTopicException,
-  InternalServerErrorException as Schemas_InternalServerErrorException,
-  KafkaRequestException as Schemas_KafkaRequestException,
-  KafkaTimeoutException as Schemas_KafkaTimeoutException,
-  ListChannelsRequest as Schemas_ListChannelsRequest,
-  ListChannelsResponseContent as Schemas_ListChannelsResponseContent,
-  ListClientVpcConnectionsRequest as Schemas_ListClientVpcConnectionsRequest,
-  ListClientVpcConnectionsResponseContent as Schemas_ListClientVpcConnectionsResponseContent,
-  ListClusterOperationsRequest as Schemas_ListClusterOperationsRequest,
-  ListClusterOperationsResponseContent as Schemas_ListClusterOperationsResponseContent,
-  ListClusterOperationsV2Request as Schemas_ListClusterOperationsV2Request,
-  ListClusterOperationsV2ResponseContent as Schemas_ListClusterOperationsV2ResponseContent,
-  ListClustersRequest as Schemas_ListClustersRequest,
-  ListClustersResponseContent as Schemas_ListClustersResponseContent,
-  ListClustersV2Request as Schemas_ListClustersV2Request,
-  ListClustersV2ResponseContent as Schemas_ListClustersV2ResponseContent,
-  ListConfigurationRevisionsRequest as Schemas_ListConfigurationRevisionsRequest,
-  ListConfigurationRevisionsResponseContent as Schemas_ListConfigurationRevisionsResponseContent,
-  ListConfigurationsRequest as Schemas_ListConfigurationsRequest,
-  ListConfigurationsResponseContent as Schemas_ListConfigurationsResponseContent,
-  ListKafkaVersionsRequest as Schemas_ListKafkaVersionsRequest,
-  ListKafkaVersionsResponseContent as Schemas_ListKafkaVersionsResponseContent,
-  ListNodesRequest as Schemas_ListNodesRequest,
-  ListNodesResponseContent as Schemas_ListNodesResponseContent,
-  ListReplicatorsRequest as Schemas_ListReplicatorsRequest,
-  ListReplicatorsResponseContent as Schemas_ListReplicatorsResponseContent,
-  ListScramSecretsRequest as Schemas_ListScramSecretsRequest,
-  ListScramSecretsResponseContent as Schemas_ListScramSecretsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListTopicsRequest as Schemas_ListTopicsRequest,
-  ListTopicsResponseContent as Schemas_ListTopicsResponseContent,
-  ListVpcConnectionsRequest as Schemas_ListVpcConnectionsRequest,
-  ListVpcConnectionsResponseContent as Schemas_ListVpcConnectionsResponseContent,
-  NotControllerException as Schemas_NotControllerException,
-  NotFoundException as Schemas_NotFoundException,
-  PutClusterPolicyRequest as Schemas_PutClusterPolicyRequest,
-  PutClusterPolicyResponseContent as Schemas_PutClusterPolicyResponseContent,
-  ReassignmentInProgressException as Schemas_ReassignmentInProgressException,
-  RebootBrokerRequest as Schemas_RebootBrokerRequest,
-  RebootBrokerResponseContent as Schemas_RebootBrokerResponseContent,
-  RejectClientVpcConnectionRequest as Schemas_RejectClientVpcConnectionRequest,
-  ServiceUnavailableException as Schemas_ServiceUnavailableException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TooManyRequestsException as Schemas_TooManyRequestsException,
-  TopicExistsException as Schemas_TopicExistsException,
-  UnauthorizedException as Schemas_UnauthorizedException,
-  UnknownTopicOrPartitionException as Schemas_UnknownTopicOrPartitionException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateBrokerCountRequest as Schemas_UpdateBrokerCountRequest,
-  UpdateBrokerCountResponseContent as Schemas_UpdateBrokerCountResponseContent,
-  UpdateBrokerStorageRequest as Schemas_UpdateBrokerStorageRequest,
-  UpdateBrokerStorageResponseContent as Schemas_UpdateBrokerStorageResponseContent,
-  UpdateBrokerTypeRequest as Schemas_UpdateBrokerTypeRequest,
-  UpdateBrokerTypeResponseContent as Schemas_UpdateBrokerTypeResponseContent,
-  UpdateChannelRequest as Schemas_UpdateChannelRequest,
-  UpdateChannelResponseContent as Schemas_UpdateChannelResponseContent,
-  UpdateClusterConfigurationRequest as Schemas_UpdateClusterConfigurationRequest,
-  UpdateClusterConfigurationResponseContent as Schemas_UpdateClusterConfigurationResponseContent,
-  UpdateClusterKafkaVersionRequest as Schemas_UpdateClusterKafkaVersionRequest,
-  UpdateClusterKafkaVersionResponseContent as Schemas_UpdateClusterKafkaVersionResponseContent,
-  UpdateConfigurationRequest as Schemas_UpdateConfigurationRequest,
-  UpdateConfigurationResponseContent as Schemas_UpdateConfigurationResponseContent,
-  UpdateConnectivityRequest as Schemas_UpdateConnectivityRequest,
-  UpdateConnectivityResponseContent as Schemas_UpdateConnectivityResponseContent,
-  UpdateMonitoringRequest as Schemas_UpdateMonitoringRequest,
-  UpdateMonitoringResponseContent as Schemas_UpdateMonitoringResponseContent,
-  UpdateRebalancingRequest as Schemas_UpdateRebalancingRequest,
-  UpdateRebalancingResponseContent as Schemas_UpdateRebalancingResponseContent,
-  UpdateReplicationInfoRequest as Schemas_UpdateReplicationInfoRequest,
-  UpdateReplicationInfoResponseContent as Schemas_UpdateReplicationInfoResponseContent,
-  UpdateSecurityRequest as Schemas_UpdateSecurityRequest,
-  UpdateSecurityResponseContent as Schemas_UpdateSecurityResponseContent,
-  UpdateStorageRequest as Schemas_UpdateStorageRequest,
-  UpdateStorageResponseContent as Schemas_UpdateStorageResponseContent,
-  UpdateTopicRequest as Schemas_UpdateTopicRequest,
-  UpdateTopicResponseContent as Schemas_UpdateTopicResponseContent,
+  BadRequestException,
+  BatchAssociateScramSecretRequest,
+  BatchAssociateScramSecretResponseContent,
+  BatchDisassociateScramSecretRequest,
+  BatchDisassociateScramSecretResponseContent,
+  ClusterConnectivityException,
+  ConflictException,
+  ControllerMovedException,
+  CreateAssessmentRequest,
+  CreateAssessmentResponseContent,
+  CreateChannelRequest,
+  CreateChannelResponseContent,
+  CreateClusterRequest,
+  CreateClusterResponseContent,
+  CreateClusterV2Request,
+  CreateClusterV2ResponseContent,
+  CreateConfigurationRequest,
+  CreateConfigurationResponseContent,
+  CreateReplicatorRequest,
+  CreateReplicatorResponseContent,
+  CreateTopicRequest,
+  CreateTopicResponseContent,
+  CreateVpcConnectionRequest,
+  CreateVpcConnectionResponseContent,
+  DeleteAssessmentRequest,
+  DeleteAssessmentResponseContent,
+  DeleteChannelRequest,
+  DeleteChannelResponseContent,
+  DeleteClusterPolicyRequest,
+  DeleteClusterRequest,
+  DeleteClusterResponseContent,
+  DeleteConfigurationRequest,
+  DeleteConfigurationResponseContent,
+  DeleteReplicatorRequest,
+  DeleteReplicatorResponseContent,
+  DeleteTopicRequest,
+  DeleteTopicResponseContent,
+  DeleteVpcConnectionRequest,
+  DeleteVpcConnectionResponseContent,
+  DescribeAssessmentRequest,
+  DescribeAssessmentResponseContent,
+  DescribeChannelRequest,
+  DescribeChannelResponseContent,
+  DescribeClusterOperationRequest,
+  DescribeClusterOperationResponseContent,
+  DescribeClusterOperationV2Request,
+  DescribeClusterOperationV2ResponseContent,
+  DescribeClusterRequest,
+  DescribeClusterResponseContent,
+  DescribeClusterV2Request,
+  DescribeClusterV2ResponseContent,
+  DescribeConfigurationRequest,
+  DescribeConfigurationResponseContent,
+  DescribeConfigurationRevisionRequest,
+  DescribeConfigurationRevisionResponseContent,
+  DescribeReplicatorRequest,
+  DescribeReplicatorResponseContent,
+  DescribeTopicPartitionsRequest,
+  DescribeTopicPartitionsResponseContent,
+  DescribeTopicReassignmentRequest,
+  DescribeTopicReassignmentResponseContent,
+  DescribeTopicRequest,
+  DescribeTopicResponseContent,
+  DescribeVpcConnectionRequest,
+  DescribeVpcConnectionResponseContent,
+  ForbiddenException,
+  GetBootstrapBrokersRequest,
+  GetBootstrapBrokersResponseContent,
+  GetClusterPolicyRequest,
+  GetClusterPolicyResponseContent,
+  GetCompatibleKafkaVersionsRequest,
+  GetCompatibleKafkaVersionsResponseContent,
+  GroupSubscribedToTopicException,
+  InternalServerErrorException,
+  KafkaRequestException,
+  KafkaTimeoutException,
+  ListAssessmentFindingsRequest,
+  ListAssessmentFindingsResponseContent,
+  ListAssessmentsRequest,
+  ListAssessmentsResponseContent,
+  ListChannelsRequest,
+  ListChannelsResponseContent,
+  ListClientVpcConnectionsRequest,
+  ListClientVpcConnectionsResponseContent,
+  ListClusterOperationsRequest,
+  ListClusterOperationsResponseContent,
+  ListClusterOperationsV2Request,
+  ListClusterOperationsV2ResponseContent,
+  ListClustersRequest,
+  ListClustersResponseContent,
+  ListClustersV2Request,
+  ListClustersV2ResponseContent,
+  ListConfigurationRevisionsRequest,
+  ListConfigurationRevisionsResponseContent,
+  ListConfigurationsRequest,
+  ListConfigurationsResponseContent,
+  ListKafkaVersionsRequest,
+  ListKafkaVersionsResponseContent,
+  ListNodesRequest,
+  ListNodesResponseContent,
+  ListReplicatorsRequest,
+  ListReplicatorsResponseContent,
+  ListScramSecretsRequest,
+  ListScramSecretsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListTopicReassignmentsRequest,
+  ListTopicReassignmentsResponseContent,
+  ListTopicsRequest,
+  ListTopicsResponseContent,
+  ListVpcConnectionsRequest,
+  ListVpcConnectionsResponseContent,
+  NotControllerException,
+  NotFoundException,
+  PutClusterPolicyRequest,
+  PutClusterPolicyResponseContent,
+  ReassignmentInProgressException,
+  RebootBrokerRequest,
+  RebootBrokerResponseContent,
+  RejectClientVpcConnectionRequest,
+  ServiceUnavailableException,
+  StartTopicReassignmentRequest,
+  StartTopicReassignmentResponseContent,
+  StopTopicReassignmentRequest,
+  StopTopicReassignmentResponseContent,
+  TagResourceRequest,
+  TooManyRequestsException,
+  TopicExistsException,
+  UnauthorizedException,
+  UnknownTopicOrPartitionException,
+  UntagResourceRequest,
+  UpdateBrokerCountRequest,
+  UpdateBrokerCountResponseContent,
+  UpdateBrokerStorageRequest,
+  UpdateBrokerStorageResponseContent,
+  UpdateBrokerTypeRequest,
+  UpdateBrokerTypeResponseContent,
+  UpdateChannelRequest,
+  UpdateChannelResponseContent,
+  UpdateClusterConfigurationRequest,
+  UpdateClusterConfigurationResponseContent,
+  UpdateClusterKafkaVersionRequest,
+  UpdateClusterKafkaVersionResponseContent,
+  UpdateConfigurationRequest,
+  UpdateConfigurationResponseContent,
+  UpdateConnectivityRequest,
+  UpdateConnectivityResponseContent,
+  UpdateMonitoringRequest,
+  UpdateMonitoringResponseContent,
+  UpdateRebalancingRequest,
+  UpdateRebalancingResponseContent,
+  UpdateReplicationInfoRequest,
+  UpdateReplicationInfoResponseContent,
+  UpdateSecurityRequest,
+  UpdateSecurityResponseContent,
+  UpdateStorageRequest,
+  UpdateStorageResponseContent,
+  UpdateTopicRequest,
+  UpdateTopicResponseContent,
 } from "./schemas.js";
 
 export const kafkaService: AwsServiceDefinition = {
@@ -289,103 +307,103 @@ export const kafkaService: AwsServiceDefinition = {
 const kafkaErrorBadRequestException = {
   name: "BadRequestException",
   retryable: null,
-  schema: Schemas_BadRequestException,
+  schema: BadRequestException,
 };
 
 const kafkaErrorForbiddenException = {
   name: "ForbiddenException",
   retryable: null,
-  schema: Schemas_ForbiddenException,
+  schema: ForbiddenException,
 };
 
 const kafkaErrorInternalServerErrorException = {
   name: "InternalServerErrorException",
   retryable: null,
-  schema: Schemas_InternalServerErrorException,
+  schema: InternalServerErrorException,
 };
 
 const kafkaErrorNotFoundException = {
   name: "NotFoundException",
   retryable: null,
-  schema: Schemas_NotFoundException,
+  schema: NotFoundException,
 };
 
 const kafkaErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: null,
-  schema: Schemas_ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const kafkaErrorTooManyRequestsException = {
   name: "TooManyRequestsException",
   retryable: null,
-  schema: Schemas_TooManyRequestsException,
+  schema: TooManyRequestsException,
 };
 
 const kafkaErrorUnauthorizedException = {
   name: "UnauthorizedException",
   retryable: null,
-  schema: Schemas_UnauthorizedException,
+  schema: UnauthorizedException,
 };
 
 const kafkaErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const kafkaErrorClusterConnectivityException = {
   name: "ClusterConnectivityException",
   retryable: null,
-  schema: Schemas_ClusterConnectivityException,
+  schema: ClusterConnectivityException,
 };
 
 const kafkaErrorControllerMovedException = {
   name: "ControllerMovedException",
   retryable: null,
-  schema: Schemas_ControllerMovedException,
+  schema: ControllerMovedException,
 };
 
 const kafkaErrorGroupSubscribedToTopicException = {
   name: "GroupSubscribedToTopicException",
   retryable: null,
-  schema: Schemas_GroupSubscribedToTopicException,
+  schema: GroupSubscribedToTopicException,
 };
 
 const kafkaErrorKafkaRequestException = {
   name: "KafkaRequestException",
   retryable: null,
-  schema: Schemas_KafkaRequestException,
+  schema: KafkaRequestException,
 };
 
 const kafkaErrorKafkaTimeoutException = {
   name: "KafkaTimeoutException",
   retryable: null,
-  schema: Schemas_KafkaTimeoutException,
+  schema: KafkaTimeoutException,
 };
 
 const kafkaErrorNotControllerException = {
   name: "NotControllerException",
   retryable: null,
-  schema: Schemas_NotControllerException,
+  schema: NotControllerException,
 };
 
 const kafkaErrorReassignmentInProgressException = {
   name: "ReassignmentInProgressException",
   retryable: null,
-  schema: Schemas_ReassignmentInProgressException,
+  schema: ReassignmentInProgressException,
 };
 
 const kafkaErrorTopicExistsException = {
   name: "TopicExistsException",
   retryable: null,
-  schema: Schemas_TopicExistsException,
+  schema: TopicExistsException,
 };
 
 const kafkaErrorUnknownTopicOrPartitionException = {
   name: "UnknownTopicOrPartitionException",
   retryable: null,
-  schema: Schemas_UnknownTopicOrPartitionException,
+  schema: UnknownTopicOrPartitionException,
 };
 
 const batchAssociateScramSecretOperation = () =>
@@ -397,15 +415,13 @@ const batchAssociateScramSecretOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_BatchAssociateScramSecretRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_BatchAssociateScramSecretRequest.mapFields(
-        FxStruct_pick(["secretArnList"]),
+      params: BatchAssociateScramSecretRequest.mapFields(pick(["ClusterArn"])),
+      payload: BatchAssociateScramSecretRequest.mapFields(
+        pick(["secretArnList"]),
       ),
     },
-    input: Schemas_BatchAssociateScramSecretRequest,
-    output: Schemas_BatchAssociateScramSecretResponseContent,
+    input: BatchAssociateScramSecretRequest,
+    output: BatchAssociateScramSecretResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -426,17 +442,45 @@ const batchDisassociateScramSecretOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_BatchDisassociateScramSecretRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
+      params: BatchDisassociateScramSecretRequest.mapFields(
+        pick(["ClusterArn"]),
       ),
-      payload: Schemas_BatchDisassociateScramSecretRequest.mapFields(
-        FxStruct_pick(["secretArnList"]),
+      payload: BatchDisassociateScramSecretRequest.mapFields(
+        pick(["secretArnList"]),
       ),
     },
-    input: Schemas_BatchDisassociateScramSecretRequest,
-    output: Schemas_BatchDisassociateScramSecretResponseContent,
+    input: BatchDisassociateScramSecretRequest,
+    output: BatchDisassociateScramSecretResponseContent,
     errors: [
       kafkaErrorBadRequestException,
+      kafkaErrorForbiddenException,
+      kafkaErrorInternalServerErrorException,
+      kafkaErrorNotFoundException,
+      kafkaErrorServiceUnavailableException,
+      kafkaErrorTooManyRequestsException,
+      kafkaErrorUnauthorizedException,
+    ],
+  }) as const;
+
+const createAssessmentOperation = () =>
+  ({
+    name: "CreateAssessment",
+    method: "POST",
+    path: "/v1/clusters/:ClusterArn/assessments",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: CreateAssessmentRequest.mapFields(pick(["ClusterArn"])),
+      payload: CreateAssessmentRequest.mapFields(
+        pick(["assessmentType", "assessmentParameters", "tags"]),
+      ),
+    },
+    input: CreateAssessmentRequest,
+    output: CreateAssessmentResponseContent,
+    errors: [
+      kafkaErrorBadRequestException,
+      kafkaErrorConflictException,
       kafkaErrorForbiddenException,
       kafkaErrorInternalServerErrorException,
       kafkaErrorNotFoundException,
@@ -455,11 +499,9 @@ const createChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateChannelRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_CreateChannelRequest.mapFields(
-        FxStruct_pick([
+      params: CreateChannelRequest.mapFields(pick(["ClusterArn"])),
+      payload: CreateChannelRequest.mapFields(
+        pick([
           "channelName",
           "encryptionConfiguration",
           "icebergDestinationConfiguration",
@@ -470,8 +512,8 @@ const createChannelOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateChannelRequest,
-    output: Schemas_CreateChannelResponseContent,
+    input: CreateChannelRequest,
+    output: CreateChannelResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorConflictException,
@@ -493,8 +535,8 @@ const createClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateClusterRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateClusterRequest.mapFields(
+        pick([
           "kafkaVersion",
           "rebalancing",
           "numberOfBrokerNodes",
@@ -511,8 +553,8 @@ const createClusterOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateClusterRequest,
-    output: Schemas_CreateClusterResponseContent,
+    input: CreateClusterRequest,
+    output: CreateClusterResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorConflictException,
@@ -533,12 +575,12 @@ const createClusterV2Operation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateClusterV2Request.mapFields(
-        FxStruct_pick(["clusterName", "serverless", "tags", "provisioned"]),
+      payload: CreateClusterV2Request.mapFields(
+        pick(["clusterName", "serverless", "tags", "provisioned"]),
       ),
     },
-    input: Schemas_CreateClusterV2Request,
-    output: Schemas_CreateClusterV2ResponseContent,
+    input: CreateClusterV2Request,
+    output: CreateClusterV2ResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorConflictException,
@@ -559,17 +601,12 @@ const createConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateConfigurationRequest.mapFields(
-        FxStruct_pick([
-          "description",
-          "serverProperties",
-          "kafkaVersions",
-          "name",
-        ]),
+      payload: CreateConfigurationRequest.mapFields(
+        pick(["description", "serverProperties", "kafkaVersions", "name"]),
       ),
     },
-    input: Schemas_CreateConfigurationRequest,
-    output: Schemas_CreateConfigurationResponseContent,
+    input: CreateConfigurationRequest,
+    output: CreateConfigurationResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorConflictException,
@@ -590,8 +627,8 @@ const createReplicatorOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateReplicatorRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateReplicatorRequest.mapFields(
+        pick([
           "description",
           "serviceExecutionRoleArn",
           "replicatorName",
@@ -602,8 +639,8 @@ const createReplicatorOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateReplicatorRequest,
-    output: Schemas_CreateReplicatorResponseContent,
+    input: CreateReplicatorRequest,
+    output: CreateReplicatorResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorConflictException,
@@ -625,20 +662,13 @@ const createTopicOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateTopicRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_CreateTopicRequest.mapFields(
-        FxStruct_pick([
-          "replicationFactor",
-          "configs",
-          "partitionCount",
-          "topicName",
-        ]),
+      params: CreateTopicRequest.mapFields(pick(["ClusterArn"])),
+      payload: CreateTopicRequest.mapFields(
+        pick(["replicationFactor", "configs", "partitionCount", "topicName"]),
       ),
     },
-    input: Schemas_CreateTopicRequest,
-    output: Schemas_CreateTopicResponseContent,
+    input: CreateTopicRequest,
+    output: CreateTopicResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorClusterConnectivityException,
@@ -668,8 +698,8 @@ const createVpcConnectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateVpcConnectionRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateVpcConnectionRequest.mapFields(
+        pick([
           "securityGroups",
           "targetClusterArn",
           "clientSubnets",
@@ -679,12 +709,39 @@ const createVpcConnectionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateVpcConnectionRequest,
-    output: Schemas_CreateVpcConnectionResponseContent,
+    input: CreateVpcConnectionRequest,
+    output: CreateVpcConnectionResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
       kafkaErrorInternalServerErrorException,
+      kafkaErrorServiceUnavailableException,
+      kafkaErrorTooManyRequestsException,
+      kafkaErrorUnauthorizedException,
+    ],
+  }) as const;
+
+const deleteAssessmentOperation = () =>
+  ({
+    name: "DeleteAssessment",
+    method: "DELETE",
+    path: "/v1/clusters/:ClusterArn/assessments/:AssessmentArn",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: DeleteAssessmentRequest.mapFields(
+        pick(["ClusterArn", "AssessmentArn"]),
+      ),
+    },
+    input: DeleteAssessmentRequest,
+    output: DeleteAssessmentResponseContent,
+    errors: [
+      kafkaErrorBadRequestException,
+      kafkaErrorConflictException,
+      kafkaErrorForbiddenException,
+      kafkaErrorInternalServerErrorException,
+      kafkaErrorNotFoundException,
       kafkaErrorServiceUnavailableException,
       kafkaErrorTooManyRequestsException,
       kafkaErrorUnauthorizedException,
@@ -700,12 +757,12 @@ const deleteChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteChannelRequest.mapFields(
-        FxStruct_pick(["ClusterArn", "ChannelArn"]),
+      params: DeleteChannelRequest.mapFields(
+        pick(["ClusterArn", "ChannelArn"]),
       ),
     },
-    input: Schemas_DeleteChannelRequest,
-    output: Schemas_DeleteChannelResponseContent,
+    input: DeleteChannelRequest,
+    output: DeleteChannelResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -726,19 +783,15 @@ const deleteClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteClusterRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      query: Schemas_DeleteClusterRequest.mapFields(
-        FxStruct_pick(["CurrentVersion"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: DeleteClusterRequest.mapFields(pick(["ClusterArn"])),
+      query: DeleteClusterRequest.mapFields(pick(["CurrentVersion"])).pipe(
+        encodeKeys({
           CurrentVersion: "currentVersion",
         }),
       ),
     },
-    input: Schemas_DeleteClusterRequest,
-    output: Schemas_DeleteClusterResponseContent,
+    input: DeleteClusterRequest,
+    output: DeleteClusterResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -756,12 +809,10 @@ const deleteClusterPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteClusterPolicyRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
+      params: DeleteClusterPolicyRequest.mapFields(pick(["ClusterArn"])),
     },
-    input: Schemas_DeleteClusterPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteClusterPolicyRequest,
+    output: Empty(200),
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -779,12 +830,10 @@ const deleteConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteConfigurationRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: DeleteConfigurationRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_DeleteConfigurationRequest,
-    output: Schemas_DeleteConfigurationResponseContent,
+    input: DeleteConfigurationRequest,
+    output: DeleteConfigurationResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -802,19 +851,15 @@ const deleteReplicatorOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteReplicatorRequest.mapFields(
-        FxStruct_pick(["ReplicatorArn"]),
-      ),
-      query: Schemas_DeleteReplicatorRequest.mapFields(
-        FxStruct_pick(["CurrentVersion"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: DeleteReplicatorRequest.mapFields(pick(["ReplicatorArn"])),
+      query: DeleteReplicatorRequest.mapFields(pick(["CurrentVersion"])).pipe(
+        encodeKeys({
           CurrentVersion: "currentVersion",
         }),
       ),
     },
-    input: Schemas_DeleteReplicatorRequest,
-    output: Schemas_DeleteReplicatorResponseContent,
+    input: DeleteReplicatorRequest,
+    output: DeleteReplicatorResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -835,12 +880,10 @@ const deleteTopicOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteTopicRequest.mapFields(
-        FxStruct_pick(["ClusterArn", "TopicName"]),
-      ),
+      params: DeleteTopicRequest.mapFields(pick(["ClusterArn", "TopicName"])),
     },
-    input: Schemas_DeleteTopicRequest,
-    output: Schemas_DeleteTopicResponseContent,
+    input: DeleteTopicRequest,
+    output: DeleteTopicResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorClusterConnectivityException,
@@ -866,17 +909,41 @@ const deleteVpcConnectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteVpcConnectionRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: DeleteVpcConnectionRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_DeleteVpcConnectionRequest,
-    output: Schemas_DeleteVpcConnectionResponseContent,
+    input: DeleteVpcConnectionRequest,
+    output: DeleteVpcConnectionResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
       kafkaErrorInternalServerErrorException,
       kafkaErrorNotFoundException,
+    ],
+  }) as const;
+
+const describeAssessmentOperation = () =>
+  ({
+    name: "DescribeAssessment",
+    method: "GET",
+    path: "/v1/clusters/:ClusterArn/assessments/:AssessmentArn",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: DescribeAssessmentRequest.mapFields(
+        pick(["ClusterArn", "AssessmentArn"]),
+      ),
+    },
+    input: DescribeAssessmentRequest,
+    output: DescribeAssessmentResponseContent,
+    errors: [
+      kafkaErrorBadRequestException,
+      kafkaErrorForbiddenException,
+      kafkaErrorInternalServerErrorException,
+      kafkaErrorNotFoundException,
+      kafkaErrorServiceUnavailableException,
+      kafkaErrorTooManyRequestsException,
+      kafkaErrorUnauthorizedException,
     ],
   }) as const;
 
@@ -889,12 +956,12 @@ const describeChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeChannelRequest.mapFields(
-        FxStruct_pick(["ClusterArn", "ChannelArn"]),
+      params: DescribeChannelRequest.mapFields(
+        pick(["ClusterArn", "ChannelArn"]),
       ),
     },
-    input: Schemas_DescribeChannelRequest,
-    output: Schemas_DescribeChannelResponseContent,
+    input: DescribeChannelRequest,
+    output: DescribeChannelResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -915,12 +982,10 @@ const describeClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeClusterRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
+      params: DescribeClusterRequest.mapFields(pick(["ClusterArn"])),
     },
-    input: Schemas_DescribeClusterRequest,
-    output: Schemas_DescribeClusterResponseContent,
+    input: DescribeClusterRequest,
+    output: DescribeClusterResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -939,12 +1004,12 @@ const describeClusterOperationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeClusterOperationRequest.mapFields(
-        FxStruct_pick(["ClusterOperationArn"]),
+      params: DescribeClusterOperationRequest.mapFields(
+        pick(["ClusterOperationArn"]),
       ),
     },
-    input: Schemas_DescribeClusterOperationRequest,
-    output: Schemas_DescribeClusterOperationResponseContent,
+    input: DescribeClusterOperationRequest,
+    output: DescribeClusterOperationResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -963,12 +1028,12 @@ const describeClusterOperationV2Operation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeClusterOperationV2Request.mapFields(
-        FxStruct_pick(["ClusterOperationArn"]),
+      params: DescribeClusterOperationV2Request.mapFields(
+        pick(["ClusterOperationArn"]),
       ),
     },
-    input: Schemas_DescribeClusterOperationV2Request,
-    output: Schemas_DescribeClusterOperationV2ResponseContent,
+    input: DescribeClusterOperationV2Request,
+    output: DescribeClusterOperationV2ResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -989,12 +1054,10 @@ const describeClusterV2Operation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeClusterV2Request.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
+      params: DescribeClusterV2Request.mapFields(pick(["ClusterArn"])),
     },
-    input: Schemas_DescribeClusterV2Request,
-    output: Schemas_DescribeClusterV2ResponseContent,
+    input: DescribeClusterV2Request,
+    output: DescribeClusterV2ResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1013,12 +1076,10 @@ const describeConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeConfigurationRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: DescribeConfigurationRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_DescribeConfigurationRequest,
-    output: Schemas_DescribeConfigurationResponseContent,
+    input: DescribeConfigurationRequest,
+    output: DescribeConfigurationResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1038,12 +1099,12 @@ const describeConfigurationRevisionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeConfigurationRevisionRequest.mapFields(
-        FxStruct_pick(["Revision", "Arn"]),
+      params: DescribeConfigurationRevisionRequest.mapFields(
+        pick(["Revision", "Arn"]),
       ),
     },
-    input: Schemas_DescribeConfigurationRevisionRequest,
-    output: Schemas_DescribeConfigurationRevisionResponseContent,
+    input: DescribeConfigurationRevisionRequest,
+    output: DescribeConfigurationRevisionResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1063,12 +1124,10 @@ const describeReplicatorOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeReplicatorRequest.mapFields(
-        FxStruct_pick(["ReplicatorArn"]),
-      ),
+      params: DescribeReplicatorRequest.mapFields(pick(["ReplicatorArn"])),
     },
-    input: Schemas_DescribeReplicatorRequest,
-    output: Schemas_DescribeReplicatorResponseContent,
+    input: DescribeReplicatorRequest,
+    output: DescribeReplicatorResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1089,12 +1148,10 @@ const describeTopicOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeTopicRequest.mapFields(
-        FxStruct_pick(["ClusterArn", "TopicName"]),
-      ),
+      params: DescribeTopicRequest.mapFields(pick(["ClusterArn", "TopicName"])),
     },
-    input: Schemas_DescribeTopicRequest,
-    output: Schemas_DescribeTopicResponseContent,
+    input: DescribeTopicRequest,
+    output: DescribeTopicResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1117,25 +1174,51 @@ const describeTopicPartitionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeTopicPartitionsRequest.mapFields(
-        FxStruct_pick(["ClusterArn", "TopicName"]),
+      params: DescribeTopicPartitionsRequest.mapFields(
+        pick(["ClusterArn", "TopicName"]),
       ),
-      query: Schemas_DescribeTopicPartitionsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: DescribeTopicPartitionsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_DescribeTopicPartitionsRequest,
-    output: Schemas_DescribeTopicPartitionsResponseContent,
+    input: DescribeTopicPartitionsRequest,
+    output: DescribeTopicPartitionsResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
       kafkaErrorInternalServerErrorException,
       kafkaErrorNotFoundException,
+      kafkaErrorUnauthorizedException,
+    ],
+  }) as const;
+
+const describeTopicReassignmentOperation = () =>
+  ({
+    name: "DescribeTopicReassignment",
+    method: "GET",
+    path: "/v1/clusters/:ClusterArn/topic-reassignments/:TopicReassignmentOperationArn",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: DescribeTopicReassignmentRequest.mapFields(
+        pick(["ClusterArn", "TopicReassignmentOperationArn"]),
+      ),
+    },
+    input: DescribeTopicReassignmentRequest,
+    output: DescribeTopicReassignmentResponseContent,
+    errors: [
+      kafkaErrorBadRequestException,
+      kafkaErrorForbiddenException,
+      kafkaErrorInternalServerErrorException,
+      kafkaErrorNotFoundException,
+      kafkaErrorServiceUnavailableException,
+      kafkaErrorTooManyRequestsException,
       kafkaErrorUnauthorizedException,
     ],
   }) as const;
@@ -1149,12 +1232,10 @@ const describeVpcConnectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeVpcConnectionRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: DescribeVpcConnectionRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_DescribeVpcConnectionRequest,
-    output: Schemas_DescribeVpcConnectionResponseContent,
+    input: DescribeVpcConnectionRequest,
+    output: DescribeVpcConnectionResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1174,12 +1255,10 @@ const getBootstrapBrokersOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetBootstrapBrokersRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
+      params: GetBootstrapBrokersRequest.mapFields(pick(["ClusterArn"])),
     },
-    input: Schemas_GetBootstrapBrokersRequest,
-    output: Schemas_GetBootstrapBrokersResponseContent,
+    input: GetBootstrapBrokersRequest,
+    output: GetBootstrapBrokersResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorConflictException,
@@ -1198,12 +1277,10 @@ const getClusterPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetClusterPolicyRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
+      params: GetClusterPolicyRequest.mapFields(pick(["ClusterArn"])),
     },
-    input: Schemas_GetClusterPolicyRequest,
-    output: Schemas_GetClusterPolicyResponseContent,
+    input: GetClusterPolicyRequest,
+    output: GetClusterPolicyResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1221,16 +1298,94 @@ const getCompatibleKafkaVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetCompatibleKafkaVersionsRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
+      query: GetCompatibleKafkaVersionsRequest.mapFields(
+        pick(["ClusterArn"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ClusterArn: "clusterArn",
         }),
       ),
     },
-    input: Schemas_GetCompatibleKafkaVersionsRequest,
-    output: Schemas_GetCompatibleKafkaVersionsResponseContent,
+    input: GetCompatibleKafkaVersionsRequest,
+    output: GetCompatibleKafkaVersionsResponseContent,
+    errors: [
+      kafkaErrorBadRequestException,
+      kafkaErrorForbiddenException,
+      kafkaErrorInternalServerErrorException,
+      kafkaErrorNotFoundException,
+      kafkaErrorServiceUnavailableException,
+      kafkaErrorTooManyRequestsException,
+      kafkaErrorUnauthorizedException,
+    ],
+  }) as const;
+
+const listAssessmentFindingsOperation = () =>
+  ({
+    name: "ListAssessmentFindings",
+    method: "GET",
+    path: "/v1/clusters/:ClusterArn/assessments/:AssessmentArn/findings",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: ListAssessmentFindingsRequest.mapFields(
+        pick(["ClusterArn", "AssessmentArn"]),
+      ),
+      query: ListAssessmentFindingsRequest.mapFields(
+        pick(["Category", "NextToken", "MaxResults", "Severity"]),
+      ).pipe(
+        encodeKeys({
+          Category: "category",
+          NextToken: "nextToken",
+          MaxResults: "maxResults",
+          Severity: "severity",
+        }),
+      ),
+    },
+    input: ListAssessmentFindingsRequest,
+    output: ListAssessmentFindingsResponseContent,
+    errors: [
+      kafkaErrorBadRequestException,
+      kafkaErrorConflictException,
+      kafkaErrorForbiddenException,
+      kafkaErrorInternalServerErrorException,
+      kafkaErrorNotFoundException,
+      kafkaErrorServiceUnavailableException,
+      kafkaErrorTooManyRequestsException,
+      kafkaErrorUnauthorizedException,
+    ],
+  }) as const;
+
+const listAssessmentsOperation = () =>
+  ({
+    name: "ListAssessments",
+    method: "GET",
+    path: "/v1/clusters/:ClusterArn/assessments",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: ListAssessmentsRequest.mapFields(pick(["ClusterArn"])),
+      query: ListAssessmentsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "AssessmentType"]),
+      ).pipe(
+        encodeKeys({
+          NextToken: "nextToken",
+          MaxResults: "maxResults",
+          AssessmentType: "assessmentType",
+        }),
+      ),
+    },
+    input: ListAssessmentsRequest,
+    output: ListAssessmentsResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1251,21 +1406,19 @@ const listChannelsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListChannelsRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      query: Schemas_ListChannelsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "TopicNameFilter"]),
+      params: ListChannelsRequest.mapFields(pick(["ClusterArn"])),
+      query: ListChannelsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "TopicNameFilter"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           TopicNameFilter: "topicNameFilter",
         }),
       ),
     },
-    input: Schemas_ListChannelsRequest,
-    output: Schemas_ListChannelsResponseContent,
+    input: ListChannelsRequest,
+    output: ListChannelsResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1290,20 +1443,18 @@ const listClientVpcConnectionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListClientVpcConnectionsRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      query: Schemas_ListClientVpcConnectionsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      params: ListClientVpcConnectionsRequest.mapFields(pick(["ClusterArn"])),
+      query: ListClientVpcConnectionsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListClientVpcConnectionsRequest,
-    output: Schemas_ListClientVpcConnectionsResponseContent,
+    input: ListClientVpcConnectionsRequest,
+    output: ListClientVpcConnectionsResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1326,20 +1477,18 @@ const listClusterOperationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListClusterOperationsRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      query: Schemas_ListClusterOperationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      params: ListClusterOperationsRequest.mapFields(pick(["ClusterArn"])),
+      query: ListClusterOperationsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListClusterOperationsRequest,
-    output: Schemas_ListClusterOperationsResponseContent,
+    input: ListClusterOperationsRequest,
+    output: ListClusterOperationsResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1361,20 +1510,18 @@ const listClusterOperationsV2Operation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListClusterOperationsV2Request.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      query: Schemas_ListClusterOperationsV2Request.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      params: ListClusterOperationsV2Request.mapFields(pick(["ClusterArn"])),
+      query: ListClusterOperationsV2Request.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListClusterOperationsV2Request,
-    output: Schemas_ListClusterOperationsV2ResponseContent,
+    input: ListClusterOperationsV2Request,
+    output: ListClusterOperationsV2ResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1399,18 +1546,18 @@ const listClustersOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListClustersRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "ClusterNameFilter"]),
+      query: ListClustersRequest.mapFields(
+        pick(["NextToken", "MaxResults", "ClusterNameFilter"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           ClusterNameFilter: "clusterNameFilter",
         }),
       ),
     },
-    input: Schemas_ListClustersRequest,
-    output: Schemas_ListClustersResponseContent,
+    input: ListClustersRequest,
+    output: ListClustersResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1432,15 +1579,15 @@ const listClustersV2Operation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListClustersV2Request.mapFields(
-        FxStruct_pick([
+      query: ListClustersV2Request.mapFields(
+        pick([
           "ClusterTypeFilter",
           "NextToken",
           "MaxResults",
           "ClusterNameFilter",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ClusterTypeFilter: "clusterTypeFilter",
           NextToken: "nextToken",
           MaxResults: "maxResults",
@@ -1448,8 +1595,8 @@ const listClustersV2Operation = () =>
         }),
       ),
     },
-    input: Schemas_ListClustersV2Request,
-    output: Schemas_ListClustersV2ResponseContent,
+    input: ListClustersV2Request,
+    output: ListClustersV2ResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1471,20 +1618,18 @@ const listConfigurationRevisionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListConfigurationRevisionsRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
-      query: Schemas_ListConfigurationRevisionsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      params: ListConfigurationRevisionsRequest.mapFields(pick(["Arn"])),
+      query: ListConfigurationRevisionsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListConfigurationRevisionsRequest,
-    output: Schemas_ListConfigurationRevisionsResponseContent,
+    input: ListConfigurationRevisionsRequest,
+    output: ListConfigurationRevisionsResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1508,17 +1653,17 @@ const listConfigurationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListConfigurationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListConfigurationsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListConfigurationsRequest,
-    output: Schemas_ListConfigurationsResponseContent,
+    input: ListConfigurationsRequest,
+    output: ListConfigurationsResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1541,17 +1686,17 @@ const listKafkaVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListKafkaVersionsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListKafkaVersionsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListKafkaVersionsRequest,
-    output: Schemas_ListKafkaVersionsResponseContent,
+    input: ListKafkaVersionsRequest,
+    output: ListKafkaVersionsResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1573,18 +1718,16 @@ const listNodesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListNodesRequest.mapFields(FxStruct_pick(["ClusterArn"])),
-      query: Schemas_ListNodesRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: ListNodesRequest.mapFields(pick(["ClusterArn"])),
+      query: ListNodesRequest.mapFields(pick(["NextToken", "MaxResults"])).pipe(
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListNodesRequest,
-    output: Schemas_ListNodesResponseContent,
+    input: ListNodesRequest,
+    output: ListNodesResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1606,18 +1749,18 @@ const listReplicatorsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListReplicatorsRequest.mapFields(
-        FxStruct_pick(["ReplicatorNameFilter", "NextToken", "MaxResults"]),
+      query: ListReplicatorsRequest.mapFields(
+        pick(["ReplicatorNameFilter", "NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ReplicatorNameFilter: "replicatorNameFilter",
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListReplicatorsRequest,
-    output: Schemas_ListReplicatorsResponseContent,
+    input: ListReplicatorsRequest,
+    output: ListReplicatorsResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1642,20 +1785,18 @@ const listScramSecretsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListScramSecretsRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      query: Schemas_ListScramSecretsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      params: ListScramSecretsRequest.mapFields(pick(["ClusterArn"])),
+      query: ListScramSecretsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListScramSecretsRequest,
-    output: Schemas_ListScramSecretsResponseContent,
+    input: ListScramSecretsRequest,
+    output: ListScramSecretsResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1676,16 +1817,51 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorInternalServerErrorException,
       kafkaErrorNotFoundException,
+    ],
+  }) as const;
+
+const listTopicReassignmentsOperation = () =>
+  ({
+    name: "ListTopicReassignments",
+    method: "GET",
+    path: "/v1/clusters/:ClusterArn/topic-reassignments",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: ListTopicReassignmentsRequest.mapFields(pick(["ClusterArn"])),
+      query: ListTopicReassignmentsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "StatusFilter"]),
+      ).pipe(
+        encodeKeys({
+          NextToken: "nextToken",
+          MaxResults: "maxResults",
+          StatusFilter: "statusFilter",
+        }),
+      ),
+    },
+    input: ListTopicReassignmentsRequest,
+    output: ListTopicReassignmentsResponseContent,
+    errors: [
+      kafkaErrorBadRequestException,
+      kafkaErrorForbiddenException,
+      kafkaErrorInternalServerErrorException,
+      kafkaErrorNotFoundException,
+      kafkaErrorServiceUnavailableException,
+      kafkaErrorTooManyRequestsException,
+      kafkaErrorUnauthorizedException,
     ],
   }) as const;
 
@@ -1702,21 +1878,19 @@ const listTopicsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTopicsRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      query: Schemas_ListTopicsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "TopicNameFilter"]),
+      params: ListTopicsRequest.mapFields(pick(["ClusterArn"])),
+      query: ListTopicsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "TopicNameFilter"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           TopicNameFilter: "topicNameFilter",
         }),
       ),
     },
-    input: Schemas_ListTopicsRequest,
-    output: Schemas_ListTopicsResponseContent,
+    input: ListTopicsRequest,
+    output: ListTopicsResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1739,17 +1913,17 @@ const listVpcConnectionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListVpcConnectionsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListVpcConnectionsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListVpcConnectionsRequest,
-    output: Schemas_ListVpcConnectionsResponseContent,
+    input: ListVpcConnectionsRequest,
+    output: ListVpcConnectionsResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1768,15 +1942,13 @@ const putClusterPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutClusterPolicyRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_PutClusterPolicyRequest.mapFields(
-        FxStruct_pick(["policy", "currentVersion"]),
+      params: PutClusterPolicyRequest.mapFields(pick(["ClusterArn"])),
+      payload: PutClusterPolicyRequest.mapFields(
+        pick(["policy", "currentVersion"]),
       ),
     },
-    input: Schemas_PutClusterPolicyRequest,
-    output: Schemas_PutClusterPolicyResponseContent,
+    input: PutClusterPolicyRequest,
+    output: PutClusterPolicyResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1793,15 +1965,11 @@ const rebootBrokerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RebootBrokerRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_RebootBrokerRequest.mapFields(
-        FxStruct_pick(["brokerIds"]),
-      ),
+      params: RebootBrokerRequest.mapFields(pick(["ClusterArn"])),
+      payload: RebootBrokerRequest.mapFields(pick(["brokerIds"])),
     },
-    input: Schemas_RebootBrokerRequest,
-    output: Schemas_RebootBrokerResponseContent,
+    input: RebootBrokerRequest,
+    output: RebootBrokerResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1822,20 +1990,77 @@ const rejectClientVpcConnectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RejectClientVpcConnectionRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_RejectClientVpcConnectionRequest.mapFields(
-        FxStruct_pick(["vpcConnectionArn"]),
+      params: RejectClientVpcConnectionRequest.mapFields(pick(["ClusterArn"])),
+      payload: RejectClientVpcConnectionRequest.mapFields(
+        pick(["vpcConnectionArn"]),
       ),
     },
-    input: Schemas_RejectClientVpcConnectionRequest,
-    output: HttpApiSchema_Empty(200),
+    input: RejectClientVpcConnectionRequest,
+    output: Empty(200),
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
       kafkaErrorInternalServerErrorException,
       kafkaErrorServiceUnavailableException,
+      kafkaErrorUnauthorizedException,
+    ],
+  }) as const;
+
+const startTopicReassignmentOperation = () =>
+  ({
+    name: "StartTopicReassignment",
+    method: "POST",
+    path: "/v1/clusters/:ClusterArn/topic-reassignments",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: StartTopicReassignmentRequest.mapFields(pick(["ClusterArn"])),
+      payload: StartTopicReassignmentRequest.mapFields(
+        pick([
+          "topicsToExclude",
+          "topicsToInclude",
+          "targetInstanceType",
+          "clientToken",
+        ]),
+      ),
+    },
+    input: StartTopicReassignmentRequest,
+    output: StartTopicReassignmentResponseContent,
+    errors: [
+      kafkaErrorBadRequestException,
+      kafkaErrorConflictException,
+      kafkaErrorForbiddenException,
+      kafkaErrorInternalServerErrorException,
+      kafkaErrorNotFoundException,
+      kafkaErrorServiceUnavailableException,
+      kafkaErrorTooManyRequestsException,
+      kafkaErrorUnauthorizedException,
+    ],
+  }) as const;
+
+const stopTopicReassignmentOperation = () =>
+  ({
+    name: "StopTopicReassignment",
+    method: "POST",
+    path: "/v1/clusters/:ClusterArn/topic-reassignments/:TopicReassignmentOperationArn/stop",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: StopTopicReassignmentRequest.mapFields(
+        pick(["ClusterArn", "TopicReassignmentOperationArn"]),
+      ),
+    },
+    input: StopTopicReassignmentRequest,
+    output: StopTopicReassignmentResponseContent,
+    errors: [
+      kafkaErrorBadRequestException,
+      kafkaErrorForbiddenException,
+      kafkaErrorInternalServerErrorException,
+      kafkaErrorNotFoundException,
+      kafkaErrorServiceUnavailableException,
+      kafkaErrorTooManyRequestsException,
       kafkaErrorUnauthorizedException,
     ],
   }) as const;
@@ -1849,13 +2074,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["ResourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorInternalServerErrorException,
@@ -1872,19 +2095,15 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["TagKeys"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: UntagResourceRequest.mapFields(pick(["ResourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorInternalServerErrorException,
@@ -1901,15 +2120,13 @@ const updateBrokerCountOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateBrokerCountRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_UpdateBrokerCountRequest.mapFields(
-        FxStruct_pick(["currentVersion", "targetNumberOfBrokerNodes"]),
+      params: UpdateBrokerCountRequest.mapFields(pick(["ClusterArn"])),
+      payload: UpdateBrokerCountRequest.mapFields(
+        pick(["currentVersion", "targetNumberOfBrokerNodes"]),
       ),
     },
-    input: Schemas_UpdateBrokerCountRequest,
-    output: Schemas_UpdateBrokerCountResponseContent,
+    input: UpdateBrokerCountRequest,
+    output: UpdateBrokerCountResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1928,15 +2145,13 @@ const updateBrokerStorageOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateBrokerStorageRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_UpdateBrokerStorageRequest.mapFields(
-        FxStruct_pick(["targetBrokerEBSVolumeInfo", "currentVersion"]),
+      params: UpdateBrokerStorageRequest.mapFields(pick(["ClusterArn"])),
+      payload: UpdateBrokerStorageRequest.mapFields(
+        pick(["targetBrokerEBSVolumeInfo", "currentVersion"]),
       ),
     },
-    input: Schemas_UpdateBrokerStorageRequest,
-    output: Schemas_UpdateBrokerStorageResponseContent,
+    input: UpdateBrokerStorageRequest,
+    output: UpdateBrokerStorageResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1955,15 +2170,13 @@ const updateBrokerTypeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateBrokerTypeRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_UpdateBrokerTypeRequest.mapFields(
-        FxStruct_pick(["currentVersion", "targetInstanceType"]),
+      params: UpdateBrokerTypeRequest.mapFields(pick(["ClusterArn"])),
+      payload: UpdateBrokerTypeRequest.mapFields(
+        pick(["topicReassignment", "currentVersion", "targetInstanceType"]),
       ),
     },
-    input: Schemas_UpdateBrokerTypeRequest,
-    output: Schemas_UpdateBrokerTypeResponseContent,
+    input: UpdateBrokerTypeRequest,
+    output: UpdateBrokerTypeResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -1984,15 +2197,15 @@ const updateChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateChannelRequest.mapFields(
-        FxStruct_pick(["ClusterArn", "ChannelArn"]),
+      params: UpdateChannelRequest.mapFields(
+        pick(["ClusterArn", "ChannelArn"]),
       ),
-      payload: Schemas_UpdateChannelRequest.mapFields(
-        FxStruct_pick(["s3DestinationUpdate", "icebergDestinationUpdate"]),
+      payload: UpdateChannelRequest.mapFields(
+        pick(["s3DestinationUpdate", "icebergDestinationUpdate"]),
       ),
     },
-    input: Schemas_UpdateChannelRequest,
-    output: Schemas_UpdateChannelResponseContent,
+    input: UpdateChannelRequest,
+    output: UpdateChannelResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -2013,15 +2226,13 @@ const updateClusterConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateClusterConfigurationRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_UpdateClusterConfigurationRequest.mapFields(
-        FxStruct_pick(["currentVersion", "configurationInfo"]),
+      params: UpdateClusterConfigurationRequest.mapFields(pick(["ClusterArn"])),
+      payload: UpdateClusterConfigurationRequest.mapFields(
+        pick(["currentVersion", "configurationInfo"]),
       ),
     },
-    input: Schemas_UpdateClusterConfigurationRequest,
-    output: Schemas_UpdateClusterConfigurationResponseContent,
+    input: UpdateClusterConfigurationRequest,
+    output: UpdateClusterConfigurationResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -2041,19 +2252,13 @@ const updateClusterKafkaVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateClusterKafkaVersionRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_UpdateClusterKafkaVersionRequest.mapFields(
-        FxStruct_pick([
-          "targetKafkaVersion",
-          "currentVersion",
-          "configurationInfo",
-        ]),
+      params: UpdateClusterKafkaVersionRequest.mapFields(pick(["ClusterArn"])),
+      payload: UpdateClusterKafkaVersionRequest.mapFields(
+        pick(["targetKafkaVersion", "currentVersion", "configurationInfo"]),
       ),
     },
-    input: Schemas_UpdateClusterKafkaVersionRequest,
-    output: Schemas_UpdateClusterKafkaVersionResponseContent,
+    input: UpdateClusterKafkaVersionRequest,
+    output: UpdateClusterKafkaVersionResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -2074,15 +2279,13 @@ const updateConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateConfigurationRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
-      payload: Schemas_UpdateConfigurationRequest.mapFields(
-        FxStruct_pick(["description", "serverProperties"]),
+      params: UpdateConfigurationRequest.mapFields(pick(["Arn"])),
+      payload: UpdateConfigurationRequest.mapFields(
+        pick(["description", "serverProperties"]),
       ),
     },
-    input: Schemas_UpdateConfigurationRequest,
-    output: Schemas_UpdateConfigurationResponseContent,
+    input: UpdateConfigurationRequest,
+    output: UpdateConfigurationResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -2102,19 +2305,13 @@ const updateConnectivityOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateConnectivityRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_UpdateConnectivityRequest.mapFields(
-        FxStruct_pick([
-          "connectivityInfo",
-          "currentVersion",
-          "zookeeperAccess",
-        ]),
+      params: UpdateConnectivityRequest.mapFields(pick(["ClusterArn"])),
+      payload: UpdateConnectivityRequest.mapFields(
+        pick(["connectivityInfo", "currentVersion", "zookeeperAccess"]),
       ),
     },
-    input: Schemas_UpdateConnectivityRequest,
-    output: Schemas_UpdateConnectivityResponseContent,
+    input: UpdateConnectivityRequest,
+    output: UpdateConnectivityResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -2134,11 +2331,9 @@ const updateMonitoringOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateMonitoringRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_UpdateMonitoringRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateMonitoringRequest.mapFields(pick(["ClusterArn"])),
+      payload: UpdateMonitoringRequest.mapFields(
+        pick([
           "enhancedMonitoring",
           "currentVersion",
           "openMonitoring",
@@ -2146,8 +2341,8 @@ const updateMonitoringOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateMonitoringRequest,
-    output: Schemas_UpdateMonitoringResponseContent,
+    input: UpdateMonitoringRequest,
+    output: UpdateMonitoringResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -2166,15 +2361,13 @@ const updateRebalancingOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateRebalancingRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_UpdateRebalancingRequest.mapFields(
-        FxStruct_pick(["rebalancing", "currentVersion"]),
+      params: UpdateRebalancingRequest.mapFields(pick(["ClusterArn"])),
+      payload: UpdateRebalancingRequest.mapFields(
+        pick(["rebalancing", "currentVersion"]),
       ),
     },
-    input: Schemas_UpdateRebalancingRequest,
-    output: Schemas_UpdateRebalancingResponseContent,
+    input: UpdateRebalancingRequest,
+    output: UpdateRebalancingResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -2195,11 +2388,9 @@ const updateReplicationInfoOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateReplicationInfoRequest.mapFields(
-        FxStruct_pick(["ReplicatorArn"]),
-      ),
-      payload: Schemas_UpdateReplicationInfoRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateReplicationInfoRequest.mapFields(pick(["ReplicatorArn"])),
+      payload: UpdateReplicationInfoRequest.mapFields(
+        pick([
           "consumerGroupReplication",
           "targetKafkaClusterId",
           "topicReplication",
@@ -2211,8 +2402,8 @@ const updateReplicationInfoOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateReplicationInfoRequest,
-    output: Schemas_UpdateReplicationInfoResponseContent,
+    input: UpdateReplicationInfoRequest,
+    output: UpdateReplicationInfoResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -2233,19 +2424,13 @@ const updateSecurityOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateSecurityRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_UpdateSecurityRequest.mapFields(
-        FxStruct_pick([
-          "encryptionInfo",
-          "currentVersion",
-          "clientAuthentication",
-        ]),
+      params: UpdateSecurityRequest.mapFields(pick(["ClusterArn"])),
+      payload: UpdateSecurityRequest.mapFields(
+        pick(["encryptionInfo", "currentVersion", "clientAuthentication"]),
       ),
     },
-    input: Schemas_UpdateSecurityRequest,
-    output: Schemas_UpdateSecurityResponseContent,
+    input: UpdateSecurityRequest,
+    output: UpdateSecurityResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -2266,11 +2451,9 @@ const updateStorageOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateStorageRequest.mapFields(
-        FxStruct_pick(["ClusterArn"]),
-      ),
-      payload: Schemas_UpdateStorageRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateStorageRequest.mapFields(pick(["ClusterArn"])),
+      payload: UpdateStorageRequest.mapFields(
+        pick([
           "currentVersion",
           "volumeSizeGB",
           "provisionedThroughput",
@@ -2278,8 +2461,8 @@ const updateStorageOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateStorageRequest,
-    output: Schemas_UpdateStorageResponseContent,
+    input: UpdateStorageRequest,
+    output: UpdateStorageResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorForbiddenException,
@@ -2300,15 +2483,13 @@ const updateTopicOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateTopicRequest.mapFields(
-        FxStruct_pick(["ClusterArn", "TopicName"]),
-      ),
-      payload: Schemas_UpdateTopicRequest.mapFields(
-        FxStruct_pick(["configs", "partitionCount"]),
+      params: UpdateTopicRequest.mapFields(pick(["ClusterArn", "TopicName"])),
+      payload: UpdateTopicRequest.mapFields(
+        pick(["configs", "partitionCount"]),
       ),
     },
-    input: Schemas_UpdateTopicRequest,
-    output: Schemas_UpdateTopicResponseContent,
+    input: UpdateTopicRequest,
+    output: UpdateTopicResponseContent,
     errors: [
       kafkaErrorBadRequestException,
       kafkaErrorClusterConnectivityException,
@@ -2329,620 +2510,710 @@ const updateTopicOperation = () =>
 
 /** Associates one or more Scram Secrets with an Amazon MSK cluster. */
 export const makeBatchAssociateScramSecret = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(batchAssociateScramSecretOperation()),
   );
 
 /** Disassociates one or more Scram Secrets from an Amazon MSK cluster. */
 export const makeBatchDisassociateScramSecret = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(batchDisassociateScramSecretOperation()),
+  );
+
+/** Creates a new assessment for the specified cluster. Kicks off an asynchronous scan. */
+export const makeCreateAssessment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kafkaService)(createAssessmentOperation()),
   );
 
 /** Creates a Channel that streams records from an Amazon MSK Express cluster topic to Amazon S3 or Apache Iceberg. */
 export const makeCreateChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(createChannelOperation()),
   );
 
 /** Creates a new MSK cluster. */
 export const makeCreateCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(createClusterOperation()),
   );
 
 /** Creates a new MSK cluster. */
 export const makeCreateClusterV2 = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(createClusterV2Operation()),
   );
 
 /** Creates a new MSK configuration. */
 export const makeCreateConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(createConfigurationOperation()),
   );
 
 /** Creates the replicator. */
 export const makeCreateReplicator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(createReplicatorOperation()),
   );
 
 /** Creates a topic in the specified MSK cluster. */
 export const makeCreateTopic = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(createTopicOperation()),
   );
 
 /** Creates a new MSK VPC connection. */
 export const makeCreateVpcConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(createVpcConnectionOperation()),
+  );
+
+/** Deletes an assessment and its findings. Frees one slot against the cluster's assessment quota. */
+export const makeDeleteAssessment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kafkaService)(deleteAssessmentOperation()),
   );
 
 /** Deletes the channel specified by channelArn from the cluster specified by clusterArn. The channel transitions through DELETING and is removed when the asynchronous delete completes. */
 export const makeDeleteChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(deleteChannelOperation()),
   );
 
 /** Deletes the MSK cluster specified by the Amazon Resource Name (ARN) in the request. */
 export const makeDeleteCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(deleteClusterOperation()),
   );
 
 /** Deletes the MSK cluster policy specified by the Amazon Resource Name (ARN) in the request. Success means AWS accepted the request. */
 export const makeDeleteClusterPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(deleteClusterPolicyOperation()),
   );
 
 /** Deletes an MSK Configuration. */
 export const makeDeleteConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(deleteConfigurationOperation()),
   );
 
 /** Deletes a replicator. */
 export const makeDeleteReplicator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(deleteReplicatorOperation()),
   );
 
 /** Deletes a topic in the specified MSK cluster. */
 export const makeDeleteTopic = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(deleteTopicOperation()),
   );
 
 /** Deletes a MSK VPC connection. */
 export const makeDeleteVpcConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(deleteVpcConnectionOperation()),
+  );
+
+/** Returns the status and summary of an assessment. */
+export const makeDescribeAssessment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kafkaService)(describeAssessmentOperation()),
   );
 
 /** Returns the current configuration and state of a channel. */
 export const makeDescribeChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(describeChannelOperation()),
   );
 
 /** Returns a description of the MSK cluster whose Amazon Resource Name (ARN) is specified in the request. */
 export const makeDescribeCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(describeClusterOperation()),
   );
 
 /** Returns a description of the cluster operation specified by the ARN. */
 export const makeDescribeClusterOperation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(describeClusterOperationOperation()),
   );
 
 /** Returns a description of the cluster operation specified by the ARN. */
 export const makeDescribeClusterOperationV2 = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(describeClusterOperationV2Operation()),
   );
 
 /** Returns a description of the MSK cluster whose Amazon Resource Name (ARN) is specified in the request. */
 export const makeDescribeClusterV2 = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(describeClusterV2Operation()),
   );
 
 /** Returns a description of this MSK configuration. */
 export const makeDescribeConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(describeConfigurationOperation()),
   );
 
 /** Returns a description of this revision of the configuration. */
 export const makeDescribeConfigurationRevision = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(describeConfigurationRevisionOperation()),
   );
 
 /** Describes a replicator. */
 export const makeDescribeReplicator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(describeReplicatorOperation()),
   );
 
 /** Returns topic details of this topic on a MSK cluster. */
 export const makeDescribeTopic = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(describeTopicOperation()),
   );
 
 /** Returns partition details of this topic on a MSK cluster. This call returns one page. Use describeTopicPartitionsPages to read subsequent pages. */
 export const makeDescribeTopicPartitions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(describeTopicPartitionsOperation()),
+  );
+
+/** Returns the status and progress of a topic reassignment operation. */
+export const makeDescribeTopicReassignment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kafkaService)(describeTopicReassignmentOperation()),
   );
 
 /** Returns a description of this MSK VPC connection. */
 export const makeDescribeVpcConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(describeVpcConnectionOperation()),
   );
 
 /** A list of brokers that a client application can use to bootstrap. This list doesn't necessarily include all of the brokers in the cluster. The following Python 3.6 example shows how you can use the Amazon Resource Name (ARN) of a cluster to get its bootstrap brokers. If you don't know the ARN of your cluster, you can use the ListClusters operation to get the ARNs of all the clusters in this account and Region. */
 export const makeGetBootstrapBrokers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(getBootstrapBrokersOperation()),
   );
 
 /** Get the MSK cluster policy specified by the Amazon Resource Name (ARN) in the request. */
 export const makeGetClusterPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(getClusterPolicyOperation()),
   );
 
 /** Gets the Apache Kafka versions to which you can update the MSK cluster. */
 export const makeGetCompatibleKafkaVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(getCompatibleKafkaVersionsOperation()),
+  );
+
+/** Returns the findings for a completed assessment. Paginated. This call returns one page. Use listAssessmentFindingsPages to read subsequent pages. */
+export const makeListAssessmentFindings = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kafkaService)(listAssessmentFindingsOperation()),
+  );
+
+/** Returns a list of assessments for the specified cluster. Optionally filterable by assessment type. This call returns one page. Use listAssessmentsPages to read subsequent pages. */
+export const makeListAssessments = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kafkaService)(listAssessmentsOperation()),
   );
 
 /** Returns the list of channels in a cluster. */
 export const makeListChannels = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listChannelsOperation()),
   );
 
 /** Returns a list of all the VPC connections in this Region. This call returns one page. Use listClientVpcConnectionsPages to read subsequent pages. */
 export const makeListClientVpcConnections = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listClientVpcConnectionsOperation()),
   );
 
 /** Returns a list of all the operations that have been performed on the specified MSK cluster. This call returns one page. Use listClusterOperationsPages to read subsequent pages. */
 export const makeListClusterOperations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listClusterOperationsOperation()),
   );
 
 /** Returns a list of all the operations that have been performed on the specified MSK cluster. This call returns one page. Use listClusterOperationsV2Pages to read subsequent pages. */
 export const makeListClusterOperationsV2 = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listClusterOperationsV2Operation()),
   );
 
 /** Returns a list of all the MSK clusters in the current Region. This call returns one page. Use listClustersPages to read subsequent pages. */
 export const makeListClusters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listClustersOperation()),
   );
 
 /** Returns a list of all the MSK clusters in the current Region. This call returns one page. Use listClustersV2Pages to read subsequent pages. */
 export const makeListClustersV2 = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listClustersV2Operation()),
   );
 
 /** Returns a list of all the MSK configurations in this Region. This call returns one page. Use listConfigurationRevisionsPages to read subsequent pages. */
 export const makeListConfigurationRevisions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listConfigurationRevisionsOperation()),
   );
 
 /** Returns a list of all the MSK configurations in this Region. This call returns one page. Use listConfigurationsPages to read subsequent pages. */
 export const makeListConfigurations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listConfigurationsOperation()),
   );
 
 /** Returns a list of Apache Kafka versions. This call returns one page. Use listKafkaVersionsPages to read subsequent pages. */
 export const makeListKafkaVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listKafkaVersionsOperation()),
   );
 
 /** Returns a list of the broker nodes in the cluster. This call returns one page. Use listNodesPages to read subsequent pages. */
 export const makeListNodes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listNodesOperation()),
   );
 
 /** Lists the replicators. This call returns one page. Use listReplicatorsPages to read subsequent pages. */
 export const makeListReplicators = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listReplicatorsOperation()),
   );
 
 /** Returns a list of the Scram Secrets associated with an Amazon MSK cluster. This call returns one page. Use listScramSecretsPages to read subsequent pages. */
 export const makeListScramSecrets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listScramSecretsOperation()),
   );
 
 /** Returns a list of the tags associated with the specified resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listTagsForResourceOperation()),
+  );
+
+/** Lists topic reassignment operations for a cluster. This call returns one page. Use listTopicReassignmentsPages to read subsequent pages. */
+export const makeListTopicReassignments = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kafkaService)(listTopicReassignmentsOperation()),
   );
 
 /** List topics in a MSK cluster. This call returns one page. Use listTopicsPages to read subsequent pages. */
 export const makeListTopics = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listTopicsOperation()),
   );
 
 /** Returns a list of all the VPC connections in this Region. This call returns one page. Use listVpcConnectionsPages to read subsequent pages. */
 export const makeListVpcConnections = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(listVpcConnectionsOperation()),
   );
 
 /** Creates or updates the MSK cluster policy specified by the cluster Amazon Resource Name (ARN) in the request. */
 export const makePutClusterPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(putClusterPolicyOperation()),
   );
 
 /** Reboots brokers. */
 export const makeRebootBroker = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(rebootBrokerOperation()),
   );
 
 /** Returns empty response. Success means AWS accepted the request. */
 export const makeRejectClientVpcConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(rejectClientVpcConnectionOperation()),
+  );
+
+/** Initiates topic partition reassignment between broker types in a mixed-mode cluster. */
+export const makeStartTopicReassignment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kafkaService)(startTopicReassignmentOperation()),
+  );
+
+/** Stops an active topic reassignment operation. */
+export const makeStopTopicReassignment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(kafkaService)(stopTopicReassignmentOperation()),
   );
 
 /** Adds tags to the specified MSK resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(tagResourceOperation()),
   );
 
 /** Removes the tags associated with the keys that are provided in the query. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(untagResourceOperation()),
   );
 
 /** Updates the number of broker nodes in the cluster. */
 export const makeUpdateBrokerCount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(updateBrokerCountOperation()),
   );
 
 /** Updates the EBS storage associated with MSK brokers. */
 export const makeUpdateBrokerStorage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(updateBrokerStorageOperation()),
   );
 
 /** Updates EC2 instance type. */
 export const makeUpdateBrokerType = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(updateBrokerTypeOperation()),
   );
 
 /** Updates the destination configuration of an existing channel. Exactly one of icebergDestinationUpdate or s3DestinationUpdate must be supplied. */
 export const makeUpdateChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(updateChannelOperation()),
   );
 
 /** Updates the cluster with the configuration that is specified in the request body. */
 export const makeUpdateClusterConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(updateClusterConfigurationOperation()),
   );
 
 /** Updates the Apache Kafka version for the cluster. */
 export const makeUpdateClusterKafkaVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(updateClusterKafkaVersionOperation()),
   );
 
 /** Updates an MSK configuration. */
 export const makeUpdateConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(updateConfigurationOperation()),
   );
 
 /** Updates the cluster's connectivity configuration. */
 export const makeUpdateConnectivity = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(updateConnectivityOperation()),
   );
 
 /** Updates the monitoring settings for the cluster. You can use this operation to specify which Apache Kafka metrics you want Amazon MSK to send to Amazon CloudWatch. You can also specify settings for open monitoring with Prometheus. */
 export const makeUpdateMonitoring = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(updateMonitoringOperation()),
   );
 
 /** Use this resource to update the intelligent rebalancing status of an Amazon MSK Provisioned cluster with Express brokers. */
 export const makeUpdateRebalancing = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(updateRebalancingOperation()),
   );
 
 /** Updates replication info of a replicator. */
 export const makeUpdateReplicationInfo = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(updateReplicationInfoOperation()),
   );
 
 /** Updates the security settings for the cluster. You can use this operation to specify encryption and authentication on existing clusters. */
 export const makeUpdateSecurity = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(updateSecurityOperation()),
   );
 
 /** Updates cluster broker volume size (or) sets cluster storage mode to TIERED. */
 export const makeUpdateStorage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(updateStorageOperation()),
   );
 
 /** Updates the configuration of the specified topic. */
 export const makeUpdateTopic = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(kafkaService)(updateTopicOperation()),
   );
 
 /** The makeKafkaClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeKafkaClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(kafkaService);
-    const bindOperationPages = aws.bindOperationPages(kafkaService);
-    const describeTopicPartitionsOperationDefinition =
-      describeTopicPartitionsOperation();
-    const listClientVpcConnectionsOperationDefinition =
-      listClientVpcConnectionsOperation();
-    const listClusterOperationsOperationDefinition =
-      listClusterOperationsOperation();
-    const listClusterOperationsV2OperationDefinition =
-      listClusterOperationsV2Operation();
-    const listClustersOperationDefinition = listClustersOperation();
-    const listClustersV2OperationDefinition = listClustersV2Operation();
-    const listConfigurationRevisionsOperationDefinition =
-      listConfigurationRevisionsOperation();
-    const listConfigurationsOperationDefinition = listConfigurationsOperation();
-    const listKafkaVersionsOperationDefinition = listKafkaVersionsOperation();
-    const listNodesOperationDefinition = listNodesOperation();
-    const listReplicatorsOperationDefinition = listReplicatorsOperation();
-    const listScramSecretsOperationDefinition = listScramSecretsOperation();
-    const listTopicsOperationDefinition = listTopicsOperation();
-    const listVpcConnectionsOperationDefinition = listVpcConnectionsOperation();
-    return {
-      /** Associates one or more Scram Secrets with an Amazon MSK cluster. */
-      batchAssociateScramSecret: bindOperation(
-        batchAssociateScramSecretOperation(),
-      ),
-      /** Disassociates one or more Scram Secrets from an Amazon MSK cluster. */
-      batchDisassociateScramSecret: bindOperation(
-        batchDisassociateScramSecretOperation(),
-      ),
-      /** Creates a Channel that streams records from an Amazon MSK Express cluster topic to Amazon S3 or Apache Iceberg. */
-      createChannel: bindOperation(createChannelOperation()),
-      /** Creates a new MSK cluster. */
-      createCluster: bindOperation(createClusterOperation()),
-      /** Creates a new MSK cluster. */
-      createClusterV2: bindOperation(createClusterV2Operation()),
-      /** Creates a new MSK configuration. */
-      createConfiguration: bindOperation(createConfigurationOperation()),
-      /** Creates the replicator. */
-      createReplicator: bindOperation(createReplicatorOperation()),
-      /** Creates a topic in the specified MSK cluster. */
-      createTopic: bindOperation(createTopicOperation()),
-      /** Creates a new MSK VPC connection. */
-      createVpcConnection: bindOperation(createVpcConnectionOperation()),
-      /** Deletes the channel specified by channelArn from the cluster specified by clusterArn. The channel transitions through DELETING and is removed when the asynchronous delete completes. */
-      deleteChannel: bindOperation(deleteChannelOperation()),
-      /** Deletes the MSK cluster specified by the Amazon Resource Name (ARN) in the request. */
-      deleteCluster: bindOperation(deleteClusterOperation()),
-      /** Deletes the MSK cluster policy specified by the Amazon Resource Name (ARN) in the request. Success means AWS accepted the request. */
-      deleteClusterPolicy: bindOperation(deleteClusterPolicyOperation()),
-      /** Deletes an MSK Configuration. */
-      deleteConfiguration: bindOperation(deleteConfigurationOperation()),
-      /** Deletes a replicator. */
-      deleteReplicator: bindOperation(deleteReplicatorOperation()),
-      /** Deletes a topic in the specified MSK cluster. */
-      deleteTopic: bindOperation(deleteTopicOperation()),
-      /** Deletes a MSK VPC connection. */
-      deleteVpcConnection: bindOperation(deleteVpcConnectionOperation()),
-      /** Returns the current configuration and state of a channel. */
-      describeChannel: bindOperation(describeChannelOperation()),
-      /** Returns a description of the MSK cluster whose Amazon Resource Name (ARN) is specified in the request. */
-      describeCluster: bindOperation(describeClusterOperation()),
-      /** Returns a description of the cluster operation specified by the ARN. */
-      describeClusterOperation: bindOperation(
-        describeClusterOperationOperation(),
-      ),
-      /** Returns a description of the cluster operation specified by the ARN. */
-      describeClusterOperationV2: bindOperation(
-        describeClusterOperationV2Operation(),
-      ),
-      /** Returns a description of the MSK cluster whose Amazon Resource Name (ARN) is specified in the request. */
-      describeClusterV2: bindOperation(describeClusterV2Operation()),
-      /** Returns a description of this MSK configuration. */
-      describeConfiguration: bindOperation(describeConfigurationOperation()),
-      /** Returns a description of this revision of the configuration. */
-      describeConfigurationRevision: bindOperation(
-        describeConfigurationRevisionOperation(),
-      ),
-      /** Describes a replicator. */
-      describeReplicator: bindOperation(describeReplicatorOperation()),
-      /** Returns topic details of this topic on a MSK cluster. */
-      describeTopic: bindOperation(describeTopicOperation()),
-      /** Returns partition details of this topic on a MSK cluster. This call returns one page. Use describeTopicPartitionsPages to read subsequent pages. */
-      describeTopicPartitions: bindOperation(
-        describeTopicPartitionsOperationDefinition,
-      ),
-      /** Returns a description of this MSK VPC connection. */
-      describeVpcConnection: bindOperation(describeVpcConnectionOperation()),
-      /** A list of brokers that a client application can use to bootstrap. This list doesn't necessarily include all of the brokers in the cluster. The following Python 3.6 example shows how you can use the Amazon Resource Name (ARN) of a cluster to get its bootstrap brokers. If you don't know the ARN of your cluster, you can use the ListClusters operation to get the ARNs of all the clusters in this account and Region. */
-      getBootstrapBrokers: bindOperation(getBootstrapBrokersOperation()),
-      /** Get the MSK cluster policy specified by the Amazon Resource Name (ARN) in the request. */
-      getClusterPolicy: bindOperation(getClusterPolicyOperation()),
-      /** Gets the Apache Kafka versions to which you can update the MSK cluster. */
-      getCompatibleKafkaVersions: bindOperation(
-        getCompatibleKafkaVersionsOperation(),
-      ),
-      /** Returns the list of channels in a cluster. */
-      listChannels: bindOperation(listChannelsOperation()),
-      /** Returns a list of all the VPC connections in this Region. This call returns one page. Use listClientVpcConnectionsPages to read subsequent pages. */
-      listClientVpcConnections: bindOperation(
-        listClientVpcConnectionsOperationDefinition,
-      ),
-      /** Returns a list of all the operations that have been performed on the specified MSK cluster. This call returns one page. Use listClusterOperationsPages to read subsequent pages. */
-      listClusterOperations: bindOperation(
-        listClusterOperationsOperationDefinition,
-      ),
-      /** Returns a list of all the operations that have been performed on the specified MSK cluster. This call returns one page. Use listClusterOperationsV2Pages to read subsequent pages. */
-      listClusterOperationsV2: bindOperation(
-        listClusterOperationsV2OperationDefinition,
-      ),
-      /** Returns a list of all the MSK clusters in the current Region. This call returns one page. Use listClustersPages to read subsequent pages. */
-      listClusters: bindOperation(listClustersOperationDefinition),
-      /** Returns a list of all the MSK clusters in the current Region. This call returns one page. Use listClustersV2Pages to read subsequent pages. */
-      listClustersV2: bindOperation(listClustersV2OperationDefinition),
-      /** Returns a list of all the MSK configurations in this Region. This call returns one page. Use listConfigurationRevisionsPages to read subsequent pages. */
-      listConfigurationRevisions: bindOperation(
-        listConfigurationRevisionsOperationDefinition,
-      ),
-      /** Returns a list of all the MSK configurations in this Region. This call returns one page. Use listConfigurationsPages to read subsequent pages. */
-      listConfigurations: bindOperation(listConfigurationsOperationDefinition),
-      /** Returns a list of Apache Kafka versions. This call returns one page. Use listKafkaVersionsPages to read subsequent pages. */
-      listKafkaVersions: bindOperation(listKafkaVersionsOperationDefinition),
-      /** Returns a list of the broker nodes in the cluster. This call returns one page. Use listNodesPages to read subsequent pages. */
-      listNodes: bindOperation(listNodesOperationDefinition),
-      /** Lists the replicators. This call returns one page. Use listReplicatorsPages to read subsequent pages. */
-      listReplicators: bindOperation(listReplicatorsOperationDefinition),
-      /** Returns a list of the Scram Secrets associated with an Amazon MSK cluster. This call returns one page. Use listScramSecretsPages to read subsequent pages. */
-      listScramSecrets: bindOperation(listScramSecretsOperationDefinition),
-      /** Returns a list of the tags associated with the specified resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** List topics in a MSK cluster. This call returns one page. Use listTopicsPages to read subsequent pages. */
-      listTopics: bindOperation(listTopicsOperationDefinition),
-      /** Returns a list of all the VPC connections in this Region. This call returns one page. Use listVpcConnectionsPages to read subsequent pages. */
-      listVpcConnections: bindOperation(listVpcConnectionsOperationDefinition),
-      /** Creates or updates the MSK cluster policy specified by the cluster Amazon Resource Name (ARN) in the request. */
-      putClusterPolicy: bindOperation(putClusterPolicyOperation()),
-      /** Reboots brokers. */
-      rebootBroker: bindOperation(rebootBrokerOperation()),
-      /** Returns empty response. Success means AWS accepted the request. */
-      rejectClientVpcConnection: bindOperation(
-        rejectClientVpcConnectionOperation(),
-      ),
-      /** Adds tags to the specified MSK resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes the tags associated with the keys that are provided in the query. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the number of broker nodes in the cluster. */
-      updateBrokerCount: bindOperation(updateBrokerCountOperation()),
-      /** Updates the EBS storage associated with MSK brokers. */
-      updateBrokerStorage: bindOperation(updateBrokerStorageOperation()),
-      /** Updates EC2 instance type. */
-      updateBrokerType: bindOperation(updateBrokerTypeOperation()),
-      /** Updates the destination configuration of an existing channel. Exactly one of icebergDestinationUpdate or s3DestinationUpdate must be supplied. */
-      updateChannel: bindOperation(updateChannelOperation()),
-      /** Updates the cluster with the configuration that is specified in the request body. */
-      updateClusterConfiguration: bindOperation(
-        updateClusterConfigurationOperation(),
-      ),
-      /** Updates the Apache Kafka version for the cluster. */
-      updateClusterKafkaVersion: bindOperation(
-        updateClusterKafkaVersionOperation(),
-      ),
-      /** Updates an MSK configuration. */
-      updateConfiguration: bindOperation(updateConfigurationOperation()),
-      /** Updates the cluster's connectivity configuration. */
-      updateConnectivity: bindOperation(updateConnectivityOperation()),
-      /** Updates the monitoring settings for the cluster. You can use this operation to specify which Apache Kafka metrics you want Amazon MSK to send to Amazon CloudWatch. You can also specify settings for open monitoring with Prometheus. */
-      updateMonitoring: bindOperation(updateMonitoringOperation()),
-      /** Use this resource to update the intelligent rebalancing status of an Amazon MSK Provisioned cluster with Express brokers. */
-      updateRebalancing: bindOperation(updateRebalancingOperation()),
-      /** Updates replication info of a replicator. */
-      updateReplicationInfo: bindOperation(updateReplicationInfoOperation()),
-      /** Updates the security settings for the cluster. You can use this operation to specify encryption and authentication on existing clusters. */
-      updateSecurity: bindOperation(updateSecurityOperation()),
-      /** Updates cluster broker volume size (or) sets cluster storage mode to TIERED. */
-      updateStorage: bindOperation(updateStorageOperation()),
-      /** Updates the configuration of the specified topic. */
-      updateTopic: bindOperation(updateTopicOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeTopicPartitionsPages: bindOperationPages(
-        describeTopicPartitionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listClientVpcConnectionsPages: bindOperationPages(
-        listClientVpcConnectionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listClusterOperationsPages: bindOperationPages(
-        listClusterOperationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listClusterOperationsV2Pages: bindOperationPages(
-        listClusterOperationsV2OperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listClustersPages: bindOperationPages(listClustersOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listClustersV2Pages: bindOperationPages(
-        listClustersV2OperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConfigurationRevisionsPages: bindOperationPages(
-        listConfigurationRevisionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConfigurationsPages: bindOperationPages(
-        listConfigurationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listKafkaVersionsPages: bindOperationPages(
-        listKafkaVersionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listNodesPages: bindOperationPages(listNodesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listReplicatorsPages: bindOperationPages(
-        listReplicatorsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listScramSecretsPages: bindOperationPages(
-        listScramSecretsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTopicsPages: bindOperationPages(listTopicsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listVpcConnectionsPages: bindOperationPages(
-        listVpcConnectionsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeKafkaClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(kafkaService);
+  const bindOperationPages = aws.bindOperationPages(kafkaService);
+  const describeTopicPartitionsOperationDefinition =
+    describeTopicPartitionsOperation();
+  const listAssessmentFindingsOperationDefinition =
+    listAssessmentFindingsOperation();
+  const listAssessmentsOperationDefinition = listAssessmentsOperation();
+  const listClientVpcConnectionsOperationDefinition =
+    listClientVpcConnectionsOperation();
+  const listClusterOperationsOperationDefinition =
+    listClusterOperationsOperation();
+  const listClusterOperationsV2OperationDefinition =
+    listClusterOperationsV2Operation();
+  const listClustersOperationDefinition = listClustersOperation();
+  const listClustersV2OperationDefinition = listClustersV2Operation();
+  const listConfigurationRevisionsOperationDefinition =
+    listConfigurationRevisionsOperation();
+  const listConfigurationsOperationDefinition = listConfigurationsOperation();
+  const listKafkaVersionsOperationDefinition = listKafkaVersionsOperation();
+  const listNodesOperationDefinition = listNodesOperation();
+  const listReplicatorsOperationDefinition = listReplicatorsOperation();
+  const listScramSecretsOperationDefinition = listScramSecretsOperation();
+  const listTopicReassignmentsOperationDefinition =
+    listTopicReassignmentsOperation();
+  const listTopicsOperationDefinition = listTopicsOperation();
+  const listVpcConnectionsOperationDefinition = listVpcConnectionsOperation();
+  return {
+    /** Associates one or more Scram Secrets with an Amazon MSK cluster. */
+    batchAssociateScramSecret: bindOperation(
+      batchAssociateScramSecretOperation(),
+    ),
+    /** Disassociates one or more Scram Secrets from an Amazon MSK cluster. */
+    batchDisassociateScramSecret: bindOperation(
+      batchDisassociateScramSecretOperation(),
+    ),
+    /** Creates a new assessment for the specified cluster. Kicks off an asynchronous scan. */
+    createAssessment: bindOperation(createAssessmentOperation()),
+    /** Creates a Channel that streams records from an Amazon MSK Express cluster topic to Amazon S3 or Apache Iceberg. */
+    createChannel: bindOperation(createChannelOperation()),
+    /** Creates a new MSK cluster. */
+    createCluster: bindOperation(createClusterOperation()),
+    /** Creates a new MSK cluster. */
+    createClusterV2: bindOperation(createClusterV2Operation()),
+    /** Creates a new MSK configuration. */
+    createConfiguration: bindOperation(createConfigurationOperation()),
+    /** Creates the replicator. */
+    createReplicator: bindOperation(createReplicatorOperation()),
+    /** Creates a topic in the specified MSK cluster. */
+    createTopic: bindOperation(createTopicOperation()),
+    /** Creates a new MSK VPC connection. */
+    createVpcConnection: bindOperation(createVpcConnectionOperation()),
+    /** Deletes an assessment and its findings. Frees one slot against the cluster's assessment quota. */
+    deleteAssessment: bindOperation(deleteAssessmentOperation()),
+    /** Deletes the channel specified by channelArn from the cluster specified by clusterArn. The channel transitions through DELETING and is removed when the asynchronous delete completes. */
+    deleteChannel: bindOperation(deleteChannelOperation()),
+    /** Deletes the MSK cluster specified by the Amazon Resource Name (ARN) in the request. */
+    deleteCluster: bindOperation(deleteClusterOperation()),
+    /** Deletes the MSK cluster policy specified by the Amazon Resource Name (ARN) in the request. Success means AWS accepted the request. */
+    deleteClusterPolicy: bindOperation(deleteClusterPolicyOperation()),
+    /** Deletes an MSK Configuration. */
+    deleteConfiguration: bindOperation(deleteConfigurationOperation()),
+    /** Deletes a replicator. */
+    deleteReplicator: bindOperation(deleteReplicatorOperation()),
+    /** Deletes a topic in the specified MSK cluster. */
+    deleteTopic: bindOperation(deleteTopicOperation()),
+    /** Deletes a MSK VPC connection. */
+    deleteVpcConnection: bindOperation(deleteVpcConnectionOperation()),
+    /** Returns the status and summary of an assessment. */
+    describeAssessment: bindOperation(describeAssessmentOperation()),
+    /** Returns the current configuration and state of a channel. */
+    describeChannel: bindOperation(describeChannelOperation()),
+    /** Returns a description of the MSK cluster whose Amazon Resource Name (ARN) is specified in the request. */
+    describeCluster: bindOperation(describeClusterOperation()),
+    /** Returns a description of the cluster operation specified by the ARN. */
+    describeClusterOperation: bindOperation(
+      describeClusterOperationOperation(),
+    ),
+    /** Returns a description of the cluster operation specified by the ARN. */
+    describeClusterOperationV2: bindOperation(
+      describeClusterOperationV2Operation(),
+    ),
+    /** Returns a description of the MSK cluster whose Amazon Resource Name (ARN) is specified in the request. */
+    describeClusterV2: bindOperation(describeClusterV2Operation()),
+    /** Returns a description of this MSK configuration. */
+    describeConfiguration: bindOperation(describeConfigurationOperation()),
+    /** Returns a description of this revision of the configuration. */
+    describeConfigurationRevision: bindOperation(
+      describeConfigurationRevisionOperation(),
+    ),
+    /** Describes a replicator. */
+    describeReplicator: bindOperation(describeReplicatorOperation()),
+    /** Returns topic details of this topic on a MSK cluster. */
+    describeTopic: bindOperation(describeTopicOperation()),
+    /** Returns partition details of this topic on a MSK cluster. This call returns one page. Use describeTopicPartitionsPages to read subsequent pages. */
+    describeTopicPartitions: bindOperation(
+      describeTopicPartitionsOperationDefinition,
+    ),
+    /** Returns the status and progress of a topic reassignment operation. */
+    describeTopicReassignment: bindOperation(
+      describeTopicReassignmentOperation(),
+    ),
+    /** Returns a description of this MSK VPC connection. */
+    describeVpcConnection: bindOperation(describeVpcConnectionOperation()),
+    /** A list of brokers that a client application can use to bootstrap. This list doesn't necessarily include all of the brokers in the cluster. The following Python 3.6 example shows how you can use the Amazon Resource Name (ARN) of a cluster to get its bootstrap brokers. If you don't know the ARN of your cluster, you can use the ListClusters operation to get the ARNs of all the clusters in this account and Region. */
+    getBootstrapBrokers: bindOperation(getBootstrapBrokersOperation()),
+    /** Get the MSK cluster policy specified by the Amazon Resource Name (ARN) in the request. */
+    getClusterPolicy: bindOperation(getClusterPolicyOperation()),
+    /** Gets the Apache Kafka versions to which you can update the MSK cluster. */
+    getCompatibleKafkaVersions: bindOperation(
+      getCompatibleKafkaVersionsOperation(),
+    ),
+    /** Returns the findings for a completed assessment. Paginated. This call returns one page. Use listAssessmentFindingsPages to read subsequent pages. */
+    listAssessmentFindings: bindOperation(
+      listAssessmentFindingsOperationDefinition,
+    ),
+    /** Returns a list of assessments for the specified cluster. Optionally filterable by assessment type. This call returns one page. Use listAssessmentsPages to read subsequent pages. */
+    listAssessments: bindOperation(listAssessmentsOperationDefinition),
+    /** Returns the list of channels in a cluster. */
+    listChannels: bindOperation(listChannelsOperation()),
+    /** Returns a list of all the VPC connections in this Region. This call returns one page. Use listClientVpcConnectionsPages to read subsequent pages. */
+    listClientVpcConnections: bindOperation(
+      listClientVpcConnectionsOperationDefinition,
+    ),
+    /** Returns a list of all the operations that have been performed on the specified MSK cluster. This call returns one page. Use listClusterOperationsPages to read subsequent pages. */
+    listClusterOperations: bindOperation(
+      listClusterOperationsOperationDefinition,
+    ),
+    /** Returns a list of all the operations that have been performed on the specified MSK cluster. This call returns one page. Use listClusterOperationsV2Pages to read subsequent pages. */
+    listClusterOperationsV2: bindOperation(
+      listClusterOperationsV2OperationDefinition,
+    ),
+    /** Returns a list of all the MSK clusters in the current Region. This call returns one page. Use listClustersPages to read subsequent pages. */
+    listClusters: bindOperation(listClustersOperationDefinition),
+    /** Returns a list of all the MSK clusters in the current Region. This call returns one page. Use listClustersV2Pages to read subsequent pages. */
+    listClustersV2: bindOperation(listClustersV2OperationDefinition),
+    /** Returns a list of all the MSK configurations in this Region. This call returns one page. Use listConfigurationRevisionsPages to read subsequent pages. */
+    listConfigurationRevisions: bindOperation(
+      listConfigurationRevisionsOperationDefinition,
+    ),
+    /** Returns a list of all the MSK configurations in this Region. This call returns one page. Use listConfigurationsPages to read subsequent pages. */
+    listConfigurations: bindOperation(listConfigurationsOperationDefinition),
+    /** Returns a list of Apache Kafka versions. This call returns one page. Use listKafkaVersionsPages to read subsequent pages. */
+    listKafkaVersions: bindOperation(listKafkaVersionsOperationDefinition),
+    /** Returns a list of the broker nodes in the cluster. This call returns one page. Use listNodesPages to read subsequent pages. */
+    listNodes: bindOperation(listNodesOperationDefinition),
+    /** Lists the replicators. This call returns one page. Use listReplicatorsPages to read subsequent pages. */
+    listReplicators: bindOperation(listReplicatorsOperationDefinition),
+    /** Returns a list of the Scram Secrets associated with an Amazon MSK cluster. This call returns one page. Use listScramSecretsPages to read subsequent pages. */
+    listScramSecrets: bindOperation(listScramSecretsOperationDefinition),
+    /** Returns a list of the tags associated with the specified resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Lists topic reassignment operations for a cluster. This call returns one page. Use listTopicReassignmentsPages to read subsequent pages. */
+    listTopicReassignments: bindOperation(
+      listTopicReassignmentsOperationDefinition,
+    ),
+    /** List topics in a MSK cluster. This call returns one page. Use listTopicsPages to read subsequent pages. */
+    listTopics: bindOperation(listTopicsOperationDefinition),
+    /** Returns a list of all the VPC connections in this Region. This call returns one page. Use listVpcConnectionsPages to read subsequent pages. */
+    listVpcConnections: bindOperation(listVpcConnectionsOperationDefinition),
+    /** Creates or updates the MSK cluster policy specified by the cluster Amazon Resource Name (ARN) in the request. */
+    putClusterPolicy: bindOperation(putClusterPolicyOperation()),
+    /** Reboots brokers. */
+    rebootBroker: bindOperation(rebootBrokerOperation()),
+    /** Returns empty response. Success means AWS accepted the request. */
+    rejectClientVpcConnection: bindOperation(
+      rejectClientVpcConnectionOperation(),
+    ),
+    /** Initiates topic partition reassignment between broker types in a mixed-mode cluster. */
+    startTopicReassignment: bindOperation(startTopicReassignmentOperation()),
+    /** Stops an active topic reassignment operation. */
+    stopTopicReassignment: bindOperation(stopTopicReassignmentOperation()),
+    /** Adds tags to the specified MSK resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes the tags associated with the keys that are provided in the query. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the number of broker nodes in the cluster. */
+    updateBrokerCount: bindOperation(updateBrokerCountOperation()),
+    /** Updates the EBS storage associated with MSK brokers. */
+    updateBrokerStorage: bindOperation(updateBrokerStorageOperation()),
+    /** Updates EC2 instance type. */
+    updateBrokerType: bindOperation(updateBrokerTypeOperation()),
+    /** Updates the destination configuration of an existing channel. Exactly one of icebergDestinationUpdate or s3DestinationUpdate must be supplied. */
+    updateChannel: bindOperation(updateChannelOperation()),
+    /** Updates the cluster with the configuration that is specified in the request body. */
+    updateClusterConfiguration: bindOperation(
+      updateClusterConfigurationOperation(),
+    ),
+    /** Updates the Apache Kafka version for the cluster. */
+    updateClusterKafkaVersion: bindOperation(
+      updateClusterKafkaVersionOperation(),
+    ),
+    /** Updates an MSK configuration. */
+    updateConfiguration: bindOperation(updateConfigurationOperation()),
+    /** Updates the cluster's connectivity configuration. */
+    updateConnectivity: bindOperation(updateConnectivityOperation()),
+    /** Updates the monitoring settings for the cluster. You can use this operation to specify which Apache Kafka metrics you want Amazon MSK to send to Amazon CloudWatch. You can also specify settings for open monitoring with Prometheus. */
+    updateMonitoring: bindOperation(updateMonitoringOperation()),
+    /** Use this resource to update the intelligent rebalancing status of an Amazon MSK Provisioned cluster with Express brokers. */
+    updateRebalancing: bindOperation(updateRebalancingOperation()),
+    /** Updates replication info of a replicator. */
+    updateReplicationInfo: bindOperation(updateReplicationInfoOperation()),
+    /** Updates the security settings for the cluster. You can use this operation to specify encryption and authentication on existing clusters. */
+    updateSecurity: bindOperation(updateSecurityOperation()),
+    /** Updates cluster broker volume size (or) sets cluster storage mode to TIERED. */
+    updateStorage: bindOperation(updateStorageOperation()),
+    /** Updates the configuration of the specified topic. */
+    updateTopic: bindOperation(updateTopicOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeTopicPartitionsPages: bindOperationPages(
+      describeTopicPartitionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAssessmentFindingsPages: bindOperationPages(
+      listAssessmentFindingsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAssessmentsPages: bindOperationPages(
+      listAssessmentsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listClientVpcConnectionsPages: bindOperationPages(
+      listClientVpcConnectionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listClusterOperationsPages: bindOperationPages(
+      listClusterOperationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listClusterOperationsV2Pages: bindOperationPages(
+      listClusterOperationsV2OperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listClustersPages: bindOperationPages(listClustersOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listClustersV2Pages: bindOperationPages(listClustersV2OperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConfigurationRevisionsPages: bindOperationPages(
+      listConfigurationRevisionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConfigurationsPages: bindOperationPages(
+      listConfigurationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listKafkaVersionsPages: bindOperationPages(
+      listKafkaVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listNodesPages: bindOperationPages(listNodesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listReplicatorsPages: bindOperationPages(
+      listReplicatorsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listScramSecretsPages: bindOperationPages(
+      listScramSecretsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTopicReassignmentsPages: bindOperationPages(
+      listTopicReassignmentsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTopicsPages: bindOperationPages(listTopicsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listVpcConnectionsPages: bindOperationPages(
+      listVpcConnectionsOperationDefinition,
+    ),
+  };
+});

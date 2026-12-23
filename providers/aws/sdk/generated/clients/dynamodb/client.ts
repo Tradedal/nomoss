@@ -1,9 +1,168 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  BackupInUseException,
+  BackupNotFoundException,
+  BatchExecuteStatementInput,
+  BatchExecuteStatementOutput,
+  BatchGetItemInput,
+  BatchGetItemOutput,
+  BatchWriteItemInput,
+  BatchWriteItemOutput,
+  CancelBulkOperationInput,
+  CancelBulkOperationOutput,
+  ConditionalCheckFailedException,
+  ContinuousBackupsUnavailableException,
+  CreateBackupInput,
+  CreateBackupOutput,
+  CreateGlobalTableInput,
+  CreateGlobalTableOutput,
+  CreateTableInput,
+  CreateTableOutput,
+  DeleteBackupInput,
+  DeleteBackupOutput,
+  DeleteItemInput,
+  DeleteItemOutput,
+  DeleteResourcePolicyInput,
+  DeleteResourcePolicyOutput,
+  DeleteTableInput,
+  DeleteTableOutput,
+  DescribeBackupInput,
+  DescribeBackupOutput,
+  DescribeBulkOperationInput,
+  DescribeBulkOperationOutput,
+  DescribeContinuousBackupsInput,
+  DescribeContinuousBackupsOutput,
+  DescribeContributorInsightsInput,
+  DescribeContributorInsightsOutput,
+  DescribeEndpointsRequest,
+  DescribeEndpointsResponse,
+  DescribeExportInput,
+  DescribeExportOutput,
+  DescribeGlobalTableInput,
+  DescribeGlobalTableOutput,
+  DescribeGlobalTableSettingsInput,
+  DescribeGlobalTableSettingsOutput,
+  DescribeImportInput,
+  DescribeImportOutput,
+  DescribeKinesisStreamingDestinationInput,
+  DescribeKinesisStreamingDestinationOutput,
+  DescribeLimitsInput,
+  DescribeLimitsOutput,
+  DescribeTableInput,
+  DescribeTableOutput,
+  DescribeTableReplicaAutoScalingInput,
+  DescribeTableReplicaAutoScalingOutput,
+  DescribeTimeToLiveInput,
+  DescribeTimeToLiveOutput,
+  DuplicateItemException,
+  ExecuteStatementInput,
+  ExecuteStatementOutput,
+  ExecuteTransactionInput,
+  ExecuteTransactionOutput,
+  ExportConflictException,
+  ExportNotFoundException,
+  ExportTableToPointInTimeInput,
+  ExportTableToPointInTimeOutput,
+  GetItemInput,
+  GetItemOutput,
+  GetResourcePolicyInput,
+  GetResourcePolicyOutput,
+  GlobalTableAlreadyExistsException,
+  GlobalTableNotFoundException,
+  IdempotentParameterMismatchException,
+  ImportConflictException,
+  ImportNotFoundException,
+  ImportTableInput,
+  ImportTableOutput,
+  IndexNotFoundException,
+  InternalServerError,
+  InvalidEndpointException,
+  InvalidExportTimeException,
+  InvalidRestoreTimeException,
+  ItemCollectionSizeLimitExceededException,
+  KinesisStreamingDestinationInput,
+  KinesisStreamingDestinationOutput,
+  LimitExceededException,
+  ListBackupsInput,
+  ListBackupsOutput,
+  ListBulkOperationsInput,
+  ListBulkOperationsOutput,
+  ListContributorInsightsInput,
+  ListContributorInsightsOutput,
+  ListExportsInput,
+  ListExportsOutput,
+  ListGlobalTablesInput,
+  ListGlobalTablesOutput,
+  ListImportsInput,
+  ListImportsOutput,
+  ListTablesInput,
+  ListTablesOutput,
+  ListTagsOfResourceInput,
+  ListTagsOfResourceOutput,
+  PointInTimeRecoveryUnavailableException,
+  PolicyNotFoundException,
+  ProvisionedThroughputExceededException,
+  PutItemInput,
+  PutItemOutput,
+  PutResourcePolicyInput,
+  PutResourcePolicyOutput,
+  QueryInput,
+  QueryOutput,
+  ReplicaAlreadyExistsException,
+  ReplicaNotFoundException,
+  ReplicatedWriteConflictException,
+  RequestLimitExceeded,
+  ResourceInUseException,
+  ResourceNotFoundException,
+  RestoreTableFromBackupInput,
+  RestoreTableFromBackupOutput,
+  RestoreTableToPointInTimeInput,
+  RestoreTableToPointInTimeOutput,
+  ScanInput,
+  ScanOutput,
+  SearchVectorsInput,
+  SearchVectorsOutput,
+  StartBulkPutItemsInput,
+  StartBulkPutItemsOutput,
+  TableAlreadyExistsException,
+  TableInUseException,
+  TableNotFoundException,
+  TagResourceInput,
+  ThrottlingException,
+  TransactGetItemsInput,
+  TransactGetItemsOutput,
+  TransactionCanceledException,
+  TransactionConflictException,
+  TransactionInProgressException,
+  TransactWriteItemsInput,
+  TransactWriteItemsOutput,
+  UntagResourceInput,
+  UpdateContinuousBackupsInput,
+  UpdateContinuousBackupsOutput,
+  UpdateContributorInsightsInput,
+  UpdateContributorInsightsOutput,
+  UpdateGlobalTableInput,
+  UpdateGlobalTableOutput,
+  UpdateGlobalTableSettingsInput,
+  UpdateGlobalTableSettingsOutput,
+  UpdateItemInput,
+  UpdateItemOutput,
+  UpdateKinesisStreamingDestinationInput,
+  UpdateKinesisStreamingDestinationOutput,
+  UpdateTableInput,
+  UpdateTableOutput,
+  UpdateTableReplicaAutoScalingInput,
+  UpdateTableReplicaAutoScalingOutput,
+  UpdateTimeToLiveInput,
+  UpdateTimeToLiveOutput,
+} from "./schemas.js";
 
 export const dynamoDbService: AwsServiceDefinition = {
   service: "com.amazonaws.dynamodb#DynamoDB_20120810",
@@ -18,10 +177,12 @@ export const dynamoDbService: AwsServiceDefinition = {
         "DescribeLimits",
         "ExecuteStatement",
         "ExecuteTransaction",
+        "ListBulkOperations",
         "ListGlobalTables",
         "ListTables",
         "BatchGetItem",
         "BatchWriteItem",
+        "CancelBulkOperation",
         "CreateBackup",
         "CreateGlobalTable",
         "CreateTable",
@@ -30,6 +191,7 @@ export const dynamoDbService: AwsServiceDefinition = {
         "DeleteResourcePolicy",
         "DeleteTable",
         "DescribeBackup",
+        "DescribeBulkOperation",
         "DescribeContinuousBackups",
         "DescribeContributorInsights",
         "DescribeExport",
@@ -57,6 +219,7 @@ export const dynamoDbService: AwsServiceDefinition = {
         "RestoreTableFromBackup",
         "RestoreTableToPointInTime",
         "Scan",
+        "StartBulkPutItems",
         "TagResource",
         "TransactGetItems",
         "TransactWriteItems",
@@ -329,212 +492,212 @@ export const dynamoDbService: AwsServiceDefinition = {
 const dynamoDbErrorRequestLimitExceeded = {
   name: "RequestLimitExceeded",
   retryable: null,
-  schema: Schemas.RequestLimitExceeded,
+  schema: RequestLimitExceeded,
 };
 
 const dynamoDbErrorThrottlingException = {
   name: "ThrottlingException",
   code: "Throttling",
   retryable: null,
-  schema: Schemas.ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const dynamoDbErrorInternalServerError = {
   name: "InternalServerError",
   retryable: null,
-  schema: Schemas.InternalServerError,
+  schema: InternalServerError,
 };
 
 const dynamoDbErrorProvisionedThroughputExceededException = {
   name: "ProvisionedThroughputExceededException",
   retryable: null,
-  schema: Schemas.ProvisionedThroughputExceededException,
+  schema: ProvisionedThroughputExceededException,
 };
 
 const dynamoDbErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const dynamoDbErrorInvalidEndpointException = {
   name: "InvalidEndpointException",
   retryable: null,
-  schema: Schemas.InvalidEndpointException,
+  schema: InvalidEndpointException,
 };
 
 const dynamoDbErrorItemCollectionSizeLimitExceededException = {
   name: "ItemCollectionSizeLimitExceededException",
   retryable: null,
-  schema: Schemas.ItemCollectionSizeLimitExceededException,
+  schema: ItemCollectionSizeLimitExceededException,
 };
 
 const dynamoDbErrorReplicatedWriteConflictException = {
   name: "ReplicatedWriteConflictException",
   retryable: {},
-  schema: Schemas.ReplicatedWriteConflictException,
+  schema: ReplicatedWriteConflictException,
 };
 
 const dynamoDbErrorBackupInUseException = {
   name: "BackupInUseException",
   retryable: null,
-  schema: Schemas.BackupInUseException,
+  schema: BackupInUseException,
 };
 
 const dynamoDbErrorContinuousBackupsUnavailableException = {
   name: "ContinuousBackupsUnavailableException",
   retryable: null,
-  schema: Schemas.ContinuousBackupsUnavailableException,
+  schema: ContinuousBackupsUnavailableException,
 };
 
 const dynamoDbErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas.LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const dynamoDbErrorTableInUseException = {
   name: "TableInUseException",
   retryable: null,
-  schema: Schemas.TableInUseException,
+  schema: TableInUseException,
 };
 
 const dynamoDbErrorTableNotFoundException = {
   name: "TableNotFoundException",
   retryable: null,
-  schema: Schemas.TableNotFoundException,
+  schema: TableNotFoundException,
 };
 
 const dynamoDbErrorGlobalTableAlreadyExistsException = {
   name: "GlobalTableAlreadyExistsException",
   retryable: null,
-  schema: Schemas.GlobalTableAlreadyExistsException,
+  schema: GlobalTableAlreadyExistsException,
 };
 
 const dynamoDbErrorResourceInUseException = {
   name: "ResourceInUseException",
   retryable: null,
-  schema: Schemas.ResourceInUseException,
+  schema: ResourceInUseException,
 };
 
 const dynamoDbErrorBackupNotFoundException = {
   name: "BackupNotFoundException",
   retryable: null,
-  schema: Schemas.BackupNotFoundException,
+  schema: BackupNotFoundException,
 };
 
 const dynamoDbErrorConditionalCheckFailedException = {
   name: "ConditionalCheckFailedException",
   retryable: null,
-  schema: Schemas.ConditionalCheckFailedException,
+  schema: ConditionalCheckFailedException,
 };
 
 const dynamoDbErrorTransactionConflictException = {
   name: "TransactionConflictException",
   retryable: null,
-  schema: Schemas.TransactionConflictException,
+  schema: TransactionConflictException,
 };
 
 const dynamoDbErrorPolicyNotFoundException = {
   name: "PolicyNotFoundException",
   retryable: null,
-  schema: Schemas.PolicyNotFoundException,
+  schema: PolicyNotFoundException,
 };
 
 const dynamoDbErrorExportNotFoundException = {
   name: "ExportNotFoundException",
   retryable: null,
-  schema: Schemas.ExportNotFoundException,
+  schema: ExportNotFoundException,
 };
 
 const dynamoDbErrorGlobalTableNotFoundException = {
   name: "GlobalTableNotFoundException",
   retryable: null,
-  schema: Schemas.GlobalTableNotFoundException,
+  schema: GlobalTableNotFoundException,
 };
 
 const dynamoDbErrorImportNotFoundException = {
   name: "ImportNotFoundException",
   retryable: null,
-  schema: Schemas.ImportNotFoundException,
+  schema: ImportNotFoundException,
 };
 
 const dynamoDbErrorDuplicateItemException = {
   name: "DuplicateItemException",
   retryable: null,
-  schema: Schemas.DuplicateItemException,
+  schema: DuplicateItemException,
 };
 
 const dynamoDbErrorIdempotentParameterMismatchException = {
   name: "IdempotentParameterMismatchException",
   retryable: null,
-  schema: Schemas.IdempotentParameterMismatchException,
+  schema: IdempotentParameterMismatchException,
 };
 
 const dynamoDbErrorTransactionCanceledException = {
   name: "TransactionCanceledException",
   retryable: null,
-  schema: Schemas.TransactionCanceledException,
+  schema: TransactionCanceledException,
 };
 
 const dynamoDbErrorTransactionInProgressException = {
   name: "TransactionInProgressException",
   retryable: null,
-  schema: Schemas.TransactionInProgressException,
+  schema: TransactionInProgressException,
 };
 
 const dynamoDbErrorExportConflictException = {
   name: "ExportConflictException",
   retryable: null,
-  schema: Schemas.ExportConflictException,
+  schema: ExportConflictException,
 };
 
 const dynamoDbErrorInvalidExportTimeException = {
   name: "InvalidExportTimeException",
   retryable: null,
-  schema: Schemas.InvalidExportTimeException,
+  schema: InvalidExportTimeException,
 };
 
 const dynamoDbErrorPointInTimeRecoveryUnavailableException = {
   name: "PointInTimeRecoveryUnavailableException",
   retryable: null,
-  schema: Schemas.PointInTimeRecoveryUnavailableException,
+  schema: PointInTimeRecoveryUnavailableException,
 };
 
 const dynamoDbErrorImportConflictException = {
   name: "ImportConflictException",
   retryable: null,
-  schema: Schemas.ImportConflictException,
+  schema: ImportConflictException,
 };
 
 const dynamoDbErrorTableAlreadyExistsException = {
   name: "TableAlreadyExistsException",
   retryable: null,
-  schema: Schemas.TableAlreadyExistsException,
+  schema: TableAlreadyExistsException,
 };
 
 const dynamoDbErrorInvalidRestoreTimeException = {
   name: "InvalidRestoreTimeException",
   retryable: null,
-  schema: Schemas.InvalidRestoreTimeException,
+  schema: InvalidRestoreTimeException,
 };
 
 const dynamoDbErrorReplicaAlreadyExistsException = {
   name: "ReplicaAlreadyExistsException",
   retryable: null,
-  schema: Schemas.ReplicaAlreadyExistsException,
+  schema: ReplicaAlreadyExistsException,
 };
 
 const dynamoDbErrorReplicaNotFoundException = {
   name: "ReplicaNotFoundException",
   retryable: null,
-  schema: Schemas.ReplicaNotFoundException,
+  schema: ReplicaNotFoundException,
 };
 
 const dynamoDbErrorIndexNotFoundException = {
   name: "IndexNotFoundException",
   retryable: null,
-  schema: Schemas.IndexNotFoundException,
+  schema: IndexNotFoundException,
 };
 
 const batchExecuteStatementOperation = () =>
@@ -547,14 +710,14 @@ const batchExecuteStatementOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.BatchExecuteStatementInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchExecuteStatementInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.BatchExecuteStatementInput,
-    output: Schemas.BatchExecuteStatementOutput,
+    input: BatchExecuteStatementInput,
+    output: BatchExecuteStatementOutput,
     errors: [
       dynamoDbErrorRequestLimitExceeded,
       dynamoDbErrorThrottlingException,
@@ -572,14 +735,14 @@ const batchGetItemOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.BatchGetItemInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetItemInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.BatchGetItemInput,
-    output: Schemas.BatchGetItemOutput,
+    input: BatchGetItemInput,
+    output: BatchGetItemOutput,
     errors: [
       dynamoDbErrorProvisionedThroughputExceededException,
       dynamoDbErrorRequestLimitExceeded,
@@ -600,14 +763,14 @@ const batchWriteItemOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.BatchWriteItemInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchWriteItemInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.BatchWriteItemInput,
-    output: Schemas.BatchWriteItemOutput,
+    input: BatchWriteItemInput,
+    output: BatchWriteItemOutput,
     errors: [
       dynamoDbErrorItemCollectionSizeLimitExceededException,
       dynamoDbErrorProvisionedThroughputExceededException,
@@ -617,6 +780,30 @@ const batchWriteItemOperation = () =>
       dynamoDbErrorThrottlingException,
       dynamoDbErrorInvalidEndpointException,
       dynamoDbErrorInternalServerError,
+    ],
+  }) as const;
+
+const cancelBulkOperationOperation = () =>
+  ({
+    name: "CancelBulkOperation",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "DynamoDB_20120810.CancelBulkOperation",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: CancelBulkOperationInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: CancelBulkOperationInput,
+    output: CancelBulkOperationOutput,
+    errors: [
+      dynamoDbErrorResourceNotFoundException,
+      dynamoDbErrorInvalidEndpointException,
     ],
   }) as const;
 
@@ -630,14 +817,14 @@ const createBackupOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.CreateBackupInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateBackupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.CreateBackupInput,
-    output: Schemas.CreateBackupOutput,
+    input: CreateBackupInput,
+    output: CreateBackupOutput,
     errors: [
       dynamoDbErrorBackupInUseException,
       dynamoDbErrorContinuousBackupsUnavailableException,
@@ -659,14 +846,14 @@ const createGlobalTableOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.CreateGlobalTableInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateGlobalTableInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.CreateGlobalTableInput,
-    output: Schemas.CreateGlobalTableOutput,
+    input: CreateGlobalTableInput,
+    output: CreateGlobalTableOutput,
     errors: [
       dynamoDbErrorGlobalTableAlreadyExistsException,
       dynamoDbErrorLimitExceededException,
@@ -686,14 +873,14 @@ const createTableOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.CreateTableInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateTableInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.CreateTableInput,
-    output: Schemas.CreateTableOutput,
+    input: CreateTableInput,
+    output: CreateTableOutput,
     errors: [
       dynamoDbErrorLimitExceededException,
       dynamoDbErrorResourceInUseException,
@@ -712,14 +899,14 @@ const deleteBackupOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DeleteBackupInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteBackupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DeleteBackupInput,
-    output: Schemas.DeleteBackupOutput,
+    input: DeleteBackupInput,
+    output: DeleteBackupOutput,
     errors: [
       dynamoDbErrorBackupInUseException,
       dynamoDbErrorBackupNotFoundException,
@@ -739,14 +926,14 @@ const deleteItemOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DeleteItemInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteItemInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DeleteItemInput,
-    output: Schemas.DeleteItemOutput,
+    input: DeleteItemInput,
+    output: DeleteItemOutput,
     errors: [
       dynamoDbErrorConditionalCheckFailedException,
       dynamoDbErrorItemCollectionSizeLimitExceededException,
@@ -771,14 +958,14 @@ const deleteResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DeleteResourcePolicyInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteResourcePolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DeleteResourcePolicyInput,
-    output: Schemas.DeleteResourcePolicyOutput,
+    input: DeleteResourcePolicyInput,
+    output: DeleteResourcePolicyOutput,
     errors: [
       dynamoDbErrorLimitExceededException,
       dynamoDbErrorPolicyNotFoundException,
@@ -799,14 +986,14 @@ const deleteTableOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DeleteTableInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteTableInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DeleteTableInput,
-    output: Schemas.DeleteTableOutput,
+    input: DeleteTableInput,
+    output: DeleteTableOutput,
     errors: [
       dynamoDbErrorLimitExceededException,
       dynamoDbErrorResourceInUseException,
@@ -826,18 +1013,42 @@ const describeBackupOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeBackupInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeBackupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeBackupInput,
-    output: Schemas.DescribeBackupOutput,
+    input: DescribeBackupInput,
+    output: DescribeBackupOutput,
     errors: [
       dynamoDbErrorBackupNotFoundException,
       dynamoDbErrorInvalidEndpointException,
       dynamoDbErrorInternalServerError,
+    ],
+  }) as const;
+
+const describeBulkOperationOperation = () =>
+  ({
+    name: "DescribeBulkOperation",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "DynamoDB_20120810.DescribeBulkOperation",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: DescribeBulkOperationInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: DescribeBulkOperationInput,
+    output: DescribeBulkOperationOutput,
+    errors: [
+      dynamoDbErrorResourceNotFoundException,
+      dynamoDbErrorInvalidEndpointException,
     ],
   }) as const;
 
@@ -851,14 +1062,14 @@ const describeContinuousBackupsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeContinuousBackupsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeContinuousBackupsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeContinuousBackupsInput,
-    output: Schemas.DescribeContinuousBackupsOutput,
+    input: DescribeContinuousBackupsInput,
+    output: DescribeContinuousBackupsOutput,
     errors: [
       dynamoDbErrorTableNotFoundException,
       dynamoDbErrorInvalidEndpointException,
@@ -876,14 +1087,14 @@ const describeContributorInsightsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeContributorInsightsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeContributorInsightsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeContributorInsightsInput,
-    output: Schemas.DescribeContributorInsightsOutput,
+    input: DescribeContributorInsightsInput,
+    output: DescribeContributorInsightsOutput,
     errors: [
       dynamoDbErrorResourceNotFoundException,
       dynamoDbErrorInternalServerError,
@@ -900,14 +1111,14 @@ const describeEndpointsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeEndpointsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeEndpointsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeEndpointsRequest,
-    output: Schemas.DescribeEndpointsResponse,
+    input: DescribeEndpointsRequest,
+    output: DescribeEndpointsResponse,
     errors: [],
   }) as const;
 
@@ -921,14 +1132,14 @@ const describeExportOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeExportInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeExportInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeExportInput,
-    output: Schemas.DescribeExportOutput,
+    input: DescribeExportInput,
+    output: DescribeExportOutput,
     errors: [
       dynamoDbErrorExportNotFoundException,
       dynamoDbErrorLimitExceededException,
@@ -946,14 +1157,14 @@ const describeGlobalTableOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeGlobalTableInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeGlobalTableInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeGlobalTableInput,
-    output: Schemas.DescribeGlobalTableOutput,
+    input: DescribeGlobalTableInput,
+    output: DescribeGlobalTableOutput,
     errors: [
       dynamoDbErrorGlobalTableNotFoundException,
       dynamoDbErrorInvalidEndpointException,
@@ -971,14 +1182,14 @@ const describeGlobalTableSettingsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeGlobalTableSettingsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeGlobalTableSettingsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeGlobalTableSettingsInput,
-    output: Schemas.DescribeGlobalTableSettingsOutput,
+    input: DescribeGlobalTableSettingsInput,
+    output: DescribeGlobalTableSettingsOutput,
     errors: [
       dynamoDbErrorGlobalTableNotFoundException,
       dynamoDbErrorInvalidEndpointException,
@@ -996,14 +1207,14 @@ const describeImportOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeImportInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeImportInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeImportInput,
-    output: Schemas.DescribeImportOutput,
+    input: DescribeImportInput,
+    output: DescribeImportOutput,
     errors: [dynamoDbErrorImportNotFoundException],
   }) as const;
 
@@ -1017,14 +1228,14 @@ const describeKinesisStreamingDestinationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeKinesisStreamingDestinationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeKinesisStreamingDestinationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeKinesisStreamingDestinationInput,
-    output: Schemas.DescribeKinesisStreamingDestinationOutput,
+    input: DescribeKinesisStreamingDestinationInput,
+    output: DescribeKinesisStreamingDestinationOutput,
     errors: [
       dynamoDbErrorResourceNotFoundException,
       dynamoDbErrorInvalidEndpointException,
@@ -1042,14 +1253,14 @@ const describeLimitsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeLimitsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeLimitsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeLimitsInput,
-    output: Schemas.DescribeLimitsOutput,
+    input: DescribeLimitsInput,
+    output: DescribeLimitsOutput,
     errors: [
       dynamoDbErrorInvalidEndpointException,
       dynamoDbErrorInternalServerError,
@@ -1066,14 +1277,14 @@ const describeTableOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeTableInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeTableInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeTableInput,
-    output: Schemas.DescribeTableOutput,
+    input: DescribeTableInput,
+    output: DescribeTableOutput,
     errors: [
       dynamoDbErrorResourceNotFoundException,
       dynamoDbErrorInvalidEndpointException,
@@ -1091,14 +1302,14 @@ const describeTableReplicaAutoScalingOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeTableReplicaAutoScalingInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeTableReplicaAutoScalingInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeTableReplicaAutoScalingInput,
-    output: Schemas.DescribeTableReplicaAutoScalingOutput,
+    input: DescribeTableReplicaAutoScalingInput,
+    output: DescribeTableReplicaAutoScalingOutput,
     errors: [
       dynamoDbErrorResourceNotFoundException,
       dynamoDbErrorInternalServerError,
@@ -1115,14 +1326,14 @@ const describeTimeToLiveOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeTimeToLiveInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeTimeToLiveInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeTimeToLiveInput,
-    output: Schemas.DescribeTimeToLiveOutput,
+    input: DescribeTimeToLiveInput,
+    output: DescribeTimeToLiveOutput,
     errors: [
       dynamoDbErrorResourceNotFoundException,
       dynamoDbErrorInvalidEndpointException,
@@ -1140,14 +1351,14 @@ const disableKinesisStreamingDestinationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.KinesisStreamingDestinationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: KinesisStreamingDestinationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.KinesisStreamingDestinationInput,
-    output: Schemas.KinesisStreamingDestinationOutput,
+    input: KinesisStreamingDestinationInput,
+    output: KinesisStreamingDestinationOutput,
     errors: [
       dynamoDbErrorLimitExceededException,
       dynamoDbErrorResourceInUseException,
@@ -1167,14 +1378,14 @@ const enableKinesisStreamingDestinationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.KinesisStreamingDestinationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: KinesisStreamingDestinationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.KinesisStreamingDestinationInput,
-    output: Schemas.KinesisStreamingDestinationOutput,
+    input: KinesisStreamingDestinationInput,
+    output: KinesisStreamingDestinationOutput,
     errors: [
       dynamoDbErrorLimitExceededException,
       dynamoDbErrorResourceInUseException,
@@ -1194,14 +1405,14 @@ const executeStatementOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.ExecuteStatementInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ExecuteStatementInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ExecuteStatementInput,
-    output: Schemas.ExecuteStatementOutput,
+    input: ExecuteStatementInput,
+    output: ExecuteStatementOutput,
     errors: [
       dynamoDbErrorConditionalCheckFailedException,
       dynamoDbErrorDuplicateItemException,
@@ -1226,14 +1437,14 @@ const executeTransactionOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas.ExecuteTransactionInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ExecuteTransactionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ExecuteTransactionInput,
-    output: Schemas.ExecuteTransactionOutput,
+    input: ExecuteTransactionInput,
+    output: ExecuteTransactionOutput,
     errors: [
       dynamoDbErrorIdempotentParameterMismatchException,
       dynamoDbErrorProvisionedThroughputExceededException,
@@ -1257,14 +1468,14 @@ const exportTableToPointInTimeOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas.ExportTableToPointInTimeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ExportTableToPointInTimeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ExportTableToPointInTimeInput,
-    output: Schemas.ExportTableToPointInTimeOutput,
+    input: ExportTableToPointInTimeInput,
+    output: ExportTableToPointInTimeOutput,
     errors: [
       dynamoDbErrorExportConflictException,
       dynamoDbErrorInvalidExportTimeException,
@@ -1285,14 +1496,14 @@ const getItemOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.GetItemInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetItemInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.GetItemInput,
-    output: Schemas.GetItemOutput,
+    input: GetItemInput,
+    output: GetItemOutput,
     errors: [
       dynamoDbErrorProvisionedThroughputExceededException,
       dynamoDbErrorRequestLimitExceeded,
@@ -1313,14 +1524,14 @@ const getResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.GetResourcePolicyInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResourcePolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.GetResourcePolicyInput,
-    output: Schemas.GetResourcePolicyOutput,
+    input: GetResourcePolicyInput,
+    output: GetResourcePolicyOutput,
     errors: [
       dynamoDbErrorPolicyNotFoundException,
       dynamoDbErrorResourceNotFoundException,
@@ -1340,14 +1551,14 @@ const importTableOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas.ImportTableInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ImportTableInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ImportTableInput,
-    output: Schemas.ImportTableOutput,
+    input: ImportTableInput,
+    output: ImportTableOutput,
     errors: [
       dynamoDbErrorImportConflictException,
       dynamoDbErrorLimitExceededException,
@@ -1365,18 +1576,43 @@ const listBackupsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.ListBackupsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListBackupsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ListBackupsInput,
-    output: Schemas.ListBackupsOutput,
+    input: ListBackupsInput,
+    output: ListBackupsOutput,
     errors: [
       dynamoDbErrorInvalidEndpointException,
       dynamoDbErrorInternalServerError,
     ],
+  }) as const;
+
+const listBulkOperationsOperation = () =>
+  ({
+    name: "ListBulkOperations",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "DynamoDB_20120810.ListBulkOperations",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListBulkOperationsInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: ListBulkOperationsInput,
+    output: ListBulkOperationsOutput,
+    errors: [dynamoDbErrorInvalidEndpointException],
   }) as const;
 
 const listContributorInsightsOperation = () =>
@@ -1393,14 +1629,14 @@ const listContributorInsightsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListContributorInsightsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListContributorInsightsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ListContributorInsightsInput,
-    output: Schemas.ListContributorInsightsOutput,
+    input: ListContributorInsightsInput,
+    output: ListContributorInsightsOutput,
     errors: [
       dynamoDbErrorResourceNotFoundException,
       dynamoDbErrorInternalServerError,
@@ -1421,14 +1657,14 @@ const listExportsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListExportsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListExportsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ListExportsInput,
-    output: Schemas.ListExportsOutput,
+    input: ListExportsInput,
+    output: ListExportsOutput,
     errors: [
       dynamoDbErrorLimitExceededException,
       dynamoDbErrorInternalServerError,
@@ -1445,14 +1681,14 @@ const listGlobalTablesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.ListGlobalTablesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListGlobalTablesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ListGlobalTablesInput,
-    output: Schemas.ListGlobalTablesOutput,
+    input: ListGlobalTablesInput,
+    output: ListGlobalTablesOutput,
     errors: [
       dynamoDbErrorInvalidEndpointException,
       dynamoDbErrorInternalServerError,
@@ -1473,14 +1709,14 @@ const listImportsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListImportsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListImportsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ListImportsInput,
-    output: Schemas.ListImportsOutput,
+    input: ListImportsInput,
+    output: ListImportsOutput,
     errors: [dynamoDbErrorLimitExceededException],
   }) as const;
 
@@ -1498,14 +1734,14 @@ const listTablesOperation = () =>
       outputToken: "LastEvaluatedTableName",
     },
     requestFields: {
-      payload: Schemas.ListTablesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTablesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ListTablesInput,
-    output: Schemas.ListTablesOutput,
+    input: ListTablesInput,
+    output: ListTablesOutput,
     errors: [
       dynamoDbErrorInvalidEndpointException,
       dynamoDbErrorInternalServerError,
@@ -1522,14 +1758,14 @@ const listTagsOfResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.ListTagsOfResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsOfResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ListTagsOfResourceInput,
-    output: Schemas.ListTagsOfResourceOutput,
+    input: ListTagsOfResourceInput,
+    output: ListTagsOfResourceOutput,
     errors: [
       dynamoDbErrorResourceNotFoundException,
       dynamoDbErrorInvalidEndpointException,
@@ -1547,14 +1783,14 @@ const putItemOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.PutItemInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutItemInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.PutItemInput,
-    output: Schemas.PutItemOutput,
+    input: PutItemInput,
+    output: PutItemOutput,
     errors: [
       dynamoDbErrorConditionalCheckFailedException,
       dynamoDbErrorItemCollectionSizeLimitExceededException,
@@ -1579,14 +1815,14 @@ const putResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.PutResourcePolicyInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutResourcePolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.PutResourcePolicyInput,
-    output: Schemas.PutResourcePolicyOutput,
+    input: PutResourcePolicyInput,
+    output: PutResourcePolicyOutput,
     errors: [
       dynamoDbErrorLimitExceededException,
       dynamoDbErrorPolicyNotFoundException,
@@ -1611,14 +1847,14 @@ const queryOperation = () =>
       outputToken: "LastEvaluatedKey",
     },
     requestFields: {
-      payload: Schemas.QueryInput.pipe(
-        HttpApiSchema.asJson({
+      payload: QueryInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.QueryInput,
-    output: Schemas.QueryOutput,
+    input: QueryInput,
+    output: QueryOutput,
     errors: [
       dynamoDbErrorProvisionedThroughputExceededException,
       dynamoDbErrorRequestLimitExceeded,
@@ -1639,14 +1875,14 @@ const restoreTableFromBackupOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.RestoreTableFromBackupInput.pipe(
-        HttpApiSchema.asJson({
+      payload: RestoreTableFromBackupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.RestoreTableFromBackupInput,
-    output: Schemas.RestoreTableFromBackupOutput,
+    input: RestoreTableFromBackupInput,
+    output: RestoreTableFromBackupOutput,
     errors: [
       dynamoDbErrorBackupInUseException,
       dynamoDbErrorBackupNotFoundException,
@@ -1668,14 +1904,14 @@ const restoreTableToPointInTimeOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.RestoreTableToPointInTimeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: RestoreTableToPointInTimeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.RestoreTableToPointInTimeInput,
-    output: Schemas.RestoreTableToPointInTimeOutput,
+    input: RestoreTableToPointInTimeInput,
+    output: RestoreTableToPointInTimeOutput,
     errors: [
       dynamoDbErrorInvalidRestoreTimeException,
       dynamoDbErrorLimitExceededException,
@@ -1702,14 +1938,14 @@ const scanOperation = () =>
       outputToken: "LastEvaluatedKey",
     },
     requestFields: {
-      payload: Schemas.ScanInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ScanInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ScanInput,
-    output: Schemas.ScanOutput,
+    input: ScanInput,
+    output: ScanOutput,
     errors: [
       dynamoDbErrorProvisionedThroughputExceededException,
       dynamoDbErrorRequestLimitExceeded,
@@ -1730,19 +1966,47 @@ const searchVectorsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.SearchVectorsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: SearchVectorsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.SearchVectorsInput,
-    output: Schemas.SearchVectorsOutput,
+    input: SearchVectorsInput,
+    output: SearchVectorsOutput,
     errors: [
       dynamoDbErrorRequestLimitExceeded,
       dynamoDbErrorResourceNotFoundException,
       dynamoDbErrorThrottlingException,
       dynamoDbErrorInternalServerError,
+    ],
+  }) as const;
+
+const startBulkPutItemsOperation = () =>
+  ({
+    name: "StartBulkPutItems",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "DynamoDB_20120810.StartBulkPutItems",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: StartBulkPutItemsInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: StartBulkPutItemsInput,
+    output: StartBulkPutItemsOutput,
+    errors: [
+      dynamoDbErrorIdempotentParameterMismatchException,
+      dynamoDbErrorLimitExceededException,
+      dynamoDbErrorResourceInUseException,
+      dynamoDbErrorResourceNotFoundException,
+      dynamoDbErrorInvalidEndpointException,
     ],
   }) as const;
 
@@ -1756,13 +2020,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.TagResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: TagResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.TagResourceInput,
+    input: TagResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       dynamoDbErrorLimitExceededException,
@@ -1783,14 +2047,14 @@ const transactGetItemsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.TransactGetItemsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: TransactGetItemsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.TransactGetItemsInput,
-    output: Schemas.TransactGetItemsOutput,
+    input: TransactGetItemsInput,
+    output: TransactGetItemsOutput,
     errors: [
       dynamoDbErrorProvisionedThroughputExceededException,
       dynamoDbErrorRequestLimitExceeded,
@@ -1813,14 +2077,14 @@ const transactWriteItemsOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas.TransactWriteItemsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: TransactWriteItemsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.TransactWriteItemsInput,
-    output: Schemas.TransactWriteItemsOutput,
+    input: TransactWriteItemsInput,
+    output: TransactWriteItemsOutput,
     errors: [
       dynamoDbErrorIdempotentParameterMismatchException,
       dynamoDbErrorProvisionedThroughputExceededException,
@@ -1844,13 +2108,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.UntagResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.UntagResourceInput,
+    input: UntagResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       dynamoDbErrorLimitExceededException,
@@ -1871,14 +2135,14 @@ const updateContinuousBackupsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.UpdateContinuousBackupsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateContinuousBackupsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.UpdateContinuousBackupsInput,
-    output: Schemas.UpdateContinuousBackupsOutput,
+    input: UpdateContinuousBackupsInput,
+    output: UpdateContinuousBackupsOutput,
     errors: [
       dynamoDbErrorContinuousBackupsUnavailableException,
       dynamoDbErrorTableNotFoundException,
@@ -1897,14 +2161,14 @@ const updateContributorInsightsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.UpdateContributorInsightsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateContributorInsightsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.UpdateContributorInsightsInput,
-    output: Schemas.UpdateContributorInsightsOutput,
+    input: UpdateContributorInsightsInput,
+    output: UpdateContributorInsightsOutput,
     errors: [
       dynamoDbErrorResourceNotFoundException,
       dynamoDbErrorInternalServerError,
@@ -1921,14 +2185,14 @@ const updateGlobalTableOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.UpdateGlobalTableInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateGlobalTableInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.UpdateGlobalTableInput,
-    output: Schemas.UpdateGlobalTableOutput,
+    input: UpdateGlobalTableInput,
+    output: UpdateGlobalTableOutput,
     errors: [
       dynamoDbErrorGlobalTableNotFoundException,
       dynamoDbErrorReplicaAlreadyExistsException,
@@ -1949,14 +2213,14 @@ const updateGlobalTableSettingsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.UpdateGlobalTableSettingsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateGlobalTableSettingsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.UpdateGlobalTableSettingsInput,
-    output: Schemas.UpdateGlobalTableSettingsOutput,
+    input: UpdateGlobalTableSettingsInput,
+    output: UpdateGlobalTableSettingsOutput,
     errors: [
       dynamoDbErrorGlobalTableNotFoundException,
       dynamoDbErrorIndexNotFoundException,
@@ -1978,14 +2242,14 @@ const updateItemOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.UpdateItemInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateItemInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.UpdateItemInput,
-    output: Schemas.UpdateItemOutput,
+    input: UpdateItemInput,
+    output: UpdateItemOutput,
     errors: [
       dynamoDbErrorConditionalCheckFailedException,
       dynamoDbErrorItemCollectionSizeLimitExceededException,
@@ -2010,14 +2274,14 @@ const updateKinesisStreamingDestinationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.UpdateKinesisStreamingDestinationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateKinesisStreamingDestinationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.UpdateKinesisStreamingDestinationInput,
-    output: Schemas.UpdateKinesisStreamingDestinationOutput,
+    input: UpdateKinesisStreamingDestinationInput,
+    output: UpdateKinesisStreamingDestinationOutput,
     errors: [
       dynamoDbErrorLimitExceededException,
       dynamoDbErrorResourceInUseException,
@@ -2037,14 +2301,14 @@ const updateTableOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.UpdateTableInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateTableInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.UpdateTableInput,
-    output: Schemas.UpdateTableOutput,
+    input: UpdateTableInput,
+    output: UpdateTableOutput,
     errors: [
       dynamoDbErrorLimitExceededException,
       dynamoDbErrorResourceInUseException,
@@ -2064,14 +2328,14 @@ const updateTableReplicaAutoScalingOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.UpdateTableReplicaAutoScalingInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateTableReplicaAutoScalingInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.UpdateTableReplicaAutoScalingInput,
-    output: Schemas.UpdateTableReplicaAutoScalingOutput,
+    input: UpdateTableReplicaAutoScalingInput,
+    output: UpdateTableReplicaAutoScalingOutput,
     errors: [
       dynamoDbErrorLimitExceededException,
       dynamoDbErrorResourceInUseException,
@@ -2090,14 +2354,14 @@ const updateTimeToLiveOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.UpdateTimeToLiveInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateTimeToLiveInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.UpdateTimeToLiveInput,
-    output: Schemas.UpdateTimeToLiveOutput,
+    input: UpdateTimeToLiveInput,
+    output: UpdateTimeToLiveOutput,
     errors: [
       dynamoDbErrorLimitExceededException,
       dynamoDbErrorResourceInUseException,
@@ -2109,115 +2373,127 @@ const updateTimeToLiveOperation = () =>
 
 /** This operation allows you to perform batch reads or writes on data stored in DynamoDB, using PartiQL. Each read statement in a BatchExecuteStatement must specify an equality condition on all key attributes. This enforces that each SELECT statement in a batch returns at most a single item. For more information, see Running batch operations with PartiQL for DynamoDB . */
 export const makeBatchExecuteStatement = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(batchExecuteStatementOperation()),
   );
 
 /** The BatchGetItem operation returns the attributes of one or more items from one or more tables. You identify requested items by primary key. */
 export const makeBatchGetItem = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(batchGetItemOperation()),
   );
 
 /** The BatchWriteItem operation puts or deletes multiple items in one or more tables. A single call to BatchWriteItem can transmit up to 16MB of data over the network, consisting of up to 25 item put or delete operations. While individual items can be up to 400 KB once stored, it's important to note that an item's representation might be greater than 400KB while being sent in DynamoDB's JSON format for the API call. For more details on this distinction, see Naming Rules and Data Types. */
 export const makeBatchWriteItem = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(batchWriteItemOperation()),
+  );
+
+/** Cancels an in-progress bulk operation asynchronously. Cancellation doesn't remove items that the operation has already written. Use DescribeBulkOperation to monitor the operation until it reaches a terminal status. */
+export const makeCancelBulkOperation = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(dynamoDbService)(cancelBulkOperationOperation()),
   );
 
 /** Creates a backup for an existing table. */
 export const makeCreateBackup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(createBackupOperation()),
   );
 
 /** Creates a global table from an existing table. A global table creates a replication relationship between two or more DynamoDB tables with the same table name in the provided Regions. */
 export const makeCreateGlobalTable = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(createGlobalTableOperation()),
   );
 
 /** The CreateTable operation adds a new table to your account. In an Amazon Web Services account, table names must be unique within each Region. That is, you can have two tables with same name if you create the tables in different Regions. */
 export const makeCreateTable = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(createTableOperation()),
   );
 
 /** Deletes an existing backup of a table. */
 export const makeDeleteBackup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(deleteBackupOperation()),
   );
 
 /** Deletes a single item in a table by primary key. You can perform a conditional delete operation that deletes the item if it exists, or if it has an expected attribute value. */
 export const makeDeleteItem = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(deleteItemOperation()),
   );
 
 /** Deletes the resource-based policy attached to the resource, which can be a table or stream. */
 export const makeDeleteResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(deleteResourcePolicyOperation()),
   );
 
 /** The DeleteTable operation deletes a table and all of its items. After a DeleteTable request, the specified table is in the DELETING state until DynamoDB completes the deletion. If the table is in the ACTIVE state, you can delete it. If a table is in CREATING or UPDATING states, then DynamoDB returns a ResourceInUseException. If the specified table does not exist, DynamoDB returns a ResourceNotFoundException. If table is already in the DELETING state, no error is returned. */
 export const makeDeleteTable = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(deleteTableOperation()),
   );
 
 /** Describes an existing backup of a table. */
 export const makeDescribeBackup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(describeBackupOperation()),
+  );
+
+/** Describes the specified bulk operation. */
+export const makeDescribeBulkOperation = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(dynamoDbService)(describeBulkOperationOperation()),
   );
 
 /** Checks the status of continuous backups and point in time recovery on the specified table. Continuous backups are ENABLED on all tables at table creation. If point in time recovery is enabled, PointInTimeRecoveryStatus will be set to ENABLED. */
 export const makeDescribeContinuousBackups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(describeContinuousBackupsOperation()),
   );
 
 /** Returns information about contributor insights for a given table or global secondary index. */
 export const makeDescribeContributorInsights = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(describeContributorInsightsOperation()),
   );
 
 /** Returns the regional endpoint information. For more information on policy permissions, please see Internetwork traffic privacy. */
 export const makeDescribeEndpoints = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(describeEndpointsOperation()),
   );
 
 /** Describes an existing table export. */
 export const makeDescribeExport = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(describeExportOperation()),
   );
 
 /** Returns information about the specified global table. */
 export const makeDescribeGlobalTable = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(describeGlobalTableOperation()),
   );
 
 /** Describes Region-specific settings for a global table. */
 export const makeDescribeGlobalTableSettings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(describeGlobalTableSettingsOperation()),
   );
 
 /** Represents the properties of the import. */
 export const makeDescribeImport = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(describeImportOperation()),
   );
 
 /** Returns information about the status of Kinesis streaming. */
 export const makeDescribeKinesisStreamingDestination = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(
       describeKinesisStreamingDestinationOperation(),
     ),
@@ -2225,19 +2501,19 @@ export const makeDescribeKinesisStreamingDestination = () =>
 
 /** Returns the current provisioned-capacity quotas for your Amazon Web Services account in a Region, both for the Region as a whole and for any one DynamoDB table that you create there. */
 export const makeDescribeLimits = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(describeLimitsOperation()),
   );
 
 /** Returns information about the table, including the current status of the table, when it was created, the primary key schema, and any indexes on the table. */
 export const makeDescribeTable = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(describeTableOperation()),
   );
 
 /** Describes auto scaling settings across replicas of the global table at once. */
 export const makeDescribeTableReplicaAutoScaling = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(
       describeTableReplicaAutoScalingOperation(),
     ),
@@ -2245,13 +2521,13 @@ export const makeDescribeTableReplicaAutoScaling = () =>
 
 /** Gives a description of the Time to Live (TTL) status on the specified table. */
 export const makeDescribeTimeToLive = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(describeTimeToLiveOperation()),
   );
 
 /** Stops replication from the DynamoDB table to the Kinesis data stream. This is done without deleting either of the resources. */
 export const makeDisableKinesisStreamingDestination = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(
       disableKinesisStreamingDestinationOperation(),
     ),
@@ -2259,7 +2535,7 @@ export const makeDisableKinesisStreamingDestination = () =>
 
 /** Starts table data replication to the specified Kinesis data stream at a timestamp chosen during the enable workflow. If this operation doesn't return results immediately, use DescribeKinesisStreamingDestination to check if streaming to the Kinesis data stream is ACTIVE. */
 export const makeEnableKinesisStreamingDestination = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(
       enableKinesisStreamingDestinationOperation(),
     ),
@@ -2267,181 +2543,193 @@ export const makeEnableKinesisStreamingDestination = () =>
 
 /** This operation allows you to perform reads and singleton writes on data stored in DynamoDB, using PartiQL. */
 export const makeExecuteStatement = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(executeStatementOperation()),
   );
 
 /** This operation allows you to perform transactional reads or writes on data stored in DynamoDB, using PartiQL. */
 export const makeExecuteTransaction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(executeTransactionOperation()),
   );
 
 /** Exports table data to an S3 bucket. The table must have point in time recovery enabled, and you can export data from any time within the point in time recovery window. */
 export const makeExportTableToPointInTime = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(exportTableToPointInTimeOperation()),
   );
 
 /** The GetItem operation returns a set of attributes for the item with the given primary key. If there is no matching item, GetItem does not return any data and there will be no Item element in the response. */
 export const makeGetItem = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(getItemOperation()),
   );
 
 /** Returns the resource-based policy document attached to the resource, which can be a table or stream, in JSON format. */
 export const makeGetResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(getResourcePolicyOperation()),
   );
 
 /** Imports table data from an S3 bucket. */
 export const makeImportTable = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(importTableOperation()),
   );
 
 /** List DynamoDB backups that are associated with an Amazon Web Services account and weren't made with Amazon Web Services Backup. To list these backups for a given table, specify TableName. ListBackups returns a paginated list of results with at most 1 MB worth of items in a page. You can also specify a maximum number of entries to be returned in a page. */
 export const makeListBackups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(listBackupsOperation()),
+  );
+
+/** Lists bulk operations that started within the past 90 days for the current Amazon Web Services account and Amazon Web Services Region, with the most recent operations first. Results are paginated. Use the NextToken parameter to retrieve additional results. This call returns one page. Use listBulkOperationsPages to read subsequent pages. */
+export const makeListBulkOperations = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(dynamoDbService)(listBulkOperationsOperation()),
   );
 
 /** Returns a list of ContributorInsightsSummary for a table and all its global secondary indexes. This call returns one page. Use listContributorInsightsPages to read subsequent pages. */
 export const makeListContributorInsights = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(listContributorInsightsOperation()),
   );
 
 /** Lists completed exports within the past 90 days, in reverse alphanumeric order of ExportArn. This call returns one page. Use listExportsPages to read subsequent pages. */
 export const makeListExports = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(listExportsOperation()),
   );
 
 /** Lists all global tables that have a replica in the specified Region. */
 export const makeListGlobalTables = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(listGlobalTablesOperation()),
   );
 
 /** Lists completed imports within the past 90 days. This call returns one page. Use listImportsPages to read subsequent pages. */
 export const makeListImports = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(listImportsOperation()),
   );
 
 /** Returns an array of table names associated with the current account and endpoint. The output from ListTables is paginated, with each page returning a maximum of 100 table names. This call returns one page. Use listTablesPages to read subsequent pages. */
 export const makeListTables = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(listTablesOperation()),
   );
 
 /** List all tags on an Amazon DynamoDB resource. You can call ListTagsOfResource up to 10 times per second, per account. */
 export const makeListTagsOfResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(listTagsOfResourceOperation()),
   );
 
 /** Creates a new item, or replaces an old item with a new item. If an item that has the same primary key as the new item already exists in the specified table, the new item completely replaces the existing item. You can perform a conditional put operation (add a new item if one with the specified primary key doesn't exist), or replace an existing item if it has certain attribute values. You can return the item's attribute values in the same operation, using the ReturnValues parameter. */
 export const makePutItem = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(putItemOperation()),
   );
 
 /** Attaches a resource-based policy document to the resource, which can be a table or stream. When you attach a resource-based policy using this API, the policy application is eventually consistent . */
 export const makePutResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(putResourcePolicyOperation()),
   );
 
 /** You must provide the name of the partition key attribute and a single value for that attribute. Query returns all items with that partition key value. Optionally, you can provide a sort key attribute and use a comparison operator to refine the search results. This call returns one page. Use queryPages to read subsequent pages. */
 export const makeQuery = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(queryOperation()),
   );
 
 /** Creates a new table from an existing backup. Any number of users can execute up to 50 concurrent restores (any type of restore) in a given account. */
 export const makeRestoreTableFromBackup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(restoreTableFromBackupOperation()),
   );
 
 /** Restores the specified table to the specified point in time within EarliestRestorableDateTime and LatestRestorableDateTime. You can restore your table to any point in time in the last 35 days. You can set the recovery period to any value between 1 and 35 days. Any number of users can execute up to 50 concurrent restores (any type of restore) in a given account. */
 export const makeRestoreTableToPointInTime = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(restoreTableToPointInTimeOperation()),
   );
 
 /** The Scan operation returns one or more items and item attributes by accessing every item in a table or a secondary index. To have DynamoDB return fewer items, you can provide a FilterExpression operation. This call returns one page. Use scanPages to read subsequent pages. */
 export const makeScan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(scanOperation()),
   );
 
 /** Performs a vector similarity search on a vector index associated with an Amazon DynamoDB table, and returns the most similar items sorted by similarity score based on the distance function configured for the index. */
 export const makeSearchVectors = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(searchVectorsOperation()),
+  );
+
+/** Starts an asynchronous bulk operation that reads items from Amazon S3 and writes them to an existing DynamoDB table, so you can efficiently load or migrate large datasets. */
+export const makeStartBulkPutItems = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(dynamoDbService)(startBulkPutItemsOperation()),
   );
 
 /** Associate a set of tags with an Amazon DynamoDB resource. You can then activate these user-defined tags so that they appear on the Billing and Cost Management console for cost allocation tracking. You can call TagResource up to five times per second, per account. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(tagResourceOperation()),
   );
 
 /** TransactGetItems is a synchronous operation that atomically retrieves multiple items from one or more tables (but not from indexes) in a single account and Region. A TransactGetItems call can contain up to 100 TransactGetItem objects, each of which contains a Get structure that specifies an item to retrieve from a table in the account and Region. A call to TransactGetItems cannot retrieve items from tables in more than one Amazon Web Services account or Region. The aggregate size of the items in the transaction cannot exceed 4 MB. */
 export const makeTransactGetItems = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(transactGetItemsOperation()),
   );
 
 /** TransactWriteItems is a synchronous write operation that groups up to 100 action requests. These actions can target items in different tables, but not in different Amazon Web Services accounts or Regions, and no two actions can target the same item. For example, you cannot both ConditionCheck and Update the same item. The aggregate size of the items in the transaction cannot exceed 4 MB. */
 export const makeTransactWriteItems = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(transactWriteItemsOperation()),
   );
 
 /** Removes the association of tags from an Amazon DynamoDB resource. You can call UntagResource up to five times per second, per account. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(untagResourceOperation()),
   );
 
 /** UpdateContinuousBackups enables or disables point in time recovery for the specified table. A successful UpdateContinuousBackups call returns the current ContinuousBackupsDescription. Continuous backups are ENABLED on all tables at table creation. If point in time recovery is enabled, PointInTimeRecoveryStatus will be set to ENABLED. */
 export const makeUpdateContinuousBackups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(updateContinuousBackupsOperation()),
   );
 
 /** Updates the status for contributor insights for a specific table or index. CloudWatch Contributor Insights for DynamoDB graphs display the partition key and (if applicable) sort key of frequently accessed items and frequently throttled items in plaintext. If you require the use of Amazon Web Services Key Management Service (KMS) to encrypt this table’s partition key and sort key data with an Amazon Web Services managed key or customer managed key, you should not enable CloudWatch Contributor Insights for DynamoDB for this table. */
 export const makeUpdateContributorInsights = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(updateContributorInsightsOperation()),
   );
 
 /** Adds or removes replicas in the specified global table. The global table must already exist to be able to use this operation. Any replica to be added must be empty, have the same name as the global table, have the same key schema, have DynamoDB Streams enabled, and have the same provisioned and maximum write capacity units. */
 export const makeUpdateGlobalTable = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(updateGlobalTableOperation()),
   );
 
 /** Updates settings for a global table. */
 export const makeUpdateGlobalTableSettings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(updateGlobalTableSettingsOperation()),
   );
 
 /** Edits an existing item's attributes, or adds a new item to the table if it does not already exist. You can put, delete, or add attribute values. You can also perform a conditional update on an existing item (insert a new attribute name-value pair if it doesn't exist, or replace an existing name-value pair if it has certain expected attribute values). */
 export const makeUpdateItem = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(updateItemOperation()),
   );
 
 /** The command to update the Kinesis stream destination. */
 export const makeUpdateKinesisStreamingDestination = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(
       updateKinesisStreamingDestinationOperation(),
     ),
@@ -2449,13 +2737,13 @@ export const makeUpdateKinesisStreamingDestination = () =>
 
 /** Modifies the provisioned throughput settings, global secondary indexes, DynamoDB Streams settings, or global table replica settings for a given table. */
 export const makeUpdateTable = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(updateTableOperation()),
   );
 
 /** Updates auto scaling settings on your global tables at once. */
 export const makeUpdateTableReplicaAutoScaling = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(
       updateTableReplicaAutoScalingOperation(),
     ),
@@ -2463,184 +2751,192 @@ export const makeUpdateTableReplicaAutoScaling = () =>
 
 /** The UpdateTimeToLive method enables or disables Time to Live (TTL) for the specified table. A successful UpdateTimeToLive call returns the current TimeToLiveSpecification. It can take up to one hour for the change to fully process. Any additional UpdateTimeToLive calls for the same table during this one hour duration result in a ValidationException. */
 export const makeUpdateTimeToLive = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dynamoDbService)(updateTimeToLiveOperation()),
   );
 
 /** The makeDynamoDBClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeDynamoDBClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(dynamoDbService);
-    const bindOperationPages = aws.bindOperationPages(dynamoDbService);
-    const listContributorInsightsOperationDefinition =
-      listContributorInsightsOperation();
-    const listExportsOperationDefinition = listExportsOperation();
-    const listImportsOperationDefinition = listImportsOperation();
-    const listTablesOperationDefinition = listTablesOperation();
-    const queryOperationDefinition = queryOperation();
-    const scanOperationDefinition = scanOperation();
-    return {
-      /** This operation allows you to perform batch reads or writes on data stored in DynamoDB, using PartiQL. Each read statement in a BatchExecuteStatement must specify an equality condition on all key attributes. This enforces that each SELECT statement in a batch returns at most a single item. For more information, see Running batch operations with PartiQL for DynamoDB . */
-      batchExecuteStatement: bindOperation(batchExecuteStatementOperation()),
-      /** The BatchGetItem operation returns the attributes of one or more items from one or more tables. You identify requested items by primary key. */
-      batchGetItem: bindOperation(batchGetItemOperation()),
-      /** The BatchWriteItem operation puts or deletes multiple items in one or more tables. A single call to BatchWriteItem can transmit up to 16MB of data over the network, consisting of up to 25 item put or delete operations. While individual items can be up to 400 KB once stored, it's important to note that an item's representation might be greater than 400KB while being sent in DynamoDB's JSON format for the API call. For more details on this distinction, see Naming Rules and Data Types. */
-      batchWriteItem: bindOperation(batchWriteItemOperation()),
-      /** Creates a backup for an existing table. */
-      createBackup: bindOperation(createBackupOperation()),
-      /** Creates a global table from an existing table. A global table creates a replication relationship between two or more DynamoDB tables with the same table name in the provided Regions. */
-      createGlobalTable: bindOperation(createGlobalTableOperation()),
-      /** The CreateTable operation adds a new table to your account. In an Amazon Web Services account, table names must be unique within each Region. That is, you can have two tables with same name if you create the tables in different Regions. */
-      createTable: bindOperation(createTableOperation()),
-      /** Deletes an existing backup of a table. */
-      deleteBackup: bindOperation(deleteBackupOperation()),
-      /** Deletes a single item in a table by primary key. You can perform a conditional delete operation that deletes the item if it exists, or if it has an expected attribute value. */
-      deleteItem: bindOperation(deleteItemOperation()),
-      /** Deletes the resource-based policy attached to the resource, which can be a table or stream. */
-      deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
-      /** The DeleteTable operation deletes a table and all of its items. After a DeleteTable request, the specified table is in the DELETING state until DynamoDB completes the deletion. If the table is in the ACTIVE state, you can delete it. If a table is in CREATING or UPDATING states, then DynamoDB returns a ResourceInUseException. If the specified table does not exist, DynamoDB returns a ResourceNotFoundException. If table is already in the DELETING state, no error is returned. */
-      deleteTable: bindOperation(deleteTableOperation()),
-      /** Describes an existing backup of a table. */
-      describeBackup: bindOperation(describeBackupOperation()),
-      /** Checks the status of continuous backups and point in time recovery on the specified table. Continuous backups are ENABLED on all tables at table creation. If point in time recovery is enabled, PointInTimeRecoveryStatus will be set to ENABLED. */
-      describeContinuousBackups: bindOperation(
-        describeContinuousBackupsOperation(),
-      ),
-      /** Returns information about contributor insights for a given table or global secondary index. */
-      describeContributorInsights: bindOperation(
-        describeContributorInsightsOperation(),
-      ),
-      /** Returns the regional endpoint information. For more information on policy permissions, please see Internetwork traffic privacy. */
-      describeEndpoints: bindOperation(describeEndpointsOperation()),
-      /** Describes an existing table export. */
-      describeExport: bindOperation(describeExportOperation()),
-      /** Returns information about the specified global table. */
-      describeGlobalTable: bindOperation(describeGlobalTableOperation()),
-      /** Describes Region-specific settings for a global table. */
-      describeGlobalTableSettings: bindOperation(
-        describeGlobalTableSettingsOperation(),
-      ),
-      /** Represents the properties of the import. */
-      describeImport: bindOperation(describeImportOperation()),
-      /** Returns information about the status of Kinesis streaming. */
-      describeKinesisStreamingDestination: bindOperation(
-        describeKinesisStreamingDestinationOperation(),
-      ),
-      /** Returns the current provisioned-capacity quotas for your Amazon Web Services account in a Region, both for the Region as a whole and for any one DynamoDB table that you create there. */
-      describeLimits: bindOperation(describeLimitsOperation()),
-      /** Returns information about the table, including the current status of the table, when it was created, the primary key schema, and any indexes on the table. */
-      describeTable: bindOperation(describeTableOperation()),
-      /** Describes auto scaling settings across replicas of the global table at once. */
-      describeTableReplicaAutoScaling: bindOperation(
-        describeTableReplicaAutoScalingOperation(),
-      ),
-      /** Gives a description of the Time to Live (TTL) status on the specified table. */
-      describeTimeToLive: bindOperation(describeTimeToLiveOperation()),
-      /** Stops replication from the DynamoDB table to the Kinesis data stream. This is done without deleting either of the resources. */
-      disableKinesisStreamingDestination: bindOperation(
-        disableKinesisStreamingDestinationOperation(),
-      ),
-      /** Starts table data replication to the specified Kinesis data stream at a timestamp chosen during the enable workflow. If this operation doesn't return results immediately, use DescribeKinesisStreamingDestination to check if streaming to the Kinesis data stream is ACTIVE. */
-      enableKinesisStreamingDestination: bindOperation(
-        enableKinesisStreamingDestinationOperation(),
-      ),
-      /** This operation allows you to perform reads and singleton writes on data stored in DynamoDB, using PartiQL. */
-      executeStatement: bindOperation(executeStatementOperation()),
-      /** This operation allows you to perform transactional reads or writes on data stored in DynamoDB, using PartiQL. */
-      executeTransaction: bindOperation(executeTransactionOperation()),
-      /** Exports table data to an S3 bucket. The table must have point in time recovery enabled, and you can export data from any time within the point in time recovery window. */
-      exportTableToPointInTime: bindOperation(
-        exportTableToPointInTimeOperation(),
-      ),
-      /** The GetItem operation returns a set of attributes for the item with the given primary key. If there is no matching item, GetItem does not return any data and there will be no Item element in the response. */
-      getItem: bindOperation(getItemOperation()),
-      /** Returns the resource-based policy document attached to the resource, which can be a table or stream, in JSON format. */
-      getResourcePolicy: bindOperation(getResourcePolicyOperation()),
-      /** Imports table data from an S3 bucket. */
-      importTable: bindOperation(importTableOperation()),
-      /** List DynamoDB backups that are associated with an Amazon Web Services account and weren't made with Amazon Web Services Backup. To list these backups for a given table, specify TableName. ListBackups returns a paginated list of results with at most 1 MB worth of items in a page. You can also specify a maximum number of entries to be returned in a page. */
-      listBackups: bindOperation(listBackupsOperation()),
-      /** Returns a list of ContributorInsightsSummary for a table and all its global secondary indexes. This call returns one page. Use listContributorInsightsPages to read subsequent pages. */
-      listContributorInsights: bindOperation(
-        listContributorInsightsOperationDefinition,
-      ),
-      /** Lists completed exports within the past 90 days, in reverse alphanumeric order of ExportArn. This call returns one page. Use listExportsPages to read subsequent pages. */
-      listExports: bindOperation(listExportsOperationDefinition),
-      /** Lists all global tables that have a replica in the specified Region. */
-      listGlobalTables: bindOperation(listGlobalTablesOperation()),
-      /** Lists completed imports within the past 90 days. This call returns one page. Use listImportsPages to read subsequent pages. */
-      listImports: bindOperation(listImportsOperationDefinition),
-      /** Returns an array of table names associated with the current account and endpoint. The output from ListTables is paginated, with each page returning a maximum of 100 table names. This call returns one page. Use listTablesPages to read subsequent pages. */
-      listTables: bindOperation(listTablesOperationDefinition),
-      /** List all tags on an Amazon DynamoDB resource. You can call ListTagsOfResource up to 10 times per second, per account. */
-      listTagsOfResource: bindOperation(listTagsOfResourceOperation()),
-      /** Creates a new item, or replaces an old item with a new item. If an item that has the same primary key as the new item already exists in the specified table, the new item completely replaces the existing item. You can perform a conditional put operation (add a new item if one with the specified primary key doesn't exist), or replace an existing item if it has certain attribute values. You can return the item's attribute values in the same operation, using the ReturnValues parameter. */
-      putItem: bindOperation(putItemOperation()),
-      /** Attaches a resource-based policy document to the resource, which can be a table or stream. When you attach a resource-based policy using this API, the policy application is eventually consistent . */
-      putResourcePolicy: bindOperation(putResourcePolicyOperation()),
-      /** You must provide the name of the partition key attribute and a single value for that attribute. Query returns all items with that partition key value. Optionally, you can provide a sort key attribute and use a comparison operator to refine the search results. This call returns one page. Use queryPages to read subsequent pages. */
-      query: bindOperation(queryOperationDefinition),
-      /** Creates a new table from an existing backup. Any number of users can execute up to 50 concurrent restores (any type of restore) in a given account. */
-      restoreTableFromBackup: bindOperation(restoreTableFromBackupOperation()),
-      /** Restores the specified table to the specified point in time within EarliestRestorableDateTime and LatestRestorableDateTime. You can restore your table to any point in time in the last 35 days. You can set the recovery period to any value between 1 and 35 days. Any number of users can execute up to 50 concurrent restores (any type of restore) in a given account. */
-      restoreTableToPointInTime: bindOperation(
-        restoreTableToPointInTimeOperation(),
-      ),
-      /** The Scan operation returns one or more items and item attributes by accessing every item in a table or a secondary index. To have DynamoDB return fewer items, you can provide a FilterExpression operation. This call returns one page. Use scanPages to read subsequent pages. */
-      scan: bindOperation(scanOperationDefinition),
-      /** Performs a vector similarity search on a vector index associated with an Amazon DynamoDB table, and returns the most similar items sorted by similarity score based on the distance function configured for the index. */
-      searchVectors: bindOperation(searchVectorsOperation()),
-      /** Associate a set of tags with an Amazon DynamoDB resource. You can then activate these user-defined tags so that they appear on the Billing and Cost Management console for cost allocation tracking. You can call TagResource up to five times per second, per account. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** TransactGetItems is a synchronous operation that atomically retrieves multiple items from one or more tables (but not from indexes) in a single account and Region. A TransactGetItems call can contain up to 100 TransactGetItem objects, each of which contains a Get structure that specifies an item to retrieve from a table in the account and Region. A call to TransactGetItems cannot retrieve items from tables in more than one Amazon Web Services account or Region. The aggregate size of the items in the transaction cannot exceed 4 MB. */
-      transactGetItems: bindOperation(transactGetItemsOperation()),
-      /** TransactWriteItems is a synchronous write operation that groups up to 100 action requests. These actions can target items in different tables, but not in different Amazon Web Services accounts or Regions, and no two actions can target the same item. For example, you cannot both ConditionCheck and Update the same item. The aggregate size of the items in the transaction cannot exceed 4 MB. */
-      transactWriteItems: bindOperation(transactWriteItemsOperation()),
-      /** Removes the association of tags from an Amazon DynamoDB resource. You can call UntagResource up to five times per second, per account. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** UpdateContinuousBackups enables or disables point in time recovery for the specified table. A successful UpdateContinuousBackups call returns the current ContinuousBackupsDescription. Continuous backups are ENABLED on all tables at table creation. If point in time recovery is enabled, PointInTimeRecoveryStatus will be set to ENABLED. */
-      updateContinuousBackups: bindOperation(
-        updateContinuousBackupsOperation(),
-      ),
-      /** Updates the status for contributor insights for a specific table or index. CloudWatch Contributor Insights for DynamoDB graphs display the partition key and (if applicable) sort key of frequently accessed items and frequently throttled items in plaintext. If you require the use of Amazon Web Services Key Management Service (KMS) to encrypt this table’s partition key and sort key data with an Amazon Web Services managed key or customer managed key, you should not enable CloudWatch Contributor Insights for DynamoDB for this table. */
-      updateContributorInsights: bindOperation(
-        updateContributorInsightsOperation(),
-      ),
-      /** Adds or removes replicas in the specified global table. The global table must already exist to be able to use this operation. Any replica to be added must be empty, have the same name as the global table, have the same key schema, have DynamoDB Streams enabled, and have the same provisioned and maximum write capacity units. */
-      updateGlobalTable: bindOperation(updateGlobalTableOperation()),
-      /** Updates settings for a global table. */
-      updateGlobalTableSettings: bindOperation(
-        updateGlobalTableSettingsOperation(),
-      ),
-      /** Edits an existing item's attributes, or adds a new item to the table if it does not already exist. You can put, delete, or add attribute values. You can also perform a conditional update on an existing item (insert a new attribute name-value pair if it doesn't exist, or replace an existing name-value pair if it has certain expected attribute values). */
-      updateItem: bindOperation(updateItemOperation()),
-      /** The command to update the Kinesis stream destination. */
-      updateKinesisStreamingDestination: bindOperation(
-        updateKinesisStreamingDestinationOperation(),
-      ),
-      /** Modifies the provisioned throughput settings, global secondary indexes, DynamoDB Streams settings, or global table replica settings for a given table. */
-      updateTable: bindOperation(updateTableOperation()),
-      /** Updates auto scaling settings on your global tables at once. */
-      updateTableReplicaAutoScaling: bindOperation(
-        updateTableReplicaAutoScalingOperation(),
-      ),
-      /** The UpdateTimeToLive method enables or disables Time to Live (TTL) for the specified table. A successful UpdateTimeToLive call returns the current TimeToLiveSpecification. It can take up to one hour for the change to fully process. Any additional UpdateTimeToLive calls for the same table during this one hour duration result in a ValidationException. */
-      updateTimeToLive: bindOperation(updateTimeToLiveOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listContributorInsightsPages: bindOperationPages(
-        listContributorInsightsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listExportsPages: bindOperationPages(listExportsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listImportsPages: bindOperationPages(listImportsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTablesPages: bindOperationPages(listTablesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      queryPages: bindOperationPages(queryOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      scanPages: bindOperationPages(scanOperationDefinition),
-    };
-  },
-);
+export const makeDynamoDBClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(dynamoDbService);
+  const bindOperationPages = aws.bindOperationPages(dynamoDbService);
+  const listBulkOperationsOperationDefinition = listBulkOperationsOperation();
+  const listContributorInsightsOperationDefinition =
+    listContributorInsightsOperation();
+  const listExportsOperationDefinition = listExportsOperation();
+  const listImportsOperationDefinition = listImportsOperation();
+  const listTablesOperationDefinition = listTablesOperation();
+  const queryOperationDefinition = queryOperation();
+  const scanOperationDefinition = scanOperation();
+  return {
+    /** This operation allows you to perform batch reads or writes on data stored in DynamoDB, using PartiQL. Each read statement in a BatchExecuteStatement must specify an equality condition on all key attributes. This enforces that each SELECT statement in a batch returns at most a single item. For more information, see Running batch operations with PartiQL for DynamoDB . */
+    batchExecuteStatement: bindOperation(batchExecuteStatementOperation()),
+    /** The BatchGetItem operation returns the attributes of one or more items from one or more tables. You identify requested items by primary key. */
+    batchGetItem: bindOperation(batchGetItemOperation()),
+    /** The BatchWriteItem operation puts or deletes multiple items in one or more tables. A single call to BatchWriteItem can transmit up to 16MB of data over the network, consisting of up to 25 item put or delete operations. While individual items can be up to 400 KB once stored, it's important to note that an item's representation might be greater than 400KB while being sent in DynamoDB's JSON format for the API call. For more details on this distinction, see Naming Rules and Data Types. */
+    batchWriteItem: bindOperation(batchWriteItemOperation()),
+    /** Cancels an in-progress bulk operation asynchronously. Cancellation doesn't remove items that the operation has already written. Use DescribeBulkOperation to monitor the operation until it reaches a terminal status. */
+    cancelBulkOperation: bindOperation(cancelBulkOperationOperation()),
+    /** Creates a backup for an existing table. */
+    createBackup: bindOperation(createBackupOperation()),
+    /** Creates a global table from an existing table. A global table creates a replication relationship between two or more DynamoDB tables with the same table name in the provided Regions. */
+    createGlobalTable: bindOperation(createGlobalTableOperation()),
+    /** The CreateTable operation adds a new table to your account. In an Amazon Web Services account, table names must be unique within each Region. That is, you can have two tables with same name if you create the tables in different Regions. */
+    createTable: bindOperation(createTableOperation()),
+    /** Deletes an existing backup of a table. */
+    deleteBackup: bindOperation(deleteBackupOperation()),
+    /** Deletes a single item in a table by primary key. You can perform a conditional delete operation that deletes the item if it exists, or if it has an expected attribute value. */
+    deleteItem: bindOperation(deleteItemOperation()),
+    /** Deletes the resource-based policy attached to the resource, which can be a table or stream. */
+    deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
+    /** The DeleteTable operation deletes a table and all of its items. After a DeleteTable request, the specified table is in the DELETING state until DynamoDB completes the deletion. If the table is in the ACTIVE state, you can delete it. If a table is in CREATING or UPDATING states, then DynamoDB returns a ResourceInUseException. If the specified table does not exist, DynamoDB returns a ResourceNotFoundException. If table is already in the DELETING state, no error is returned. */
+    deleteTable: bindOperation(deleteTableOperation()),
+    /** Describes an existing backup of a table. */
+    describeBackup: bindOperation(describeBackupOperation()),
+    /** Describes the specified bulk operation. */
+    describeBulkOperation: bindOperation(describeBulkOperationOperation()),
+    /** Checks the status of continuous backups and point in time recovery on the specified table. Continuous backups are ENABLED on all tables at table creation. If point in time recovery is enabled, PointInTimeRecoveryStatus will be set to ENABLED. */
+    describeContinuousBackups: bindOperation(
+      describeContinuousBackupsOperation(),
+    ),
+    /** Returns information about contributor insights for a given table or global secondary index. */
+    describeContributorInsights: bindOperation(
+      describeContributorInsightsOperation(),
+    ),
+    /** Returns the regional endpoint information. For more information on policy permissions, please see Internetwork traffic privacy. */
+    describeEndpoints: bindOperation(describeEndpointsOperation()),
+    /** Describes an existing table export. */
+    describeExport: bindOperation(describeExportOperation()),
+    /** Returns information about the specified global table. */
+    describeGlobalTable: bindOperation(describeGlobalTableOperation()),
+    /** Describes Region-specific settings for a global table. */
+    describeGlobalTableSettings: bindOperation(
+      describeGlobalTableSettingsOperation(),
+    ),
+    /** Represents the properties of the import. */
+    describeImport: bindOperation(describeImportOperation()),
+    /** Returns information about the status of Kinesis streaming. */
+    describeKinesisStreamingDestination: bindOperation(
+      describeKinesisStreamingDestinationOperation(),
+    ),
+    /** Returns the current provisioned-capacity quotas for your Amazon Web Services account in a Region, both for the Region as a whole and for any one DynamoDB table that you create there. */
+    describeLimits: bindOperation(describeLimitsOperation()),
+    /** Returns information about the table, including the current status of the table, when it was created, the primary key schema, and any indexes on the table. */
+    describeTable: bindOperation(describeTableOperation()),
+    /** Describes auto scaling settings across replicas of the global table at once. */
+    describeTableReplicaAutoScaling: bindOperation(
+      describeTableReplicaAutoScalingOperation(),
+    ),
+    /** Gives a description of the Time to Live (TTL) status on the specified table. */
+    describeTimeToLive: bindOperation(describeTimeToLiveOperation()),
+    /** Stops replication from the DynamoDB table to the Kinesis data stream. This is done without deleting either of the resources. */
+    disableKinesisStreamingDestination: bindOperation(
+      disableKinesisStreamingDestinationOperation(),
+    ),
+    /** Starts table data replication to the specified Kinesis data stream at a timestamp chosen during the enable workflow. If this operation doesn't return results immediately, use DescribeKinesisStreamingDestination to check if streaming to the Kinesis data stream is ACTIVE. */
+    enableKinesisStreamingDestination: bindOperation(
+      enableKinesisStreamingDestinationOperation(),
+    ),
+    /** This operation allows you to perform reads and singleton writes on data stored in DynamoDB, using PartiQL. */
+    executeStatement: bindOperation(executeStatementOperation()),
+    /** This operation allows you to perform transactional reads or writes on data stored in DynamoDB, using PartiQL. */
+    executeTransaction: bindOperation(executeTransactionOperation()),
+    /** Exports table data to an S3 bucket. The table must have point in time recovery enabled, and you can export data from any time within the point in time recovery window. */
+    exportTableToPointInTime: bindOperation(
+      exportTableToPointInTimeOperation(),
+    ),
+    /** The GetItem operation returns a set of attributes for the item with the given primary key. If there is no matching item, GetItem does not return any data and there will be no Item element in the response. */
+    getItem: bindOperation(getItemOperation()),
+    /** Returns the resource-based policy document attached to the resource, which can be a table or stream, in JSON format. */
+    getResourcePolicy: bindOperation(getResourcePolicyOperation()),
+    /** Imports table data from an S3 bucket. */
+    importTable: bindOperation(importTableOperation()),
+    /** List DynamoDB backups that are associated with an Amazon Web Services account and weren't made with Amazon Web Services Backup. To list these backups for a given table, specify TableName. ListBackups returns a paginated list of results with at most 1 MB worth of items in a page. You can also specify a maximum number of entries to be returned in a page. */
+    listBackups: bindOperation(listBackupsOperation()),
+    /** Lists bulk operations that started within the past 90 days for the current Amazon Web Services account and Amazon Web Services Region, with the most recent operations first. Results are paginated. Use the NextToken parameter to retrieve additional results. This call returns one page. Use listBulkOperationsPages to read subsequent pages. */
+    listBulkOperations: bindOperation(listBulkOperationsOperationDefinition),
+    /** Returns a list of ContributorInsightsSummary for a table and all its global secondary indexes. This call returns one page. Use listContributorInsightsPages to read subsequent pages. */
+    listContributorInsights: bindOperation(
+      listContributorInsightsOperationDefinition,
+    ),
+    /** Lists completed exports within the past 90 days, in reverse alphanumeric order of ExportArn. This call returns one page. Use listExportsPages to read subsequent pages. */
+    listExports: bindOperation(listExportsOperationDefinition),
+    /** Lists all global tables that have a replica in the specified Region. */
+    listGlobalTables: bindOperation(listGlobalTablesOperation()),
+    /** Lists completed imports within the past 90 days. This call returns one page. Use listImportsPages to read subsequent pages. */
+    listImports: bindOperation(listImportsOperationDefinition),
+    /** Returns an array of table names associated with the current account and endpoint. The output from ListTables is paginated, with each page returning a maximum of 100 table names. This call returns one page. Use listTablesPages to read subsequent pages. */
+    listTables: bindOperation(listTablesOperationDefinition),
+    /** List all tags on an Amazon DynamoDB resource. You can call ListTagsOfResource up to 10 times per second, per account. */
+    listTagsOfResource: bindOperation(listTagsOfResourceOperation()),
+    /** Creates a new item, or replaces an old item with a new item. If an item that has the same primary key as the new item already exists in the specified table, the new item completely replaces the existing item. You can perform a conditional put operation (add a new item if one with the specified primary key doesn't exist), or replace an existing item if it has certain attribute values. You can return the item's attribute values in the same operation, using the ReturnValues parameter. */
+    putItem: bindOperation(putItemOperation()),
+    /** Attaches a resource-based policy document to the resource, which can be a table or stream. When you attach a resource-based policy using this API, the policy application is eventually consistent . */
+    putResourcePolicy: bindOperation(putResourcePolicyOperation()),
+    /** You must provide the name of the partition key attribute and a single value for that attribute. Query returns all items with that partition key value. Optionally, you can provide a sort key attribute and use a comparison operator to refine the search results. This call returns one page. Use queryPages to read subsequent pages. */
+    query: bindOperation(queryOperationDefinition),
+    /** Creates a new table from an existing backup. Any number of users can execute up to 50 concurrent restores (any type of restore) in a given account. */
+    restoreTableFromBackup: bindOperation(restoreTableFromBackupOperation()),
+    /** Restores the specified table to the specified point in time within EarliestRestorableDateTime and LatestRestorableDateTime. You can restore your table to any point in time in the last 35 days. You can set the recovery period to any value between 1 and 35 days. Any number of users can execute up to 50 concurrent restores (any type of restore) in a given account. */
+    restoreTableToPointInTime: bindOperation(
+      restoreTableToPointInTimeOperation(),
+    ),
+    /** The Scan operation returns one or more items and item attributes by accessing every item in a table or a secondary index. To have DynamoDB return fewer items, you can provide a FilterExpression operation. This call returns one page. Use scanPages to read subsequent pages. */
+    scan: bindOperation(scanOperationDefinition),
+    /** Performs a vector similarity search on a vector index associated with an Amazon DynamoDB table, and returns the most similar items sorted by similarity score based on the distance function configured for the index. */
+    searchVectors: bindOperation(searchVectorsOperation()),
+    /** Starts an asynchronous bulk operation that reads items from Amazon S3 and writes them to an existing DynamoDB table, so you can efficiently load or migrate large datasets. */
+    startBulkPutItems: bindOperation(startBulkPutItemsOperation()),
+    /** Associate a set of tags with an Amazon DynamoDB resource. You can then activate these user-defined tags so that they appear on the Billing and Cost Management console for cost allocation tracking. You can call TagResource up to five times per second, per account. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** TransactGetItems is a synchronous operation that atomically retrieves multiple items from one or more tables (but not from indexes) in a single account and Region. A TransactGetItems call can contain up to 100 TransactGetItem objects, each of which contains a Get structure that specifies an item to retrieve from a table in the account and Region. A call to TransactGetItems cannot retrieve items from tables in more than one Amazon Web Services account or Region. The aggregate size of the items in the transaction cannot exceed 4 MB. */
+    transactGetItems: bindOperation(transactGetItemsOperation()),
+    /** TransactWriteItems is a synchronous write operation that groups up to 100 action requests. These actions can target items in different tables, but not in different Amazon Web Services accounts or Regions, and no two actions can target the same item. For example, you cannot both ConditionCheck and Update the same item. The aggregate size of the items in the transaction cannot exceed 4 MB. */
+    transactWriteItems: bindOperation(transactWriteItemsOperation()),
+    /** Removes the association of tags from an Amazon DynamoDB resource. You can call UntagResource up to five times per second, per account. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** UpdateContinuousBackups enables or disables point in time recovery for the specified table. A successful UpdateContinuousBackups call returns the current ContinuousBackupsDescription. Continuous backups are ENABLED on all tables at table creation. If point in time recovery is enabled, PointInTimeRecoveryStatus will be set to ENABLED. */
+    updateContinuousBackups: bindOperation(updateContinuousBackupsOperation()),
+    /** Updates the status for contributor insights for a specific table or index. CloudWatch Contributor Insights for DynamoDB graphs display the partition key and (if applicable) sort key of frequently accessed items and frequently throttled items in plaintext. If you require the use of Amazon Web Services Key Management Service (KMS) to encrypt this table’s partition key and sort key data with an Amazon Web Services managed key or customer managed key, you should not enable CloudWatch Contributor Insights for DynamoDB for this table. */
+    updateContributorInsights: bindOperation(
+      updateContributorInsightsOperation(),
+    ),
+    /** Adds or removes replicas in the specified global table. The global table must already exist to be able to use this operation. Any replica to be added must be empty, have the same name as the global table, have the same key schema, have DynamoDB Streams enabled, and have the same provisioned and maximum write capacity units. */
+    updateGlobalTable: bindOperation(updateGlobalTableOperation()),
+    /** Updates settings for a global table. */
+    updateGlobalTableSettings: bindOperation(
+      updateGlobalTableSettingsOperation(),
+    ),
+    /** Edits an existing item's attributes, or adds a new item to the table if it does not already exist. You can put, delete, or add attribute values. You can also perform a conditional update on an existing item (insert a new attribute name-value pair if it doesn't exist, or replace an existing name-value pair if it has certain expected attribute values). */
+    updateItem: bindOperation(updateItemOperation()),
+    /** The command to update the Kinesis stream destination. */
+    updateKinesisStreamingDestination: bindOperation(
+      updateKinesisStreamingDestinationOperation(),
+    ),
+    /** Modifies the provisioned throughput settings, global secondary indexes, DynamoDB Streams settings, or global table replica settings for a given table. */
+    updateTable: bindOperation(updateTableOperation()),
+    /** Updates auto scaling settings on your global tables at once. */
+    updateTableReplicaAutoScaling: bindOperation(
+      updateTableReplicaAutoScalingOperation(),
+    ),
+    /** The UpdateTimeToLive method enables or disables Time to Live (TTL) for the specified table. A successful UpdateTimeToLive call returns the current TimeToLiveSpecification. It can take up to one hour for the change to fully process. Any additional UpdateTimeToLive calls for the same table during this one hour duration result in a ValidationException. */
+    updateTimeToLive: bindOperation(updateTimeToLiveOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBulkOperationsPages: bindOperationPages(
+      listBulkOperationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listContributorInsightsPages: bindOperationPages(
+      listContributorInsightsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listExportsPages: bindOperationPages(listExportsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listImportsPages: bindOperationPages(listImportsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTablesPages: bindOperationPages(listTablesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    queryPages: bindOperationPages(queryOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    scanPages: bindOperationPages(scanOperationDefinition),
+  };
+});

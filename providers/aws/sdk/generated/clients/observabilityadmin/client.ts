@@ -3,89 +3,113 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  CreateCentralizationRuleForOrganizationInput as Schemas_CreateCentralizationRuleForOrganizationInput,
-  CreateCentralizationRuleForOrganizationResponseContent as Schemas_CreateCentralizationRuleForOrganizationResponseContent,
-  CreateDatasetIntegrationInput as Schemas_CreateDatasetIntegrationInput,
-  CreateDatasetIntegrationResponseContent as Schemas_CreateDatasetIntegrationResponseContent,
-  CreateS3TableIntegrationInput as Schemas_CreateS3TableIntegrationInput,
-  CreateS3TableIntegrationResponseContent as Schemas_CreateS3TableIntegrationResponseContent,
-  CreateTelemetryPipelineInput as Schemas_CreateTelemetryPipelineInput,
-  CreateTelemetryPipelineResponseContent as Schemas_CreateTelemetryPipelineResponseContent,
-  CreateTelemetryRuleForOrganizationInput as Schemas_CreateTelemetryRuleForOrganizationInput,
-  CreateTelemetryRuleForOrganizationResponseContent as Schemas_CreateTelemetryRuleForOrganizationResponseContent,
-  CreateTelemetryRuleInput as Schemas_CreateTelemetryRuleInput,
-  CreateTelemetryRuleResponseContent as Schemas_CreateTelemetryRuleResponseContent,
-  DeleteCentralizationRuleForOrganizationInput as Schemas_DeleteCentralizationRuleForOrganizationInput,
-  DeleteDatasetIntegrationInput as Schemas_DeleteDatasetIntegrationInput,
-  DeleteS3TableIntegrationInput as Schemas_DeleteS3TableIntegrationInput,
-  DeleteTelemetryPipelineInput as Schemas_DeleteTelemetryPipelineInput,
-  DeleteTelemetryRuleForOrganizationInput as Schemas_DeleteTelemetryRuleForOrganizationInput,
-  DeleteTelemetryRuleInput as Schemas_DeleteTelemetryRuleInput,
-  GetCentralizationRuleForOrganizationInput as Schemas_GetCentralizationRuleForOrganizationInput,
-  GetCentralizationRuleForOrganizationResponseContent as Schemas_GetCentralizationRuleForOrganizationResponseContent,
-  GetDatasetIntegrationInput as Schemas_GetDatasetIntegrationInput,
-  GetDatasetIntegrationResponseContent as Schemas_GetDatasetIntegrationResponseContent,
-  GetS3TableIntegrationInput as Schemas_GetS3TableIntegrationInput,
-  GetS3TableIntegrationResponseContent as Schemas_GetS3TableIntegrationResponseContent,
-  GetTelemetryEnrichmentStatusResponseContent as Schemas_GetTelemetryEnrichmentStatusResponseContent,
-  GetTelemetryEvaluationStatusForOrganizationResponseContent as Schemas_GetTelemetryEvaluationStatusForOrganizationResponseContent,
-  GetTelemetryEvaluationStatusResponseContent as Schemas_GetTelemetryEvaluationStatusResponseContent,
-  GetTelemetryPipelineInput as Schemas_GetTelemetryPipelineInput,
-  GetTelemetryPipelineResponseContent as Schemas_GetTelemetryPipelineResponseContent,
-  GetTelemetryRuleForOrganizationInput as Schemas_GetTelemetryRuleForOrganizationInput,
-  GetTelemetryRuleForOrganizationResponseContent as Schemas_GetTelemetryRuleForOrganizationResponseContent,
-  GetTelemetryRuleInput as Schemas_GetTelemetryRuleInput,
-  GetTelemetryRuleResponseContent as Schemas_GetTelemetryRuleResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  InvalidStateException as Schemas_InvalidStateException,
-  ListCentralizationRulesForOrganizationInput as Schemas_ListCentralizationRulesForOrganizationInput,
-  ListCentralizationRulesForOrganizationResponseContent as Schemas_ListCentralizationRulesForOrganizationResponseContent,
-  ListDatasetIntegrationsInput as Schemas_ListDatasetIntegrationsInput,
-  ListDatasetIntegrationsResponseContent as Schemas_ListDatasetIntegrationsResponseContent,
-  ListResourceTelemetryForOrganizationInput as Schemas_ListResourceTelemetryForOrganizationInput,
-  ListResourceTelemetryForOrganizationResponseContent as Schemas_ListResourceTelemetryForOrganizationResponseContent,
-  ListResourceTelemetryInput as Schemas_ListResourceTelemetryInput,
-  ListResourceTelemetryResponseContent as Schemas_ListResourceTelemetryResponseContent,
-  ListS3TableIntegrationsInput as Schemas_ListS3TableIntegrationsInput,
-  ListS3TableIntegrationsResponseContent as Schemas_ListS3TableIntegrationsResponseContent,
-  ListTagsForResourceInput as Schemas_ListTagsForResourceInput,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListTelemetryPipelinesInput as Schemas_ListTelemetryPipelinesInput,
-  ListTelemetryPipelinesResponseContent as Schemas_ListTelemetryPipelinesResponseContent,
-  ListTelemetryRulesForOrganizationInput as Schemas_ListTelemetryRulesForOrganizationInput,
-  ListTelemetryRulesForOrganizationResponseContent as Schemas_ListTelemetryRulesForOrganizationResponseContent,
-  ListTelemetryRulesInput as Schemas_ListTelemetryRulesInput,
-  ListTelemetryRulesResponseContent as Schemas_ListTelemetryRulesResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartTelemetryEnrichmentResponseContent as Schemas_StartTelemetryEnrichmentResponseContent,
-  StartTelemetryEvaluationForOrganizationInput as Schemas_StartTelemetryEvaluationForOrganizationInput,
-  StartTelemetryEvaluationInput as Schemas_StartTelemetryEvaluationInput,
-  StopTelemetryEnrichmentResponseContent as Schemas_StopTelemetryEnrichmentResponseContent,
-  TagResourceInput as Schemas_TagResourceInput,
-  TestTelemetryPipelineInput as Schemas_TestTelemetryPipelineInput,
-  TestTelemetryPipelineResponseContent as Schemas_TestTelemetryPipelineResponseContent,
-  TooManyRequestsException as Schemas_TooManyRequestsException,
-  Unit as Schemas_Unit,
-  UntagResourceInput as Schemas_UntagResourceInput,
-  UpdateCentralizationRuleForOrganizationInput as Schemas_UpdateCentralizationRuleForOrganizationInput,
-  UpdateCentralizationRuleForOrganizationResponseContent as Schemas_UpdateCentralizationRuleForOrganizationResponseContent,
-  UpdateDatasetIntegrationInput as Schemas_UpdateDatasetIntegrationInput,
-  UpdateDatasetIntegrationResponseContent as Schemas_UpdateDatasetIntegrationResponseContent,
-  UpdateTelemetryPipelineInput as Schemas_UpdateTelemetryPipelineInput,
-  UpdateTelemetryRuleForOrganizationInput as Schemas_UpdateTelemetryRuleForOrganizationInput,
-  UpdateTelemetryRuleForOrganizationResponseContent as Schemas_UpdateTelemetryRuleForOrganizationResponseContent,
-  UpdateTelemetryRuleInput as Schemas_UpdateTelemetryRuleInput,
-  UpdateTelemetryRuleResponseContent as Schemas_UpdateTelemetryRuleResponseContent,
-  ValidateTelemetryPipelineConfigurationInput as Schemas_ValidateTelemetryPipelineConfigurationInput,
-  ValidateTelemetryPipelineConfigurationResponseContent as Schemas_ValidateTelemetryPipelineConfigurationResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  CreateCentralizationRuleForOrganizationInput,
+  CreateCentralizationRuleForOrganizationResponseContent,
+  CreateConnectorInput,
+  CreateConnectorResponseContent,
+  CreateDatasetIntegrationInput,
+  CreateDatasetIntegrationResponseContent,
+  CreateS3TableIntegrationInput,
+  CreateS3TableIntegrationResponseContent,
+  CreateTelemetryPipelineInput,
+  CreateTelemetryPipelineResponseContent,
+  CreateTelemetryRuleForOrganizationInput,
+  CreateTelemetryRuleForOrganizationResponseContent,
+  CreateTelemetryRuleInput,
+  CreateTelemetryRuleResponseContent,
+  DeleteCentralizationRuleForOrganizationInput,
+  DeleteConnectorInput,
+  DeleteDatasetIntegrationInput,
+  DeleteS3TableIntegrationInput,
+  DeleteTelemetryPipelineInput,
+  DeleteTelemetryRuleForOrganizationInput,
+  DeleteTelemetryRuleInput,
+  GetCentralizationRuleForOrganizationInput,
+  GetCentralizationRuleForOrganizationResponseContent,
+  GetConnectorInput,
+  GetConnectorResponseContent,
+  GetConnectorTelemetryManifestInput,
+  GetConnectorTelemetryManifestResponseContent,
+  GetConnectorTelemetrySetupInput,
+  GetConnectorTelemetrySetupResponseContent,
+  GetDatasetIntegrationInput,
+  GetDatasetIntegrationResponseContent,
+  GetS3TableIntegrationInput,
+  GetS3TableIntegrationResponseContent,
+  GetTelemetryEnrichmentStatusResponseContent,
+  GetTelemetryEvaluationStatusForOrganizationResponseContent,
+  GetTelemetryEvaluationStatusResponseContent,
+  GetTelemetryPipelineInput,
+  GetTelemetryPipelineResponseContent,
+  GetTelemetryRuleForOrganizationInput,
+  GetTelemetryRuleForOrganizationResponseContent,
+  GetTelemetryRuleInput,
+  GetTelemetryRuleResponseContent,
+  GetThirdPartyTelemetryEnrichmentInput,
+  GetThirdPartyTelemetryEnrichmentResponseContent,
+  InternalServerException,
+  InvalidStateException,
+  ListCentralizationRulesForOrganizationInput,
+  ListCentralizationRulesForOrganizationResponseContent,
+  ListConnectorsInput,
+  ListConnectorsResponseContent,
+  ListDatasetIntegrationsInput,
+  ListDatasetIntegrationsResponseContent,
+  ListResourcesByConnectorInput,
+  ListResourcesByConnectorResponseContent,
+  ListResourceTelemetryForOrganizationInput,
+  ListResourceTelemetryForOrganizationResponseContent,
+  ListResourceTelemetryInput,
+  ListResourceTelemetryResponseContent,
+  ListS3TableIntegrationsInput,
+  ListS3TableIntegrationsResponseContent,
+  ListTagsForResourceInput,
+  ListTagsForResourceResponseContent,
+  ListTelemetryPipelinesInput,
+  ListTelemetryPipelinesResponseContent,
+  ListTelemetryRulesForOrganizationInput,
+  ListTelemetryRulesForOrganizationResponseContent,
+  ListTelemetryRulesInput,
+  ListTelemetryRulesResponseContent,
+  ListThirdPartyTelemetryEnrichmentsInput,
+  ListThirdPartyTelemetryEnrichmentsResponseContent,
+  PutConnectorTelemetryManifestInput,
+  PutConnectorTelemetryManifestResponseContent,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  StartTelemetryEnrichmentResponseContent,
+  StartTelemetryEvaluationForOrganizationInput,
+  StartTelemetryEvaluationInput,
+  StartTelemetryPipelineRefreshInput,
+  StartThirdPartyTelemetryEnrichmentInput,
+  StartThirdPartyTelemetryEnrichmentResponseContent,
+  StopTelemetryEnrichmentResponseContent,
+  StopThirdPartyTelemetryEnrichmentInput,
+  StopThirdPartyTelemetryEnrichmentResponseContent,
+  TagResourceInput,
+  TestTelemetryPipelineInput,
+  TestTelemetryPipelineResponseContent,
+  TooManyRequestsException,
+  Unit,
+  UntagResourceInput,
+  UpdateCentralizationRuleForOrganizationInput,
+  UpdateCentralizationRuleForOrganizationResponseContent,
+  UpdateDatasetIntegrationInput,
+  UpdateDatasetIntegrationResponseContent,
+  UpdateTelemetryPipelineInput,
+  UpdateTelemetryRuleForOrganizationInput,
+  UpdateTelemetryRuleForOrganizationResponseContent,
+  UpdateTelemetryRuleInput,
+  UpdateTelemetryRuleResponseContent,
+  ValidateTelemetryPipelineConfigurationInput,
+  ValidateTelemetryPipelineConfigurationResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const observabilityAdminService: AwsServiceDefinition = {
@@ -218,49 +242,49 @@ export const observabilityAdminService: AwsServiceDefinition = {
 const observabilityAdminErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const observabilityAdminErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const observabilityAdminErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const observabilityAdminErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const observabilityAdminErrorTooManyRequestsException = {
   name: "TooManyRequestsException",
   retryable: null,
-  schema: Schemas_TooManyRequestsException,
+  schema: TooManyRequestsException,
 };
 
 const observabilityAdminErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const observabilityAdminErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const observabilityAdminErrorInvalidStateException = {
   name: "InvalidStateException",
   retryable: null,
-  schema: Schemas_InvalidStateException,
+  schema: InvalidStateException,
 };
 
 const createCentralizationRuleForOrganizationOperation = () =>
@@ -272,12 +296,43 @@ const createCentralizationRuleForOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateCentralizationRuleForOrganizationInput.mapFields(
-        FxStruct_pick(["Rule", "RuleName", "Tags"]),
+      payload: CreateCentralizationRuleForOrganizationInput.mapFields(
+        pick(["Rule", "RuleName", "Tags"]),
       ),
     },
-    input: Schemas_CreateCentralizationRuleForOrganizationInput,
-    output: Schemas_CreateCentralizationRuleForOrganizationResponseContent,
+    input: CreateCentralizationRuleForOrganizationInput,
+    output: CreateCentralizationRuleForOrganizationResponseContent,
+    errors: [
+      observabilityAdminErrorAccessDeniedException,
+      observabilityAdminErrorConflictException,
+      observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorServiceQuotaExceededException,
+      observabilityAdminErrorTooManyRequestsException,
+      observabilityAdminErrorValidationException,
+    ],
+  }) as const;
+
+const createConnectorOperation = () =>
+  ({
+    name: "CreateConnector",
+    method: "POST",
+    path: "/CreateConnector",
+    rest: {
+      status: 201,
+    },
+    requestFields: {
+      payload: CreateConnectorInput.mapFields(
+        pick([
+          "ConnectorConfiguration",
+          "ClientToken",
+          "RoleArn",
+          "Tags",
+          "Name",
+        ]),
+      ),
+    },
+    input: CreateConnectorInput,
+    output: CreateConnectorResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorConflictException,
@@ -297,12 +352,12 @@ const createDatasetIntegrationOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateDatasetIntegrationInput.mapFields(
-        FxStruct_pick(["RoleArn", "Tags"]),
+      payload: CreateDatasetIntegrationInput.mapFields(
+        pick(["RoleArn", "Tags"]),
       ),
     },
-    input: Schemas_CreateDatasetIntegrationInput,
-    output: Schemas_CreateDatasetIntegrationResponseContent,
+    input: CreateDatasetIntegrationInput,
+    output: CreateDatasetIntegrationResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorConflictException,
@@ -321,12 +376,12 @@ const createS3TableIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateS3TableIntegrationInput.mapFields(
-        FxStruct_pick(["Encryption", "RoleArn", "Tags"]),
+      payload: CreateS3TableIntegrationInput.mapFields(
+        pick(["Encryption", "RoleArn", "Tags"]),
       ),
     },
-    input: Schemas_CreateS3TableIntegrationInput,
-    output: Schemas_CreateS3TableIntegrationResponseContent,
+    input: CreateS3TableIntegrationInput,
+    output: CreateS3TableIntegrationResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorConflictException,
@@ -346,12 +401,12 @@ const createTelemetryPipelineOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateTelemetryPipelineInput.mapFields(
-        FxStruct_pick(["Configuration", "Tags", "Name"]),
+      payload: CreateTelemetryPipelineInput.mapFields(
+        pick(["Configuration", "Tags", "Name"]),
       ),
     },
-    input: Schemas_CreateTelemetryPipelineInput,
-    output: Schemas_CreateTelemetryPipelineResponseContent,
+    input: CreateTelemetryPipelineInput,
+    output: CreateTelemetryPipelineResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorConflictException,
@@ -371,12 +426,12 @@ const createTelemetryRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateTelemetryRuleInput.mapFields(
-        FxStruct_pick(["Rule", "RuleName", "Tags"]),
+      payload: CreateTelemetryRuleInput.mapFields(
+        pick(["Rule", "RuleName", "Tags"]),
       ),
     },
-    input: Schemas_CreateTelemetryRuleInput,
-    output: Schemas_CreateTelemetryRuleResponseContent,
+    input: CreateTelemetryRuleInput,
+    output: CreateTelemetryRuleResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorConflictException,
@@ -396,12 +451,12 @@ const createTelemetryRuleForOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateTelemetryRuleForOrganizationInput.mapFields(
-        FxStruct_pick(["Rule", "RuleName", "Tags"]),
+      payload: CreateTelemetryRuleForOrganizationInput.mapFields(
+        pick(["Rule", "RuleName", "Tags"]),
       ),
     },
-    input: Schemas_CreateTelemetryRuleForOrganizationInput,
-    output: Schemas_CreateTelemetryRuleForOrganizationResponseContent,
+    input: CreateTelemetryRuleForOrganizationInput,
+    output: CreateTelemetryRuleForOrganizationResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorConflictException,
@@ -421,15 +476,38 @@ const deleteCentralizationRuleForOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteCentralizationRuleForOrganizationInput.mapFields(
-        FxStruct_pick(["RuleIdentifier"]),
+      payload: DeleteCentralizationRuleForOrganizationInput.mapFields(
+        pick(["RuleIdentifier"]),
       ),
     },
-    input: Schemas_DeleteCentralizationRuleForOrganizationInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteCentralizationRuleForOrganizationInput,
+    output: Empty(200),
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorResourceNotFoundException,
+      observabilityAdminErrorTooManyRequestsException,
+      observabilityAdminErrorValidationException,
+    ],
+  }) as const;
+
+const deleteConnectorOperation = () =>
+  ({
+    name: "DeleteConnector",
+    method: "POST",
+    path: "/DeleteConnector",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: DeleteConnectorInput.mapFields(pick(["ConnectorIdentifier"])),
+    },
+    input: DeleteConnectorInput,
+    output: Empty(200),
+    errors: [
+      observabilityAdminErrorAccessDeniedException,
+      observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorInvalidStateException,
       observabilityAdminErrorResourceNotFoundException,
       observabilityAdminErrorTooManyRequestsException,
       observabilityAdminErrorValidationException,
@@ -445,12 +523,10 @@ const deleteDatasetIntegrationOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteDatasetIntegrationInput.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      payload: DeleteDatasetIntegrationInput.mapFields(pick(["Arn"])),
     },
-    input: Schemas_DeleteDatasetIntegrationInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteDatasetIntegrationInput,
+    output: Empty(204),
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -469,12 +545,10 @@ const deleteS3TableIntegrationOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteS3TableIntegrationInput.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      payload: DeleteS3TableIntegrationInput.mapFields(pick(["Arn"])),
     },
-    input: Schemas_DeleteS3TableIntegrationInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteS3TableIntegrationInput,
+    output: Empty(204),
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -494,12 +568,12 @@ const deleteTelemetryPipelineOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteTelemetryPipelineInput.mapFields(
-        FxStruct_pick(["PipelineIdentifier"]),
+      payload: DeleteTelemetryPipelineInput.mapFields(
+        pick(["PipelineIdentifier"]),
       ),
     },
-    input: Schemas_DeleteTelemetryPipelineInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteTelemetryPipelineInput,
+    output: Empty(200),
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorConflictException,
@@ -519,12 +593,10 @@ const deleteTelemetryRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteTelemetryRuleInput.mapFields(
-        FxStruct_pick(["RuleIdentifier"]),
-      ),
+      payload: DeleteTelemetryRuleInput.mapFields(pick(["RuleIdentifier"])),
     },
-    input: Schemas_DeleteTelemetryRuleInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteTelemetryRuleInput,
+    output: Empty(200),
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -543,12 +615,12 @@ const deleteTelemetryRuleForOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteTelemetryRuleForOrganizationInput.mapFields(
-        FxStruct_pick(["RuleIdentifier"]),
+      payload: DeleteTelemetryRuleForOrganizationInput.mapFields(
+        pick(["RuleIdentifier"]),
       ),
     },
-    input: Schemas_DeleteTelemetryRuleForOrganizationInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteTelemetryRuleForOrganizationInput,
+    output: Empty(200),
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -567,12 +639,82 @@ const getCentralizationRuleForOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetCentralizationRuleForOrganizationInput.mapFields(
-        FxStruct_pick(["RuleIdentifier"]),
+      payload: GetCentralizationRuleForOrganizationInput.mapFields(
+        pick(["RuleIdentifier"]),
       ),
     },
-    input: Schemas_GetCentralizationRuleForOrganizationInput,
-    output: Schemas_GetCentralizationRuleForOrganizationResponseContent,
+    input: GetCentralizationRuleForOrganizationInput,
+    output: GetCentralizationRuleForOrganizationResponseContent,
+    errors: [
+      observabilityAdminErrorAccessDeniedException,
+      observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorResourceNotFoundException,
+      observabilityAdminErrorTooManyRequestsException,
+      observabilityAdminErrorValidationException,
+    ],
+  }) as const;
+
+const getConnectorOperation = () =>
+  ({
+    name: "GetConnector",
+    method: "POST",
+    path: "/GetConnector",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: GetConnectorInput.mapFields(pick(["ConnectorIdentifier"])),
+    },
+    input: GetConnectorInput,
+    output: GetConnectorResponseContent,
+    errors: [
+      observabilityAdminErrorAccessDeniedException,
+      observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorResourceNotFoundException,
+      observabilityAdminErrorTooManyRequestsException,
+      observabilityAdminErrorValidationException,
+    ],
+  }) as const;
+
+const getConnectorTelemetryManifestOperation = () =>
+  ({
+    name: "GetConnectorTelemetryManifest",
+    method: "POST",
+    path: "/GetConnectorTelemetryManifest",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: GetConnectorTelemetryManifestInput.mapFields(
+        pick(["ConnectorIdentifier"]),
+      ),
+    },
+    input: GetConnectorTelemetryManifestInput,
+    output: GetConnectorTelemetryManifestResponseContent,
+    errors: [
+      observabilityAdminErrorAccessDeniedException,
+      observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorResourceNotFoundException,
+      observabilityAdminErrorTooManyRequestsException,
+      observabilityAdminErrorValidationException,
+    ],
+  }) as const;
+
+const getConnectorTelemetrySetupOperation = () =>
+  ({
+    name: "GetConnectorTelemetrySetup",
+    method: "POST",
+    path: "/GetConnectorTelemetrySetup",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: GetConnectorTelemetrySetupInput.mapFields(
+        pick(["Format", "ConnectorIdentifier"]),
+      ),
+    },
+    input: GetConnectorTelemetrySetupInput,
+    output: GetConnectorTelemetrySetupResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -591,12 +733,10 @@ const getDatasetIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetDatasetIntegrationInput.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      payload: GetDatasetIntegrationInput.mapFields(pick(["Arn"])),
     },
-    input: Schemas_GetDatasetIntegrationInput,
-    output: Schemas_GetDatasetIntegrationResponseContent,
+    input: GetDatasetIntegrationInput,
+    output: GetDatasetIntegrationResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -615,12 +755,10 @@ const getS3TableIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetS3TableIntegrationInput.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      payload: GetS3TableIntegrationInput.mapFields(pick(["Arn"])),
     },
-    input: Schemas_GetS3TableIntegrationInput,
-    output: Schemas_GetS3TableIntegrationResponseContent,
+    input: GetS3TableIntegrationInput,
+    output: GetS3TableIntegrationResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -639,8 +777,8 @@ const getTelemetryEnrichmentStatusOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_Unit,
-    output: Schemas_GetTelemetryEnrichmentStatusResponseContent,
+    input: Unit,
+    output: GetTelemetryEnrichmentStatusResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -658,8 +796,8 @@ const getTelemetryEvaluationStatusOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_Unit,
-    output: Schemas_GetTelemetryEvaluationStatusResponseContent,
+    input: Unit,
+    output: GetTelemetryEvaluationStatusResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -676,8 +814,8 @@ const getTelemetryEvaluationStatusForOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_Unit,
-    output: Schemas_GetTelemetryEvaluationStatusForOrganizationResponseContent,
+    input: Unit,
+    output: GetTelemetryEvaluationStatusForOrganizationResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -695,12 +833,12 @@ const getTelemetryPipelineOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetTelemetryPipelineInput.mapFields(
-        FxStruct_pick(["PipelineIdentifier"]),
+      payload: GetTelemetryPipelineInput.mapFields(
+        pick(["PipelineIdentifier"]),
       ),
     },
-    input: Schemas_GetTelemetryPipelineInput,
-    output: Schemas_GetTelemetryPipelineResponseContent,
+    input: GetTelemetryPipelineInput,
+    output: GetTelemetryPipelineResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -719,12 +857,10 @@ const getTelemetryRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetTelemetryRuleInput.mapFields(
-        FxStruct_pick(["RuleIdentifier"]),
-      ),
+      payload: GetTelemetryRuleInput.mapFields(pick(["RuleIdentifier"])),
     },
-    input: Schemas_GetTelemetryRuleInput,
-    output: Schemas_GetTelemetryRuleResponseContent,
+    input: GetTelemetryRuleInput,
+    output: GetTelemetryRuleResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -743,12 +879,36 @@ const getTelemetryRuleForOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetTelemetryRuleForOrganizationInput.mapFields(
-        FxStruct_pick(["RuleIdentifier"]),
+      payload: GetTelemetryRuleForOrganizationInput.mapFields(
+        pick(["RuleIdentifier"]),
       ),
     },
-    input: Schemas_GetTelemetryRuleForOrganizationInput,
-    output: Schemas_GetTelemetryRuleForOrganizationResponseContent,
+    input: GetTelemetryRuleForOrganizationInput,
+    output: GetTelemetryRuleForOrganizationResponseContent,
+    errors: [
+      observabilityAdminErrorAccessDeniedException,
+      observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorResourceNotFoundException,
+      observabilityAdminErrorTooManyRequestsException,
+      observabilityAdminErrorValidationException,
+    ],
+  }) as const;
+
+const getThirdPartyTelemetryEnrichmentOperation = () =>
+  ({
+    name: "GetThirdPartyTelemetryEnrichment",
+    method: "POST",
+    path: "/GetThirdPartyTelemetryEnrichment",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: GetThirdPartyTelemetryEnrichmentInput.mapFields(
+        pick(["TelemetryEnrichmentIdentifier"]),
+      ),
+    },
+    input: GetThirdPartyTelemetryEnrichmentInput,
+    output: GetThirdPartyTelemetryEnrichmentResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -771,17 +931,37 @@ const listCentralizationRulesForOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListCentralizationRulesForOrganizationInput.mapFields(
-        FxStruct_pick([
-          "NextToken",
-          "AllRegions",
-          "MaxResults",
-          "RuleNamePrefix",
-        ]),
+      payload: ListCentralizationRulesForOrganizationInput.mapFields(
+        pick(["NextToken", "AllRegions", "MaxResults", "RuleNamePrefix"]),
       ),
     },
-    input: Schemas_ListCentralizationRulesForOrganizationInput,
-    output: Schemas_ListCentralizationRulesForOrganizationResponseContent,
+    input: ListCentralizationRulesForOrganizationInput,
+    output: ListCentralizationRulesForOrganizationResponseContent,
+    errors: [
+      observabilityAdminErrorAccessDeniedException,
+      observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorTooManyRequestsException,
+      observabilityAdminErrorValidationException,
+    ],
+  }) as const;
+
+const listConnectorsOperation = () =>
+  ({
+    name: "ListConnectors",
+    method: "POST",
+    path: "/ListConnectors",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: ListConnectorsInput.mapFields(pick(["NextToken", "MaxResults"])),
+    },
+    input: ListConnectorsInput,
+    output: ListConnectorsResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -803,12 +983,12 @@ const listDatasetIntegrationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListDatasetIntegrationsInput.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      payload: ListDatasetIntegrationsInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListDatasetIntegrationsInput,
-    output: Schemas_ListDatasetIntegrationsResponseContent,
+    input: ListDatasetIntegrationsInput,
+    output: ListDatasetIntegrationsResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -830,8 +1010,8 @@ const listResourceTelemetryOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListResourceTelemetryInput.mapFields(
-        FxStruct_pick([
+      payload: ListResourceTelemetryInput.mapFields(
+        pick([
           "ResourceTypes",
           "TelemetryConfigurationState",
           "NextToken",
@@ -841,8 +1021,8 @@ const listResourceTelemetryOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListResourceTelemetryInput,
-    output: Schemas_ListResourceTelemetryResponseContent,
+    input: ListResourceTelemetryInput,
+    output: ListResourceTelemetryResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -864,8 +1044,8 @@ const listResourceTelemetryForOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListResourceTelemetryForOrganizationInput.mapFields(
-        FxStruct_pick([
+      payload: ListResourceTelemetryForOrganizationInput.mapFields(
+        pick([
           "ResourceTypes",
           "TelemetryConfigurationState",
           "NextToken",
@@ -876,11 +1056,35 @@ const listResourceTelemetryForOrganizationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListResourceTelemetryForOrganizationInput,
-    output: Schemas_ListResourceTelemetryForOrganizationResponseContent,
+    input: ListResourceTelemetryForOrganizationInput,
+    output: ListResourceTelemetryForOrganizationResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorTooManyRequestsException,
+      observabilityAdminErrorValidationException,
+    ],
+  }) as const;
+
+const listResourcesByConnectorOperation = () =>
+  ({
+    name: "ListResourcesByConnector",
+    method: "POST",
+    path: "/ListResourcesByConnector",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: ListResourcesByConnectorInput.mapFields(
+        pick(["NextToken", "ConnectorIdentifier", "MaxResults", "Selector"]),
+      ),
+    },
+    input: ListResourcesByConnectorInput,
+    output: ListResourcesByConnectorResponseContent,
+    errors: [
+      observabilityAdminErrorAccessDeniedException,
+      observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorResourceNotFoundException,
       observabilityAdminErrorTooManyRequestsException,
       observabilityAdminErrorValidationException,
     ],
@@ -899,12 +1103,12 @@ const listS3TableIntegrationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListS3TableIntegrationsInput.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      payload: ListS3TableIntegrationsInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListS3TableIntegrationsInput,
-    output: Schemas_ListS3TableIntegrationsResponseContent,
+    input: ListS3TableIntegrationsInput,
+    output: ListS3TableIntegrationsResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -922,12 +1126,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceInput.mapFields(
-        FxStruct_pick(["ResourceARN"]),
-      ),
+      payload: ListTagsForResourceInput.mapFields(pick(["ResourceARN"])),
     },
-    input: Schemas_ListTagsForResourceInput,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -950,12 +1152,12 @@ const listTelemetryPipelinesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListTelemetryPipelinesInput.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      payload: ListTelemetryPipelinesInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListTelemetryPipelinesInput,
-    output: Schemas_ListTelemetryPipelinesResponseContent,
+    input: ListTelemetryPipelinesInput,
+    output: ListTelemetryPipelinesResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -977,12 +1179,12 @@ const listTelemetryRulesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListTelemetryRulesInput.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "RuleNamePrefix"]),
+      payload: ListTelemetryRulesInput.mapFields(
+        pick(["NextToken", "MaxResults", "RuleNamePrefix"]),
       ),
     },
-    input: Schemas_ListTelemetryRulesInput,
-    output: Schemas_ListTelemetryRulesResponseContent,
+    input: ListTelemetryRulesInput,
+    output: ListTelemetryRulesResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -1004,8 +1206,8 @@ const listTelemetryRulesForOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListTelemetryRulesForOrganizationInput.mapFields(
-        FxStruct_pick([
+      payload: ListTelemetryRulesForOrganizationInput.mapFields(
+        pick([
           "NextToken",
           "SourceAccountIds",
           "MaxResults",
@@ -1014,11 +1216,68 @@ const listTelemetryRulesForOrganizationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListTelemetryRulesForOrganizationInput,
-    output: Schemas_ListTelemetryRulesForOrganizationResponseContent,
+    input: ListTelemetryRulesForOrganizationInput,
+    output: ListTelemetryRulesForOrganizationResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorTooManyRequestsException,
+      observabilityAdminErrorValidationException,
+    ],
+  }) as const;
+
+const listThirdPartyTelemetryEnrichmentsOperation = () =>
+  ({
+    name: "ListThirdPartyTelemetryEnrichments",
+    method: "POST",
+    path: "/ListThirdPartyTelemetryEnrichments",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: ListThirdPartyTelemetryEnrichmentsInput.mapFields(
+        pick(["Status", "TelemetrySource", "NextToken", "MaxResults"]),
+      ),
+    },
+    input: ListThirdPartyTelemetryEnrichmentsInput,
+    output: ListThirdPartyTelemetryEnrichmentsResponseContent,
+    errors: [
+      observabilityAdminErrorAccessDeniedException,
+      observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorTooManyRequestsException,
+      observabilityAdminErrorValidationException,
+    ],
+  }) as const;
+
+const putConnectorTelemetryManifestOperation = () =>
+  ({
+    name: "PutConnectorTelemetryManifest",
+    method: "POST",
+    path: "/PutConnectorTelemetryManifest",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: PutConnectorTelemetryManifestInput.mapFields(
+        pick([
+          "ConnectorIdentifier",
+          "Manifest",
+          "ClientToken",
+          "ExpectedVersion",
+        ]),
+      ),
+    },
+    input: PutConnectorTelemetryManifestInput,
+    output: PutConnectorTelemetryManifestResponseContent,
+    errors: [
+      observabilityAdminErrorAccessDeniedException,
+      observabilityAdminErrorConflictException,
+      observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorResourceNotFoundException,
       observabilityAdminErrorTooManyRequestsException,
       observabilityAdminErrorValidationException,
     ],
@@ -1033,8 +1292,8 @@ const startTelemetryEnrichmentOperation = () =>
       status: 202,
     },
     requestFields: {},
-    input: Schemas_Unit,
-    output: Schemas_StartTelemetryEnrichmentResponseContent,
+    input: Unit,
+    output: StartTelemetryEnrichmentResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorConflictException,
@@ -1052,12 +1311,12 @@ const startTelemetryEvaluationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartTelemetryEvaluationInput.mapFields(
-        FxStruct_pick(["AllRegions", "Regions"]),
+      payload: StartTelemetryEvaluationInput.mapFields(
+        pick(["AllRegions", "Regions"]),
       ),
     },
-    input: Schemas_StartTelemetryEvaluationInput,
-    output: HttpApiSchema_Empty(200),
+    input: StartTelemetryEvaluationInput,
+    output: Empty(200),
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -1075,15 +1334,65 @@ const startTelemetryEvaluationForOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartTelemetryEvaluationForOrganizationInput.mapFields(
-        FxStruct_pick(["AllRegions", "Regions"]),
+      payload: StartTelemetryEvaluationForOrganizationInput.mapFields(
+        pick(["AllRegions", "Regions"]),
       ),
     },
-    input: Schemas_StartTelemetryEvaluationForOrganizationInput,
-    output: HttpApiSchema_Empty(200),
+    input: StartTelemetryEvaluationForOrganizationInput,
+    output: Empty(200),
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorTooManyRequestsException,
+      observabilityAdminErrorValidationException,
+    ],
+  }) as const;
+
+const startTelemetryPipelineRefreshOperation = () =>
+  ({
+    name: "StartTelemetryPipelineRefresh",
+    method: "POST",
+    path: "/StartTelemetryPipelineRefresh",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: StartTelemetryPipelineRefreshInput.mapFields(
+        pick(["PipelineIdentifier"]),
+      ),
+    },
+    input: StartTelemetryPipelineRefreshInput,
+    output: Empty(200),
+    errors: [
+      observabilityAdminErrorAccessDeniedException,
+      observabilityAdminErrorConflictException,
+      observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorResourceNotFoundException,
+      observabilityAdminErrorTooManyRequestsException,
+      observabilityAdminErrorValidationException,
+    ],
+  }) as const;
+
+const startThirdPartyTelemetryEnrichmentOperation = () =>
+  ({
+    name: "StartThirdPartyTelemetryEnrichment",
+    method: "POST",
+    path: "/StartThirdPartyTelemetryEnrichment",
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      payload: StartThirdPartyTelemetryEnrichmentInput.mapFields(
+        pick(["TelemetrySourceConfiguration", "Tags", "Name"]),
+      ),
+    },
+    input: StartThirdPartyTelemetryEnrichmentInput,
+    output: StartThirdPartyTelemetryEnrichmentResponseContent,
+    errors: [
+      observabilityAdminErrorAccessDeniedException,
+      observabilityAdminErrorConflictException,
+      observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorServiceQuotaExceededException,
       observabilityAdminErrorTooManyRequestsException,
       observabilityAdminErrorValidationException,
     ],
@@ -1098,8 +1407,8 @@ const stopTelemetryEnrichmentOperation = () =>
       status: 202,
     },
     requestFields: {},
-    input: Schemas_Unit,
-    output: Schemas_StopTelemetryEnrichmentResponseContent,
+    input: Unit,
+    output: StopTelemetryEnrichmentResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorConflictException,
@@ -1117,8 +1426,8 @@ const stopTelemetryEvaluationOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_Unit,
-    output: HttpApiSchema_Empty(200),
+    input: Unit,
+    output: Empty(200),
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -1136,11 +1445,36 @@ const stopTelemetryEvaluationForOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_Unit,
-    output: HttpApiSchema_Empty(200),
+    input: Unit,
+    output: Empty(200),
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorTooManyRequestsException,
+      observabilityAdminErrorValidationException,
+    ],
+  }) as const;
+
+const stopThirdPartyTelemetryEnrichmentOperation = () =>
+  ({
+    name: "StopThirdPartyTelemetryEnrichment",
+    method: "POST",
+    path: "/StopThirdPartyTelemetryEnrichment",
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      payload: StopThirdPartyTelemetryEnrichmentInput.mapFields(
+        pick(["TelemetryEnrichmentIdentifier"]),
+      ),
+    },
+    input: StopThirdPartyTelemetryEnrichmentInput,
+    output: StopThirdPartyTelemetryEnrichmentResponseContent,
+    errors: [
+      observabilityAdminErrorAccessDeniedException,
+      observabilityAdminErrorConflictException,
+      observabilityAdminErrorInternalServerException,
+      observabilityAdminErrorResourceNotFoundException,
       observabilityAdminErrorTooManyRequestsException,
       observabilityAdminErrorValidationException,
     ],
@@ -1155,12 +1489,10 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_TagResourceInput.mapFields(
-        FxStruct_pick(["ResourceARN", "Tags"]),
-      ),
+      payload: TagResourceInput.mapFields(pick(["ResourceARN", "Tags"])),
     },
-    input: Schemas_TagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceInput,
+    output: Empty(200),
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -1180,12 +1512,12 @@ const testTelemetryPipelineOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_TestTelemetryPipelineInput.mapFields(
-        FxStruct_pick(["Configuration", "SignalType", "Records"]),
+      payload: TestTelemetryPipelineInput.mapFields(
+        pick(["Configuration", "SignalType", "Records"]),
       ),
     },
-    input: Schemas_TestTelemetryPipelineInput,
-    output: Schemas_TestTelemetryPipelineResponseContent,
+    input: TestTelemetryPipelineInput,
+    output: TestTelemetryPipelineResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -1203,12 +1535,10 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UntagResourceInput.mapFields(
-        FxStruct_pick(["ResourceARN", "TagKeys"]),
-      ),
+      payload: UntagResourceInput.mapFields(pick(["ResourceARN", "TagKeys"])),
     },
-    input: Schemas_UntagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceInput,
+    output: Empty(200),
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -1227,12 +1557,12 @@ const updateCentralizationRuleForOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateCentralizationRuleForOrganizationInput.mapFields(
-        FxStruct_pick(["RuleIdentifier", "Rule"]),
+      payload: UpdateCentralizationRuleForOrganizationInput.mapFields(
+        pick(["RuleIdentifier", "Rule"]),
       ),
     },
-    input: Schemas_UpdateCentralizationRuleForOrganizationInput,
-    output: Schemas_UpdateCentralizationRuleForOrganizationResponseContent,
+    input: UpdateCentralizationRuleForOrganizationInput,
+    output: UpdateCentralizationRuleForOrganizationResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -1252,12 +1582,12 @@ const updateDatasetIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateDatasetIntegrationInput.mapFields(
-        FxStruct_pick(["Arn", "RoleArn"]),
+      payload: UpdateDatasetIntegrationInput.mapFields(
+        pick(["Arn", "RoleArn"]),
       ),
     },
-    input: Schemas_UpdateDatasetIntegrationInput,
-    output: Schemas_UpdateDatasetIntegrationResponseContent,
+    input: UpdateDatasetIntegrationInput,
+    output: UpdateDatasetIntegrationResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -1276,12 +1606,12 @@ const updateTelemetryPipelineOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateTelemetryPipelineInput.mapFields(
-        FxStruct_pick(["Configuration", "PipelineIdentifier"]),
+      payload: UpdateTelemetryPipelineInput.mapFields(
+        pick(["Configuration", "PipelineIdentifier"]),
       ),
     },
-    input: Schemas_UpdateTelemetryPipelineInput,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateTelemetryPipelineInput,
+    output: Empty(200),
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -1300,12 +1630,12 @@ const updateTelemetryRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateTelemetryRuleInput.mapFields(
-        FxStruct_pick(["RuleIdentifier", "Rule"]),
+      payload: UpdateTelemetryRuleInput.mapFields(
+        pick(["RuleIdentifier", "Rule"]),
       ),
     },
-    input: Schemas_UpdateTelemetryRuleInput,
-    output: Schemas_UpdateTelemetryRuleResponseContent,
+    input: UpdateTelemetryRuleInput,
+    output: UpdateTelemetryRuleResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorConflictException,
@@ -1326,12 +1656,12 @@ const updateTelemetryRuleForOrganizationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateTelemetryRuleForOrganizationInput.mapFields(
-        FxStruct_pick(["RuleIdentifier", "Rule"]),
+      payload: UpdateTelemetryRuleForOrganizationInput.mapFields(
+        pick(["RuleIdentifier", "Rule"]),
       ),
     },
-    input: Schemas_UpdateTelemetryRuleForOrganizationInput,
-    output: Schemas_UpdateTelemetryRuleForOrganizationResponseContent,
+    input: UpdateTelemetryRuleForOrganizationInput,
+    output: UpdateTelemetryRuleForOrganizationResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -1351,12 +1681,12 @@ const validateTelemetryPipelineConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ValidateTelemetryPipelineConfigurationInput.mapFields(
-        FxStruct_pick(["Configuration"]),
+      payload: ValidateTelemetryPipelineConfigurationInput.mapFields(
+        pick(["Configuration"]),
       ),
     },
-    input: Schemas_ValidateTelemetryPipelineConfigurationInput,
-    output: Schemas_ValidateTelemetryPipelineConfigurationResponseContent,
+    input: ValidateTelemetryPipelineConfigurationInput,
+    output: ValidateTelemetryPipelineConfigurationResponseContent,
     errors: [
       observabilityAdminErrorAccessDeniedException,
       observabilityAdminErrorInternalServerException,
@@ -1367,15 +1697,21 @@ const validateTelemetryPipelineConfigurationOperation = () =>
 
 /** Creates a centralization rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account. */
 export const makeCreateCentralizationRuleForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       createCentralizationRuleForOrganizationOperation(),
     ),
   );
 
+/** Creates a connector to a third-party cloud provider. With a connector, you can discover resources in the provider and collect their telemetry. Currently, Microsoft Azure is the only supported provider. */
+export const makeCreateConnector = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(observabilityAdminService)(createConnectorOperation()),
+  );
+
 /** Creates a dataset integration for the caller's account in the current region and returns its ARN. */
 export const makeCreateDatasetIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       createDatasetIntegrationOperation(),
     ),
@@ -1383,7 +1719,7 @@ export const makeCreateDatasetIntegration = () =>
 
 /** Creates an integration between CloudWatch and S3 Tables for analytics. This integration enables querying CloudWatch telemetry data using analytics engines like Amazon Athena, Amazon Redshift, and Apache Spark. */
 export const makeCreateS3TableIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       createS3TableIntegrationOperation(),
     ),
@@ -1391,7 +1727,7 @@ export const makeCreateS3TableIntegration = () =>
 
 /** Creates a telemetry pipeline for processing and transforming telemetry data. The pipeline defines how data flows from sources through processors to destinations, enabling data transformation and delivering capabilities. */
 export const makeCreateTelemetryPipeline = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       createTelemetryPipelineOperation(),
     ),
@@ -1399,7 +1735,7 @@ export const makeCreateTelemetryPipeline = () =>
 
 /** Creates a telemetry rule that defines how telemetry should be configured for Amazon Web Services resources in your account. The rule specifies which resources should have telemetry enabled and how that telemetry data should be collected based on resource type, telemetry type, and selection criteria. */
 export const makeCreateTelemetryRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       createTelemetryRuleOperation(),
     ),
@@ -1407,7 +1743,7 @@ export const makeCreateTelemetryRule = () =>
 
 /** Creates a telemetry rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account. */
 export const makeCreateTelemetryRuleForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       createTelemetryRuleForOrganizationOperation(),
     ),
@@ -1415,15 +1751,21 @@ export const makeCreateTelemetryRuleForOrganization = () =>
 
 /** Deletes an organization-wide centralization rule. This operation can only be called by the organization's management account or a delegated administrator account. Success means AWS accepted the request. */
 export const makeDeleteCentralizationRuleForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       deleteCentralizationRuleForOrganizationOperation(),
     ),
   );
 
+/** Deletes a connector and its telemetry manifest. Success means AWS accepted the request. */
+export const makeDeleteConnector = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(observabilityAdminService)(deleteConnectorOperation()),
+  );
+
 /** Deletes a dataset integration for the caller's account in the current region. This operation is idempotent; if you submit the same delete more than once, each call succeeds. Success means AWS accepted the request. */
 export const makeDeleteDatasetIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       deleteDatasetIntegrationOperation(),
     ),
@@ -1431,7 +1773,7 @@ export const makeDeleteDatasetIntegration = () =>
 
 /** Deletes an S3 Table integration and its associated data. This operation removes the connection between CloudWatch Observability Admin and S3 Tables. Success means AWS accepted the request. */
 export const makeDeleteS3TableIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       deleteS3TableIntegrationOperation(),
     ),
@@ -1439,7 +1781,7 @@ export const makeDeleteS3TableIntegration = () =>
 
 /** Deletes a telemetry pipeline and its associated resources. This operation stops data processing and removes the pipeline configuration. Success means AWS accepted the request. */
 export const makeDeleteTelemetryPipeline = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       deleteTelemetryPipelineOperation(),
     ),
@@ -1447,7 +1789,7 @@ export const makeDeleteTelemetryPipeline = () =>
 
 /** Deletes a telemetry rule from your account. Any telemetry configurations previously created by the rule will remain but no new resources will be configured by this rule. Success means AWS accepted the request. */
 export const makeDeleteTelemetryRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       deleteTelemetryRuleOperation(),
     ),
@@ -1455,7 +1797,7 @@ export const makeDeleteTelemetryRule = () =>
 
 /** Deletes an organization-wide telemetry rule. This operation can only be called by the organization's management account or a delegated administrator account. Success means AWS accepted the request. */
 export const makeDeleteTelemetryRuleForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       deleteTelemetryRuleForOrganizationOperation(),
     ),
@@ -1463,15 +1805,37 @@ export const makeDeleteTelemetryRuleForOrganization = () =>
 
 /** Retrieves the details of a specific organization centralization rule. This operation can only be called by the organization's management account or a delegated administrator account. */
 export const makeGetCentralizationRuleForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       getCentralizationRuleForOrganizationOperation(),
     ),
   );
 
+/** Retrieves the details of a connector. */
+export const makeGetConnector = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(observabilityAdminService)(getConnectorOperation()),
+  );
+
+/** Retrieves the telemetry manifest of a connector and its current version. If the connector has no telemetry manifest, this operation returns a ResourceNotFoundException. */
+export const makeGetConnectorTelemetryManifest = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(observabilityAdminService)(
+      getConnectorTelemetryManifestOperation(),
+    ),
+  );
+
+/** Generates the artifacts that you use to create the infrastructure in your cloud provider that delivers the telemetry declared in the connector's telemetry manifest. This operation doesn't change any resources in your cloud provider or in Amazon Web Services. */
+export const makeGetConnectorTelemetrySetup = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(observabilityAdminService)(
+      getConnectorTelemetrySetupOperation(),
+    ),
+  );
+
 /** Returns the dataset integration for the caller's account in the current region. */
 export const makeGetDatasetIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       getDatasetIntegrationOperation(),
     ),
@@ -1479,7 +1843,7 @@ export const makeGetDatasetIntegration = () =>
 
 /** Retrieves information about a specific S3 Table integration, including its configuration, status, and metadata. */
 export const makeGetS3TableIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       getS3TableIntegrationOperation(),
     ),
@@ -1487,7 +1851,7 @@ export const makeGetS3TableIntegration = () =>
 
 /** Returns the current status of the resource tags for telemetry feature, which enhances telemetry data with additional resource metadata from Resource Explorer. */
 export const makeGetTelemetryEnrichmentStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       getTelemetryEnrichmentStatusOperation(),
     ),
@@ -1495,7 +1859,7 @@ export const makeGetTelemetryEnrichmentStatus = () =>
 
 /** Returns the current onboarding status of the telemetry config feature, including the status of the feature and reason the feature failed to start or stop. */
 export const makeGetTelemetryEvaluationStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       getTelemetryEvaluationStatusOperation(),
     ),
@@ -1503,7 +1867,7 @@ export const makeGetTelemetryEvaluationStatus = () =>
 
 /** This returns the onboarding status of the telemetry configuration feature for the organization. It can only be called by a Management Account of an Amazon Web Services Organization or an assigned Delegated Admin Account of Amazon CloudWatch telemetry config. */
 export const makeGetTelemetryEvaluationStatusForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       getTelemetryEvaluationStatusForOrganizationOperation(),
     ),
@@ -1511,7 +1875,7 @@ export const makeGetTelemetryEvaluationStatusForOrganization = () =>
 
 /** Retrieves information about a specific telemetry pipeline, including its configuration, status, and metadata. */
 export const makeGetTelemetryPipeline = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       getTelemetryPipelineOperation(),
     ),
@@ -1519,29 +1883,43 @@ export const makeGetTelemetryPipeline = () =>
 
 /** Retrieves the details of a specific telemetry rule in your account. */
 export const makeGetTelemetryRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(getTelemetryRuleOperation()),
   );
 
 /** Retrieves the details of a specific organization telemetry rule. This operation can only be called by the organization's management account or a delegated administrator account. */
 export const makeGetTelemetryRuleForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       getTelemetryRuleForOrganizationOperation(),
     ),
   );
 
+/** Returns the details of a third-party telemetry enrichment, including its status and source configuration. */
+export const makeGetThirdPartyTelemetryEnrichment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(observabilityAdminService)(
+      getThirdPartyTelemetryEnrichmentOperation(),
+    ),
+  );
+
 /** Lists all centralization rules in your organization. This operation can only be called by the organization's management account or a delegated administrator account. This call returns one page. Use listCentralizationRulesForOrganizationPages to read subsequent pages. */
 export const makeListCentralizationRulesForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       listCentralizationRulesForOrganizationOperation(),
     ),
   );
 
+/** Lists the connectors in the account and Region. This operation returns results in pages. To get the next page, pass the returned NextToken in the next call. We recommend that you use pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listConnectorsPages to read subsequent pages. */
+export const makeListConnectors = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(observabilityAdminService)(listConnectorsOperation()),
+  );
+
 /** Returns the dataset integrations in your account. This call returns one page. Use listDatasetIntegrationsPages to read subsequent pages. */
 export const makeListDatasetIntegrations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       listDatasetIntegrationsOperation(),
     ),
@@ -1549,7 +1927,7 @@ export const makeListDatasetIntegrations = () =>
 
 /** Returns a list of telemetry configurations for Amazon Web Services resources supported by telemetry config. For more information, see Auditing CloudWatch telemetry configurations. This call returns one page. Use listResourceTelemetryPages to read subsequent pages. */
 export const makeListResourceTelemetry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       listResourceTelemetryOperation(),
     ),
@@ -1557,23 +1935,31 @@ export const makeListResourceTelemetry = () =>
 
 /** Returns a list of telemetry configurations for Amazon Web Services resources supported by telemetry config in the organization. This call returns one page. Use listResourceTelemetryForOrganizationPages to read subsequent pages. */
 export const makeListResourceTelemetryForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       listResourceTelemetryForOrganizationOperation(),
     ),
   );
 
+/** Lists resources in your cloud provider that the connector can access, such as management groups, subscriptions, resource types, Regions, resources, and Event Hubs. Use the results to build a telemetry manifest. This operation returns results in pages. To get the next page, pass the returned NextToken in the next call. We recommend that you use pagination to ensure that the operation returns quickly and successfully. */
+export const makeListResourcesByConnector = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(observabilityAdminService)(
+      listResourcesByConnectorOperation(),
+    ),
+  );
+
 /** Lists all S3 Table integrations in your account. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listS3TableIntegrationsPages to read subsequent pages. */
 export const makeListS3TableIntegrations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       listS3TableIntegrationsOperation(),
     ),
   );
 
-/** Lists all tags attached to the specified resource. Supports telemetry rule resources and telemetry pipeline resources. */
+/** Lists all tags attached to the specified resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       listTagsForResourceOperation(),
     ),
@@ -1581,7 +1967,7 @@ export const makeListTagsForResource = () =>
 
 /** Returns a list of telemetry pipelines in your account. Returns up to 100 results. If more than 100 telemetry pipelines exist, include the NextToken value from the response to retrieve the next set of results. This call returns one page. Use listTelemetryPipelinesPages to read subsequent pages. */
 export const makeListTelemetryPipelines = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       listTelemetryPipelinesOperation(),
     ),
@@ -1589,21 +1975,37 @@ export const makeListTelemetryPipelines = () =>
 
 /** Lists all telemetry rules in your account. You can filter the results by specifying a rule name prefix. This call returns one page. Use listTelemetryRulesPages to read subsequent pages. */
 export const makeListTelemetryRules = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(listTelemetryRulesOperation()),
   );
 
 /** Lists all telemetry rules in your organization. This operation can only be called by the organization's management account or a delegated administrator account. This call returns one page. Use listTelemetryRulesForOrganizationPages to read subsequent pages. */
 export const makeListTelemetryRulesForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       listTelemetryRulesForOrganizationOperation(),
     ),
   );
 
+/** Returns a summary of each third-party telemetry enrichment in your account and Region. To get the full configuration of an enrichment, use GetThirdPartyTelemetryEnrichment. The results are paginated. To get the next page of results, use NextToken. This call returns one page. Use listThirdPartyTelemetryEnrichmentsPages to read subsequent pages. */
+export const makeListThirdPartyTelemetryEnrichments = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(observabilityAdminService)(
+      listThirdPartyTelemetryEnrichmentsOperation(),
+    ),
+  );
+
+/** Creates or replaces the telemetry manifest of a connector. The telemetry manifest declares which resources in your cloud provider to collect telemetry from and which telemetry types to collect. To avoid overwriting changes made by another caller, specify ExpectedVersion. */
+export const makePutConnectorTelemetryManifest = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(observabilityAdminService)(
+      putConnectorTelemetryManifestOperation(),
+    ),
+  );
+
 /** Enables the resource tags for telemetry feature for your account, which enhances telemetry data with additional resource metadata from Resource Explorer to provide richer context for monitoring and observability. */
 export const makeStartTelemetryEnrichment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       startTelemetryEnrichmentOperation(),
     ),
@@ -1611,7 +2013,7 @@ export const makeStartTelemetryEnrichment = () =>
 
 /** This action begins onboarding the caller Amazon Web Services account to the telemetry config feature. Success means AWS accepted the request. */
 export const makeStartTelemetryEvaluation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       startTelemetryEvaluationOperation(),
     ),
@@ -1619,15 +2021,31 @@ export const makeStartTelemetryEvaluation = () =>
 
 /** This actions begins onboarding the organization and all member accounts to the telemetry config feature. Success means AWS accepted the request. */
 export const makeStartTelemetryEvaluationForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       startTelemetryEvaluationForOrganizationOperation(),
     ),
   );
 
+/** Starts a refresh of an external-cloud telemetry pipeline. The refresh re-reads the connector's telemetry manifest and re-discovers the sources in scope. Success means AWS accepted the request. */
+export const makeStartTelemetryPipelineRefresh = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(observabilityAdminService)(
+      startTelemetryPipelineRefreshOperation(),
+    ),
+  );
+
+/** Starts a third-party telemetry enrichment. An enrichment adds resource metadata, such as tags, from a third-party telemetry source to the telemetry that CloudWatch receives from the resources of that source. */
+export const makeStartThirdPartyTelemetryEnrichment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(observabilityAdminService)(
+      startThirdPartyTelemetryEnrichmentOperation(),
+    ),
+  );
+
 /** Disables the resource tags for telemetry feature for your account, stopping the enhancement of telemetry data with additional resource metadata. */
 export const makeStopTelemetryEnrichment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       stopTelemetryEnrichmentOperation(),
     ),
@@ -1635,7 +2053,7 @@ export const makeStopTelemetryEnrichment = () =>
 
 /** This action begins offboarding the caller Amazon Web Services account from the telemetry config feature. Success means AWS accepted the request. */
 export const makeStopTelemetryEvaluation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       stopTelemetryEvaluationOperation(),
     ),
@@ -1643,35 +2061,43 @@ export const makeStopTelemetryEvaluation = () =>
 
 /** This action offboards the Organization of the caller Amazon Web Services account from the telemetry config feature. Success means AWS accepted the request. */
 export const makeStopTelemetryEvaluationForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       stopTelemetryEvaluationForOrganizationOperation(),
     ),
   );
 
-/** Adds or updates tags for a resource. Supports telemetry rule resources and telemetry pipeline resources. Success means AWS accepted the request. */
+/** Stops a third-party telemetry enrichment. CloudWatch stops adding resource metadata from the third-party telemetry source to your telemetry. */
+export const makeStopThirdPartyTelemetryEnrichment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(observabilityAdminService)(
+      stopThirdPartyTelemetryEnrichmentOperation(),
+    ),
+  );
+
+/** Adds or updates tags for a resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(tagResourceOperation()),
   );
 
 /** Tests a pipeline configuration with sample records to validate data processing before deployment. This operation helps ensure your pipeline configuration works as expected. */
 export const makeTestTelemetryPipeline = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       testTelemetryPipelineOperation(),
     ),
   );
 
-/** Removes tags from a resource. Supports telemetry rule resources and telemetry pipeline resources. Success means AWS accepted the request. */
+/** Removes tags from a resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(untagResourceOperation()),
   );
 
 /** Updates an existing centralization rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account. */
 export const makeUpdateCentralizationRuleForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       updateCentralizationRuleForOrganizationOperation(),
     ),
@@ -1679,7 +2105,7 @@ export const makeUpdateCentralizationRuleForOrganization = () =>
 
 /** Updates a dataset integration for the caller's account in the current region. This operation is idempotent; if you submit the same update more than once, each call succeeds. */
 export const makeUpdateDatasetIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       updateDatasetIntegrationOperation(),
     ),
@@ -1687,7 +2113,7 @@ export const makeUpdateDatasetIntegration = () =>
 
 /** Updates the configuration of an existing telemetry pipeline. Success means AWS accepted the request. */
 export const makeUpdateTelemetryPipeline = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       updateTelemetryPipelineOperation(),
     ),
@@ -1695,7 +2121,7 @@ export const makeUpdateTelemetryPipeline = () =>
 
 /** Updates an existing telemetry rule in your account. If multiple users attempt to modify the same telemetry rule simultaneously, a ConflictException is returned to provide specific error information for concurrent modification scenarios. */
 export const makeUpdateTelemetryRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       updateTelemetryRuleOperation(),
     ),
@@ -1703,7 +2129,7 @@ export const makeUpdateTelemetryRule = () =>
 
 /** Updates an existing telemetry rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account. */
 export const makeUpdateTelemetryRuleForOrganization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       updateTelemetryRuleForOrganizationOperation(),
     ),
@@ -1711,14 +2137,14 @@ export const makeUpdateTelemetryRuleForOrganization = () =>
 
 /** Validates a pipeline configuration without creating the pipeline. This operation checks the configuration for syntax errors and compatibility issues. */
 export const makeValidateTelemetryPipelineConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(observabilityAdminService)(
       validateTelemetryPipelineConfigurationOperation(),
     ),
   );
 
 /** The makeObservabilityAdminClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeObservabilityAdminClient = /* @__PURE__ */ FxEffect_map(
+export const makeObservabilityAdminClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(observabilityAdminService);
@@ -1727,6 +2153,7 @@ export const makeObservabilityAdminClient = /* @__PURE__ */ FxEffect_map(
     );
     const listCentralizationRulesForOrganizationOperationDefinition =
       listCentralizationRulesForOrganizationOperation();
+    const listConnectorsOperationDefinition = listConnectorsOperation();
     const listDatasetIntegrationsOperationDefinition =
       listDatasetIntegrationsOperation();
     const listResourceTelemetryOperationDefinition =
@@ -1740,11 +2167,15 @@ export const makeObservabilityAdminClient = /* @__PURE__ */ FxEffect_map(
     const listTelemetryRulesOperationDefinition = listTelemetryRulesOperation();
     const listTelemetryRulesForOrganizationOperationDefinition =
       listTelemetryRulesForOrganizationOperation();
+    const listThirdPartyTelemetryEnrichmentsOperationDefinition =
+      listThirdPartyTelemetryEnrichmentsOperation();
     return {
       /** Creates a centralization rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account. */
       createCentralizationRuleForOrganization: bindOperation(
         createCentralizationRuleForOrganizationOperation(),
       ),
+      /** Creates a connector to a third-party cloud provider. With a connector, you can discover resources in the provider and collect their telemetry. Currently, Microsoft Azure is the only supported provider. */
+      createConnector: bindOperation(createConnectorOperation()),
       /** Creates a dataset integration for the caller's account in the current region and returns its ARN. */
       createDatasetIntegration: bindOperation(
         createDatasetIntegrationOperation(),
@@ -1767,6 +2198,8 @@ export const makeObservabilityAdminClient = /* @__PURE__ */ FxEffect_map(
       deleteCentralizationRuleForOrganization: bindOperation(
         deleteCentralizationRuleForOrganizationOperation(),
       ),
+      /** Deletes a connector and its telemetry manifest. Success means AWS accepted the request. */
+      deleteConnector: bindOperation(deleteConnectorOperation()),
       /** Deletes a dataset integration for the caller's account in the current region. This operation is idempotent; if you submit the same delete more than once, each call succeeds. Success means AWS accepted the request. */
       deleteDatasetIntegration: bindOperation(
         deleteDatasetIntegrationOperation(),
@@ -1788,6 +2221,16 @@ export const makeObservabilityAdminClient = /* @__PURE__ */ FxEffect_map(
       /** Retrieves the details of a specific organization centralization rule. This operation can only be called by the organization's management account or a delegated administrator account. */
       getCentralizationRuleForOrganization: bindOperation(
         getCentralizationRuleForOrganizationOperation(),
+      ),
+      /** Retrieves the details of a connector. */
+      getConnector: bindOperation(getConnectorOperation()),
+      /** Retrieves the telemetry manifest of a connector and its current version. If the connector has no telemetry manifest, this operation returns a ResourceNotFoundException. */
+      getConnectorTelemetryManifest: bindOperation(
+        getConnectorTelemetryManifestOperation(),
+      ),
+      /** Generates the artifacts that you use to create the infrastructure in your cloud provider that delivers the telemetry declared in the connector's telemetry manifest. This operation doesn't change any resources in your cloud provider or in Amazon Web Services. */
+      getConnectorTelemetrySetup: bindOperation(
+        getConnectorTelemetrySetupOperation(),
       ),
       /** Returns the dataset integration for the caller's account in the current region. */
       getDatasetIntegration: bindOperation(getDatasetIntegrationOperation()),
@@ -1813,10 +2256,16 @@ export const makeObservabilityAdminClient = /* @__PURE__ */ FxEffect_map(
       getTelemetryRuleForOrganization: bindOperation(
         getTelemetryRuleForOrganizationOperation(),
       ),
+      /** Returns the details of a third-party telemetry enrichment, including its status and source configuration. */
+      getThirdPartyTelemetryEnrichment: bindOperation(
+        getThirdPartyTelemetryEnrichmentOperation(),
+      ),
       /** Lists all centralization rules in your organization. This operation can only be called by the organization's management account or a delegated administrator account. This call returns one page. Use listCentralizationRulesForOrganizationPages to read subsequent pages. */
       listCentralizationRulesForOrganization: bindOperation(
         listCentralizationRulesForOrganizationOperationDefinition,
       ),
+      /** Lists the connectors in the account and Region. This operation returns results in pages. To get the next page, pass the returned NextToken in the next call. We recommend that you use pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listConnectorsPages to read subsequent pages. */
+      listConnectors: bindOperation(listConnectorsOperationDefinition),
       /** Returns the dataset integrations in your account. This call returns one page. Use listDatasetIntegrationsPages to read subsequent pages. */
       listDatasetIntegrations: bindOperation(
         listDatasetIntegrationsOperationDefinition,
@@ -1829,11 +2278,15 @@ export const makeObservabilityAdminClient = /* @__PURE__ */ FxEffect_map(
       listResourceTelemetryForOrganization: bindOperation(
         listResourceTelemetryForOrganizationOperationDefinition,
       ),
+      /** Lists resources in your cloud provider that the connector can access, such as management groups, subscriptions, resource types, Regions, resources, and Event Hubs. Use the results to build a telemetry manifest. This operation returns results in pages. To get the next page, pass the returned NextToken in the next call. We recommend that you use pagination to ensure that the operation returns quickly and successfully. */
+      listResourcesByConnector: bindOperation(
+        listResourcesByConnectorOperation(),
+      ),
       /** Lists all S3 Table integrations in your account. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listS3TableIntegrationsPages to read subsequent pages. */
       listS3TableIntegrations: bindOperation(
         listS3TableIntegrationsOperationDefinition,
       ),
-      /** Lists all tags attached to the specified resource. Supports telemetry rule resources and telemetry pipeline resources. */
+      /** Lists all tags attached to the specified resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources. */
       listTagsForResource: bindOperation(listTagsForResourceOperation()),
       /** Returns a list of telemetry pipelines in your account. Returns up to 100 results. If more than 100 telemetry pipelines exist, include the NextToken value from the response to retrieve the next set of results. This call returns one page. Use listTelemetryPipelinesPages to read subsequent pages. */
       listTelemetryPipelines: bindOperation(
@@ -1844,6 +2297,14 @@ export const makeObservabilityAdminClient = /* @__PURE__ */ FxEffect_map(
       /** Lists all telemetry rules in your organization. This operation can only be called by the organization's management account or a delegated administrator account. This call returns one page. Use listTelemetryRulesForOrganizationPages to read subsequent pages. */
       listTelemetryRulesForOrganization: bindOperation(
         listTelemetryRulesForOrganizationOperationDefinition,
+      ),
+      /** Returns a summary of each third-party telemetry enrichment in your account and Region. To get the full configuration of an enrichment, use GetThirdPartyTelemetryEnrichment. The results are paginated. To get the next page of results, use NextToken. This call returns one page. Use listThirdPartyTelemetryEnrichmentsPages to read subsequent pages. */
+      listThirdPartyTelemetryEnrichments: bindOperation(
+        listThirdPartyTelemetryEnrichmentsOperationDefinition,
+      ),
+      /** Creates or replaces the telemetry manifest of a connector. The telemetry manifest declares which resources in your cloud provider to collect telemetry from and which telemetry types to collect. To avoid overwriting changes made by another caller, specify ExpectedVersion. */
+      putConnectorTelemetryManifest: bindOperation(
+        putConnectorTelemetryManifestOperation(),
       ),
       /** Enables the resource tags for telemetry feature for your account, which enhances telemetry data with additional resource metadata from Resource Explorer to provide richer context for monitoring and observability. */
       startTelemetryEnrichment: bindOperation(
@@ -1857,6 +2318,14 @@ export const makeObservabilityAdminClient = /* @__PURE__ */ FxEffect_map(
       startTelemetryEvaluationForOrganization: bindOperation(
         startTelemetryEvaluationForOrganizationOperation(),
       ),
+      /** Starts a refresh of an external-cloud telemetry pipeline. The refresh re-reads the connector's telemetry manifest and re-discovers the sources in scope. Success means AWS accepted the request. */
+      startTelemetryPipelineRefresh: bindOperation(
+        startTelemetryPipelineRefreshOperation(),
+      ),
+      /** Starts a third-party telemetry enrichment. An enrichment adds resource metadata, such as tags, from a third-party telemetry source to the telemetry that CloudWatch receives from the resources of that source. */
+      startThirdPartyTelemetryEnrichment: bindOperation(
+        startThirdPartyTelemetryEnrichmentOperation(),
+      ),
       /** Disables the resource tags for telemetry feature for your account, stopping the enhancement of telemetry data with additional resource metadata. */
       stopTelemetryEnrichment: bindOperation(
         stopTelemetryEnrichmentOperation(),
@@ -1869,11 +2338,15 @@ export const makeObservabilityAdminClient = /* @__PURE__ */ FxEffect_map(
       stopTelemetryEvaluationForOrganization: bindOperation(
         stopTelemetryEvaluationForOrganizationOperation(),
       ),
-      /** Adds or updates tags for a resource. Supports telemetry rule resources and telemetry pipeline resources. Success means AWS accepted the request. */
+      /** Stops a third-party telemetry enrichment. CloudWatch stops adding resource metadata from the third-party telemetry source to your telemetry. */
+      stopThirdPartyTelemetryEnrichment: bindOperation(
+        stopThirdPartyTelemetryEnrichmentOperation(),
+      ),
+      /** Adds or updates tags for a resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources. Success means AWS accepted the request. */
       tagResource: bindOperation(tagResourceOperation()),
       /** Tests a pipeline configuration with sample records to validate data processing before deployment. This operation helps ensure your pipeline configuration works as expected. */
       testTelemetryPipeline: bindOperation(testTelemetryPipelineOperation()),
-      /** Removes tags from a resource. Supports telemetry rule resources and telemetry pipeline resources. Success means AWS accepted the request. */
+      /** Removes tags from a resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources. Success means AWS accepted the request. */
       untagResource: bindOperation(untagResourceOperation()),
       /** Updates an existing centralization rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account. */
       updateCentralizationRuleForOrganization: bindOperation(
@@ -1902,6 +2375,10 @@ export const makeObservabilityAdminClient = /* @__PURE__ */ FxEffect_map(
         listCentralizationRulesForOrganizationOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listConnectorsPages: bindOperationPages(
+        listConnectorsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listDatasetIntegrationsPages: bindOperationPages(
         listDatasetIntegrationsOperationDefinition,
       ),
@@ -1928,6 +2405,10 @@ export const makeObservabilityAdminClient = /* @__PURE__ */ FxEffect_map(
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listTelemetryRulesForOrganizationPages: bindOperationPages(
         listTelemetryRulesForOrganizationOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listThirdPartyTelemetryEnrichmentsPages: bindOperationPages(
+        listThirdPartyTelemetryEnrichmentsOperationDefinition,
       ),
     };
   },

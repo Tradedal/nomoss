@@ -1,8 +1,8 @@
 {
   "smithy": {
     "specification": "refs/aws-api-models/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "5354d5d1273f30882dd3057b0f3948c031c3430c4a2e1c38f6ae8ebcd916ffc7",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "a6e190a308307a5ad3f6514771fb25866db4e1755425fd6e3c1a690c364b7ca3",
     "serviceId": "com.amazonaws.dynamodb#DynamoDB_20120810",
     "corrections": [{
       "id": "dynamodb-contributor-insights-rule-pattern",

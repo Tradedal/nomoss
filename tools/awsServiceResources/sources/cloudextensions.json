@@ -1,0 +1,9 @@
+{
+  "serviceName": "CloudExtensions",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cloudextensions/service/2026-11-29/cloudextensions-2026-11-29.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "339574d703f7626d842ba23f1e24e6fc2b955a0a9f90bffeb9d9a8f209306ec0",
+    "serviceId": "com.amazonaws.cloudextensions#ControlPlane"
+  }
+}

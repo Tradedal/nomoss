@@ -3,94 +3,94 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  BadRequestException as Schemas_BadRequestException,
-  ConfigureLogsForChannelRequest as Schemas_ConfigureLogsForChannelRequest,
-  ConfigureLogsForChannelResponseContent as Schemas_ConfigureLogsForChannelResponseContent,
-  ConfigureLogsForPlaybackConfigurationRequest as Schemas_ConfigureLogsForPlaybackConfigurationRequest,
-  ConfigureLogsForPlaybackConfigurationResponseContent as Schemas_ConfigureLogsForPlaybackConfigurationResponseContent,
-  CreateChannelRequest as Schemas_CreateChannelRequest,
-  CreateChannelResponseContent as Schemas_CreateChannelResponseContent,
-  CreateLiveSourceRequest as Schemas_CreateLiveSourceRequest,
-  CreateLiveSourceResponseContent as Schemas_CreateLiveSourceResponseContent,
-  CreatePrefetchScheduleRequest as Schemas_CreatePrefetchScheduleRequest,
-  CreatePrefetchScheduleResponseContent as Schemas_CreatePrefetchScheduleResponseContent,
-  CreateProgramRequest as Schemas_CreateProgramRequest,
-  CreateProgramResponseContent as Schemas_CreateProgramResponseContent,
-  CreateSourceLocationRequest as Schemas_CreateSourceLocationRequest,
-  CreateSourceLocationResponseContent as Schemas_CreateSourceLocationResponseContent,
-  CreateVodSourceRequest as Schemas_CreateVodSourceRequest,
-  CreateVodSourceResponseContent as Schemas_CreateVodSourceResponseContent,
-  DeleteChannelPolicyRequest as Schemas_DeleteChannelPolicyRequest,
-  DeleteChannelRequest as Schemas_DeleteChannelRequest,
-  DeleteFunctionRequest as Schemas_DeleteFunctionRequest,
-  DeleteLiveSourceRequest as Schemas_DeleteLiveSourceRequest,
-  DeletePlaybackConfigurationRequest as Schemas_DeletePlaybackConfigurationRequest,
-  DeletePrefetchScheduleRequest as Schemas_DeletePrefetchScheduleRequest,
-  DeleteProgramRequest as Schemas_DeleteProgramRequest,
-  DeleteSourceLocationRequest as Schemas_DeleteSourceLocationRequest,
-  DeleteVodSourceRequest as Schemas_DeleteVodSourceRequest,
-  DescribeChannelRequest as Schemas_DescribeChannelRequest,
-  DescribeChannelResponseContent as Schemas_DescribeChannelResponseContent,
-  DescribeLiveSourceRequest as Schemas_DescribeLiveSourceRequest,
-  DescribeLiveSourceResponseContent as Schemas_DescribeLiveSourceResponseContent,
-  DescribeProgramRequest as Schemas_DescribeProgramRequest,
-  DescribeProgramResponseContent as Schemas_DescribeProgramResponseContent,
-  DescribeSourceLocationRequest as Schemas_DescribeSourceLocationRequest,
-  DescribeSourceLocationResponseContent as Schemas_DescribeSourceLocationResponseContent,
-  DescribeVodSourceRequest as Schemas_DescribeVodSourceRequest,
-  DescribeVodSourceResponseContent as Schemas_DescribeVodSourceResponseContent,
-  GetChannelPolicyRequest as Schemas_GetChannelPolicyRequest,
-  GetChannelPolicyResponseContent as Schemas_GetChannelPolicyResponseContent,
-  GetChannelScheduleRequest as Schemas_GetChannelScheduleRequest,
-  GetChannelScheduleResponseContent as Schemas_GetChannelScheduleResponseContent,
-  GetFunctionRequest as Schemas_GetFunctionRequest,
-  GetFunctionResponseContent as Schemas_GetFunctionResponseContent,
-  GetPlaybackConfigurationRequest as Schemas_GetPlaybackConfigurationRequest,
-  GetPlaybackConfigurationResponseContent as Schemas_GetPlaybackConfigurationResponseContent,
-  GetPrefetchScheduleRequest as Schemas_GetPrefetchScheduleRequest,
-  GetPrefetchScheduleResponseContent as Schemas_GetPrefetchScheduleResponseContent,
-  ListAlertsRequest as Schemas_ListAlertsRequest,
-  ListAlertsResponseContent as Schemas_ListAlertsResponseContent,
-  ListChannelsRequest as Schemas_ListChannelsRequest,
-  ListChannelsResponseContent as Schemas_ListChannelsResponseContent,
-  ListFunctionsRequest as Schemas_ListFunctionsRequest,
-  ListFunctionsResponseContent as Schemas_ListFunctionsResponseContent,
-  ListLiveSourcesRequest as Schemas_ListLiveSourcesRequest,
-  ListLiveSourcesResponseContent as Schemas_ListLiveSourcesResponseContent,
-  ListPlaybackConfigurationsRequest as Schemas_ListPlaybackConfigurationsRequest,
-  ListPlaybackConfigurationsResponseContent as Schemas_ListPlaybackConfigurationsResponseContent,
-  ListPrefetchSchedulesRequest as Schemas_ListPrefetchSchedulesRequest,
-  ListPrefetchSchedulesResponseContent as Schemas_ListPrefetchSchedulesResponseContent,
-  ListSourceLocationsRequest as Schemas_ListSourceLocationsRequest,
-  ListSourceLocationsResponseContent as Schemas_ListSourceLocationsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListVodSourcesRequest as Schemas_ListVodSourcesRequest,
-  ListVodSourcesResponseContent as Schemas_ListVodSourcesResponseContent,
-  PutChannelPolicyRequest as Schemas_PutChannelPolicyRequest,
-  PutFunctionRequest as Schemas_PutFunctionRequest,
-  PutFunctionResponseContent as Schemas_PutFunctionResponseContent,
-  PutPlaybackConfigurationRequest as Schemas_PutPlaybackConfigurationRequest,
-  PutPlaybackConfigurationResponseContent as Schemas_PutPlaybackConfigurationResponseContent,
-  StartChannelRequest as Schemas_StartChannelRequest,
-  StopChannelRequest as Schemas_StopChannelRequest,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateChannelRequest as Schemas_UpdateChannelRequest,
-  UpdateChannelResponseContent as Schemas_UpdateChannelResponseContent,
-  UpdateLiveSourceRequest as Schemas_UpdateLiveSourceRequest,
-  UpdateLiveSourceResponseContent as Schemas_UpdateLiveSourceResponseContent,
-  UpdateProgramRequest as Schemas_UpdateProgramRequest,
-  UpdateProgramResponseContent as Schemas_UpdateProgramResponseContent,
-  UpdateSourceLocationRequest as Schemas_UpdateSourceLocationRequest,
-  UpdateSourceLocationResponseContent as Schemas_UpdateSourceLocationResponseContent,
-  UpdateVodSourceRequest as Schemas_UpdateVodSourceRequest,
-  UpdateVodSourceResponseContent as Schemas_UpdateVodSourceResponseContent,
+  BadRequestException,
+  ConfigureLogsForChannelRequest,
+  ConfigureLogsForChannelResponseContent,
+  ConfigureLogsForPlaybackConfigurationRequest,
+  ConfigureLogsForPlaybackConfigurationResponseContent,
+  CreateChannelRequest,
+  CreateChannelResponseContent,
+  CreateLiveSourceRequest,
+  CreateLiveSourceResponseContent,
+  CreatePrefetchScheduleRequest,
+  CreatePrefetchScheduleResponseContent,
+  CreateProgramRequest,
+  CreateProgramResponseContent,
+  CreateSourceLocationRequest,
+  CreateSourceLocationResponseContent,
+  CreateVodSourceRequest,
+  CreateVodSourceResponseContent,
+  DeleteChannelPolicyRequest,
+  DeleteChannelRequest,
+  DeleteFunctionRequest,
+  DeleteLiveSourceRequest,
+  DeletePlaybackConfigurationRequest,
+  DeletePrefetchScheduleRequest,
+  DeleteProgramRequest,
+  DeleteSourceLocationRequest,
+  DeleteVodSourceRequest,
+  DescribeChannelRequest,
+  DescribeChannelResponseContent,
+  DescribeLiveSourceRequest,
+  DescribeLiveSourceResponseContent,
+  DescribeProgramRequest,
+  DescribeProgramResponseContent,
+  DescribeSourceLocationRequest,
+  DescribeSourceLocationResponseContent,
+  DescribeVodSourceRequest,
+  DescribeVodSourceResponseContent,
+  GetChannelPolicyRequest,
+  GetChannelPolicyResponseContent,
+  GetChannelScheduleRequest,
+  GetChannelScheduleResponseContent,
+  GetFunctionRequest,
+  GetFunctionResponseContent,
+  GetPlaybackConfigurationRequest,
+  GetPlaybackConfigurationResponseContent,
+  GetPrefetchScheduleRequest,
+  GetPrefetchScheduleResponseContent,
+  ListAlertsRequest,
+  ListAlertsResponseContent,
+  ListChannelsRequest,
+  ListChannelsResponseContent,
+  ListFunctionsRequest,
+  ListFunctionsResponseContent,
+  ListLiveSourcesRequest,
+  ListLiveSourcesResponseContent,
+  ListPlaybackConfigurationsRequest,
+  ListPlaybackConfigurationsResponseContent,
+  ListPrefetchSchedulesRequest,
+  ListPrefetchSchedulesResponseContent,
+  ListSourceLocationsRequest,
+  ListSourceLocationsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListVodSourcesRequest,
+  ListVodSourcesResponseContent,
+  PutChannelPolicyRequest,
+  PutFunctionRequest,
+  PutFunctionResponseContent,
+  PutPlaybackConfigurationRequest,
+  PutPlaybackConfigurationResponseContent,
+  StartChannelRequest,
+  StopChannelRequest,
+  TagResourceRequest,
+  UntagResourceRequest,
+  UpdateChannelRequest,
+  UpdateChannelResponseContent,
+  UpdateLiveSourceRequest,
+  UpdateLiveSourceResponseContent,
+  UpdateProgramRequest,
+  UpdateProgramResponseContent,
+  UpdateSourceLocationRequest,
+  UpdateSourceLocationResponseContent,
+  UpdateVodSourceRequest,
+  UpdateVodSourceResponseContent,
 } from "./schemas.js";
 
 export const mediaTailorService: AwsServiceDefinition = {
@@ -227,7 +227,7 @@ export const mediaTailorService: AwsServiceDefinition = {
 const mediaTailorErrorBadRequestException = {
   name: "BadRequestException",
   retryable: null,
-  schema: Schemas_BadRequestException,
+  schema: BadRequestException,
 };
 
 const configureLogsForChannelOperation = () =>
@@ -239,12 +239,12 @@ const configureLogsForChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ConfigureLogsForChannelRequest.mapFields(
-        FxStruct_pick(["ChannelName", "LogTypes"]),
+      payload: ConfigureLogsForChannelRequest.mapFields(
+        pick(["ChannelName", "LogTypes"]),
       ),
     },
-    input: Schemas_ConfigureLogsForChannelRequest,
-    output: Schemas_ConfigureLogsForChannelResponseContent,
+    input: ConfigureLogsForChannelRequest,
+    output: ConfigureLogsForChannelResponseContent,
     errors: [],
   }) as const;
 
@@ -257,8 +257,8 @@ const configureLogsForPlaybackConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ConfigureLogsForPlaybackConfigurationRequest.mapFields(
-        FxStruct_pick([
+      payload: ConfigureLogsForPlaybackConfigurationRequest.mapFields(
+        pick([
           "EnabledLoggingStrategies",
           "PercentEnabled",
           "AdsInteractionLog",
@@ -267,8 +267,8 @@ const configureLogsForPlaybackConfigurationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ConfigureLogsForPlaybackConfigurationRequest,
-    output: Schemas_ConfigureLogsForPlaybackConfigurationResponseContent,
+    input: ConfigureLogsForPlaybackConfigurationRequest,
+    output: ConfigureLogsForPlaybackConfigurationResponseContent,
     errors: [],
   }) as const;
 
@@ -281,11 +281,9 @@ const createChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateChannelRequest.mapFields(
-        FxStruct_pick(["ChannelName"]),
-      ),
-      payload: Schemas_CreateChannelRequest.mapFields(
-        FxStruct_pick([
+      params: CreateChannelRequest.mapFields(pick(["ChannelName"])),
+      payload: CreateChannelRequest.mapFields(
+        pick([
           "FillerSlate",
           "Tier",
           "Audiences",
@@ -296,8 +294,8 @@ const createChannelOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateChannelRequest,
-    output: Schemas_CreateChannelResponseContent,
+    input: CreateChannelRequest,
+    output: CreateChannelResponseContent,
     errors: [],
   }) as const;
 
@@ -310,15 +308,15 @@ const createLiveSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateLiveSourceRequest.mapFields(
-        FxStruct_pick(["LiveSourceName", "SourceLocationName"]),
+      params: CreateLiveSourceRequest.mapFields(
+        pick(["LiveSourceName", "SourceLocationName"]),
       ),
-      payload: Schemas_CreateLiveSourceRequest.mapFields(
-        FxStruct_pick(["HttpPackageConfigurations", "tags"]),
+      payload: CreateLiveSourceRequest.mapFields(
+        pick(["HttpPackageConfigurations", "tags"]),
       ),
     },
-    input: Schemas_CreateLiveSourceRequest,
-    output: Schemas_CreateLiveSourceResponseContent,
+    input: CreateLiveSourceRequest,
+    output: CreateLiveSourceResponseContent,
     errors: [],
   }) as const;
 
@@ -331,11 +329,11 @@ const createPrefetchScheduleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreatePrefetchScheduleRequest.mapFields(
-        FxStruct_pick(["PlaybackConfigurationName", "Name"]),
+      params: CreatePrefetchScheduleRequest.mapFields(
+        pick(["PlaybackConfigurationName", "Name"]),
       ),
-      payload: Schemas_CreatePrefetchScheduleRequest.mapFields(
-        FxStruct_pick([
+      payload: CreatePrefetchScheduleRequest.mapFields(
+        pick([
           "Consumption",
           "Retrieval",
           "ScheduleType",
@@ -345,8 +343,8 @@ const createPrefetchScheduleOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreatePrefetchScheduleRequest,
-    output: Schemas_CreatePrefetchScheduleResponseContent,
+    input: CreatePrefetchScheduleRequest,
+    output: CreatePrefetchScheduleResponseContent,
     errors: [],
   }) as const;
 
@@ -359,12 +357,13 @@ const createProgramOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateProgramRequest.mapFields(
-        FxStruct_pick(["ChannelName", "ProgramName"]),
+      params: CreateProgramRequest.mapFields(
+        pick(["ChannelName", "ProgramName"]),
       ),
-      payload: Schemas_CreateProgramRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateProgramRequest.mapFields(
+        pick([
           "VodSourceName",
+          "Scte35Markers",
           "LiveSourceName",
           "ScheduleConfiguration",
           "SourceLocationName",
@@ -374,8 +373,8 @@ const createProgramOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateProgramRequest,
-    output: Schemas_CreateProgramResponseContent,
+    input: CreateProgramRequest,
+    output: CreateProgramResponseContent,
     errors: [],
   }) as const;
 
@@ -388,11 +387,11 @@ const createSourceLocationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateSourceLocationRequest.mapFields(
-        FxStruct_pick(["SourceLocationName"]),
+      params: CreateSourceLocationRequest.mapFields(
+        pick(["SourceLocationName"]),
       ),
-      payload: Schemas_CreateSourceLocationRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateSourceLocationRequest.mapFields(
+        pick([
           "DefaultSegmentDeliveryConfiguration",
           "SegmentDeliveryConfigurations",
           "HttpConfiguration",
@@ -401,8 +400,8 @@ const createSourceLocationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateSourceLocationRequest,
-    output: Schemas_CreateSourceLocationResponseContent,
+    input: CreateSourceLocationRequest,
+    output: CreateSourceLocationResponseContent,
     errors: [],
   }) as const;
 
@@ -415,15 +414,15 @@ const createVodSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateVodSourceRequest.mapFields(
-        FxStruct_pick(["VodSourceName", "SourceLocationName"]),
+      params: CreateVodSourceRequest.mapFields(
+        pick(["VodSourceName", "SourceLocationName"]),
       ),
-      payload: Schemas_CreateVodSourceRequest.mapFields(
-        FxStruct_pick(["HttpPackageConfigurations", "tags"]),
+      payload: CreateVodSourceRequest.mapFields(
+        pick(["HttpPackageConfigurations", "tags"]),
       ),
     },
-    input: Schemas_CreateVodSourceRequest,
-    output: Schemas_CreateVodSourceResponseContent,
+    input: CreateVodSourceRequest,
+    output: CreateVodSourceResponseContent,
     errors: [],
   }) as const;
 
@@ -436,12 +435,10 @@ const deleteChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteChannelRequest.mapFields(
-        FxStruct_pick(["ChannelName"]),
-      ),
+      params: DeleteChannelRequest.mapFields(pick(["ChannelName"])),
     },
-    input: Schemas_DeleteChannelRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteChannelRequest,
+    output: Empty(200),
     errors: [],
   }) as const;
 
@@ -454,12 +451,10 @@ const deleteChannelPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteChannelPolicyRequest.mapFields(
-        FxStruct_pick(["ChannelName"]),
-      ),
+      params: DeleteChannelPolicyRequest.mapFields(pick(["ChannelName"])),
     },
-    input: Schemas_DeleteChannelPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteChannelPolicyRequest,
+    output: Empty(200),
     errors: [],
   }) as const;
 
@@ -472,12 +467,10 @@ const deleteFunctionOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteFunctionRequest.mapFields(
-        FxStruct_pick(["FunctionId"]),
-      ),
+      params: DeleteFunctionRequest.mapFields(pick(["FunctionId"])),
     },
-    input: Schemas_DeleteFunctionRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteFunctionRequest,
+    output: Empty(204),
     errors: [],
   }) as const;
 
@@ -490,12 +483,12 @@ const deleteLiveSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteLiveSourceRequest.mapFields(
-        FxStruct_pick(["LiveSourceName", "SourceLocationName"]),
+      params: DeleteLiveSourceRequest.mapFields(
+        pick(["LiveSourceName", "SourceLocationName"]),
       ),
     },
-    input: Schemas_DeleteLiveSourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteLiveSourceRequest,
+    output: Empty(200),
     errors: [],
   }) as const;
 
@@ -508,12 +501,10 @@ const deletePlaybackConfigurationOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeletePlaybackConfigurationRequest.mapFields(
-        FxStruct_pick(["Name"]),
-      ),
+      params: DeletePlaybackConfigurationRequest.mapFields(pick(["Name"])),
     },
-    input: Schemas_DeletePlaybackConfigurationRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeletePlaybackConfigurationRequest,
+    output: Empty(204),
     errors: [],
   }) as const;
 
@@ -526,12 +517,12 @@ const deletePrefetchScheduleOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeletePrefetchScheduleRequest.mapFields(
-        FxStruct_pick(["PlaybackConfigurationName", "Name"]),
+      params: DeletePrefetchScheduleRequest.mapFields(
+        pick(["PlaybackConfigurationName", "Name"]),
       ),
     },
-    input: Schemas_DeletePrefetchScheduleRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeletePrefetchScheduleRequest,
+    output: Empty(204),
     errors: [],
   }) as const;
 
@@ -544,12 +535,12 @@ const deleteProgramOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteProgramRequest.mapFields(
-        FxStruct_pick(["ChannelName", "ProgramName"]),
+      params: DeleteProgramRequest.mapFields(
+        pick(["ChannelName", "ProgramName"]),
       ),
     },
-    input: Schemas_DeleteProgramRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteProgramRequest,
+    output: Empty(200),
     errors: [],
   }) as const;
 
@@ -562,12 +553,12 @@ const deleteSourceLocationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteSourceLocationRequest.mapFields(
-        FxStruct_pick(["SourceLocationName"]),
+      params: DeleteSourceLocationRequest.mapFields(
+        pick(["SourceLocationName"]),
       ),
     },
-    input: Schemas_DeleteSourceLocationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteSourceLocationRequest,
+    output: Empty(200),
     errors: [],
   }) as const;
 
@@ -580,12 +571,12 @@ const deleteVodSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteVodSourceRequest.mapFields(
-        FxStruct_pick(["VodSourceName", "SourceLocationName"]),
+      params: DeleteVodSourceRequest.mapFields(
+        pick(["VodSourceName", "SourceLocationName"]),
       ),
     },
-    input: Schemas_DeleteVodSourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteVodSourceRequest,
+    output: Empty(200),
     errors: [],
   }) as const;
 
@@ -598,12 +589,10 @@ const describeChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeChannelRequest.mapFields(
-        FxStruct_pick(["ChannelName"]),
-      ),
+      params: DescribeChannelRequest.mapFields(pick(["ChannelName"])),
     },
-    input: Schemas_DescribeChannelRequest,
-    output: Schemas_DescribeChannelResponseContent,
+    input: DescribeChannelRequest,
+    output: DescribeChannelResponseContent,
     errors: [],
   }) as const;
 
@@ -616,12 +605,12 @@ const describeLiveSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeLiveSourceRequest.mapFields(
-        FxStruct_pick(["LiveSourceName", "SourceLocationName"]),
+      params: DescribeLiveSourceRequest.mapFields(
+        pick(["LiveSourceName", "SourceLocationName"]),
       ),
     },
-    input: Schemas_DescribeLiveSourceRequest,
-    output: Schemas_DescribeLiveSourceResponseContent,
+    input: DescribeLiveSourceRequest,
+    output: DescribeLiveSourceResponseContent,
     errors: [],
   }) as const;
 
@@ -634,12 +623,12 @@ const describeProgramOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeProgramRequest.mapFields(
-        FxStruct_pick(["ChannelName", "ProgramName"]),
+      params: DescribeProgramRequest.mapFields(
+        pick(["ChannelName", "ProgramName"]),
       ),
     },
-    input: Schemas_DescribeProgramRequest,
-    output: Schemas_DescribeProgramResponseContent,
+    input: DescribeProgramRequest,
+    output: DescribeProgramResponseContent,
     errors: [],
   }) as const;
 
@@ -652,12 +641,12 @@ const describeSourceLocationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeSourceLocationRequest.mapFields(
-        FxStruct_pick(["SourceLocationName"]),
+      params: DescribeSourceLocationRequest.mapFields(
+        pick(["SourceLocationName"]),
       ),
     },
-    input: Schemas_DescribeSourceLocationRequest,
-    output: Schemas_DescribeSourceLocationResponseContent,
+    input: DescribeSourceLocationRequest,
+    output: DescribeSourceLocationResponseContent,
     errors: [],
   }) as const;
 
@@ -670,12 +659,12 @@ const describeVodSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeVodSourceRequest.mapFields(
-        FxStruct_pick(["VodSourceName", "SourceLocationName"]),
+      params: DescribeVodSourceRequest.mapFields(
+        pick(["VodSourceName", "SourceLocationName"]),
       ),
     },
-    input: Schemas_DescribeVodSourceRequest,
-    output: Schemas_DescribeVodSourceResponseContent,
+    input: DescribeVodSourceRequest,
+    output: DescribeVodSourceResponseContent,
     errors: [],
   }) as const;
 
@@ -688,12 +677,10 @@ const getChannelPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetChannelPolicyRequest.mapFields(
-        FxStruct_pick(["ChannelName"]),
-      ),
+      params: GetChannelPolicyRequest.mapFields(pick(["ChannelName"])),
     },
-    input: Schemas_GetChannelPolicyRequest,
-    output: Schemas_GetChannelPolicyResponseContent,
+    input: GetChannelPolicyRequest,
+    output: GetChannelPolicyResponseContent,
     errors: [],
   }) as const;
 
@@ -710,18 +697,11 @@ const getChannelScheduleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetChannelScheduleRequest.mapFields(
-        FxStruct_pick(["ChannelName"]),
-      ),
-      query: Schemas_GetChannelScheduleRequest.mapFields(
-        FxStruct_pick([
-          "NextToken",
-          "Audience",
-          "DurationMinutes",
-          "MaxResults",
-        ]),
+      params: GetChannelScheduleRequest.mapFields(pick(["ChannelName"])),
+      query: GetChannelScheduleRequest.mapFields(
+        pick(["NextToken", "Audience", "DurationMinutes", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           Audience: "audience",
           DurationMinutes: "durationMinutes",
@@ -729,8 +709,8 @@ const getChannelScheduleOperation = () =>
         }),
       ),
     },
-    input: Schemas_GetChannelScheduleRequest,
-    output: Schemas_GetChannelScheduleResponseContent,
+    input: GetChannelScheduleRequest,
+    output: GetChannelScheduleResponseContent,
     errors: [],
   }) as const;
 
@@ -743,12 +723,10 @@ const getFunctionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetFunctionRequest.mapFields(
-        FxStruct_pick(["FunctionId"]),
-      ),
+      params: GetFunctionRequest.mapFields(pick(["FunctionId"])),
     },
-    input: Schemas_GetFunctionRequest,
-    output: Schemas_GetFunctionResponseContent,
+    input: GetFunctionRequest,
+    output: GetFunctionResponseContent,
     errors: [],
   }) as const;
 
@@ -761,12 +739,10 @@ const getPlaybackConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetPlaybackConfigurationRequest.mapFields(
-        FxStruct_pick(["Name"]),
-      ),
+      params: GetPlaybackConfigurationRequest.mapFields(pick(["Name"])),
     },
-    input: Schemas_GetPlaybackConfigurationRequest,
-    output: Schemas_GetPlaybackConfigurationResponseContent,
+    input: GetPlaybackConfigurationRequest,
+    output: GetPlaybackConfigurationResponseContent,
     errors: [],
   }) as const;
 
@@ -779,12 +755,12 @@ const getPrefetchScheduleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetPrefetchScheduleRequest.mapFields(
-        FxStruct_pick(["PlaybackConfigurationName", "Name"]),
+      params: GetPrefetchScheduleRequest.mapFields(
+        pick(["PlaybackConfigurationName", "Name"]),
       ),
     },
-    input: Schemas_GetPrefetchScheduleRequest,
-    output: Schemas_GetPrefetchScheduleResponseContent,
+    input: GetPrefetchScheduleRequest,
+    output: GetPrefetchScheduleResponseContent,
     errors: [],
   }) as const;
 
@@ -801,18 +777,18 @@ const listAlertsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListAlertsRequest.mapFields(
-        FxStruct_pick(["ResourceArn", "NextToken", "MaxResults"]),
+      query: ListAlertsRequest.mapFields(
+        pick(["ResourceArn", "NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ResourceArn: "resourceArn",
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListAlertsRequest,
-    output: Schemas_ListAlertsResponseContent,
+    input: ListAlertsRequest,
+    output: ListAlertsResponseContent,
     errors: [],
   }) as const;
 
@@ -829,17 +805,17 @@ const listChannelsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListChannelsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListChannelsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListChannelsRequest,
-    output: Schemas_ListChannelsResponseContent,
+    input: ListChannelsRequest,
+    output: ListChannelsResponseContent,
     errors: [],
   }) as const;
 
@@ -856,12 +832,10 @@ const listFunctionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListFunctionsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
-      ),
+      query: ListFunctionsRequest.mapFields(pick(["NextToken", "MaxResults"])),
     },
-    input: Schemas_ListFunctionsRequest,
-    output: Schemas_ListFunctionsResponseContent,
+    input: ListFunctionsRequest,
+    output: ListFunctionsResponseContent,
     errors: [],
   }) as const;
 
@@ -878,20 +852,18 @@ const listLiveSourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListLiveSourcesRequest.mapFields(
-        FxStruct_pick(["SourceLocationName"]),
-      ),
-      query: Schemas_ListLiveSourcesRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      params: ListLiveSourcesRequest.mapFields(pick(["SourceLocationName"])),
+      query: ListLiveSourcesRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListLiveSourcesRequest,
-    output: Schemas_ListLiveSourcesResponseContent,
+    input: ListLiveSourcesRequest,
+    output: ListLiveSourcesResponseContent,
     errors: [],
   }) as const;
 
@@ -908,12 +880,12 @@ const listPlaybackConfigurationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListPlaybackConfigurationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListPlaybackConfigurationsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListPlaybackConfigurationsRequest,
-    output: Schemas_ListPlaybackConfigurationsResponseContent,
+    input: ListPlaybackConfigurationsRequest,
+    output: ListPlaybackConfigurationsResponseContent,
     errors: [],
   }) as const;
 
@@ -930,15 +902,15 @@ const listPrefetchSchedulesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListPrefetchSchedulesRequest.mapFields(
-        FxStruct_pick(["PlaybackConfigurationName"]),
+      params: ListPrefetchSchedulesRequest.mapFields(
+        pick(["PlaybackConfigurationName"]),
       ),
-      payload: Schemas_ListPrefetchSchedulesRequest.mapFields(
-        FxStruct_pick(["ScheduleType", "StreamId", "NextToken", "MaxResults"]),
+      payload: ListPrefetchSchedulesRequest.mapFields(
+        pick(["ScheduleType", "StreamId", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListPrefetchSchedulesRequest,
-    output: Schemas_ListPrefetchSchedulesResponseContent,
+    input: ListPrefetchSchedulesRequest,
+    output: ListPrefetchSchedulesResponseContent,
     errors: [],
   }) as const;
 
@@ -955,17 +927,17 @@ const listSourceLocationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListSourceLocationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListSourceLocationsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListSourceLocationsRequest,
-    output: Schemas_ListSourceLocationsResponseContent,
+    input: ListSourceLocationsRequest,
+    output: ListSourceLocationsResponseContent,
     errors: [],
   }) as const;
 
@@ -978,12 +950,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [mediaTailorErrorBadRequestException],
   }) as const;
 
@@ -1000,20 +970,18 @@ const listVodSourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListVodSourcesRequest.mapFields(
-        FxStruct_pick(["SourceLocationName"]),
-      ),
-      query: Schemas_ListVodSourcesRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      params: ListVodSourcesRequest.mapFields(pick(["SourceLocationName"])),
+      query: ListVodSourcesRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListVodSourcesRequest,
-    output: Schemas_ListVodSourcesResponseContent,
+    input: ListVodSourcesRequest,
+    output: ListVodSourcesResponseContent,
     errors: [],
   }) as const;
 
@@ -1026,15 +994,11 @@ const putChannelPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutChannelPolicyRequest.mapFields(
-        FxStruct_pick(["ChannelName"]),
-      ),
-      payload: Schemas_PutChannelPolicyRequest.mapFields(
-        FxStruct_pick(["Policy"]),
-      ),
+      params: PutChannelPolicyRequest.mapFields(pick(["ChannelName"])),
+      payload: PutChannelPolicyRequest.mapFields(pick(["Policy"])),
     },
-    input: Schemas_PutChannelPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutChannelPolicyRequest,
+    output: Empty(200),
     errors: [],
   }) as const;
 
@@ -1047,16 +1011,16 @@ const putFunctionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutFunctionRequest.mapFields(
-        FxStruct_pick(["FunctionId"]),
-      ),
-      payload: Schemas_PutFunctionRequest.mapFields(
-        FxStruct_pick([
+      params: PutFunctionRequest.mapFields(pick(["FunctionId"])),
+      payload: PutFunctionRequest.mapFields(
+        pick([
           "AwsServiceRequestConfiguration",
           "ConcurrentExecutorConfiguration",
           "Description",
           "FunctionType",
           "SequentialExecutorConfiguration",
+          "HlsTagProcessorConfiguration",
+          "DashNodeProcessorConfiguration",
           "VastRequestConfiguration",
           "HttpRequestConfiguration",
           "CustomOutputConfiguration",
@@ -1064,8 +1028,8 @@ const putFunctionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_PutFunctionRequest,
-    output: Schemas_PutFunctionResponseContent,
+    input: PutFunctionRequest,
+    output: PutFunctionResponseContent,
     errors: [],
   }) as const;
 
@@ -1078,8 +1042,8 @@ const putPlaybackConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutPlaybackConfigurationRequest.mapFields(
-        FxStruct_pick([
+      payload: PutPlaybackConfigurationRequest.mapFields(
+        pick([
           "Bumper",
           "DashConfiguration",
           "InsertionMode",
@@ -1105,8 +1069,8 @@ const putPlaybackConfigurationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_PutPlaybackConfigurationRequest,
-    output: Schemas_PutPlaybackConfigurationResponseContent,
+    input: PutPlaybackConfigurationRequest,
+    output: PutPlaybackConfigurationResponseContent,
     errors: [],
   }) as const;
 
@@ -1119,12 +1083,10 @@ const startChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartChannelRequest.mapFields(
-        FxStruct_pick(["ChannelName"]),
-      ),
+      params: StartChannelRequest.mapFields(pick(["ChannelName"])),
     },
-    input: Schemas_StartChannelRequest,
-    output: HttpApiSchema_Empty(200),
+    input: StartChannelRequest,
+    output: Empty(200),
     errors: [],
   }) as const;
 
@@ -1137,12 +1099,10 @@ const stopChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StopChannelRequest.mapFields(
-        FxStruct_pick(["ChannelName"]),
-      ),
+      params: StopChannelRequest.mapFields(pick(["ChannelName"])),
     },
-    input: Schemas_StopChannelRequest,
-    output: HttpApiSchema_Empty(200),
+    input: StopChannelRequest,
+    output: Empty(200),
     errors: [],
   }) as const;
 
@@ -1155,13 +1115,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["ResourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [mediaTailorErrorBadRequestException],
   }) as const;
 
@@ -1174,19 +1132,15 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["TagKeys"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: UntagResourceRequest.mapFields(pick(["ResourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [mediaTailorErrorBadRequestException],
   }) as const;
 
@@ -1199,20 +1153,13 @@ const updateChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateChannelRequest.mapFields(
-        FxStruct_pick(["ChannelName"]),
-      ),
-      payload: Schemas_UpdateChannelRequest.mapFields(
-        FxStruct_pick([
-          "FillerSlate",
-          "Audiences",
-          "Outputs",
-          "TimeShiftConfiguration",
-        ]),
+      params: UpdateChannelRequest.mapFields(pick(["ChannelName"])),
+      payload: UpdateChannelRequest.mapFields(
+        pick(["FillerSlate", "Audiences", "Outputs", "TimeShiftConfiguration"]),
       ),
     },
-    input: Schemas_UpdateChannelRequest,
-    output: Schemas_UpdateChannelResponseContent,
+    input: UpdateChannelRequest,
+    output: UpdateChannelResponseContent,
     errors: [],
   }) as const;
 
@@ -1225,15 +1172,15 @@ const updateLiveSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateLiveSourceRequest.mapFields(
-        FxStruct_pick(["LiveSourceName", "SourceLocationName"]),
+      params: UpdateLiveSourceRequest.mapFields(
+        pick(["LiveSourceName", "SourceLocationName"]),
       ),
-      payload: Schemas_UpdateLiveSourceRequest.mapFields(
-        FxStruct_pick(["HttpPackageConfigurations"]),
+      payload: UpdateLiveSourceRequest.mapFields(
+        pick(["HttpPackageConfigurations"]),
       ),
     },
-    input: Schemas_UpdateLiveSourceRequest,
-    output: Schemas_UpdateLiveSourceResponseContent,
+    input: UpdateLiveSourceRequest,
+    output: UpdateLiveSourceResponseContent,
     errors: [],
   }) as const;
 
@@ -1246,15 +1193,20 @@ const updateProgramOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateProgramRequest.mapFields(
-        FxStruct_pick(["ChannelName", "ProgramName"]),
+      params: UpdateProgramRequest.mapFields(
+        pick(["ChannelName", "ProgramName"]),
       ),
-      payload: Schemas_UpdateProgramRequest.mapFields(
-        FxStruct_pick(["ScheduleConfiguration", "AdBreaks", "AudienceMedia"]),
+      payload: UpdateProgramRequest.mapFields(
+        pick([
+          "Scte35Markers",
+          "ScheduleConfiguration",
+          "AdBreaks",
+          "AudienceMedia",
+        ]),
       ),
     },
-    input: Schemas_UpdateProgramRequest,
-    output: Schemas_UpdateProgramResponseContent,
+    input: UpdateProgramRequest,
+    output: UpdateProgramResponseContent,
     errors: [],
   }) as const;
 
@@ -1267,11 +1219,11 @@ const updateSourceLocationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateSourceLocationRequest.mapFields(
-        FxStruct_pick(["SourceLocationName"]),
+      params: UpdateSourceLocationRequest.mapFields(
+        pick(["SourceLocationName"]),
       ),
-      payload: Schemas_UpdateSourceLocationRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateSourceLocationRequest.mapFields(
+        pick([
           "DefaultSegmentDeliveryConfiguration",
           "SegmentDeliveryConfigurations",
           "HttpConfiguration",
@@ -1279,8 +1231,8 @@ const updateSourceLocationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateSourceLocationRequest,
-    output: Schemas_UpdateSourceLocationResponseContent,
+    input: UpdateSourceLocationRequest,
+    output: UpdateSourceLocationResponseContent,
     errors: [],
   }) as const;
 
@@ -1293,27 +1245,27 @@ const updateVodSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateVodSourceRequest.mapFields(
-        FxStruct_pick(["VodSourceName", "SourceLocationName"]),
+      params: UpdateVodSourceRequest.mapFields(
+        pick(["VodSourceName", "SourceLocationName"]),
       ),
-      payload: Schemas_UpdateVodSourceRequest.mapFields(
-        FxStruct_pick(["HttpPackageConfigurations"]),
+      payload: UpdateVodSourceRequest.mapFields(
+        pick(["HttpPackageConfigurations"]),
       ),
     },
-    input: Schemas_UpdateVodSourceRequest,
-    output: Schemas_UpdateVodSourceResponseContent,
+    input: UpdateVodSourceRequest,
+    output: UpdateVodSourceResponseContent,
     errors: [],
   }) as const;
 
 /** Configures Amazon CloudWatch log settings for a channel. */
 export const makeConfigureLogsForChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(configureLogsForChannelOperation()),
   );
 
 /** Defines where AWS Elemental MediaTailor sends logs for the playback configuration. */
 export const makeConfigureLogsForPlaybackConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(
       configureLogsForPlaybackConfigurationOperation(),
     ),
@@ -1321,67 +1273,67 @@ export const makeConfigureLogsForPlaybackConfiguration = () =>
 
 /** Creates a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. */
 export const makeCreateChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(createChannelOperation()),
   );
 
 /** The live source configuration. */
 export const makeCreateLiveSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(createLiveSourceOperation()),
   );
 
 /** Creates a prefetch schedule for a playback configuration. A prefetch schedule allows you to tell MediaTailor to fetch and prepare certain ads before an ad break happens. For more information about ad prefetching, see Using ad prefetching in the MediaTailor User Guide. */
 export const makeCreatePrefetchSchedule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(createPrefetchScheduleOperation()),
   );
 
 /** Creates a program within a channel. For information about programs, see Working with programs in the MediaTailor User Guide. */
 export const makeCreateProgram = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(createProgramOperation()),
   );
 
 /** Creates a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide. */
 export const makeCreateSourceLocation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(createSourceLocationOperation()),
   );
 
 /** The VOD source configuration parameters. */
 export const makeCreateVodSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(createVodSourceOperation()),
   );
 
 /** Deletes a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. Success means AWS accepted the request. */
 export const makeDeleteChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(deleteChannelOperation()),
   );
 
 /** The channel policy to delete. Success means AWS accepted the request. */
 export const makeDeleteChannelPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(deleteChannelPolicyOperation()),
   );
 
 /** Deletes a function. MediaTailor prevents deletion of a function that is still referenced by a playback configuration or by another function. Remove all references before deleting. For more information about functions, see Working with functions in the MediaTailor User Guide. Success means AWS accepted the request. */
 export const makeDeleteFunction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(deleteFunctionOperation()),
   );
 
 /** The live source to delete. Success means AWS accepted the request. */
 export const makeDeleteLiveSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(deleteLiveSourceOperation()),
   );
 
 /** Deletes a playback configuration. For information about MediaTailor configurations, see Working with configurations in AWS Elemental MediaTailor. Success means AWS accepted the request. */
 export const makeDeletePlaybackConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(
       deletePlaybackConfigurationOperation(),
     ),
@@ -1389,115 +1341,115 @@ export const makeDeletePlaybackConfiguration = () =>
 
 /** Deletes a prefetch schedule for a specific playback configuration. If you call DeletePrefetchSchedule on an expired prefetch schedule, MediaTailor returns an HTTP 404 status code. For more information about ad prefetching, see Using ad prefetching in the MediaTailor User Guide. Success means AWS accepted the request. */
 export const makeDeletePrefetchSchedule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(deletePrefetchScheduleOperation()),
   );
 
 /** Deletes a program within a channel. For information about programs, see Working with programs in the MediaTailor User Guide. Success means AWS accepted the request. */
 export const makeDeleteProgram = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(deleteProgramOperation()),
   );
 
 /** Deletes a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide. Success means AWS accepted the request. */
 export const makeDeleteSourceLocation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(deleteSourceLocationOperation()),
   );
 
 /** The video on demand (VOD) source to delete. Success means AWS accepted the request. */
 export const makeDeleteVodSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(deleteVodSourceOperation()),
   );
 
 /** Describes a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. */
 export const makeDescribeChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(describeChannelOperation()),
   );
 
 /** The live source to describe. */
 export const makeDescribeLiveSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(describeLiveSourceOperation()),
   );
 
 /** Describes a program within a channel. For information about programs, see Working with programs in the MediaTailor User Guide. */
 export const makeDescribeProgram = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(describeProgramOperation()),
   );
 
 /** Describes a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide. */
 export const makeDescribeSourceLocation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(describeSourceLocationOperation()),
   );
 
 /** Provides details about a specific video on demand (VOD) source in a specific source location. */
 export const makeDescribeVodSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(describeVodSourceOperation()),
   );
 
 /** Returns the channel's IAM policy. IAM policies are used to control access to your channel. */
 export const makeGetChannelPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(getChannelPolicyOperation()),
   );
 
 /** Retrieves information about your channel's schedule. This call returns one page. Use getChannelSchedulePages to read subsequent pages. */
 export const makeGetChannelSchedule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(getChannelScheduleOperation()),
   );
 
 /** Retrieves the configuration and metadata for a function. For more information about functions, see Working with functions in the MediaTailor User Guide. */
 export const makeGetFunction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(getFunctionOperation()),
   );
 
 /** Retrieves a playback configuration. For information about MediaTailor configurations, see Working with configurations in AWS Elemental MediaTailor. */
 export const makeGetPlaybackConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(getPlaybackConfigurationOperation()),
   );
 
 /** Retrieves a prefetch schedule for a playback configuration. A prefetch schedule allows you to tell MediaTailor to fetch and prepare certain ads before an ad break happens. For more information about ad prefetching, see Using ad prefetching in the MediaTailor User Guide. */
 export const makeGetPrefetchSchedule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(getPrefetchScheduleOperation()),
   );
 
 /** Lists the alerts that are associated with a MediaTailor channel assembly resource. This call returns one page. Use listAlertsPages to read subsequent pages. */
 export const makeListAlerts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(listAlertsOperation()),
   );
 
 /** Retrieves information about the channels that are associated with the current AWS account. This call returns one page. Use listChannelsPages to read subsequent pages. */
 export const makeListChannels = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(listChannelsOperation()),
   );
 
 /** Retrieves all functions associated with your AWS account in the current Region. For more information about functions, see Working with functions in the MediaTailor User Guide. This call returns one page. Use listFunctionsPages to read subsequent pages. */
 export const makeListFunctions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(listFunctionsOperation()),
   );
 
 /** Lists the live sources contained in a source location. A source represents a piece of content. This call returns one page. Use listLiveSourcesPages to read subsequent pages. */
 export const makeListLiveSources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(listLiveSourcesOperation()),
   );
 
 /** Retrieves existing playback configurations. For information about MediaTailor configurations, see Working with Configurations in AWS Elemental MediaTailor. This call returns one page. Use listPlaybackConfigurationsPages to read subsequent pages. */
 export const makeListPlaybackConfigurations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(
       listPlaybackConfigurationsOperation(),
     ),
@@ -1505,261 +1457,251 @@ export const makeListPlaybackConfigurations = () =>
 
 /** Lists the prefetch schedules for a playback configuration. This call returns one page. Use listPrefetchSchedulesPages to read subsequent pages. */
 export const makeListPrefetchSchedules = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(listPrefetchSchedulesOperation()),
   );
 
 /** Lists the source locations for a channel. A source location defines the host server URL, and contains a list of sources. This call returns one page. Use listSourceLocationsPages to read subsequent pages. */
 export const makeListSourceLocations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(listSourceLocationsOperation()),
   );
 
 /** A list of tags that are associated with this resource. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see Tagging AWS Elemental MediaTailor Resources. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(listTagsForResourceOperation()),
   );
 
 /** Lists the VOD sources contained in a source location. A source represents a piece of content. This call returns one page. Use listVodSourcesPages to read subsequent pages. */
 export const makeListVodSources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(listVodSourcesOperation()),
   );
 
 /** Creates an IAM policy for the channel. IAM policies are used to control access to your channel. Success means AWS accepted the request. */
 export const makePutChannelPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(putChannelPolicyOperation()),
   );
 
 /** Creates or updates a function. A function defines reusable logic that MediaTailor executes at lifecycle hooks during ad insertion. For more information about functions, see Working with functions in the MediaTailor User Guide. */
 export const makePutFunction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(putFunctionOperation()),
   );
 
 /** Creates a playback configuration. For information about MediaTailor configurations, see Working with configurations in AWS Elemental MediaTailor. */
 export const makePutPlaybackConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(putPlaybackConfigurationOperation()),
   );
 
 /** Starts a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. Success means AWS accepted the request. */
 export const makeStartChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(startChannelOperation()),
   );
 
 /** Stops a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. Success means AWS accepted the request. */
 export const makeStopChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(stopChannelOperation()),
   );
 
 /** The resource to tag. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see Tagging AWS Elemental MediaTailor Resources. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(tagResourceOperation()),
   );
 
 /** The resource to untag. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(untagResourceOperation()),
   );
 
 /** Updates a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. */
 export const makeUpdateChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(updateChannelOperation()),
   );
 
 /** Updates a live source's configuration. */
 export const makeUpdateLiveSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(updateLiveSourceOperation()),
   );
 
 /** Updates a program within a channel. */
 export const makeUpdateProgram = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(updateProgramOperation()),
   );
 
 /** Updates a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide. */
 export const makeUpdateSourceLocation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(updateSourceLocationOperation()),
   );
 
 /** Updates a VOD source's configuration. */
 export const makeUpdateVodSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaTailorService)(updateVodSourceOperation()),
   );
 
 /** The makeMediaTailorClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeMediaTailorClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(mediaTailorService);
-    const bindOperationPages = aws.bindOperationPages(mediaTailorService);
-    const getChannelScheduleOperationDefinition = getChannelScheduleOperation();
-    const listAlertsOperationDefinition = listAlertsOperation();
-    const listChannelsOperationDefinition = listChannelsOperation();
-    const listFunctionsOperationDefinition = listFunctionsOperation();
-    const listLiveSourcesOperationDefinition = listLiveSourcesOperation();
-    const listPlaybackConfigurationsOperationDefinition =
-      listPlaybackConfigurationsOperation();
-    const listPrefetchSchedulesOperationDefinition =
-      listPrefetchSchedulesOperation();
-    const listSourceLocationsOperationDefinition =
-      listSourceLocationsOperation();
-    const listVodSourcesOperationDefinition = listVodSourcesOperation();
-    return {
-      /** Configures Amazon CloudWatch log settings for a channel. */
-      configureLogsForChannel: bindOperation(
-        configureLogsForChannelOperation(),
-      ),
-      /** Defines where AWS Elemental MediaTailor sends logs for the playback configuration. */
-      configureLogsForPlaybackConfiguration: bindOperation(
-        configureLogsForPlaybackConfigurationOperation(),
-      ),
-      /** Creates a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. */
-      createChannel: bindOperation(createChannelOperation()),
-      /** The live source configuration. */
-      createLiveSource: bindOperation(createLiveSourceOperation()),
-      /** Creates a prefetch schedule for a playback configuration. A prefetch schedule allows you to tell MediaTailor to fetch and prepare certain ads before an ad break happens. For more information about ad prefetching, see Using ad prefetching in the MediaTailor User Guide. */
-      createPrefetchSchedule: bindOperation(createPrefetchScheduleOperation()),
-      /** Creates a program within a channel. For information about programs, see Working with programs in the MediaTailor User Guide. */
-      createProgram: bindOperation(createProgramOperation()),
-      /** Creates a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide. */
-      createSourceLocation: bindOperation(createSourceLocationOperation()),
-      /** The VOD source configuration parameters. */
-      createVodSource: bindOperation(createVodSourceOperation()),
-      /** Deletes a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. Success means AWS accepted the request. */
-      deleteChannel: bindOperation(deleteChannelOperation()),
-      /** The channel policy to delete. Success means AWS accepted the request. */
-      deleteChannelPolicy: bindOperation(deleteChannelPolicyOperation()),
-      /** Deletes a function. MediaTailor prevents deletion of a function that is still referenced by a playback configuration or by another function. Remove all references before deleting. For more information about functions, see Working with functions in the MediaTailor User Guide. Success means AWS accepted the request. */
-      deleteFunction: bindOperation(deleteFunctionOperation()),
-      /** The live source to delete. Success means AWS accepted the request. */
-      deleteLiveSource: bindOperation(deleteLiveSourceOperation()),
-      /** Deletes a playback configuration. For information about MediaTailor configurations, see Working with configurations in AWS Elemental MediaTailor. Success means AWS accepted the request. */
-      deletePlaybackConfiguration: bindOperation(
-        deletePlaybackConfigurationOperation(),
-      ),
-      /** Deletes a prefetch schedule for a specific playback configuration. If you call DeletePrefetchSchedule on an expired prefetch schedule, MediaTailor returns an HTTP 404 status code. For more information about ad prefetching, see Using ad prefetching in the MediaTailor User Guide. Success means AWS accepted the request. */
-      deletePrefetchSchedule: bindOperation(deletePrefetchScheduleOperation()),
-      /** Deletes a program within a channel. For information about programs, see Working with programs in the MediaTailor User Guide. Success means AWS accepted the request. */
-      deleteProgram: bindOperation(deleteProgramOperation()),
-      /** Deletes a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide. Success means AWS accepted the request. */
-      deleteSourceLocation: bindOperation(deleteSourceLocationOperation()),
-      /** The video on demand (VOD) source to delete. Success means AWS accepted the request. */
-      deleteVodSource: bindOperation(deleteVodSourceOperation()),
-      /** Describes a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. */
-      describeChannel: bindOperation(describeChannelOperation()),
-      /** The live source to describe. */
-      describeLiveSource: bindOperation(describeLiveSourceOperation()),
-      /** Describes a program within a channel. For information about programs, see Working with programs in the MediaTailor User Guide. */
-      describeProgram: bindOperation(describeProgramOperation()),
-      /** Describes a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide. */
-      describeSourceLocation: bindOperation(describeSourceLocationOperation()),
-      /** Provides details about a specific video on demand (VOD) source in a specific source location. */
-      describeVodSource: bindOperation(describeVodSourceOperation()),
-      /** Returns the channel's IAM policy. IAM policies are used to control access to your channel. */
-      getChannelPolicy: bindOperation(getChannelPolicyOperation()),
-      /** Retrieves information about your channel's schedule. This call returns one page. Use getChannelSchedulePages to read subsequent pages. */
-      getChannelSchedule: bindOperation(getChannelScheduleOperationDefinition),
-      /** Retrieves the configuration and metadata for a function. For more information about functions, see Working with functions in the MediaTailor User Guide. */
-      getFunction: bindOperation(getFunctionOperation()),
-      /** Retrieves a playback configuration. For information about MediaTailor configurations, see Working with configurations in AWS Elemental MediaTailor. */
-      getPlaybackConfiguration: bindOperation(
-        getPlaybackConfigurationOperation(),
-      ),
-      /** Retrieves a prefetch schedule for a playback configuration. A prefetch schedule allows you to tell MediaTailor to fetch and prepare certain ads before an ad break happens. For more information about ad prefetching, see Using ad prefetching in the MediaTailor User Guide. */
-      getPrefetchSchedule: bindOperation(getPrefetchScheduleOperation()),
-      /** Lists the alerts that are associated with a MediaTailor channel assembly resource. This call returns one page. Use listAlertsPages to read subsequent pages. */
-      listAlerts: bindOperation(listAlertsOperationDefinition),
-      /** Retrieves information about the channels that are associated with the current AWS account. This call returns one page. Use listChannelsPages to read subsequent pages. */
-      listChannels: bindOperation(listChannelsOperationDefinition),
-      /** Retrieves all functions associated with your AWS account in the current Region. For more information about functions, see Working with functions in the MediaTailor User Guide. This call returns one page. Use listFunctionsPages to read subsequent pages. */
-      listFunctions: bindOperation(listFunctionsOperationDefinition),
-      /** Lists the live sources contained in a source location. A source represents a piece of content. This call returns one page. Use listLiveSourcesPages to read subsequent pages. */
-      listLiveSources: bindOperation(listLiveSourcesOperationDefinition),
-      /** Retrieves existing playback configurations. For information about MediaTailor configurations, see Working with Configurations in AWS Elemental MediaTailor. This call returns one page. Use listPlaybackConfigurationsPages to read subsequent pages. */
-      listPlaybackConfigurations: bindOperation(
-        listPlaybackConfigurationsOperationDefinition,
-      ),
-      /** Lists the prefetch schedules for a playback configuration. This call returns one page. Use listPrefetchSchedulesPages to read subsequent pages. */
-      listPrefetchSchedules: bindOperation(
-        listPrefetchSchedulesOperationDefinition,
-      ),
-      /** Lists the source locations for a channel. A source location defines the host server URL, and contains a list of sources. This call returns one page. Use listSourceLocationsPages to read subsequent pages. */
-      listSourceLocations: bindOperation(
-        listSourceLocationsOperationDefinition,
-      ),
-      /** A list of tags that are associated with this resource. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see Tagging AWS Elemental MediaTailor Resources. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Lists the VOD sources contained in a source location. A source represents a piece of content. This call returns one page. Use listVodSourcesPages to read subsequent pages. */
-      listVodSources: bindOperation(listVodSourcesOperationDefinition),
-      /** Creates an IAM policy for the channel. IAM policies are used to control access to your channel. Success means AWS accepted the request. */
-      putChannelPolicy: bindOperation(putChannelPolicyOperation()),
-      /** Creates or updates a function. A function defines reusable logic that MediaTailor executes at lifecycle hooks during ad insertion. For more information about functions, see Working with functions in the MediaTailor User Guide. */
-      putFunction: bindOperation(putFunctionOperation()),
-      /** Creates a playback configuration. For information about MediaTailor configurations, see Working with configurations in AWS Elemental MediaTailor. */
-      putPlaybackConfiguration: bindOperation(
-        putPlaybackConfigurationOperation(),
-      ),
-      /** Starts a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. Success means AWS accepted the request. */
-      startChannel: bindOperation(startChannelOperation()),
-      /** Stops a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. Success means AWS accepted the request. */
-      stopChannel: bindOperation(stopChannelOperation()),
-      /** The resource to tag. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see Tagging AWS Elemental MediaTailor Resources. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** The resource to untag. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. */
-      updateChannel: bindOperation(updateChannelOperation()),
-      /** Updates a live source's configuration. */
-      updateLiveSource: bindOperation(updateLiveSourceOperation()),
-      /** Updates a program within a channel. */
-      updateProgram: bindOperation(updateProgramOperation()),
-      /** Updates a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide. */
-      updateSourceLocation: bindOperation(updateSourceLocationOperation()),
-      /** Updates a VOD source's configuration. */
-      updateVodSource: bindOperation(updateVodSourceOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getChannelSchedulePages: bindOperationPages(
-        getChannelScheduleOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAlertsPages: bindOperationPages(listAlertsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listChannelsPages: bindOperationPages(listChannelsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFunctionsPages: bindOperationPages(listFunctionsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listLiveSourcesPages: bindOperationPages(
-        listLiveSourcesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listPlaybackConfigurationsPages: bindOperationPages(
-        listPlaybackConfigurationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listPrefetchSchedulesPages: bindOperationPages(
-        listPrefetchSchedulesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSourceLocationsPages: bindOperationPages(
-        listSourceLocationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listVodSourcesPages: bindOperationPages(
-        listVodSourcesOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeMediaTailorClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(mediaTailorService);
+  const bindOperationPages = aws.bindOperationPages(mediaTailorService);
+  const getChannelScheduleOperationDefinition = getChannelScheduleOperation();
+  const listAlertsOperationDefinition = listAlertsOperation();
+  const listChannelsOperationDefinition = listChannelsOperation();
+  const listFunctionsOperationDefinition = listFunctionsOperation();
+  const listLiveSourcesOperationDefinition = listLiveSourcesOperation();
+  const listPlaybackConfigurationsOperationDefinition =
+    listPlaybackConfigurationsOperation();
+  const listPrefetchSchedulesOperationDefinition =
+    listPrefetchSchedulesOperation();
+  const listSourceLocationsOperationDefinition = listSourceLocationsOperation();
+  const listVodSourcesOperationDefinition = listVodSourcesOperation();
+  return {
+    /** Configures Amazon CloudWatch log settings for a channel. */
+    configureLogsForChannel: bindOperation(configureLogsForChannelOperation()),
+    /** Defines where AWS Elemental MediaTailor sends logs for the playback configuration. */
+    configureLogsForPlaybackConfiguration: bindOperation(
+      configureLogsForPlaybackConfigurationOperation(),
+    ),
+    /** Creates a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. */
+    createChannel: bindOperation(createChannelOperation()),
+    /** The live source configuration. */
+    createLiveSource: bindOperation(createLiveSourceOperation()),
+    /** Creates a prefetch schedule for a playback configuration. A prefetch schedule allows you to tell MediaTailor to fetch and prepare certain ads before an ad break happens. For more information about ad prefetching, see Using ad prefetching in the MediaTailor User Guide. */
+    createPrefetchSchedule: bindOperation(createPrefetchScheduleOperation()),
+    /** Creates a program within a channel. For information about programs, see Working with programs in the MediaTailor User Guide. */
+    createProgram: bindOperation(createProgramOperation()),
+    /** Creates a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide. */
+    createSourceLocation: bindOperation(createSourceLocationOperation()),
+    /** The VOD source configuration parameters. */
+    createVodSource: bindOperation(createVodSourceOperation()),
+    /** Deletes a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. Success means AWS accepted the request. */
+    deleteChannel: bindOperation(deleteChannelOperation()),
+    /** The channel policy to delete. Success means AWS accepted the request. */
+    deleteChannelPolicy: bindOperation(deleteChannelPolicyOperation()),
+    /** Deletes a function. MediaTailor prevents deletion of a function that is still referenced by a playback configuration or by another function. Remove all references before deleting. For more information about functions, see Working with functions in the MediaTailor User Guide. Success means AWS accepted the request. */
+    deleteFunction: bindOperation(deleteFunctionOperation()),
+    /** The live source to delete. Success means AWS accepted the request. */
+    deleteLiveSource: bindOperation(deleteLiveSourceOperation()),
+    /** Deletes a playback configuration. For information about MediaTailor configurations, see Working with configurations in AWS Elemental MediaTailor. Success means AWS accepted the request. */
+    deletePlaybackConfiguration: bindOperation(
+      deletePlaybackConfigurationOperation(),
+    ),
+    /** Deletes a prefetch schedule for a specific playback configuration. If you call DeletePrefetchSchedule on an expired prefetch schedule, MediaTailor returns an HTTP 404 status code. For more information about ad prefetching, see Using ad prefetching in the MediaTailor User Guide. Success means AWS accepted the request. */
+    deletePrefetchSchedule: bindOperation(deletePrefetchScheduleOperation()),
+    /** Deletes a program within a channel. For information about programs, see Working with programs in the MediaTailor User Guide. Success means AWS accepted the request. */
+    deleteProgram: bindOperation(deleteProgramOperation()),
+    /** Deletes a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide. Success means AWS accepted the request. */
+    deleteSourceLocation: bindOperation(deleteSourceLocationOperation()),
+    /** The video on demand (VOD) source to delete. Success means AWS accepted the request. */
+    deleteVodSource: bindOperation(deleteVodSourceOperation()),
+    /** Describes a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. */
+    describeChannel: bindOperation(describeChannelOperation()),
+    /** The live source to describe. */
+    describeLiveSource: bindOperation(describeLiveSourceOperation()),
+    /** Describes a program within a channel. For information about programs, see Working with programs in the MediaTailor User Guide. */
+    describeProgram: bindOperation(describeProgramOperation()),
+    /** Describes a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide. */
+    describeSourceLocation: bindOperation(describeSourceLocationOperation()),
+    /** Provides details about a specific video on demand (VOD) source in a specific source location. */
+    describeVodSource: bindOperation(describeVodSourceOperation()),
+    /** Returns the channel's IAM policy. IAM policies are used to control access to your channel. */
+    getChannelPolicy: bindOperation(getChannelPolicyOperation()),
+    /** Retrieves information about your channel's schedule. This call returns one page. Use getChannelSchedulePages to read subsequent pages. */
+    getChannelSchedule: bindOperation(getChannelScheduleOperationDefinition),
+    /** Retrieves the configuration and metadata for a function. For more information about functions, see Working with functions in the MediaTailor User Guide. */
+    getFunction: bindOperation(getFunctionOperation()),
+    /** Retrieves a playback configuration. For information about MediaTailor configurations, see Working with configurations in AWS Elemental MediaTailor. */
+    getPlaybackConfiguration: bindOperation(
+      getPlaybackConfigurationOperation(),
+    ),
+    /** Retrieves a prefetch schedule for a playback configuration. A prefetch schedule allows you to tell MediaTailor to fetch and prepare certain ads before an ad break happens. For more information about ad prefetching, see Using ad prefetching in the MediaTailor User Guide. */
+    getPrefetchSchedule: bindOperation(getPrefetchScheduleOperation()),
+    /** Lists the alerts that are associated with a MediaTailor channel assembly resource. This call returns one page. Use listAlertsPages to read subsequent pages. */
+    listAlerts: bindOperation(listAlertsOperationDefinition),
+    /** Retrieves information about the channels that are associated with the current AWS account. This call returns one page. Use listChannelsPages to read subsequent pages. */
+    listChannels: bindOperation(listChannelsOperationDefinition),
+    /** Retrieves all functions associated with your AWS account in the current Region. For more information about functions, see Working with functions in the MediaTailor User Guide. This call returns one page. Use listFunctionsPages to read subsequent pages. */
+    listFunctions: bindOperation(listFunctionsOperationDefinition),
+    /** Lists the live sources contained in a source location. A source represents a piece of content. This call returns one page. Use listLiveSourcesPages to read subsequent pages. */
+    listLiveSources: bindOperation(listLiveSourcesOperationDefinition),
+    /** Retrieves existing playback configurations. For information about MediaTailor configurations, see Working with Configurations in AWS Elemental MediaTailor. This call returns one page. Use listPlaybackConfigurationsPages to read subsequent pages. */
+    listPlaybackConfigurations: bindOperation(
+      listPlaybackConfigurationsOperationDefinition,
+    ),
+    /** Lists the prefetch schedules for a playback configuration. This call returns one page. Use listPrefetchSchedulesPages to read subsequent pages. */
+    listPrefetchSchedules: bindOperation(
+      listPrefetchSchedulesOperationDefinition,
+    ),
+    /** Lists the source locations for a channel. A source location defines the host server URL, and contains a list of sources. This call returns one page. Use listSourceLocationsPages to read subsequent pages. */
+    listSourceLocations: bindOperation(listSourceLocationsOperationDefinition),
+    /** A list of tags that are associated with this resource. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see Tagging AWS Elemental MediaTailor Resources. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Lists the VOD sources contained in a source location. A source represents a piece of content. This call returns one page. Use listVodSourcesPages to read subsequent pages. */
+    listVodSources: bindOperation(listVodSourcesOperationDefinition),
+    /** Creates an IAM policy for the channel. IAM policies are used to control access to your channel. Success means AWS accepted the request. */
+    putChannelPolicy: bindOperation(putChannelPolicyOperation()),
+    /** Creates or updates a function. A function defines reusable logic that MediaTailor executes at lifecycle hooks during ad insertion. For more information about functions, see Working with functions in the MediaTailor User Guide. */
+    putFunction: bindOperation(putFunctionOperation()),
+    /** Creates a playback configuration. For information about MediaTailor configurations, see Working with configurations in AWS Elemental MediaTailor. */
+    putPlaybackConfiguration: bindOperation(
+      putPlaybackConfigurationOperation(),
+    ),
+    /** Starts a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. Success means AWS accepted the request. */
+    startChannel: bindOperation(startChannelOperation()),
+    /** Stops a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. Success means AWS accepted the request. */
+    stopChannel: bindOperation(stopChannelOperation()),
+    /** The resource to tag. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see Tagging AWS Elemental MediaTailor Resources. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** The resource to untag. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide. */
+    updateChannel: bindOperation(updateChannelOperation()),
+    /** Updates a live source's configuration. */
+    updateLiveSource: bindOperation(updateLiveSourceOperation()),
+    /** Updates a program within a channel. */
+    updateProgram: bindOperation(updateProgramOperation()),
+    /** Updates a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide. */
+    updateSourceLocation: bindOperation(updateSourceLocationOperation()),
+    /** Updates a VOD source's configuration. */
+    updateVodSource: bindOperation(updateVodSourceOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getChannelSchedulePages: bindOperationPages(
+      getChannelScheduleOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAlertsPages: bindOperationPages(listAlertsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listChannelsPages: bindOperationPages(listChannelsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFunctionsPages: bindOperationPages(listFunctionsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listLiveSourcesPages: bindOperationPages(
+      listLiveSourcesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPlaybackConfigurationsPages: bindOperationPages(
+      listPlaybackConfigurationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPrefetchSchedulesPages: bindOperationPages(
+      listPrefetchSchedulesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSourceLocationsPages: bindOperationPages(
+      listSourceLocationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listVodSourcesPages: bindOperationPages(listVodSourcesOperationDefinition),
+  };
+});

@@ -3,48 +3,48 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  CreateClusterInput as Schemas_CreateClusterInput,
-  CreateClusterResponseContent as Schemas_CreateClusterResponseContent,
-  CreateStreamInput as Schemas_CreateStreamInput,
-  CreateStreamResponseContent as Schemas_CreateStreamResponseContent,
-  DeleteClusterInput as Schemas_DeleteClusterInput,
-  DeleteClusterPolicyInput as Schemas_DeleteClusterPolicyInput,
-  DeleteClusterPolicyResponseContent as Schemas_DeleteClusterPolicyResponseContent,
-  DeleteClusterResponseContent as Schemas_DeleteClusterResponseContent,
-  DeleteStreamInput as Schemas_DeleteStreamInput,
-  DeleteStreamResponseContent as Schemas_DeleteStreamResponseContent,
-  GetClusterInput as Schemas_GetClusterInput,
-  GetClusterPolicyInput as Schemas_GetClusterPolicyInput,
-  GetClusterPolicyResponseContent as Schemas_GetClusterPolicyResponseContent,
-  GetClusterResponseContent as Schemas_GetClusterResponseContent,
-  GetStreamInput as Schemas_GetStreamInput,
-  GetStreamResponseContent as Schemas_GetStreamResponseContent,
-  GetVpcEndpointServiceNameInput as Schemas_GetVpcEndpointServiceNameInput,
-  GetVpcEndpointServiceNameResponseContent as Schemas_GetVpcEndpointServiceNameResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListClustersInput as Schemas_ListClustersInput,
-  ListClustersResponseContent as Schemas_ListClustersResponseContent,
-  ListStreamsInput as Schemas_ListStreamsInput,
-  ListStreamsResponseContent as Schemas_ListStreamsResponseContent,
-  ListTagsForResourceInput as Schemas_ListTagsForResourceInput,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  PutClusterPolicyInput as Schemas_PutClusterPolicyInput,
-  PutClusterPolicyResponseContent as Schemas_PutClusterPolicyResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceInput as Schemas_TagResourceInput,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceInput as Schemas_UntagResourceInput,
-  UpdateClusterInput as Schemas_UpdateClusterInput,
-  UpdateClusterResponseContent as Schemas_UpdateClusterResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  CreateClusterInput,
+  CreateClusterResponseContent,
+  CreateStreamInput,
+  CreateStreamResponseContent,
+  DeleteClusterInput,
+  DeleteClusterPolicyInput,
+  DeleteClusterPolicyResponseContent,
+  DeleteClusterResponseContent,
+  DeleteStreamInput,
+  DeleteStreamResponseContent,
+  GetClusterInput,
+  GetClusterPolicyInput,
+  GetClusterPolicyResponseContent,
+  GetClusterResponseContent,
+  GetStreamInput,
+  GetStreamResponseContent,
+  GetVpcEndpointServiceNameInput,
+  GetVpcEndpointServiceNameResponseContent,
+  InternalServerException,
+  ListClustersInput,
+  ListClustersResponseContent,
+  ListStreamsInput,
+  ListStreamsResponseContent,
+  ListTagsForResourceInput,
+  ListTagsForResourceResponseContent,
+  PutClusterPolicyInput,
+  PutClusterPolicyResponseContent,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  TagResourceInput,
+  ThrottlingException,
+  UntagResourceInput,
+  UpdateClusterInput,
+  UpdateClusterResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const dsqlService: AwsServiceDefinition = {
@@ -127,31 +127,37 @@ export const dsqlService: AwsServiceDefinition = {
 const dsqlErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
+};
+
+const dsqlErrorResourceNotFoundException = {
+  name: "ResourceNotFoundException",
+  retryable: null,
+  schema: ResourceNotFoundException,
 };
 
 const dsqlErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const dsqlErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const dsqlErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const dsqlErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const dsqlErrorThrottlingException = {
@@ -159,13 +165,7 @@ const dsqlErrorThrottlingException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas_ThrottlingException,
-};
-
-const dsqlErrorResourceNotFoundException = {
-  name: "ResourceNotFoundException",
-  retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ThrottlingException,
 };
 
 const createClusterOperation = () =>
@@ -178,22 +178,29 @@ const createClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateClusterInput.mapFields(
-        FxStruct_pick([
+      payload: CreateClusterInput.mapFields(
+        pick([
+          "metricGroups",
+          "recoveryPeriodInDays",
+          "earlyAccess",
           "clientToken",
-          "kmsEncryptionKey",
+          "ephemeral",
           "deletionProtectionEnabled",
+          "source",
           "multiRegionProperties",
           "bypassPolicyLockoutSafetyCheck",
           "tags",
+          "versions",
+          "kmsEncryptionKey",
           "policy",
         ]),
       ),
     },
-    input: Schemas_CreateClusterInput,
-    output: Schemas_CreateClusterResponseContent,
+    input: CreateClusterInput,
+    output: CreateClusterResponseContent,
     errors: [
       dsqlErrorConflictException,
+      dsqlErrorResourceNotFoundException,
       dsqlErrorServiceQuotaExceededException,
       dsqlErrorValidationException,
       dsqlErrorAccessDeniedException,
@@ -212,21 +219,13 @@ const createStreamOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateStreamInput.mapFields(
-        FxStruct_pick(["clusterIdentifier"]),
-      ),
-      payload: Schemas_CreateStreamInput.mapFields(
-        FxStruct_pick([
-          "ordering",
-          "clientToken",
-          "format",
-          "targetDefinition",
-          "tags",
-        ]),
+      params: CreateStreamInput.mapFields(pick(["clusterIdentifier"])),
+      payload: CreateStreamInput.mapFields(
+        pick(["ordering", "clientToken", "format", "targetDefinition", "tags"]),
       ),
     },
-    input: Schemas_CreateStreamInput,
-    output: Schemas_CreateStreamResponseContent,
+    input: CreateStreamInput,
+    output: CreateStreamResponseContent,
     errors: [
       dsqlErrorConflictException,
       dsqlErrorResourceNotFoundException,
@@ -248,19 +247,15 @@ const deleteClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteClusterInput.mapFields(
-        FxStruct_pick(["identifier"]),
-      ),
-      query: Schemas_DeleteClusterInput.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: DeleteClusterInput.mapFields(pick(["identifier"])),
+      query: DeleteClusterInput.mapFields(pick(["clientToken"])).pipe(
+        encodeKeys({
           clientToken: "client-token",
         }),
       ),
     },
-    input: Schemas_DeleteClusterInput,
-    output: Schemas_DeleteClusterResponseContent,
+    input: DeleteClusterInput,
+    output: DeleteClusterResponseContent,
     errors: [
       dsqlErrorConflictException,
       dsqlErrorResourceNotFoundException,
@@ -281,20 +276,18 @@ const deleteClusterPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteClusterPolicyInput.mapFields(
-        FxStruct_pick(["identifier"]),
-      ),
-      query: Schemas_DeleteClusterPolicyInput.mapFields(
-        FxStruct_pick(["clientToken", "expectedPolicyVersion"]),
+      params: DeleteClusterPolicyInput.mapFields(pick(["identifier"])),
+      query: DeleteClusterPolicyInput.mapFields(
+        pick(["clientToken", "expectedPolicyVersion"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           clientToken: "client-token",
           expectedPolicyVersion: "expected-policy-version",
         }),
       ),
     },
-    input: Schemas_DeleteClusterPolicyInput,
-    output: Schemas_DeleteClusterPolicyResponseContent,
+    input: DeleteClusterPolicyInput,
+    output: DeleteClusterPolicyResponseContent,
     errors: [
       dsqlErrorConflictException,
       dsqlErrorResourceNotFoundException,
@@ -315,19 +308,17 @@ const deleteStreamOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteStreamInput.mapFields(
-        FxStruct_pick(["clusterIdentifier", "streamIdentifier"]),
+      params: DeleteStreamInput.mapFields(
+        pick(["clusterIdentifier", "streamIdentifier"]),
       ),
-      query: Schemas_DeleteStreamInput.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      query: DeleteStreamInput.mapFields(pick(["clientToken"])).pipe(
+        encodeKeys({
           clientToken: "client-token",
         }),
       ),
     },
-    input: Schemas_DeleteStreamInput,
-    output: Schemas_DeleteStreamResponseContent,
+    input: DeleteStreamInput,
+    output: DeleteStreamResponseContent,
     errors: [
       dsqlErrorConflictException,
       dsqlErrorResourceNotFoundException,
@@ -347,10 +338,15 @@ const getClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetClusterInput.mapFields(FxStruct_pick(["identifier"])),
+      params: GetClusterInput.mapFields(pick(["identifier"])),
+      query: GetClusterInput.mapFields(pick(["includeDeleted"])).pipe(
+        encodeKeys({
+          includeDeleted: "include-deleted",
+        }),
+      ),
     },
-    input: Schemas_GetClusterInput,
-    output: Schemas_GetClusterResponseContent,
+    input: GetClusterInput,
+    output: GetClusterResponseContent,
     errors: [
       dsqlErrorResourceNotFoundException,
       dsqlErrorAccessDeniedException,
@@ -369,12 +365,10 @@ const getClusterPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetClusterPolicyInput.mapFields(
-        FxStruct_pick(["identifier"]),
-      ),
+      params: GetClusterPolicyInput.mapFields(pick(["identifier"])),
     },
-    input: Schemas_GetClusterPolicyInput,
-    output: Schemas_GetClusterPolicyResponseContent,
+    input: GetClusterPolicyInput,
+    output: GetClusterPolicyResponseContent,
     errors: [
       dsqlErrorResourceNotFoundException,
       dsqlErrorValidationException,
@@ -393,12 +387,12 @@ const getStreamOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetStreamInput.mapFields(
-        FxStruct_pick(["clusterIdentifier", "streamIdentifier"]),
+      params: GetStreamInput.mapFields(
+        pick(["clusterIdentifier", "streamIdentifier"]),
       ),
     },
-    input: Schemas_GetStreamInput,
-    output: Schemas_GetStreamResponseContent,
+    input: GetStreamInput,
+    output: GetStreamResponseContent,
     errors: [
       dsqlErrorResourceNotFoundException,
       dsqlErrorAccessDeniedException,
@@ -417,12 +411,10 @@ const getVpcEndpointServiceNameOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetVpcEndpointServiceNameInput.mapFields(
-        FxStruct_pick(["identifier"]),
-      ),
+      params: GetVpcEndpointServiceNameInput.mapFields(pick(["identifier"])),
     },
-    input: Schemas_GetVpcEndpointServiceNameInput,
-    output: Schemas_GetVpcEndpointServiceNameResponseContent,
+    input: GetVpcEndpointServiceNameInput,
+    output: GetVpcEndpointServiceNameResponseContent,
     errors: [
       dsqlErrorInternalServerException,
       dsqlErrorResourceNotFoundException,
@@ -445,17 +437,18 @@ const listClustersOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListClustersInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListClustersInput.mapFields(
+        pick(["maxResults", "nextToken", "includeDeleted"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           maxResults: "max-results",
           nextToken: "next-token",
+          includeDeleted: "include-deleted",
         }),
       ),
     },
-    input: Schemas_ListClustersInput,
-    output: Schemas_ListClustersResponseContent,
+    input: ListClustersInput,
+    output: ListClustersResponseContent,
     errors: [
       dsqlErrorResourceNotFoundException,
       dsqlErrorAccessDeniedException,
@@ -478,20 +471,16 @@ const listStreamsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListStreamsInput.mapFields(
-        FxStruct_pick(["clusterIdentifier"]),
-      ),
-      query: Schemas_ListStreamsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: ListStreamsInput.mapFields(pick(["clusterIdentifier"])),
+      query: ListStreamsInput.mapFields(pick(["maxResults", "nextToken"])).pipe(
+        encodeKeys({
           maxResults: "max-results",
           nextToken: "next-token",
         }),
       ),
     },
-    input: Schemas_ListStreamsInput,
-    output: Schemas_ListStreamsResponseContent,
+    input: ListStreamsInput,
+    output: ListStreamsResponseContent,
     errors: [
       dsqlErrorResourceNotFoundException,
       dsqlErrorAccessDeniedException,
@@ -510,12 +499,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceInput.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceInput,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceResponseContent,
     errors: [
       dsqlErrorResourceNotFoundException,
       dsqlErrorAccessDeniedException,
@@ -535,11 +522,9 @@ const putClusterPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutClusterPolicyInput.mapFields(
-        FxStruct_pick(["identifier"]),
-      ),
-      payload: Schemas_PutClusterPolicyInput.mapFields(
-        FxStruct_pick([
+      params: PutClusterPolicyInput.mapFields(pick(["identifier"])),
+      payload: PutClusterPolicyInput.mapFields(
+        pick([
           "clientToken",
           "bypassPolicyLockoutSafetyCheck",
           "policy",
@@ -547,8 +532,8 @@ const putClusterPolicyOperation = () =>
         ]),
       ),
     },
-    input: Schemas_PutClusterPolicyInput,
-    output: Schemas_PutClusterPolicyResponseContent,
+    input: PutClusterPolicyInput,
+    output: PutClusterPolicyResponseContent,
     errors: [
       dsqlErrorConflictException,
       dsqlErrorResourceNotFoundException,
@@ -568,13 +553,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceInput.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceInput.mapFields(pick(["resourceArn"])),
+      payload: TagResourceInput.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceInput,
+    output: Empty(200),
     errors: [
       dsqlErrorResourceNotFoundException,
       dsqlErrorServiceQuotaExceededException,
@@ -594,13 +577,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceInput.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceInput.mapFields(pick(["resourceArn"])),
+      query: UntagResourceInput.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceInput,
+    output: Empty(200),
     errors: [
       dsqlErrorResourceNotFoundException,
       dsqlErrorAccessDeniedException,
@@ -620,11 +601,11 @@ const updateClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateClusterInput.mapFields(
-        FxStruct_pick(["identifier"]),
-      ),
-      payload: Schemas_UpdateClusterInput.mapFields(
-        FxStruct_pick([
+      params: UpdateClusterInput.mapFields(pick(["identifier"])),
+      payload: UpdateClusterInput.mapFields(
+        pick([
+          "metricGroups",
+          "recoveryPeriodInDays",
           "clientToken",
           "kmsEncryptionKey",
           "deletionProtectionEnabled",
@@ -632,8 +613,8 @@ const updateClusterOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateClusterInput,
-    output: Schemas_UpdateClusterResponseContent,
+    input: UpdateClusterInput,
+    output: UpdateClusterResponseContent,
     errors: [
       dsqlErrorConflictException,
       dsqlErrorResourceNotFoundException,
@@ -644,112 +625,112 @@ const updateClusterOperation = () =>
     ],
   }) as const;
 
-/** The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the multiRegionProperties parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation. */
+/** The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. Use the multiRegionProperties parameter to create a multi-Region cluster. A multi-Region cluster has either two peer Regions and a witness Region, or three peer Regions and no witness Region. */
 export const makeCreateCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(createClusterOperation()),
   );
 
-/** Creates a new change data capture (CDC) stream for a cluster. The stream captures database changes and delivers them to the specified target destination. */
+/** Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. The stream captures database changes and delivers them to the specified target destination. */
 export const makeCreateStream = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(createStreamOperation()),
   );
 
 /** Deletes a cluster in Amazon Aurora DSQL. */
 export const makeDeleteCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(deleteClusterOperation()),
   );
 
 /** Deletes the resource-based policy attached to a cluster. This removes all access permissions defined by the policy, reverting to default access controls. */
 export const makeDeleteClusterPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(deleteClusterPolicyOperation()),
   );
 
 /** Deletes a stream from a cluster. */
 export const makeDeleteStream = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(deleteStreamOperation()),
   );
 
 /** Retrieves information about a cluster. */
 export const makeGetCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(getClusterOperation()),
   );
 
 /** Retrieves the resource-based policy document attached to a cluster. This policy defines the access permissions and conditions for the cluster. */
 export const makeGetClusterPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(getClusterPolicyOperation()),
   );
 
 /** Retrieves information about a stream. */
 export const makeGetStream = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(getStreamOperation()),
   );
 
 /** Retrieves the VPC endpoint service name. */
 export const makeGetVpcEndpointServiceName = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(getVpcEndpointServiceNameOperation()),
   );
 
 /** Retrieves information about a list of clusters. This call returns one page. Use listClustersPages to read subsequent pages. */
 export const makeListClusters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(listClustersOperation()),
   );
 
 /** Retrieves information about a list of streams for a cluster. This call returns one page. Use listStreamsPages to read subsequent pages. */
 export const makeListStreams = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(listStreamsOperation()),
   );
 
 /** Lists all of the tags for a resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(listTagsForResourceOperation()),
   );
 
 /** Attaches a resource-based policy to a cluster. This policy defines access permissions and conditions for the cluster, allowing you to control which principals can perform actions on the cluster. */
 export const makePutClusterPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(putClusterPolicyOperation()),
   );
 
 /** Tags a resource with a map of key and value pairs. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(tagResourceOperation()),
   );
 
 /** Removes a tag from a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(untagResourceOperation()),
   );
 
-/** The UpdateCluster API allows you to modify both single-Region and multi-Region cluster configurations. With the multiRegionProperties parameter, you can add or modify witness Region support and manage peer relationships with clusters in other Regions. */
+/** The UpdateCluster API allows you to modify both single-Region and multi-Region cluster configurations. Use the multiRegionProperties parameter to set the peer clusters of a multi-Region cluster. For a cluster that has a witness Region, you can also set the witness Region. */
 export const makeUpdateCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dsqlService)(updateClusterOperation()),
   );
 
 /** The makeDSQLClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeDSQLClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
+export const makeDSQLClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(dsqlService);
   const bindOperationPages = aws.bindOperationPages(dsqlService);
   const listClustersOperationDefinition = listClustersOperation();
   const listStreamsOperationDefinition = listStreamsOperation();
   return {
-    /** The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the multiRegionProperties parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation. */
+    /** The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. Use the multiRegionProperties parameter to create a multi-Region cluster. A multi-Region cluster has either two peer Regions and a witness Region, or three peer Regions and no witness Region. */
     createCluster: bindOperation(createClusterOperation()),
-    /** Creates a new change data capture (CDC) stream for a cluster. The stream captures database changes and delivers them to the specified target destination. */
+    /** Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. The stream captures database changes and delivers them to the specified target destination. */
     createStream: bindOperation(createStreamOperation()),
     /** Deletes a cluster in Amazon Aurora DSQL. */
     deleteCluster: bindOperation(deleteClusterOperation()),
@@ -779,7 +760,7 @@ export const makeDSQLClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     tagResource: bindOperation(tagResourceOperation()),
     /** Removes a tag from a resource. Success means AWS accepted the request. */
     untagResource: bindOperation(untagResourceOperation()),
-    /** The UpdateCluster API allows you to modify both single-Region and multi-Region cluster configurations. With the multiRegionProperties parameter, you can add or modify witness Region support and manage peer relationships with clusters in other Regions. */
+    /** The UpdateCluster API allows you to modify both single-Region and multi-Region cluster configurations. Use the multiRegionProperties parameter to set the peer clusters of a multi-Region cluster. For a cluster that has a witness Region, you can also set the witness Region. */
     updateCluster: bindOperation(updateClusterOperation()),
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     listClustersPages: bindOperationPages(listClustersOperationDefinition),

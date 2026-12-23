@@ -4,38 +4,38 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  optionalKey,
   Array as Schema_Array,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_.-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_.-]+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^arn:.*$", "u")),
+  isPattern(new globalThis.RegExp("^arn:.*$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
       "u",
@@ -44,24 +44,24 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^i-[a-zA-Z0-9]{8,32}$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^vpc-[a-zA-Z0-9]{8,32}$", "u")),
+  isPattern(new globalThis.RegExp("^i-[a-zA-Z0-9]{8,32}$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^subnet-[a-zA-Z0-9]{8,32}$", "u")),
+  isPattern(new globalThis.RegExp("^vpc-[a-zA-Z0-9]{8,32}$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
+  isPattern(new globalThis.RegExp("^subnet-[a-zA-Z0-9]{8,32}$", "u")),
 );
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -89,10 +89,10 @@ export const ValidationException = AccessDeniedException;
 export type ValidationException = typeof ValidationException.Type;
 
 export const DeleteMonitorInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     monitorName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern,
     ),
   }),
@@ -104,8 +104,13 @@ export const ResourceNotFoundException = AccessDeniedException;
 
 export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
 
+export const DeletePerformanceMonitorInput = DeleteMonitorInput;
+
+export type DeletePerformanceMonitorInput =
+  typeof DeletePerformanceMonitorInput.Type;
+
 export const DeleteScopeInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     scopeId: Schema_String,
   }),
 );
@@ -116,17 +121,49 @@ export const GetMonitorInput = DeleteMonitorInput;
 
 export type GetMonitorInput = typeof GetMonitorInput.Type;
 
+export const GetMonitorScopeSuggestionsInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      monitorArn: Schema_String.check(
+        isMinCodePoints(20),
+        isMaxCodePoints(512),
+        schemaPattern_2,
+      ),
+      maxResults: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(25).annotate({
+              expected: "a value less than or equal to 25",
+            }),
+          ),
+        ),
+      ),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+);
+
+export type GetMonitorScopeSuggestionsInput =
+  typeof GetMonitorScopeSuggestionsInput.Type;
+
+export const GetPerformanceMonitorInput = DeleteMonitorInput;
+
+export type GetPerformanceMonitorInput = typeof GetPerformanceMonitorInput.Type;
+
 export const GetQueryResultsMonitorTopContributorsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       monitorName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern,
       ),
       queryId: Schema_String,
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      maxResults: Schema_optionalKey(
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }),
@@ -135,13 +172,42 @@ export const GetQueryResultsMonitorTopContributorsInput =
 export type GetQueryResultsMonitorTopContributorsInput =
   typeof GetQueryResultsMonitorTopContributorsInput.Type;
 
+export const GetQueryResultsPerformanceMonitorInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      monitorName: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(255),
+        schemaPattern,
+      ),
+      queryId: Schema_String,
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(500).annotate({
+              expected: "a value less than or equal to 500",
+            }),
+          ),
+        ),
+      ),
+    }),
+  );
+
+export type GetQueryResultsPerformanceMonitorInput =
+  typeof GetQueryResultsPerformanceMonitorInput.Type;
+
 export const GetQueryResultsWorkloadInsightsTopContributorsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       scopeId: Schema_String,
       queryId: Schema_String,
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      maxResults: Schema_optionalKey(
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }),
@@ -158,10 +224,10 @@ export type GetQueryResultsWorkloadInsightsTopContributorsDataInput =
 
 export const GetQueryStatusMonitorTopContributorsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       monitorName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern,
       ),
       queryId: Schema_String,
@@ -171,9 +237,15 @@ export const GetQueryStatusMonitorTopContributorsInput =
 export type GetQueryStatusMonitorTopContributorsInput =
   typeof GetQueryStatusMonitorTopContributorsInput.Type;
 
+export const GetQueryStatusPerformanceMonitorInput =
+  GetQueryStatusMonitorTopContributorsInput;
+
+export type GetQueryStatusPerformanceMonitorInput =
+  typeof GetQueryStatusPerformanceMonitorInput.Type;
+
 export const GetQueryStatusWorkloadInsightsTopContributorsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       scopeId: Schema_String,
       queryId: Schema_String,
     }),
@@ -189,24 +261,24 @@ export type GetQueryStatusWorkloadInsightsTopContributorsDataInput =
   typeof GetQueryStatusWorkloadInsightsTopContributorsDataInput.Type;
 
 export const GetScopeInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    scopeId: Schema_String.check(Schema_isMinLength(1)),
+  Struct({
+    scopeId: Schema_String.check(isMinLength(1)),
   }),
 );
 
 export type GetScopeInput = typeof GetScopeInput.Type;
 
 export const ListScopesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    maxResults: Schema_optionalKey(
+  Struct({
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(25).annotate({
+          isLessThanOrEqualTo(25).annotate({
             expected: "a value less than or equal to 25",
           }),
         ),
@@ -218,10 +290,10 @@ export const ListScopesInput = /* @__PURE__ */ initializeSchema(() =>
 export type ListScopesInput = typeof ListScopesInput.Type;
 
 export const ListTagsForResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
   }),
@@ -231,13 +303,19 @@ export type ListTagsForResourceInput = typeof ListTagsForResourceInput.Type;
 
 export const StartQueryMonitorTopContributorsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       queryId: Schema_String,
     }),
   );
 
 export type StartQueryMonitorTopContributorsResponseContent =
   typeof StartQueryMonitorTopContributorsResponseContent.Type;
+
+export const StartQueryPerformanceMonitorResponseContent =
+  StartQueryMonitorTopContributorsResponseContent;
+
+export type StartQueryPerformanceMonitorResponseContent =
+  typeof StartQueryPerformanceMonitorResponseContent.Type;
 
 export const StartQueryWorkloadInsightsTopContributorsResponseContent =
   StartQueryMonitorTopContributorsResponseContent;
@@ -257,6 +335,12 @@ export const StopQueryMonitorTopContributorsInput =
 export type StopQueryMonitorTopContributorsInput =
   typeof StopQueryMonitorTopContributorsInput.Type;
 
+export const StopQueryPerformanceMonitorInput =
+  GetQueryStatusMonitorTopContributorsInput;
+
+export type StopQueryPerformanceMonitorInput =
+  typeof StopQueryPerformanceMonitorInput.Type;
+
 export const StopQueryWorkloadInsightsTopContributorsInput =
   GetQueryStatusWorkloadInsightsTopContributorsInput;
 
@@ -270,15 +354,15 @@ export type StopQueryWorkloadInsightsTopContributorsDataInput =
   typeof StopQueryWorkloadInsightsTopContributorsDataInput.Type;
 
 export const UntagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
     tagKeys: Schema_Array(
-      Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
-    ).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    ).check(isMinLength(0), isMaxLength(200)),
   }),
 );
 
@@ -287,16 +371,16 @@ export type UntagResourceInput = typeof UntagResourceInput.Type;
 export const TagMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMinCodePoints(0), Schema_isMaxCodePoints(256)),
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
   ).check(
-    Schema_isMinProperties(0).annotate({
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema_isMaxProperties(200).annotate({
+    isMaxProperties(200).annotate({
       expected: "a value with at most 200 entries",
     }),
-    Schema_isPropertyNames(
-      Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
     ).annotate({
       identifier: "TagMap",
       expected: "an object with property names matching the schema",
@@ -312,11 +396,23 @@ export const MonitorStatus = /* @__PURE__ */ initializeSchema(() =>
 
 export type MonitorStatus = typeof MonitorStatus.Type;
 
+export const PerformanceMonitorType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "PerformanceMonitorType" }),
+);
+
+export type PerformanceMonitorType = typeof PerformanceMonitorType.Type;
+
 export const ScopeStatus = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "ScopeStatus" }),
 );
 
 export type ScopeStatus = typeof ScopeStatus.Type;
+
+export const ScopeCoverageStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ScopeCoverageStatus" }),
+);
+
+export type ScopeCoverageStatus = typeof ScopeCoverageStatus.Type;
 
 export const MetricUnit = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "MetricUnit" }),
@@ -324,34 +420,41 @@ export const MetricUnit = /* @__PURE__ */ initializeSchema(() =>
 
 export type MetricUnit = typeof MetricUnit.Type;
 
+export const QueryField = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    name: Schema_String,
+    type: Schema_String,
+  }).annotate({ identifier: "QueryField" }),
+);
+
+export type QueryField = typeof QueryField.Type;
+
 export const WorkloadInsightsTopContributorsRow =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      accountId: Schema_optionalKey(
+    Struct({
+      accountId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(12),
-            schemaPattern_7,
+            isMinLength(1),
+            isMaxCodePoints(12),
+            schemaPattern_4,
           ),
         ),
       ),
-      localSubnetId: Schema_optionalKey(
+      localSubnetId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_7)),
+      ),
+      localAz: optionalKey(optionalRestJsonMember(Schema_String)),
+      localVpcId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_6)),
       ),
-      localAz: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      localVpcId: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
-      ),
-      localRegion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      remoteIdentifier: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      value: Schema_optionalKey(
+      localRegion: optionalKey(optionalRestJsonMember(Schema_String)),
+      remoteIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
+      value: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      localSubnetArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      localVpcArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      localSubnetArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      localVpcArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "WorkloadInsightsTopContributorsRow" }),
   );
 
@@ -360,7 +463,7 @@ export type WorkloadInsightsTopContributorsRow =
 
 export const WorkloadInsightsTopContributorsDataPoint =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       timestamps: Schema_Array(Schema_String.annotate({ format: "date-time" })),
       values: Schema_Array(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
@@ -390,6 +493,13 @@ export const DestinationCategory = /* @__PURE__ */ initializeSchema(() =>
 
 export type DestinationCategory = typeof DestinationCategory.Type;
 
+export const PerformanceMonitorQueryType = /* @__PURE__ */ initializeSchema(
+  () => Schema_String.annotate({ identifier: "PerformanceMonitorQueryType" }),
+);
+
+export type PerformanceMonitorQueryType =
+  typeof PerformanceMonitorQueryType.Type;
+
 export const WorkloadInsightsMetric = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "WorkloadInsightsMetric" }),
 );
@@ -408,52 +518,65 @@ export const MonitorRemoteResourceType = /* @__PURE__ */ initializeSchema(() =>
 
 export type MonitorRemoteResourceType = typeof MonitorRemoteResourceType.Type;
 
+export const PerformanceMonitorTargetType = /* @__PURE__ */ initializeSchema(
+  () => Schema_String.annotate({ identifier: "PerformanceMonitorTargetType" }),
+);
+
+export type PerformanceMonitorTargetType =
+  typeof PerformanceMonitorTargetType.Type;
+
+export const OrgMembershipStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "OrgMembershipStatus" }),
+);
+
+export type OrgMembershipStatus = typeof OrgMembershipStatus.Type;
+
 export const TraversedComponent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    componentId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    componentType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    componentArn: Schema_optionalKey(
+  Struct({
+    componentId: optionalKey(optionalRestJsonMember(Schema_String)),
+    componentType: optionalKey(optionalRestJsonMember(Schema_String)),
+    componentArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    serviceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    serviceName: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "TraversedComponent" }),
 );
 
 export type TraversedComponent = typeof TraversedComponent.Type;
 
 export const KubernetesMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    localServiceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    localPodName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    localPodNamespace: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    remoteServiceName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    remotePodName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    remotePodNamespace: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+  Struct({
+    localServiceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    localPodName: optionalKey(optionalRestJsonMember(Schema_String)),
+    localPodNamespace: optionalKey(optionalRestJsonMember(Schema_String)),
+    remoteServiceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    remotePodName: optionalKey(optionalRestJsonMember(Schema_String)),
+    remotePodNamespace: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "KubernetesMetadata" }),
 );
 
 export type KubernetesMetadata = typeof KubernetesMetadata.Type;
 
+export const FilterOperator = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "FilterOperator" }),
+);
+
+export type FilterOperator = typeof FilterOperator.Type;
+
 export const TargetId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         accountId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(12),
-          schemaPattern_7,
+          isMinLength(1),
+          isMaxCodePoints(12),
+          schemaPattern_4,
         ),
       }).annotate({ title: "accountId" }),
     ],
@@ -471,10 +594,31 @@ export const TargetType = /* @__PURE__ */ initializeSchema(() =>
 
 export type TargetType = typeof TargetType.Type;
 
+export const Network = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    asName: optionalKey(optionalRestJsonMember(Schema_String)),
+    asNumber: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+  }).annotate({ identifier: "Network" }),
+);
+
+export type Network = typeof Network.Type;
+
+export const ClientLocation = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    city: optionalKey(optionalRestJsonMember(Schema_String)),
+    subdivision: optionalKey(optionalRestJsonMember(Schema_String)),
+    country: optionalKey(optionalRestJsonMember(Schema_String)),
+  }).annotate({ identifier: "ClientLocation" }),
+);
+
+export type ClientLocation = typeof ClientLocation.Type;
+
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    Struct({
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
     }),
   );
 
@@ -482,10 +626,10 @@ export type ListTagsForResourceResponseContent =
   typeof ListTagsForResourceResponseContent.Type;
 
 export const TagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
     tags: TagMap,
@@ -495,37 +639,37 @@ export const TagResourceInput = /* @__PURE__ */ initializeSchema(() =>
 export type TagResourceInput = typeof TagResourceInput.Type;
 
 export const ListMonitorsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    maxResults: Schema_optionalKey(
+  Struct({
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(25).annotate({
+          isLessThanOrEqualTo(25).annotate({
             expected: "a value less than or equal to 25",
           }),
         ),
       ),
     ),
-    monitorStatus: Schema_optionalKey(optionalRestJsonMember(MonitorStatus)),
+    monitorStatus: optionalKey(optionalRestJsonMember(MonitorStatus)),
   }),
 );
 
 export type ListMonitorsInput = typeof ListMonitorsInput.Type;
 
 export const MonitorSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     monitorArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(512),
+      isMinCodePoints(20),
+      isMaxCodePoints(512),
       schemaPattern_2,
     ),
     monitorName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern,
     ),
     monitorStatus: MonitorStatus,
@@ -534,16 +678,41 @@ export const MonitorSummary = /* @__PURE__ */ initializeSchema(() =>
 
 export type MonitorSummary = typeof MonitorSummary.Type;
 
+export const ListPerformanceMonitorsInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(25).annotate({
+              expected: "a value less than or equal to 25",
+            }),
+          ),
+        ),
+      ),
+      monitorStatus: optionalKey(optionalRestJsonMember(MonitorStatus)),
+      monitorType: optionalKey(optionalRestJsonMember(PerformanceMonitorType)),
+    }),
+);
+
+export type ListPerformanceMonitorsInput =
+  typeof ListPerformanceMonitorsInput.Type;
+
 export const CreateScopeResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     scopeId: Schema_String,
     status: ScopeStatus,
     scopeArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
   }),
 );
 
@@ -554,12 +723,12 @@ export const UpdateScopeResponseContent = CreateScopeResponseContent;
 export type UpdateScopeResponseContent = typeof UpdateScopeResponseContent.Type;
 
 export const ScopeSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     scopeId: Schema_String,
     status: ScopeStatus,
     scopeArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
   }).annotate({ identifier: "ScopeSummary" }),
@@ -567,15 +736,27 @@ export const ScopeSummary = /* @__PURE__ */ initializeSchema(() =>
 
 export type ScopeSummary = typeof ScopeSummary.Type;
 
+export const GetQueryResultsPerformanceMonitorResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      fields: Schema_Array(QueryField),
+      data: Schema_Array(Schema_Array(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type GetQueryResultsPerformanceMonitorResponseContent =
+  typeof GetQueryResultsPerformanceMonitorResponseContent.Type;
+
 export const GetQueryResultsWorkloadInsightsTopContributorsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      topContributors: Schema_optionalKey(
+    Struct({
+      topContributors: optionalKey(
         optionalRestJsonMember(
           Schema_Array(WorkloadInsightsTopContributorsRow),
         ),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -584,10 +765,10 @@ export type GetQueryResultsWorkloadInsightsTopContributorsResponseContent =
 
 export const GetQueryResultsWorkloadInsightsTopContributorsDataResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       unit: MetricUnit,
       datapoints: Schema_Array(WorkloadInsightsTopContributorsDataPoint),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -596,13 +777,19 @@ export type GetQueryResultsWorkloadInsightsTopContributorsDataResponseContent =
 
 export const GetQueryStatusMonitorTopContributorsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       status: QueryStatus,
     }),
   );
 
 export type GetQueryStatusMonitorTopContributorsResponseContent =
   typeof GetQueryStatusMonitorTopContributorsResponseContent.Type;
+
+export const GetQueryStatusPerformanceMonitorResponseContent =
+  GetQueryStatusMonitorTopContributorsResponseContent;
+
+export type GetQueryStatusPerformanceMonitorResponseContent =
+  typeof GetQueryStatusPerformanceMonitorResponseContent.Type;
 
 export const GetQueryStatusWorkloadInsightsTopContributorsResponseContent =
   GetQueryStatusMonitorTopContributorsResponseContent;
@@ -618,24 +805,24 @@ export type GetQueryStatusWorkloadInsightsTopContributorsDataResponseContent =
 
 export const StartQueryMonitorTopContributorsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       monitorName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern,
       ),
       startTime: Schema_String.annotate({ format: "date-time" }),
       endTime: Schema_String.annotate({ format: "date-time" }),
       metricName: MonitorMetric,
       destinationCategory: DestinationCategory,
-      limit: Schema_optionalKey(
+      limit: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(500).annotate({
+            isLessThanOrEqualTo(500).annotate({
               expected: "a value less than or equal to 500",
             }),
           ),
@@ -649,20 +836,20 @@ export type StartQueryMonitorTopContributorsInput =
 
 export const StartQueryWorkloadInsightsTopContributorsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       scopeId: Schema_String,
       startTime: Schema_String.annotate({ format: "date-time" }),
       endTime: Schema_String.annotate({ format: "date-time" }),
       metricName: WorkloadInsightsMetric,
       destinationCategory: DestinationCategory,
-      limit: Schema_optionalKey(
+      limit: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(500).annotate({
+            isLessThanOrEqualTo(500).annotate({
               expected: "a value less than or equal to 500",
             }),
           ),
@@ -676,7 +863,7 @@ export type StartQueryWorkloadInsightsTopContributorsInput =
 
 export const StartQueryWorkloadInsightsTopContributorsDataInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       scopeId: Schema_String,
       startTime: Schema_String.annotate({ format: "date-time" }),
       endTime: Schema_String.annotate({ format: "date-time" }),
@@ -689,7 +876,7 @@ export type StartQueryWorkloadInsightsTopContributorsDataInput =
   typeof StartQueryWorkloadInsightsTopContributorsDataInput.Type;
 
 export const MonitorLocalResource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     type: MonitorLocalResourceType,
     identifier: Schema_String,
   }).annotate({ identifier: "MonitorLocalResource" }),
@@ -698,7 +885,7 @@ export const MonitorLocalResource = /* @__PURE__ */ initializeSchema(() =>
 export type MonitorLocalResource = typeof MonitorLocalResource.Type;
 
 export const MonitorRemoteResource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     type: MonitorRemoteResourceType,
     identifier: Schema_String,
   }).annotate({ identifier: "MonitorRemoteResource" }),
@@ -706,64 +893,45 @@ export const MonitorRemoteResource = /* @__PURE__ */ initializeSchema(() =>
 
 export type MonitorRemoteResource = typeof MonitorRemoteResource.Type;
 
-export const MonitorTopContributorsRow = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    localIp: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    snatIp: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    localInstanceId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
+export const PerformanceMonitorTarget = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    type: PerformanceMonitorTargetType,
+    identifier: Schema_String.check(
+      isMinCodePoints(20),
+      isMaxCodePoints(128),
+      schemaPattern_2,
     ),
-    localVpcId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
-    ),
-    localRegion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    localAz: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    localSubnetId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_6)),
-    ),
-    targetPort: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    destinationCategory: Schema_optionalKey(
-      optionalRestJsonMember(DestinationCategory),
-    ),
-    remoteVpcId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
-    ),
-    remoteRegion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    remoteAz: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    remoteSubnetId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_6)),
-    ),
-    remoteInstanceId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
-    ),
-    remoteIp: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    dnatIp: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    value: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    traversedConstructs: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(TraversedComponent)),
-    ),
-    kubernetesMetadata: Schema_optionalKey(
-      optionalRestJsonMember(KubernetesMetadata),
-    ),
-    localInstanceArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    localSubnetArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    localVpcArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    remoteInstanceArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    remoteSubnetArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    remoteVpcArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-  }).annotate({ identifier: "MonitorTopContributorsRow" }),
+  }).annotate({ identifier: "PerformanceMonitorTarget" }),
 );
 
-export type MonitorTopContributorsRow = typeof MonitorTopContributorsRow.Type;
+export type PerformanceMonitorTarget = typeof PerformanceMonitorTarget.Type;
+
+export const AccountToAdd = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    accountId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(12),
+      schemaPattern_4,
+    ),
+    region: Schema_String,
+    membership: OrgMembershipStatus,
+  }).annotate({ identifier: "AccountToAdd" }),
+);
+
+export type AccountToAdd = typeof AccountToAdd.Type;
+
+export const FilterParameter = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    field: Schema_String,
+    operator: FilterOperator,
+    values: Schema_Array(Schema_String).check(isMinLength(1), isMaxLength(10)),
+  }).annotate({ identifier: "FilterParameter" }),
+);
+
+export type FilterParameter = typeof FilterParameter.Type;
 
 export const TargetIdentifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     targetId: TargetId,
     targetType: TargetType,
   }).annotate({ identifier: "TargetIdentifier" }),
@@ -771,11 +939,20 @@ export const TargetIdentifier = /* @__PURE__ */ initializeSchema(() =>
 
 export type TargetIdentifier = typeof TargetIdentifier.Type;
 
+export const AdditionalFlowInfo = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    network: optionalKey(optionalRestJsonMember(Network)),
+    clientLocation: optionalKey(optionalRestJsonMember(ClientLocation)),
+  }).annotate({ identifier: "AdditionalFlowInfo" }),
+);
+
+export type AdditionalFlowInfo = typeof AdditionalFlowInfo.Type;
+
 export const ListMonitorsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       monitors: Schema_Array(MonitorSummary),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -783,42 +960,40 @@ export type ListMonitorsResponseContent =
   typeof ListMonitorsResponseContent.Type;
 
 export const ListScopesResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     scopes: Schema_Array(ScopeSummary),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListScopesResponseContent = typeof ListScopesResponseContent.Type;
 
 export const CreateMonitorInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     monitorName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern,
     ),
-    localResources: Schema_Array(MonitorLocalResource).check(
-      Schema_isMinLength(1),
-    ),
-    remoteResources: Schema_optionalKey(
+    localResources: Schema_Array(MonitorLocalResource).check(isMinLength(1)),
+    remoteResources: optionalKey(
       optionalRestJsonMember(Schema_Array(MonitorRemoteResource)),
     ),
     scopeArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
-    clientToken: Schema_optionalKey(
+    clientToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(36),
-          Schema_isMaxCodePoints(36),
+          isMinCodePoints(36),
+          isMaxCodePoints(36),
           schemaPattern_3,
         ),
       ),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
   }),
 );
 
@@ -826,15 +1001,15 @@ export type CreateMonitorInput = typeof CreateMonitorInput.Type;
 
 export const CreateMonitorResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       monitorArn: Schema_String.check(
-        Schema_isMinCodePoints(20),
-        Schema_isMaxCodePoints(512),
+        isMinCodePoints(20),
+        isMaxCodePoints(512),
         schemaPattern_2,
       ),
       monitorName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern,
       ),
       monitorStatus: MonitorStatus,
@@ -846,7 +1021,7 @@ export const CreateMonitorResponseContent = /* @__PURE__ */ initializeSchema(
       modifiedAt: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
     }),
 );
 
@@ -858,29 +1033,29 @@ export const GetMonitorResponseContent = CreateMonitorResponseContent;
 export type GetMonitorResponseContent = typeof GetMonitorResponseContent.Type;
 
 export const UpdateMonitorInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     monitorName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern,
     ),
-    localResourcesToAdd: Schema_optionalKey(
+    localResourcesToAdd: optionalKey(
       optionalRestJsonMember(Schema_Array(MonitorLocalResource)),
     ),
-    localResourcesToRemove: Schema_optionalKey(
+    localResourcesToRemove: optionalKey(
       optionalRestJsonMember(Schema_Array(MonitorLocalResource)),
     ),
-    remoteResourcesToAdd: Schema_optionalKey(
+    remoteResourcesToAdd: optionalKey(
       optionalRestJsonMember(Schema_Array(MonitorRemoteResource)),
     ),
-    remoteResourcesToRemove: Schema_optionalKey(
+    remoteResourcesToRemove: optionalKey(
       optionalRestJsonMember(Schema_Array(MonitorRemoteResource)),
     ),
-    clientToken: Schema_optionalKey(
+    clientToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(36),
-          Schema_isMaxCodePoints(36),
+          isMinCodePoints(36),
+          isMaxCodePoints(36),
           schemaPattern_3,
         ),
       ),
@@ -895,22 +1070,193 @@ export const UpdateMonitorResponseContent = CreateMonitorResponseContent;
 export type UpdateMonitorResponseContent =
   typeof UpdateMonitorResponseContent.Type;
 
-export const GetQueryResultsMonitorTopContributorsResponseContent =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      unit: Schema_optionalKey(optionalRestJsonMember(MetricUnit)),
-      topContributors: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(MonitorTopContributorsRow)),
+export const CreatePerformanceMonitorInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      monitorName: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(255),
+        schemaPattern,
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      scopeArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_2,
+          ),
+        ),
+      ),
+      targets: Schema_Array(PerformanceMonitorTarget).check(
+        isMinLength(1),
+        isMaxLength(100),
+      ),
+      clientToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(36),
+            isMaxCodePoints(36),
+            schemaPattern_3,
+          ),
+        ),
+      ),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
+    }),
+);
+
+export type CreatePerformanceMonitorInput =
+  typeof CreatePerformanceMonitorInput.Type;
+
+export const CreatePerformanceMonitorResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      monitorArn: Schema_String.check(
+        isMinCodePoints(20),
+        isMaxCodePoints(512),
+        schemaPattern_2,
+      ),
+      monitorName: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(255),
+        schemaPattern,
+      ),
+      monitorStatus: MonitorStatus,
+      monitorType: PerformanceMonitorType,
+      targets: Schema_Array(PerformanceMonitorTarget),
+      createdAt: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
+      ),
+      modifiedAt: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
+      ),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
     }),
   );
 
-export type GetQueryResultsMonitorTopContributorsResponseContent =
-  typeof GetQueryResultsMonitorTopContributorsResponseContent.Type;
+export type CreatePerformanceMonitorResponseContent =
+  typeof CreatePerformanceMonitorResponseContent.Type;
+
+export const GetPerformanceMonitorResponseContent =
+  CreatePerformanceMonitorResponseContent;
+
+export type GetPerformanceMonitorResponseContent =
+  typeof GetPerformanceMonitorResponseContent.Type;
+
+export const UpdatePerformanceMonitorInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      monitorName: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(255),
+        schemaPattern,
+      ),
+      targetsToAdd: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(PerformanceMonitorTarget).check(isMaxLength(100)),
+        ),
+      ),
+      targetsToRemove: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(PerformanceMonitorTarget).check(isMaxLength(100)),
+        ),
+      ),
+      clientToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(36),
+            isMaxCodePoints(36),
+            schemaPattern_3,
+          ),
+        ),
+      ),
+    }),
+);
+
+export type UpdatePerformanceMonitorInput =
+  typeof UpdatePerformanceMonitorInput.Type;
+
+export const UpdatePerformanceMonitorResponseContent =
+  CreatePerformanceMonitorResponseContent;
+
+export type UpdatePerformanceMonitorResponseContent =
+  typeof UpdatePerformanceMonitorResponseContent.Type;
+
+export const PerformanceMonitorSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    monitorArn: Schema_String.check(
+      isMinCodePoints(20),
+      isMaxCodePoints(512),
+      schemaPattern_2,
+    ),
+    monitorName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern,
+    ),
+    monitorStatus: MonitorStatus,
+    monitorType: PerformanceMonitorType,
+    targets: optionalKey(
+      optionalRestJsonMember(Schema_Array(PerformanceMonitorTarget)),
+    ),
+  }).annotate({ identifier: "PerformanceMonitorSummary" }),
+);
+
+export type PerformanceMonitorSummary = typeof PerformanceMonitorSummary.Type;
+
+export const GetMonitorScopeSuggestionsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      status: ScopeCoverageStatus,
+      accountsToAdd: Schema_Array(AccountToAdd),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      updatedAt: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+      ),
+    }),
+  );
+
+export type GetMonitorScopeSuggestionsResponseContent =
+  typeof GetMonitorScopeSuggestionsResponseContent.Type;
+
+export const StartQueryPerformanceMonitorInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      monitorName: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(255),
+        schemaPattern,
+      ),
+      startTime: Schema_String.annotate({ format: "date-time" }),
+      endTime: Schema_String.annotate({ format: "date-time" }),
+      queryType: PerformanceMonitorQueryType,
+      filterParameters: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(FilterParameter).check(isMinLength(0), isMaxLength(10)),
+        ),
+      ),
+      limit: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(500).annotate({
+              expected: "a value less than or equal to 500",
+            }),
+          ),
+        ),
+      ),
+    }),
+  );
+
+export type StartQueryPerformanceMonitorInput =
+  typeof StartQueryPerformanceMonitorInput.Type;
 
 export const TargetResource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     targetIdentifier: TargetIdentifier,
     region: Schema_String,
   }).annotate({ identifier: "TargetResource" }),
@@ -918,63 +1264,135 @@ export const TargetResource = /* @__PURE__ */ initializeSchema(() =>
 
 export type TargetResource = typeof TargetResource.Type;
 
-export const CreateScopeInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    targets: Schema_Array(TargetResource).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(100),
+export const MonitorTopContributorsRow = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    localIp: optionalKey(optionalRestJsonMember(Schema_String)),
+    snatIp: optionalKey(optionalRestJsonMember(Schema_String)),
+    localInstanceId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
     ),
-    clientToken: Schema_optionalKey(
+    localVpcId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_6)),
+    ),
+    localRegion: optionalKey(optionalRestJsonMember(Schema_String)),
+    localAz: optionalKey(optionalRestJsonMember(Schema_String)),
+    localSubnetId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_7)),
+    ),
+    targetPort: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    destinationCategory: optionalKey(
+      optionalRestJsonMember(DestinationCategory),
+    ),
+    remoteVpcId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_6)),
+    ),
+    remoteRegion: optionalKey(optionalRestJsonMember(Schema_String)),
+    remoteAz: optionalKey(optionalRestJsonMember(Schema_String)),
+    remoteSubnetId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_7)),
+    ),
+    remoteInstanceId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
+    ),
+    remoteIp: optionalKey(optionalRestJsonMember(Schema_String)),
+    dnatIp: optionalKey(optionalRestJsonMember(Schema_String)),
+    value: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    traversedConstructs: optionalKey(
+      optionalRestJsonMember(Schema_Array(TraversedComponent)),
+    ),
+    kubernetesMetadata: optionalKey(optionalRestJsonMember(KubernetesMetadata)),
+    localInstanceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    localSubnetArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    localVpcArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    remoteInstanceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    remoteSubnetArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    remoteVpcArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    additionalFlowInfo: optionalKey(optionalRestJsonMember(AdditionalFlowInfo)),
+  }).annotate({ identifier: "MonitorTopContributorsRow" }),
+);
+
+export type MonitorTopContributorsRow = typeof MonitorTopContributorsRow.Type;
+
+export const ListPerformanceMonitorsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      monitors: Schema_Array(PerformanceMonitorSummary),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type ListPerformanceMonitorsResponseContent =
+  typeof ListPerformanceMonitorsResponseContent.Type;
+
+export const CreateScopeInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    targets: Schema_Array(TargetResource).check(
+      isMinLength(1),
+      isMaxLength(1000),
+    ),
+    clientToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(36),
-          Schema_isMaxCodePoints(36),
+          isMinCodePoints(36),
+          isMaxCodePoints(36),
           schemaPattern_3,
         ),
       ),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
   }),
 );
 
 export type CreateScopeInput = typeof CreateScopeInput.Type;
 
 export const GetScopeResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     scopeId: Schema_String,
     status: ScopeStatus,
     scopeArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
     targets: Schema_Array(TargetResource),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
   }),
 );
 
 export type GetScopeResponseContent = typeof GetScopeResponseContent.Type;
 
 export const UpdateScopeInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     scopeId: Schema_String,
-    resourcesToAdd: Schema_optionalKey(
+    resourcesToAdd: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(TargetResource).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(99),
-        ),
+        Schema_Array(TargetResource).check(isMinLength(1), isMaxLength(1000)),
       ),
     ),
-    resourcesToDelete: Schema_optionalKey(
+    resourcesToDelete: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(TargetResource).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(99),
-        ),
+        Schema_Array(TargetResource).check(isMinLength(1), isMaxLength(1000)),
       ),
     ),
   }),
 );
 
 export type UpdateScopeInput = typeof UpdateScopeInput.Type;
+
+export const GetQueryResultsMonitorTopContributorsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      unit: optionalKey(optionalRestJsonMember(MetricUnit)),
+      topContributors: optionalKey(
+        optionalRestJsonMember(Schema_Array(MonitorTopContributorsRow)),
+      ),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type GetQueryResultsMonitorTopContributorsResponseContent =
+  typeof GetQueryResultsMonitorTopContributorsResponseContent.Type;

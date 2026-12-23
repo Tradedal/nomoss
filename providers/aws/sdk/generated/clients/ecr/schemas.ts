@@ -2,16 +2,37 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
 import { apply } from "effect/Function";
-import * as Schema from "effect/Schema";
+import {
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  Literal,
+  Never,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  Record as Schema_Record,
+  String as Schema_String,
+  Struct,
+  Union,
+} from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$",
       "u",
@@ -20,7 +41,7 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
       "u",
@@ -29,13 +50,11 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^[a-zA-Z0-9-_+.]+:[a-fA-F0-9]+$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9-_+.]+:[a-fA-F0-9]+$", "u")),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^([a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*\\/?|ROOT)$",
       "u",
@@ -44,7 +63,7 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-\\w+)*:secretsmanager:[a-zA-Z0-9-:]+:secret:ecr-pullthroughcache\\/[a-zA-Z0-9\\/_+=.@-]+$",
       "u",
@@ -53,7 +72,7 @@ const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[a-z]+)*:iam::[0-9]{12}:(role|user)\\/[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
       "u",
@@ -62,11 +81,11 @@ const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[0-9a-zA-Z._*-]{1,128}$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9a-zA-Z._*-]{1,128}$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^$|arn:aws[a-z0-9-]*:kms:[a-z0-9-]+:[0-9]{12}:key\\/[a-z0-9-]+$",
       "u",
@@ -75,11 +94,11 @@ const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[0-9a-z-]{2,25}$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9a-z-]{2,25}$", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[a-z]+)*:signer:[a-z0-9-]+:[0-9]{12}:\\/signing-profiles\\/[a-zA-Z0-9_]{2,}$",
       "u",
@@ -88,17 +107,17 @@ const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^\\S+$", "u")),
+  isPattern(new globalThis.RegExp("^\\S+$", "u")),
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp("^[a-z0-9*](?:[._\\-/a-z0-9*]?[a-z0-9*]+)*$", "u"),
   ),
 );
 
 const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(?:[a-z0-9*]+(?:[._-][a-z0-9*]+)*\\/)*[a-z0-9*]+(?:[._-][a-z0-9*]+)*$",
       "u",
@@ -107,7 +126,7 @@ const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(?:[a-z0-9]+(?:[._-][a-z0-9]*)*\\/)*[a-z0-9]*(?:[._-][a-z0-9]*)*$",
       "u",
@@ -116,8 +135,8 @@ const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export const InvalidParameterException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    message: Schema.optionalKey(Schema.String),
+  Struct({
+    message: optionalKey(Schema_String),
   }),
 );
 
@@ -154,9 +173,9 @@ export const InvalidLayerException = InvalidParameterException;
 export type InvalidLayerException = typeof InvalidLayerException.Type;
 
 export const KmsException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    message: Schema.optionalKey(Schema.String),
-    kmsError: Schema.optionalKey(Schema.String),
+  Struct({
+    message: optionalKey(Schema_String),
+    kmsError: optionalKey(Schema_String),
   }),
 );
 
@@ -230,7 +249,7 @@ export type PullThroughCacheRuleNotFoundException =
   typeof PullThroughCacheRuleNotFoundException.Type;
 
 export const DeleteRegistryPolicyRequest = /* @__PURE__ */ initializeSchema(
-  () => Schema.Record(Schema.String, Schema.Never),
+  () => Schema_Record(Schema_String, Never),
 );
 
 export type DeleteRegistryPolicyRequest =
@@ -328,19 +347,19 @@ export type UnableToListUpstreamImageReferrersException =
 
 export const ListPullTimeUpdateExclusionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -348,8 +367,8 @@ export type ListPullTimeUpdateExclusionsRequest =
   typeof ListPullTimeUpdateExclusionsRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceArn: Schema.String,
+  Struct({
+    resourceArn: Schema_String,
   }),
 );
 
@@ -412,9 +431,9 @@ export type ReplicationBackfillInvalidStatusException =
   typeof ReplicationBackfillInvalidStatusException.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceArn: Schema.String,
-    tagKeys: Schema.Array(Schema.String),
+  Struct({
+    resourceArn: Schema_String,
+    tagKeys: Schema_Array(Schema_String),
   }),
 );
 
@@ -427,19 +446,15 @@ export type ImageStorageClassUpdateNotSupportedException =
   typeof ImageStorageClassUpdateNotSupportedException.Type;
 
 export const RegistryId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(schemaPattern.annotate({ identifier: "RegistryId" })),
+  Schema_String.check(schemaPattern.annotate({ identifier: "RegistryId" })),
 );
 
 export type RegistryId = typeof RegistryId.Type;
 
 export const RepositoryName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(2).annotate({
-      expected: "a string with at least 2 code points",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(2),
+    isMaxCodePoints(256),
     schemaPattern_2.annotate({ identifier: "RepositoryName" }),
   ),
 );
@@ -448,13 +463,10 @@ export type RepositoryName = typeof RepositoryName.Type;
 
 export const BatchedOperationLayerDigest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-      Schema.isMaxCodePoints(1000).annotate({
+    Schema_String.check(
+      isMinCodePoints(0),
+      isMaxCodePoints(1000).annotate({
         identifier: "BatchedOperationLayerDigest",
-        expected: "a string with at most 1000 code points",
       }),
     ),
 );
@@ -463,26 +475,22 @@ export type BatchedOperationLayerDigest =
   typeof BatchedOperationLayerDigest.Type;
 
 export const UploadId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(schemaPattern_3.annotate({ identifier: "UploadId" })),
+  Schema_String.check(schemaPattern_3.annotate({ identifier: "UploadId" })),
 );
 
 export type UploadId = typeof UploadId.Type;
 
 export const LayerDigest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(schemaPattern_4.annotate({ identifier: "LayerDigest" })),
+  Schema_String.check(schemaPattern_4.annotate({ identifier: "LayerDigest" })),
 );
 
 export type LayerDigest = typeof LayerDigest.Type;
 
 export const PullThroughCacheRuleRepositoryPrefix =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.check(
-      Schema.isMinCodePoints(2).annotate({
-        expected: "a string with at least 2 code points",
-      }),
-      Schema.isMaxCodePoints(30).annotate({
-        expected: "a string with at most 30 code points",
-      }),
+    Schema_String.check(
+      isMinCodePoints(2),
+      isMaxCodePoints(30),
       schemaPattern_5.annotate({
         identifier: "PullThroughCacheRuleRepositoryPrefix",
       }),
@@ -493,29 +501,26 @@ export type PullThroughCacheRuleRepositoryPrefix =
   typeof PullThroughCacheRuleRepositoryPrefix.Type;
 
 export const UpstreamRegistry = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ecr"),
-    Schema.Literal("ecr-public"),
-    Schema.Literal("quay"),
-    Schema.Literal("k8s"),
-    Schema.Literal("docker-hub"),
-    Schema.Literal("github-container-registry"),
-    Schema.Literal("azure-container-registry"),
-    Schema.Literal("gitlab-container-registry"),
-    Schema.Literal("chainguard"),
+  Union([
+    Literal("ecr"),
+    Literal("ecr-public"),
+    Literal("ecr-public-premium"),
+    Literal("quay"),
+    Literal("k8s"),
+    Literal("docker-hub"),
+    Literal("github-container-registry"),
+    Literal("azure-container-registry"),
+    Literal("gitlab-container-registry"),
+    Literal("chainguard"),
   ]).annotate({ identifier: "UpstreamRegistry" }),
 );
 
 export type UpstreamRegistry = typeof UpstreamRegistry.Type;
 
 export const CredentialArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(50).annotate({
-      expected: "a string with at least 50 code points",
-    }),
-    Schema.isMaxCodePoints(612).annotate({
-      expected: "a string with at most 612 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(50),
+    isMaxCodePoints(612),
     schemaPattern_6.annotate({ identifier: "CredentialArn" }),
   ),
 );
@@ -523,55 +528,46 @@ export const CredentialArn = /* @__PURE__ */ initializeSchema(() =>
 export type CredentialArn = typeof CredentialArn.Type;
 
 export const CustomRoleArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      identifier: "CustomRoleArn",
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(2048).annotate({ identifier: "CustomRoleArn" }),
   ),
 );
 
 export type CustomRoleArn = typeof CustomRoleArn.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Key: Schema.String,
-    Value: Schema.String,
+  Struct({
+    Key: Schema_String,
+    Value: Schema_String,
   }).annotate({ identifier: "Tag" }),
 );
 
 export type Tag = typeof Tag.Type;
 
 export const ImageTagMutability = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("MUTABLE"),
-    Schema.Literal("IMMUTABLE"),
-    Schema.Literal("IMMUTABLE_WITH_EXCLUSION"),
-    Schema.Literal("MUTABLE_WITH_EXCLUSION"),
+  Union([
+    Literal("MUTABLE"),
+    Literal("IMMUTABLE"),
+    Literal("IMMUTABLE_WITH_EXCLUSION"),
+    Literal("MUTABLE_WITH_EXCLUSION"),
   ]).annotate({ identifier: "ImageTagMutability" }),
 );
 
 export type ImageTagMutability = typeof ImageTagMutability.Type;
 
 export const ImageScanningConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    scanOnPush: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  Struct({
+    scanOnPush: optionalKey(Schema_Boolean.annotate({ default: false })),
   }).annotate({ identifier: "ImageScanningConfiguration" }),
 );
 
 export type ImageScanningConfiguration = typeof ImageScanningConfiguration.Type;
 
 export const Prefix = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256),
     schemaPattern_5.annotate({ identifier: "Prefix" }),
   ),
 );
@@ -580,13 +576,10 @@ export type Prefix = typeof Prefix.Type;
 
 export const RepositoryTemplateDescription = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-      Schema.isMaxCodePoints(256).annotate({
+    Schema_String.check(
+      isMinCodePoints(0),
+      isMaxCodePoints(256).annotate({
         identifier: "RepositoryTemplateDescription",
-        expected: "a string with at most 256 code points",
       }),
     ),
 );
@@ -595,14 +588,9 @@ export type RepositoryTemplateDescription =
   typeof RepositoryTemplateDescription.Type;
 
 export const RepositoryPolicyText = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(10240).annotate({
-      identifier: "RepositoryPolicyText",
-      expected: "a string with at most 10240 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(10240).annotate({ identifier: "RepositoryPolicyText" }),
   ),
 );
 
@@ -610,13 +598,10 @@ export type RepositoryPolicyText = typeof RepositoryPolicyText.Type;
 
 export const LifecyclePolicyTextForRepositoryCreationTemplate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-      Schema.isMaxCodePoints(30720).annotate({
+    Schema_String.check(
+      isMinCodePoints(0),
+      isMaxCodePoints(30720).annotate({
         identifier: "LifecyclePolicyTextForRepositoryCreationTemplate",
-        expected: "a string with at most 30720 code points",
       }),
     ),
   );
@@ -625,51 +610,37 @@ export type LifecyclePolicyTextForRepositoryCreationTemplate =
   typeof LifecyclePolicyTextForRepositoryCreationTemplate.Type;
 
 export const RCTAppliedFor = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("REPLICATION"),
-    Schema.Literal("PULL_THROUGH_CACHE"),
-    Schema.Literal("CREATE_ON_PUSH"),
+  Union([
+    Literal("REPLICATION"),
+    Literal("PULL_THROUGH_CACHE"),
+    Literal("CREATE_ON_PUSH"),
   ]).annotate({ identifier: "RCTAppliedFor" }),
 );
 
 export type RCTAppliedFor = typeof RCTAppliedFor.Type;
 
 export const LifecyclePolicyText = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(100).annotate({
-      expected: "a string with at least 100 code points",
-    }),
-    Schema.isMaxCodePoints(30720).annotate({
-      identifier: "LifecyclePolicyText",
-      expected: "a string with at most 30720 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(100),
+    isMaxCodePoints(30720).annotate({ identifier: "LifecyclePolicyText" }),
   ),
 );
 
 export type LifecyclePolicyText = typeof LifecyclePolicyText.Type;
 
 export const RegistryPolicyText = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(10240).annotate({
-      identifier: "RegistryPolicyText",
-      expected: "a string with at most 10240 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(10240).annotate({ identifier: "RegistryPolicyText" }),
   ),
 );
 
 export type RegistryPolicyText = typeof RegistryPolicyText.Type;
 
 export const PrincipalArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(200).annotate({
-      expected: "a string with at most 200 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(200),
     schemaPattern_7.annotate({ identifier: "PrincipalArn" }),
   ),
 );
@@ -677,7 +648,7 @@ export const PrincipalArn = /* @__PURE__ */ initializeSchema(() =>
 export type PrincipalArn = typeof PrincipalArn.Type;
 
 export const ReplicationBackfillId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
+  Schema_String.check(
     schemaPattern_3.annotate({ identifier: "ReplicationBackfillId" }),
   ),
 );
@@ -686,23 +657,22 @@ export type ReplicationBackfillId = typeof ReplicationBackfillId.Type;
 
 export const ReplicationBackfillResultStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("COMPLETE"),
-      Schema.Literal("FAILED"),
-    ]).annotate({ identifier: "ReplicationBackfillResultStatus" }),
+    Union([Literal("COMPLETE"), Literal("FAILED")]).annotate({
+      identifier: "ReplicationBackfillResultStatus",
+    }),
 );
 
 export type ReplicationBackfillResultStatus =
   typeof ReplicationBackfillResultStatus.Type;
 
 export const ReplicationBackfillStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PREPARING"),
-    Schema.Literal("IN_PROGRESS"),
-    Schema.Literal("COMPLETE"),
-    Schema.Literal("FAILED"),
-    Schema.Literal("STOPPING"),
-    Schema.Literal("STOPPED"),
+  Union([
+    Literal("PREPARING"),
+    Literal("IN_PROGRESS"),
+    Literal("COMPLETE"),
+    Literal("FAILED"),
+    Literal("STOPPING"),
+    Literal("STOPPED"),
   ]).annotate({ identifier: "ReplicationBackfillStatus" }),
 );
 
@@ -710,28 +680,28 @@ export type ReplicationBackfillStatus = typeof ReplicationBackfillStatus.Type;
 
 export const ReplicationBackfillProgress = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      totalReplicationCount: Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      totalReplicationCount: Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
-      completedReplicationCount: Schema.Number.annotate({
+      completedReplicationCount: Schema_Number.annotate({
         format: "int32",
       }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
-      failedReplicationCount: Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+      failedReplicationCount: Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
-      failureCodes: Schema.Array(Schema.String),
+      failureCodes: Schema_Array(Schema_String),
     }).annotate({ identifier: "ReplicationBackfillProgress" }),
 );
 
@@ -739,14 +709,9 @@ export type ReplicationBackfillProgress =
   typeof ReplicationBackfillProgress.Type;
 
 export const AccountSettingName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(64).annotate({
-      identifier: "AccountSettingName",
-      expected: "a string with at most 64 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(64).annotate({ identifier: "AccountSettingName" }),
   ),
 );
 
@@ -754,11 +719,11 @@ export type AccountSettingName = typeof AccountSettingName.Type;
 
 export const LifecyclePolicyPreviewStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("IN_PROGRESS"),
-      Schema.Literal("COMPLETE"),
-      Schema.Literal("EXPIRED"),
-      Schema.Literal("FAILED"),
+    Union([
+      Literal("IN_PROGRESS"),
+      Literal("COMPLETE"),
+      Literal("EXPIRED"),
+      Literal("FAILED"),
     ]).annotate({ identifier: "LifecyclePolicyPreviewStatus" }),
 );
 
@@ -766,43 +731,33 @@ export type LifecyclePolicyPreviewStatus =
   typeof LifecyclePolicyPreviewStatus.Type;
 
 export const SubjectIdentifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    imageDigest: Schema.String,
+  Struct({
+    imageDigest: Schema_String,
   }).annotate({ identifier: "SubjectIdentifier" }),
 );
 
 export type SubjectIdentifier = typeof SubjectIdentifier.Type;
 
 export const ImageManifest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(4194304).annotate({
-      identifier: "ImageManifest",
-      expected: "a string with at most 4194304 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(4194304).annotate({ identifier: "ImageManifest" }),
   ),
 );
 
 export type ImageManifest = typeof ImageManifest.Type;
 
 export const ImageTag = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(300).annotate({
-      identifier: "ImageTag",
-      expected: "a string with at most 300 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(300).annotate({ identifier: "ImageTag" }),
   ),
 );
 
 export type ImageTag = typeof ImageTag.Type;
 
 export const ScanType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("BASIC"), Schema.Literal("ENHANCED")]).annotate({
+  Union([Literal("BASIC"), Literal("ENHANCED")]).annotate({
     identifier: "ScanType",
   }),
 );
@@ -810,80 +765,74 @@ export const ScanType = /* @__PURE__ */ initializeSchema(() =>
 export type ScanType = typeof ScanType.Type;
 
 export const TargetStorageClass = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("STANDARD"),
-    Schema.Literal("ARCHIVE"),
-  ]).annotate({ identifier: "TargetStorageClass" }),
+  Union([Literal("STANDARD"), Literal("ARCHIVE")]).annotate({
+    identifier: "TargetStorageClass",
+  }),
 );
 
 export type TargetStorageClass = typeof TargetStorageClass.Type;
 
 export const ImageStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("ARCHIVED"),
-    Schema.Literal("ACTIVATING"),
+  Union([
+    Literal("ACTIVE"),
+    Literal("ARCHIVED"),
+    Literal("ACTIVATING"),
   ]).annotate({ identifier: "ImageStatus" }),
 );
 
 export type ImageStatus = typeof ImageStatus.Type;
 
 export const LayerPartBlob = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(20971520).annotate({
-      identifier: "LayerPartBlob",
-      expected: "a string with at most 20971520 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(20971520).annotate({ identifier: "LayerPartBlob" }),
   ),
 );
 
 export type LayerPartBlob = typeof LayerPartBlob.Type;
 
 export const LayerAvailability = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("AVAILABLE"),
-    Schema.Literal("UNAVAILABLE"),
-    Schema.Literal("ARCHIVED"),
+  Union([
+    Literal("AVAILABLE"),
+    Literal("UNAVAILABLE"),
+    Literal("ARCHIVED"),
   ]).annotate({ identifier: "LayerAvailability" }),
 );
 
 export type LayerAvailability = typeof LayerAvailability.Type;
 
 export const LayerFailureCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("InvalidLayerDigest"),
-    Schema.Literal("MissingLayerDigest"),
+  Union([
+    Literal("InvalidLayerDigest"),
+    Literal("MissingLayerDigest"),
   ]).annotate({ identifier: "LayerFailureCode" }),
 );
 
 export type LayerFailureCode = typeof LayerFailureCode.Type;
 
 export const ImageFailureCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("InvalidImageDigest"),
-    Schema.Literal("InvalidImageTag"),
-    Schema.Literal("ImageTagDoesNotMatchDigest"),
-    Schema.Literal("ImageNotFound"),
-    Schema.Literal("MissingDigestAndTag"),
-    Schema.Literal("ImageReferencedByManifestList"),
-    Schema.Literal("KmsError"),
-    Schema.Literal("UpstreamAccessDenied"),
-    Schema.Literal("UpstreamTooManyRequests"),
-    Schema.Literal("UpstreamUnavailable"),
-    Schema.Literal("ImageInaccessible"),
+  Union([
+    Literal("InvalidImageDigest"),
+    Literal("InvalidImageTag"),
+    Literal("ImageTagDoesNotMatchDigest"),
+    Literal("ImageNotFound"),
+    Literal("MissingDigestAndTag"),
+    Literal("ImageReferencedByManifestList"),
+    Literal("KmsError"),
+    Literal("UpstreamAccessDenied"),
+    Literal("UpstreamTooManyRequests"),
+    Literal("UpstreamUnavailable"),
+    Literal("ImageInaccessible"),
   ]).annotate({ identifier: "ImageFailureCode" }),
 );
 
 export type ImageFailureCode = typeof ImageFailureCode.Type;
 
 export const ScanFrequency = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("SCAN_ON_PUSH"),
-    Schema.Literal("CONTINUOUS_SCAN"),
-    Schema.Literal("MANUAL"),
+  Union([
+    Literal("SCAN_ON_PUSH"),
+    Literal("CONTINUOUS_SCAN"),
+    Literal("MANUAL"),
   ]).annotate({ identifier: "ScanFrequency" }),
 );
 
@@ -891,7 +840,7 @@ export type ScanFrequency = typeof ScanFrequency.Type;
 
 export const ScanningConfigurationFailureCode =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Literal("REPOSITORY_NOT_FOUND").annotate({
+    Literal("REPOSITORY_NOT_FOUND").annotate({
       identifier: "ScanningConfigurationFailureCode",
     }),
   );
@@ -901,7 +850,7 @@ export type ScanningConfigurationFailureCode =
 
 export const ImageTagMutabilityExclusionFilterType =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Literal("WILDCARD").annotate({
+    Literal("WILDCARD").annotate({
       identifier: "ImageTagMutabilityExclusionFilterType",
     }),
   );
@@ -911,13 +860,9 @@ export type ImageTagMutabilityExclusionFilterType =
 
 export const ImageTagMutabilityExclusionFilterValue =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128),
       schemaPattern_8.annotate({
         identifier: "ImageTagMutabilityExclusionFilterValue",
       }),
@@ -928,24 +873,17 @@ export type ImageTagMutabilityExclusionFilterValue =
   typeof ImageTagMutabilityExclusionFilterValue.Type;
 
 export const EncryptionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("AES256"),
-    Schema.Literal("KMS"),
-    Schema.Literal("KMS_DSSE"),
-  ]).annotate({ identifier: "EncryptionType" }),
+  Union([Literal("AES256"), Literal("KMS"), Literal("KMS_DSSE")]).annotate({
+    identifier: "EncryptionType",
+  }),
 );
 
 export type EncryptionType = typeof EncryptionType.Type;
 
 export const KmsKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      identifier: "KmsKey",
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2048).annotate({ identifier: "KmsKey" }),
   ),
 );
 
@@ -953,13 +891,9 @@ export type KmsKey = typeof KmsKey.Type;
 
 export const KmsKeyForRepositoryCreationTemplate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
+    Schema_String.check(
+      isMinCodePoints(0),
+      isMaxCodePoints(2048),
       schemaPattern_9.annotate({
         identifier: "KmsKeyForRepositoryCreationTemplate",
       }),
@@ -970,13 +904,9 @@ export type KmsKeyForRepositoryCreationTemplate =
   typeof KmsKeyForRepositoryCreationTemplate.Type;
 
 export const Region = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(2).annotate({
-      expected: "a string with at least 2 code points",
-    }),
-    Schema.isMaxCodePoints(25).annotate({
-      expected: "a string with at most 25 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(2),
+    isMaxCodePoints(25),
     schemaPattern_10.annotate({ identifier: "Region" }),
   ),
 );
@@ -984,50 +914,51 @@ export const Region = /* @__PURE__ */ initializeSchema(() =>
 export type Region = typeof Region.Type;
 
 export const ReplicationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("IN_PROGRESS"),
-    Schema.Literal("COMPLETE"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("IN_PROGRESS"),
+    Literal("COMPLETE"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "ReplicationStatus" }),
 );
 
 export type ReplicationStatus = typeof ReplicationStatus.Type;
 
 export const ScanStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("IN_PROGRESS"),
-    Schema.Literal("COMPLETE"),
-    Schema.Literal("FAILED"),
-    Schema.Literal("UNSUPPORTED_IMAGE"),
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("PENDING"),
-    Schema.Literal("SCAN_ELIGIBILITY_EXPIRED"),
-    Schema.Literal("FINDINGS_UNAVAILABLE"),
-    Schema.Literal("LIMIT_EXCEEDED"),
-    Schema.Literal("IMAGE_ARCHIVED"),
+  Union([
+    Literal("IN_PROGRESS"),
+    Literal("COMPLETE"),
+    Literal("FAILED"),
+    Literal("UNSUPPORTED_IMAGE"),
+    Literal("ACTIVE"),
+    Literal("PENDING"),
+    Literal("SCAN_ELIGIBILITY_EXPIRED"),
+    Literal("FINDINGS_UNAVAILABLE"),
+    Literal("LIMIT_EXCEEDED"),
+    Literal("IMAGE_ARCHIVED"),
+    Literal("IMAGE_SIZE_EXCEEDED"),
   ]).annotate({ identifier: "ScanStatus" }),
 );
 
 export type ScanStatus = typeof ScanStatus.Type;
 
 export const FindingSeverityCounts = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(
-    Schema.String,
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(0).annotate({
+  Schema_Record(
+    Schema_String,
+    Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
   ).check(
-    Schema.isPropertyNames(
-      Schema.Union([
-        Schema.Literal("INFORMATIONAL"),
-        Schema.Literal("LOW"),
-        Schema.Literal("MEDIUM"),
-        Schema.Literal("HIGH"),
-        Schema.Literal("CRITICAL"),
-        Schema.Literal("UNDEFINED"),
+    isPropertyNames(
+      Union([
+        Literal("INFORMATIONAL"),
+        Literal("LOW"),
+        Literal("MEDIUM"),
+        Literal("HIGH"),
+        Literal("CRITICAL"),
+        Literal("UNDEFINED"),
       ]),
     ).annotate({
       identifier: "FindingSeverityCounts",
@@ -1039,13 +970,9 @@ export const FindingSeverityCounts = /* @__PURE__ */ initializeSchema(() =>
 export type FindingSeverityCounts = typeof FindingSeverityCounts.Type;
 
 export const SigningProfileArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(200).annotate({
-      expected: "a string with at most 200 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(200),
     schemaPattern_11.annotate({ identifier: "SigningProfileArn" }),
   ),
 );
@@ -1053,81 +980,73 @@ export const SigningProfileArn = /* @__PURE__ */ initializeSchema(() =>
 export type SigningProfileArn = typeof SigningProfileArn.Type;
 
 export const SigningStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("IN_PROGRESS"),
-    Schema.Literal("COMPLETE"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("IN_PROGRESS"),
+    Literal("COMPLETE"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "SigningStatus" }),
 );
 
 export type SigningStatus = typeof SigningStatus.Type;
 
 export const TagStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("TAGGED"),
-    Schema.Literal("UNTAGGED"),
-    Schema.Literal("ANY"),
-  ]).annotate({ identifier: "TagStatus" }),
+  Union([Literal("TAGGED"), Literal("UNTAGGED"), Literal("ANY")]).annotate({
+    identifier: "TagStatus",
+  }),
 );
 
 export type TagStatus = typeof TagStatus.Type;
 
 export const ImageStatusFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("ARCHIVED"),
-    Schema.Literal("ACTIVATING"),
-    Schema.Literal("ANY"),
+  Union([
+    Literal("ACTIVE"),
+    Literal("ARCHIVED"),
+    Literal("ACTIVATING"),
+    Literal("ANY"),
   ]).annotate({ identifier: "ImageStatusFilter" }),
 );
 
 export type ImageStatusFilter = typeof ImageStatusFilter.Type;
 
 export const Base64 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(schemaPattern_12.annotate({ identifier: "Base64" })),
+  Schema_String.check(schemaPattern_12.annotate({ identifier: "Base64" })),
 );
 
 export type Base64 = typeof Base64.Type;
 
 export const LifecyclePolicyStorageClass = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("ARCHIVE"),
-      Schema.Literal("STANDARD"),
-    ]).annotate({ identifier: "LifecyclePolicyStorageClass" }),
+    Union([Literal("ARCHIVE"), Literal("STANDARD")]).annotate({
+      identifier: "LifecyclePolicyStorageClass",
+    }),
 );
 
 export type LifecyclePolicyStorageClass =
   typeof LifecyclePolicyStorageClass.Type;
 
 export const ArtifactType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "ArtifactType",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "ArtifactType" }),
   ),
 );
 
 export type ArtifactType = typeof ArtifactType.Type;
 
 export const ArtifactStatusFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("ARCHIVED"),
-    Schema.Literal("ACTIVATING"),
-    Schema.Literal("ANY"),
+  Union([
+    Literal("ACTIVE"),
+    Literal("ARCHIVED"),
+    Literal("ACTIVATING"),
+    Literal("ANY"),
   ]).annotate({ identifier: "ArtifactStatusFilter" }),
 );
 
 export type ArtifactStatusFilter = typeof ArtifactStatusFilter.Type;
 
 export const Annotations = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "Annotations",
       expected: "an object with property names matching the schema",
     }),
@@ -1137,10 +1056,10 @@ export const Annotations = /* @__PURE__ */ initializeSchema(() =>
 export type Annotations = typeof Annotations.Type;
 
 export const ArtifactStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("ARCHIVED"),
-    Schema.Literal("ACTIVATING"),
+  Union([
+    Literal("ACTIVE"),
+    Literal("ARCHIVED"),
+    Literal("ACTIVATING"),
   ]).annotate({ identifier: "ArtifactStatus" }),
 );
 
@@ -1148,13 +1067,9 @@ export type ArtifactStatus = typeof ArtifactStatus.Type;
 
 export const ScanningRepositoryFilterValue = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_13.annotate({
         identifier: "ScanningRepositoryFilterValue",
       }),
@@ -1166,7 +1081,7 @@ export type ScanningRepositoryFilterValue =
 
 export const ScanningRepositoryFilterType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Literal("WILDCARD").annotate({
+    Literal("WILDCARD").annotate({
       identifier: "ScanningRepositoryFilterType",
     }),
 );
@@ -1175,30 +1090,37 @@ export type ScanningRepositoryFilterType =
   typeof ScanningRepositoryFilterType.Type;
 
 export const FindingSeverity = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("INFORMATIONAL"),
-    Schema.Literal("LOW"),
-    Schema.Literal("MEDIUM"),
-    Schema.Literal("HIGH"),
-    Schema.Literal("CRITICAL"),
-    Schema.Literal("UNDEFINED"),
+  Union([
+    Literal("INFORMATIONAL"),
+    Literal("LOW"),
+    Literal("MEDIUM"),
+    Literal("HIGH"),
+    Literal("CRITICAL"),
+    Literal("UNDEFINED"),
   ]).annotate({ identifier: "FindingSeverity" }),
 );
 
 export type FindingSeverity = typeof FindingSeverity.Type;
 
+export const DeleteReplication = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    enabled: Schema_Boolean.annotate({ default: false }),
+  }).annotate({ identifier: "DeleteReplication" }),
+);
+
+export type DeleteReplication = typeof DeleteReplication.Type;
+
 export const ImageActionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("EXPIRE"),
-    Schema.Literal("TRANSITION"),
-  ]).annotate({ identifier: "ImageActionType" }),
+  Union([Literal("EXPIRE"), Literal("TRANSITION")]).annotate({
+    identifier: "ImageActionType",
+  }),
 );
 
 export type ImageActionType = typeof ImageActionType.Type;
 
 export const LifecyclePolicyTargetStorageClass =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Literal("ARCHIVE").annotate({
+    Literal("ARCHIVE").annotate({
       identifier: "LifecyclePolicyTargetStorageClass",
     }),
   );
@@ -1208,13 +1130,9 @@ export type LifecyclePolicyTargetStorageClass =
 
 export const SigningRepositoryFilterValue = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_14.annotate({ identifier: "SigningRepositoryFilterValue" }),
     ),
 );
@@ -1224,7 +1142,7 @@ export type SigningRepositoryFilterValue =
 
 export const SigningRepositoryFilterType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Literal("WILDCARD_MATCH").annotate({
+    Literal("WILDCARD_MATCH").annotate({
       identifier: "SigningRepositoryFilterType",
     }),
 );
@@ -1233,80 +1151,68 @@ export type SigningRepositoryFilterType =
   typeof SigningRepositoryFilterType.Type;
 
 export const AttributeKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "AttributeKey",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "AttributeKey" }),
   ),
 );
 
 export type AttributeKey = typeof AttributeKey.Type;
 
 export const AttributeValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "AttributeValue",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "AttributeValue" }),
   ),
 );
 
 export type AttributeValue = typeof AttributeValue.Type;
 
 export const CvssScore = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    baseScore: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double", default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    baseScore: optionalKey(
+      Schema_Number.annotate({ format: "double", default: 0 }).check(
+        Schema_isFinite(),
       ),
     ),
-    scoringVector: Schema.optionalKey(Schema.String),
-    source: Schema.optionalKey(Schema.String),
-    version: Schema.optionalKey(Schema.String),
+    scoringVector: optionalKey(Schema_String),
+    source: optionalKey(Schema_String),
+    version: optionalKey(Schema_String),
   }).annotate({ identifier: "CvssScore" }),
 );
 
 export type CvssScore = typeof CvssScore.Type;
 
 export const VulnerablePackage = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arch: Schema.optionalKey(Schema.String),
-    epoch: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    arch: optionalKey(Schema_String),
+    epoch: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    filePath: Schema.optionalKey(Schema.String),
-    name: Schema.optionalKey(Schema.String),
-    packageManager: Schema.optionalKey(Schema.String),
-    release: Schema.optionalKey(Schema.String),
-    sourceLayerHash: Schema.optionalKey(Schema.String),
-    version: Schema.optionalKey(Schema.String),
-    fixedInVersion: Schema.optionalKey(Schema.String),
+    filePath: optionalKey(Schema_String),
+    name: optionalKey(Schema_String),
+    packageManager: optionalKey(Schema_String),
+    release: optionalKey(Schema_String),
+    sourceLayerHash: optionalKey(Schema_String),
+    version: optionalKey(Schema_String),
+    fixedInVersion: optionalKey(Schema_String),
   }).annotate({ identifier: "VulnerablePackage" }),
 );
 
 export type VulnerablePackage = typeof VulnerablePackage.Type;
 
 export const Recommendation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    url: Schema.optionalKey(Schema.String),
-    text: Schema.optionalKey(Schema.String),
+  Struct({
+    url: optionalKey(Schema_String),
+    text: optionalKey(Schema_String),
   }).annotate({ identifier: "Recommendation" }),
 );
 
 export type Recommendation = typeof Recommendation.Type;
 
 export const Tags = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "Tags",
       expected: "an object with property names matching the schema",
     }),
@@ -1316,13 +1222,9 @@ export const Tags = /* @__PURE__ */ initializeSchema(() =>
 export type Tags = typeof Tags.Type;
 
 export const RepositoryFilterValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(2).annotate({
-      expected: "a string with at least 2 code points",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(2),
+    isMaxCodePoints(256),
     schemaPattern_15.annotate({ identifier: "RepositoryFilterValue" }),
   ),
 );
@@ -1330,17 +1232,15 @@ export const RepositoryFilterValue = /* @__PURE__ */ initializeSchema(() =>
 export type RepositoryFilterValue = typeof RepositoryFilterValue.Type;
 
 export const RepositoryFilterType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("PREFIX_MATCH").annotate({
-    identifier: "RepositoryFilterType",
-  }),
+  Literal("PREFIX_MATCH").annotate({ identifier: "RepositoryFilterType" }),
 );
 
 export type RepositoryFilterType = typeof RepositoryFilterType.Type;
 
 export const CvssScoreAdjustment = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    metric: Schema.optionalKey(Schema.String),
-    reason: Schema.optionalKey(Schema.String),
+  Struct({
+    metric: optionalKey(Schema_String),
+    reason: optionalKey(Schema_String),
   }).annotate({ identifier: "CvssScoreAdjustment" }),
 );
 
@@ -1348,16 +1248,9 @@ export type CvssScoreAdjustment = typeof CvssScoreAdjustment.Type;
 
 export const GetAuthorizationTokenRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryIds: Schema.optionalKey(
-        Schema.Array(RegistryId).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(10).annotate({
-            expected: "a value with a length of at most 10",
-          }),
-        ),
+    Struct({
+      registryIds: optionalKey(
+        Schema_Array(RegistryId).check(isMinLength(1), isMaxLength(10)),
       ),
     }),
 );
@@ -1367,20 +1260,20 @@ export type GetAuthorizationTokenRequest =
 
 export const ListReplicationBackfillsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      registryId: optionalKey(RegistryId),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -1389,14 +1282,10 @@ export type ListReplicationBackfillsRequest =
 
 export const BatchGetRepositoryScanningConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      repositoryNames: Schema.Array(RepositoryName).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(25).annotate({
-          expected: "a value with a length of at most 25",
-        }),
+    Struct({
+      repositoryNames: Schema_Array(RepositoryName).check(
+        isMinLength(1),
+        isMaxLength(25),
       ),
     }),
   );
@@ -1406,8 +1295,8 @@ export type BatchGetRepositoryScanningConfigurationRequest =
 
 export const DeleteLifecyclePolicyRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
+    Struct({
+      registryId: optionalKey(RegistryId),
       repositoryName: RepositoryName,
     }),
 );
@@ -1416,10 +1305,10 @@ export type DeleteLifecyclePolicyRequest =
   typeof DeleteLifecyclePolicyRequest.Type;
 
 export const DeleteRepositoryRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
+  Struct({
+    registryId: optionalKey(RegistryId),
     repositoryName: RepositoryName,
-    force: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+    force: optionalKey(Schema_Boolean.annotate({ default: false })),
   }),
 );
 
@@ -1432,26 +1321,19 @@ export type DeleteRepositoryPolicyRequest =
 
 export const DescribeRepositoriesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      repositoryNames: Schema.optionalKey(
-        Schema.Array(RepositoryName).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
-        ),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      repositoryNames: optionalKey(
+        Schema_Array(RepositoryName).check(isMinLength(1), isMaxLength(100)),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      nextToken: optionalKey(Schema_String),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -1476,16 +1358,12 @@ export type InitiateLayerUploadRequest = typeof InitiateLayerUploadRequest.Type;
 
 export const BatchCheckLayerAvailabilityRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
+    Struct({
+      registryId: optionalKey(RegistryId),
       repositoryName: RepositoryName,
-      layerDigests: Schema.Array(BatchedOperationLayerDigest).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+      layerDigests: Schema_Array(BatchedOperationLayerDigest).check(
+        isMinLength(1),
+        isMaxLength(100),
       ),
     }),
   );
@@ -1495,12 +1373,12 @@ export type BatchCheckLayerAvailabilityRequest =
 
 export const InitiateLayerUploadResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      uploadId: Schema.optionalKey(UploadId),
-      partSize: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      uploadId: optionalKey(UploadId),
+      partSize: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
@@ -1512,14 +1390,14 @@ export type InitiateLayerUploadResponse =
   typeof InitiateLayerUploadResponse.Type;
 
 export const UploadLayerPartResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
-    repositoryName: Schema.optionalKey(RepositoryName),
-    uploadId: Schema.optionalKey(UploadId),
-    lastByteReceived: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    registryId: optionalKey(RegistryId),
+    repositoryName: optionalKey(RepositoryName),
+    uploadId: optionalKey(UploadId),
+    lastByteReceived: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
@@ -1530,36 +1408,32 @@ export const UploadLayerPartResponse = /* @__PURE__ */ initializeSchema(() =>
 export type UploadLayerPartResponse = typeof UploadLayerPartResponse.Type;
 
 export const InvalidLayerPartException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
-    repositoryName: Schema.optionalKey(RepositoryName),
-    uploadId: Schema.optionalKey(UploadId),
-    lastValidByteReceived: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    registryId: optionalKey(RegistryId),
+    repositoryName: optionalKey(RepositoryName),
+    uploadId: optionalKey(UploadId),
+    lastValidByteReceived: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ),
-    message: Schema.optionalKey(Schema.String),
+    message: optionalKey(Schema_String),
   }),
 );
 
 export type InvalidLayerPartException = typeof InvalidLayerPartException.Type;
 
 export const CompleteLayerUploadRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
+  Struct({
+    registryId: optionalKey(RegistryId),
     repositoryName: RepositoryName,
     uploadId: UploadId,
-    layerDigests: Schema.Array(LayerDigest).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
+    layerDigests: Schema_Array(LayerDigest).check(
+      isMinLength(1),
+      isMaxLength(100),
     ),
   }),
 );
@@ -1568,11 +1442,11 @@ export type CompleteLayerUploadRequest = typeof CompleteLayerUploadRequest.Type;
 
 export const CompleteLayerUploadResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      repositoryName: Schema.optionalKey(RepositoryName),
-      uploadId: Schema.optionalKey(UploadId),
-      layerDigest: Schema.optionalKey(LayerDigest),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      repositoryName: optionalKey(RepositoryName),
+      uploadId: optionalKey(UploadId),
+      layerDigest: optionalKey(LayerDigest),
     }),
 );
 
@@ -1581,8 +1455,8 @@ export type CompleteLayerUploadResponse =
 
 export const GetDownloadUrlForLayerRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
+    Struct({
+      registryId: optionalKey(RegistryId),
       repositoryName: RepositoryName,
       layerDigest: LayerDigest,
     }),
@@ -1593,9 +1467,9 @@ export type GetDownloadUrlForLayerRequest =
 
 export const GetDownloadUrlForLayerResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      downloadUrl: Schema.optionalKey(Schema.String),
-      layerDigest: Schema.optionalKey(LayerDigest),
+    Struct({
+      downloadUrl: optionalKey(Schema_String),
+      layerDigest: optionalKey(LayerDigest),
     }),
 );
 
@@ -1604,9 +1478,9 @@ export type GetDownloadUrlForLayerResponse =
 
 export const DeletePullThroughCacheRuleRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ecrRepositoryPrefix: PullThroughCacheRuleRepositoryPrefix,
-      registryId: Schema.optionalKey(RegistryId),
+      registryId: optionalKey(RegistryId),
     }),
   );
 
@@ -1615,26 +1489,22 @@ export type DeletePullThroughCacheRuleRequest =
 
 export const DescribePullThroughCacheRulesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      ecrRepositoryPrefixes: Schema.optionalKey(
-        Schema.Array(PullThroughCacheRuleRepositoryPrefix).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      ecrRepositoryPrefixes: optionalKey(
+        Schema_Array(PullThroughCacheRuleRepositoryPrefix).check(
+          isMinLength(1),
+          isMaxLength(100),
         ),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      nextToken: optionalKey(Schema_String),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -1653,14 +1523,15 @@ export type ValidatePullThroughCacheRuleRequest =
 
 export const CreatePullThroughCacheRuleRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ecrRepositoryPrefix: PullThroughCacheRuleRepositoryPrefix,
-      upstreamRegistryUrl: Schema.String,
-      registryId: Schema.optionalKey(RegistryId),
-      upstreamRegistry: Schema.optionalKey(UpstreamRegistry),
-      credentialArn: Schema.optionalKey(CredentialArn),
-      customRoleArn: Schema.optionalKey(CustomRoleArn),
-      upstreamRepositoryPrefix: Schema.optionalKey(
+      upstreamRegistryUrl: Schema_String,
+      registryId: optionalKey(RegistryId),
+      upstreamRegistry: optionalKey(UpstreamRegistry),
+      credentialArn: optionalKey(CredentialArn),
+      customRoleArn: optionalKey(CustomRoleArn),
+      upstreamRoleArn: optionalKey(CustomRoleArn),
+      upstreamRepositoryPrefix: optionalKey(
         PullThroughCacheRuleRepositoryPrefix,
       ),
     }),
@@ -1671,21 +1542,18 @@ export type CreatePullThroughCacheRuleRequest =
 
 export const CreatePullThroughCacheRuleResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ecrRepositoryPrefix: Schema.optionalKey(
-        PullThroughCacheRuleRepositoryPrefix,
+    Struct({
+      ecrRepositoryPrefix: optionalKey(PullThroughCacheRuleRepositoryPrefix),
+      upstreamRegistryUrl: optionalKey(Schema_String),
+      createdAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      upstreamRegistryUrl: Schema.optionalKey(Schema.String),
-      createdAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-      registryId: Schema.optionalKey(RegistryId),
-      upstreamRegistry: Schema.optionalKey(UpstreamRegistry),
-      credentialArn: Schema.optionalKey(CredentialArn),
-      customRoleArn: Schema.optionalKey(CustomRoleArn),
-      upstreamRepositoryPrefix: Schema.optionalKey(
+      registryId: optionalKey(RegistryId),
+      upstreamRegistry: optionalKey(UpstreamRegistry),
+      credentialArn: optionalKey(CredentialArn),
+      customRoleArn: optionalKey(CustomRoleArn),
+      upstreamRoleArn: optionalKey(CustomRoleArn),
+      upstreamRepositoryPrefix: optionalKey(
         PullThroughCacheRuleRepositoryPrefix,
       ),
     }),
@@ -1696,20 +1564,17 @@ export type CreatePullThroughCacheRuleResponse =
 
 export const DeletePullThroughCacheRuleResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ecrRepositoryPrefix: Schema.optionalKey(
-        PullThroughCacheRuleRepositoryPrefix,
+    Struct({
+      ecrRepositoryPrefix: optionalKey(PullThroughCacheRuleRepositoryPrefix),
+      upstreamRegistryUrl: optionalKey(Schema_String),
+      createdAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      upstreamRegistryUrl: Schema.optionalKey(Schema.String),
-      createdAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-      registryId: Schema.optionalKey(RegistryId),
-      credentialArn: Schema.optionalKey(CredentialArn),
-      customRoleArn: Schema.optionalKey(CustomRoleArn),
-      upstreamRepositoryPrefix: Schema.optionalKey(
+      registryId: optionalKey(RegistryId),
+      credentialArn: optionalKey(CredentialArn),
+      customRoleArn: optionalKey(CustomRoleArn),
+      upstreamRoleArn: optionalKey(CustomRoleArn),
+      upstreamRepositoryPrefix: optionalKey(
         PullThroughCacheRuleRepositoryPrefix,
       ),
     }),
@@ -1720,11 +1585,12 @@ export type DeletePullThroughCacheRuleResponse =
 
 export const UpdatePullThroughCacheRuleRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
+    Struct({
+      registryId: optionalKey(RegistryId),
       ecrRepositoryPrefix: PullThroughCacheRuleRepositoryPrefix,
-      credentialArn: Schema.optionalKey(CredentialArn),
-      customRoleArn: Schema.optionalKey(CustomRoleArn),
+      credentialArn: optionalKey(CredentialArn),
+      customRoleArn: optionalKey(CustomRoleArn),
+      upstreamRoleArn: optionalKey(CustomRoleArn),
     }),
   );
 
@@ -1733,19 +1599,16 @@ export type UpdatePullThroughCacheRuleRequest =
 
 export const UpdatePullThroughCacheRuleResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ecrRepositoryPrefix: Schema.optionalKey(
-        PullThroughCacheRuleRepositoryPrefix,
+    Struct({
+      ecrRepositoryPrefix: optionalKey(PullThroughCacheRuleRepositoryPrefix),
+      registryId: optionalKey(RegistryId),
+      updatedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      registryId: Schema.optionalKey(RegistryId),
-      updatedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-      credentialArn: Schema.optionalKey(CredentialArn),
-      customRoleArn: Schema.optionalKey(CustomRoleArn),
-      upstreamRepositoryPrefix: Schema.optionalKey(
+      credentialArn: optionalKey(CredentialArn),
+      customRoleArn: optionalKey(CustomRoleArn),
+      upstreamRoleArn: optionalKey(CustomRoleArn),
+      upstreamRepositoryPrefix: optionalKey(
         PullThroughCacheRuleRepositoryPrefix,
       ),
     }),
@@ -1756,19 +1619,18 @@ export type UpdatePullThroughCacheRuleResponse =
 
 export const ValidatePullThroughCacheRuleResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ecrRepositoryPrefix: Schema.optionalKey(
+    Struct({
+      ecrRepositoryPrefix: optionalKey(PullThroughCacheRuleRepositoryPrefix),
+      registryId: optionalKey(RegistryId),
+      upstreamRegistryUrl: optionalKey(Schema_String),
+      credentialArn: optionalKey(CredentialArn),
+      customRoleArn: optionalKey(CustomRoleArn),
+      upstreamRoleArn: optionalKey(CustomRoleArn),
+      upstreamRepositoryPrefix: optionalKey(
         PullThroughCacheRuleRepositoryPrefix,
       ),
-      registryId: Schema.optionalKey(RegistryId),
-      upstreamRegistryUrl: Schema.optionalKey(Schema.String),
-      credentialArn: Schema.optionalKey(CredentialArn),
-      customRoleArn: Schema.optionalKey(CustomRoleArn),
-      upstreamRepositoryPrefix: Schema.optionalKey(
-        PullThroughCacheRuleRepositoryPrefix,
-      ),
-      isValid: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-      failure: Schema.optionalKey(Schema.String),
+      isValid: optionalKey(Schema_Boolean.annotate({ default: false })),
+      failure: optionalKey(Schema_String),
     }),
   );
 
@@ -1776,27 +1638,20 @@ export type ValidatePullThroughCacheRuleResponse =
   typeof ValidatePullThroughCacheRuleResponse.Type;
 
 export const PullThroughCacheRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ecrRepositoryPrefix: Schema.optionalKey(
-      PullThroughCacheRuleRepositoryPrefix,
+  Struct({
+    ecrRepositoryPrefix: optionalKey(PullThroughCacheRuleRepositoryPrefix),
+    upstreamRegistryUrl: optionalKey(Schema_String),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    upstreamRegistryUrl: Schema.optionalKey(Schema.String),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    registryId: Schema.optionalKey(RegistryId),
-    credentialArn: Schema.optionalKey(CredentialArn),
-    customRoleArn: Schema.optionalKey(CustomRoleArn),
-    upstreamRepositoryPrefix: Schema.optionalKey(
-      PullThroughCacheRuleRepositoryPrefix,
-    ),
-    upstreamRegistry: Schema.optionalKey(UpstreamRegistry),
-    updatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    registryId: optionalKey(RegistryId),
+    credentialArn: optionalKey(CredentialArn),
+    customRoleArn: optionalKey(CustomRoleArn),
+    upstreamRoleArn: optionalKey(CustomRoleArn),
+    upstreamRepositoryPrefix: optionalKey(PullThroughCacheRuleRepositoryPrefix),
+    upstreamRegistry: optionalKey(UpstreamRegistry),
+    updatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "PullThroughCacheRule" }),
 );
@@ -1805,8 +1660,8 @@ export type PullThroughCacheRule = typeof PullThroughCacheRule.Type;
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      tags: Schema.optionalKey(Schema.Array(Tag)),
+    Struct({
+      tags: optionalKey(Schema_Array(Tag)),
     }),
 );
 
@@ -1814,9 +1669,9 @@ export type ListTagsForResourceResponse =
   typeof ListTagsForResourceResponse.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceArn: Schema.String,
-    tags: Schema.Array(Tag),
+  Struct({
+    resourceArn: Schema_String,
+    tags: Schema_Array(Tag),
   }),
 );
 
@@ -1824,8 +1679,8 @@ export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const PutImageScanningConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
+    Struct({
+      registryId: optionalKey(RegistryId),
       repositoryName: RepositoryName,
       imageScanningConfiguration: ImageScanningConfiguration,
     }),
@@ -1836,12 +1691,10 @@ export type PutImageScanningConfigurationRequest =
 
 export const PutImageScanningConfigurationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      repositoryName: Schema.optionalKey(RepositoryName),
-      imageScanningConfiguration: Schema.optionalKey(
-        ImageScanningConfiguration,
-      ),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      repositoryName: optionalKey(RepositoryName),
+      imageScanningConfiguration: optionalKey(ImageScanningConfiguration),
     }),
   );
 
@@ -1850,7 +1703,7 @@ export type PutImageScanningConfigurationResponse =
 
 export const DeleteRepositoryCreationTemplateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       prefix: Prefix,
     }),
   );
@@ -1860,16 +1713,16 @@ export type DeleteRepositoryCreationTemplateRequest =
 
 export const DescribeRepositoryCreationTemplatesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      prefixes: Schema.optionalKey(Schema.Array(Prefix)),
-      nextToken: Schema.optionalKey(Schema.String),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      prefixes: optionalKey(Schema_Array(Prefix)),
+      nextToken: optionalKey(Schema_String),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -1882,10 +1735,10 @@ export type DescribeRepositoryCreationTemplatesRequest =
 
 export const DeleteRepositoryPolicyResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      repositoryName: Schema.optionalKey(RepositoryName),
-      policyText: Schema.optionalKey(RepositoryPolicyText),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      repositoryName: optionalKey(RepositoryName),
+      policyText: optionalKey(RepositoryPolicyText),
     }),
 );
 
@@ -1898,11 +1751,11 @@ export type GetRepositoryPolicyResponse =
   typeof GetRepositoryPolicyResponse.Type;
 
 export const SetRepositoryPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
+  Struct({
+    registryId: optionalKey(RegistryId),
     repositoryName: RepositoryName,
     policyText: RepositoryPolicyText,
-    force: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+    force: optionalKey(Schema_Boolean.annotate({ default: false })),
   }),
 );
 
@@ -1915,14 +1768,12 @@ export type SetRepositoryPolicyResponse =
 
 export const DeleteLifecyclePolicyResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      repositoryName: Schema.optionalKey(RepositoryName),
-      lifecyclePolicyText: Schema.optionalKey(LifecyclePolicyText),
-      lastEvaluatedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      repositoryName: optionalKey(RepositoryName),
+      lifecyclePolicyText: optionalKey(LifecyclePolicyText),
+      lastEvaluatedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
 );
@@ -1935,8 +1786,8 @@ export const GetLifecyclePolicyResponse = DeleteLifecyclePolicyResponse;
 export type GetLifecyclePolicyResponse = typeof GetLifecyclePolicyResponse.Type;
 
 export const PutLifecyclePolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
+  Struct({
+    registryId: optionalKey(RegistryId),
     repositoryName: RepositoryName,
     lifecyclePolicyText: LifecyclePolicyText,
   }),
@@ -1945,10 +1796,10 @@ export const PutLifecyclePolicyRequest = /* @__PURE__ */ initializeSchema(() =>
 export type PutLifecyclePolicyRequest = typeof PutLifecyclePolicyRequest.Type;
 
 export const PutLifecyclePolicyResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
-    repositoryName: Schema.optionalKey(RepositoryName),
-    lifecyclePolicyText: Schema.optionalKey(LifecyclePolicyText),
+  Struct({
+    registryId: optionalKey(RegistryId),
+    repositoryName: optionalKey(RepositoryName),
+    lifecyclePolicyText: optionalKey(LifecyclePolicyText),
   }),
 );
 
@@ -1956,10 +1807,10 @@ export type PutLifecyclePolicyResponse = typeof PutLifecyclePolicyResponse.Type;
 
 export const StartLifecyclePolicyPreviewRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
+    Struct({
+      registryId: optionalKey(RegistryId),
       repositoryName: RepositoryName,
-      lifecyclePolicyText: Schema.optionalKey(LifecyclePolicyText),
+      lifecyclePolicyText: optionalKey(LifecyclePolicyText),
     }),
   );
 
@@ -1968,9 +1819,9 @@ export type StartLifecyclePolicyPreviewRequest =
 
 export const DeleteRegistryPolicyResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      policyText: Schema.optionalKey(RegistryPolicyText),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      policyText: optionalKey(RegistryPolicyText),
     }),
 );
 
@@ -1982,7 +1833,7 @@ export const GetRegistryPolicyResponse = DeleteRegistryPolicyResponse;
 export type GetRegistryPolicyResponse = typeof GetRegistryPolicyResponse.Type;
 
 export const PutRegistryPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     policyText: RegistryPolicyText,
   }),
 );
@@ -1995,7 +1846,7 @@ export type PutRegistryPolicyResponse = typeof PutRegistryPolicyResponse.Type;
 
 export const DeregisterPullTimeUpdateExclusionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       principalArn: PrincipalArn,
     }),
   );
@@ -2005,8 +1856,8 @@ export type DeregisterPullTimeUpdateExclusionRequest =
 
 export const DeregisterPullTimeUpdateExclusionResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      principalArn: Schema.optionalKey(PrincipalArn),
+    Struct({
+      principalArn: optionalKey(PrincipalArn),
     }),
   );
 
@@ -2015,18 +1866,11 @@ export type DeregisterPullTimeUpdateExclusionResponse =
 
 export const ListPullTimeUpdateExclusionsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      pullTimeUpdateExclusions: Schema.optionalKey(
-        Schema.Array(PrincipalArn).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
-        ),
+    Struct({
+      pullTimeUpdateExclusions: optionalKey(
+        Schema_Array(PrincipalArn).check(isMinLength(0), isMaxLength(100)),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -2041,12 +1885,10 @@ export type RegisterPullTimeUpdateExclusionRequest =
 
 export const RegisterPullTimeUpdateExclusionResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      principalArn: Schema.optionalKey(PrincipalArn),
-      createdAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      principalArn: optionalKey(PrincipalArn),
+      createdAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
   );
@@ -2056,8 +1898,8 @@ export type RegisterPullTimeUpdateExclusionResponse =
 
 export const StopReplicationBackfillRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
+    Struct({
+      registryId: optionalKey(RegistryId),
       replicationBackfillId: ReplicationBackfillId,
     }),
 );
@@ -2067,22 +1909,22 @@ export type StopReplicationBackfillRequest =
 
 export const DescribeReplicationBackfillResultsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
+    Struct({
+      registryId: optionalKey(RegistryId),
       replicationBackfillId: ReplicationBackfillId,
-      resultStatusFilter: Schema.optionalKey(ReplicationBackfillResultStatus),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      resultStatusFilter: optionalKey(ReplicationBackfillResultStatus),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -2090,7 +1932,7 @@ export type DescribeReplicationBackfillResultsRequest =
   typeof DescribeReplicationBackfillResultsRequest.Type;
 
 export const GetAccountSettingRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     name: AccountSettingName,
   }),
 );
@@ -2098,27 +1940,27 @@ export const GetAccountSettingRequest = /* @__PURE__ */ initializeSchema(() =>
 export type GetAccountSettingRequest = typeof GetAccountSettingRequest.Type;
 
 export const GetAccountSettingResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(AccountSettingName),
-    value: Schema.optionalKey(AccountSettingName),
+  Struct({
+    name: optionalKey(AccountSettingName),
+    value: optionalKey(AccountSettingName),
   }),
 );
 
 export type GetAccountSettingResponse = typeof GetAccountSettingResponse.Type;
 
 export const PutAccountSettingRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     name: AccountSettingName,
-    value: Schema.String,
+    value: Schema_String,
   }),
 );
 
 export type PutAccountSettingRequest = typeof PutAccountSettingRequest.Type;
 
 export const PutAccountSettingResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(AccountSettingName),
-    value: Schema.optionalKey(Schema.String),
+  Struct({
+    name: optionalKey(AccountSettingName),
+    value: optionalKey(Schema_String),
   }),
 );
 
@@ -2126,11 +1968,11 @@ export type PutAccountSettingResponse = typeof PutAccountSettingResponse.Type;
 
 export const StartLifecyclePolicyPreviewResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      repositoryName: Schema.optionalKey(RepositoryName),
-      lifecyclePolicyText: Schema.optionalKey(LifecyclePolicyText),
-      status: Schema.optionalKey(LifecyclePolicyPreviewStatus),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      repositoryName: optionalKey(RepositoryName),
+      lifecyclePolicyText: optionalKey(LifecyclePolicyText),
+      status: optionalKey(LifecyclePolicyPreviewStatus),
     }),
   );
 
@@ -2138,22 +1980,22 @@ export type StartLifecyclePolicyPreviewResponse =
   typeof StartLifecyclePolicyPreviewResponse.Type;
 
 export const PutImageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
+  Struct({
+    registryId: optionalKey(RegistryId),
     repositoryName: RepositoryName,
     imageManifest: ImageManifest,
-    imageManifestMediaType: Schema.optionalKey(Schema.String),
-    imageTag: Schema.optionalKey(ImageTag),
-    imageDigest: Schema.optionalKey(Schema.String),
+    imageManifestMediaType: optionalKey(Schema_String),
+    imageTag: optionalKey(ImageTag),
+    imageDigest: optionalKey(Schema_String),
   }),
 );
 
 export type PutImageRequest = typeof PutImageRequest.Type;
 
 export const ImageIdentifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    imageDigest: Schema.optionalKey(Schema.String),
-    imageTag: Schema.optionalKey(ImageTag),
+  Struct({
+    imageDigest: optionalKey(Schema_String),
+    imageTag: optionalKey(ImageTag),
   }).annotate({ identifier: "ImageIdentifier" }),
 );
 
@@ -2161,32 +2003,28 @@ export type ImageIdentifier = typeof ImageIdentifier.Type;
 
 export const AwsEcrContainerImageDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      architecture: Schema.optionalKey(Schema.String),
-      author: Schema.optionalKey(Schema.String),
-      imageHash: Schema.optionalKey(Schema.String),
-      imageTags: Schema.optionalKey(Schema.Array(ImageTag)),
-      platform: Schema.optionalKey(Schema.String),
-      pushedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      architecture: optionalKey(Schema_String),
+      author: optionalKey(Schema_String),
+      imageHash: optionalKey(Schema_String),
+      imageTags: optionalKey(Schema_Array(ImageTag)),
+      platform: optionalKey(Schema_String),
+      pushedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      lastInUseAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      lastInUseAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      inUseCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      inUseCount: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
-      registry: Schema.optionalKey(RegistryId),
-      repositoryName: Schema.optionalKey(RepositoryName),
+      registry: optionalKey(RegistryId),
+      repositoryName: optionalKey(RepositoryName),
     }).annotate({ identifier: "AwsEcrContainerImageDetails" }),
 );
 
@@ -2194,19 +2032,19 @@ export type AwsEcrContainerImageDetails =
   typeof AwsEcrContainerImageDetails.Type;
 
 export const UploadLayerPartRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
+  Struct({
+    registryId: optionalKey(RegistryId),
     repositoryName: RepositoryName,
     uploadId: UploadId,
-    partFirstByte: Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(0).annotate({
+    partFirstByte: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
-    partLastByte: Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(0).annotate({
+    partLastByte: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
@@ -2217,25 +2055,23 @@ export const UploadLayerPartRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UploadLayerPartRequest = typeof UploadLayerPartRequest.Type;
 
 export const Layer = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    layerDigest: Schema.optionalKey(LayerDigest),
-    layerAvailability: Schema.optionalKey(LayerAvailability),
-    layerSize: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    layerDigest: optionalKey(LayerDigest),
+    layerAvailability: optionalKey(LayerAvailability),
+    layerSize: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    mediaType: Schema.optionalKey(Schema.String),
+    mediaType: optionalKey(Schema_String),
   }).annotate({ identifier: "Layer" }),
 );
 
 export type Layer = typeof Layer.Type;
 
 export const LayerFailure = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    layerDigest: Schema.optionalKey(BatchedOperationLayerDigest),
-    failureCode: Schema.optionalKey(LayerFailureCode),
-    failureReason: Schema.optionalKey(Schema.String),
+  Struct({
+    layerDigest: optionalKey(BatchedOperationLayerDigest),
+    failureCode: optionalKey(LayerFailureCode),
+    failureReason: optionalKey(Schema_String),
   }).annotate({ identifier: "LayerFailure" }),
 );
 
@@ -2243,10 +2079,10 @@ export type LayerFailure = typeof LayerFailure.Type;
 
 export const RepositoryScanningConfigurationFailure =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      repositoryName: Schema.optionalKey(RepositoryName),
-      failureCode: Schema.optionalKey(ScanningConfigurationFailureCode),
-      failureReason: Schema.optionalKey(Schema.String),
+    Struct({
+      repositoryName: optionalKey(RepositoryName),
+      failureCode: optionalKey(ScanningConfigurationFailureCode),
+      failureReason: optionalKey(Schema_String),
     }).annotate({ identifier: "RepositoryScanningConfigurationFailure" }),
   );
 
@@ -2255,7 +2091,7 @@ export type RepositoryScanningConfigurationFailure =
 
 export const ImageTagMutabilityExclusionFilter =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       filterType: ImageTagMutabilityExclusionFilterType,
       filter: ImageTagMutabilityExclusionFilterValue,
     }).annotate({ identifier: "ImageTagMutabilityExclusionFilter" }),
@@ -2265,9 +2101,9 @@ export type ImageTagMutabilityExclusionFilter =
   typeof ImageTagMutabilityExclusionFilter.Type;
 
 export const EncryptionConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     encryptionType: EncryptionType,
-    kmsKey: Schema.optionalKey(KmsKey),
+    kmsKey: optionalKey(KmsKey),
   }).annotate({ identifier: "EncryptionConfiguration" }),
 );
 
@@ -2275,9 +2111,9 @@ export type EncryptionConfiguration = typeof EncryptionConfiguration.Type;
 
 export const EncryptionConfigurationForRepositoryCreationTemplate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       encryptionType: EncryptionType,
-      kmsKey: Schema.optionalKey(KmsKeyForRepositoryCreationTemplate),
+      kmsKey: optionalKey(KmsKeyForRepositoryCreationTemplate),
     }).annotate({
       identifier: "EncryptionConfigurationForRepositoryCreationTemplate",
     }),
@@ -2287,7 +2123,7 @@ export type EncryptionConfigurationForRepositoryCreationTemplate =
   typeof EncryptionConfigurationForRepositoryCreationTemplate.Type;
 
 export const ReplicationDestination = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     region: Region,
     registryId: RegistryId,
   }).annotate({ identifier: "ReplicationDestination" }),
@@ -2296,49 +2132,45 @@ export const ReplicationDestination = /* @__PURE__ */ initializeSchema(() =>
 export type ReplicationDestination = typeof ReplicationDestination.Type;
 
 export const ImageReplicationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    region: Schema.optionalKey(Region),
-    registryId: Schema.optionalKey(RegistryId),
-    status: Schema.optionalKey(ReplicationStatus),
-    failureCode: Schema.optionalKey(Schema.String),
+  Struct({
+    region: optionalKey(Region),
+    registryId: optionalKey(RegistryId),
+    status: optionalKey(ReplicationStatus),
+    failureCode: optionalKey(Schema_String),
   }).annotate({ identifier: "ImageReplicationStatus" }),
 );
 
 export type ImageReplicationStatus = typeof ImageReplicationStatus.Type;
 
 export const ImageScanStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    status: Schema.optionalKey(ScanStatus),
-    description: Schema.optionalKey(Schema.String),
+  Struct({
+    status: optionalKey(ScanStatus),
+    description: optionalKey(Schema_String),
   }).annotate({ identifier: "ImageScanStatus" }),
 );
 
 export type ImageScanStatus = typeof ImageScanStatus.Type;
 
 export const ImageScanFindingsSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    imageScanCompletedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    imageScanCompletedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    vulnerabilitySourceUpdatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    vulnerabilitySourceUpdatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    findingSeverityCounts: Schema.optionalKey(FindingSeverityCounts),
+    findingSeverityCounts: optionalKey(FindingSeverityCounts),
   }).annotate({ identifier: "ImageScanFindingsSummary" }),
 );
 
 export type ImageScanFindingsSummary = typeof ImageScanFindingsSummary.Type;
 
 export const ImageSigningStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    signingProfileArn: Schema.optionalKey(SigningProfileArn),
-    failureCode: Schema.optionalKey(Schema.String),
-    failureReason: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(SigningStatus),
+  Struct({
+    signingProfileArn: optionalKey(SigningProfileArn),
+    failureCode: optionalKey(Schema_String),
+    failureReason: optionalKey(Schema_String),
+    status: optionalKey(SigningStatus),
   }).annotate({ identifier: "ImageSigningStatus" }),
 );
 
@@ -2346,8 +2178,8 @@ export type ImageSigningStatus = typeof ImageSigningStatus.Type;
 
 export const LifecyclePolicyPreviewFilter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      tagStatus: Schema.optionalKey(TagStatus),
+    Struct({
+      tagStatus: optionalKey(TagStatus),
     }).annotate({ identifier: "LifecyclePolicyPreviewFilter" }),
 );
 
@@ -2355,72 +2187,61 @@ export type LifecyclePolicyPreviewFilter =
   typeof LifecyclePolicyPreviewFilter.Type;
 
 export const DescribeImagesFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    tagStatus: Schema.optionalKey(TagStatus),
-    imageStatus: Schema.optionalKey(ImageStatusFilter),
+  Struct({
+    tagStatus: optionalKey(TagStatus),
+    imageStatus: optionalKey(ImageStatusFilter),
   }).annotate({ identifier: "DescribeImagesFilter" }),
 );
 
 export type DescribeImagesFilter = typeof DescribeImagesFilter.Type;
 
 export const ListImagesFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    tagStatus: Schema.optionalKey(TagStatus),
-    imageStatus: Schema.optionalKey(ImageStatusFilter),
+  Struct({
+    tagStatus: optionalKey(TagStatus),
+    imageStatus: optionalKey(ImageStatusFilter),
   }).annotate({ identifier: "ListImagesFilter" }),
 );
 
 export type ListImagesFilter = typeof ListImagesFilter.Type;
 
 export const AuthorizationData = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    authorizationToken: Schema.optionalKey(Base64),
-    expiresAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    authorizationToken: optionalKey(Base64),
+    expiresAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    proxyEndpoint: Schema.optionalKey(Schema.String),
+    proxyEndpoint: optionalKey(Schema_String),
   }).annotate({ identifier: "AuthorizationData" }),
 );
 
 export type AuthorizationData = typeof AuthorizationData.Type;
 
 export const ListImageReferrersFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    artifactTypes: Schema.optionalKey(
-      Schema.Array(ArtifactType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+  Struct({
+    artifactTypes: optionalKey(
+      Schema_Array(ArtifactType).check(isMinLength(0), isMaxLength(5)),
     ),
-    artifactStatus: Schema.optionalKey(ArtifactStatusFilter),
+    artifactStatus: optionalKey(ArtifactStatusFilter),
   }).annotate({ identifier: "ListImageReferrersFilter" }),
 );
 
 export type ListImageReferrersFilter = typeof ListImageReferrersFilter.Type;
 
 export const ImageReferrer = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    digest: Schema.String,
-    mediaType: Schema.String,
-    artifactType: Schema.optionalKey(ArtifactType),
-    size: Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-    annotations: Schema.optionalKey(Annotations),
-    artifactStatus: Schema.optionalKey(ArtifactStatus),
+  Struct({
+    digest: Schema_String,
+    mediaType: Schema_String,
+    artifactType: optionalKey(ArtifactType),
+    size: Schema_Number.annotate({ format: "int64" }).check(isInt()),
+    annotations: optionalKey(Annotations),
+    artifactStatus: optionalKey(ArtifactStatus),
   }).annotate({ identifier: "ImageReferrer" }),
 );
 
 export type ImageReferrer = typeof ImageReferrer.Type;
 
 export const ScanningRepositoryFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     filter: ScanningRepositoryFilterValue,
     filterType: ScanningRepositoryFilterType,
   }).annotate({ identifier: "ScanningRepositoryFilter" }),
@@ -2429,9 +2250,9 @@ export const ScanningRepositoryFilter = /* @__PURE__ */ initializeSchema(() =>
 export type ScanningRepositoryFilter = typeof ScanningRepositoryFilter.Type;
 
 export const LifecyclePolicyRuleAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    type: Schema.optionalKey(ImageActionType),
-    targetStorageClass: Schema.optionalKey(LifecyclePolicyTargetStorageClass),
+  Struct({
+    type: optionalKey(ImageActionType),
+    targetStorageClass: optionalKey(LifecyclePolicyTargetStorageClass),
   }).annotate({ identifier: "LifecyclePolicyRuleAction" }),
 );
 
@@ -2439,12 +2260,12 @@ export type LifecyclePolicyRuleAction = typeof LifecyclePolicyRuleAction.Type;
 
 export const TransitioningImageTotalCount = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      targetStorageClass: Schema.optionalKey(LifecyclePolicyTargetStorageClass),
-      imageTotalCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      targetStorageClass: optionalKey(LifecyclePolicyTargetStorageClass),
+      imageTotalCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
@@ -2456,7 +2277,7 @@ export type TransitioningImageTotalCount =
   typeof TransitioningImageTotalCount.Type;
 
 export const SigningRepositoryFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     filter: SigningRepositoryFilterValue,
     filterType: SigningRepositoryFilterType,
   }).annotate({ identifier: "SigningRepositoryFilter" }),
@@ -2465,9 +2286,9 @@ export const SigningRepositoryFilter = /* @__PURE__ */ initializeSchema(() =>
 export type SigningRepositoryFilter = typeof SigningRepositoryFilter.Type;
 
 export const Attribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     key: AttributeKey,
-    value: Schema.optionalKey(AttributeValue),
+    value: optionalKey(AttributeValue),
   }).annotate({ identifier: "Attribute" }),
 );
 
@@ -2475,25 +2296,21 @@ export type Attribute = typeof Attribute.Type;
 
 export const PackageVulnerabilityDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      cvss: Schema.optionalKey(Schema.Array(CvssScore)),
-      referenceUrls: Schema.optionalKey(Schema.Array(Schema.String)),
-      relatedVulnerabilities: Schema.optionalKey(Schema.Array(Schema.String)),
-      source: Schema.optionalKey(Schema.String),
-      sourceUrl: Schema.optionalKey(Schema.String),
-      vendorCreatedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      cvss: optionalKey(Schema_Array(CvssScore)),
+      referenceUrls: optionalKey(Schema_Array(Schema_String)),
+      relatedVulnerabilities: optionalKey(Schema_Array(Schema_String)),
+      source: optionalKey(Schema_String),
+      sourceUrl: optionalKey(Schema_String),
+      vendorCreatedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      vendorSeverity: Schema.optionalKey(Schema.String),
-      vendorUpdatedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      vendorSeverity: optionalKey(Schema_String),
+      vendorUpdatedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      vulnerabilityId: Schema.optionalKey(Schema.String),
-      vulnerablePackages: Schema.optionalKey(Schema.Array(VulnerablePackage)),
+      vulnerabilityId: optionalKey(Schema_String),
+      vulnerablePackages: optionalKey(Schema_Array(VulnerablePackage)),
     }).annotate({ identifier: "PackageVulnerabilityDetails" }),
 );
 
@@ -2501,15 +2318,15 @@ export type PackageVulnerabilityDetails =
   typeof PackageVulnerabilityDetails.Type;
 
 export const Remediation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    recommendation: Schema.optionalKey(Recommendation),
+  Struct({
+    recommendation: optionalKey(Recommendation),
   }).annotate({ identifier: "Remediation" }),
 );
 
 export type Remediation = typeof Remediation.Type;
 
 export const RepositoryFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     filter: RepositoryFilterValue,
     filterType: RepositoryFilterType,
   }).annotate({ identifier: "RepositoryFilter" }),
@@ -2518,16 +2335,16 @@ export const RepositoryFilter = /* @__PURE__ */ initializeSchema(() =>
 export type RepositoryFilter = typeof RepositoryFilter.Type;
 
 export const CvssScoreDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    adjustments: Schema.optionalKey(Schema.Array(CvssScoreAdjustment)),
-    score: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double", default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    adjustments: optionalKey(Schema_Array(CvssScoreAdjustment)),
+    score: optionalKey(
+      Schema_Number.annotate({ format: "double", default: 0 }).check(
+        Schema_isFinite(),
       ),
     ),
-    scoreSource: Schema.optionalKey(Schema.String),
-    scoringVector: Schema.optionalKey(Schema.String),
-    version: Schema.optionalKey(Schema.String),
+    scoreSource: optionalKey(Schema_String),
+    scoringVector: optionalKey(Schema_String),
+    version: optionalKey(Schema_String),
   }).annotate({ identifier: "CvssScoreDetails" }),
 );
 
@@ -2535,11 +2352,9 @@ export type CvssScoreDetails = typeof CvssScoreDetails.Type;
 
 export const DescribePullThroughCacheRulesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      pullThroughCacheRules: Schema.optionalKey(
-        Schema.Array(PullThroughCacheRule),
-      ),
-      nextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      pullThroughCacheRules: optionalKey(Schema_Array(PullThroughCacheRule)),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -2547,16 +2362,12 @@ export type DescribePullThroughCacheRulesResponse =
   typeof DescribePullThroughCacheRulesResponse.Type;
 
 export const BatchDeleteImageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
+  Struct({
+    registryId: optionalKey(RegistryId),
     repositoryName: RepositoryName,
-    imageIds: Schema.Array(ImageIdentifier).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
+    imageIds: Schema_Array(ImageIdentifier).check(
+      isMinLength(1),
+      isMaxLength(100),
     ),
   }),
 );
@@ -2564,26 +2375,15 @@ export const BatchDeleteImageRequest = /* @__PURE__ */ initializeSchema(() =>
 export type BatchDeleteImageRequest = typeof BatchDeleteImageRequest.Type;
 
 export const BatchGetImageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
+  Struct({
+    registryId: optionalKey(RegistryId),
     repositoryName: RepositoryName,
-    imageIds: Schema.Array(ImageIdentifier).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
+    imageIds: Schema_Array(ImageIdentifier).check(
+      isMinLength(1),
+      isMaxLength(100),
     ),
-    acceptedMediaTypes: Schema.optionalKey(
-      Schema.Array(Schema.String).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
+    acceptedMediaTypes: optionalKey(
+      Schema_Array(Schema_String).check(isMinLength(1), isMaxLength(100)),
     ),
   }),
 );
@@ -2592,10 +2392,10 @@ export type BatchGetImageRequest = typeof BatchGetImageRequest.Type;
 
 export const DescribeImageReplicationStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       repositoryName: RepositoryName,
       imageId: ImageIdentifier,
-      registryId: Schema.optionalKey(RegistryId),
+      registryId: optionalKey(RegistryId),
     }),
   );
 
@@ -2604,18 +2404,18 @@ export type DescribeImageReplicationStatusRequest =
 
 export const DescribeImageScanFindingsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
+    Struct({
+      registryId: optionalKey(RegistryId),
       repositoryName: RepositoryName,
       imageId: ImageIdentifier,
-      nextToken: Schema.optionalKey(Schema.String),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      nextToken: optionalKey(Schema_String),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -2633,26 +2433,19 @@ export type DescribeImageSigningStatusRequest =
   typeof DescribeImageSigningStatusRequest.Type;
 
 export const ListImagesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    imageIds: Schema.optionalKey(
-      Schema.Array(ImageIdentifier).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
+  Struct({
+    imageIds: optionalKey(
+      Schema_Array(ImageIdentifier).check(isMinLength(1), isMaxLength(100)),
     ),
-    nextToken: Schema.optionalKey(Schema.String),
+    nextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListImagesResponse = typeof ListImagesResponse.Type;
 
 export const StartImageScanRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
+  Struct({
+    registryId: optionalKey(RegistryId),
     repositoryName: RepositoryName,
     imageId: ImageIdentifier,
   }),
@@ -2662,8 +2455,8 @@ export type StartImageScanRequest = typeof StartImageScanRequest.Type;
 
 export const UpdateImageStorageClassRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
+    Struct({
+      registryId: optionalKey(RegistryId),
       repositoryName: RepositoryName,
       imageId: ImageIdentifier,
       targetStorageClass: TargetStorageClass,
@@ -2675,11 +2468,11 @@ export type UpdateImageStorageClassRequest =
 
 export const UpdateImageStorageClassResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      repositoryName: Schema.optionalKey(RepositoryName),
-      imageId: Schema.optionalKey(ImageIdentifier),
-      imageStatus: Schema.optionalKey(ImageStatus),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      repositoryName: optionalKey(RepositoryName),
+      imageId: optionalKey(ImageIdentifier),
+      imageStatus: optionalKey(ImageStatus),
     }),
 );
 
@@ -2687,42 +2480,42 @@ export type UpdateImageStorageClassResponse =
   typeof UpdateImageStorageClassResponse.Type;
 
 export const ImageFailure = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    imageId: Schema.optionalKey(ImageIdentifier),
-    failureCode: Schema.optionalKey(ImageFailureCode),
-    failureReason: Schema.optionalKey(Schema.String),
+  Struct({
+    imageId: optionalKey(ImageIdentifier),
+    failureCode: optionalKey(ImageFailureCode),
+    failureReason: optionalKey(Schema_String),
   }).annotate({ identifier: "ImageFailure" }),
 );
 
 export type ImageFailure = typeof ImageFailure.Type;
 
 export const Image = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
-    repositoryName: Schema.optionalKey(RepositoryName),
-    imageId: Schema.optionalKey(ImageIdentifier),
-    imageManifest: Schema.optionalKey(ImageManifest),
-    imageManifestMediaType: Schema.optionalKey(Schema.String),
+  Struct({
+    registryId: optionalKey(RegistryId),
+    repositoryName: optionalKey(RepositoryName),
+    imageId: optionalKey(ImageIdentifier),
+    imageManifest: optionalKey(ImageManifest),
+    imageManifestMediaType: optionalKey(Schema_String),
   }).annotate({ identifier: "Image" }),
 );
 
 export type Image = typeof Image.Type;
 
 export const ReplicationBackfillResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     repositoryName: RepositoryName,
     imageId: ImageIdentifier,
     status: ReplicationBackfillResultStatus,
-    failureCode: Schema.optionalKey(Schema.String),
-    subImageFailureCodes: Schema.optionalKey(Schema.Array(Schema.String)),
+    failureCode: optionalKey(Schema_String),
+    subImageFailureCodes: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "ReplicationBackfillResult" }),
 );
 
 export type ReplicationBackfillResult = typeof ReplicationBackfillResult.Type;
 
 export const ResourceDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    awsEcrContainerImage: Schema.optionalKey(AwsEcrContainerImageDetails),
+  Struct({
+    awsEcrContainerImage: optionalKey(AwsEcrContainerImageDetails),
   }).annotate({ identifier: "ResourceDetails" }),
 );
 
@@ -2730,9 +2523,9 @@ export type ResourceDetails = typeof ResourceDetails.Type;
 
 export const BatchCheckLayerAvailabilityResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      layers: Schema.optionalKey(Schema.Array(Layer)),
-      failures: Schema.optionalKey(Schema.Array(LayerFailure)),
+    Struct({
+      layers: optionalKey(Schema_Array(Layer)),
+      failures: optionalKey(Schema_Array(LayerFailure)),
     }),
   );
 
@@ -2741,18 +2534,14 @@ export type BatchCheckLayerAvailabilityResponse =
 
 export const PutImageTagMutabilityRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
+    Struct({
+      registryId: optionalKey(RegistryId),
       repositoryName: RepositoryName,
       imageTagMutability: ImageTagMutability,
-      imageTagMutabilityExclusionFilters: Schema.optionalKey(
-        Schema.Array(ImageTagMutabilityExclusionFilter).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(5).annotate({
-            expected: "a value with a length of at most 5",
-          }),
+      imageTagMutabilityExclusionFilters: optionalKey(
+        Schema_Array(ImageTagMutabilityExclusionFilter).check(
+          isMinLength(1),
+          isMaxLength(5),
         ),
       ),
     }),
@@ -2763,18 +2552,14 @@ export type PutImageTagMutabilityRequest =
 
 export const PutImageTagMutabilityResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      repositoryName: Schema.optionalKey(RepositoryName),
-      imageTagMutability: Schema.optionalKey(ImageTagMutability),
-      imageTagMutabilityExclusionFilters: Schema.optionalKey(
-        Schema.Array(ImageTagMutabilityExclusionFilter).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(5).annotate({
-            expected: "a value with a length of at most 5",
-          }),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      repositoryName: optionalKey(RepositoryName),
+      imageTagMutability: optionalKey(ImageTagMutability),
+      imageTagMutabilityExclusionFilters: optionalKey(
+        Schema_Array(ImageTagMutabilityExclusionFilter).check(
+          isMinLength(1),
+          isMaxLength(5),
         ),
       ),
     }),
@@ -2784,52 +2569,42 @@ export type PutImageTagMutabilityResponse =
   typeof PutImageTagMutabilityResponse.Type;
 
 export const CreateRepositoryRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
+  Struct({
+    registryId: optionalKey(RegistryId),
     repositoryName: RepositoryName,
-    tags: Schema.optionalKey(Schema.Array(Tag)),
-    imageTagMutability: Schema.optionalKey(ImageTagMutability),
-    imageTagMutabilityExclusionFilters: Schema.optionalKey(
-      Schema.Array(ImageTagMutabilityExclusionFilter).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
+    tags: optionalKey(Schema_Array(Tag)),
+    imageTagMutability: optionalKey(ImageTagMutability),
+    imageTagMutabilityExclusionFilters: optionalKey(
+      Schema_Array(ImageTagMutabilityExclusionFilter).check(
+        isMinLength(1),
+        isMaxLength(5),
       ),
     ),
-    imageScanningConfiguration: Schema.optionalKey(ImageScanningConfiguration),
-    encryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
+    imageScanningConfiguration: optionalKey(ImageScanningConfiguration),
+    encryptionConfiguration: optionalKey(EncryptionConfiguration),
   }),
 );
 
 export type CreateRepositoryRequest = typeof CreateRepositoryRequest.Type;
 
 export const Repository = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    repositoryArn: Schema.optionalKey(Schema.String),
-    registryId: Schema.optionalKey(RegistryId),
-    repositoryName: Schema.optionalKey(RepositoryName),
-    repositoryUri: Schema.optionalKey(Schema.String),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    repositoryArn: optionalKey(Schema_String),
+    registryId: optionalKey(RegistryId),
+    repositoryName: optionalKey(RepositoryName),
+    repositoryUri: optionalKey(Schema_String),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    imageTagMutability: optionalKey(ImageTagMutability),
+    imageTagMutabilityExclusionFilters: optionalKey(
+      Schema_Array(ImageTagMutabilityExclusionFilter).check(
+        isMinLength(1),
+        isMaxLength(5),
       ),
     ),
-    imageTagMutability: Schema.optionalKey(ImageTagMutability),
-    imageTagMutabilityExclusionFilters: Schema.optionalKey(
-      Schema.Array(ImageTagMutabilityExclusionFilter).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
-    ),
-    imageScanningConfiguration: Schema.optionalKey(ImageScanningConfiguration),
-    encryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
+    imageScanningConfiguration: optionalKey(ImageScanningConfiguration),
+    encryptionConfiguration: optionalKey(EncryptionConfiguration),
   }).annotate({ identifier: "Repository" }),
 );
 
@@ -2837,30 +2612,26 @@ export type Repository = typeof Repository.Type;
 
 export const CreateRepositoryCreationTemplateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       prefix: Prefix,
-      description: Schema.optionalKey(RepositoryTemplateDescription),
-      encryptionConfiguration: Schema.optionalKey(
+      description: optionalKey(RepositoryTemplateDescription),
+      encryptionConfiguration: optionalKey(
         EncryptionConfigurationForRepositoryCreationTemplate,
       ),
-      resourceTags: Schema.optionalKey(Schema.Array(Tag)),
-      imageTagMutability: Schema.optionalKey(ImageTagMutability),
-      imageTagMutabilityExclusionFilters: Schema.optionalKey(
-        Schema.Array(ImageTagMutabilityExclusionFilter).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(5).annotate({
-            expected: "a value with a length of at most 5",
-          }),
+      resourceTags: optionalKey(Schema_Array(Tag)),
+      imageTagMutability: optionalKey(ImageTagMutability),
+      imageTagMutabilityExclusionFilters: optionalKey(
+        Schema_Array(ImageTagMutabilityExclusionFilter).check(
+          isMinLength(1),
+          isMaxLength(5),
         ),
       ),
-      repositoryPolicy: Schema.optionalKey(RepositoryPolicyText),
-      lifecyclePolicy: Schema.optionalKey(
+      repositoryPolicy: optionalKey(RepositoryPolicyText),
+      lifecyclePolicy: optionalKey(
         LifecyclePolicyTextForRepositoryCreationTemplate,
       ),
-      appliedFor: Schema.Array(RCTAppliedFor),
-      customRoleArn: Schema.optionalKey(CustomRoleArn),
+      appliedFor: Schema_Array(RCTAppliedFor),
+      customRoleArn: optionalKey(CustomRoleArn),
     }),
   );
 
@@ -2869,30 +2640,26 @@ export type CreateRepositoryCreationTemplateRequest =
 
 export const UpdateRepositoryCreationTemplateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       prefix: Prefix,
-      description: Schema.optionalKey(RepositoryTemplateDescription),
-      encryptionConfiguration: Schema.optionalKey(
+      description: optionalKey(RepositoryTemplateDescription),
+      encryptionConfiguration: optionalKey(
         EncryptionConfigurationForRepositoryCreationTemplate,
       ),
-      resourceTags: Schema.optionalKey(Schema.Array(Tag)),
-      imageTagMutability: Schema.optionalKey(ImageTagMutability),
-      imageTagMutabilityExclusionFilters: Schema.optionalKey(
-        Schema.Array(ImageTagMutabilityExclusionFilter).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(5).annotate({
-            expected: "a value with a length of at most 5",
-          }),
+      resourceTags: optionalKey(Schema_Array(Tag)),
+      imageTagMutability: optionalKey(ImageTagMutability),
+      imageTagMutabilityExclusionFilters: optionalKey(
+        Schema_Array(ImageTagMutabilityExclusionFilter).check(
+          isMinLength(1),
+          isMaxLength(5),
         ),
       ),
-      repositoryPolicy: Schema.optionalKey(RepositoryPolicyText),
-      lifecyclePolicy: Schema.optionalKey(
+      repositoryPolicy: optionalKey(RepositoryPolicyText),
+      lifecyclePolicy: optionalKey(
         LifecyclePolicyTextForRepositoryCreationTemplate,
       ),
-      appliedFor: Schema.optionalKey(Schema.Array(RCTAppliedFor)),
-      customRoleArn: Schema.optionalKey(CustomRoleArn),
+      appliedFor: optionalKey(Schema_Array(RCTAppliedFor)),
+      customRoleArn: optionalKey(CustomRoleArn),
     }),
   );
 
@@ -2900,39 +2667,31 @@ export type UpdateRepositoryCreationTemplateRequest =
   typeof UpdateRepositoryCreationTemplateRequest.Type;
 
 export const RepositoryCreationTemplate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    prefix: Schema.optionalKey(Prefix),
-    description: Schema.optionalKey(RepositoryTemplateDescription),
-    encryptionConfiguration: Schema.optionalKey(
+  Struct({
+    prefix: optionalKey(Prefix),
+    description: optionalKey(RepositoryTemplateDescription),
+    encryptionConfiguration: optionalKey(
       EncryptionConfigurationForRepositoryCreationTemplate,
     ),
-    resourceTags: Schema.optionalKey(Schema.Array(Tag)),
-    imageTagMutability: Schema.optionalKey(ImageTagMutability),
-    imageTagMutabilityExclusionFilters: Schema.optionalKey(
-      Schema.Array(ImageTagMutabilityExclusionFilter).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
+    resourceTags: optionalKey(Schema_Array(Tag)),
+    imageTagMutability: optionalKey(ImageTagMutability),
+    imageTagMutabilityExclusionFilters: optionalKey(
+      Schema_Array(ImageTagMutabilityExclusionFilter).check(
+        isMinLength(1),
+        isMaxLength(5),
       ),
     ),
-    repositoryPolicy: Schema.optionalKey(RepositoryPolicyText),
-    lifecyclePolicy: Schema.optionalKey(
+    repositoryPolicy: optionalKey(RepositoryPolicyText),
+    lifecyclePolicy: optionalKey(
       LifecyclePolicyTextForRepositoryCreationTemplate,
     ),
-    appliedFor: Schema.optionalKey(Schema.Array(RCTAppliedFor)),
-    customRoleArn: Schema.optionalKey(CustomRoleArn),
-    createdAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    appliedFor: optionalKey(Schema_Array(RCTAppliedFor)),
+    customRoleArn: optionalKey(CustomRoleArn),
+    createdAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    updatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    updatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "RepositoryCreationTemplate" }),
 );
@@ -2941,8 +2700,8 @@ export type RepositoryCreationTemplate = typeof RepositoryCreationTemplate.Type;
 
 export const StartReplicationBackfillRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
+    Struct({
+      registryId: optionalKey(RegistryId),
       destination: ReplicationDestination,
     }),
 );
@@ -2952,15 +2711,13 @@ export type StartReplicationBackfillRequest =
 
 export const StartReplicationBackfillResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      replicationBackfillId: Schema.optionalKey(ReplicationBackfillId),
-      registryId: Schema.optionalKey(RegistryId),
-      destination: Schema.optionalKey(ReplicationDestination),
-      status: Schema.optionalKey(ReplicationBackfillStatus),
-      startedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      replicationBackfillId: optionalKey(ReplicationBackfillId),
+      registryId: optionalKey(RegistryId),
+      destination: optionalKey(ReplicationDestination),
+      status: optionalKey(ReplicationBackfillStatus),
+      startedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
   );
@@ -2970,15 +2727,13 @@ export type StartReplicationBackfillResponse =
 
 export const StopReplicationBackfillResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      replicationBackfillId: Schema.optionalKey(ReplicationBackfillId),
-      destination: Schema.optionalKey(ReplicationDestination),
-      status: Schema.optionalKey(ReplicationBackfillStatus),
-      startedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      replicationBackfillId: optionalKey(ReplicationBackfillId),
+      destination: optionalKey(ReplicationDestination),
+      status: optionalKey(ReplicationBackfillStatus),
+      startedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
 );
@@ -2987,19 +2742,17 @@ export type StopReplicationBackfillResponse =
   typeof StopReplicationBackfillResponse.Type;
 
 export const ReplicationBackfillSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     replicationBackfillId: ReplicationBackfillId,
     destination: ReplicationDestination,
     status: ReplicationBackfillStatus,
-    failureCode: Schema.optionalKey(Schema.String),
-    progress: Schema.optionalKey(ReplicationBackfillProgress),
-    startedAt: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    failureCode: optionalKey(Schema_String),
+    progress: optionalKey(ReplicationBackfillProgress),
+    startedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    endedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    endedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ReplicationBackfillSummary" }),
 );
@@ -3008,12 +2761,10 @@ export type ReplicationBackfillSummary = typeof ReplicationBackfillSummary.Type;
 
 export const DescribeImageReplicationStatusResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      repositoryName: Schema.optionalKey(RepositoryName),
-      imageId: Schema.optionalKey(ImageIdentifier),
-      replicationStatuses: Schema.optionalKey(
-        Schema.Array(ImageReplicationStatus),
-      ),
+    Struct({
+      repositoryName: optionalKey(RepositoryName),
+      imageId: optionalKey(ImageIdentifier),
+      replicationStatuses: optionalKey(Schema_Array(ImageReplicationStatus)),
     }),
   );
 
@@ -3021,52 +2772,42 @@ export type DescribeImageReplicationStatusResponse =
   typeof DescribeImageReplicationStatusResponse.Type;
 
 export const StartImageScanResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
-    repositoryName: Schema.optionalKey(RepositoryName),
-    imageId: Schema.optionalKey(ImageIdentifier),
-    imageScanStatus: Schema.optionalKey(ImageScanStatus),
+  Struct({
+    registryId: optionalKey(RegistryId),
+    repositoryName: optionalKey(RepositoryName),
+    imageId: optionalKey(ImageIdentifier),
+    imageScanStatus: optionalKey(ImageScanStatus),
   }),
 );
 
 export type StartImageScanResponse = typeof StartImageScanResponse.Type;
 
 export const ImageDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
-    repositoryName: Schema.optionalKey(RepositoryName),
-    imageDigest: Schema.optionalKey(Schema.String),
-    imageTags: Schema.optionalKey(Schema.Array(ImageTag)),
-    imageSizeInBytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    registryId: optionalKey(RegistryId),
+    repositoryName: optionalKey(RepositoryName),
+    imageDigest: optionalKey(Schema_String),
+    imageTags: optionalKey(Schema_Array(ImageTag)),
+    imageSizeInBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    imagePushedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    imagePushedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    imageScanStatus: Schema.optionalKey(ImageScanStatus),
-    imageScanFindingsSummary: Schema.optionalKey(ImageScanFindingsSummary),
-    imageManifestMediaType: Schema.optionalKey(Schema.String),
-    artifactMediaType: Schema.optionalKey(Schema.String),
-    lastRecordedPullTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    imageScanStatus: optionalKey(ImageScanStatus),
+    imageScanFindingsSummary: optionalKey(ImageScanFindingsSummary),
+    imageManifestMediaType: optionalKey(Schema_String),
+    artifactMediaType: optionalKey(Schema_String),
+    lastRecordedPullTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    subjectManifestDigest: Schema.optionalKey(Schema.String),
-    imageStatus: Schema.optionalKey(ImageStatus),
-    lastArchivedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    subjectManifestDigest: optionalKey(Schema_String),
+    imageStatus: optionalKey(ImageStatus),
+    lastArchivedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    lastActivatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    lastActivatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ImageDetail" }),
 );
@@ -3075,11 +2816,11 @@ export type ImageDetail = typeof ImageDetail.Type;
 
 export const DescribeImageSigningStatusResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      repositoryName: Schema.optionalKey(RepositoryName),
-      imageId: Schema.optionalKey(ImageIdentifier),
-      registryId: Schema.optionalKey(RegistryId),
-      signingStatuses: Schema.optionalKey(Schema.Array(ImageSigningStatus)),
+    Struct({
+      repositoryName: optionalKey(RepositoryName),
+      imageId: optionalKey(ImageIdentifier),
+      registryId: optionalKey(RegistryId),
+      signingStatuses: optionalKey(Schema_Array(ImageSigningStatus)),
     }),
   );
 
@@ -3088,32 +2829,25 @@ export type DescribeImageSigningStatusResponse =
 
 export const GetLifecyclePolicyPreviewRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
+    Struct({
+      registryId: optionalKey(RegistryId),
       repositoryName: RepositoryName,
-      imageIds: Schema.optionalKey(
-        Schema.Array(ImageIdentifier).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
-        ),
+      imageIds: optionalKey(
+        Schema_Array(ImageIdentifier).check(isMinLength(1), isMaxLength(100)),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
-      maxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      nextToken: optionalKey(Schema_String),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      filter: Schema.optionalKey(LifecyclePolicyPreviewFilter),
+      filter: optionalKey(LifecyclePolicyPreviewFilter),
     }),
   );
 
@@ -3121,54 +2855,47 @@ export type GetLifecyclePolicyPreviewRequest =
   typeof GetLifecyclePolicyPreviewRequest.Type;
 
 export const DescribeImagesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
+  Struct({
+    registryId: optionalKey(RegistryId),
     repositoryName: RepositoryName,
-    imageIds: Schema.optionalKey(
-      Schema.Array(ImageIdentifier).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
+    imageIds: optionalKey(
+      Schema_Array(ImageIdentifier).check(isMinLength(1), isMaxLength(100)),
     ),
-    nextToken: Schema.optionalKey(Schema.String),
-    maxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    nextToken: optionalKey(Schema_String),
+    maxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    filter: Schema.optionalKey(DescribeImagesFilter),
+    filter: optionalKey(DescribeImagesFilter),
   }),
 );
 
 export type DescribeImagesRequest = typeof DescribeImagesRequest.Type;
 
 export const ListImagesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
+  Struct({
+    registryId: optionalKey(RegistryId),
     repositoryName: RepositoryName,
-    nextToken: Schema.optionalKey(Schema.String),
-    maxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    nextToken: optionalKey(Schema_String),
+    maxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    filter: Schema.optionalKey(ListImagesFilter),
+    filter: optionalKey(ListImagesFilter),
   }),
 );
 
@@ -3176,8 +2903,8 @@ export type ListImagesRequest = typeof ListImagesRequest.Type;
 
 export const GetAuthorizationTokenResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      authorizationData: Schema.optionalKey(Schema.Array(AuthorizationData)),
+    Struct({
+      authorizationData: optionalKey(Schema_Array(AuthorizationData)),
     }),
 );
 
@@ -3185,19 +2912,19 @@ export type GetAuthorizationTokenResponse =
   typeof GetAuthorizationTokenResponse.Type;
 
 export const ListImageReferrersRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
+  Struct({
+    registryId: optionalKey(RegistryId),
     repositoryName: RepositoryName,
     subjectId: SubjectIdentifier,
-    filter: Schema.optionalKey(ListImageReferrersFilter),
-    nextToken: Schema.optionalKey(Schema.String),
-    maxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    filter: optionalKey(ListImageReferrersFilter),
+    nextToken: optionalKey(Schema_String),
+    maxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(50).annotate({
+        isLessThanOrEqualTo(50).annotate({
           expected: "a value less than or equal to 50",
         }),
       ),
@@ -3208,9 +2935,9 @@ export const ListImageReferrersRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListImageReferrersRequest = typeof ListImageReferrersRequest.Type;
 
 export const ListImageReferrersResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    referrers: Schema.optionalKey(Schema.Array(ImageReferrer)),
-    nextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    referrers: optionalKey(Schema_Array(ImageReferrer)),
+    nextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -3218,21 +2945,15 @@ export type ListImageReferrersResponse = typeof ListImageReferrersResponse.Type;
 
 export const RepositoryScanningConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      repositoryArn: Schema.optionalKey(Schema.String),
-      repositoryName: Schema.optionalKey(RepositoryName),
-      scanOnPush: Schema.optionalKey(
-        Schema.Boolean.annotate({ default: false }),
-      ),
-      scanFrequency: Schema.optionalKey(ScanFrequency),
-      appliedScanFilters: Schema.optionalKey(
-        Schema.Array(ScanningRepositoryFilter).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
+    Struct({
+      repositoryArn: optionalKey(Schema_String),
+      repositoryName: optionalKey(RepositoryName),
+      scanOnPush: optionalKey(Schema_Boolean.annotate({ default: false })),
+      scanFrequency: optionalKey(ScanFrequency),
+      appliedScanFilters: optionalKey(
+        Schema_Array(ScanningRepositoryFilter).check(
+          isMinLength(0),
+          isMaxLength(100),
         ),
       ),
     }).annotate({ identifier: "RepositoryScanningConfiguration" }),
@@ -3242,15 +2963,11 @@ export type RepositoryScanningConfiguration =
   typeof RepositoryScanningConfiguration.Type;
 
 export const RegistryScanningRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     scanFrequency: ScanFrequency,
-    repositoryFilters: Schema.Array(ScanningRepositoryFilter).check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
+    repositoryFilters: Schema_Array(ScanningRepositoryFilter).check(
+      isMinLength(0),
+      isMaxLength(100),
     ),
   }).annotate({ identifier: "RegistryScanningRule" }),
 );
@@ -3259,24 +2976,22 @@ export type RegistryScanningRule = typeof RegistryScanningRule.Type;
 
 export const LifecyclePolicyPreviewResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      imageTags: Schema.optionalKey(Schema.Array(ImageTag)),
-      imageDigest: Schema.optionalKey(Schema.String),
-      imagePushedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      imageTags: optionalKey(Schema_Array(ImageTag)),
+      imageDigest: optionalKey(Schema_String),
+      imagePushedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      action: Schema.optionalKey(LifecyclePolicyRuleAction),
-      appliedRulePriority: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      action: optionalKey(LifecyclePolicyRuleAction),
+      appliedRulePriority: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      storageClass: Schema.optionalKey(LifecyclePolicyStorageClass),
+      storageClass: optionalKey(LifecyclePolicyStorageClass),
     }).annotate({ identifier: "LifecyclePolicyPreviewResult" }),
 );
 
@@ -3285,17 +3000,17 @@ export type LifecyclePolicyPreviewResult =
 
 export const LifecyclePolicyPreviewSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      expiringImageTotalCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      expiringImageTotalCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
-      transitioningImageTotalCounts: Schema.optionalKey(
-        Schema.Array(TransitioningImageTotalCount),
+      transitioningImageTotalCounts: optionalKey(
+        Schema_Array(TransitioningImageTotalCount),
       ),
     }).annotate({ identifier: "LifecyclePolicyPreviewSummary" }),
 );
@@ -3304,16 +3019,12 @@ export type LifecyclePolicyPreviewSummary =
   typeof LifecyclePolicyPreviewSummary.Type;
 
 export const SigningRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     signingProfileArn: SigningProfileArn,
-    repositoryFilters: Schema.optionalKey(
-      Schema.Array(SigningRepositoryFilter).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+    repositoryFilters: optionalKey(
+      Schema_Array(SigningRepositoryFilter).check(
+        isMinLength(1),
+        isMaxLength(100),
       ),
     ),
   }).annotate({ identifier: "SigningRule" }),
@@ -3322,20 +3033,13 @@ export const SigningRule = /* @__PURE__ */ initializeSchema(() =>
 export type SigningRule = typeof SigningRule.Type;
 
 export const ImageScanFinding = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(Schema.String),
-    description: Schema.optionalKey(Schema.String),
-    uri: Schema.optionalKey(Schema.String),
-    severity: Schema.optionalKey(FindingSeverity),
-    attributes: Schema.optionalKey(
-      Schema.Array(Attribute).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+  Struct({
+    name: optionalKey(Schema_String),
+    description: optionalKey(Schema_String),
+    uri: optionalKey(Schema_String),
+    severity: optionalKey(FindingSeverity),
+    attributes: optionalKey(
+      Schema_Array(Attribute).check(isMinLength(0), isMaxLength(50)),
     ),
   }).annotate({ identifier: "ImageScanFinding" }),
 );
@@ -3343,68 +3047,51 @@ export const ImageScanFinding = /* @__PURE__ */ initializeSchema(() =>
 export type ImageScanFinding = typeof ImageScanFinding.Type;
 
 export const ReplicationRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    destinations: Schema.Array(ReplicationDestination).check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
+  Struct({
+    destinations: Schema_Array(ReplicationDestination).check(
+      isMinLength(0),
+      isMaxLength(100),
     ),
-    repositoryFilters: Schema.optionalKey(
-      Schema.Array(RepositoryFilter).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
+    repositoryFilters: optionalKey(
+      Schema_Array(RepositoryFilter).check(isMinLength(1), isMaxLength(100)),
     ),
+    deleteReplication: optionalKey(DeleteReplication),
   }).annotate({ identifier: "ReplicationRule" }),
 );
 
 export type ReplicationRule = typeof ReplicationRule.Type;
 
 export const ScoreDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    cvss: Schema.optionalKey(CvssScoreDetails),
+  Struct({
+    cvss: optionalKey(CvssScoreDetails),
   }).annotate({ identifier: "ScoreDetails" }),
 );
 
 export type ScoreDetails = typeof ScoreDetails.Type;
 
 export const BatchDeleteImageResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    imageIds: Schema.optionalKey(
-      Schema.Array(ImageIdentifier).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
+  Struct({
+    imageIds: optionalKey(
+      Schema_Array(ImageIdentifier).check(isMinLength(1), isMaxLength(100)),
     ),
-    failures: Schema.optionalKey(Schema.Array(ImageFailure)),
+    failures: optionalKey(Schema_Array(ImageFailure)),
   }),
 );
 
 export type BatchDeleteImageResponse = typeof BatchDeleteImageResponse.Type;
 
 export const BatchGetImageResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    images: Schema.optionalKey(Schema.Array(Image)),
-    failures: Schema.optionalKey(Schema.Array(ImageFailure)),
+  Struct({
+    images: optionalKey(Schema_Array(Image)),
+    failures: optionalKey(Schema_Array(ImageFailure)),
   }),
 );
 
 export type BatchGetImageResponse = typeof BatchGetImageResponse.Type;
 
 export const PutImageResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    image: Schema.optionalKey(Image),
+  Struct({
+    image: optionalKey(Image),
   }),
 );
 
@@ -3412,25 +3099,21 @@ export type PutImageResponse = typeof PutImageResponse.Type;
 
 export const DescribeReplicationBackfillResultsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      replicationBackfillId: Schema.optionalKey(ReplicationBackfillId),
-      destination: Schema.optionalKey(ReplicationDestination),
-      status: Schema.optionalKey(ReplicationBackfillStatus),
-      failureCode: Schema.optionalKey(Schema.String),
-      progress: Schema.optionalKey(ReplicationBackfillProgress),
-      results: Schema.optionalKey(Schema.Array(ReplicationBackfillResult)),
-      startedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      replicationBackfillId: optionalKey(ReplicationBackfillId),
+      destination: optionalKey(ReplicationDestination),
+      status: optionalKey(ReplicationBackfillStatus),
+      failureCode: optionalKey(Schema_String),
+      progress: optionalKey(ReplicationBackfillProgress),
+      results: optionalKey(Schema_Array(ReplicationBackfillResult)),
+      startedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      endedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      endedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3438,19 +3121,19 @@ export type DescribeReplicationBackfillResultsResponse =
   typeof DescribeReplicationBackfillResultsResponse.Type;
 
 export const Resource = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    details: Schema.optionalKey(ResourceDetails),
-    id: Schema.optionalKey(Schema.String),
-    tags: Schema.optionalKey(Tags),
-    type: Schema.optionalKey(Schema.String),
+  Struct({
+    details: optionalKey(ResourceDetails),
+    id: optionalKey(Schema_String),
+    tags: optionalKey(Tags),
+    type: optionalKey(Schema_String),
   }).annotate({ identifier: "Resource" }),
 );
 
 export type Resource = typeof Resource.Type;
 
 export const CreateRepositoryResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    repository: Schema.optionalKey(Repository),
+  Struct({
+    repository: optionalKey(Repository),
   }),
 );
 
@@ -3462,9 +3145,9 @@ export type DeleteRepositoryResponse = typeof DeleteRepositoryResponse.Type;
 
 export const DescribeRepositoriesResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      repositories: Schema.optionalKey(Schema.Array(Repository)),
-      nextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      repositories: optionalKey(Schema_Array(Repository)),
+      nextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -3473,11 +3156,9 @@ export type DescribeRepositoriesResponse =
 
 export const CreateRepositoryCreationTemplateResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      repositoryCreationTemplate: Schema.optionalKey(
-        RepositoryCreationTemplate,
-      ),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      repositoryCreationTemplate: optionalKey(RepositoryCreationTemplate),
     }),
   );
 
@@ -3492,12 +3173,12 @@ export type DeleteRepositoryCreationTemplateResponse =
 
 export const DescribeRepositoryCreationTemplatesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      repositoryCreationTemplates: Schema.optionalKey(
-        Schema.Array(RepositoryCreationTemplate),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      repositoryCreationTemplates: optionalKey(
+        Schema_Array(RepositoryCreationTemplate),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3512,10 +3193,10 @@ export type UpdateRepositoryCreationTemplateResponse =
 
 export const ListReplicationBackfillsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      backfills: Schema.optionalKey(Schema.Array(ReplicationBackfillSummary)),
-      nextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      backfills: optionalKey(Schema_Array(ReplicationBackfillSummary)),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3523,9 +3204,9 @@ export type ListReplicationBackfillsResponse =
   typeof ListReplicationBackfillsResponse.Type;
 
 export const DescribeImagesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    imageDetails: Schema.optionalKey(Schema.Array(ImageDetail)),
-    nextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    imageDetails: optionalKey(Schema_Array(ImageDetail)),
+    nextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -3533,12 +3214,12 @@ export type DescribeImagesResponse = typeof DescribeImagesResponse.Type;
 
 export const BatchGetRepositoryScanningConfigurationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      scanningConfigurations: Schema.optionalKey(
-        Schema.Array(RepositoryScanningConfiguration),
+    Struct({
+      scanningConfigurations: optionalKey(
+        Schema_Array(RepositoryScanningConfiguration),
       ),
-      failures: Schema.optionalKey(
-        Schema.Array(RepositoryScanningConfigurationFailure),
+      failures: optionalKey(
+        Schema_Array(RepositoryScanningConfigurationFailure),
       ),
     }),
   );
@@ -3548,16 +3229,12 @@ export type BatchGetRepositoryScanningConfigurationResponse =
 
 export const PutRegistryScanningConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      scanType: Schema.optionalKey(ScanType),
-      rules: Schema.optionalKey(
-        Schema.Array(RegistryScanningRule).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(2).annotate({
-            expected: "a value with a length of at most 2",
-          }),
+    Struct({
+      scanType: optionalKey(ScanType),
+      rules: optionalKey(
+        Schema_Array(RegistryScanningRule).check(
+          isMinLength(0),
+          isMaxLength(2),
         ),
       ),
     }),
@@ -3568,16 +3245,12 @@ export type PutRegistryScanningConfigurationRequest =
 
 export const RegistryScanningConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      scanType: Schema.optionalKey(ScanType),
-      rules: Schema.optionalKey(
-        Schema.Array(RegistryScanningRule).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(2).annotate({
-            expected: "a value with a length of at most 2",
-          }),
+    Struct({
+      scanType: optionalKey(ScanType),
+      rules: optionalKey(
+        Schema_Array(RegistryScanningRule).check(
+          isMinLength(0),
+          isMaxLength(2),
         ),
       ),
     }).annotate({ identifier: "RegistryScanningConfiguration" }),
@@ -3588,16 +3261,14 @@ export type RegistryScanningConfiguration =
 
 export const GetLifecyclePolicyPreviewResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      repositoryName: Schema.optionalKey(RepositoryName),
-      lifecyclePolicyText: Schema.optionalKey(LifecyclePolicyText),
-      status: Schema.optionalKey(LifecyclePolicyPreviewStatus),
-      nextToken: Schema.optionalKey(Schema.String),
-      previewResults: Schema.optionalKey(
-        Schema.Array(LifecyclePolicyPreviewResult),
-      ),
-      summary: Schema.optionalKey(LifecyclePolicyPreviewSummary),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      repositoryName: optionalKey(RepositoryName),
+      lifecyclePolicyText: optionalKey(LifecyclePolicyText),
+      status: optionalKey(LifecyclePolicyPreviewStatus),
+      nextToken: optionalKey(Schema_String),
+      previewResults: optionalKey(Schema_Array(LifecyclePolicyPreviewResult)),
+      summary: optionalKey(LifecyclePolicyPreviewSummary),
     }),
   );
 
@@ -3605,72 +3276,50 @@ export type GetLifecyclePolicyPreviewResponse =
   typeof GetLifecyclePolicyPreviewResponse.Type;
 
 export const SigningConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    rules: Schema.Array(SigningRule).check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-      Schema.isMaxLength(10).annotate({
-        expected: "a value with a length of at most 10",
-      }),
-    ),
+  Struct({
+    rules: Schema_Array(SigningRule).check(isMinLength(0), isMaxLength(10)),
   }).annotate({ identifier: "SigningConfiguration" }),
 );
 
 export type SigningConfiguration = typeof SigningConfiguration.Type;
 
 export const ReplicationConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    rules: Schema.Array(ReplicationRule).check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-      Schema.isMaxLength(25).annotate({
-        expected: "a value with a length of at most 25",
-      }),
-    ),
+  Struct({
+    rules: Schema_Array(ReplicationRule).check(isMinLength(0), isMaxLength(25)),
   }).annotate({ identifier: "ReplicationConfiguration" }),
 );
 
 export type ReplicationConfiguration = typeof ReplicationConfiguration.Type;
 
 export const EnhancedImageScanFinding = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    awsAccountId: Schema.optionalKey(RegistryId),
-    description: Schema.optionalKey(Schema.String),
-    findingArn: Schema.optionalKey(Schema.String),
-    firstObservedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    awsAccountId: optionalKey(RegistryId),
+    description: optionalKey(Schema_String),
+    findingArn: optionalKey(Schema_String),
+    firstObservedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    lastObservedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    packageVulnerabilityDetails: optionalKey(PackageVulnerabilityDetails),
+    remediation: optionalKey(Remediation),
+    resources: optionalKey(Schema_Array(Resource)),
+    score: optionalKey(
+      Schema_Number.annotate({ format: "double", default: 0 }).check(
+        Schema_isFinite(),
       ),
     ),
-    lastObservedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    scoreDetails: optionalKey(ScoreDetails),
+    severity: optionalKey(Schema_String),
+    status: optionalKey(Schema_String),
+    title: optionalKey(Schema_String),
+    type: optionalKey(Schema_String),
+    updatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    packageVulnerabilityDetails: Schema.optionalKey(
-      PackageVulnerabilityDetails,
-    ),
-    remediation: Schema.optionalKey(Remediation),
-    resources: Schema.optionalKey(Schema.Array(Resource)),
-    score: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double", default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    scoreDetails: Schema.optionalKey(ScoreDetails),
-    severity: Schema.optionalKey(Schema.String),
-    status: Schema.optionalKey(Schema.String),
-    title: Schema.optionalKey(Schema.String),
-    type: Schema.optionalKey(Schema.String),
-    updatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    fixAvailable: Schema.optionalKey(Schema.String),
-    exploitAvailable: Schema.optionalKey(Schema.String),
+    fixAvailable: optionalKey(Schema_String),
+    exploitAvailable: optionalKey(Schema_String),
   }).annotate({ identifier: "EnhancedImageScanFinding" }),
 );
 
@@ -3678,9 +3327,9 @@ export type EnhancedImageScanFinding = typeof EnhancedImageScanFinding.Type;
 
 export const GetRegistryScanningConfigurationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      scanningConfiguration: Schema.optionalKey(RegistryScanningConfiguration),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      scanningConfiguration: optionalKey(RegistryScanningConfiguration),
     }),
   );
 
@@ -3689,10 +3338,8 @@ export type GetRegistryScanningConfigurationResponse =
 
 export const PutRegistryScanningConfigurationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryScanningConfiguration: Schema.optionalKey(
-        RegistryScanningConfiguration,
-      ),
+    Struct({
+      registryScanningConfiguration: optionalKey(RegistryScanningConfiguration),
     }),
   );
 
@@ -3701,9 +3348,9 @@ export type PutRegistryScanningConfigurationResponse =
 
 export const DeleteSigningConfigurationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      signingConfiguration: Schema.optionalKey(SigningConfiguration),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      signingConfiguration: optionalKey(SigningConfiguration),
     }),
   );
 
@@ -3718,7 +3365,7 @@ export type GetSigningConfigurationResponse =
 
 export const PutSigningConfigurationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       signingConfiguration: SigningConfiguration,
     }),
 );
@@ -3728,8 +3375,8 @@ export type PutSigningConfigurationRequest =
 
 export const PutSigningConfigurationResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      signingConfiguration: Schema.optionalKey(SigningConfiguration),
+    Struct({
+      signingConfiguration: optionalKey(SigningConfiguration),
     }),
 );
 
@@ -3737,9 +3384,9 @@ export type PutSigningConfigurationResponse =
   typeof PutSigningConfigurationResponse.Type;
 
 export const DescribeRegistryResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    registryId: Schema.optionalKey(RegistryId),
-    replicationConfiguration: Schema.optionalKey(ReplicationConfiguration),
+  Struct({
+    registryId: optionalKey(RegistryId),
+    replicationConfiguration: optionalKey(ReplicationConfiguration),
   }),
 );
 
@@ -3747,7 +3394,7 @@ export type DescribeRegistryResponse = typeof DescribeRegistryResponse.Type;
 
 export const PutReplicationConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       replicationConfiguration: ReplicationConfiguration,
     }),
   );
@@ -3757,8 +3404,8 @@ export type PutReplicationConfigurationRequest =
 
 export const PutReplicationConfigurationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      replicationConfiguration: Schema.optionalKey(ReplicationConfiguration),
+    Struct({
+      replicationConfiguration: optionalKey(ReplicationConfiguration),
     }),
   );
 
@@ -3766,22 +3413,16 @@ export type PutReplicationConfigurationResponse =
   typeof PutReplicationConfigurationResponse.Type;
 
 export const ImageScanFindings = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    imageScanCompletedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    imageScanCompletedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    vulnerabilitySourceUpdatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    vulnerabilitySourceUpdatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    findingSeverityCounts: Schema.optionalKey(FindingSeverityCounts),
-    findings: Schema.optionalKey(Schema.Array(ImageScanFinding)),
-    enhancedFindings: Schema.optionalKey(
-      Schema.Array(EnhancedImageScanFinding),
-    ),
+    findingSeverityCounts: optionalKey(FindingSeverityCounts),
+    findings: optionalKey(Schema_Array(ImageScanFinding)),
+    enhancedFindings: optionalKey(Schema_Array(EnhancedImageScanFinding)),
   }).annotate({ identifier: "ImageScanFindings" }),
 );
 
@@ -3789,13 +3430,13 @@ export type ImageScanFindings = typeof ImageScanFindings.Type;
 
 export const DescribeImageScanFindingsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      registryId: Schema.optionalKey(RegistryId),
-      repositoryName: Schema.optionalKey(RepositoryName),
-      imageId: Schema.optionalKey(ImageIdentifier),
-      imageScanStatus: Schema.optionalKey(ImageScanStatus),
-      imageScanFindings: Schema.optionalKey(ImageScanFindings),
-      nextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      registryId: optionalKey(RegistryId),
+      repositoryName: optionalKey(RepositoryName),
+      imageId: optionalKey(ImageIdentifier),
+      imageScanStatus: optionalKey(ImageScanStatus),
+      imageScanFindings: optionalKey(ImageScanFindings),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 

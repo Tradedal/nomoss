@@ -4,48 +4,52 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { Function as Fn } from "effect";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPropertyNames,
+  Json,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPropertyNames as Schema_isPropertyNames,
-  Json as Schema_Json,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 import {
   schemaPattern,
   schemaPattern_2,
   schemaPattern_4,
+  schemaPattern_5,
   schemaPattern_6,
-  schemaPattern_7,
   schemaPattern_8,
+  schemaPattern_11,
+  schemaPattern_12,
+  schemaPattern_13,
+  schemaPattern_14,
 } from "./schemaPatterns.js";
 
 const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 
 export const UnprocessedAutomationRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RuleArn: Schema_optionalKey(
+  Struct({
+    RuleArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    ErrorCode: Schema_optionalKey(
+    ErrorCode: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    ErrorMessage: Schema_optionalKey(
+    ErrorMessage: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "UnprocessedAutomationRule" }),
@@ -55,7 +59,7 @@ export type UnprocessedAutomationRule = typeof UnprocessedAutomationRule.Type;
 
 export const StandardsControlAssociationId = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       SecurityControlId: Schema_String.check(schemaPattern),
       StandardsArn: Schema_String.check(schemaPattern),
     }).annotate({ identifier: "StandardsControlAssociationId" }),
@@ -65,7 +69,7 @@ export type StandardsControlAssociationId =
   typeof StandardsControlAssociationId.Type;
 
 export const ImportFindingsError = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Id: Schema_String.check(schemaPattern),
     ErrorCode: Schema_String.check(schemaPattern),
     ErrorMessage: Schema_String.check(schemaPattern),
@@ -76,7 +80,7 @@ export type ImportFindingsError = typeof ImportFindingsError.Type;
 
 export const AwsSecurityFindingIdentifier = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Id: Schema_String.check(schemaPattern),
       ProductArn: Schema_String.check(schemaPattern),
     }).annotate({ identifier: "AwsSecurityFindingIdentifier" }),
@@ -86,7 +90,7 @@ export type AwsSecurityFindingIdentifier =
   typeof AwsSecurityFindingIdentifier.Type;
 
 export const NoteUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Text: Schema_String.check(schemaPattern),
     UpdatedBy: Schema_String.check(schemaPattern),
   }).annotate({ identifier: "NoteUpdate" }),
@@ -102,7 +106,7 @@ export type VerificationState = typeof VerificationState.Type;
 
 export const FieldMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String.check(schemaPattern)).check(
-    Schema_isPropertyNames(Schema_String.check(schemaPattern)).annotate({
+    isPropertyNames(Schema_String.check(schemaPattern)).annotate({
       identifier: "FieldMap",
       expected: "an object with property names matching the schema",
     }),
@@ -112,7 +116,7 @@ export const FieldMap = /* @__PURE__ */ initializeSchema(() =>
 export type FieldMap = typeof FieldMap.Type;
 
 export const RelatedFinding = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ProductArn: Schema_String.check(schemaPattern),
     Id: Schema_String.check(schemaPattern),
   }).annotate({ identifier: "RelatedFinding" }),
@@ -121,7 +125,7 @@ export const RelatedFinding = /* @__PURE__ */ initializeSchema(() =>
 export type RelatedFinding = typeof RelatedFinding.Type;
 
 export const OcsfFindingIdentifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     CloudAccountUid: Schema_String.check(schemaPattern),
     FindingInfoUid: Schema_String.check(schemaPattern),
     MetadataProductUid: Schema_String.check(schemaPattern),
@@ -139,19 +143,17 @@ export type ExportStatus = typeof ExportStatus.Type;
 export const TagMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMinCodePoints(0), Schema_isMaxCodePoints(256)),
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
   ).check(
-    Schema_isMinProperties(1).annotate({
-      expected: "a value with at least 1 entry",
-    }),
-    Schema_isMaxProperties(50).annotate({
+    isMinProperties(1).annotate({ expected: "a value with at least 1 entry" }),
+    isMaxProperties(50).annotate({
       expected: "a value with at most 50 entries",
     }),
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
-        schemaPattern_6,
+        isMinLength(1),
+        isMaxCodePoints(128),
+        schemaPattern_11,
       ),
     ).annotate({
       identifier: "TagMap",
@@ -199,9 +201,9 @@ export const EnablementStatus = /* @__PURE__ */ initializeSchema(() =>
 export type EnablementStatus = typeof EnablementStatus.Type;
 
 export const AccountDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: Schema_String,
-    Email: Schema_optionalKey(
+    Email: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AccountDetails" }),
@@ -210,15 +212,60 @@ export const AccountDetails = /* @__PURE__ */ initializeSchema(() =>
 export type AccountDetails = typeof AccountDetails.Type;
 
 export const Result = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AccountId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ProcessingResult: Schema_optionalKey(
+  Struct({
+    AccountId: optionalKey(optionalRestJsonMember(Schema_String)),
+    ProcessingResult: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "Result" }),
 );
 
 export type Result = typeof Result.Type;
+
+export const DeploymentParameter = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Key: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    Value: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+  }).annotate({ identifier: "DeploymentParameter" }),
+);
+
+export type DeploymentParameter = typeof DeploymentParameter.Type;
+
+export const AutoDeploymentMode = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "AutoDeploymentMode" }),
+);
+
+export type AutoDeploymentMode = typeof AutoDeploymentMode.Type;
+
+export const DeploymentStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "DeploymentStatus" }),
+);
+
+export type DeploymentStatus = typeof DeploymentStatus.Type;
+
+export const TenantDataItem = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Key: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    Value: Schema_String.annotate({ format: "password" }).check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+    ),
+  }).annotate({ identifier: "TenantDataItem" }),
+);
+
+export type TenantDataItem = typeof TenantDataItem.Type;
+
+export const EncryptionKeyType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "EncryptionKeyType" }),
+);
+
+export type EncryptionKeyType = typeof EncryptionKeyType.Type;
+
+export const TenantStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "TenantStatus" }),
+);
+
+export type TenantStatus = typeof TenantStatus.Type;
 
 export const TicketCreationMode = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "TicketCreationMode" }),
@@ -227,7 +274,7 @@ export const TicketCreationMode = /* @__PURE__ */ initializeSchema(() =>
 export type TicketCreationMode = typeof TicketCreationMode.Type;
 
 export const ActionTarget = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ActionTargetArn: Schema_String.check(schemaPattern),
     Name: Schema_String.check(schemaPattern),
     Description: Schema_String.check(schemaPattern),
@@ -248,6 +295,12 @@ export const AutoEnableStandards = /* @__PURE__ */ initializeSchema(() =>
 
 export type AutoEnableStandards = typeof AutoEnableStandards.Type;
 
+export const SecurityHubPlan = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "SecurityHubPlan" }),
+);
+
+export type SecurityHubPlan = typeof SecurityHubPlan.Type;
+
 export const StandardsProvider = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "StandardsProvider" }),
 );
@@ -267,15 +320,15 @@ export const FeatureName = /* @__PURE__ */ initializeSchema(() =>
 export type FeatureName = typeof FeatureName.Type;
 
 export const Invitation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AccountId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    InvitationId: Schema_optionalKey(
+  Struct({
+    AccountId: optionalKey(optionalRestJsonMember(Schema_String)),
+    InvitationId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    InvitedAt: Schema_optionalKey(
+    InvitedAt: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    MemberStatus: Schema_optionalKey(
+    MemberStatus: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "Invitation" }),
@@ -284,15 +337,15 @@ export const Invitation = /* @__PURE__ */ initializeSchema(() =>
 export type Invitation = typeof Invitation.Type;
 
 export const Target = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         AccountId: Schema_String.check(schemaPattern),
       }).annotate({ title: "AccountId" }),
-      Schema_Struct({
+      Struct({
         OrganizationalUnitId: Schema_String.check(schemaPattern),
       }).annotate({ title: "OrganizationalUnitId" }),
-      Schema_Struct({
+      Struct({
         RootId: Schema_String.check(schemaPattern),
       }).annotate({ title: "RootId" }),
     ],
@@ -351,24 +404,24 @@ export const GranularityField = /* @__PURE__ */ initializeSchema(() =>
 export type GranularityField = typeof GranularityField.Type;
 
 export const Member = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AccountId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Email: Schema_optionalKey(
+  Struct({
+    AccountId: optionalKey(optionalRestJsonMember(Schema_String)),
+    Email: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    MasterId: Schema_optionalKey(
+    MasterId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    AdministratorId: Schema_optionalKey(
+    AdministratorId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    MemberStatus: Schema_optionalKey(
+    MemberStatus: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    InvitedAt: Schema_optionalKey(
+    InvitedAt: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    UpdatedAt: Schema_optionalKey(
+    UpdatedAt: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }).annotate({ identifier: "Member" }),
@@ -383,11 +436,11 @@ export const RecommendationType = /* @__PURE__ */ initializeSchema(() =>
 export type RecommendationType = typeof RecommendationType.Type;
 
 export const RecommendationError = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Code: Schema_optionalKey(
+  Struct({
+    Code: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Message: Schema_optionalKey(
+    Message: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "RecommendationError" }),
@@ -407,9 +460,48 @@ export const GuidanceFormat = /* @__PURE__ */ initializeSchema(() =>
 
 export type GuidanceFormat = typeof GuidanceFormat.Type;
 
+export const SoftwareResourceResult = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    AccountId: Schema_String.check(schemaPattern),
+    ResourceType: Schema_String.check(schemaPattern),
+    Region: Schema_String.check(schemaPattern),
+    ResourceId: Schema_String.check(schemaPattern),
+    ResourceProvider: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
+    ),
+    ResourceOwnerOrgId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
+    ),
+    ResourceOwnerAccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
+    ),
+    ResourceCloudPartition: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
+    ),
+    ResourceRegion: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
+    ),
+  }).annotate({ identifier: "SoftwareResourceResult" }),
+);
+
+export type SoftwareResourceResult = typeof SoftwareResourceResult.Type;
+
+export const SoftwareResult = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    PackageName: Schema_String.check(schemaPattern),
+    PackageVersion: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
+    ),
+    PackageType: Schema_String.check(schemaPattern),
+    ResourceCount: Schema_Number.check(Schema_isFinite()),
+  }).annotate({ identifier: "SoftwareResult" }),
+);
+
+export type SoftwareResult = typeof SoftwareResult.Type;
+
 export const AggregatorV2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AggregatorV2Arn: Schema_optionalKey(
+  Struct({
+    AggregatorV2Arn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AggregatorV2" }),
@@ -418,23 +510,21 @@ export const AggregatorV2 = /* @__PURE__ */ initializeSchema(() =>
 export type AggregatorV2 = typeof AggregatorV2.Type;
 
 export const ConfigurationPolicySummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Arn: Schema_optionalKey(
+  Struct({
+    Arn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Id: Schema_optionalKey(
+    Id: optionalKey(optionalRestJsonMember(Schema_String.check(schemaPattern))),
+    Name: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Name: Schema_optionalKey(
+    Description: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Description: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern)),
-    ),
-    UpdatedAt: Schema_optionalKey(
+    UpdatedAt: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    ServiceEnabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    ServiceEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "ConfigurationPolicySummary" }),
 );
 
@@ -453,7 +543,7 @@ export const ConnectorProviderName = /* @__PURE__ */ initializeSchema(() =>
 export type ConnectorProviderName = typeof ConnectorProviderName.Type;
 
 export const RemediationTrait = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Type: Schema_String.check(schemaPattern),
     Title: Schema_String.check(schemaPattern),
   }).annotate({ identifier: "RemediationTrait" }),
@@ -462,8 +552,8 @@ export const RemediationTrait = /* @__PURE__ */ initializeSchema(() =>
 export type RemediationTrait = typeof RemediationTrait.Type;
 
 export const FindingAggregator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FindingAggregatorArn: Schema_optionalKey(
+  Struct({
+    FindingAggregatorArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "FindingAggregator" }),
@@ -483,6 +573,24 @@ export const SecurityControlsProvider = /* @__PURE__ */ initializeSchema(() =>
 
 export type SecurityControlsProvider = typeof SecurityControlsProvider.Type;
 
+export const ProvisioningStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ProvisioningStatus" }),
+);
+
+export type ProvisioningStatus = typeof ProvisioningStatus.Type;
+
+export const ProviderParameter = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Key: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    Value: Schema_String.annotate({ format: "password" }).check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+    ),
+  }).annotate({ identifier: "ProviderParameter" }),
+);
+
+export type ProviderParameter = typeof ProviderParameter.Type;
+
 export const RecordState = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "RecordState" }),
 );
@@ -497,7 +605,7 @@ export type ControlStatus = typeof ControlStatus.Type;
 
 export const StandardsInputParameterMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String.check(schemaPattern)).check(
-    Schema_isPropertyNames(Schema_String.check(schemaPattern)).annotate({
+    isPropertyNames(Schema_String.check(schemaPattern)).annotate({
       identifier: "StandardsInputParameterMap",
       expected: "an object with property names matching the schema",
     }),
@@ -543,23 +651,23 @@ export const AssociationStatus = /* @__PURE__ */ initializeSchema(() =>
 export type AssociationStatus = typeof AssociationStatus.Type;
 
 export const ProcessDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Path: Schema_optionalKey(
+    Path: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Pid: Schema_optionalKey(
+    Pid: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    ParentPid: Schema_optionalKey(
+    ParentPid: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    LaunchedAt: Schema_optionalKey(
+    LaunchedAt: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    TerminatedAt: Schema_optionalKey(
+    TerminatedAt: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "ProcessDetails" }),
@@ -574,7 +682,7 @@ export const WorkflowState = /* @__PURE__ */ initializeSchema(() =>
 export type WorkflowState = typeof WorkflowState.Type;
 
 export const Note = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Text: Schema_String.check(schemaPattern),
     UpdatedBy: Schema_String.check(schemaPattern),
     UpdatedAt: Schema_String.check(schemaPattern),
@@ -584,36 +692,36 @@ export const Note = /* @__PURE__ */ initializeSchema(() =>
 export type Note = typeof Note.Type;
 
 export const PatchSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Id: Schema_String.check(schemaPattern),
-    InstalledCount: Schema_optionalKey(
+    InstalledCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    MissingCount: Schema_optionalKey(
+    MissingCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    FailedCount: Schema_optionalKey(
+    FailedCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    InstalledOtherCount: Schema_optionalKey(
+    InstalledOtherCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    InstalledRejectedCount: Schema_optionalKey(
+    InstalledRejectedCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    InstalledPendingReboot: Schema_optionalKey(
+    InstalledPendingReboot: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    OperationStartTime: Schema_optionalKey(
+    OperationStartTime: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    OperationEndTime: Schema_optionalKey(
+    OperationEndTime: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    RebootOption: Schema_optionalKey(
+    RebootOption: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Operation: Schema_optionalKey(
+    Operation: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "PatchSummary" }),
@@ -622,14 +730,14 @@ export const PatchSummary = /* @__PURE__ */ initializeSchema(() =>
 export type PatchSummary = typeof PatchSummary.Type;
 
 export const GeneratorDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Description: Schema_optionalKey(
+    Description: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Labels: Schema_optionalKey(
+    Labels: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String.check(schemaPattern))),
     ),
   }).annotate({ identifier: "GeneratorDetails" }),
@@ -660,28 +768,28 @@ export type BatchUpdateFindingsV2UnprocessedFindingErrorCode =
   typeof BatchUpdateFindingsV2UnprocessedFindingErrorCode.Type;
 
 export const NumberFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Gte: Schema_optionalKey(
+  Struct({
+    Gte: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Lte: Schema_optionalKey(
+    Lte: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Eq: Schema_optionalKey(
+    Eq: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Gt: Schema_optionalKey(
+    Gt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Lt: Schema_optionalKey(
+    Lt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -706,14 +814,14 @@ export type AutomationRulesActionTypeV2 =
 
 export const AutomationRulesFindingFieldsUpdateV2 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SeverityId: Schema_optionalKey(
+    Struct({
+      SeverityId: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Comment: Schema_optionalKey(
+      Comment: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      StatusId: Schema_optionalKey(
+      StatusId: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "AutomationRulesFindingFieldsUpdateV2" }),
@@ -724,8 +832,8 @@ export type AutomationRulesFindingFieldsUpdateV2 =
 
 export const ExternalIntegrationConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ConnectorArn: Schema_optionalKey(
+    Struct({
+      ConnectorArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "ExternalIntegrationConfiguration" }),
@@ -736,8 +844,8 @@ export type ExternalIntegrationConfiguration =
 
 export const JiraCloudProviderConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ProjectKey: Schema_optionalKey(
+    Struct({
+      ProjectKey: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "JiraCloudProviderConfiguration" }),
@@ -748,7 +856,7 @@ export type JiraCloudProviderConfiguration =
 
 export const ServiceNowProviderConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       InstanceName: Schema_String.check(schemaPattern),
       SecretArn: Schema_String.check(schemaPattern),
     }).annotate({ identifier: "ServiceNowProviderConfiguration" }),
@@ -758,8 +866,8 @@ export type ServiceNowProviderConfiguration =
   typeof ServiceNowProviderConfiguration.Type;
 
 export const IpFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Cidr: Schema_optionalKey(
+  Struct({
+    Cidr: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "IpFilter" }),
@@ -768,8 +876,8 @@ export const IpFilter = /* @__PURE__ */ initializeSchema(() =>
 export type IpFilter = typeof IpFilter.Type;
 
 export const KeywordFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Value: Schema_optionalKey(
+  Struct({
+    Value: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "KeywordFilter" }),
@@ -778,12 +886,18 @@ export const KeywordFilter = /* @__PURE__ */ initializeSchema(() =>
 export type KeywordFilter = typeof KeywordFilter.Type;
 
 export const BooleanFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Value: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  Struct({
+    Value: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "BooleanFilter" }),
 );
 
 export type BooleanFilter = typeof BooleanFilter.Type;
+
+export const DeploymentTargetType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "DeploymentTargetType" }),
+);
+
+export type DeploymentTargetType = typeof DeploymentTargetType.Type;
 
 export const OrganizationConfigurationConfigurationType =
   /* @__PURE__ */ initializeSchema(() =>
@@ -816,11 +930,11 @@ export const IntegrationV2Type = /* @__PURE__ */ initializeSchema(() =>
 export type IntegrationV2Type = typeof IntegrationV2Type.Type;
 
 export const StandardsManagedBy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Company: Schema_optionalKey(
+  Struct({
+    Company: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Product: Schema_optionalKey(
+    Product: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "StandardsManagedBy" }),
@@ -829,11 +943,11 @@ export const StandardsManagedBy = /* @__PURE__ */ initializeSchema(() =>
 export type StandardsManagedBy = typeof StandardsManagedBy.Type;
 
 export const AwsOrganizationScope = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    OrganizationId: Schema_optionalKey(
+  Struct({
+    OrganizationId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    OrganizationalUnitId: Schema_optionalKey(
+    OrganizationalUnitId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsOrganizationScope" }),
@@ -842,15 +956,12 @@ export const AwsOrganizationScope = /* @__PURE__ */ initializeSchema(() =>
 export type AwsOrganizationScope = typeof AwsOrganizationScope.Type;
 
 export const S3ExportDestination = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BucketArn: Schema_String.check(schemaPattern),
     KmsKeyArn: Schema_String.check(schemaPattern),
-    ObjectPrefix: Schema_optionalKey(
+    ObjectPrefix: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(512),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(512)),
       ),
     ),
   }).annotate({ identifier: "S3ExportDestination" }),
@@ -859,14 +970,14 @@ export const S3ExportDestination = /* @__PURE__ */ initializeSchema(() =>
 export type S3ExportDestination = typeof S3ExportDestination.Type;
 
 export const FindingHistoryUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    UpdatedField: Schema_optionalKey(
+  Struct({
+    UpdatedField: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    OldValue: Schema_optionalKey(
+    OldValue: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    NewValue: Schema_optionalKey(
+    NewValue: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "FindingHistoryUpdate" }),
@@ -881,11 +992,11 @@ export const GroupByField = /* @__PURE__ */ initializeSchema(() =>
 export type GroupByField = typeof GroupByField.Type;
 
 export const GroupByValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FieldValue: Schema_optionalKey(
+  Struct({
+    FieldValue: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Count: Schema_optionalKey(
+    Count: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "GroupByValue" }),
@@ -900,7 +1011,7 @@ export const AllowedOperators = /* @__PURE__ */ initializeSchema(() =>
 export type AllowedOperators = typeof AllowedOperators.Type;
 
 export const InsightResultValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     GroupByAttributeValue: Schema_String.check(schemaPattern),
     Count: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "InsightResultValue" }),
@@ -910,20 +1021,20 @@ export type InsightResultValue = typeof InsightResultValue.Type;
 
 export const UnusedPermissionsRecommendationStep =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      RecommendedAction: Schema_optionalKey(
+    Struct({
+      RecommendedAction: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ExistingPolicy: Schema_optionalKey(
+      ExistingPolicy: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ExistingPolicyId: Schema_optionalKey(
+      ExistingPolicyId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      PolicyUpdatedAt: Schema_optionalKey(
+      PolicyUpdatedAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      RecommendedPolicy: Schema_optionalKey(
+      RecommendedPolicy: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "UnusedPermissionsRecommendationStep" }),
@@ -933,7 +1044,7 @@ export type UnusedPermissionsRecommendationStep =
   typeof UnusedPermissionsRecommendationStep.Type;
 
 export const RemediationOutcome = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResolvedFindingsCount: Schema_Number.check(Schema_isFinite()),
     SeverityReductionFindingsCount: Schema_Number.check(Schema_isFinite()),
     SeverityUnchangedCount: Schema_Number.check(Schema_isFinite()),
@@ -967,7 +1078,7 @@ export const ResourceCategory = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceCategory = typeof ResourceCategory.Type;
 
 export const ResourceTag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: Schema_String.check(schemaPattern),
     Value: Schema_String.check(schemaPattern),
   }).annotate({ identifier: "ResourceTag" }),
@@ -1005,6 +1116,12 @@ export const SecurityControlProperty = /* @__PURE__ */ initializeSchema(() =>
 
 export type SecurityControlProperty = typeof SecurityControlProperty.Type;
 
+export const SoftwareGroupByField = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "SoftwareGroupByField" }),
+);
+
+export type SoftwareGroupByField = typeof SoftwareGroupByField.Type;
+
 export const ExposureSeverity = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "ExposureSeverity" }),
 );
@@ -1031,8 +1148,8 @@ export type AdminStatus = typeof AdminStatus.Type;
 
 export const JiraCloudUpdateConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ProjectKey: Schema_optionalKey(
+    Struct({
+      ProjectKey: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "JiraCloudUpdateConfiguration" }),
@@ -1043,8 +1160,8 @@ export type JiraCloudUpdateConfiguration =
 
 export const ServiceNowUpdateConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      SecretArn: Schema_optionalKey(
+    Struct({
+      SecretArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "ServiceNowUpdateConfiguration" }),
@@ -1060,11 +1177,11 @@ export const StatusReasonCode = /* @__PURE__ */ initializeSchema(() =>
 export type StatusReasonCode = typeof StatusReasonCode.Type;
 
 export const Recommendation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Text: Schema_optionalKey(
+  Struct({
+    Text: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Url: Schema_optionalKey(
+    Url: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "Recommendation" }),
@@ -1091,11 +1208,11 @@ export const NetworkDirection = /* @__PURE__ */ initializeSchema(() =>
 export type NetworkDirection = typeof NetworkDirection.Type;
 
 export const PortRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Begin: Schema_optionalKey(
+  Struct({
+    Begin: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    End: Schema_optionalKey(
+    End: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "PortRange" }),
@@ -1104,17 +1221,17 @@ export const PortRange = /* @__PURE__ */ initializeSchema(() =>
 export type PortRange = typeof PortRange.Type;
 
 export const FilePaths = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FilePath: Schema_optionalKey(
+  Struct({
+    FilePath: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    FileName: Schema_optionalKey(
+    FileName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    ResourceId: Schema_optionalKey(
+    ResourceId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Hash: Schema_optionalKey(
+    Hash: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "FilePaths" }),
@@ -1148,9 +1265,9 @@ export const ComplianceStatus = /* @__PURE__ */ initializeSchema(() =>
 export type ComplianceStatus = typeof ComplianceStatus.Type;
 
 export const StatusReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ReasonCode: Schema_String.check(schemaPattern),
-    Description: Schema_optionalKey(
+    Description: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "StatusReason" }),
@@ -1159,8 +1276,8 @@ export const StatusReason = /* @__PURE__ */ initializeSchema(() =>
 export type StatusReason = typeof StatusReason.Type;
 
 export const AssociatedStandard = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    StandardsId: Schema_optionalKey(
+  Struct({
+    StandardsId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AssociatedStandard" }),
@@ -1169,11 +1286,11 @@ export const AssociatedStandard = /* @__PURE__ */ initializeSchema(() =>
 export type AssociatedStandard = typeof AssociatedStandard.Type;
 
 export const SecurityControlParameter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Value: Schema_optionalKey(
+    Value: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String.check(schemaPattern))),
     ),
   }).annotate({ identifier: "SecurityControlParameter" }),
@@ -1182,38 +1299,38 @@ export const SecurityControlParameter = /* @__PURE__ */ initializeSchema(() =>
 export type SecurityControlParameter = typeof SecurityControlParameter.Type;
 
 export const SoftwarePackage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Version: Schema_optionalKey(
+    Version: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Epoch: Schema_optionalKey(
+    Epoch: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Release: Schema_optionalKey(
+    Release: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Architecture: Schema_optionalKey(
+    Architecture: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    PackageManager: Schema_optionalKey(
+    PackageManager: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    FilePath: Schema_optionalKey(
+    FilePath: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    FixedInVersion: Schema_optionalKey(
+    FixedInVersion: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Remediation: Schema_optionalKey(
+    Remediation: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    SourceLayerHash: Schema_optionalKey(
+    SourceLayerHash: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    SourceLayerArn: Schema_optionalKey(
+    SourceLayerArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "SoftwarePackage" }),
@@ -1222,18 +1339,18 @@ export const SoftwarePackage = /* @__PURE__ */ initializeSchema(() =>
 export type SoftwarePackage = typeof SoftwarePackage.Type;
 
 export const VulnerabilityVendor = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String.check(schemaPattern),
-    Url: Schema_optionalKey(
+    Url: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    VendorSeverity: Schema_optionalKey(
+    VendorSeverity: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    VendorCreatedAt: Schema_optionalKey(
+    VendorCreatedAt: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    VendorUpdatedAt: Schema_optionalKey(
+    VendorUpdatedAt: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "VulnerabilityVendor" }),
@@ -1255,14 +1372,14 @@ export type VulnerabilityExploitAvailable =
   typeof VulnerabilityExploitAvailable.Type;
 
 export const DnsRequestAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Domain: Schema_optionalKey(
+  Struct({
+    Domain: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Protocol: Schema_optionalKey(
+    Protocol: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Blocked: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Blocked: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "DnsRequestAction" }),
 );
 
@@ -1319,52 +1436,52 @@ export type FindingHistoryUpdateSourceType =
   typeof FindingHistoryUpdateSourceType.Type;
 
 export const SeverityTrendsCount = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Unknown: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
     Informational: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
     Low: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
     Medium: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
     High: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
     Critical: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
     Fatal: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
     Other: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
@@ -1374,7 +1491,7 @@ export const SeverityTrendsCount = /* @__PURE__ */ initializeSchema(() =>
 export type SeverityTrendsCount = typeof SeverityTrendsCount.Type;
 
 export const KbArticle = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Title: Schema_String.check(schemaPattern),
     Url: Schema_String.check(schemaPattern),
   }).annotate({ identifier: "KbArticle" }),
@@ -1383,21 +1500,21 @@ export const KbArticle = /* @__PURE__ */ initializeSchema(() =>
 export type KbArticle = typeof KbArticle.Type;
 
 export const RemediationGuidanceContext = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ProblemStatement: Schema_optionalKey(
+  Struct({
+    ProblemStatement: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    RiskAssessment: Schema_optionalKey(
+    RiskAssessment: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    AffectedScope: Schema_optionalKey(
+    AffectedScope: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Prerequisites: Schema_optionalKey(
+    Prerequisites: optionalKey(
       optionalRestJsonMember(
         Schema_Array(Schema_String.check(schemaPattern)).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(50),
+          isMinLength(0),
+          isMaxLength(50),
         ),
       ),
     ),
@@ -1408,29 +1525,29 @@ export type RemediationGuidanceContext = typeof RemediationGuidanceContext.Type;
 
 export const RemediationGuidanceExamples = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      AwsCli: Schema_optionalKey(
+    Struct({
+      AwsCli: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Cli: Schema_optionalKey(
+      Cli: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Python: Schema_optionalKey(
+      Python: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Terraform: Schema_optionalKey(
+      Terraform: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Cdk: Schema_optionalKey(
+      Cdk: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      CloudFormation: Schema_optionalKey(
+      CloudFormation: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      IaC: Schema_optionalKey(
+      IaC: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Template: Schema_optionalKey(
+      Template: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "RemediationGuidanceExamples" }),
@@ -1441,26 +1558,24 @@ export type RemediationGuidanceExamples =
 
 export const RemediationGuidanceMetadata = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ResourceType: Schema_String.check(schemaPattern),
       ExposureType: Schema_String.check(schemaPattern),
       TraitTitles: Schema_Array(Schema_String.check(schemaPattern)).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(50),
+        isMinLength(0),
+        isMaxLength(50),
       ),
       Reversibility: Schema_String.check(schemaPattern),
       FixEffect: Schema_String.check(schemaPattern),
       RiskLevel: Schema_String.check(schemaPattern),
-      AutomationLevel: Schema_optionalKey(
+      AutomationLevel: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      HumanReviewRequired: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      GeneratedAt: Schema_optionalKey(
+      HumanReviewRequired: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      GeneratedAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      VerificationStatus: Schema_optionalKey(
+      VerificationStatus: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "RemediationGuidanceMetadata" }),
@@ -1470,10 +1585,10 @@ export type RemediationGuidanceMetadata =
   typeof RemediationGuidanceMetadata.Type;
 
 export const ResourcesCount = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AllResources: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
@@ -1483,29 +1598,29 @@ export const ResourcesCount = /* @__PURE__ */ initializeSchema(() =>
 export type ResourcesCount = typeof ResourcesCount.Type;
 
 export const ResourceSeverityBreakdown = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Other: Schema_optionalKey(
+  Struct({
+    Other: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Fatal: Schema_optionalKey(
+    Fatal: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Critical: Schema_optionalKey(
+    Critical: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    High: Schema_optionalKey(
+    High: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Medium: Schema_optionalKey(
+    Medium: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Low: Schema_optionalKey(
+    Low: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Informational: Schema_optionalKey(
+    Informational: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Unknown: Schema_optionalKey(
+    Unknown: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "ResourceSeverityBreakdown" }),
@@ -1514,38 +1629,38 @@ export const ResourceSeverityBreakdown = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceSeverityBreakdown = typeof ResourceSeverityBreakdown.Type;
 
 export const AIDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    HostResourceGuid: Schema_optionalKey(
+  Struct({
+    HostResourceGuid: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    HostResourceType: Schema_optionalKey(
+    HostResourceType: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    CanonicalId: Schema_optionalKey(
+    CanonicalId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    SelfHostedAIModelResourceCount: Schema_optionalKey(
+    SelfHostedAIModelResourceCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    SelfHostedAIAgentResourceCount: Schema_optionalKey(
+    SelfHostedAIAgentResourceCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    SelfHostedAIModelServingResourceCount: Schema_optionalKey(
+    SelfHostedAIModelServingResourceCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    SelfHostedAIExternalEndpointResourceCount: Schema_optionalKey(
+    SelfHostedAIExternalEndpointResourceCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    SelfHostedAIDevelopmentResourceCount: Schema_optionalKey(
+    SelfHostedAIDevelopmentResourceCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    SelfHostedAIAgentFrameworkResourceCount: Schema_optionalKey(
+    SelfHostedAIAgentFrameworkResourceCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    SelfHostedAIAgentToolsAndIdentityResourceCount: Schema_optionalKey(
+    SelfHostedAIAgentToolsAndIdentityResourceCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    SelfHostedTotalAIResourceCount: Schema_optionalKey(
+    SelfHostedTotalAIResourceCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "AIDetails" }),
@@ -1572,32 +1687,32 @@ export const ParameterValueType = /* @__PURE__ */ initializeSchema(() =>
 export type ParameterValueType = typeof ParameterValueType.Type;
 
 export const ParameterValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         Integer: Schema_Number.check(Schema_isFinite()),
       }).annotate({ title: "Integer" }),
-      Schema_Struct({
+      Struct({
         IntegerList: Schema_Array(Schema_Number.check(Schema_isFinite())),
       }).annotate({ title: "IntegerList" }),
-      Schema_Struct({
+      Struct({
         Double: Schema_Number.annotate({ format: "double" }).check(
           Schema_isFinite(),
         ),
       }).annotate({ title: "Double" }),
-      Schema_Struct({
+      Struct({
         String: Schema_String.check(schemaPattern),
       }).annotate({ title: "String" }),
-      Schema_Struct({
+      Struct({
         StringList: Schema_Array(Schema_String.check(schemaPattern)),
       }).annotate({ title: "StringList" }),
-      Schema_Struct({
+      Struct({
         Boolean: Schema_Boolean,
       }).annotate({ title: "Boolean" }),
-      Schema_Struct({
+      Struct({
         Enum: Schema_String.check(schemaPattern),
       }).annotate({ title: "Enum" }),
-      Schema_Struct({
+      Struct({
         EnumList: Schema_Array(Schema_String.check(schemaPattern)),
       }).annotate({ title: "EnumList" }),
     ],
@@ -1610,55 +1725,51 @@ export const ParameterValue = /* @__PURE__ */ initializeSchema(() =>
 export type ParameterValue = typeof ParameterValue.Type;
 
 export const ResourceOwnerAccount = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Id: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern)),
-    ),
+  Struct({
+    Id: optionalKey(optionalRestJsonMember(Schema_String.check(schemaPattern))),
   }).annotate({ identifier: "ResourceOwnerAccount" }),
 );
 
 export type ResourceOwnerAccount = typeof ResourceOwnerAccount.Type;
 
 export const ResourceOwnerOrg = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Id: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern)),
-    ),
+  Struct({
+    Id: optionalKey(optionalRestJsonMember(Schema_String.check(schemaPattern))),
   }).annotate({ identifier: "ResourceOwnerOrg" }),
 );
 
 export type ResourceOwnerOrg = typeof ResourceOwnerOrg.Type;
 
 export const AwsEc2EipDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InstanceId: Schema_optionalKey(
+  Struct({
+    InstanceId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    PublicIp: Schema_optionalKey(
+    PublicIp: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    AllocationId: Schema_optionalKey(
+    AllocationId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    AssociationId: Schema_optionalKey(
+    AssociationId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Domain: Schema_optionalKey(
+    Domain: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    PublicIpv4Pool: Schema_optionalKey(
+    PublicIpv4Pool: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    NetworkBorderGroup: Schema_optionalKey(
+    NetworkBorderGroup: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    NetworkInterfaceId: Schema_optionalKey(
+    NetworkInterfaceId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    NetworkInterfaceOwnerId: Schema_optionalKey(
+    NetworkInterfaceOwnerId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    PrivateIpAddress: Schema_optionalKey(
+    PrivateIpAddress: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsEc2EipDetails" }),
@@ -1668,17 +1779,11 @@ export type AwsEc2EipDetails = typeof AwsEc2EipDetails.Type;
 
 export const AwsS3AccountPublicAccessBlockDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      BlockPublicAcls: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      BlockPublicPolicy: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      IgnorePublicAcls: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      RestrictPublicBuckets: Schema_optionalKey(
+    Struct({
+      BlockPublicAcls: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      BlockPublicPolicy: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      IgnorePublicAcls: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      RestrictPublicBuckets: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
     }).annotate({ identifier: "AwsS3AccountPublicAccessBlockDetails" }),
@@ -1688,23 +1793,23 @@ export type AwsS3AccountPublicAccessBlockDetails =
   typeof AwsS3AccountPublicAccessBlockDetails.Type;
 
 export const AwsS3ObjectDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LastModified: Schema_optionalKey(
+  Struct({
+    LastModified: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    ETag: Schema_optionalKey(
+    ETag: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    VersionId: Schema_optionalKey(
+    VersionId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    ContentType: Schema_optionalKey(
+    ContentType: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    ServerSideEncryption: Schema_optionalKey(
+    ServerSideEncryption: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    SSEKMSKeyId: Schema_optionalKey(
+    SSEKMSKeyId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsS3ObjectDetails" }),
@@ -1713,50 +1818,46 @@ export const AwsS3ObjectDetails = /* @__PURE__ */ initializeSchema(() =>
 export type AwsS3ObjectDetails = typeof AwsS3ObjectDetails.Type;
 
 export const AwsCloudTrailTrailDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CloudWatchLogsLogGroupArn: Schema_optionalKey(
+  Struct({
+    CloudWatchLogsLogGroupArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    CloudWatchLogsRoleArn: Schema_optionalKey(
+    CloudWatchLogsRoleArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    HasCustomEventSelectors: Schema_optionalKey(
+    HasCustomEventSelectors: optionalKey(
       optionalRestJsonMember(Schema_Boolean),
     ),
-    HomeRegion: Schema_optionalKey(
+    HomeRegion: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    IncludeGlobalServiceEvents: Schema_optionalKey(
+    IncludeGlobalServiceEvents: optionalKey(
       optionalRestJsonMember(Schema_Boolean),
     ),
-    IsMultiRegionTrail: Schema_optionalKey(
+    IsMultiRegionTrail: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    IsOrganizationTrail: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    KmsKeyId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
+    ),
+    LogFileValidationEnabled: optionalKey(
       optionalRestJsonMember(Schema_Boolean),
     ),
-    IsOrganizationTrail: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    KmsKeyId: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    LogFileValidationEnabled: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    Name: Schema_optionalKey(
+    S3BucketName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    S3BucketName: Schema_optionalKey(
+    S3KeyPrefix: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    S3KeyPrefix: Schema_optionalKey(
+    SnsTopicArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    SnsTopicArn: Schema_optionalKey(
+    SnsTopicName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    SnsTopicName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern)),
-    ),
-    TrailArn: Schema_optionalKey(
+    TrailArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsCloudTrailTrailDetails" }),
@@ -1765,33 +1866,31 @@ export const AwsCloudTrailTrailDetails = /* @__PURE__ */ initializeSchema(() =>
 export type AwsCloudTrailTrailDetails = typeof AwsCloudTrailTrailDetails.Type;
 
 export const AwsKmsKeyDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AWSAccountId: Schema_optionalKey(
+  Struct({
+    AWSAccountId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    CreationDate: Schema_optionalKey(
+    CreationDate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    KeyId: Schema_optionalKey(
+    KeyId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    KeyManager: Schema_optionalKey(
+    KeyManager: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    KeyState: Schema_optionalKey(
+    KeyState: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Origin: Schema_optionalKey(
+    Origin: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Description: Schema_optionalKey(
+    Description: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    KeyRotationStatus: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
+    KeyRotationStatus: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "AwsKmsKeyDetails" }),
 );
 
@@ -1799,16 +1898,16 @@ export type AwsKmsKeyDetails = typeof AwsKmsKeyDetails.Type;
 
 export const AwsLambdaLayerVersionDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Version: Schema_optionalKey(
+    Struct({
+      Version: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      CompatibleRuntimes: Schema_optionalKey(
+      CompatibleRuntimes: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      CreatedDate: Schema_optionalKey(
+      CreatedDate: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsLambdaLayerVersionDetails" }),
@@ -1818,17 +1917,17 @@ export type AwsLambdaLayerVersionDetails =
   typeof AwsLambdaLayerVersionDetails.Type;
 
 export const AwsSqsQueueDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    KmsDataKeyReusePeriodSeconds: Schema_optionalKey(
+  Struct({
+    KmsDataKeyReusePeriodSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    KmsMasterKeyId: Schema_optionalKey(
+    KmsMasterKeyId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    QueueName: Schema_optionalKey(
+    QueueName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    DeadLetterTargetArn: Schema_optionalKey(
+    DeadLetterTargetArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsSqsQueueDetails" }),
@@ -1838,37 +1937,37 @@ export type AwsSqsQueueDetails = typeof AwsSqsQueueDetails.Type;
 
 export const AwsRdsEventSubscriptionDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      CustSubscriptionId: Schema_optionalKey(
+    Struct({
+      CustSubscriptionId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      CustomerAwsId: Schema_optionalKey(
+      CustomerAwsId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      EventCategoriesList: Schema_optionalKey(
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      EventCategoriesList: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      EventSubscriptionArn: Schema_optionalKey(
+      EventSubscriptionArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SnsTopicArn: Schema_optionalKey(
+      SnsTopicArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SourceIdsList: Schema_optionalKey(
+      SourceIdsList: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      SourceType: Schema_optionalKey(
+      SourceType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SubscriptionCreationTime: Schema_optionalKey(
+      SubscriptionCreationTime: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRdsEventSubscriptionDetails" }),
@@ -1879,25 +1978,25 @@ export type AwsRdsEventSubscriptionDetails =
 
 export const AwsEcrContainerImageDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      RegistryId: Schema_optionalKey(
+    Struct({
+      RegistryId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      RepositoryName: Schema_optionalKey(
+      RepositoryName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Architecture: Schema_optionalKey(
+      Architecture: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ImageDigest: Schema_optionalKey(
+      ImageDigest: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ImageTags: Schema_optionalKey(
+      ImageTags: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      ImagePublishedAt: Schema_optionalKey(
+      ImagePublishedAt: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEcrContainerImageDetails" }),
@@ -1908,14 +2007,14 @@ export type AwsEcrContainerImageDetails =
 
 export const AwsXrayEncryptionConfigDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      KeyId: Schema_optionalKey(
+    Struct({
+      KeyId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Type: Schema_optionalKey(
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsXrayEncryptionConfigDetails" }),
@@ -1926,43 +2025,43 @@ export type AwsXrayEncryptionConfigDetails =
 
 export const AwsEc2TransitGatewayDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Id: Schema_optionalKey(
+    Struct({
+      Id: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DefaultRouteTablePropagation: Schema_optionalKey(
+      DefaultRouteTablePropagation: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      AutoAcceptSharedAttachments: Schema_optionalKey(
+      AutoAcceptSharedAttachments: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DefaultRouteTableAssociation: Schema_optionalKey(
+      DefaultRouteTableAssociation: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      TransitGatewayCidrBlocks: Schema_optionalKey(
+      TransitGatewayCidrBlocks: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      AssociationDefaultRouteTableId: Schema_optionalKey(
+      AssociationDefaultRouteTableId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      PropagationDefaultRouteTableId: Schema_optionalKey(
+      PropagationDefaultRouteTableId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      VpnEcmpSupport: Schema_optionalKey(
+      VpnEcmpSupport: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DnsSupport: Schema_optionalKey(
+      DnsSupport: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      MulticastSupport: Schema_optionalKey(
+      MulticastSupport: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      AmazonSideAsn: Schema_optionalKey(
+      AmazonSideAsn: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "AwsEc2TransitGatewayDetails" }),
@@ -1973,14 +2072,14 @@ export type AwsEc2TransitGatewayDetails =
 
 export const AwsEventSchemasRegistryDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Description: Schema_optionalKey(
+    Struct({
+      Description: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      RegistryArn: Schema_optionalKey(
+      RegistryArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      RegistryName: Schema_optionalKey(
+      RegistryName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEventSchemasRegistryDetails" }),
@@ -1990,14 +2089,14 @@ export type AwsEventSchemasRegistryDetails =
   typeof AwsEventSchemasRegistryDetails.Type;
 
 export const AwsEventsEventbusDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Arn: Schema_optionalKey(
+  Struct({
+    Arn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Policy: Schema_optionalKey(
+    Policy: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsEventsEventbusDetails" }),
@@ -2006,44 +2105,44 @@ export const AwsEventsEventbusDetails = /* @__PURE__ */ initializeSchema(() =>
 export type AwsEventsEventbusDetails = typeof AwsEventsEventbusDetails.Type;
 
 export const AwsDmsEndpointDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CertificateArn: Schema_optionalKey(
+  Struct({
+    CertificateArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    DatabaseName: Schema_optionalKey(
+    DatabaseName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    EndpointArn: Schema_optionalKey(
+    EndpointArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    EndpointIdentifier: Schema_optionalKey(
+    EndpointIdentifier: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    EndpointType: Schema_optionalKey(
+    EndpointType: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    EngineName: Schema_optionalKey(
+    EngineName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    ExternalId: Schema_optionalKey(
+    ExternalId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    ExtraConnectionAttributes: Schema_optionalKey(
+    ExtraConnectionAttributes: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    KmsKeyId: Schema_optionalKey(
+    KmsKeyId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Port: Schema_optionalKey(
+    Port: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    ServerName: Schema_optionalKey(
+    ServerName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    SslMode: Schema_optionalKey(
+    SslMode: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Username: Schema_optionalKey(
+    Username: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsDmsEndpointDetails" }),
@@ -2053,44 +2152,44 @@ export type AwsDmsEndpointDetails = typeof AwsDmsEndpointDetails.Type;
 
 export const AwsDmsReplicationTaskDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      CdcStartPosition: Schema_optionalKey(
+    Struct({
+      CdcStartPosition: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      CdcStartTime: Schema_optionalKey(
+      CdcStartTime: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      CdcStopPosition: Schema_optionalKey(
+      CdcStopPosition: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      MigrationType: Schema_optionalKey(
+      MigrationType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Id: Schema_optionalKey(
+      Id: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ResourceIdentifier: Schema_optionalKey(
+      ResourceIdentifier: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ReplicationInstanceArn: Schema_optionalKey(
+      ReplicationInstanceArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ReplicationTaskIdentifier: Schema_optionalKey(
+      ReplicationTaskIdentifier: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ReplicationTaskSettings: Schema_optionalKey(
+      ReplicationTaskSettings: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SourceEndpointArn: Schema_optionalKey(
+      SourceEndpointArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      TableMappings: Schema_optionalKey(
+      TableMappings: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      TargetEndpointArn: Schema_optionalKey(
+      TargetEndpointArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      TaskData: Schema_optionalKey(
+      TaskData: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsDmsReplicationTaskDetails" }),
@@ -2100,14 +2199,14 @@ export type AwsDmsReplicationTaskDetails =
   typeof AwsDmsReplicationTaskDetails.Type;
 
 export const CodeRepositoryDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ProviderType: Schema_optionalKey(
+  Struct({
+    ProviderType: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    ProjectName: Schema_optionalKey(
+    ProjectName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    CodeSecurityIntegrationArn: Schema_optionalKey(
+    CodeSecurityIntegrationArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "CodeRepositoryDetails" }),
@@ -2116,11 +2215,11 @@ export const CodeRepositoryDetails = /* @__PURE__ */ initializeSchema(() =>
 export type CodeRepositoryDetails = typeof CodeRepositoryDetails.Type;
 
 export const Adjustment = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Metric: Schema_optionalKey(
+  Struct({
+    Metric: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Reason: Schema_optionalKey(
+    Reason: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "Adjustment" }),
@@ -2130,17 +2229,17 @@ export type Adjustment = typeof Adjustment.Type;
 
 export const CodeVulnerabilitiesFilePath = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      EndLine: Schema_optionalKey(
+    Struct({
+      EndLine: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      FileName: Schema_optionalKey(
+      FileName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      FilePath: Schema_optionalKey(
+      FilePath: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      StartLine: Schema_optionalKey(
+      StartLine: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "CodeVulnerabilitiesFilePath" }),
@@ -2150,11 +2249,11 @@ export type CodeVulnerabilitiesFilePath =
   typeof CodeVulnerabilitiesFilePath.Type;
 
 export const ActionRemotePortDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Port: Schema_optionalKey(
+  Struct({
+    Port: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    PortName: Schema_optionalKey(
+    PortName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "ActionRemotePortDetails" }),
@@ -2163,11 +2262,11 @@ export const ActionRemotePortDetails = /* @__PURE__ */ initializeSchema(() =>
 export type ActionRemotePortDetails = typeof ActionRemotePortDetails.Type;
 
 export const ActionLocalPortDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Port: Schema_optionalKey(
+  Struct({
+    Port: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    PortName: Schema_optionalKey(
+    PortName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "ActionLocalPortDetails" }),
@@ -2177,8 +2276,8 @@ export type ActionLocalPortDetails = typeof ActionLocalPortDetails.Type;
 
 export const AwsApiCallActionDomainDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Domain: Schema_optionalKey(
+    Struct({
+      Domain: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsApiCallActionDomainDetails" }),
@@ -2188,17 +2287,17 @@ export type AwsApiCallActionDomainDetails =
   typeof AwsApiCallActionDomainDetails.Type;
 
 export const Indicator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_optionalKey(
+  Struct({
+    Key: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Values: Schema_optionalKey(
+    Values: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String.check(schemaPattern))),
     ),
-    Title: Schema_optionalKey(
+    Title: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Type: Schema_optionalKey(
+    Type: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "Indicator" }),
@@ -2223,6 +2322,12 @@ export const ScopeType = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type ScopeType = typeof ScopeType.Type;
+
+export const GcpScopeType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "GcpScopeType" }),
+);
+
+export type GcpScopeType = typeof GcpScopeType.Type;
 
 export const FindingsTrendsStringField = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "FindingsTrendsStringField" }),
@@ -2274,7 +2379,7 @@ export type RemediationStringField = typeof RemediationStringField.Type;
 
 export const RemediationStringFilterCondition =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Value: Schema_String.check(schemaPattern),
     }).annotate({ identifier: "RemediationStringFilterCondition" }),
   );
@@ -2283,29 +2388,29 @@ export type RemediationStringFilterCondition =
   typeof RemediationStringFilterCondition.Type;
 
 export const RemediationParameter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String.check(schemaPattern),
     Type: Schema_String.check(schemaPattern),
     Description: Schema_String.check(schemaPattern),
-    Required: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Required: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "RemediationParameter" }),
 );
 
 export type RemediationParameter = typeof RemediationParameter.Type;
 
 export const RemediationStep = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Phase: Schema_String.check(schemaPattern),
     Description: Schema_String.check(schemaPattern),
     Service: Schema_String.check(schemaPattern),
     Action: Schema_String.check(schemaPattern),
-    Logic: Schema_optionalKey(
+    Logic: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Inverse: Schema_optionalKey(
+    Inverse: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    VerifyAfter: Schema_optionalKey(
+    VerifyAfter: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "RemediationStep" }),
@@ -2343,12 +2448,18 @@ export const ResourcesMapField = /* @__PURE__ */ initializeSchema(() =>
 
 export type ResourcesMapField = typeof ResourcesMapField.Type;
 
+export const SoftwareStringField = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "SoftwareStringField" }),
+);
+
+export type SoftwareStringField = typeof SoftwareStringField.Type;
+
 export const ClassificationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Code: Schema_optionalKey(
+  Struct({
+    Code: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Reason: Schema_optionalKey(
+    Reason: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "ClassificationStatus" }),
@@ -2358,8 +2469,8 @@ export type ClassificationStatus = typeof ClassificationStatus.Type;
 
 export const AwsAutoScalingAutoScalingGroupAvailabilityZonesListDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Value: Schema_optionalKey(
+    Struct({
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -2372,14 +2483,14 @@ export type AwsAutoScalingAutoScalingGroupAvailabilityZonesListDetails =
 
 export const AwsAutoScalingAutoScalingGroupLaunchTemplateLaunchTemplateSpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LaunchTemplateId: Schema_optionalKey(
+    Struct({
+      LaunchTemplateId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      LaunchTemplateName: Schema_optionalKey(
+      LaunchTemplateName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Version: Schema_optionalKey(
+      Version: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -2393,32 +2504,28 @@ export type AwsAutoScalingAutoScalingGroupLaunchTemplateLaunchTemplateSpecificat
 
 export const AwsCodeBuildProjectArtifactsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ArtifactIdentifier: Schema_optionalKey(
+    Struct({
+      ArtifactIdentifier: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      EncryptionDisabled: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      Location: Schema_optionalKey(
+      EncryptionDisabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Location: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      NamespaceType: Schema_optionalKey(
+      NamespaceType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      OverrideArtifactName: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      Packaging: Schema_optionalKey(
+      OverrideArtifactName: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Packaging: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Path: Schema_optionalKey(
+      Path: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Type: Schema_optionalKey(
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsCodeBuildProjectArtifactsDetails" }),
@@ -2428,17 +2535,17 @@ export type AwsCodeBuildProjectArtifactsDetails =
   typeof AwsCodeBuildProjectArtifactsDetails.Type;
 
 export const AwsCodeBuildProjectSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Type: Schema_optionalKey(
+  Struct({
+    Type: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Location: Schema_optionalKey(
+    Location: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    GitCloneDepth: Schema_optionalKey(
+    GitCloneDepth: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    InsecureSsl: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    InsecureSsl: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "AwsCodeBuildProjectSource" }),
 );
 
@@ -2446,16 +2553,16 @@ export type AwsCodeBuildProjectSource = typeof AwsCodeBuildProjectSource.Type;
 
 export const AwsCodeBuildProjectVpcConfig = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      VpcId: Schema_optionalKey(
+    Struct({
+      VpcId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Subnets: Schema_optionalKey(
+      Subnets: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      SecurityGroupIds: Schema_optionalKey(
+      SecurityGroupIds: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -2468,8 +2575,8 @@ export type AwsCodeBuildProjectVpcConfig =
 
 export const AwsCloudFrontDistributionDefaultCacheBehavior =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ViewerProtocolPolicy: Schema_optionalKey(
+    Struct({
+      ViewerProtocolPolicy: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -2482,15 +2589,13 @@ export type AwsCloudFrontDistributionDefaultCacheBehavior =
 
 export const AwsCloudFrontDistributionLogging =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Bucket: Schema_optionalKey(
+    Struct({
+      Bucket: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      IncludeCookies: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      Prefix: Schema_optionalKey(
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      IncludeCookies: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Prefix: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsCloudFrontDistributionLogging" }),
@@ -2501,26 +2606,26 @@ export type AwsCloudFrontDistributionLogging =
 
 export const AwsCloudFrontDistributionViewerCertificate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AcmCertificateArn: Schema_optionalKey(
+    Struct({
+      AcmCertificateArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Certificate: Schema_optionalKey(
+      Certificate: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      CertificateSource: Schema_optionalKey(
+      CertificateSource: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      CloudFrontDefaultCertificate: Schema_optionalKey(
+      CloudFrontDefaultCertificate: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      IamCertificateId: Schema_optionalKey(
+      IamCertificateId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      MinimumProtocolVersion: Schema_optionalKey(
+      MinimumProtocolVersion: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SslSupportMethod: Schema_optionalKey(
+      SslSupportMethod: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsCloudFrontDistributionViewerCertificate" }),
@@ -2531,8 +2636,8 @@ export type AwsCloudFrontDistributionViewerCertificate =
 
 export const AwsEc2InstanceNetworkInterfacesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NetworkInterfaceId: Schema_optionalKey(
+    Struct({
+      NetworkInterfaceId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2InstanceNetworkInterfacesDetails" }),
@@ -2543,20 +2648,20 @@ export type AwsEc2InstanceNetworkInterfacesDetails =
 
 export const AwsEc2InstanceMetadataOptions = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      HttpEndpoint: Schema_optionalKey(
+    Struct({
+      HttpEndpoint: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      HttpProtocolIpv6: Schema_optionalKey(
+      HttpProtocolIpv6: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      HttpPutResponseHopLimit: Schema_optionalKey(
+      HttpPutResponseHopLimit: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      HttpTokens: Schema_optionalKey(
+      HttpTokens: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      InstanceMetadataTags: Schema_optionalKey(
+      InstanceMetadataTags: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2InstanceMetadataOptions" }),
@@ -2567,8 +2672,8 @@ export type AwsEc2InstanceMetadataOptions =
 
 export const AwsEc2InstanceMonitoringDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      State: Schema_optionalKey(
+    Struct({
+      State: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2InstanceMonitoringDetails" }),
@@ -2579,26 +2684,24 @@ export type AwsEc2InstanceMonitoringDetails =
 
 export const AwsEc2NetworkInterfaceAttachment =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AttachTime: Schema_optionalKey(
+    Struct({
+      AttachTime: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      AttachmentId: Schema_optionalKey(
+      AttachmentId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DeleteOnTermination: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      DeviceIndex: Schema_optionalKey(
+      DeleteOnTermination: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      DeviceIndex: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      InstanceId: Schema_optionalKey(
+      InstanceId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      InstanceOwnerId: Schema_optionalKey(
+      InstanceOwnerId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2NetworkInterfaceAttachment" }),
@@ -2609,11 +2712,11 @@ export type AwsEc2NetworkInterfaceAttachment =
 
 export const AwsEc2NetworkInterfaceSecurityGroup =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      GroupName: Schema_optionalKey(
+    Struct({
+      GroupName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      GroupId: Schema_optionalKey(
+      GroupId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2NetworkInterfaceSecurityGroup" }),
@@ -2624,8 +2727,8 @@ export type AwsEc2NetworkInterfaceSecurityGroup =
 
 export const AwsEc2NetworkInterfaceIpV6AddressDetail =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      IpV6Address: Schema_optionalKey(
+    Struct({
+      IpV6Address: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2NetworkInterfaceIpV6AddressDetail" }),
@@ -2636,11 +2739,11 @@ export type AwsEc2NetworkInterfaceIpV6AddressDetail =
 
 export const AwsEc2NetworkInterfacePrivateIpAddressDetail =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      PrivateIpAddress: Schema_optionalKey(
+    Struct({
+      PrivateIpAddress: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      PrivateDnsName: Schema_optionalKey(
+      PrivateDnsName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2NetworkInterfacePrivateIpAddressDetail" }),
@@ -2650,17 +2753,15 @@ export type AwsEc2NetworkInterfacePrivateIpAddressDetail =
   typeof AwsEc2NetworkInterfacePrivateIpAddressDetail.Type;
 
 export const AwsEc2VolumeAttachment = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AttachTime: Schema_optionalKey(
+  Struct({
+    AttachTime: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    DeleteOnTermination: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    InstanceId: Schema_optionalKey(
+    DeleteOnTermination: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    InstanceId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Status: Schema_optionalKey(
+    Status: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsEc2VolumeAttachment" }),
@@ -2669,14 +2770,14 @@ export const AwsEc2VolumeAttachment = /* @__PURE__ */ initializeSchema(() =>
 export type AwsEc2VolumeAttachment = typeof AwsEc2VolumeAttachment.Type;
 
 export const CidrBlockAssociation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AssociationId: Schema_optionalKey(
+  Struct({
+    AssociationId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    CidrBlock: Schema_optionalKey(
+    CidrBlock: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    CidrBlockState: Schema_optionalKey(
+    CidrBlockState: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "CidrBlockAssociation" }),
@@ -2685,14 +2786,14 @@ export const CidrBlockAssociation = /* @__PURE__ */ initializeSchema(() =>
 export type CidrBlockAssociation = typeof CidrBlockAssociation.Type;
 
 export const Ipv6CidrBlockAssociation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AssociationId: Schema_optionalKey(
+  Struct({
+    AssociationId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Ipv6CidrBlock: Schema_optionalKey(
+    Ipv6CidrBlock: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    CidrBlockState: Schema_optionalKey(
+    CidrBlockState: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "Ipv6CidrBlockAssociation" }),
@@ -2702,14 +2803,14 @@ export type Ipv6CidrBlockAssociation = typeof Ipv6CidrBlockAssociation.Type;
 
 export const AwsEc2NetworkAclAssociation = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      NetworkAclAssociationId: Schema_optionalKey(
+    Struct({
+      NetworkAclAssociationId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      NetworkAclId: Schema_optionalKey(
+      NetworkAclId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SubnetId: Schema_optionalKey(
+      SubnetId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2NetworkAclAssociation" }),
@@ -2719,11 +2820,11 @@ export type AwsEc2NetworkAclAssociation =
   typeof AwsEc2NetworkAclAssociation.Type;
 
 export const AvailabilityZone = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ZoneName: Schema_optionalKey(
+  Struct({
+    ZoneName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    SubnetId: Schema_optionalKey(
+    SubnetId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AvailabilityZone" }),
@@ -2732,11 +2833,11 @@ export const AvailabilityZone = /* @__PURE__ */ initializeSchema(() =>
 export type AvailabilityZone = typeof AvailabilityZone.Type;
 
 export const LoadBalancerState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Code: Schema_optionalKey(
+  Struct({
+    Code: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Reason: Schema_optionalKey(
+    Reason: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "LoadBalancerState" }),
@@ -2746,11 +2847,11 @@ export type LoadBalancerState = typeof LoadBalancerState.Type;
 
 export const AwsElbv2LoadBalancerAttribute = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Key: Schema_optionalKey(
+    Struct({
+      Key: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Value: Schema_optionalKey(
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsElbv2LoadBalancerAttribute" }),
@@ -2761,11 +2862,11 @@ export type AwsElbv2LoadBalancerAttribute =
 
 export const AwsElasticBeanstalkEnvironmentEnvironmentLink =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EnvironmentName: Schema_optionalKey(
+    Struct({
+      EnvironmentName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      LinkName: Schema_optionalKey(
+      LinkName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -2778,17 +2879,17 @@ export type AwsElasticBeanstalkEnvironmentEnvironmentLink =
 
 export const AwsElasticBeanstalkEnvironmentOptionSetting =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Namespace: Schema_optionalKey(
+    Struct({
+      Namespace: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      OptionName: Schema_optionalKey(
+      OptionName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ResourceName: Schema_optionalKey(
+      ResourceName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Value: Schema_optionalKey(
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsElasticBeanstalkEnvironmentOptionSetting" }),
@@ -2799,14 +2900,14 @@ export type AwsElasticBeanstalkEnvironmentOptionSetting =
 
 export const AwsElasticBeanstalkEnvironmentTier =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Type: Schema_optionalKey(
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Version: Schema_optionalKey(
+      Version: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsElasticBeanstalkEnvironmentTier" }),
@@ -2817,9 +2918,9 @@ export type AwsElasticBeanstalkEnvironmentTier =
 
 export const AwsElasticsearchDomainDomainEndpointOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EnforceHTTPS: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      TLSSecurityPolicy: Schema_optionalKey(
+    Struct({
+      EnforceHTTPS: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      TLSSecurityPolicy: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsElasticsearchDomainDomainEndpointOptions" }),
@@ -2830,9 +2931,9 @@ export type AwsElasticsearchDomainDomainEndpointOptions =
 
 export const AwsElasticsearchDomainEncryptionAtRestOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      KmsKeyId: Schema_optionalKey(
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      KmsKeyId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -2845,8 +2946,8 @@ export type AwsElasticsearchDomainEncryptionAtRestOptions =
 
 export const AwsElasticsearchDomainNodeToNodeEncryptionOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier: "AwsElasticsearchDomainNodeToNodeEncryptionOptions",
     }),
@@ -2857,24 +2958,22 @@ export type AwsElasticsearchDomainNodeToNodeEncryptionOptions =
 
 export const AwsElasticsearchDomainServiceSoftwareOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AutomatedUpdateDate: Schema_optionalKey(
+    Struct({
+      AutomatedUpdateDate: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Cancellable: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      CurrentVersion: Schema_optionalKey(
+      Cancellable: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      CurrentVersion: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      NewVersion: Schema_optionalKey(
+      NewVersion: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      UpdateAvailable: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      UpdateStatus: Schema_optionalKey(
+      UpdateAvailable: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      UpdateStatus: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsElasticsearchDomainServiceSoftwareOptions" }),
@@ -2885,23 +2984,23 @@ export type AwsElasticsearchDomainServiceSoftwareOptions =
 
 export const AwsElasticsearchDomainVPCOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AvailabilityZones: Schema_optionalKey(
+    Struct({
+      AvailabilityZones: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      SecurityGroupIds: Schema_optionalKey(
+      SecurityGroupIds: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      SubnetIds: Schema_optionalKey(
+      SubnetIds: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      VPCId: Schema_optionalKey(
+      VPCId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsElasticsearchDomainVPCOptions" }),
@@ -2912,11 +3011,11 @@ export type AwsElasticsearchDomainVPCOptions =
 
 export const AwsS3BucketLoggingConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      DestinationBucketName: Schema_optionalKey(
+    Struct({
+      DestinationBucketName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      LogFilePrefix: Schema_optionalKey(
+      LogFilePrefix: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsS3BucketLoggingConfiguration" }),
@@ -2927,11 +3026,9 @@ export type AwsS3BucketLoggingConfiguration =
 
 export const AwsS3BucketBucketVersioningConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      IsMfaDeleteEnabled: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      Status: Schema_optionalKey(
+    Struct({
+      IsMfaDeleteEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsS3BucketBucketVersioningConfiguration" }),
@@ -2942,8 +3039,8 @@ export type AwsS3BucketBucketVersioningConfiguration =
 
 export const AwsSecretsManagerSecretRotationRules =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AutomaticallyAfterDays: Schema_optionalKey(
+    Struct({
+      AutomaticallyAfterDays: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "AwsSecretsManagerSecretRotationRules" }),
@@ -2960,11 +3057,11 @@ export type AwsIamAccessKeyStatus = typeof AwsIamAccessKeyStatus.Type;
 
 export const AwsIamAttachedManagedPolicy = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      PolicyName: Schema_optionalKey(
+    Struct({
+      PolicyName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      PolicyArn: Schema_optionalKey(
+      PolicyArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsIamAttachedManagedPolicy" }),
@@ -2974,11 +3071,11 @@ export type AwsIamAttachedManagedPolicy =
   typeof AwsIamAttachedManagedPolicy.Type;
 
 export const AwsIamPermissionsBoundary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PermissionsBoundaryArn: Schema_optionalKey(
+  Struct({
+    PermissionsBoundaryArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    PermissionsBoundaryType: Schema_optionalKey(
+    PermissionsBoundaryType: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsIamPermissionsBoundary" }),
@@ -2987,8 +3084,8 @@ export const AwsIamPermissionsBoundary = /* @__PURE__ */ initializeSchema(() =>
 export type AwsIamPermissionsBoundary = typeof AwsIamPermissionsBoundary.Type;
 
 export const AwsIamUserPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PolicyName: Schema_optionalKey(
+  Struct({
+    PolicyName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsIamUserPolicy" }),
@@ -2997,14 +3094,12 @@ export const AwsIamUserPolicy = /* @__PURE__ */ initializeSchema(() =>
 export type AwsIamUserPolicy = typeof AwsIamUserPolicy.Type;
 
 export const AwsIamPolicyVersion = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    VersionId: Schema_optionalKey(
+  Struct({
+    VersionId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    IsDefaultVersion: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    CreateDate: Schema_optionalKey(
+    IsDefaultVersion: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    CreateDate: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsIamPolicyVersion" }),
@@ -3014,20 +3109,18 @@ export type AwsIamPolicyVersion = typeof AwsIamPolicyVersion.Type;
 
 export const AwsApiGatewayV2RouteSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      DetailedMetricsEnabled: Schema_optionalKey(
+    Struct({
+      DetailedMetricsEnabled: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      LoggingLevel: Schema_optionalKey(
+      LoggingLevel: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DataTraceEnabled: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      ThrottlingBurstLimit: Schema_optionalKey(
+      DataTraceEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      ThrottlingBurstLimit: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ThrottlingRateLimit: Schema_optionalKey(
+      ThrottlingRateLimit: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
@@ -3040,11 +3133,11 @@ export type AwsApiGatewayV2RouteSettings =
 
 export const AwsApiGatewayAccessLogSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Format: Schema_optionalKey(
+    Struct({
+      Format: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DestinationArn: Schema_optionalKey(
+      DestinationArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsApiGatewayAccessLogSettings" }),
@@ -3054,23 +3147,21 @@ export type AwsApiGatewayAccessLogSettings =
   typeof AwsApiGatewayAccessLogSettings.Type;
 
 export const AwsCorsConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AllowOrigins: Schema_optionalKey(
+  Struct({
+    AllowOrigins: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String.check(schemaPattern))),
     ),
-    AllowCredentials: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    ExposeHeaders: Schema_optionalKey(
+    AllowCredentials: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    ExposeHeaders: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String.check(schemaPattern))),
     ),
-    MaxAge: Schema_optionalKey(
+    MaxAge: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    AllowMethods: Schema_optionalKey(
+    AllowMethods: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String.check(schemaPattern))),
     ),
-    AllowHeaders: Schema_optionalKey(
+    AllowHeaders: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String.check(schemaPattern))),
     ),
   }).annotate({ identifier: "AwsCorsConfiguration" }),
@@ -3080,11 +3171,11 @@ export type AwsCorsConfiguration = typeof AwsCorsConfiguration.Type;
 
 export const AwsDynamoDbTableAttributeDefinition =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AttributeName: Schema_optionalKey(
+    Struct({
+      AttributeName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      AttributeType: Schema_optionalKey(
+      AttributeType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsDynamoDbTableAttributeDefinition" }),
@@ -3095,11 +3186,11 @@ export type AwsDynamoDbTableAttributeDefinition =
 
 export const AwsDynamoDbTableBillingModeSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      BillingMode: Schema_optionalKey(
+    Struct({
+      BillingMode: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      LastUpdateToPayPerRequestDateTime: Schema_optionalKey(
+      LastUpdateToPayPerRequestDateTime: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsDynamoDbTableBillingModeSummary" }),
@@ -3109,11 +3200,11 @@ export type AwsDynamoDbTableBillingModeSummary =
   typeof AwsDynamoDbTableBillingModeSummary.Type;
 
 export const AwsDynamoDbTableKeySchema = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AttributeName: Schema_optionalKey(
+  Struct({
+    AttributeName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    KeyType: Schema_optionalKey(
+    KeyType: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsDynamoDbTableKeySchema" }),
@@ -3123,20 +3214,20 @@ export type AwsDynamoDbTableKeySchema = typeof AwsDynamoDbTableKeySchema.Type;
 
 export const AwsDynamoDbTableProvisionedThroughput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LastDecreaseDateTime: Schema_optionalKey(
+    Struct({
+      LastDecreaseDateTime: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      LastIncreaseDateTime: Schema_optionalKey(
+      LastIncreaseDateTime: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      NumberOfDecreasesToday: Schema_optionalKey(
+      NumberOfDecreasesToday: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ReadCapacityUnits: Schema_optionalKey(
+      ReadCapacityUnits: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      WriteCapacityUnits: Schema_optionalKey(
+      WriteCapacityUnits: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "AwsDynamoDbTableProvisionedThroughput" }),
@@ -3147,19 +3238,17 @@ export type AwsDynamoDbTableProvisionedThroughput =
 
 export const AwsDynamoDbTableRestoreSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      SourceBackupArn: Schema_optionalKey(
+    Struct({
+      SourceBackupArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SourceTableArn: Schema_optionalKey(
+      SourceTableArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      RestoreDateTime: Schema_optionalKey(
+      RestoreDateTime: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      RestoreInProgress: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
+      RestoreInProgress: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({ identifier: "AwsDynamoDbTableRestoreSummary" }),
 );
 
@@ -3168,17 +3257,17 @@ export type AwsDynamoDbTableRestoreSummary =
 
 export const AwsDynamoDbTableSseDescription = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      InaccessibleEncryptionDateTime: Schema_optionalKey(
+    Struct({
+      InaccessibleEncryptionDateTime: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SseType: Schema_optionalKey(
+      SseType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      KmsMasterKeyArn: Schema_optionalKey(
+      KmsMasterKeyArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsDynamoDbTableSseDescription" }),
@@ -3189,9 +3278,9 @@ export type AwsDynamoDbTableSseDescription =
 
 export const AwsDynamoDbTableStreamSpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      StreamEnabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      StreamViewType: Schema_optionalKey(
+    Struct({
+      StreamEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      StreamViewType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsDynamoDbTableStreamSpecification" }),
@@ -3202,43 +3291,35 @@ export type AwsDynamoDbTableStreamSpecification =
 
 export const AwsApiGatewayMethodSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      MetricsEnabled: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      LoggingLevel: Schema_optionalKey(
+    Struct({
+      MetricsEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      LoggingLevel: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DataTraceEnabled: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      ThrottlingBurstLimit: Schema_optionalKey(
+      DataTraceEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      ThrottlingBurstLimit: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ThrottlingRateLimit: Schema_optionalKey(
+      ThrottlingRateLimit: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      CachingEnabled: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      CacheTtlInSeconds: Schema_optionalKey(
+      CachingEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      CacheTtlInSeconds: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      CacheDataEncrypted: Schema_optionalKey(
+      CacheDataEncrypted: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      RequireAuthorizationForCacheControl: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      RequireAuthorizationForCacheControl: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      UnauthorizedCacheControlHeaderStrategy: Schema_optionalKey(
+      UnauthorizedCacheControlHeaderStrategy: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      HttpMethod: Schema_optionalKey(
+      HttpMethod: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ResourcePath: Schema_optionalKey(
+      ResourcePath: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsApiGatewayMethodSettings" }),
@@ -3249,8 +3330,8 @@ export type AwsApiGatewayMethodSettings =
 
 export const AwsApiGatewayEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Types: Schema_optionalKey(
+    Struct({
+      Types: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -3263,11 +3344,11 @@ export type AwsApiGatewayEndpointConfiguration =
 
 export const AwsCertificateManagerCertificateExtendedKeyUsage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      OId: Schema_optionalKey(
+      OId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -3280,8 +3361,8 @@ export type AwsCertificateManagerCertificateExtendedKeyUsage =
 
 export const AwsCertificateManagerCertificateKeyUsage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsCertificateManagerCertificateKeyUsage" }),
@@ -3292,8 +3373,8 @@ export type AwsCertificateManagerCertificateKeyUsage =
 
 export const AwsCertificateManagerCertificateOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CertificateTransparencyLoggingPreference: Schema_optionalKey(
+    Struct({
+      CertificateTransparencyLoggingPreference: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsCertificateManagerCertificateOptions" }),
@@ -3304,14 +3385,14 @@ export type AwsCertificateManagerCertificateOptions =
 
 export const AwsRedshiftClusterClusterNode = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      NodeRole: Schema_optionalKey(
+    Struct({
+      NodeRole: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      PrivateIpAddress: Schema_optionalKey(
+      PrivateIpAddress: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      PublicIpAddress: Schema_optionalKey(
+      PublicIpAddress: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRedshiftClusterClusterNode" }),
@@ -3322,11 +3403,11 @@ export type AwsRedshiftClusterClusterNode =
 
 export const AwsRedshiftClusterClusterSecurityGroup =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ClusterSecurityGroupName: Schema_optionalKey(
+    Struct({
+      ClusterSecurityGroupName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRedshiftClusterClusterSecurityGroup" }),
@@ -3337,17 +3418,17 @@ export type AwsRedshiftClusterClusterSecurityGroup =
 
 export const AwsRedshiftClusterClusterSnapshotCopyStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DestinationRegion: Schema_optionalKey(
+    Struct({
+      DestinationRegion: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ManualSnapshotRetentionPeriod: Schema_optionalKey(
+      ManualSnapshotRetentionPeriod: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      RetentionPeriod: Schema_optionalKey(
+      RetentionPeriod: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      SnapshotCopyGrantName: Schema_optionalKey(
+      SnapshotCopyGrantName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRedshiftClusterClusterSnapshotCopyStatus" }),
@@ -3358,14 +3439,14 @@ export type AwsRedshiftClusterClusterSnapshotCopyStatus =
 
 export const AwsRedshiftClusterDeferredMaintenanceWindow =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DeferMaintenanceEndTime: Schema_optionalKey(
+    Struct({
+      DeferMaintenanceEndTime: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DeferMaintenanceIdentifier: Schema_optionalKey(
+      DeferMaintenanceIdentifier: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DeferMaintenanceStartTime: Schema_optionalKey(
+      DeferMaintenanceStartTime: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRedshiftClusterDeferredMaintenanceWindow" }),
@@ -3376,11 +3457,11 @@ export type AwsRedshiftClusterDeferredMaintenanceWindow =
 
 export const AwsRedshiftClusterElasticIpStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ElasticIp: Schema_optionalKey(
+    Struct({
+      ElasticIp: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRedshiftClusterElasticIpStatus" }),
@@ -3390,11 +3471,11 @@ export type AwsRedshiftClusterElasticIpStatus =
   typeof AwsRedshiftClusterElasticIpStatus.Type;
 
 export const AwsRedshiftClusterEndpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Address: Schema_optionalKey(
+  Struct({
+    Address: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Port: Schema_optionalKey(
+    Port: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "AwsRedshiftClusterEndpoint" }),
@@ -3404,14 +3485,14 @@ export type AwsRedshiftClusterEndpoint = typeof AwsRedshiftClusterEndpoint.Type;
 
 export const AwsRedshiftClusterHsmStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      HsmClientCertificateIdentifier: Schema_optionalKey(
+    Struct({
+      HsmClientCertificateIdentifier: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      HsmConfigurationIdentifier: Schema_optionalKey(
+      HsmConfigurationIdentifier: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRedshiftClusterHsmStatus" }),
@@ -3421,11 +3502,11 @@ export type AwsRedshiftClusterHsmStatus =
   typeof AwsRedshiftClusterHsmStatus.Type;
 
 export const AwsRedshiftClusterIamRole = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ApplyStatus: Schema_optionalKey(
+  Struct({
+    ApplyStatus: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    IamRoleArn: Schema_optionalKey(
+    IamRoleArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsRedshiftClusterIamRole" }),
@@ -3435,40 +3516,36 @@ export type AwsRedshiftClusterIamRole = typeof AwsRedshiftClusterIamRole.Type;
 
 export const AwsRedshiftClusterPendingModifiedValues =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AutomatedSnapshotRetentionPeriod: Schema_optionalKey(
+    Struct({
+      AutomatedSnapshotRetentionPeriod: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ClusterIdentifier: Schema_optionalKey(
+      ClusterIdentifier: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ClusterType: Schema_optionalKey(
+      ClusterType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ClusterVersion: Schema_optionalKey(
+      ClusterVersion: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      EncryptionType: Schema_optionalKey(
+      EncryptionType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      EnhancedVpcRouting: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      MaintenanceTrackName: Schema_optionalKey(
+      EnhancedVpcRouting: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      MaintenanceTrackName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      MasterUserPassword: Schema_optionalKey(
+      MasterUserPassword: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      NodeType: Schema_optionalKey(
+      NodeType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      NumberOfNodes: Schema_optionalKey(
+      NumberOfNodes: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      PubliclyAccessible: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
+      PubliclyAccessible: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({ identifier: "AwsRedshiftClusterPendingModifiedValues" }),
   );
 
@@ -3477,11 +3554,9 @@ export type AwsRedshiftClusterPendingModifiedValues =
 
 export const AwsRedshiftClusterResizeInfo = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      AllowCancelResize: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      ResizeType: Schema_optionalKey(
+    Struct({
+      AllowCancelResize: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      ResizeType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRedshiftClusterResizeInfo" }),
@@ -3492,25 +3567,25 @@ export type AwsRedshiftClusterResizeInfo =
 
 export const AwsRedshiftClusterRestoreStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      CurrentRestoreRateInMegaBytesPerSecond: Schema_optionalKey(
+    Struct({
+      CurrentRestoreRateInMegaBytesPerSecond: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      ElapsedTimeInSeconds: Schema_optionalKey(
+      ElapsedTimeInSeconds: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      EstimatedTimeToCompletionInSeconds: Schema_optionalKey(
+      EstimatedTimeToCompletionInSeconds: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ProgressInMegaBytes: Schema_optionalKey(
+      ProgressInMegaBytes: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      SnapshotSizeInMegaBytes: Schema_optionalKey(
+      SnapshotSizeInMegaBytes: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRedshiftClusterRestoreStatus" }),
@@ -3521,11 +3596,11 @@ export type AwsRedshiftClusterRestoreStatus =
 
 export const AwsRedshiftClusterVpcSecurityGroup =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Status: Schema_optionalKey(
+    Struct({
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      VpcSecurityGroupId: Schema_optionalKey(
+      VpcSecurityGroupId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRedshiftClusterVpcSecurityGroup" }),
@@ -3536,23 +3611,21 @@ export type AwsRedshiftClusterVpcSecurityGroup =
 
 export const AwsRedshiftClusterLoggingStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      BucketName: Schema_optionalKey(
+    Struct({
+      BucketName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      LastFailureMessage: Schema_optionalKey(
+      LastFailureMessage: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      LastFailureTime: Schema_optionalKey(
+      LastFailureTime: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      LastSuccessfulDeliveryTime: Schema_optionalKey(
+      LastSuccessfulDeliveryTime: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      LoggingEnabled: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      S3KeyPrefix: Schema_optionalKey(
+      LoggingEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      S3KeyPrefix: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRedshiftClusterLoggingStatus" }),
@@ -3563,11 +3636,11 @@ export type AwsRedshiftClusterLoggingStatus =
 
 export const AwsElbLoadBalancerBackendServerDescription =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      InstancePort: Schema_optionalKey(
+    Struct({
+      InstancePort: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      PolicyNames: Schema_optionalKey(
+      PolicyNames: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -3580,20 +3653,20 @@ export type AwsElbLoadBalancerBackendServerDescription =
 
 export const AwsElbLoadBalancerHealthCheck = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      HealthyThreshold: Schema_optionalKey(
+    Struct({
+      HealthyThreshold: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Interval: Schema_optionalKey(
+      Interval: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Target: Schema_optionalKey(
+      Target: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Timeout: Schema_optionalKey(
+      Timeout: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      UnhealthyThreshold: Schema_optionalKey(
+      UnhealthyThreshold: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "AwsElbLoadBalancerHealthCheck" }),
@@ -3603,8 +3676,8 @@ export type AwsElbLoadBalancerHealthCheck =
   typeof AwsElbLoadBalancerHealthCheck.Type;
 
 export const AwsElbLoadBalancerInstance = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InstanceId: Schema_optionalKey(
+  Struct({
+    InstanceId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsElbLoadBalancerInstance" }),
@@ -3614,11 +3687,11 @@ export type AwsElbLoadBalancerInstance = typeof AwsElbLoadBalancerInstance.Type;
 
 export const AwsElbLoadBalancerSourceSecurityGroup =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      GroupName: Schema_optionalKey(
+    Struct({
+      GroupName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      OwnerAlias: Schema_optionalKey(
+      OwnerAlias: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsElbLoadBalancerSourceSecurityGroup" }),
@@ -3628,8 +3701,8 @@ export type AwsElbLoadBalancerSourceSecurityGroup =
   typeof AwsElbLoadBalancerSourceSecurityGroup.Type;
 
 export const AwsIamGroupPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PolicyName: Schema_optionalKey(
+  Struct({
+    PolicyName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsIamGroupPolicy" }),
@@ -3638,8 +3711,8 @@ export const AwsIamGroupPolicy = /* @__PURE__ */ initializeSchema(() =>
 export type AwsIamGroupPolicy = typeof AwsIamGroupPolicy.Type;
 
 export const AwsIamRolePolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PolicyName: Schema_optionalKey(
+  Struct({
+    PolicyName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsIamRolePolicy" }),
@@ -3648,17 +3721,17 @@ export const AwsIamRolePolicy = /* @__PURE__ */ initializeSchema(() =>
 export type AwsIamRolePolicy = typeof AwsIamRolePolicy.Type;
 
 export const AwsLambdaFunctionCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    S3Bucket: Schema_optionalKey(
+  Struct({
+    S3Bucket: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    S3Key: Schema_optionalKey(
+    S3Key: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    S3ObjectVersion: Schema_optionalKey(
+    S3ObjectVersion: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    ZipFile: Schema_optionalKey(
+    ZipFile: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsLambdaFunctionCode" }),
@@ -3668,8 +3741,8 @@ export type AwsLambdaFunctionCode = typeof AwsLambdaFunctionCode.Type;
 
 export const AwsLambdaFunctionDeadLetterConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      TargetArn: Schema_optionalKey(
+    Struct({
+      TargetArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsLambdaFunctionDeadLetterConfig" }),
@@ -3679,11 +3752,11 @@ export type AwsLambdaFunctionDeadLetterConfig =
   typeof AwsLambdaFunctionDeadLetterConfig.Type;
 
 export const AwsLambdaFunctionLayer = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Arn: Schema_optionalKey(
+  Struct({
+    Arn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    CodeSize: Schema_optionalKey(
+    CodeSize: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "AwsLambdaFunctionLayer" }),
@@ -3693,8 +3766,8 @@ export type AwsLambdaFunctionLayer = typeof AwsLambdaFunctionLayer.Type;
 
 export const AwsLambdaFunctionTracingConfig = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Mode: Schema_optionalKey(
+    Struct({
+      Mode: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsLambdaFunctionTracingConfig" }),
@@ -3704,14 +3777,14 @@ export type AwsLambdaFunctionTracingConfig =
   typeof AwsLambdaFunctionTracingConfig.Type;
 
 export const AwsLambdaFunctionVpcConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SecurityGroupIds: Schema_optionalKey(
+  Struct({
+    SecurityGroupIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String.check(schemaPattern))),
     ),
-    SubnetIds: Schema_optionalKey(
+    SubnetIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String.check(schemaPattern))),
     ),
-    VpcId: Schema_optionalKey(
+    VpcId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsLambdaFunctionVpcConfig" }),
@@ -3721,14 +3794,14 @@ export type AwsLambdaFunctionVpcConfig = typeof AwsLambdaFunctionVpcConfig.Type;
 
 export const AwsRdsDbInstanceAssociatedRole = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      RoleArn: Schema_optionalKey(
+    Struct({
+      RoleArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      FeatureName: Schema_optionalKey(
+      FeatureName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRdsDbInstanceAssociatedRole" }),
@@ -3738,14 +3811,14 @@ export type AwsRdsDbInstanceAssociatedRole =
   typeof AwsRdsDbInstanceAssociatedRole.Type;
 
 export const AwsRdsDbInstanceEndpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Address: Schema_optionalKey(
+  Struct({
+    Address: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Port: Schema_optionalKey(
+    Port: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    HostedZoneId: Schema_optionalKey(
+    HostedZoneId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsRdsDbInstanceEndpoint" }),
@@ -3755,11 +3828,11 @@ export type AwsRdsDbInstanceEndpoint = typeof AwsRdsDbInstanceEndpoint.Type;
 
 export const AwsRdsDbInstanceVpcSecurityGroup =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      VpcSecurityGroupId: Schema_optionalKey(
+    Struct({
+      VpcSecurityGroupId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRdsDbInstanceVpcSecurityGroup" }),
@@ -3769,11 +3842,11 @@ export type AwsRdsDbInstanceVpcSecurityGroup =
   typeof AwsRdsDbInstanceVpcSecurityGroup.Type;
 
 export const AwsRdsDbParameterGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DbParameterGroupName: Schema_optionalKey(
+  Struct({
+    DbParameterGroupName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    ParameterApplyStatus: Schema_optionalKey(
+    ParameterApplyStatus: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsRdsDbParameterGroup" }),
@@ -3783,11 +3856,11 @@ export type AwsRdsDbParameterGroup = typeof AwsRdsDbParameterGroup.Type;
 
 export const AwsRdsDbOptionGroupMembership = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      OptionGroupName: Schema_optionalKey(
+    Struct({
+      OptionGroupName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRdsDbOptionGroupMembership" }),
@@ -3797,15 +3870,15 @@ export type AwsRdsDbOptionGroupMembership =
   typeof AwsRdsDbOptionGroupMembership.Type;
 
 export const AwsRdsDbStatusInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    StatusType: Schema_optionalKey(
+  Struct({
+    StatusType: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Normal: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    Status: Schema_optionalKey(
+    Normal: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Status: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Message: Schema_optionalKey(
+    Message: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsRdsDbStatusInfo" }),
@@ -3814,17 +3887,17 @@ export const AwsRdsDbStatusInfo = /* @__PURE__ */ initializeSchema(() =>
 export type AwsRdsDbStatusInfo = typeof AwsRdsDbStatusInfo.Type;
 
 export const AwsRdsDbDomainMembership = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Domain: Schema_optionalKey(
+  Struct({
+    Domain: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Status: Schema_optionalKey(
+    Status: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Fqdn: Schema_optionalKey(
+    Fqdn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    IamRoleName: Schema_optionalKey(
+    IamRoleName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsRdsDbDomainMembership" }),
@@ -3833,11 +3906,11 @@ export const AwsRdsDbDomainMembership = /* @__PURE__ */ initializeSchema(() =>
 export type AwsRdsDbDomainMembership = typeof AwsRdsDbDomainMembership.Type;
 
 export const AwsRdsDbProcessorFeature = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Value: Schema_optionalKey(
+    Value: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsRdsDbProcessorFeature" }),
@@ -3846,11 +3919,11 @@ export const AwsRdsDbProcessorFeature = /* @__PURE__ */ initializeSchema(() =>
 export type AwsRdsDbProcessorFeature = typeof AwsRdsDbProcessorFeature.Type;
 
 export const AwsSnsTopicSubscription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Endpoint: Schema_optionalKey(
+  Struct({
+    Endpoint: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Protocol: Schema_optionalKey(
+    Protocol: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsSnsTopicSubscription" }),
@@ -3860,11 +3933,11 @@ export type AwsSnsTopicSubscription = typeof AwsSnsTopicSubscription.Type;
 
 export const AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AttributeName: Schema_optionalKey(
+    Struct({
+      AttributeName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      AttributeValues: Schema_optionalKey(
+      AttributeValues: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -3879,11 +3952,11 @@ export type AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute =
 
 export const AwsRdsDbClusterAssociatedRole = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      RoleArn: Schema_optionalKey(
+    Struct({
+      RoleArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRdsDbClusterAssociatedRole" }),
@@ -3894,11 +3967,11 @@ export type AwsRdsDbClusterAssociatedRole =
 
 export const AwsRdsDbClusterOptionGroupMembership =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DbClusterOptionGroupName: Schema_optionalKey(
+    Struct({
+      DbClusterOptionGroupName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRdsDbClusterOptionGroupMembership" }),
@@ -3908,15 +3981,15 @@ export type AwsRdsDbClusterOptionGroupMembership =
   typeof AwsRdsDbClusterOptionGroupMembership.Type;
 
 export const AwsRdsDbClusterMember = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    IsClusterWriter: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    PromotionTier: Schema_optionalKey(
+  Struct({
+    IsClusterWriter: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    PromotionTier: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    DbInstanceIdentifier: Schema_optionalKey(
+    DbInstanceIdentifier: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    DbClusterParameterGroupStatus: Schema_optionalKey(
+    DbClusterParameterGroupStatus: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsRdsDbClusterMember" }),
@@ -3926,11 +3999,11 @@ export type AwsRdsDbClusterMember = typeof AwsRdsDbClusterMember.Type;
 
 export const AwsEcsClusterClusterSettingsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Value: Schema_optionalKey(
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEcsClusterClusterSettingsDetails" }),
@@ -3941,14 +4014,14 @@ export type AwsEcsClusterClusterSettingsDetails =
 
 export const AwsEcsClusterDefaultCapacityProviderStrategyDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Base: Schema_optionalKey(
+    Struct({
+      Base: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      CapacityProvider: Schema_optionalKey(
+      CapacityProvider: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Weight: Schema_optionalKey(
+      Weight: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -3960,11 +4033,11 @@ export type AwsEcsClusterDefaultCapacityProviderStrategyDetails =
   typeof AwsEcsClusterDefaultCapacityProviderStrategyDetails.Type;
 
 export const AwsMountPoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SourceVolume: Schema_optionalKey(
+  Struct({
+    SourceVolume: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    ContainerPath: Schema_optionalKey(
+    ContainerPath: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsMountPoint" }),
@@ -3974,11 +4047,11 @@ export type AwsMountPoint = typeof AwsMountPoint.Type;
 
 export const AwsEcsTaskDefinitionInferenceAcceleratorsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DeviceName: Schema_optionalKey(
+    Struct({
+      DeviceName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DeviceType: Schema_optionalKey(
+      DeviceType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -3991,11 +4064,11 @@ export type AwsEcsTaskDefinitionInferenceAcceleratorsDetails =
 
 export const AwsEcsTaskDefinitionPlacementConstraintsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Expression: Schema_optionalKey(
+    Struct({
+      Expression: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Type: Schema_optionalKey(
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -4007,11 +4080,11 @@ export type AwsEcsTaskDefinitionPlacementConstraintsDetails =
   typeof AwsEcsTaskDefinitionPlacementConstraintsDetails.Type;
 
 export const VolumeMount = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    MountPath: Schema_optionalKey(
+    MountPath: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "VolumeMount" }),
@@ -4021,14 +4094,14 @@ export type VolumeMount = typeof VolumeMount.Type;
 
 export const AwsEcsServiceCapacityProviderStrategyDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Base: Schema_optionalKey(
+    Struct({
+      Base: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      CapacityProvider: Schema_optionalKey(
+      CapacityProvider: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Weight: Schema_optionalKey(
+      Weight: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "AwsEcsServiceCapacityProviderStrategyDetails" }),
@@ -4039,8 +4112,8 @@ export type AwsEcsServiceCapacityProviderStrategyDetails =
 
 export const AwsEcsServiceDeploymentControllerDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Type: Schema_optionalKey(
+    Struct({
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEcsServiceDeploymentControllerDetails" }),
@@ -4051,17 +4124,17 @@ export type AwsEcsServiceDeploymentControllerDetails =
 
 export const AwsEcsServiceLoadBalancersDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ContainerName: Schema_optionalKey(
+    Struct({
+      ContainerName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ContainerPort: Schema_optionalKey(
+      ContainerPort: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      LoadBalancerName: Schema_optionalKey(
+      LoadBalancerName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      TargetGroupArn: Schema_optionalKey(
+      TargetGroupArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEcsServiceLoadBalancersDetails" }),
@@ -4072,11 +4145,11 @@ export type AwsEcsServiceLoadBalancersDetails =
 
 export const AwsEcsServicePlacementConstraintsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Expression: Schema_optionalKey(
+    Struct({
+      Expression: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Type: Schema_optionalKey(
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEcsServicePlacementConstraintsDetails" }),
@@ -4087,11 +4160,11 @@ export type AwsEcsServicePlacementConstraintsDetails =
 
 export const AwsEcsServicePlacementStrategiesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Field: Schema_optionalKey(
+    Struct({
+      Field: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Type: Schema_optionalKey(
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEcsServicePlacementStrategiesDetails" }),
@@ -4102,17 +4175,17 @@ export type AwsEcsServicePlacementStrategiesDetails =
 
 export const AwsEcsServiceServiceRegistriesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ContainerName: Schema_optionalKey(
+    Struct({
+      ContainerName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ContainerPort: Schema_optionalKey(
+      ContainerPort: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Port: Schema_optionalKey(
+      Port: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      RegistryArn: Schema_optionalKey(
+      RegistryArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEcsServiceServiceRegistriesDetails" }),
@@ -4123,8 +4196,8 @@ export type AwsEcsServiceServiceRegistriesDetails =
 
 export const AwsAutoScalingLaunchConfigurationInstanceMonitoringDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier: "AwsAutoScalingLaunchConfigurationInstanceMonitoringDetails",
     }),
@@ -4135,14 +4208,14 @@ export type AwsAutoScalingLaunchConfigurationInstanceMonitoringDetails =
 
 export const AwsAutoScalingLaunchConfigurationMetadataOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      HttpEndpoint: Schema_optionalKey(
+    Struct({
+      HttpEndpoint: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      HttpPutResponseHopLimit: Schema_optionalKey(
+      HttpPutResponseHopLimit: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      HttpTokens: Schema_optionalKey(
+      HttpTokens: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -4155,23 +4228,23 @@ export type AwsAutoScalingLaunchConfigurationMetadataOptions =
 
 export const AwsEc2VpnConnectionVgwTelemetryDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AcceptedRouteCount: Schema_optionalKey(
+    Struct({
+      AcceptedRouteCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      CertificateArn: Schema_optionalKey(
+      CertificateArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      LastStatusChange: Schema_optionalKey(
+      LastStatusChange: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      OutsideIpAddress: Schema_optionalKey(
+      OutsideIpAddress: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      StatusMessage: Schema_optionalKey(
+      StatusMessage: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2VpnConnectionVgwTelemetryDetails" }),
@@ -4182,11 +4255,11 @@ export type AwsEc2VpnConnectionVgwTelemetryDetails =
 
 export const AwsEc2VpnConnectionRoutesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DestinationCidrBlock: Schema_optionalKey(
+    Struct({
+      DestinationCidrBlock: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      State: Schema_optionalKey(
+      State: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2VpnConnectionRoutesDetails" }),
@@ -4197,9 +4270,9 @@ export type AwsEc2VpnConnectionRoutesDetails =
 
 export const AwsOpenSearchServiceDomainEncryptionAtRestOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      KmsKeyId: Schema_optionalKey(
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      KmsKeyId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -4212,8 +4285,8 @@ export type AwsOpenSearchServiceDomainEncryptionAtRestOptionsDetails =
 
 export const AwsOpenSearchServiceDomainNodeToNodeEncryptionOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier:
         "AwsOpenSearchServiceDomainNodeToNodeEncryptionOptionsDetails",
@@ -4225,29 +4298,25 @@ export type AwsOpenSearchServiceDomainNodeToNodeEncryptionOptionsDetails =
 
 export const AwsOpenSearchServiceDomainServiceSoftwareOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AutomatedUpdateDate: Schema_optionalKey(
+    Struct({
+      AutomatedUpdateDate: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Cancellable: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      CurrentVersion: Schema_optionalKey(
+      Cancellable: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      CurrentVersion: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      NewVersion: Schema_optionalKey(
+      NewVersion: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      UpdateAvailable: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      UpdateStatus: Schema_optionalKey(
+      UpdateAvailable: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      UpdateStatus: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      OptionalDeployment: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
+      OptionalDeployment: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier: "AwsOpenSearchServiceDomainServiceSoftwareOptionsDetails",
     }),
@@ -4258,18 +4327,18 @@ export type AwsOpenSearchServiceDomainServiceSoftwareOptionsDetails =
 
 export const AwsOpenSearchServiceDomainDomainEndpointOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CustomEndpointCertificateArn: Schema_optionalKey(
+    Struct({
+      CustomEndpointCertificateArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      CustomEndpointEnabled: Schema_optionalKey(
+      CustomEndpointEnabled: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      EnforceHTTPS: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      CustomEndpoint: Schema_optionalKey(
+      EnforceHTTPS: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      CustomEndpoint: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      TLSSecurityPolicy: Schema_optionalKey(
+      TLSSecurityPolicy: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -4282,13 +4351,13 @@ export type AwsOpenSearchServiceDomainDomainEndpointOptionsDetails =
 
 export const AwsOpenSearchServiceDomainVpcOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SecurityGroupIds: Schema_optionalKey(
+    Struct({
+      SecurityGroupIds: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      SubnetIds: Schema_optionalKey(
+      SubnetIds: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -4301,8 +4370,8 @@ export type AwsOpenSearchServiceDomainVpcOptionsDetails =
 
 export const AwsEc2VpcEndpointServiceServiceTypeDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ServiceType: Schema_optionalKey(
+    Struct({
+      ServiceType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2VpcEndpointServiceServiceTypeDetails" }),
@@ -4313,12 +4382,12 @@ export type AwsEc2VpcEndpointServiceServiceTypeDetails =
 
 export const AwsWafRateBasedRuleMatchPredicate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DataId: Schema_optionalKey(
+    Struct({
+      DataId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Negated: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      Type: Schema_optionalKey(
+      Negated: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsWafRateBasedRuleMatchPredicate" }),
@@ -4329,12 +4398,12 @@ export type AwsWafRateBasedRuleMatchPredicate =
 
 export const AwsWafRegionalRateBasedRuleMatchPredicate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DataId: Schema_optionalKey(
+    Struct({
+      DataId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Negated: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      Type: Schema_optionalKey(
+      Negated: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsWafRegionalRateBasedRuleMatchPredicate" }),
@@ -4345,8 +4414,8 @@ export type AwsWafRegionalRateBasedRuleMatchPredicate =
 
 export const AwsEcrRepositoryImageScanningConfigurationDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ScanOnPush: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      ScanOnPush: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier: "AwsEcrRepositoryImageScanningConfigurationDetails",
     }),
@@ -4357,11 +4426,11 @@ export type AwsEcrRepositoryImageScanningConfigurationDetails =
 
 export const AwsEcrRepositoryLifecyclePolicyDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LifecyclePolicyText: Schema_optionalKey(
+    Struct({
+      LifecyclePolicyText: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      RegistryId: Schema_optionalKey(
+      RegistryId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEcrRepositoryLifecyclePolicyDetails" }),
@@ -4372,20 +4441,18 @@ export type AwsEcrRepositoryLifecyclePolicyDetails =
 
 export const AwsEksClusterResourcesVpcConfigDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SecurityGroupIds: Schema_optionalKey(
+    Struct({
+      SecurityGroupIds: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      SubnetIds: Schema_optionalKey(
+      SubnetIds: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      EndpointPublicAccess: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
+      EndpointPublicAccess: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({ identifier: "AwsEksClusterResourcesVpcConfigDetails" }),
   );
 
@@ -4394,8 +4461,8 @@ export type AwsEksClusterResourcesVpcConfigDetails =
 
 export const AwsNetworkFirewallFirewallSubnetMappingsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SubnetId: Schema_optionalKey(
+    Struct({
+      SubnetId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -4408,17 +4475,17 @@ export type AwsNetworkFirewallFirewallSubnetMappingsDetails =
 
 export const AwsRdsDbSecurityGroupEc2SecurityGroup =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Ec2SecurityGroupId: Schema_optionalKey(
+    Struct({
+      Ec2SecurityGroupId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Ec2SecurityGroupName: Schema_optionalKey(
+      Ec2SecurityGroupName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Ec2SecurityGroupOwnerId: Schema_optionalKey(
+      Ec2SecurityGroupOwnerId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRdsDbSecurityGroupEc2SecurityGroup" }),
@@ -4429,11 +4496,11 @@ export type AwsRdsDbSecurityGroupEc2SecurityGroup =
 
 export const AwsRdsDbSecurityGroupIpRange = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      CidrIp: Schema_optionalKey(
+    Struct({
+      CidrIp: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRdsDbSecurityGroupIpRange" }),
@@ -4444,11 +4511,11 @@ export type AwsRdsDbSecurityGroupIpRange =
 
 export const AwsKinesisStreamStreamEncryptionDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EncryptionType: Schema_optionalKey(
+    Struct({
+      EncryptionType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      KeyId: Schema_optionalKey(
+      KeyId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsKinesisStreamStreamEncryptionDetails" }),
@@ -4459,16 +4526,16 @@ export type AwsKinesisStreamStreamEncryptionDetails =
 
 export const AwsEfsAccessPointPosixUserDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Gid: Schema_optionalKey(
+    Struct({
+      Gid: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SecondaryGids: Schema_optionalKey(
+      SecondaryGids: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      Uid: Schema_optionalKey(
+      Uid: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEfsAccessPointPosixUserDetails" }),
@@ -4479,8 +4546,8 @@ export type AwsEfsAccessPointPosixUserDetails =
 
 export const AwsCloudFormationStackDriftInformationDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      StackDriftStatus: Schema_optionalKey(
+    Struct({
+      StackDriftStatus: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -4493,14 +4560,14 @@ export type AwsCloudFormationStackDriftInformationDetails =
 
 export const AwsCloudFormationStackOutputsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Description: Schema_optionalKey(
+    Struct({
+      Description: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      OutputKey: Schema_optionalKey(
+      OutputKey: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      OutputValue: Schema_optionalKey(
+      OutputValue: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsCloudFormationStackOutputsDetails" }),
@@ -4511,11 +4578,11 @@ export type AwsCloudFormationStackOutputsDetails =
 
 export const AwsCloudWatchAlarmDimensionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Value: Schema_optionalKey(
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsCloudWatchAlarmDimensionsDetails" }),
@@ -4526,11 +4593,11 @@ export type AwsCloudWatchAlarmDimensionsDetails =
 
 export const AwsEc2VpcPeeringConnectionStatusDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Code: Schema_optionalKey(
+    Struct({
+      Code: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Message: Schema_optionalKey(
+      Message: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2VpcPeeringConnectionStatusDetails" }),
@@ -4541,12 +4608,12 @@ export type AwsEc2VpcPeeringConnectionStatusDetails =
 
 export const AwsWafRegionalRulePredicateListDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DataId: Schema_optionalKey(
+    Struct({
+      DataId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Negated: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      Type: Schema_optionalKey(
+      Negated: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsWafRegionalRulePredicateListDetails" }),
@@ -4557,12 +4624,12 @@ export type AwsWafRegionalRulePredicateListDetails =
 
 export const AwsWafRulePredicateListDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      DataId: Schema_optionalKey(
+    Struct({
+      DataId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Negated: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      Type: Schema_optionalKey(
+      Negated: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsWafRulePredicateListDetails" }),
@@ -4573,13 +4640,13 @@ export type AwsWafRulePredicateListDetails =
 
 export const AwsBackupBackupVaultNotificationsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      BackupVaultEvents: Schema_optionalKey(
+    Struct({
+      BackupVaultEvents: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      SnsTopicArn: Schema_optionalKey(
+      SnsTopicArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsBackupBackupVaultNotificationsDetails" }),
@@ -4590,11 +4657,11 @@ export type AwsBackupBackupVaultNotificationsDetails =
 
 export const AwsBackupRecoveryPointCalculatedLifecycleDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DeleteAt: Schema_optionalKey(
+    Struct({
+      DeleteAt: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      MoveToColdStorageAt: Schema_optionalKey(
+      MoveToColdStorageAt: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -4607,17 +4674,17 @@ export type AwsBackupRecoveryPointCalculatedLifecycleDetails =
 
 export const AwsBackupRecoveryPointCreatedByDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      BackupPlanArn: Schema_optionalKey(
+    Struct({
+      BackupPlanArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      BackupPlanId: Schema_optionalKey(
+      BackupPlanId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      BackupPlanVersion: Schema_optionalKey(
+      BackupPlanVersion: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      BackupRuleId: Schema_optionalKey(
+      BackupRuleId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsBackupRecoveryPointCreatedByDetails" }),
@@ -4628,11 +4695,11 @@ export type AwsBackupRecoveryPointCreatedByDetails =
 
 export const AwsBackupRecoveryPointLifecycleDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DeleteAfterDays: Schema_optionalKey(
+    Struct({
+      DeleteAfterDays: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      MoveToColdStorageAfterDays: Schema_optionalKey(
+      MoveToColdStorageAfterDays: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "AwsBackupRecoveryPointLifecycleDetails" }),
@@ -4643,8 +4710,8 @@ export type AwsBackupRecoveryPointLifecycleDetails =
 
 export const AwsSageMakerNotebookInstanceMetadataServiceConfigurationDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      MinimumInstanceMetadataServiceVersion: Schema_optionalKey(
+    Struct({
+      MinimumInstanceMetadataServiceVersion: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -4658,14 +4725,14 @@ export type AwsSageMakerNotebookInstanceMetadataServiceConfigurationDetails =
 
 export const AwsWafv2VisibilityConfigDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      CloudWatchMetricsEnabled: Schema_optionalKey(
+    Struct({
+      CloudWatchMetricsEnabled: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      MetricName: Schema_optionalKey(
+      MetricName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SampledRequestsEnabled: Schema_optionalKey(
+      SampledRequestsEnabled: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
     }).annotate({ identifier: "AwsWafv2VisibilityConfigDetails" }),
@@ -4675,8 +4742,8 @@ export type AwsWafv2VisibilityConfigDetails =
   typeof AwsWafv2VisibilityConfigDetails.Type;
 
 export const PropagatingVgwSetDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    GatewayId: Schema_optionalKey(
+  Struct({
+    GatewayId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "PropagatingVgwSetDetails" }),
@@ -4685,53 +4752,53 @@ export const PropagatingVgwSetDetails = /* @__PURE__ */ initializeSchema(() =>
 export type PropagatingVgwSetDetails = typeof PropagatingVgwSetDetails.Type;
 
 export const RouteSetDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CarrierGatewayId: Schema_optionalKey(
+  Struct({
+    CarrierGatewayId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    CoreNetworkArn: Schema_optionalKey(
+    CoreNetworkArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    DestinationCidrBlock: Schema_optionalKey(
+    DestinationCidrBlock: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    DestinationIpv6CidrBlock: Schema_optionalKey(
+    DestinationIpv6CidrBlock: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    DestinationPrefixListId: Schema_optionalKey(
+    DestinationPrefixListId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    EgressOnlyInternetGatewayId: Schema_optionalKey(
+    EgressOnlyInternetGatewayId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    GatewayId: Schema_optionalKey(
+    GatewayId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    InstanceId: Schema_optionalKey(
+    InstanceId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    InstanceOwnerId: Schema_optionalKey(
+    InstanceOwnerId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    LocalGatewayId: Schema_optionalKey(
+    LocalGatewayId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    NatGatewayId: Schema_optionalKey(
+    NatGatewayId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    NetworkInterfaceId: Schema_optionalKey(
+    NetworkInterfaceId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Origin: Schema_optionalKey(
+    Origin: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    State: Schema_optionalKey(
+    State: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    TransitGatewayId: Schema_optionalKey(
+    TransitGatewayId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    VpcPeeringConnectionId: Schema_optionalKey(
+    VpcPeeringConnectionId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "RouteSetDetails" }),
@@ -4741,13 +4808,11 @@ export type RouteSetDetails = typeof RouteSetDetails.Type;
 
 export const AwsAmazonMqBrokerEncryptionOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      KmsKeyId: Schema_optionalKey(
+    Struct({
+      KmsKeyId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      UseAwsOwnedKey: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
+      UseAwsOwnedKey: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({ identifier: "AwsAmazonMqBrokerEncryptionOptionsDetails" }),
   );
 
@@ -4756,39 +4821,35 @@ export type AwsAmazonMqBrokerEncryptionOptionsDetails =
 
 export const AwsAmazonMqBrokerLdapServerMetadataDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Hosts: Schema_optionalKey(
+    Struct({
+      Hosts: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      RoleBase: Schema_optionalKey(
+      RoleBase: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      RoleName: Schema_optionalKey(
+      RoleName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      RoleSearchMatching: Schema_optionalKey(
+      RoleSearchMatching: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      RoleSearchSubtree: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      ServiceAccountUsername: Schema_optionalKey(
+      RoleSearchSubtree: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      ServiceAccountUsername: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      UserBase: Schema_optionalKey(
+      UserBase: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      UserRoleName: Schema_optionalKey(
+      UserRoleName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      UserSearchMatching: Schema_optionalKey(
+      UserSearchMatching: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      UserSearchSubtree: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
+      UserSearchSubtree: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({ identifier: "AwsAmazonMqBrokerLdapServerMetadataDetails" }),
   );
 
@@ -4797,14 +4858,14 @@ export type AwsAmazonMqBrokerLdapServerMetadataDetails =
 
 export const AwsAmazonMqBrokerMaintenanceWindowStartTimeDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DayOfWeek: Schema_optionalKey(
+    Struct({
+      DayOfWeek: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      TimeOfDay: Schema_optionalKey(
+      TimeOfDay: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      TimeZone: Schema_optionalKey(
+      TimeZone: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -4817,11 +4878,11 @@ export type AwsAmazonMqBrokerMaintenanceWindowStartTimeDetails =
 
 export const AwsAmazonMqBrokerUsersDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      PendingChange: Schema_optionalKey(
+    Struct({
+      PendingChange: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Username: Schema_optionalKey(
+      Username: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsAmazonMqBrokerUsersDetails" }),
@@ -4832,17 +4893,17 @@ export type AwsAmazonMqBrokerUsersDetails =
 
 export const AwsAppSyncGraphQlApiOpenIdConnectConfigDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AuthTtL: Schema_optionalKey(
+    Struct({
+      AuthTtL: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ClientId: Schema_optionalKey(
+      ClientId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      IatTtL: Schema_optionalKey(
+      IatTtL: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Issuer: Schema_optionalKey(
+      Issuer: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -4855,14 +4916,14 @@ export type AwsAppSyncGraphQlApiOpenIdConnectConfigDetails =
 
 export const AwsAppSyncGraphQlApiLambdaAuthorizerConfigDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AuthorizerResultTtlInSeconds: Schema_optionalKey(
+    Struct({
+      AuthorizerResultTtlInSeconds: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      AuthorizerUri: Schema_optionalKey(
+      AuthorizerUri: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      IdentityValidationExpression: Schema_optionalKey(
+      IdentityValidationExpression: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -4875,17 +4936,17 @@ export type AwsAppSyncGraphQlApiLambdaAuthorizerConfigDetails =
 
 export const AwsAppSyncGraphQlApiUserPoolConfigDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AppIdClientRegex: Schema_optionalKey(
+    Struct({
+      AppIdClientRegex: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      AwsRegion: Schema_optionalKey(
+      AwsRegion: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DefaultAction: Schema_optionalKey(
+      DefaultAction: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      UserPoolId: Schema_optionalKey(
+      UserPoolId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsAppSyncGraphQlApiUserPoolConfigDetails" }),
@@ -4896,14 +4957,14 @@ export type AwsAppSyncGraphQlApiUserPoolConfigDetails =
 
 export const AwsAppSyncGraphQlApiLogConfigDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CloudWatchLogsRoleArn: Schema_optionalKey(
+    Struct({
+      CloudWatchLogsRoleArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ExcludeVerboseContent: Schema_optionalKey(
+      ExcludeVerboseContent: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      FieldLogLevel: Schema_optionalKey(
+      FieldLogLevel: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsAppSyncGraphQlApiLogConfigDetails" }),
@@ -4914,11 +4975,11 @@ export type AwsAppSyncGraphQlApiLogConfigDetails =
 
 export const AwsGuardDutyDetectorFeaturesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsGuardDutyDetectorFeaturesDetails" }),
@@ -4929,8 +4990,8 @@ export type AwsGuardDutyDetectorFeaturesDetails =
 
 export const AwsStepFunctionStateMachineTracingConfigurationDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier: "AwsStepFunctionStateMachineTracingConfigurationDetails",
     }),
@@ -4941,8 +5002,8 @@ export type AwsStepFunctionStateMachineTracingConfigurationDetails =
 
 export const AwsEventsEndpointEventBusesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EventBusArn: Schema_optionalKey(
+    Struct({
+      EventBusArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEventsEndpointEventBusesDetails" }),
@@ -4953,8 +5014,8 @@ export type AwsEventsEndpointEventBusesDetails =
 
 export const AwsEventsEndpointReplicationConfigDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      State: Schema_optionalKey(
+    Struct({
+      State: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEventsEndpointReplicationConfigDetails" }),
@@ -4965,8 +5026,8 @@ export type AwsEventsEndpointReplicationConfigDetails =
 
 export const AwsDmsReplicationInstanceReplicationSubnetGroupDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ReplicationSubnetGroupIdentifier: Schema_optionalKey(
+    Struct({
+      ReplicationSubnetGroupIdentifier: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -4979,8 +5040,8 @@ export type AwsDmsReplicationInstanceReplicationSubnetGroupDetails =
 
 export const AwsDmsReplicationInstanceVpcSecurityGroupsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      VpcSecurityGroupId: Schema_optionalKey(
+    Struct({
+      VpcSecurityGroupId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -4993,11 +5054,11 @@ export type AwsDmsReplicationInstanceVpcSecurityGroupsDetails =
 
 export const AwsRoute53HostedZoneVpcDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Id: Schema_optionalKey(
+    Struct({
+      Id: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Region: Schema_optionalKey(
+      Region: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRoute53HostedZoneVpcDetails" }),
@@ -5008,8 +5069,8 @@ export type AwsRoute53HostedZoneVpcDetails =
 
 export const AwsS3AccessPointVpcConfigurationDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      VpcId: Schema_optionalKey(
+    Struct({
+      VpcId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsS3AccessPointVpcConfigurationDetails" }),
@@ -5020,12 +5081,12 @@ export type AwsS3AccessPointVpcConfigurationDetails =
 
 export const AwsEc2ClientVpnEndpointConnectionLogOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      CloudwatchLogGroup: Schema_optionalKey(
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      CloudwatchLogGroup: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      CloudwatchLogStream: Schema_optionalKey(
+      CloudwatchLogStream: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -5038,9 +5099,9 @@ export type AwsEc2ClientVpnEndpointConnectionLogOptionsDetails =
 
 export const AwsEc2ClientVpnEndpointClientLoginBannerOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      BannerText: Schema_optionalKey(
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      BannerText: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -5052,17 +5113,17 @@ export type AwsEc2ClientVpnEndpointClientLoginBannerOptionsDetails =
   typeof AwsEc2ClientVpnEndpointClientLoginBannerOptionsDetails.Type;
 
 export const IpOrganizationDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Asn: Schema_optionalKey(
+  Struct({
+    Asn: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    AsnOrg: Schema_optionalKey(
+    AsnOrg: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Isp: Schema_optionalKey(
+    Isp: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Org: Schema_optionalKey(
+    Org: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "IpOrganizationDetails" }),
@@ -5071,11 +5132,11 @@ export const IpOrganizationDetails = /* @__PURE__ */ initializeSchema(() =>
 export type IpOrganizationDetails = typeof IpOrganizationDetails.Type;
 
 export const Country = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CountryCode: Schema_optionalKey(
+  Struct({
+    CountryCode: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    CountryName: Schema_optionalKey(
+    CountryName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "Country" }),
@@ -5084,8 +5145,8 @@ export const Country = /* @__PURE__ */ initializeSchema(() =>
 export type Country = typeof Country.Type;
 
 export const City = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CityName: Schema_optionalKey(
+  Struct({
+    CityName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "City" }),
@@ -5094,13 +5155,13 @@ export const City = /* @__PURE__ */ initializeSchema(() =>
 export type City = typeof City.Type;
 
 export const GeoLocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Lon: Schema_optionalKey(
+  Struct({
+    Lon: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Lat: Schema_optionalKey(
+    Lat: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -5111,8 +5172,8 @@ export const GeoLocation = /* @__PURE__ */ initializeSchema(() =>
 export type GeoLocation = typeof GeoLocation.Type;
 
 export const ActionLocalIpDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    IpAddressV4: Schema_optionalKey(
+  Struct({
+    IpAddressV4: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "ActionLocalIpDetails" }),
@@ -5121,19 +5182,19 @@ export const ActionLocalIpDetails = /* @__PURE__ */ initializeSchema(() =>
 export type ActionLocalIpDetails = typeof ActionLocalIpDetails.Type;
 
 export const NetworkGeoLocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    City: Schema_optionalKey(
+  Struct({
+    City: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Country: Schema_optionalKey(
+    Country: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Lat: Schema_optionalKey(
+    Lat: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Lon: Schema_optionalKey(
+    Lon: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -5144,11 +5205,11 @@ export const NetworkGeoLocation = /* @__PURE__ */ initializeSchema(() =>
 export type NetworkGeoLocation = typeof NetworkGeoLocation.Type;
 
 export const NetworkAutonomousSystem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Number: Schema_optionalKey(
+    Number: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "NetworkAutonomousSystem" }),
@@ -5158,14 +5219,14 @@ export type NetworkAutonomousSystem = typeof NetworkAutonomousSystem.Type;
 
 export const IntegerConfigurationOptions = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      DefaultValue: Schema_optionalKey(
+    Struct({
+      DefaultValue: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Min: Schema_optionalKey(
+      Min: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Max: Schema_optionalKey(
+      Max: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "IntegerConfigurationOptions" }),
@@ -5176,19 +5237,19 @@ export type IntegerConfigurationOptions =
 
 export const IntegerListConfigurationOptions = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      DefaultValue: Schema_optionalKey(
+    Struct({
+      DefaultValue: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_Number.check(Schema_isFinite())),
         ),
       ),
-      Min: Schema_optionalKey(
+      Min: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Max: Schema_optionalKey(
+      Max: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      MaxItems: Schema_optionalKey(
+      MaxItems: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "IntegerListConfigurationOptions" }),
@@ -5198,18 +5259,18 @@ export type IntegerListConfigurationOptions =
   typeof IntegerListConfigurationOptions.Type;
 
 export const DoubleConfigurationOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DefaultValue: Schema_optionalKey(
+  Struct({
+    DefaultValue: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Min: Schema_optionalKey(
+    Min: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Max: Schema_optionalKey(
+    Max: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -5220,14 +5281,14 @@ export const DoubleConfigurationOptions = /* @__PURE__ */ initializeSchema(() =>
 export type DoubleConfigurationOptions = typeof DoubleConfigurationOptions.Type;
 
 export const StringConfigurationOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DefaultValue: Schema_optionalKey(
+  Struct({
+    DefaultValue: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Re2Expression: Schema_optionalKey(
+    Re2Expression: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    ExpressionDescription: Schema_optionalKey(
+    ExpressionDescription: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "StringConfigurationOptions" }),
@@ -5237,19 +5298,19 @@ export type StringConfigurationOptions = typeof StringConfigurationOptions.Type;
 
 export const StringListConfigurationOptions = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      DefaultValue: Schema_optionalKey(
+    Struct({
+      DefaultValue: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      Re2Expression: Schema_optionalKey(
+      Re2Expression: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      MaxItems: Schema_optionalKey(
+      MaxItems: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ExpressionDescription: Schema_optionalKey(
+      ExpressionDescription: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "StringListConfigurationOptions" }),
@@ -5260,8 +5321,8 @@ export type StringListConfigurationOptions =
 
 export const BooleanConfigurationOptions = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      DefaultValue: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      DefaultValue: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({ identifier: "BooleanConfigurationOptions" }),
 );
 
@@ -5269,11 +5330,11 @@ export type BooleanConfigurationOptions =
   typeof BooleanConfigurationOptions.Type;
 
 export const EnumConfigurationOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DefaultValue: Schema_optionalKey(
+  Struct({
+    DefaultValue: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    AllowedValues: Schema_optionalKey(
+    AllowedValues: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String.check(schemaPattern))),
     ),
   }).annotate({ identifier: "EnumConfigurationOptions" }),
@@ -5283,16 +5344,16 @@ export type EnumConfigurationOptions = typeof EnumConfigurationOptions.Type;
 
 export const EnumListConfigurationOptions = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      DefaultValue: Schema_optionalKey(
+    Struct({
+      DefaultValue: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      MaxItems: Schema_optionalKey(
+      MaxItems: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      AllowedValues: Schema_optionalKey(
+      AllowedValues: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -5305,23 +5366,23 @@ export type EnumListConfigurationOptions =
 
 export const AwsAutoScalingAutoScalingGroupMixedInstancesPolicyInstancesDistributionDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      OnDemandAllocationStrategy: Schema_optionalKey(
+    Struct({
+      OnDemandAllocationStrategy: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      OnDemandBaseCapacity: Schema_optionalKey(
+      OnDemandBaseCapacity: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      OnDemandPercentageAboveBaseCapacity: Schema_optionalKey(
+      OnDemandPercentageAboveBaseCapacity: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      SpotAllocationStrategy: Schema_optionalKey(
+      SpotAllocationStrategy: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SpotInstancePools: Schema_optionalKey(
+      SpotInstancePools: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      SpotMaxPrice: Schema_optionalKey(
+      SpotMaxPrice: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -5335,14 +5396,14 @@ export type AwsAutoScalingAutoScalingGroupMixedInstancesPolicyInstancesDistribut
 
 export const AwsCodeBuildProjectEnvironmentEnvironmentVariablesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Type: Schema_optionalKey(
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Value: Schema_optionalKey(
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -5355,11 +5416,11 @@ export type AwsCodeBuildProjectEnvironmentEnvironmentVariablesDetails =
 
 export const AwsCodeBuildProjectEnvironmentRegistryCredential =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Credential: Schema_optionalKey(
+    Struct({
+      Credential: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      CredentialProvider: Schema_optionalKey(
+      CredentialProvider: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -5372,14 +5433,14 @@ export type AwsCodeBuildProjectEnvironmentRegistryCredential =
 
 export const AwsCodeBuildProjectLogsConfigCloudWatchLogsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      GroupName: Schema_optionalKey(
+    Struct({
+      GroupName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      StreamName: Schema_optionalKey(
+      StreamName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -5392,14 +5453,12 @@ export type AwsCodeBuildProjectLogsConfigCloudWatchLogsDetails =
 
 export const AwsCodeBuildProjectLogsConfigS3LogsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EncryptionDisabled: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      Location: Schema_optionalKey(
+    Struct({
+      EncryptionDisabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Location: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsCodeBuildProjectLogsConfigS3LogsDetails" }),
@@ -5410,8 +5469,8 @@ export type AwsCodeBuildProjectLogsConfigS3LogsDetails =
 
 export const AwsCloudFrontDistributionCacheBehavior =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ViewerProtocolPolicy: Schema_optionalKey(
+    Struct({
+      ViewerProtocolPolicy: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsCloudFrontDistributionCacheBehavior" }),
@@ -5422,23 +5481,23 @@ export type AwsCloudFrontDistributionCacheBehavior =
 
 export const AwsEc2SecurityGroupUserIdGroupPair =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      GroupId: Schema_optionalKey(
+    Struct({
+      GroupId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      GroupName: Schema_optionalKey(
+      GroupName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      PeeringStatus: Schema_optionalKey(
+      PeeringStatus: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      UserId: Schema_optionalKey(
+      UserId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      VpcId: Schema_optionalKey(
+      VpcId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      VpcPeeringConnectionId: Schema_optionalKey(
+      VpcPeeringConnectionId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2SecurityGroupUserIdGroupPair" }),
@@ -5448,8 +5507,8 @@ export type AwsEc2SecurityGroupUserIdGroupPair =
   typeof AwsEc2SecurityGroupUserIdGroupPair.Type;
 
 export const AwsEc2SecurityGroupIpRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CidrIp: Schema_optionalKey(
+  Struct({
+    CidrIp: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsEc2SecurityGroupIpRange" }),
@@ -5459,8 +5518,8 @@ export type AwsEc2SecurityGroupIpRange = typeof AwsEc2SecurityGroupIpRange.Type;
 
 export const AwsEc2SecurityGroupIpv6Range = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      CidrIpv6: Schema_optionalKey(
+    Struct({
+      CidrIpv6: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2SecurityGroupIpv6Range" }),
@@ -5471,8 +5530,8 @@ export type AwsEc2SecurityGroupIpv6Range =
 
 export const AwsEc2SecurityGroupPrefixListId = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      PrefixListId: Schema_optionalKey(
+    Struct({
+      PrefixListId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2SecurityGroupPrefixListId" }),
@@ -5482,11 +5541,11 @@ export type AwsEc2SecurityGroupPrefixListId =
   typeof AwsEc2SecurityGroupPrefixListId.Type;
 
 export const IcmpTypeCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Code: Schema_optionalKey(
+  Struct({
+    Code: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Type: Schema_optionalKey(
+    Type: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "IcmpTypeCode" }),
@@ -5495,11 +5554,11 @@ export const IcmpTypeCode = /* @__PURE__ */ initializeSchema(() =>
 export type IcmpTypeCode = typeof IcmpTypeCode.Type;
 
 export const PortRangeFromTo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    From: Schema_optionalKey(
+  Struct({
+    From: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    To: Schema_optionalKey(
+    To: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "PortRangeFromTo" }),
@@ -5509,8 +5568,8 @@ export type PortRangeFromTo = typeof PortRangeFromTo.Type;
 
 export const AwsElasticsearchDomainElasticsearchClusterConfigZoneAwarenessConfigDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AvailabilityZoneCount: Schema_optionalKey(
+    Struct({
+      AvailabilityZoneCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -5524,11 +5583,11 @@ export type AwsElasticsearchDomainElasticsearchClusterConfigZoneAwarenessConfigD
 
 export const AwsElasticsearchDomainLogPublishingOptionsLogConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CloudWatchLogsLogGroupArn: Schema_optionalKey(
+    Struct({
+      CloudWatchLogsLogGroupArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier: "AwsElasticsearchDomainLogPublishingOptionsLogConfig",
     }),
@@ -5539,11 +5598,11 @@ export type AwsElasticsearchDomainLogPublishingOptionsLogConfig =
 
 export const AwsS3BucketWebsiteConfigurationRedirectTo =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Hostname: Schema_optionalKey(
+    Struct({
+      Hostname: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Protocol: Schema_optionalKey(
+      Protocol: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsS3BucketWebsiteConfigurationRedirectTo" }),
@@ -5554,11 +5613,9 @@ export type AwsS3BucketWebsiteConfigurationRedirectTo =
 
 export const AwsIamAccessKeySessionContextAttributes =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      MfaAuthenticated: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      CreationDate: Schema_optionalKey(
+    Struct({
+      MfaAuthenticated: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsIamAccessKeySessionContextAttributes" }),
@@ -5569,20 +5626,20 @@ export type AwsIamAccessKeySessionContextAttributes =
 
 export const AwsIamAccessKeySessionContextSessionIssuer =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Type: Schema_optionalKey(
+    Struct({
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      PrincipalId: Schema_optionalKey(
+      PrincipalId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Arn: Schema_optionalKey(
+      Arn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      AccountId: Schema_optionalKey(
+      AccountId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      UserName: Schema_optionalKey(
+      UserName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsIamAccessKeySessionContextSessionIssuer" }),
@@ -5592,11 +5649,11 @@ export type AwsIamAccessKeySessionContextSessionIssuer =
   typeof AwsIamAccessKeySessionContextSessionIssuer.Type;
 
 export const AwsDynamoDbTableProjection = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NonKeyAttributes: Schema_optionalKey(
+  Struct({
+    NonKeyAttributes: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String.check(schemaPattern))),
     ),
-    ProjectionType: Schema_optionalKey(
+    ProjectionType: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsDynamoDbTableProjection" }),
@@ -5606,8 +5663,8 @@ export type AwsDynamoDbTableProjection = typeof AwsDynamoDbTableProjection.Type;
 
 export const AwsDynamoDbTableProvisionedThroughputOverride =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ReadCapacityUnits: Schema_optionalKey(
+    Struct({
+      ReadCapacityUnits: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -5619,59 +5676,59 @@ export type AwsDynamoDbTableProvisionedThroughputOverride =
   typeof AwsDynamoDbTableProvisionedThroughputOverride.Type;
 
 export const AwsSsmComplianceSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Status: Schema_optionalKey(
+  Struct({
+    Status: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    CompliantCriticalCount: Schema_optionalKey(
+    CompliantCriticalCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    CompliantHighCount: Schema_optionalKey(
+    CompliantHighCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    CompliantMediumCount: Schema_optionalKey(
+    CompliantMediumCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    ExecutionType: Schema_optionalKey(
+    ExecutionType: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    NonCompliantCriticalCount: Schema_optionalKey(
+    NonCompliantCriticalCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    CompliantInformationalCount: Schema_optionalKey(
+    CompliantInformationalCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    NonCompliantInformationalCount: Schema_optionalKey(
+    NonCompliantInformationalCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    CompliantUnspecifiedCount: Schema_optionalKey(
+    CompliantUnspecifiedCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    NonCompliantLowCount: Schema_optionalKey(
+    NonCompliantLowCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    NonCompliantHighCount: Schema_optionalKey(
+    NonCompliantHighCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    CompliantLowCount: Schema_optionalKey(
+    CompliantLowCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    ComplianceType: Schema_optionalKey(
+    ComplianceType: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    PatchBaselineId: Schema_optionalKey(
+    PatchBaselineId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    OverallSeverity: Schema_optionalKey(
+    OverallSeverity: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    NonCompliantMediumCount: Schema_optionalKey(
+    NonCompliantMediumCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    NonCompliantUnspecifiedCount: Schema_optionalKey(
+    NonCompliantUnspecifiedCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    PatchGroup: Schema_optionalKey(
+    PatchGroup: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsSsmComplianceSummary" }),
@@ -5681,14 +5738,14 @@ export type AwsSsmComplianceSummary = typeof AwsSsmComplianceSummary.Type;
 
 export const AwsCertificateManagerCertificateResourceRecord =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Type: Schema_optionalKey(
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Value: Schema_optionalKey(
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -5701,14 +5758,14 @@ export type AwsCertificateManagerCertificateResourceRecord =
 
 export const AwsRedshiftClusterClusterParameterStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ParameterName: Schema_optionalKey(
+    Struct({
+      ParameterName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ParameterApplyStatus: Schema_optionalKey(
+      ParameterApplyStatus: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ParameterApplyErrorDescription: Schema_optionalKey(
+      ParameterApplyErrorDescription: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRedshiftClusterClusterParameterStatus" }),
@@ -5718,20 +5775,20 @@ export type AwsRedshiftClusterClusterParameterStatus =
   typeof AwsRedshiftClusterClusterParameterStatus.Type;
 
 export const AwsElbLoadBalancerListener = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InstancePort: Schema_optionalKey(
+  Struct({
+    InstancePort: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    InstanceProtocol: Schema_optionalKey(
+    InstanceProtocol: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    LoadBalancerPort: Schema_optionalKey(
+    LoadBalancerPort: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Protocol: Schema_optionalKey(
+    Protocol: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    SslCertificateId: Schema_optionalKey(
+    SslCertificateId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsElbLoadBalancerListener" }),
@@ -5741,15 +5798,15 @@ export type AwsElbLoadBalancerListener = typeof AwsElbLoadBalancerListener.Type;
 
 export const AwsElbLoadBalancerAccessLog = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      EmitInterval: Schema_optionalKey(
+    Struct({
+      EmitInterval: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      S3BucketName: Schema_optionalKey(
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      S3BucketName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      S3BucketPrefix: Schema_optionalKey(
+      S3BucketPrefix: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsElbLoadBalancerAccessLog" }),
@@ -5760,9 +5817,9 @@ export type AwsElbLoadBalancerAccessLog =
 
 export const AwsElbLoadBalancerConnectionDraining =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      Timeout: Schema_optionalKey(
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Timeout: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "AwsElbLoadBalancerConnectionDraining" }),
@@ -5773,8 +5830,8 @@ export type AwsElbLoadBalancerConnectionDraining =
 
 export const AwsElbLoadBalancerConnectionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      IdleTimeout: Schema_optionalKey(
+    Struct({
+      IdleTimeout: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "AwsElbLoadBalancerConnectionSettings" }),
@@ -5785,8 +5842,8 @@ export type AwsElbLoadBalancerConnectionSettings =
 
 export const AwsElbLoadBalancerCrossZoneLoadBalancing =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({ identifier: "AwsElbLoadBalancerCrossZoneLoadBalancing" }),
   );
 
@@ -5795,11 +5852,11 @@ export type AwsElbLoadBalancerCrossZoneLoadBalancing =
 
 export const AwsElbLoadBalancerAdditionalAttribute =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Key: Schema_optionalKey(
+    Struct({
+      Key: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Value: Schema_optionalKey(
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsElbLoadBalancerAdditionalAttribute" }),
@@ -5810,11 +5867,11 @@ export type AwsElbLoadBalancerAdditionalAttribute =
 
 export const AwsElbAppCookieStickinessPolicy = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      CookieName: Schema_optionalKey(
+    Struct({
+      CookieName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      PolicyName: Schema_optionalKey(
+      PolicyName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsElbAppCookieStickinessPolicy" }),
@@ -5825,11 +5882,11 @@ export type AwsElbAppCookieStickinessPolicy =
 
 export const AwsElbLbCookieStickinessPolicy = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      CookieExpirationPeriod: Schema_optionalKey(
+    Struct({
+      CookieExpirationPeriod: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      PolicyName: Schema_optionalKey(
+      PolicyName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsElbLbCookieStickinessPolicy" }),
@@ -5839,29 +5896,29 @@ export type AwsElbLbCookieStickinessPolicy =
   typeof AwsElbLbCookieStickinessPolicy.Type;
 
 export const AwsIamInstanceProfileRole = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Arn: Schema_optionalKey(
+  Struct({
+    Arn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    AssumeRolePolicyDocument: Schema_optionalKey(
+    AssumeRolePolicyDocument: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(131072),
-          schemaPattern_8,
+          isMinLength(1),
+          isMaxCodePoints(131072),
+          schemaPattern_14,
         ),
       ),
     ),
-    CreateDate: Schema_optionalKey(
+    CreateDate: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Path: Schema_optionalKey(
+    Path: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    RoleId: Schema_optionalKey(
+    RoleId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    RoleName: Schema_optionalKey(
+    RoleName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsIamInstanceProfileRole" }),
@@ -5871,11 +5928,11 @@ export type AwsIamInstanceProfileRole = typeof AwsIamInstanceProfileRole.Type;
 
 export const AwsLambdaFunctionEnvironmentError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ErrorCode: Schema_optionalKey(
+    Struct({
+      ErrorCode: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Message: Schema_optionalKey(
+      Message: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsLambdaFunctionEnvironmentError" }),
@@ -5886,13 +5943,13 @@ export type AwsLambdaFunctionEnvironmentError =
 
 export const AwsRdsPendingCloudWatchLogsExports =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LogTypesToEnable: Schema_optionalKey(
+    Struct({
+      LogTypesToEnable: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      LogTypesToDisable: Schema_optionalKey(
+      LogTypesToDisable: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -5904,8 +5961,8 @@ export type AwsRdsPendingCloudWatchLogsExports =
   typeof AwsRdsPendingCloudWatchLogsExports.Type;
 
 export const WafAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Type: Schema_optionalKey(
+  Struct({
+    Type: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "WafAction" }),
@@ -5914,8 +5971,8 @@ export const WafAction = /* @__PURE__ */ initializeSchema(() =>
 export type WafAction = typeof WafAction.Type;
 
 export const WafExcludedRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RuleId: Schema_optionalKey(
+  Struct({
+    RuleId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "WafExcludedRule" }),
@@ -5924,8 +5981,8 @@ export const WafExcludedRule = /* @__PURE__ */ initializeSchema(() =>
 export type WafExcludedRule = typeof WafExcludedRule.Type;
 
 export const WafOverrideAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Type: Schema_optionalKey(
+  Struct({
+    Type: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "WafOverrideAction" }),
@@ -5935,11 +5992,11 @@ export type WafOverrideAction = typeof WafOverrideAction.Type;
 
 export const AwsEcsTaskDefinitionContainerDefinitionsDependsOnDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Condition: Schema_optionalKey(
+    Struct({
+      Condition: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ContainerName: Schema_optionalKey(
+      ContainerName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -5952,11 +6009,11 @@ export type AwsEcsTaskDefinitionContainerDefinitionsDependsOnDetails =
 
 export const AwsEcsTaskDefinitionContainerDefinitionsEnvironmentDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Value: Schema_optionalKey(
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -5969,11 +6026,11 @@ export type AwsEcsTaskDefinitionContainerDefinitionsEnvironmentDetails =
 
 export const AwsEcsTaskDefinitionContainerDefinitionsEnvironmentFilesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Type: Schema_optionalKey(
+    Struct({
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Value: Schema_optionalKey(
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -5987,11 +6044,11 @@ export type AwsEcsTaskDefinitionContainerDefinitionsEnvironmentFilesDetails =
 
 export const AwsEcsTaskDefinitionContainerDefinitionsExtraHostsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Hostname: Schema_optionalKey(
+    Struct({
+      Hostname: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      IpAddress: Schema_optionalKey(
+      IpAddress: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6004,22 +6061,22 @@ export type AwsEcsTaskDefinitionContainerDefinitionsExtraHostsDetails =
 
 export const AwsEcsTaskDefinitionContainerDefinitionsHealthCheckDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Command: Schema_optionalKey(
+    Struct({
+      Command: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      Interval: Schema_optionalKey(
+      Interval: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Retries: Schema_optionalKey(
+      Retries: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      StartPeriod: Schema_optionalKey(
+      StartPeriod: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Timeout: Schema_optionalKey(
+      Timeout: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -6032,12 +6089,12 @@ export type AwsEcsTaskDefinitionContainerDefinitionsHealthCheckDetails =
 
 export const AwsEcsTaskDefinitionContainerDefinitionsMountPointsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ContainerPath: Schema_optionalKey(
+    Struct({
+      ContainerPath: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ReadOnly: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      SourceVolume: Schema_optionalKey(
+      ReadOnly: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      SourceVolume: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6050,14 +6107,14 @@ export type AwsEcsTaskDefinitionContainerDefinitionsMountPointsDetails =
 
 export const AwsEcsTaskDefinitionContainerDefinitionsPortMappingsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ContainerPort: Schema_optionalKey(
+    Struct({
+      ContainerPort: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      HostPort: Schema_optionalKey(
+      HostPort: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Protocol: Schema_optionalKey(
+      Protocol: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6070,8 +6127,8 @@ export type AwsEcsTaskDefinitionContainerDefinitionsPortMappingsDetails =
 
 export const AwsEcsTaskDefinitionContainerDefinitionsRepositoryCredentialsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CredentialsParameter: Schema_optionalKey(
+    Struct({
+      CredentialsParameter: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6085,11 +6142,11 @@ export type AwsEcsTaskDefinitionContainerDefinitionsRepositoryCredentialsDetails
 
 export const AwsEcsTaskDefinitionContainerDefinitionsResourceRequirementsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Type: Schema_optionalKey(
+    Struct({
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Value: Schema_optionalKey(
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6103,11 +6160,11 @@ export type AwsEcsTaskDefinitionContainerDefinitionsResourceRequirementsDetails 
 
 export const AwsEcsTaskDefinitionContainerDefinitionsSecretsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ValueFrom: Schema_optionalKey(
+      ValueFrom: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6120,11 +6177,11 @@ export type AwsEcsTaskDefinitionContainerDefinitionsSecretsDetails =
 
 export const AwsEcsTaskDefinitionContainerDefinitionsSystemControlsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Namespace: Schema_optionalKey(
+    Struct({
+      Namespace: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Value: Schema_optionalKey(
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6138,14 +6195,14 @@ export type AwsEcsTaskDefinitionContainerDefinitionsSystemControlsDetails =
 
 export const AwsEcsTaskDefinitionContainerDefinitionsUlimitsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      HardLimit: Schema_optionalKey(
+    Struct({
+      HardLimit: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SoftLimit: Schema_optionalKey(
+      SoftLimit: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -6158,9 +6215,9 @@ export type AwsEcsTaskDefinitionContainerDefinitionsUlimitsDetails =
 
 export const AwsEcsTaskDefinitionContainerDefinitionsVolumesFromDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ReadOnly: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      SourceContainer: Schema_optionalKey(
+    Struct({
+      ReadOnly: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      SourceContainer: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6173,11 +6230,11 @@ export type AwsEcsTaskDefinitionContainerDefinitionsVolumesFromDetails =
 
 export const AwsEcsTaskDefinitionProxyConfigurationProxyConfigurationPropertiesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Value: Schema_optionalKey(
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6191,8 +6248,8 @@ export type AwsEcsTaskDefinitionProxyConfigurationProxyConfigurationPropertiesDe
 
 export const AwsEcsTaskDefinitionVolumesHostDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SourcePath: Schema_optionalKey(
+    Struct({
+      SourcePath: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEcsTaskDefinitionVolumesHostDetails" }),
@@ -6203,9 +6260,9 @@ export type AwsEcsTaskDefinitionVolumesHostDetails =
 
 export const AwsEcsServiceDeploymentConfigurationDeploymentCircuitBreakerDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enable: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      Rollback: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      Enable: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Rollback: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier:
         "AwsEcsServiceDeploymentConfigurationDeploymentCircuitBreakerDetails",
@@ -6217,16 +6274,16 @@ export type AwsEcsServiceDeploymentConfigurationDeploymentCircuitBreakerDetails 
 
 export const AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AssignPublicIp: Schema_optionalKey(
+    Struct({
+      AssignPublicIp: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SecurityGroups: Schema_optionalKey(
+      SecurityGroups: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      Subnets: Schema_optionalKey(
+      Subnets: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -6241,21 +6298,19 @@ export type AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails =
 
 export const AwsAutoScalingLaunchConfigurationBlockDeviceMappingsEbsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DeleteOnTermination: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      Encrypted: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      Iops: Schema_optionalKey(
+    Struct({
+      DeleteOnTermination: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Encrypted: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Iops: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      SnapshotId: Schema_optionalKey(
+      SnapshotId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      VolumeSize: Schema_optionalKey(
+      VolumeSize: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      VolumeType: Schema_optionalKey(
+      VolumeType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6269,67 +6324,67 @@ export type AwsAutoScalingLaunchConfigurationBlockDeviceMappingsEbsDetails =
 
 export const AwsEc2VpnConnectionOptionsTunnelOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DpdTimeoutSeconds: Schema_optionalKey(
+    Struct({
+      DpdTimeoutSeconds: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      IkeVersions: Schema_optionalKey(
+      IkeVersions: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      OutsideIpAddress: Schema_optionalKey(
+      OutsideIpAddress: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Phase1DhGroupNumbers: Schema_optionalKey(
+      Phase1DhGroupNumbers: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_Number.check(Schema_isFinite())),
         ),
       ),
-      Phase1EncryptionAlgorithms: Schema_optionalKey(
+      Phase1EncryptionAlgorithms: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      Phase1IntegrityAlgorithms: Schema_optionalKey(
+      Phase1IntegrityAlgorithms: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      Phase1LifetimeSeconds: Schema_optionalKey(
+      Phase1LifetimeSeconds: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Phase2DhGroupNumbers: Schema_optionalKey(
+      Phase2DhGroupNumbers: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_Number.check(Schema_isFinite())),
         ),
       ),
-      Phase2EncryptionAlgorithms: Schema_optionalKey(
+      Phase2EncryptionAlgorithms: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      Phase2IntegrityAlgorithms: Schema_optionalKey(
+      Phase2IntegrityAlgorithms: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      Phase2LifetimeSeconds: Schema_optionalKey(
+      Phase2LifetimeSeconds: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      PreSharedKey: Schema_optionalKey(
+      PreSharedKey: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      RekeyFuzzPercentage: Schema_optionalKey(
+      RekeyFuzzPercentage: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      RekeyMarginTimeSeconds: Schema_optionalKey(
+      RekeyMarginTimeSeconds: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ReplayWindowSize: Schema_optionalKey(
+      ReplayWindowSize: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      TunnelInsideCidr: Schema_optionalKey(
+      TunnelInsideCidr: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6342,8 +6397,8 @@ export type AwsEc2VpnConnectionOptionsTunnelOptionsDetails =
 
 export const AwsOpenSearchServiceDomainClusterConfigZoneAwarenessConfigDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AvailabilityZoneCount: Schema_optionalKey(
+    Struct({
+      AvailabilityZoneCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -6357,11 +6412,11 @@ export type AwsOpenSearchServiceDomainClusterConfigZoneAwarenessConfigDetails =
 
 export const AwsOpenSearchServiceDomainLogPublishingOption =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CloudWatchLogsLogGroupArn: Schema_optionalKey(
+    Struct({
+      CloudWatchLogsLogGroupArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier: "AwsOpenSearchServiceDomainLogPublishingOption",
     }),
@@ -6372,14 +6427,14 @@ export type AwsOpenSearchServiceDomainLogPublishingOption =
 
 export const AwsOpenSearchServiceDomainMasterUserOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      MasterUserArn: Schema_optionalKey(
+    Struct({
+      MasterUserArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      MasterUserName: Schema_optionalKey(
+      MasterUserName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      MasterUserPassword: Schema_optionalKey(
+      MasterUserPassword: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6392,9 +6447,9 @@ export type AwsOpenSearchServiceDomainMasterUserOptionsDetails =
 
 export const AwsEksClusterLoggingClusterLoggingDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      Types: Schema_optionalKey(
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Types: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -6407,8 +6462,8 @@ export type AwsEksClusterLoggingClusterLoggingDetails =
 
 export const FirewallPolicyStatefulRuleGroupReferencesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ResourceArn: Schema_optionalKey(
+    Struct({
+      ResourceArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6421,11 +6476,11 @@ export type FirewallPolicyStatefulRuleGroupReferencesDetails =
 
 export const FirewallPolicyStatelessRuleGroupReferencesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Priority: Schema_optionalKey(
+    Struct({
+      Priority: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ResourceArn: Schema_optionalKey(
+      ResourceArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6438,14 +6493,14 @@ export type FirewallPolicyStatelessRuleGroupReferencesDetails =
 
 export const AwsEfsAccessPointRootDirectoryCreationInfoDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      OwnerGid: Schema_optionalKey(
+    Struct({
+      OwnerGid: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      OwnerUid: Schema_optionalKey(
+      OwnerUid: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Permissions: Schema_optionalKey(
+      Permissions: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6457,8 +6512,8 @@ export type AwsEfsAccessPointRootDirectoryCreationInfoDetails =
   typeof AwsEfsAccessPointRootDirectoryCreationInfoDetails.Type;
 
 export const VpcInfoCidrBlockSetDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CidrBlock: Schema_optionalKey(
+  Struct({
+    CidrBlock: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "VpcInfoCidrBlockSetDetails" }),
@@ -6468,8 +6523,8 @@ export type VpcInfoCidrBlockSetDetails = typeof VpcInfoCidrBlockSetDetails.Type;
 
 export const VpcInfoIpv6CidrBlockSetDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Ipv6CidrBlock: Schema_optionalKey(
+    Struct({
+      Ipv6CidrBlock: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "VpcInfoIpv6CidrBlockSetDetails" }),
@@ -6480,14 +6535,14 @@ export type VpcInfoIpv6CidrBlockSetDetails =
 
 export const VpcInfoPeeringOptionsDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      AllowDnsResolutionFromRemoteVpc: Schema_optionalKey(
+    Struct({
+      AllowDnsResolutionFromRemoteVpc: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      AllowEgressFromLocalClassicLinkToRemoteVpc: Schema_optionalKey(
+      AllowEgressFromLocalClassicLinkToRemoteVpc: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      AllowEgressFromLocalVpcToRemoteClassicLink: Schema_optionalKey(
+      AllowEgressFromLocalVpcToRemoteClassicLink: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
     }).annotate({ identifier: "VpcInfoPeeringOptionsDetails" }),
@@ -6498,8 +6553,8 @@ export type VpcInfoPeeringOptionsDetails =
 
 export const AwsWafRegionalRuleGroupRulesActionDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Type: Schema_optionalKey(
+    Struct({
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsWafRegionalRuleGroupRulesActionDetails" }),
@@ -6510,8 +6565,8 @@ export type AwsWafRegionalRuleGroupRulesActionDetails =
 
 export const AwsWafRegionalWebAclRulesListActionDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Type: Schema_optionalKey(
+    Struct({
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsWafRegionalWebAclRulesListActionDetails" }),
@@ -6522,8 +6577,8 @@ export type AwsWafRegionalWebAclRulesListActionDetails =
 
 export const AwsWafRegionalWebAclRulesListOverrideActionDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Type: Schema_optionalKey(
+    Struct({
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6536,8 +6591,8 @@ export type AwsWafRegionalWebAclRulesListOverrideActionDetails =
 
 export const AwsWafRuleGroupRulesActionDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Type: Schema_optionalKey(
+    Struct({
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsWafRuleGroupRulesActionDetails" }),
@@ -6548,8 +6603,8 @@ export type AwsWafRuleGroupRulesActionDetails =
 
 export const AwsEcsTaskVolumeHostDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      SourcePath: Schema_optionalKey(
+    Struct({
+      SourcePath: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEcsTaskVolumeHostDetails" }),
@@ -6560,11 +6615,11 @@ export type AwsEcsTaskVolumeHostDetails =
 
 export const AwsEc2LaunchTemplateDataCpuOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CoreCount: Schema_optionalKey(
+    Struct({
+      CoreCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ThreadsPerCore: Schema_optionalKey(
+      ThreadsPerCore: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "AwsEc2LaunchTemplateDataCpuOptionsDetails" }),
@@ -6575,8 +6630,8 @@ export type AwsEc2LaunchTemplateDataCpuOptionsDetails =
 
 export const AwsEc2LaunchTemplateDataCreditSpecificationDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CpuCredits: Schema_optionalKey(
+    Struct({
+      CpuCredits: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6589,8 +6644,8 @@ export type AwsEc2LaunchTemplateDataCreditSpecificationDetails =
 
 export const AwsEc2LaunchTemplateDataElasticGpuSpecificationSetDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Type: Schema_optionalKey(
+    Struct({
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6603,11 +6658,11 @@ export type AwsEc2LaunchTemplateDataElasticGpuSpecificationSetDetails =
 
 export const AwsEc2LaunchTemplateDataElasticInferenceAcceleratorSetDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Count: Schema_optionalKey(
+    Struct({
+      Count: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Type: Schema_optionalKey(
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6621,8 +6676,8 @@ export type AwsEc2LaunchTemplateDataElasticInferenceAcceleratorSetDetails =
 
 export const AwsEc2LaunchTemplateDataEnclaveOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier: "AwsEc2LaunchTemplateDataEnclaveOptionsDetails",
     }),
@@ -6633,8 +6688,8 @@ export type AwsEc2LaunchTemplateDataEnclaveOptionsDetails =
 
 export const AwsEc2LaunchTemplateDataHibernationOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Configured: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      Configured: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier: "AwsEc2LaunchTemplateDataHibernationOptionsDetails",
     }),
@@ -6645,11 +6700,11 @@ export type AwsEc2LaunchTemplateDataHibernationOptionsDetails =
 
 export const AwsEc2LaunchTemplateDataIamInstanceProfileDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(
+    Struct({
+      Arn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6662,8 +6717,8 @@ export type AwsEc2LaunchTemplateDataIamInstanceProfileDetails =
 
 export const AwsEc2LaunchTemplateDataLicenseSetDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LicenseConfigurationArn: Schema_optionalKey(
+    Struct({
+      LicenseConfigurationArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2LaunchTemplateDataLicenseSetDetails" }),
@@ -6674,8 +6729,8 @@ export type AwsEc2LaunchTemplateDataLicenseSetDetails =
 
 export const AwsEc2LaunchTemplateDataMaintenanceOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AutoRecovery: Schema_optionalKey(
+    Struct({
+      AutoRecovery: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6688,20 +6743,20 @@ export type AwsEc2LaunchTemplateDataMaintenanceOptionsDetails =
 
 export const AwsEc2LaunchTemplateDataMetadataOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      HttpEndpoint: Schema_optionalKey(
+    Struct({
+      HttpEndpoint: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      HttpProtocolIpv6: Schema_optionalKey(
+      HttpProtocolIpv6: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      HttpTokens: Schema_optionalKey(
+      HttpTokens: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      HttpPutResponseHopLimit: Schema_optionalKey(
+      HttpPutResponseHopLimit: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      InstanceMetadataTags: Schema_optionalKey(
+      InstanceMetadataTags: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6714,8 +6769,8 @@ export type AwsEc2LaunchTemplateDataMetadataOptionsDetails =
 
 export const AwsEc2LaunchTemplateDataMonitoringDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({ identifier: "AwsEc2LaunchTemplateDataMonitoringDetails" }),
   );
 
@@ -6724,29 +6779,29 @@ export type AwsEc2LaunchTemplateDataMonitoringDetails =
 
 export const AwsEc2LaunchTemplateDataPlacementDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Affinity: Schema_optionalKey(
+    Struct({
+      Affinity: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      AvailabilityZone: Schema_optionalKey(
+      AvailabilityZone: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      GroupName: Schema_optionalKey(
+      GroupName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      HostId: Schema_optionalKey(
+      HostId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      HostResourceGroupArn: Schema_optionalKey(
+      HostResourceGroupArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      PartitionNumber: Schema_optionalKey(
+      PartitionNumber: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      SpreadDomain: Schema_optionalKey(
+      SpreadDomain: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Tenancy: Schema_optionalKey(
+      Tenancy: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsEc2LaunchTemplateDataPlacementDetails" }),
@@ -6757,14 +6812,14 @@ export type AwsEc2LaunchTemplateDataPlacementDetails =
 
 export const AwsEc2LaunchTemplateDataPrivateDnsNameOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EnableResourceNameDnsAAAARecord: Schema_optionalKey(
+    Struct({
+      EnableResourceNameDnsAAAARecord: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      EnableResourceNameDnsARecord: Schema_optionalKey(
+      EnableResourceNameDnsARecord: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      HostnameType: Schema_optionalKey(
+      HostnameType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6777,8 +6832,8 @@ export type AwsEc2LaunchTemplateDataPrivateDnsNameOptionsDetails =
 
 export const AwsWafv2WebAclCaptchaConfigImmunityTimePropertyDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ImmunityTime: Schema_optionalKey(
+    Struct({
+      ImmunityTime: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -6790,11 +6845,11 @@ export type AwsWafv2WebAclCaptchaConfigImmunityTimePropertyDetails =
   typeof AwsWafv2WebAclCaptchaConfigImmunityTimePropertyDetails.Type;
 
 export const AssociationStateDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    State: Schema_optionalKey(
+  Struct({
+    State: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    StatusMessage: Schema_optionalKey(
+    StatusMessage: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AssociationStateDetails" }),
@@ -6804,9 +6859,9 @@ export type AssociationStateDetails = typeof AssociationStateDetails.Type;
 
 export const AwsAmazonMqBrokerLogsPendingDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Audit: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      General: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      Audit: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      General: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({ identifier: "AwsAmazonMqBrokerLogsPendingDetails" }),
   );
 
@@ -6815,8 +6870,8 @@ export type AwsAmazonMqBrokerLogsPendingDetails =
 
 export const AwsGuardDutyDetectorDataSourcesCloudTrailDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Status: Schema_optionalKey(
+    Struct({
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6829,8 +6884,8 @@ export type AwsGuardDutyDetectorDataSourcesCloudTrailDetails =
 
 export const AwsGuardDutyDetectorDataSourcesDnsLogsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Status: Schema_optionalKey(
+    Struct({
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6843,8 +6898,8 @@ export type AwsGuardDutyDetectorDataSourcesDnsLogsDetails =
 
 export const AwsGuardDutyDetectorDataSourcesFlowLogsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Status: Schema_optionalKey(
+    Struct({
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6857,8 +6912,8 @@ export type AwsGuardDutyDetectorDataSourcesFlowLogsDetails =
 
 export const AwsGuardDutyDetectorDataSourcesS3LogsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Status: Schema_optionalKey(
+    Struct({
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsGuardDutyDetectorDataSourcesS3LogsDetails" }),
@@ -6869,8 +6924,8 @@ export type AwsGuardDutyDetectorDataSourcesS3LogsDetails =
 
 export const AwsRoute53HostedZoneConfigDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Comment: Schema_optionalKey(
+    Struct({
+      Comment: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRoute53HostedZoneConfigDetails" }),
@@ -6881,14 +6936,14 @@ export type AwsRoute53HostedZoneConfigDetails =
 
 export const CloudWatchLogsLogGroupArnConfigDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CloudWatchLogsLogGroupArn: Schema_optionalKey(
+    Struct({
+      CloudWatchLogsLogGroupArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      HostedZoneId: Schema_optionalKey(
+      HostedZoneId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Id: Schema_optionalKey(
+      Id: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "CloudWatchLogsLogGroupArnConfigDetails" }),
@@ -6899,8 +6954,8 @@ export type CloudWatchLogsLogGroupArnConfigDetails =
 
 export const AwsEc2ClientVpnEndpointAuthenticationOptionsActiveDirectoryDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DirectoryId: Schema_optionalKey(
+    Struct({
+      DirectoryId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6914,8 +6969,8 @@ export type AwsEc2ClientVpnEndpointAuthenticationOptionsActiveDirectoryDetails =
 
 export const AwsEc2ClientVpnEndpointAuthenticationOptionsMutualAuthenticationDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ClientRootCertificateChain: Schema_optionalKey(
+    Struct({
+      ClientRootCertificateChain: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6929,11 +6984,11 @@ export type AwsEc2ClientVpnEndpointAuthenticationOptionsMutualAuthenticationDeta
 
 export const AwsEc2ClientVpnEndpointAuthenticationOptionsFederatedAuthenticationDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SamlProviderArn: Schema_optionalKey(
+    Struct({
+      SamlProviderArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SelfServiceSamlProviderArn: Schema_optionalKey(
+      SelfServiceSamlProviderArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6947,11 +7002,11 @@ export type AwsEc2ClientVpnEndpointAuthenticationOptionsFederatedAuthenticationD
 
 export const AwsEc2ClientVpnEndpointClientConnectOptionsStatusDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Code: Schema_optionalKey(
+    Struct({
+      Code: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Message: Schema_optionalKey(
+      Message: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -6963,11 +7018,11 @@ export type AwsEc2ClientVpnEndpointClientConnectOptionsStatusDetails =
   typeof AwsEc2ClientVpnEndpointClientConnectOptionsStatusDetails.Type;
 
 export const UserAccount = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Uid: Schema_optionalKey(
+  Struct({
+    Uid: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "UserAccount" }),
@@ -6989,14 +7044,14 @@ export type ConnectionDirection = typeof ConnectionDirection.Type;
 
 export const AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LaunchTemplateId: Schema_optionalKey(
+    Struct({
+      LaunchTemplateId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      LaunchTemplateName: Schema_optionalKey(
+      LaunchTemplateName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Version: Schema_optionalKey(
+      Version: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7010,11 +7065,11 @@ export type AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateLaun
 
 export const AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateOverridesListDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      InstanceType: Schema_optionalKey(
+    Struct({
+      InstanceType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      WeightedCapacity: Schema_optionalKey(
+      WeightedCapacity: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7028,8 +7083,8 @@ export type AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateOver
 
 export const AwsCloudFrontDistributionOriginS3OriginConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      OriginAccessIdentity: Schema_optionalKey(
+    Struct({
+      OriginAccessIdentity: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7042,11 +7097,11 @@ export type AwsCloudFrontDistributionOriginS3OriginConfig =
 
 export const AwsS3BucketServerSideEncryptionByDefault =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SSEAlgorithm: Schema_optionalKey(
+    Struct({
+      SSEAlgorithm: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      KMSMasterKeyID: Schema_optionalKey(
+      KMSMasterKeyID: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsS3BucketServerSideEncryptionByDefault" }),
@@ -7057,8 +7112,8 @@ export type AwsS3BucketServerSideEncryptionByDefault =
 
 export const AwsS3BucketBucketLifecycleConfigurationRulesAbortIncompleteMultipartUploadDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DaysAfterInitiation: Schema_optionalKey(
+    Struct({
+      DaysAfterInitiation: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -7072,11 +7127,11 @@ export type AwsS3BucketBucketLifecycleConfigurationRulesAbortIncompleteMultipart
 
 export const AwsS3BucketBucketLifecycleConfigurationRulesNoncurrentVersionTransitionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Days: Schema_optionalKey(
+    Struct({
+      Days: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      StorageClass: Schema_optionalKey(
+      StorageClass: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7090,14 +7145,14 @@ export type AwsS3BucketBucketLifecycleConfigurationRulesNoncurrentVersionTransit
 
 export const AwsS3BucketBucketLifecycleConfigurationRulesTransitionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Date: Schema_optionalKey(
+    Struct({
+      Date: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Days: Schema_optionalKey(
+      Days: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      StorageClass: Schema_optionalKey(
+      StorageClass: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7111,11 +7166,11 @@ export type AwsS3BucketBucketLifecycleConfigurationRulesTransitionsDetails =
 
 export const AwsS3BucketWebsiteConfigurationRoutingRuleCondition =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      HttpErrorCodeReturnedEquals: Schema_optionalKey(
+    Struct({
+      HttpErrorCodeReturnedEquals: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      KeyPrefixEquals: Schema_optionalKey(
+      KeyPrefixEquals: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7128,20 +7183,20 @@ export type AwsS3BucketWebsiteConfigurationRoutingRuleCondition =
 
 export const AwsS3BucketWebsiteConfigurationRoutingRuleRedirect =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Hostname: Schema_optionalKey(
+    Struct({
+      Hostname: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      HttpRedirectCode: Schema_optionalKey(
+      HttpRedirectCode: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Protocol: Schema_optionalKey(
+      Protocol: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ReplaceKeyPrefixWith: Schema_optionalKey(
+      ReplaceKeyPrefixWith: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ReplaceKeyWith: Schema_optionalKey(
+      ReplaceKeyWith: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7154,14 +7209,14 @@ export type AwsS3BucketWebsiteConfigurationRoutingRuleRedirect =
 
 export const AwsS3BucketObjectLockConfigurationRuleDefaultRetentionDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Days: Schema_optionalKey(
+    Struct({
+      Days: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Mode: Schema_optionalKey(
+      Mode: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Years: Schema_optionalKey(
+      Years: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -7175,8 +7230,8 @@ export type AwsS3BucketObjectLockConfigurationRuleDefaultRetentionDetails =
 
 export const AwsRdsDbSubnetGroupSubnetAvailabilityZone =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "AwsRdsDbSubnetGroupSubnetAvailabilityZone" }),
@@ -7187,20 +7242,18 @@ export type AwsRdsDbSubnetGroupSubnetAvailabilityZone =
 
 export const AwsEcsClusterConfigurationExecuteCommandConfigurationLogConfigurationDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CloudWatchEncryptionEnabled: Schema_optionalKey(
+    Struct({
+      CloudWatchEncryptionEnabled: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      CloudWatchLogGroupName: Schema_optionalKey(
+      CloudWatchLogGroupName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      S3BucketName: Schema_optionalKey(
+      S3BucketName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      S3EncryptionEnabled: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      S3KeyPrefix: Schema_optionalKey(
+      S3EncryptionEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      S3KeyPrefix: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7214,13 +7267,13 @@ export type AwsEcsClusterConfigurationExecuteCommandConfigurationLogConfiguratio
 
 export const AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Add: Schema_optionalKey(
+    Struct({
+      Add: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      Drop: Schema_optionalKey(
+      Drop: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -7236,14 +7289,14 @@ export type AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesD
 
 export const AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ContainerPath: Schema_optionalKey(
+    Struct({
+      ContainerPath: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      HostPath: Schema_optionalKey(
+      HostPath: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Permissions: Schema_optionalKey(
+      Permissions: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -7259,16 +7312,16 @@ export type AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesDetail
 
 export const AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersTmpfsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ContainerPath: Schema_optionalKey(
+    Struct({
+      ContainerPath: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      MountOptions: Schema_optionalKey(
+      MountOptions: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      Size: Schema_optionalKey(
+      Size: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -7282,11 +7335,11 @@ export type AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersTmpfsDetails 
 
 export const AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationSecretOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ValueFrom: Schema_optionalKey(
+      ValueFrom: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7300,11 +7353,11 @@ export type AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationSecretOption
 
 export const AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationAuthorizationConfigDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AccessPointId: Schema_optionalKey(
+    Struct({
+      AccessPointId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Iam: Schema_optionalKey(
+      Iam: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7318,8 +7371,8 @@ export type AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationAuthorizationConfig
 
 export const RuleGroupVariablesIpSetsDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Definition: Schema_optionalKey(
+    Struct({
+      Definition: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -7332,8 +7385,8 @@ export type RuleGroupVariablesIpSetsDetails =
 
 export const RuleGroupVariablesPortSetsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Definition: Schema_optionalKey(
+    Struct({
+      Definition: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -7345,14 +7398,14 @@ export type RuleGroupVariablesPortSetsDetails =
   typeof RuleGroupVariablesPortSetsDetails.Type;
 
 export const RuleGroupSourceListDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    GeneratedRulesType: Schema_optionalKey(
+  Struct({
+    GeneratedRulesType: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    TargetTypes: Schema_optionalKey(
+    TargetTypes: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String.check(schemaPattern))),
     ),
-    Targets: Schema_optionalKey(
+    Targets: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String.check(schemaPattern))),
     ),
   }).annotate({ identifier: "RuleGroupSourceListDetails" }),
@@ -7362,11 +7415,11 @@ export type RuleGroupSourceListDetails = typeof RuleGroupSourceListDetails.Type;
 
 export const AwsBackupBackupPlanLifecycleDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DeleteAfterDays: Schema_optionalKey(
+    Struct({
+      DeleteAfterDays: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      MoveToColdStorageAfterDays: Schema_optionalKey(
+      MoveToColdStorageAfterDays: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "AwsBackupBackupPlanLifecycleDetails" }),
@@ -7377,27 +7430,25 @@ export type AwsBackupBackupPlanLifecycleDetails =
 
 export const AwsEc2LaunchTemplateDataBlockDeviceMappingSetEbsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DeleteOnTermination: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      Encrypted: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      Iops: Schema_optionalKey(
+    Struct({
+      DeleteOnTermination: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Encrypted: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Iops: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      KmsKeyId: Schema_optionalKey(
+      KmsKeyId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SnapshotId: Schema_optionalKey(
+      SnapshotId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Throughput: Schema_optionalKey(
+      Throughput: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      VolumeSize: Schema_optionalKey(
+      VolumeSize: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      VolumeType: Schema_optionalKey(
+      VolumeType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7410,11 +7461,11 @@ export type AwsEc2LaunchTemplateDataBlockDeviceMappingSetEbsDetails =
 
 export const AwsEc2LaunchTemplateDataCapacityReservationSpecificationCapacityReservationTargetDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CapacityReservationId: Schema_optionalKey(
+    Struct({
+      CapacityReservationId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      CapacityReservationResourceGroupArn: Schema_optionalKey(
+      CapacityReservationResourceGroupArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7428,20 +7479,20 @@ export type AwsEc2LaunchTemplateDataCapacityReservationSpecificationCapacityRese
 
 export const AwsEc2LaunchTemplateDataInstanceMarketOptionsSpotOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      BlockDurationMinutes: Schema_optionalKey(
+    Struct({
+      BlockDurationMinutes: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      InstanceInterruptionBehavior: Schema_optionalKey(
+      InstanceInterruptionBehavior: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      MaxPrice: Schema_optionalKey(
+      MaxPrice: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SpotInstanceType: Schema_optionalKey(
+      SpotInstanceType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ValidUntil: Schema_optionalKey(
+      ValidUntil: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7455,11 +7506,11 @@ export type AwsEc2LaunchTemplateDataInstanceMarketOptionsSpotOptionsDetails =
 
 export const AwsEc2LaunchTemplateDataInstanceRequirementsAcceleratorCountDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Max: Schema_optionalKey(
+    Struct({
+      Max: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Min: Schema_optionalKey(
+      Min: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -7473,11 +7524,11 @@ export type AwsEc2LaunchTemplateDataInstanceRequirementsAcceleratorCountDetails 
 
 export const AwsEc2LaunchTemplateDataInstanceRequirementsAcceleratorTotalMemoryMiBDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Max: Schema_optionalKey(
+    Struct({
+      Max: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Min: Schema_optionalKey(
+      Min: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -7491,11 +7542,11 @@ export type AwsEc2LaunchTemplateDataInstanceRequirementsAcceleratorTotalMemoryMi
 
 export const AwsEc2LaunchTemplateDataInstanceRequirementsBaselineEbsBandwidthMbpsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Max: Schema_optionalKey(
+    Struct({
+      Max: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Min: Schema_optionalKey(
+      Min: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -7509,13 +7560,13 @@ export type AwsEc2LaunchTemplateDataInstanceRequirementsBaselineEbsBandwidthMbps
 
 export const AwsEc2LaunchTemplateDataInstanceRequirementsMemoryGiBPerVCpuDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Max: Schema_optionalKey(
+    Struct({
+      Max: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      Min: Schema_optionalKey(
+      Min: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
@@ -7531,11 +7582,11 @@ export type AwsEc2LaunchTemplateDataInstanceRequirementsMemoryGiBPerVCpuDetails 
 
 export const AwsEc2LaunchTemplateDataInstanceRequirementsMemoryMiBDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Max: Schema_optionalKey(
+    Struct({
+      Max: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Min: Schema_optionalKey(
+      Min: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -7549,11 +7600,11 @@ export type AwsEc2LaunchTemplateDataInstanceRequirementsMemoryMiBDetails =
 
 export const AwsEc2LaunchTemplateDataInstanceRequirementsNetworkInterfaceCountDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Max: Schema_optionalKey(
+    Struct({
+      Max: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Min: Schema_optionalKey(
+      Min: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -7567,13 +7618,13 @@ export type AwsEc2LaunchTemplateDataInstanceRequirementsNetworkInterfaceCountDet
 
 export const AwsEc2LaunchTemplateDataInstanceRequirementsTotalLocalStorageGBDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Max: Schema_optionalKey(
+    Struct({
+      Max: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      Min: Schema_optionalKey(
+      Min: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
@@ -7589,11 +7640,11 @@ export type AwsEc2LaunchTemplateDataInstanceRequirementsTotalLocalStorageGBDetai
 
 export const AwsEc2LaunchTemplateDataInstanceRequirementsVCpuCountDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Max: Schema_optionalKey(
+    Struct({
+      Max: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Min: Schema_optionalKey(
+      Min: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -7607,8 +7658,8 @@ export type AwsEc2LaunchTemplateDataInstanceRequirementsVCpuCountDetails =
 
 export const AwsEc2LaunchTemplateDataNetworkInterfaceSetIpv4PrefixesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Ipv4Prefix: Schema_optionalKey(
+    Struct({
+      Ipv4Prefix: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7622,8 +7673,8 @@ export type AwsEc2LaunchTemplateDataNetworkInterfaceSetIpv4PrefixesDetails =
 
 export const AwsEc2LaunchTemplateDataNetworkInterfaceSetIpv6AddressesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Ipv6Address: Schema_optionalKey(
+    Struct({
+      Ipv6Address: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7637,8 +7688,8 @@ export type AwsEc2LaunchTemplateDataNetworkInterfaceSetIpv6AddressesDetails =
 
 export const AwsEc2LaunchTemplateDataNetworkInterfaceSetIpv6PrefixesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Ipv6Prefix: Schema_optionalKey(
+    Struct({
+      Ipv6Prefix: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7652,9 +7703,9 @@ export type AwsEc2LaunchTemplateDataNetworkInterfaceSetIpv6PrefixesDetails =
 
 export const AwsEc2LaunchTemplateDataNetworkInterfaceSetPrivateIpAddressesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Primary: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      PrivateIpAddress: Schema_optionalKey(
+    Struct({
+      Primary: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      PrivateIpAddress: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7668,8 +7719,8 @@ export type AwsEc2LaunchTemplateDataNetworkInterfaceSetPrivateIpAddressesDetails
 
 export const AwsGuardDutyDetectorDataSourcesKubernetesAuditLogsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Status: Schema_optionalKey(
+    Struct({
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7682,8 +7733,8 @@ export type AwsGuardDutyDetectorDataSourcesKubernetesAuditLogsDetails =
 
 export const AwsStepFunctionStateMachineLoggingConfigurationDestinationsCloudWatchLogsLogGroupDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LogGroupArn: Schema_optionalKey(
+    Struct({
+      LogGroupArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7697,11 +7748,11 @@ export type AwsStepFunctionStateMachineLoggingConfigurationDestinationsCloudWatc
 
 export const AwsAthenaWorkGroupConfigurationResultConfigurationEncryptionConfigurationDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EncryptionOption: Schema_optionalKey(
+    Struct({
+      EncryptionOption: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      KmsKey: Schema_optionalKey(
+      KmsKey: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7715,8 +7766,8 @@ export type AwsAthenaWorkGroupConfigurationResultConfigurationEncryptionConfigur
 
 export const AwsEventsEndpointRoutingConfigFailoverConfigPrimaryDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      HealthCheck: Schema_optionalKey(
+    Struct({
+      HealthCheck: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7729,8 +7780,8 @@ export type AwsEventsEndpointRoutingConfigFailoverConfigPrimaryDetails =
 
 export const AwsEventsEndpointRoutingConfigFailoverConfigSecondaryDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Route: Schema_optionalKey(
+    Struct({
+      Route: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7744,9 +7795,9 @@ export type AwsEventsEndpointRoutingConfigFailoverConfigSecondaryDetails =
 
 export const AwsMskClusterClusterInfoEncryptionInfoEncryptionInTransitDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      InCluster: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      ClientBroker: Schema_optionalKey(
+    Struct({
+      InCluster: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      ClientBroker: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7760,8 +7811,8 @@ export type AwsMskClusterClusterInfoEncryptionInfoEncryptionInTransitDetails =
 
 export const AwsMskClusterClusterInfoEncryptionInfoEncryptionAtRestDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DataVolumeKMSKeyId: Schema_optionalKey(
+    Struct({
+      DataVolumeKMSKeyId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7775,8 +7826,8 @@ export type AwsMskClusterClusterInfoEncryptionInfoEncryptionAtRestDetails =
 
 export const AwsMskClusterClusterInfoClientAuthenticationUnauthenticatedDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier:
         "AwsMskClusterClusterInfoClientAuthenticationUnauthenticatedDetails",
@@ -7788,13 +7839,13 @@ export type AwsMskClusterClusterInfoClientAuthenticationUnauthenticatedDetails =
 
 export const AwsMskClusterClusterInfoClientAuthenticationTlsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CertificateAuthorityArnList: Schema_optionalKey(
+    Struct({
+      CertificateAuthorityArnList: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier: "AwsMskClusterClusterInfoClientAuthenticationTlsDetails",
     }),
@@ -7804,14 +7855,14 @@ export type AwsMskClusterClusterInfoClientAuthenticationTlsDetails =
   typeof AwsMskClusterClusterInfoClientAuthenticationTlsDetails.Type;
 
 export const Range = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Start: Schema_optionalKey(
+  Struct({
+    Start: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    End: Schema_optionalKey(
+    End: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    StartColumn: Schema_optionalKey(
+    StartColumn: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "Range" }),
@@ -7820,11 +7871,11 @@ export const Range = /* @__PURE__ */ initializeSchema(() =>
 export type Range = typeof Range.Type;
 
 export const Record1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    JsonPath: Schema_optionalKey(
+  Struct({
+    JsonPath: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    RecordIndex: Schema_optionalKey(
+    RecordIndex: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "Record" }),
@@ -7833,17 +7884,17 @@ export const Record1 = /* @__PURE__ */ initializeSchema(() =>
 export type Record1 = typeof Record1.Type;
 
 export const Cell = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Column: Schema_optionalKey(
+  Struct({
+    Column: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Row: Schema_optionalKey(
+    Row: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    ColumnName: Schema_optionalKey(
+    ColumnName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    CellReference: Schema_optionalKey(
+    CellReference: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "Cell" }),
@@ -7853,13 +7904,13 @@ export type Cell = typeof Cell.Type;
 
 export const AwsCloudFrontDistributionOriginSslProtocols =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Items: Schema_optionalKey(
+    Struct({
+      Items: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      Quantity: Schema_optionalKey(
+      Quantity: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "AwsCloudFrontDistributionOriginSslProtocols" }),
@@ -7870,13 +7921,13 @@ export type AwsCloudFrontDistributionOriginSslProtocols =
 
 export const AwsCloudFrontDistributionOriginGroupFailoverStatusCodes =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Items: Schema_optionalKey(
+    Struct({
+      Items: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_Number.check(Schema_isFinite())),
         ),
       ),
-      Quantity: Schema_optionalKey(
+      Quantity: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -7889,23 +7940,23 @@ export type AwsCloudFrontDistributionOriginGroupFailoverStatusCodes =
 
 export const RuleGroupSourceStatefulRulesHeaderDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Destination: Schema_optionalKey(
+    Struct({
+      Destination: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DestinationPort: Schema_optionalKey(
+      DestinationPort: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Direction: Schema_optionalKey(
+      Direction: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Protocol: Schema_optionalKey(
+      Protocol: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Source: Schema_optionalKey(
+      Source: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SourcePort: Schema_optionalKey(
+      SourcePort: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "RuleGroupSourceStatefulRulesHeaderDetails" }),
@@ -7916,11 +7967,11 @@ export type RuleGroupSourceStatefulRulesHeaderDetails =
 
 export const RuleGroupSourceStatefulRulesOptionsDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Keyword: Schema_optionalKey(
+    Struct({
+      Keyword: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Settings: Schema_optionalKey(
+      Settings: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -7932,11 +7983,11 @@ export type RuleGroupSourceStatefulRulesOptionsDetails =
   typeof RuleGroupSourceStatefulRulesOptionsDetails.Type;
 
 export const AwsWafv2CustomHttpHeader = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Value: Schema_optionalKey(
+    Value: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "AwsWafv2CustomHttpHeader" }),
@@ -7946,11 +7997,11 @@ export type AwsWafv2CustomHttpHeader = typeof AwsWafv2CustomHttpHeader.Type;
 
 export const AwsGuardDutyDetectorDataSourcesMalwareProtectionScanEc2InstanceWithFindingsEbsVolumesDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Reason: Schema_optionalKey(
+    Struct({
+      Reason: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -7964,8 +8015,8 @@ export type AwsGuardDutyDetectorDataSourcesMalwareProtectionScanEc2InstanceWithF
 
 export const AwsMskClusterClusterInfoClientAuthenticationSaslIamDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier: "AwsMskClusterClusterInfoClientAuthenticationSaslIamDetails",
     }),
@@ -7976,8 +8027,8 @@ export type AwsMskClusterClusterInfoClientAuthenticationSaslIamDetails =
 
 export const AwsMskClusterClusterInfoClientAuthenticationSaslScramDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({
       identifier:
         "AwsMskClusterClusterInfoClientAuthenticationSaslScramDetails",
@@ -7989,11 +8040,11 @@ export type AwsMskClusterClusterInfoClientAuthenticationSaslScramDetails =
 
 export const AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateTagDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Key: Schema_optionalKey(
+    Struct({
+      Key: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Value: Schema_optionalKey(
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -8007,8 +8058,8 @@ export type AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateTagDetail
 
 export const StatelessCustomPublishMetricActionDimension =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Value: Schema_optionalKey(
+    Struct({
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "StatelessCustomPublishMetricActionDimension" }),
@@ -8019,11 +8070,11 @@ export type StatelessCustomPublishMetricActionDimension =
 
 export const AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsTagDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Key: Schema_optionalKey(
+    Struct({
+      Key: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Value: Schema_optionalKey(
+      Value: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -8047,11 +8098,11 @@ export type AwsS3BucketNotificationConfigurationS3KeyFilterRuleName =
 
 export const RuleGroupSourceStatelessRuleMatchAttributesDestinationPorts =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      FromPort: Schema_optionalKey(
+    Struct({
+      FromPort: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ToPort: Schema_optionalKey(
+      ToPort: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -8064,8 +8115,8 @@ export type RuleGroupSourceStatelessRuleMatchAttributesDestinationPorts =
 
 export const RuleGroupSourceStatelessRuleMatchAttributesDestinations =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AddressDefinition: Schema_optionalKey(
+    Struct({
+      AddressDefinition: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -8078,11 +8129,11 @@ export type RuleGroupSourceStatelessRuleMatchAttributesDestinations =
 
 export const RuleGroupSourceStatelessRuleMatchAttributesSourcePorts =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      FromPort: Schema_optionalKey(
+    Struct({
+      FromPort: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ToPort: Schema_optionalKey(
+      ToPort: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -8095,8 +8146,8 @@ export type RuleGroupSourceStatelessRuleMatchAttributesSourcePorts =
 
 export const RuleGroupSourceStatelessRuleMatchAttributesSources =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AddressDefinition: Schema_optionalKey(
+    Struct({
+      AddressDefinition: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({
@@ -8109,13 +8160,13 @@ export type RuleGroupSourceStatelessRuleMatchAttributesSources =
 
 export const RuleGroupSourceStatelessRuleMatchAttributesTcpFlags =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Flags: Schema_optionalKey(
+    Struct({
+      Flags: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      Masks: Schema_optionalKey(
+      Masks: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -8128,10 +8179,10 @@ export const RuleGroupSourceStatelessRuleMatchAttributesTcpFlags =
 export type RuleGroupSourceStatelessRuleMatchAttributesTcpFlags =
   typeof RuleGroupSourceStatelessRuleMatchAttributesTcpFlags.Type;
 
-export const BatchUpdateFindingsUnprocessedFinding: Schema_Codec<BatchUpdateFindingsUnprocessedFinding> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<BatchUpdateFindingsUnprocessedFinding> =>
-      Schema_Struct({
+export const BatchUpdateFindingsUnprocessedFinding: Codec<BatchUpdateFindingsUnprocessedFinding> =
+  /* @__PURE__ */ suspend(
+    (): Codec<BatchUpdateFindingsUnprocessedFinding> =>
+      Struct({
         FindingIdentifier: AwsSecurityFindingIdentifier,
         ErrorCode: Schema_String.check(schemaPattern),
         ErrorMessage: Schema_String.check(schemaPattern),
@@ -8144,26 +8195,22 @@ export type BatchUpdateFindingsUnprocessedFinding = {
   readonly ErrorMessage: typeof Schema_String.Type;
 };
 
-export const AwsApiGatewayCanarySettings: Schema_Codec<AwsApiGatewayCanarySettings> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsApiGatewayCanarySettings> =>
-      Schema_Struct({
-        PercentTraffic: Schema_optionalKey(
+export const AwsApiGatewayCanarySettings: Codec<AwsApiGatewayCanarySettings> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsApiGatewayCanarySettings> =>
+      Struct({
+        PercentTraffic: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
             ),
           ),
         ),
-        DeploymentId: Schema_optionalKey(
+        DeploymentId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StageVariableOverrides: Schema_optionalKey(
-          optionalRestJsonMember(FieldMap),
-        ),
-        UseStageCache: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
+        StageVariableOverrides: optionalKey(optionalRestJsonMember(FieldMap)),
+        UseStageCache: optionalKey(optionalRestJsonMember(Schema_Boolean)),
       }).annotate({ identifier: "AwsApiGatewayCanarySettings" }),
   );
 
@@ -8174,12 +8221,12 @@ export type AwsApiGatewayCanarySettings = {
   readonly UseStageCache?: typeof Schema_Boolean.Type;
 };
 
-export const AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails: Schema_Codec<AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails> =>
-      Schema_Struct({
-        Options: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        Type: Schema_optionalKey(
+export const AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails: Codec<AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails> =>
+      Struct({
+        Options: optionalKey(optionalRestJsonMember(FieldMap)),
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -8194,19 +8241,17 @@ export type AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails
     readonly Type?: typeof Schema_String.Type;
   };
 
-export const AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails: Schema_Codec<AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails> =>
-      Schema_Struct({
-        Autoprovision: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        Driver: Schema_optionalKey(
+export const AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails: Codec<AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails> =>
+      Struct({
+        Autoprovision: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Driver: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DriverOpts: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        Labels: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        Scope: Schema_optionalKey(
+        DriverOpts: optionalKey(optionalRestJsonMember(FieldMap)),
+        Labels: optionalKey(optionalRestJsonMember(FieldMap)),
+        Scope: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -8223,12 +8268,12 @@ export type AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails = {
   readonly Scope?: typeof Schema_String.Type;
 };
 
-export const AwsBackupBackupPlanAdvancedBackupSettingsDetails: Schema_Codec<AwsBackupBackupPlanAdvancedBackupSettingsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsBackupBackupPlanAdvancedBackupSettingsDetails> =>
-      Schema_Struct({
-        BackupOptions: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        ResourceType: Schema_optionalKey(
+export const AwsBackupBackupPlanAdvancedBackupSettingsDetails: Codec<AwsBackupBackupPlanAdvancedBackupSettingsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsBackupBackupPlanAdvancedBackupSettingsDetails> =>
+      Struct({
+        BackupOptions: optionalKey(optionalRestJsonMember(FieldMap)),
+        ResourceType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -8241,14 +8286,14 @@ export type AwsBackupBackupPlanAdvancedBackupSettingsDetails = {
   readonly ResourceType?: typeof Schema_String.Type;
 };
 
-export const BatchUpdateFindingsV2ProcessedFinding: Schema_Codec<BatchUpdateFindingsV2ProcessedFinding> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<BatchUpdateFindingsV2ProcessedFinding> =>
-      Schema_Struct({
-        FindingIdentifier: Schema_optionalKey(
+export const BatchUpdateFindingsV2ProcessedFinding: Codec<BatchUpdateFindingsV2ProcessedFinding> =
+  /* @__PURE__ */ suspend(
+    (): Codec<BatchUpdateFindingsV2ProcessedFinding> =>
+      Struct({
+        FindingIdentifier: optionalKey(
           optionalRestJsonMember(OcsfFindingIdentifier),
         ),
-        MetadataUid: Schema_optionalKey(
+        MetadataUid: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "BatchUpdateFindingsV2ProcessedFinding" }),
@@ -8259,45 +8304,45 @@ export type BatchUpdateFindingsV2ProcessedFinding = {
   readonly MetadataUid?: typeof Schema_String.Type;
 };
 
-export const AutomationRulesMetadata: Schema_Codec<AutomationRulesMetadata> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AutomationRulesMetadata> =>
-      Schema_Struct({
-        RuleArn: Schema_optionalKey(
+export const AutomationRulesMetadata: Codec<AutomationRulesMetadata> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AutomationRulesMetadata> =>
+      Struct({
+        RuleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleStatus: Schema_optionalKey(optionalRestJsonMember(RuleStatus)),
-        RuleOrder: Schema_optionalKey(
+        RuleStatus: optionalKey(optionalRestJsonMember(RuleStatus)),
+        RuleOrder: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
+              isGreaterThanOrEqualTo(1).annotate({
                 expected: "a value greater than or equal to 1",
               }),
-              Schema_isLessThanOrEqualTo(1000).annotate({
+              isLessThanOrEqualTo(1000).annotate({
                 expected: "a value less than or equal to 1000",
               }),
             ),
           ),
         ),
-        RuleName: Schema_optionalKey(
+        RuleName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IsTerminal: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        CreatedAt: Schema_optionalKey(
+        IsTerminal: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        CreatedAt: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "date-time" }),
           ),
         ),
-        UpdatedAt: Schema_optionalKey(
+        UpdatedAt: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "date-time" }),
           ),
         ),
-        CreatedBy: Schema_optionalKey(
+        CreatedBy: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AutomationRulesMetadata" }),
@@ -8315,11 +8360,108 @@ export type AutomationRulesMetadata = {
   readonly CreatedBy?: typeof Schema_String.Type;
 };
 
-export const ConfigurationPolicyAssociation: Schema_Codec<ConfigurationPolicyAssociation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ConfigurationPolicyAssociation> =>
-      Schema_Struct({
-        Target: Schema_optionalKey(optionalRestJsonMember(Target)),
+export const ProviderDeploymentSummary: Codec<ProviderDeploymentSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ProviderDeploymentSummary> =>
+      Struct({
+        DeploymentId: Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_4,
+        ),
+        DeploymentArn: Schema_String.check(
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
+        ),
+        TenantId: Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_4,
+        ),
+        ProductId: Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(255),
+          schemaPattern_6,
+        ),
+        CapabilityId: Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_5,
+        ),
+        CapabilityVersion: Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+        ),
+        DeploymentStatus: DeploymentStatus,
+        AutoDeploymentMode: AutoDeploymentMode,
+        CreatedAt: Schema_String.annotate({ format: "date-time" }),
+        UpdatedAt: Schema_String.annotate({ format: "date-time" }),
+        StartedAt: optionalKey(
+          optionalRestJsonMember(
+            Schema_String.annotate({ format: "date-time" }),
+          ),
+        ),
+      }).annotate({ identifier: "ProviderDeploymentSummary" }),
+  );
+
+export type ProviderDeploymentSummary = {
+  readonly DeploymentId: typeof Schema_String.Type;
+  readonly DeploymentArn: typeof Schema_String.Type;
+  readonly TenantId: typeof Schema_String.Type;
+  readonly ProductId: typeof Schema_String.Type;
+  readonly CapabilityId: typeof Schema_String.Type;
+  readonly CapabilityVersion: typeof Schema_String.Type;
+  readonly DeploymentStatus: DeploymentStatus;
+  readonly AutoDeploymentMode: AutoDeploymentMode;
+  readonly CreatedAt: typeof Schema_String.Type;
+  readonly UpdatedAt: typeof Schema_String.Type;
+  readonly StartedAt?: typeof Schema_String.Type;
+};
+
+export const ProviderTenantSummary: Codec<ProviderTenantSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ProviderTenantSummary> =>
+      Struct({
+        TenantId: Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_4,
+        ),
+        TenantArn: Schema_String.check(
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
+        ),
+        ProductId: Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(255),
+          schemaPattern_6,
+        ),
+        TenantStatus: TenantStatus,
+        TenantStatusReason: optionalKey(
+          optionalRestJsonMember(
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
+          ),
+        ),
+        CreatedAt: Schema_String.annotate({ format: "date-time" }),
+        UpdatedAt: Schema_String.annotate({ format: "date-time" }),
+      }).annotate({ identifier: "ProviderTenantSummary" }),
+  );
+
+export type ProviderTenantSummary = {
+  readonly TenantId: typeof Schema_String.Type;
+  readonly TenantArn: typeof Schema_String.Type;
+  readonly ProductId: typeof Schema_String.Type;
+  readonly TenantStatus: TenantStatus;
+  readonly TenantStatusReason?: typeof Schema_String.Type;
+  readonly CreatedAt: typeof Schema_String.Type;
+  readonly UpdatedAt: typeof Schema_String.Type;
+};
+
+export const ConfigurationPolicyAssociation: Codec<ConfigurationPolicyAssociation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ConfigurationPolicyAssociation> =>
+      Struct({
+        Target: optionalKey(optionalRestJsonMember(Target)),
       }).annotate({ identifier: "ConfigurationPolicyAssociation" }),
   );
 
@@ -8327,29 +8469,27 @@ export type ConfigurationPolicyAssociation = {
   readonly Target?: Target;
 };
 
-export const ConfigurationPolicyAssociationSummary: Schema_Codec<ConfigurationPolicyAssociationSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ConfigurationPolicyAssociationSummary> =>
-      Schema_Struct({
-        ConfigurationPolicyId: Schema_optionalKey(
+export const ConfigurationPolicyAssociationSummary: Codec<ConfigurationPolicyAssociationSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ConfigurationPolicyAssociationSummary> =>
+      Struct({
+        ConfigurationPolicyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        TargetId: Schema_optionalKey(
+        TargetId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        TargetType: Schema_optionalKey(optionalRestJsonMember(TargetType)),
-        AssociationType: Schema_optionalKey(
-          optionalRestJsonMember(AssociationType),
-        ),
-        UpdatedAt: Schema_optionalKey(
+        TargetType: optionalKey(optionalRestJsonMember(TargetType)),
+        AssociationType: optionalKey(optionalRestJsonMember(AssociationType)),
+        UpdatedAt: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "date-time" }),
           ),
         ),
-        AssociationStatus: Schema_optionalKey(
+        AssociationStatus: optionalKey(
           optionalRestJsonMember(ConfigurationPolicyAssociationStatus),
         ),
-        AssociationStatusMessage: Schema_optionalKey(
+        AssociationStatusMessage: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "ConfigurationPolicyAssociationSummary" }),
@@ -8365,17 +8505,15 @@ export type ConfigurationPolicyAssociationSummary = {
   readonly AssociationStatusMessage?: typeof Schema_String.Type;
 };
 
-export const AssociationFilters: Schema_Codec<AssociationFilters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AssociationFilters> =>
-      Schema_Struct({
-        ConfigurationPolicyId: Schema_optionalKey(
+export const AssociationFilters: Codec<AssociationFilters> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AssociationFilters> =>
+      Struct({
+        ConfigurationPolicyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AssociationType: Schema_optionalKey(
-          optionalRestJsonMember(AssociationType),
-        ),
-        AssociationStatus: Schema_optionalKey(
+        AssociationType: optionalKey(optionalRestJsonMember(AssociationType)),
+        AssociationStatus: optionalKey(
           optionalRestJsonMember(ConfigurationPolicyAssociationStatus),
         ),
       }).annotate({ identifier: "AssociationFilters" }),
@@ -8387,28 +8525,27 @@ export type AssociationFilters = {
   readonly AssociationStatus?: ConfigurationPolicyAssociationStatus;
 };
 
-export const SortCriterion: Schema_Codec<SortCriterion> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SortCriterion> =>
-      Schema_Struct({
-        Field: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        SortOrder: Schema_optionalKey(optionalRestJsonMember(SortOrder)),
-      }).annotate({ identifier: "SortCriterion" }),
-  );
+export const SortCriterion: Codec<SortCriterion> = /* @__PURE__ */ suspend(
+  (): Codec<SortCriterion> =>
+    Struct({
+      Field: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      SortOrder: optionalKey(optionalRestJsonMember(SortOrder)),
+    }).annotate({ identifier: "SortCriterion" }),
+);
 
 export type SortCriterion = {
   readonly Field?: typeof Schema_String.Type;
   readonly SortOrder?: SortOrder;
 };
 
-export const StandardsSubscriptionRequest: Schema_Codec<StandardsSubscriptionRequest> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StandardsSubscriptionRequest> =>
-      Schema_Struct({
+export const StandardsSubscriptionRequest: Codec<StandardsSubscriptionRequest> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StandardsSubscriptionRequest> =>
+      Struct({
         StandardsArn: Schema_String.check(schemaPattern),
-        StandardsInput: Schema_optionalKey(
+        StandardsInput: optionalKey(
           optionalRestJsonMember(StandardsInputParameterMap),
         ),
       }).annotate({ identifier: "StandardsSubscriptionRequest" }),
@@ -8419,40 +8556,36 @@ export type StandardsSubscriptionRequest = {
   readonly StandardsInput?: StandardsInputParameterMap;
 };
 
-export const StandardsControl: Schema_Codec<StandardsControl> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StandardsControl> =>
-      Schema_Struct({
-        StandardsControlArn: Schema_optionalKey(
+export const StandardsControl: Codec<StandardsControl> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StandardsControl> =>
+      Struct({
+        StandardsControlArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ControlStatus: Schema_optionalKey(
-          optionalRestJsonMember(ControlStatus),
-        ),
-        DisabledReason: Schema_optionalKey(
+        ControlStatus: optionalKey(optionalRestJsonMember(ControlStatus)),
+        DisabledReason: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ControlStatusUpdatedAt: Schema_optionalKey(
+        ControlStatusUpdatedAt: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "date-time" }),
           ),
         ),
-        ControlId: Schema_optionalKey(
+        ControlId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Title: Schema_optionalKey(
+        Title: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RemediationUrl: Schema_optionalKey(
+        RemediationUrl: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SeverityRating: Schema_optionalKey(
-          optionalRestJsonMember(SeverityRating),
-        ),
-        RelatedRequirements: Schema_optionalKey(
+        SeverityRating: optionalKey(optionalRestJsonMember(SeverityRating)),
+        RelatedRequirements: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
@@ -8473,13 +8606,13 @@ export type StandardsControl = {
   readonly RelatedRequirements?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const UnprocessedSecurityControl: Schema_Codec<UnprocessedSecurityControl> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<UnprocessedSecurityControl> =>
-      Schema_Struct({
+export const UnprocessedSecurityControl: Codec<UnprocessedSecurityControl> =
+  /* @__PURE__ */ suspend(
+    (): Codec<UnprocessedSecurityControl> =>
+      Struct({
         SecurityControlId: Schema_String.check(schemaPattern),
         ErrorCode: UnprocessedErrorCode,
-        ErrorReason: Schema_optionalKey(
+        ErrorReason: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "UnprocessedSecurityControl" }),
@@ -8491,13 +8624,13 @@ export type UnprocessedSecurityControl = {
   readonly ErrorReason?: typeof Schema_String.Type;
 };
 
-export const UnprocessedStandardsControlAssociation: Schema_Codec<UnprocessedStandardsControlAssociation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<UnprocessedStandardsControlAssociation> =>
-      Schema_Struct({
+export const UnprocessedStandardsControlAssociation: Codec<UnprocessedStandardsControlAssociation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<UnprocessedStandardsControlAssociation> =>
+      Struct({
         StandardsControlAssociationId: StandardsControlAssociationId,
         ErrorCode: UnprocessedErrorCode,
-        ErrorReason: Schema_optionalKey(
+        ErrorReason: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "UnprocessedStandardsControlAssociation" }),
@@ -8509,34 +8642,34 @@ export type UnprocessedStandardsControlAssociation = {
   readonly ErrorReason?: typeof Schema_String.Type;
 };
 
-export const StandardsControlAssociationDetail: Schema_Codec<StandardsControlAssociationDetail> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StandardsControlAssociationDetail> =>
-      Schema_Struct({
+export const StandardsControlAssociationDetail: Codec<StandardsControlAssociationDetail> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StandardsControlAssociationDetail> =>
+      Struct({
         StandardsArn: Schema_String.check(schemaPattern),
         SecurityControlId: Schema_String.check(schemaPattern),
         SecurityControlArn: Schema_String.check(schemaPattern),
         AssociationStatus: AssociationStatus,
-        RelatedRequirements: Schema_optionalKey(
+        RelatedRequirements: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        UpdatedAt: Schema_optionalKey(
+        UpdatedAt: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "date-time" }),
           ),
         ),
-        UpdatedReason: Schema_optionalKey(
+        UpdatedReason: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StandardsControlTitle: Schema_optionalKey(
+        StandardsControlTitle: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StandardsControlDescription: Schema_optionalKey(
+        StandardsControlDescription: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StandardsControlArns: Schema_optionalKey(
+        StandardsControlArns: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
@@ -8557,14 +8690,14 @@ export type StandardsControlAssociationDetail = {
   readonly StandardsControlArns?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const StandardsControlAssociationUpdate: Schema_Codec<StandardsControlAssociationUpdate> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StandardsControlAssociationUpdate> =>
-      Schema_Struct({
+export const StandardsControlAssociationUpdate: Codec<StandardsControlAssociationUpdate> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StandardsControlAssociationUpdate> =>
+      Struct({
         StandardsArn: Schema_String.check(schemaPattern),
         SecurityControlId: Schema_String.check(schemaPattern),
         AssociationStatus: AssociationStatus,
-        UpdatedReason: Schema_optionalKey(
+        UpdatedReason: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "StandardsControlAssociationUpdate" }),
@@ -8577,31 +8710,31 @@ export type StandardsControlAssociationUpdate = {
   readonly UpdatedReason?: typeof Schema_String.Type;
 };
 
-export const StandardsControlAssociationSummary: Schema_Codec<StandardsControlAssociationSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StandardsControlAssociationSummary> =>
-      Schema_Struct({
+export const StandardsControlAssociationSummary: Codec<StandardsControlAssociationSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StandardsControlAssociationSummary> =>
+      Struct({
         StandardsArn: Schema_String.check(schemaPattern),
         SecurityControlId: Schema_String.check(schemaPattern),
         SecurityControlArn: Schema_String.check(schemaPattern),
         AssociationStatus: AssociationStatus,
-        RelatedRequirements: Schema_optionalKey(
+        RelatedRequirements: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        UpdatedAt: Schema_optionalKey(
+        UpdatedAt: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "date-time" }),
           ),
         ),
-        UpdatedReason: Schema_optionalKey(
+        UpdatedReason: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StandardsControlTitle: Schema_optionalKey(
+        StandardsControlTitle: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StandardsControlDescription: Schema_optionalKey(
+        StandardsControlDescription: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "StandardsControlAssociationSummary" }),
@@ -8619,33 +8752,30 @@ export type StandardsControlAssociationSummary = {
   readonly StandardsControlDescription?: typeof Schema_String.Type;
 };
 
-export const SeverityUpdate: Schema_Codec<SeverityUpdate> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SeverityUpdate> =>
-      Schema_Struct({
-        Normalized: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Number.check(
-              Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(0).annotate({
-                expected: "a value greater than or equal to 0",
-              }),
-              Schema_isLessThanOrEqualTo(100).annotate({
-                expected: "a value less than or equal to 100",
-              }),
-            ),
+export const SeverityUpdate: Codec<SeverityUpdate> = /* @__PURE__ */ suspend(
+  (): Codec<SeverityUpdate> =>
+    Struct({
+      Normalized: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(0).annotate({
+              expected: "a value greater than or equal to 0",
+            }),
+            isLessThanOrEqualTo(100).annotate({
+              expected: "a value less than or equal to 100",
+            }),
           ),
         ),
-        Product: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Number.annotate({ format: "double" }).check(
-              Schema_isFinite(),
-            ),
-          ),
+      ),
+      Product: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
-        Label: Schema_optionalKey(optionalRestJsonMember(SeverityLabel)),
-      }).annotate({ identifier: "SeverityUpdate" }),
-  );
+      ),
+      Label: optionalKey(optionalRestJsonMember(SeverityLabel)),
+    }).annotate({ identifier: "SeverityUpdate" }),
+);
 
 export type SeverityUpdate = {
   readonly Normalized?: typeof Schema_Number.Type;
@@ -8653,19 +8783,19 @@ export type SeverityUpdate = {
   readonly Label?: SeverityLabel;
 };
 
-export const Severity: Schema_Codec<Severity> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Severity> =>
-    Schema_Struct({
-      Product: Schema_optionalKey(
+export const Severity: Codec<Severity> = /* @__PURE__ */ suspend(
+  (): Codec<Severity> =>
+    Struct({
+      Product: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      Label: Schema_optionalKey(optionalRestJsonMember(SeverityLabel)),
-      Normalized: Schema_optionalKey(
+      Label: optionalKey(optionalRestJsonMember(SeverityLabel)),
+      Normalized: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Original: Schema_optionalKey(
+      Original: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "Severity" }),
@@ -8678,12 +8808,12 @@ export type Severity = {
   readonly Original?: typeof Schema_String.Type;
 };
 
-export const FindingProviderSeverity: Schema_Codec<FindingProviderSeverity> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<FindingProviderSeverity> =>
-      Schema_Struct({
-        Label: Schema_optionalKey(optionalRestJsonMember(SeverityLabel)),
-        Original: Schema_optionalKey(
+export const FindingProviderSeverity: Codec<FindingProviderSeverity> =
+  /* @__PURE__ */ suspend(
+    (): Codec<FindingProviderSeverity> =>
+      Struct({
+        Label: optionalKey(optionalRestJsonMember(SeverityLabel)),
+        Original: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "FindingProviderSeverity" }),
@@ -8694,22 +8824,21 @@ export type FindingProviderSeverity = {
   readonly Original?: typeof Schema_String.Type;
 };
 
-export const WorkflowUpdate: Schema_Codec<WorkflowUpdate> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<WorkflowUpdate> =>
-      Schema_Struct({
-        Status: Schema_optionalKey(optionalRestJsonMember(WorkflowStatus)),
-      }).annotate({ identifier: "WorkflowUpdate" }),
-  );
+export const WorkflowUpdate: Codec<WorkflowUpdate> = /* @__PURE__ */ suspend(
+  (): Codec<WorkflowUpdate> =>
+    Struct({
+      Status: optionalKey(optionalRestJsonMember(WorkflowStatus)),
+    }).annotate({ identifier: "WorkflowUpdate" }),
+);
 
 export type WorkflowUpdate = {
   readonly Status?: WorkflowStatus;
 };
 
-export const Workflow: Schema_Codec<Workflow> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Workflow> =>
-    Schema_Struct({
-      Status: Schema_optionalKey(optionalRestJsonMember(WorkflowStatus)),
+export const Workflow: Codec<Workflow> = /* @__PURE__ */ suspend(
+  (): Codec<Workflow> =>
+    Struct({
+      Status: optionalKey(optionalRestJsonMember(WorkflowStatus)),
     }).annotate({ identifier: "Workflow" }),
 );
 
@@ -8717,22 +8846,22 @@ export type Workflow = {
   readonly Status?: WorkflowStatus;
 };
 
-export const BatchUpdateFindingsV2UnprocessedFinding: Schema_Codec<BatchUpdateFindingsV2UnprocessedFinding> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<BatchUpdateFindingsV2UnprocessedFinding> =>
-      Schema_Struct({
-        FindingIdentifier: Schema_optionalKey(
+export const BatchUpdateFindingsV2UnprocessedFinding: Codec<BatchUpdateFindingsV2UnprocessedFinding> =
+  /* @__PURE__ */ suspend(
+    (): Codec<BatchUpdateFindingsV2UnprocessedFinding> =>
+      Struct({
+        FindingIdentifier: optionalKey(
           optionalRestJsonMember(OcsfFindingIdentifier),
         ),
-        MetadataUid: Schema_optionalKey(
+        MetadataUid: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ErrorCode: Schema_optionalKey(
+        ErrorCode: optionalKey(
           optionalRestJsonMember(
             BatchUpdateFindingsV2UnprocessedFindingErrorCode,
           ),
         ),
-        ErrorMessage: Schema_optionalKey(
+        ErrorMessage: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "BatchUpdateFindingsV2UnprocessedFinding" }),
@@ -8745,13 +8874,11 @@ export type BatchUpdateFindingsV2UnprocessedFinding = {
   readonly ErrorMessage?: typeof Schema_String.Type;
 };
 
-export const AutomationRulesActionTypeObjectV2: Schema_Codec<AutomationRulesActionTypeObjectV2> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AutomationRulesActionTypeObjectV2> =>
-      Schema_Struct({
-        Type: Schema_optionalKey(
-          optionalRestJsonMember(AutomationRulesActionTypeV2),
-        ),
+export const AutomationRulesActionTypeObjectV2: Codec<AutomationRulesActionTypeObjectV2> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AutomationRulesActionTypeObjectV2> =>
+      Struct({
+        Type: optionalKey(optionalRestJsonMember(AutomationRulesActionTypeV2)),
       }).annotate({ identifier: "AutomationRulesActionTypeObjectV2" }),
   );
 
@@ -8759,17 +8886,37 @@ export type AutomationRulesActionTypeObjectV2 = {
   readonly Type?: AutomationRulesActionTypeV2;
 };
 
-export const OrganizationConfiguration: Schema_Codec<OrganizationConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<OrganizationConfiguration> =>
-      Schema_Struct({
-        ConfigurationType: Schema_optionalKey(
+export const DeploymentTargets: Codec<DeploymentTargets> =
+  /* @__PURE__ */ suspend(
+    (): Codec<DeploymentTargets> =>
+      Struct({
+        TargetType: DeploymentTargetType,
+        OrganizationalUnitIds: Schema_Array(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(68),
+            schemaPattern_13,
+          ),
+        ).check(isMinLength(1), isMaxLength(50)),
+      }).annotate({ identifier: "DeploymentTargets" }),
+  );
+
+export type DeploymentTargets = {
+  readonly TargetType: DeploymentTargetType;
+  readonly OrganizationalUnitIds: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const OrganizationConfiguration: Codec<OrganizationConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<OrganizationConfiguration> =>
+      Struct({
+        ConfigurationType: optionalKey(
           optionalRestJsonMember(OrganizationConfigurationConfigurationType),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(OrganizationConfigurationStatus),
         ),
-        StatusMessage: Schema_optionalKey(
+        StatusMessage: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "OrganizationConfiguration" }),
@@ -8781,34 +8928,34 @@ export type OrganizationConfiguration = {
   readonly StatusMessage?: typeof Schema_String.Type;
 };
 
-export const Product: Schema_Codec<Product> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Product> =>
-    Schema_Struct({
+export const Product: Codec<Product> = /* @__PURE__ */ suspend(
+  (): Codec<Product> =>
+    Struct({
       ProductArn: Schema_String.check(schemaPattern),
-      ProductName: Schema_optionalKey(
+      ProductName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      CompanyName: Schema_optionalKey(
+      CompanyName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Categories: Schema_optionalKey(
+      Categories: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      IntegrationTypes: Schema_optionalKey(
+      IntegrationTypes: optionalKey(
         optionalRestJsonMember(Schema_Array(IntegrationType)),
       ),
-      MarketplaceUrl: Schema_optionalKey(
+      MarketplaceUrl: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ActivationUrl: Schema_optionalKey(
+      ActivationUrl: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ProductSubscriptionResourcePolicy: Schema_optionalKey(
+      ProductSubscriptionResourcePolicy: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "Product" }),
@@ -8826,38 +8973,37 @@ export type Product = {
   readonly ProductSubscriptionResourcePolicy?: typeof Schema_String.Type;
 };
 
-export const ProductV2: Schema_Codec<ProductV2> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ProductV2> =>
-      Schema_Struct({
-        ProductV2Name: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+export const ProductV2: Codec<ProductV2> = /* @__PURE__ */ suspend(
+  (): Codec<ProductV2> =>
+    Struct({
+      ProductV2Name: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      CompanyName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Description: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Categories: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Schema_String.check(schemaPattern)),
         ),
-        CompanyName: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Description: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Categories: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Schema_String.check(schemaPattern)),
-          ),
-        ),
-        IntegrationV2Types: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(IntegrationV2Type)),
-        ),
-        MarketplaceUrl: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        ActivationUrl: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        MarketplaceProductId: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-      }).annotate({ identifier: "ProductV2" }),
-  );
+      ),
+      IntegrationV2Types: optionalKey(
+        optionalRestJsonMember(Schema_Array(IntegrationV2Type)),
+      ),
+      MarketplaceUrl: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      ActivationUrl: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      MarketplaceProductId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+    }).annotate({ identifier: "ProductV2" }),
+);
 
 export type ProductV2 = {
   readonly ProductV2Name?: typeof Schema_String.Type;
@@ -8870,23 +9016,21 @@ export type ProductV2 = {
   readonly MarketplaceProductId?: typeof Schema_String.Type;
 };
 
-export const Standard: Schema_Codec<Standard> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Standard> =>
-    Schema_Struct({
-      StandardsArn: Schema_optionalKey(
+export const Standard: Codec<Standard> = /* @__PURE__ */ suspend(
+  (): Codec<Standard> =>
+    Struct({
+      StandardsArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      EnabledByDefault: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      Provider: Schema_optionalKey(optionalRestJsonMember(StandardsProvider)),
-      StandardsManagedBy: Schema_optionalKey(
+      EnabledByDefault: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      Provider: optionalKey(optionalRestJsonMember(StandardsProvider)),
+      StandardsManagedBy: optionalKey(
         optionalRestJsonMember(StandardsManagedBy),
       ),
     }).annotate({ identifier: "Standard" }),
@@ -8901,54 +9045,64 @@ export type Standard = {
   readonly StandardsManagedBy?: StandardsManagedBy;
 };
 
-export const ExportScopes: Schema_Codec<ExportScopes> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ExportScopes> =>
-      Schema_Struct({
-        AwsOrganizations: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(AwsOrganizationScope)),
-        ),
-      }).annotate({ identifier: "ExportScopes" }),
-  );
+export const ExportScopes: Codec<ExportScopes> = /* @__PURE__ */ suspend(
+  (): Codec<ExportScopes> =>
+    Struct({
+      AwsOrganizations: optionalKey(
+        optionalRestJsonMember(Schema_Array(AwsOrganizationScope)),
+      ),
+    }).annotate({ identifier: "ExportScopes" }),
+);
 
 export type ExportScopes = {
   readonly AwsOrganizations?: ReadonlyArray<AwsOrganizationScope>;
 };
 
-export const FindingScopes: Schema_Codec<FindingScopes> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<FindingScopes> =>
-      Schema_Struct({
-        AwsOrganizations: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(AwsOrganizationScope)),
-        ),
-      }).annotate({ identifier: "FindingScopes" }),
-  );
+export const FindingScopes: Codec<FindingScopes> = /* @__PURE__ */ suspend(
+  (): Codec<FindingScopes> =>
+    Struct({
+      AwsOrganizations: optionalKey(
+        optionalRestJsonMember(Schema_Array(AwsOrganizationScope)),
+      ),
+    }).annotate({ identifier: "FindingScopes" }),
+);
 
 export type FindingScopes = {
   readonly AwsOrganizations?: ReadonlyArray<AwsOrganizationScope>;
 };
 
-export const ResourceScopes: Schema_Codec<ResourceScopes> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourceScopes> =>
-      Schema_Struct({
-        AwsOrganizations: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(AwsOrganizationScope)),
-        ),
-      }).annotate({ identifier: "ResourceScopes" }),
-  );
+export const ResourceScopes: Codec<ResourceScopes> = /* @__PURE__ */ suspend(
+  (): Codec<ResourceScopes> =>
+    Struct({
+      AwsOrganizations: optionalKey(
+        optionalRestJsonMember(Schema_Array(AwsOrganizationScope)),
+      ),
+    }).annotate({ identifier: "ResourceScopes" }),
+);
 
 export type ResourceScopes = {
   readonly AwsOrganizations?: ReadonlyArray<AwsOrganizationScope>;
 };
 
-export const ExportDestination: Schema_Codec<ExportDestination> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ExportDestination> =>
-      Schema_Union(
+export const SoftwareScopes: Codec<SoftwareScopes> = /* @__PURE__ */ suspend(
+  (): Codec<SoftwareScopes> =>
+    Struct({
+      AwsOrganizations: optionalKey(
+        optionalRestJsonMember(Schema_Array(AwsOrganizationScope)),
+      ),
+    }).annotate({ identifier: "SoftwareScopes" }),
+);
+
+export type SoftwareScopes = {
+  readonly AwsOrganizations?: ReadonlyArray<AwsOrganizationScope>;
+};
+
+export const ExportDestination: Codec<ExportDestination> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ExportDestination> =>
+      Union(
         [
-          Schema_Struct({
+          Struct({
             S3: S3ExportDestination,
           }).annotate({ title: "S3" }),
         ],
@@ -8962,33 +9116,31 @@ export type ExportDestination = {
   readonly S3: S3ExportDestination;
 };
 
-export const GroupByResult: Schema_Codec<GroupByResult> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<GroupByResult> =>
-      Schema_Struct({
-        GroupByField: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        GroupByValues: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(GroupByValue)),
-        ),
-      }).annotate({ identifier: "GroupByResult" }),
-  );
+export const GroupByResult: Codec<GroupByResult> = /* @__PURE__ */ suspend(
+  (): Codec<GroupByResult> =>
+    Struct({
+      GroupByField: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      GroupByValues: optionalKey(
+        optionalRestJsonMember(Schema_Array(GroupByValue)),
+      ),
+    }).annotate({ identifier: "GroupByResult" }),
+);
 
 export type GroupByResult = {
   readonly GroupByField?: typeof Schema_String.Type;
   readonly GroupByValues?: ReadonlyArray<GroupByValue>;
 };
 
-export const InsightResults: Schema_Codec<InsightResults> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<InsightResults> =>
-      Schema_Struct({
-        InsightArn: Schema_String.check(schemaPattern),
-        GroupByAttribute: Schema_String.check(schemaPattern),
-        ResultValues: Schema_Array(InsightResultValue),
-      }).annotate({ identifier: "InsightResults" }),
-  );
+export const InsightResults: Codec<InsightResults> = /* @__PURE__ */ suspend(
+  (): Codec<InsightResults> =>
+    Struct({
+      InsightArn: Schema_String.check(schemaPattern),
+      GroupByAttribute: Schema_String.check(schemaPattern),
+      ResultValues: Schema_Array(InsightResultValue),
+    }).annotate({ identifier: "InsightResults" }),
+);
 
 export type InsightResults = {
   readonly InsightArn: typeof Schema_String.Type;
@@ -8996,12 +9148,12 @@ export type InsightResults = {
   readonly ResultValues: ReadonlyArray<InsightResultValue>;
 };
 
-export const RecommendationStep: Schema_Codec<RecommendationStep> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RecommendationStep> =>
-      Schema_Union(
+export const RecommendationStep: Codec<RecommendationStep> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RecommendationStep> =>
+      Union(
         [
-          Schema_Struct({
+          Struct({
             UnusedPermissions: UnusedPermissionsRecommendationStep,
           }).annotate({ title: "UnusedPermissions" }),
         ],
@@ -9015,10 +9167,10 @@ export type RecommendationStep = {
   readonly UnusedPermissions: UnusedPermissionsRecommendationStep;
 };
 
-export const AutomationRulesResourceFieldsUpdateV2: Schema_Codec<AutomationRulesResourceFieldsUpdateV2> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AutomationRulesResourceFieldsUpdateV2> =>
-      Schema_Struct({
+export const AutomationRulesResourceFieldsUpdateV2: Codec<AutomationRulesResourceFieldsUpdateV2> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AutomationRulesResourceFieldsUpdateV2> =>
+      Struct({
         Criticality: ResourceCriticality,
       }).annotate({ identifier: "AutomationRulesResourceFieldsUpdateV2" }),
   );
@@ -9027,17 +9179,16 @@ export type AutomationRulesResourceFieldsUpdateV2 = {
   readonly Criticality: ResourceCriticality;
 };
 
-export const ExposureFinding: Schema_Codec<ExposureFinding> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ExposureFinding> =>
-      Schema_Struct({
-        MetadataUid: Schema_String.check(schemaPattern),
-        Title: Schema_String.check(schemaPattern),
-        PreviousSeverity: ExposureSeverity,
-        ProjectedSeverity: ExposureSeverity,
-        Impact: ExposureImpact,
-      }).annotate({ identifier: "ExposureFinding" }),
-  );
+export const ExposureFinding: Codec<ExposureFinding> = /* @__PURE__ */ suspend(
+  (): Codec<ExposureFinding> =>
+    Struct({
+      MetadataUid: Schema_String.check(schemaPattern),
+      Title: Schema_String.check(schemaPattern),
+      PreviousSeverity: ExposureSeverity,
+      ProjectedSeverity: ExposureSeverity,
+      Impact: ExposureImpact,
+    }).annotate({ identifier: "ExposureFinding" }),
+);
 
 export type ExposureFinding = {
   readonly MetadataUid: typeof Schema_String.Type;
@@ -9047,24 +9198,24 @@ export type ExposureFinding = {
   readonly Impact: ExposureImpact;
 };
 
-export const RemediationResource: Schema_Codec<RemediationResource> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RemediationResource> =>
-      Schema_Struct({
+export const RemediationResource: Codec<RemediationResource> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RemediationResource> =>
+      Struct({
         AccountId: Schema_String.check(schemaPattern),
         Region: Schema_String.check(schemaPattern),
-        ResourceOwnerAccountId: Schema_optionalKey(
+        ResourceOwnerAccountId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ResourceOwnerOrgId: Schema_optionalKey(
+        ResourceOwnerOrgId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
         Type: Schema_String.check(schemaPattern),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
         Id: Schema_String.check(schemaPattern),
-        ResourceGuid: Schema_optionalKey(
+        ResourceGuid: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
         ResourceRegion: Schema_String.check(schemaPattern),
@@ -9085,26 +9236,25 @@ export type RemediationResource = {
   readonly CloudProvider: CloudProviderName;
 };
 
-export const AdminAccount: Schema_Codec<AdminAccount> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AdminAccount> =>
-      Schema_Struct({
-        AccountId: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Status: Schema_optionalKey(optionalRestJsonMember(AdminStatus)),
-      }).annotate({ identifier: "AdminAccount" }),
-  );
+export const AdminAccount: Codec<AdminAccount> = /* @__PURE__ */ suspend(
+  (): Codec<AdminAccount> =>
+    Struct({
+      AccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Status: optionalKey(optionalRestJsonMember(AdminStatus)),
+    }).annotate({ identifier: "AdminAccount" }),
+);
 
 export type AdminAccount = {
   readonly AccountId?: typeof Schema_String.Type;
   readonly Status?: AdminStatus;
 };
 
-export const StandardsStatusReason: Schema_Codec<StandardsStatusReason> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StandardsStatusReason> =>
-      Schema_Struct({
+export const StandardsStatusReason: Codec<StandardsStatusReason> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StandardsStatusReason> =>
+      Struct({
         StatusReasonCode: StatusReasonCode,
       }).annotate({ identifier: "StandardsStatusReason" }),
   );
@@ -9113,29 +9263,26 @@ export type StandardsStatusReason = {
   readonly StatusReasonCode: StatusReasonCode;
 };
 
-export const Remediation: Schema_Codec<Remediation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<Remediation> =>
-      Schema_Struct({
-        Recommendation: Schema_optionalKey(
-          optionalRestJsonMember(Recommendation),
-        ),
-      }).annotate({ identifier: "Remediation" }),
-  );
+export const Remediation: Codec<Remediation> = /* @__PURE__ */ suspend(
+  (): Codec<Remediation> =>
+    Struct({
+      Recommendation: optionalKey(optionalRestJsonMember(Recommendation)),
+    }).annotate({ identifier: "Remediation" }),
+);
 
 export type Remediation = {
   readonly Recommendation?: Recommendation;
 };
 
-export const Malware: Schema_Codec<Malware> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Malware> =>
-    Schema_Struct({
+export const Malware: Codec<Malware> = /* @__PURE__ */ suspend(
+  (): Codec<Malware> =>
+    Struct({
       Name: Schema_String.check(schemaPattern),
-      Type: Schema_optionalKey(optionalRestJsonMember(MalwareType)),
-      Path: Schema_optionalKey(
+      Type: optionalKey(optionalRestJsonMember(MalwareType)),
+      Path: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      State: Schema_optionalKey(optionalRestJsonMember(MalwareState)),
+      State: optionalKey(optionalRestJsonMember(MalwareState)),
     }).annotate({ identifier: "Malware" }),
 );
 
@@ -9146,39 +9293,39 @@ export type Malware = {
   readonly State?: MalwareState;
 };
 
-export const Network: Schema_Codec<Network> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Network> =>
-    Schema_Struct({
-      Direction: Schema_optionalKey(optionalRestJsonMember(NetworkDirection)),
-      Protocol: Schema_optionalKey(
+export const Network: Codec<Network> = /* @__PURE__ */ suspend(
+  (): Codec<Network> =>
+    Struct({
+      Direction: optionalKey(optionalRestJsonMember(NetworkDirection)),
+      Protocol: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      OpenPortRange: Schema_optionalKey(optionalRestJsonMember(PortRange)),
-      SourceIpV4: Schema_optionalKey(
+      OpenPortRange: optionalKey(optionalRestJsonMember(PortRange)),
+      SourceIpV4: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SourceIpV6: Schema_optionalKey(
+      SourceIpV6: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SourcePort: Schema_optionalKey(
+      SourcePort: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      SourceDomain: Schema_optionalKey(
+      SourceDomain: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SourceMac: Schema_optionalKey(
+      SourceMac: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DestinationIpV4: Schema_optionalKey(
+      DestinationIpV4: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DestinationIpV6: Schema_optionalKey(
+      DestinationIpV6: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      DestinationPort: Schema_optionalKey(
+      DestinationPort: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      DestinationDomain: Schema_optionalKey(
+      DestinationDomain: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "Network" }),
@@ -9199,16 +9346,16 @@ export type Network = {
   readonly DestinationDomain?: typeof Schema_String.Type;
 };
 
-export const NetworkPathComponentDetails: Schema_Codec<NetworkPathComponentDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NetworkPathComponentDetails> =>
-      Schema_Struct({
-        Address: Schema_optionalKey(
+export const NetworkPathComponentDetails: Codec<NetworkPathComponentDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NetworkPathComponentDetails> =>
+      Struct({
+        Address: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        PortRanges: Schema_optionalKey(
+        PortRanges: optionalKey(
           optionalRestJsonMember(Schema_Array(PortRange)),
         ),
       }).annotate({ identifier: "NetworkPathComponentDetails" }),
@@ -9219,21 +9366,19 @@ export type NetworkPathComponentDetails = {
   readonly PortRanges?: ReadonlyArray<PortRange>;
 };
 
-export const Threat: Schema_Codec<Threat> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Threat> =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+export const Threat: Codec<Threat> = /* @__PURE__ */ suspend(
+  (): Codec<Threat> =>
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Severity: Schema_optionalKey(
+      Severity: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ItemCount: Schema_optionalKey(
+      ItemCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      FilePaths: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(FilePaths)),
-      ),
+      FilePaths: optionalKey(optionalRestJsonMember(Schema_Array(FilePaths))),
     }).annotate({ identifier: "Threat" }),
 );
 
@@ -9244,26 +9389,24 @@ export type Threat = {
   readonly FilePaths?: ReadonlyArray<FilePaths>;
 };
 
-export const ThreatIntelIndicator: Schema_Codec<ThreatIntelIndicator> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ThreatIntelIndicator> =>
-      Schema_Struct({
-        Type: Schema_optionalKey(
-          optionalRestJsonMember(ThreatIntelIndicatorType),
-        ),
-        Value: Schema_optionalKey(
+export const ThreatIntelIndicator: Codec<ThreatIntelIndicator> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ThreatIntelIndicator> =>
+      Struct({
+        Type: optionalKey(optionalRestJsonMember(ThreatIntelIndicatorType)),
+        Value: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Category: Schema_optionalKey(
+        Category: optionalKey(
           optionalRestJsonMember(ThreatIntelIndicatorCategory),
         ),
-        LastObservedAt: Schema_optionalKey(
+        LastObservedAt: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Source: Schema_optionalKey(
+        Source: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SourceUrl: Schema_optionalKey(
+        SourceUrl: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "ThreatIntelIndicator" }),
@@ -9278,30 +9421,29 @@ export type ThreatIntelIndicator = {
   readonly SourceUrl?: typeof Schema_String.Type;
 };
 
-export const Compliance: Schema_Codec<Compliance> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<Compliance> =>
-      Schema_Struct({
-        Status: Schema_optionalKey(optionalRestJsonMember(ComplianceStatus)),
-        RelatedRequirements: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Schema_String.check(schemaPattern)),
-          ),
+export const Compliance: Codec<Compliance> = /* @__PURE__ */ suspend(
+  (): Codec<Compliance> =>
+    Struct({
+      Status: optionalKey(optionalRestJsonMember(ComplianceStatus)),
+      RelatedRequirements: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Schema_String.check(schemaPattern)),
         ),
-        StatusReasons: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(StatusReason)),
-        ),
-        SecurityControlId: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        AssociatedStandards: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(AssociatedStandard)),
-        ),
-        SecurityControlParameters: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(SecurityControlParameter)),
-        ),
-      }).annotate({ identifier: "Compliance" }),
-  );
+      ),
+      StatusReasons: optionalKey(
+        optionalRestJsonMember(Schema_Array(StatusReason)),
+      ),
+      SecurityControlId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      AssociatedStandards: optionalKey(
+        optionalRestJsonMember(Schema_Array(AssociatedStandard)),
+      ),
+      SecurityControlParameters: optionalKey(
+        optionalRestJsonMember(Schema_Array(SecurityControlParameter)),
+      ),
+    }).annotate({ identifier: "Compliance" }),
+);
 
 export type Compliance = {
   readonly Status?: ComplianceStatus;
@@ -9312,39 +9454,33 @@ export type Compliance = {
   readonly SecurityControlParameters?: ReadonlyArray<SecurityControlParameter>;
 };
 
-export const StringFilter: Schema_Codec<StringFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StringFilter> =>
-      Schema_Struct({
-        Value: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Comparison: Schema_optionalKey(
-          optionalRestJsonMember(StringFilterComparison),
-        ),
-      }).annotate({ identifier: "StringFilter" }),
-  );
+export const StringFilter: Codec<StringFilter> = /* @__PURE__ */ suspend(
+  (): Codec<StringFilter> =>
+    Struct({
+      Value: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Comparison: optionalKey(optionalRestJsonMember(StringFilterComparison)),
+    }).annotate({ identifier: "StringFilter" }),
+);
 
 export type StringFilter = {
   readonly Value?: typeof Schema_String.Type;
   readonly Comparison?: StringFilterComparison;
 };
 
-export const MapFilter: Schema_Codec<MapFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<MapFilter> =>
-      Schema_Struct({
-        Key: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Value: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Comparison: Schema_optionalKey(
-          optionalRestJsonMember(MapFilterComparison),
-        ),
-      }).annotate({ identifier: "MapFilter" }),
-  );
+export const MapFilter: Codec<MapFilter> = /* @__PURE__ */ suspend(
+  (): Codec<MapFilter> =>
+    Struct({
+      Key: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Value: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Comparison: optionalKey(optionalRestJsonMember(MapFilterComparison)),
+    }).annotate({ identifier: "MapFilter" }),
+);
 
 export type MapFilter = {
   readonly Key?: typeof Schema_String.Type;
@@ -9352,61 +9488,52 @@ export type MapFilter = {
   readonly Comparison?: MapFilterComparison;
 };
 
-export const FeatureDetail: Schema_Codec<FeatureDetail> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<FeatureDetail> =>
-      Schema_Struct({
-        FeatureStatus: Schema_optionalKey(
-          optionalRestJsonMember(FeatureStatus),
-        ),
-        UpdatedAt: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.annotate({ format: "date-time" }),
-          ),
-        ),
-      }).annotate({ identifier: "FeatureDetail" }),
-  );
+export const FeatureDetail: Codec<FeatureDetail> = /* @__PURE__ */ suspend(
+  (): Codec<FeatureDetail> =>
+    Struct({
+      FeatureStatus: optionalKey(optionalRestJsonMember(FeatureStatus)),
+      UpdatedAt: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+      ),
+    }).annotate({ identifier: "FeatureDetail" }),
+);
 
 export type FeatureDetail = {
   readonly FeatureStatus?: FeatureStatus;
   readonly UpdatedAt?: typeof Schema_String.Type;
 };
 
-export const HealthIssue: Schema_Codec<HealthIssue> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<HealthIssue> =>
-      Schema_Struct({
-        Code: HealthIssueCode,
-        Message: Schema_String.check(schemaPattern),
-      }).annotate({ identifier: "HealthIssue" }),
-  );
+export const HealthIssue: Codec<HealthIssue> = /* @__PURE__ */ suspend(
+  (): Codec<HealthIssue> =>
+    Struct({
+      Code: HealthIssueCode,
+      Message: Schema_String.check(schemaPattern),
+    }).annotate({ identifier: "HealthIssue" }),
+);
 
 export type HealthIssue = {
   readonly Code: HealthIssueCode;
   readonly Message: typeof Schema_String.Type;
 };
 
-export const JiraCloudDetail: Schema_Codec<JiraCloudDetail> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<JiraCloudDetail> =>
-      Schema_Struct({
-        CloudId: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        ProjectKey: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Domain: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        AuthUrl: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        AuthStatus: Schema_optionalKey(
-          optionalRestJsonMember(ConnectorAuthStatus),
-        ),
-      }).annotate({ identifier: "JiraCloudDetail" }),
-  );
+export const JiraCloudDetail: Codec<JiraCloudDetail> = /* @__PURE__ */ suspend(
+  (): Codec<JiraCloudDetail> =>
+    Struct({
+      CloudId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      ProjectKey: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Domain: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      AuthUrl: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      AuthStatus: optionalKey(optionalRestJsonMember(ConnectorAuthStatus)),
+    }).annotate({ identifier: "JiraCloudDetail" }),
+);
 
 export type JiraCloudDetail = {
   readonly CloudId?: typeof Schema_String.Type;
@@ -9416,11 +9543,11 @@ export type JiraCloudDetail = {
   readonly AuthStatus?: ConnectorAuthStatus;
 };
 
-export const ServiceNowDetail: Schema_Codec<ServiceNowDetail> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ServiceNowDetail> =>
-      Schema_Struct({
-        InstanceName: Schema_optionalKey(
+export const ServiceNowDetail: Codec<ServiceNowDetail> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ServiceNowDetail> =>
+      Struct({
+        InstanceName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
         SecretArn: Schema_String.check(schemaPattern),
@@ -9434,10 +9561,10 @@ export type ServiceNowDetail = {
   readonly AuthStatus: ConnectorAuthStatus;
 };
 
-export const FindingsOutputSummary: Schema_Codec<FindingsOutputSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<FindingsOutputSummary> =>
-      Schema_Struct({
+export const FindingsOutputSummary: Codec<FindingsOutputSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<FindingsOutputSummary> =>
+      Struct({
         Format: FindingsExportFormat,
       }).annotate({ identifier: "FindingsOutputSummary" }),
   );
@@ -9446,14 +9573,14 @@ export type FindingsOutputSummary = {
   readonly Format: FindingsExportFormat;
 };
 
-export const FindingHistoryUpdateSource: Schema_Codec<FindingHistoryUpdateSource> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<FindingHistoryUpdateSource> =>
-      Schema_Struct({
-        Type: Schema_optionalKey(
+export const FindingHistoryUpdateSource: Codec<FindingHistoryUpdateSource> =
+  /* @__PURE__ */ suspend(
+    (): Codec<FindingHistoryUpdateSource> =>
+      Struct({
+        Type: optionalKey(
           optionalRestJsonMember(FindingHistoryUpdateSourceType),
         ),
-        Identity: Schema_optionalKey(
+        Identity: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "FindingHistoryUpdateSource" }),
@@ -9464,41 +9591,37 @@ export type FindingHistoryUpdateSource = {
   readonly Identity?: typeof Schema_String.Type;
 };
 
-export const TrendsValues: Schema_Codec<TrendsValues> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TrendsValues> =>
-      Schema_Struct({
-        SeverityTrends: SeverityTrendsCount,
-      }).annotate({ identifier: "TrendsValues" }),
-  );
+export const TrendsValues: Codec<TrendsValues> = /* @__PURE__ */ suspend(
+  (): Codec<TrendsValues> =>
+    Struct({
+      SeverityTrends: SeverityTrendsCount,
+    }).annotate({ identifier: "TrendsValues" }),
+);
 
 export type TrendsValues = {
   readonly SeverityTrends: SeverityTrendsCount;
 };
 
-export const RemediationSummaryDetail: Schema_Codec<RemediationSummaryDetail> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RemediationSummaryDetail> =>
-      Schema_Struct({
+export const RemediationSummaryDetail: Codec<RemediationSummaryDetail> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RemediationSummaryDetail> =>
+      Struct({
         Action: Schema_String.check(schemaPattern),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
         IsImmediate: Schema_Boolean,
-        PostRemediationSteps: Schema_optionalKey(
+        PostRemediationSteps: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(50),
+              isMinLength(0),
+              isMaxLength(50),
             ),
           ),
         ),
-        KbArticles: Schema_optionalKey(
+        KbArticles: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(KbArticle).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
-            ),
+            Schema_Array(KbArticle).check(isMinLength(0), isMaxLength(10)),
           ),
         ),
       }).annotate({ identifier: "RemediationSummaryDetail" }),
@@ -9512,10 +9635,10 @@ export type RemediationSummaryDetail = {
   readonly KbArticles?: ReadonlyArray<KbArticle>;
 };
 
-export const ResourcesTrendsValues: Schema_Codec<ResourcesTrendsValues> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourcesTrendsValues> =>
-      Schema_Struct({
+export const ResourcesTrendsValues: Codec<ResourcesTrendsValues> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ResourcesTrendsValues> =>
+      Struct({
         ResourcesCount: ResourcesCount,
       }).annotate({ identifier: "ResourcesTrendsValues" }),
   );
@@ -9524,14 +9647,14 @@ export type ResourcesTrendsValues = {
   readonly ResourcesCount: ResourcesCount;
 };
 
-export const ResourceFindingsSummary: Schema_Codec<ResourceFindingsSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourceFindingsSummary> =>
-      Schema_Struct({
+export const ResourceFindingsSummary: Codec<ResourceFindingsSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ResourceFindingsSummary> =>
+      Struct({
         FindingType: Schema_String.check(schemaPattern),
         ProductName: Schema_String.check(schemaPattern),
         TotalFindings: Schema_Number.check(Schema_isFinite()),
-        Severities: Schema_optionalKey(
+        Severities: optionalKey(
           optionalRestJsonMember(ResourceSeverityBreakdown),
         ),
       }).annotate({ identifier: "ResourceFindingsSummary" }),
@@ -9544,22 +9667,21 @@ export type ResourceFindingsSummary = {
   readonly Severities?: ResourceSeverityBreakdown;
 };
 
-export const ResourceInfo: Schema_Codec<ResourceInfo> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourceInfo> =>
-      Schema_Struct({
-        AIDetails: Schema_optionalKey(optionalRestJsonMember(AIDetails)),
-      }).annotate({ identifier: "ResourceInfo" }),
-  );
+export const ResourceInfo: Codec<ResourceInfo> = /* @__PURE__ */ suspend(
+  (): Codec<ResourceInfo> =>
+    Struct({
+      AIDetails: optionalKey(optionalRestJsonMember(AIDetails)),
+    }).annotate({ identifier: "ResourceInfo" }),
+);
 
 export type ResourceInfo = {
   readonly AIDetails?: AIDetails;
 };
 
-export const CriticalitySource: Schema_Codec<CriticalitySource> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<CriticalitySource> =>
-      Schema_Struct({
+export const CriticalitySource: Codec<CriticalitySource> =
+  /* @__PURE__ */ suspend(
+    (): Codec<CriticalitySource> =>
+      Struct({
         Source: CriticalitySourceType,
         Reason: Schema_String.check(schemaPattern),
       }).annotate({ identifier: "CriticalitySource" }),
@@ -9570,16 +9692,15 @@ export type CriticalitySource = {
   readonly Reason: typeof Schema_String.Type;
 };
 
-export const FreeTrialStatus: Schema_Codec<FreeTrialStatus> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<FreeTrialStatus> =>
-      Schema_Struct({
-        FeatureType: FreeTrialType,
-        Status: FreeTrialStatusValue,
-        StartedAt: Schema_String.annotate({ format: "date-time" }),
-        ExpiresAt: Schema_String.annotate({ format: "date-time" }),
-      }).annotate({ identifier: "FreeTrialStatus" }),
-  );
+export const FreeTrialStatus: Codec<FreeTrialStatus> = /* @__PURE__ */ suspend(
+  (): Codec<FreeTrialStatus> =>
+    Struct({
+      FeatureType: FreeTrialType,
+      Status: FreeTrialStatusValue,
+      StartedAt: Schema_String.annotate({ format: "date-time" }),
+      ExpiresAt: Schema_String.annotate({ format: "date-time" }),
+    }).annotate({ identifier: "FreeTrialStatus" }),
+);
 
 export type FreeTrialStatus = {
   readonly FeatureType: FreeTrialType;
@@ -9588,12 +9709,12 @@ export type FreeTrialStatus = {
   readonly ExpiresAt: typeof Schema_String.Type;
 };
 
-export const ParameterConfiguration: Schema_Codec<ParameterConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ParameterConfiguration> =>
-      Schema_Struct({
+export const ParameterConfiguration: Codec<ParameterConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ParameterConfiguration> =>
+      Struct({
         ValueType: ParameterValueType,
-        Value: Schema_optionalKey(optionalRestJsonMember(ParameterValue)),
+        Value: optionalKey(optionalRestJsonMember(ParameterValue)),
       }).annotate({ identifier: "ParameterConfiguration" }),
   );
 
@@ -9602,40 +9723,37 @@ export type ParameterConfiguration = {
   readonly Value?: ParameterValue;
 };
 
-export const ResourceOwner: Schema_Codec<ResourceOwner> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourceOwner> =>
-      Schema_Struct({
-        Account: Schema_optionalKey(
-          optionalRestJsonMember(ResourceOwnerAccount),
-        ),
-        Org: Schema_optionalKey(optionalRestJsonMember(ResourceOwnerOrg)),
-      }).annotate({ identifier: "ResourceOwner" }),
-  );
+export const ResourceOwner: Codec<ResourceOwner> = /* @__PURE__ */ suspend(
+  (): Codec<ResourceOwner> =>
+    Struct({
+      Account: optionalKey(optionalRestJsonMember(ResourceOwnerAccount)),
+      Org: optionalKey(optionalRestJsonMember(ResourceOwnerOrg)),
+    }).annotate({ identifier: "ResourceOwner" }),
+);
 
 export type ResourceOwner = {
   readonly Account?: ResourceOwnerAccount;
   readonly Org?: ResourceOwnerOrg;
 };
 
-export const Cvss: Schema_Codec<Cvss> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Cvss> =>
-    Schema_Struct({
-      Version: Schema_optionalKey(
+export const Cvss: Codec<Cvss> = /* @__PURE__ */ suspend(
+  (): Codec<Cvss> =>
+    Struct({
+      Version: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      BaseScore: Schema_optionalKey(
+      BaseScore: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      BaseVector: Schema_optionalKey(
+      BaseVector: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Source: Schema_optionalKey(
+      Source: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Adjustments: Schema_optionalKey(
+      Adjustments: optionalKey(
         optionalRestJsonMember(Schema_Array(Adjustment)),
       ),
     }).annotate({ identifier: "Cvss" }),
@@ -9649,19 +9767,19 @@ export type Cvss = {
   readonly Adjustments?: ReadonlyArray<Adjustment>;
 };
 
-export const VulnerabilityCodeVulnerabilities: Schema_Codec<VulnerabilityCodeVulnerabilities> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VulnerabilityCodeVulnerabilities> =>
-      Schema_Struct({
-        Cwes: Schema_optionalKey(
+export const VulnerabilityCodeVulnerabilities: Codec<VulnerabilityCodeVulnerabilities> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VulnerabilityCodeVulnerabilities> =>
+      Struct({
+        Cwes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        FilePath: Schema_optionalKey(
+        FilePath: optionalKey(
           optionalRestJsonMember(CodeVulnerabilitiesFilePath),
         ),
-        SourceArn: Schema_optionalKey(
+        SourceArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "VulnerabilityCodeVulnerabilities" }),
@@ -9673,63 +9791,60 @@ export type VulnerabilityCodeVulnerabilities = {
   readonly SourceArn?: typeof Schema_String.Type;
 };
 
-export const Signal: Schema_Codec<Signal> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Signal> =>
-    Schema_Struct({
-      Type: Schema_optionalKey(
+export const Signal: Codec<Signal> = /* @__PURE__ */ suspend(
+  (): Codec<Signal> =>
+    Struct({
+      Type: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Id: Schema_optionalKey(
+      Id: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Title: Schema_optionalKey(
+      Title: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ProductArn: Schema_optionalKey(
+      ProductArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ResourceIds: Schema_optionalKey(
+      ResourceIds: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      SignalIndicators: Schema_optionalKey(
+      SignalIndicators: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Indicator).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(100),
-          ),
+          Schema_Array(Indicator).check(isMinLength(0), isMaxLength(100)),
         ),
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      CreatedAt: Schema_optionalKey(
+      CreatedAt: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      UpdatedAt: Schema_optionalKey(
+      UpdatedAt: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      FirstSeenAt: Schema_optionalKey(
+      FirstSeenAt: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      LastSeenAt: Schema_optionalKey(
+      LastSeenAt: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      Severity: Schema_optionalKey(
+      Severity: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      Count: Schema_optionalKey(
+      Count: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ActorIds: Schema_optionalKey(
+      ActorIds: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
       ),
-      EndpointIds: Schema_optionalKey(
+      EndpointIds: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern)),
         ),
@@ -9755,19 +9870,16 @@ export type Signal = {
   readonly EndpointIds?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const DateRange: Schema_Codec<DateRange> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<DateRange> =>
-      Schema_Struct({
-        Value: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-        ),
-        Unit: Schema_optionalKey(optionalRestJsonMember(DateRangeUnit)),
-        Comparison: Schema_optionalKey(
-          optionalRestJsonMember(DateRangeComparison),
-        ),
-      }).annotate({ identifier: "DateRange" }),
-  );
+export const DateRange: Codec<DateRange> = /* @__PURE__ */ suspend(
+  (): Codec<DateRange> =>
+    Struct({
+      Value: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      Unit: optionalKey(optionalRestJsonMember(DateRangeUnit)),
+      Comparison: optionalKey(optionalRestJsonMember(DateRangeComparison)),
+    }).annotate({ identifier: "DateRange" }),
+);
 
 export type DateRange = {
   readonly Value?: typeof Schema_Number.Type;
@@ -9775,16 +9887,16 @@ export type DateRange = {
   readonly Comparison?: DateRangeComparison;
 };
 
-export const AzureScopeConfiguration: Schema_Codec<AzureScopeConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AzureScopeConfiguration> =>
-      Schema_Struct({
+export const AzureScopeConfiguration: Codec<AzureScopeConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AzureScopeConfiguration> =>
+      Struct({
         ScopeType: ScopeType,
-        ScopeValues: Schema_optionalKey(
+        ScopeValues: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
+              isMinLength(0),
+              isMaxLength(100),
             ),
           ),
         ),
@@ -9796,12 +9908,33 @@ export type AzureScopeConfiguration = {
   readonly ScopeValues?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const OcsfBooleanFilter: Schema_Codec<OcsfBooleanFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<OcsfBooleanFilter> =>
-      Schema_Struct({
-        FieldName: Schema_optionalKey(optionalRestJsonMember(OcsfBooleanField)),
-        Filter: Schema_optionalKey(optionalRestJsonMember(BooleanFilter)),
+export const GcpScopeConfiguration: Codec<GcpScopeConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<GcpScopeConfiguration> =>
+      Struct({
+        ScopeType: GcpScopeType,
+        ScopeValues: optionalKey(
+          optionalRestJsonMember(
+            Schema_Array(Schema_String.check(schemaPattern)).check(
+              isMinLength(0),
+              isMaxLength(100),
+            ),
+          ),
+        ),
+      }).annotate({ identifier: "GcpScopeConfiguration" }),
+  );
+
+export type GcpScopeConfiguration = {
+  readonly ScopeType: GcpScopeType;
+  readonly ScopeValues?: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const OcsfBooleanFilter: Codec<OcsfBooleanFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<OcsfBooleanFilter> =>
+      Struct({
+        FieldName: optionalKey(optionalRestJsonMember(OcsfBooleanField)),
+        Filter: optionalKey(optionalRestJsonMember(BooleanFilter)),
       }).annotate({ identifier: "OcsfBooleanFilter" }),
   );
 
@@ -9810,12 +9943,12 @@ export type OcsfBooleanFilter = {
   readonly Filter?: BooleanFilter;
 };
 
-export const OcsfNumberFilter: Schema_Codec<OcsfNumberFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<OcsfNumberFilter> =>
-      Schema_Struct({
-        FieldName: Schema_optionalKey(optionalRestJsonMember(OcsfNumberField)),
-        Filter: Schema_optionalKey(optionalRestJsonMember(NumberFilter)),
+export const OcsfNumberFilter: Codec<OcsfNumberFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<OcsfNumberFilter> =>
+      Struct({
+        FieldName: optionalKey(optionalRestJsonMember(OcsfNumberField)),
+        Filter: optionalKey(optionalRestJsonMember(NumberFilter)),
       }).annotate({ identifier: "OcsfNumberFilter" }),
   );
 
@@ -9824,24 +9957,23 @@ export type OcsfNumberFilter = {
   readonly Filter?: NumberFilter;
 };
 
-export const OcsfIpFilter: Schema_Codec<OcsfIpFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<OcsfIpFilter> =>
-      Schema_Struct({
-        FieldName: Schema_optionalKey(optionalRestJsonMember(OcsfIpField)),
-        Filter: Schema_optionalKey(optionalRestJsonMember(IpFilter)),
-      }).annotate({ identifier: "OcsfIpFilter" }),
-  );
+export const OcsfIpFilter: Codec<OcsfIpFilter> = /* @__PURE__ */ suspend(
+  (): Codec<OcsfIpFilter> =>
+    Struct({
+      FieldName: optionalKey(optionalRestJsonMember(OcsfIpField)),
+      Filter: optionalKey(optionalRestJsonMember(IpFilter)),
+    }).annotate({ identifier: "OcsfIpFilter" }),
+);
 
 export type OcsfIpFilter = {
   readonly FieldName?: OcsfIpField;
   readonly Filter?: IpFilter;
 };
 
-export const RemediationStringFilter: Schema_Codec<RemediationStringFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RemediationStringFilter> =>
-      Schema_Struct({
+export const RemediationStringFilter: Codec<RemediationStringFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RemediationStringFilter> =>
+      Struct({
         FieldName: RemediationStringField,
         Filter: RemediationStringFilterCondition,
       }).annotate({ identifier: "RemediationStringFilter" }),
@@ -9852,34 +9984,34 @@ export type RemediationStringFilter = {
   readonly Filter: RemediationStringFilterCondition;
 };
 
-export const RemediationGuidanceSpecification: Schema_Codec<RemediationGuidanceSpecification> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RemediationGuidanceSpecification> =>
-      Schema_Struct({
-        Parameters: Schema_optionalKey(
+export const RemediationGuidanceSpecification: Codec<RemediationGuidanceSpecification> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RemediationGuidanceSpecification> =>
+      Struct({
+        Parameters: optionalKey(
           optionalRestJsonMember(
             Schema_Array(RemediationParameter).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(50),
+              isMinLength(0),
+              isMaxLength(50),
             ),
           ),
         ),
-        Steps: Schema_optionalKey(
+        Steps: optionalKey(
           optionalRestJsonMember(
             Schema_Array(RemediationStep).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(50),
+              isMinLength(0),
+              isMaxLength(50),
             ),
           ),
         ),
-        ExpectedEndState: Schema_optionalKey(
+        ExpectedEndState: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RequiredPermissions: Schema_optionalKey(
+        RequiredPermissions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(50),
+              isMinLength(0),
+              isMaxLength(50),
             ),
           ),
         ),
@@ -9893,14 +10025,12 @@ export type RemediationGuidanceSpecification = {
   readonly RequiredPermissions?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const ResourcesNumberFilter: Schema_Codec<ResourcesNumberFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourcesNumberFilter> =>
-      Schema_Struct({
-        FieldName: Schema_optionalKey(
-          optionalRestJsonMember(ResourcesNumberField),
-        ),
-        Filter: Schema_optionalKey(optionalRestJsonMember(NumberFilter)),
+export const ResourcesNumberFilter: Codec<ResourcesNumberFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ResourcesNumberFilter> =>
+      Struct({
+        FieldName: optionalKey(optionalRestJsonMember(ResourcesNumberField)),
+        Filter: optionalKey(optionalRestJsonMember(NumberFilter)),
       }).annotate({ identifier: "ResourcesNumberFilter" }),
   );
 
@@ -9909,53 +10039,53 @@ export type ResourcesNumberFilter = {
   readonly Filter?: NumberFilter;
 };
 
-export const AwsEc2InstanceDetails: Schema_Codec<AwsEc2InstanceDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2InstanceDetails> =>
-      Schema_Struct({
-        Type: Schema_optionalKey(
+export const AwsEc2InstanceDetails: Codec<AwsEc2InstanceDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2InstanceDetails> =>
+      Struct({
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ImageId: Schema_optionalKey(
+        ImageId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IpV4Addresses: Schema_optionalKey(
+        IpV4Addresses: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        IpV6Addresses: Schema_optionalKey(
+        IpV6Addresses: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        KeyName: Schema_optionalKey(
+        KeyName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IamInstanceProfileArn: Schema_optionalKey(
+        IamInstanceProfileArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SubnetId: Schema_optionalKey(
+        SubnetId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LaunchedAt: Schema_optionalKey(
+        LaunchedAt: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NetworkInterfaces: Schema_optionalKey(
+        NetworkInterfaces: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEc2InstanceNetworkInterfacesDetails),
           ),
         ),
-        VirtualizationType: Schema_optionalKey(
+        VirtualizationType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        MetadataOptions: Schema_optionalKey(
+        MetadataOptions: optionalKey(
           optionalRestJsonMember(AwsEc2InstanceMetadataOptions),
         ),
-        Monitoring: Schema_optionalKey(
+        Monitoring: optionalKey(
           optionalRestJsonMember(AwsEc2InstanceMonitoringDetails),
         ),
       }).annotate({ identifier: "AwsEc2InstanceDetails" }),
@@ -9977,38 +10107,36 @@ export type AwsEc2InstanceDetails = {
   readonly Monitoring?: AwsEc2InstanceMonitoringDetails;
 };
 
-export const AwsEc2NetworkInterfaceDetails: Schema_Codec<AwsEc2NetworkInterfaceDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2NetworkInterfaceDetails> =>
-      Schema_Struct({
-        Attachment: Schema_optionalKey(
+export const AwsEc2NetworkInterfaceDetails: Codec<AwsEc2NetworkInterfaceDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2NetworkInterfaceDetails> =>
+      Struct({
+        Attachment: optionalKey(
           optionalRestJsonMember(AwsEc2NetworkInterfaceAttachment),
         ),
-        NetworkInterfaceId: Schema_optionalKey(
+        NetworkInterfaceId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SecurityGroups: Schema_optionalKey(
+        SecurityGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEc2NetworkInterfaceSecurityGroup),
           ),
         ),
-        SourceDestCheck: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        IpV6Addresses: Schema_optionalKey(
+        SourceDestCheck: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        IpV6Addresses: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEc2NetworkInterfaceIpV6AddressDetail),
           ),
         ),
-        PrivateIpAddresses: Schema_optionalKey(
+        PrivateIpAddresses: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEc2NetworkInterfacePrivateIpAddressDetail),
           ),
         ),
-        PublicDnsName: Schema_optionalKey(
+        PublicDnsName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PublicIp: Schema_optionalKey(
+        PublicIp: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEc2NetworkInterfaceDetails" }),
@@ -10025,39 +10153,39 @@ export type AwsEc2NetworkInterfaceDetails = {
   readonly PublicIp?: typeof Schema_String.Type;
 };
 
-export const AwsEc2VolumeDetails: Schema_Codec<AwsEc2VolumeDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2VolumeDetails> =>
-      Schema_Struct({
-        CreateTime: Schema_optionalKey(
+export const AwsEc2VolumeDetails: Codec<AwsEc2VolumeDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2VolumeDetails> =>
+      Struct({
+        CreateTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DeviceName: Schema_optionalKey(
+        DeviceName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Encrypted: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        Size: Schema_optionalKey(
+        Encrypted: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Size: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        SnapshotId: Schema_optionalKey(
+        SnapshotId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        KmsKeyId: Schema_optionalKey(
+        KmsKeyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Attachments: Schema_optionalKey(
+        Attachments: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsEc2VolumeAttachment)),
         ),
-        VolumeId: Schema_optionalKey(
+        VolumeId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VolumeType: Schema_optionalKey(
+        VolumeType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VolumeScanStatus: Schema_optionalKey(
+        VolumeScanStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEc2VolumeDetails" }),
@@ -10077,20 +10205,20 @@ export type AwsEc2VolumeDetails = {
   readonly VolumeScanStatus?: typeof Schema_String.Type;
 };
 
-export const AwsEc2VpcDetails: Schema_Codec<AwsEc2VpcDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2VpcDetails> =>
-      Schema_Struct({
-        CidrBlockAssociationSet: Schema_optionalKey(
+export const AwsEc2VpcDetails: Codec<AwsEc2VpcDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2VpcDetails> =>
+      Struct({
+        CidrBlockAssociationSet: optionalKey(
           optionalRestJsonMember(Schema_Array(CidrBlockAssociation)),
         ),
-        Ipv6CidrBlockAssociationSet: Schema_optionalKey(
+        Ipv6CidrBlockAssociationSet: optionalKey(
           optionalRestJsonMember(Schema_Array(Ipv6CidrBlockAssociation)),
         ),
-        DhcpOptionsId: Schema_optionalKey(
+        DhcpOptionsId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        State: Schema_optionalKey(
+        State: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEc2VpcDetails" }),
@@ -10103,47 +10231,45 @@ export type AwsEc2VpcDetails = {
   readonly State?: typeof Schema_String.Type;
 };
 
-export const AwsEc2SubnetDetails: Schema_Codec<AwsEc2SubnetDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2SubnetDetails> =>
-      Schema_Struct({
-        AssignIpv6AddressOnCreation: Schema_optionalKey(
+export const AwsEc2SubnetDetails: Codec<AwsEc2SubnetDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2SubnetDetails> =>
+      Struct({
+        AssignIpv6AddressOnCreation: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        AvailabilityZone: Schema_optionalKey(
+        AvailabilityZone: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AvailabilityZoneId: Schema_optionalKey(
+        AvailabilityZoneId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AvailableIpAddressCount: Schema_optionalKey(
+        AvailableIpAddressCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        CidrBlock: Schema_optionalKey(
+        CidrBlock: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DefaultForAz: Schema_optionalKey(
+        DefaultForAz: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        MapPublicIpOnLaunch: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        MapPublicIpOnLaunch: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        OwnerId: Schema_optionalKey(
+        OwnerId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        State: Schema_optionalKey(
+        State: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SubnetArn: Schema_optionalKey(
+        SubnetArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SubnetId: Schema_optionalKey(
+        SubnetId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Ipv6CidrBlockAssociationSet: Schema_optionalKey(
+        Ipv6CidrBlockAssociationSet: optionalKey(
           optionalRestJsonMember(Schema_Array(Ipv6CidrBlockAssociation)),
         ),
       }).annotate({ identifier: "AwsEc2SubnetDetails" }),
@@ -10165,41 +10291,41 @@ export type AwsEc2SubnetDetails = {
   readonly Ipv6CidrBlockAssociationSet?: ReadonlyArray<Ipv6CidrBlockAssociation>;
 };
 
-export const AwsElbv2LoadBalancerDetails: Schema_Codec<AwsElbv2LoadBalancerDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsElbv2LoadBalancerDetails> =>
-      Schema_Struct({
-        AvailabilityZones: Schema_optionalKey(
+export const AwsElbv2LoadBalancerDetails: Codec<AwsElbv2LoadBalancerDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsElbv2LoadBalancerDetails> =>
+      Struct({
+        AvailabilityZones: optionalKey(
           optionalRestJsonMember(Schema_Array(AvailabilityZone)),
         ),
-        CanonicalHostedZoneId: Schema_optionalKey(
+        CanonicalHostedZoneId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CreatedTime: Schema_optionalKey(
+        CreatedTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DNSName: Schema_optionalKey(
+        DNSName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IpAddressType: Schema_optionalKey(
+        IpAddressType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Scheme: Schema_optionalKey(
+        Scheme: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SecurityGroups: Schema_optionalKey(
+        SecurityGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        State: Schema_optionalKey(optionalRestJsonMember(LoadBalancerState)),
-        Type: Schema_optionalKey(
+        State: optionalKey(optionalRestJsonMember(LoadBalancerState)),
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LoadBalancerAttributes: Schema_optionalKey(
+        LoadBalancerAttributes: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsElbv2LoadBalancerAttribute)),
         ),
       }).annotate({ identifier: "AwsElbv2LoadBalancerDetails" }),
@@ -10219,60 +10345,60 @@ export type AwsElbv2LoadBalancerDetails = {
   readonly LoadBalancerAttributes?: ReadonlyArray<AwsElbv2LoadBalancerAttribute>;
 };
 
-export const AwsElasticBeanstalkEnvironmentDetails: Schema_Codec<AwsElasticBeanstalkEnvironmentDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsElasticBeanstalkEnvironmentDetails> =>
-      Schema_Struct({
-        ApplicationName: Schema_optionalKey(
+export const AwsElasticBeanstalkEnvironmentDetails: Codec<AwsElasticBeanstalkEnvironmentDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsElasticBeanstalkEnvironmentDetails> =>
+      Struct({
+        ApplicationName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Cname: Schema_optionalKey(
+        Cname: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DateCreated: Schema_optionalKey(
+        DateCreated: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DateUpdated: Schema_optionalKey(
+        DateUpdated: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EndpointUrl: Schema_optionalKey(
+        EndpointUrl: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EnvironmentArn: Schema_optionalKey(
+        EnvironmentArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EnvironmentId: Schema_optionalKey(
+        EnvironmentId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EnvironmentLinks: Schema_optionalKey(
+        EnvironmentLinks: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsElasticBeanstalkEnvironmentEnvironmentLink),
           ),
         ),
-        EnvironmentName: Schema_optionalKey(
+        EnvironmentName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        OptionSettings: Schema_optionalKey(
+        OptionSettings: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsElasticBeanstalkEnvironmentOptionSetting),
           ),
         ),
-        PlatformArn: Schema_optionalKey(
+        PlatformArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SolutionStackName: Schema_optionalKey(
+        SolutionStackName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Tier: Schema_optionalKey(
+        Tier: optionalKey(
           optionalRestJsonMember(AwsElasticBeanstalkEnvironmentTier),
         ),
-        VersionLabel: Schema_optionalKey(
+        VersionLabel: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsElasticBeanstalkEnvironmentDetails" }),
@@ -10297,30 +10423,28 @@ export type AwsElasticBeanstalkEnvironmentDetails = {
   readonly VersionLabel?: typeof Schema_String.Type;
 };
 
-export const AwsSecretsManagerSecretDetails: Schema_Codec<AwsSecretsManagerSecretDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsSecretsManagerSecretDetails> =>
-      Schema_Struct({
-        RotationRules: Schema_optionalKey(
+export const AwsSecretsManagerSecretDetails: Codec<AwsSecretsManagerSecretDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsSecretsManagerSecretDetails> =>
+      Struct({
+        RotationRules: optionalKey(
           optionalRestJsonMember(AwsSecretsManagerSecretRotationRules),
         ),
-        RotationOccurredWithinFrequency: Schema_optionalKey(
+        RotationOccurredWithinFrequency: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        KmsKeyId: Schema_optionalKey(
+        KmsKeyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RotationEnabled: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        RotationLambdaArn: Schema_optionalKey(
+        RotationEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        RotationLambdaArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Deleted: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        Name: Schema_optionalKey(
+        Deleted: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsSecretsManagerSecretDetails" }),
@@ -10337,34 +10461,34 @@ export type AwsSecretsManagerSecretDetails = {
   readonly Description?: typeof Schema_String.Type;
 };
 
-export const AwsIamUserDetails: Schema_Codec<AwsIamUserDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsIamUserDetails> =>
-      Schema_Struct({
-        AttachedManagedPolicies: Schema_optionalKey(
+export const AwsIamUserDetails: Codec<AwsIamUserDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsIamUserDetails> =>
+      Struct({
+        AttachedManagedPolicies: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsIamAttachedManagedPolicy)),
         ),
-        CreateDate: Schema_optionalKey(
+        CreateDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        GroupList: Schema_optionalKey(
+        GroupList: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        Path: Schema_optionalKey(
+        Path: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PermissionsBoundary: Schema_optionalKey(
+        PermissionsBoundary: optionalKey(
           optionalRestJsonMember(AwsIamPermissionsBoundary),
         ),
-        UserId: Schema_optionalKey(
+        UserId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        UserName: Schema_optionalKey(
+        UserName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        UserPolicyList: Schema_optionalKey(
+        UserPolicyList: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsIamUserPolicy)),
         ),
       }).annotate({ identifier: "AwsIamUserDetails" }),
@@ -10381,41 +10505,39 @@ export type AwsIamUserDetails = {
   readonly UserPolicyList?: ReadonlyArray<AwsIamUserPolicy>;
 };
 
-export const AwsIamPolicyDetails: Schema_Codec<AwsIamPolicyDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsIamPolicyDetails> =>
-      Schema_Struct({
-        AttachmentCount: Schema_optionalKey(
+export const AwsIamPolicyDetails: Codec<AwsIamPolicyDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsIamPolicyDetails> =>
+      Struct({
+        AttachmentCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        CreateDate: Schema_optionalKey(
+        CreateDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DefaultVersionId: Schema_optionalKey(
+        DefaultVersionId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IsAttachable: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        Path: Schema_optionalKey(
+        IsAttachable: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Path: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PermissionsBoundaryUsageCount: Schema_optionalKey(
+        PermissionsBoundaryUsageCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        PolicyId: Schema_optionalKey(
+        PolicyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PolicyName: Schema_optionalKey(
+        PolicyName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PolicyVersionList: Schema_optionalKey(
+        PolicyVersionList: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsIamPolicyVersion)),
         ),
-        UpdateDate: Schema_optionalKey(
+        UpdateDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsIamPolicyDetails" }),
@@ -10435,45 +10557,43 @@ export type AwsIamPolicyDetails = {
   readonly UpdateDate?: typeof Schema_String.Type;
 };
 
-export const AwsApiGatewayV2StageDetails: Schema_Codec<AwsApiGatewayV2StageDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsApiGatewayV2StageDetails> =>
-      Schema_Struct({
-        ClientCertificateId: Schema_optionalKey(
+export const AwsApiGatewayV2StageDetails: Codec<AwsApiGatewayV2StageDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsApiGatewayV2StageDetails> =>
+      Struct({
+        ClientCertificateId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CreatedDate: Schema_optionalKey(
+        CreatedDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DefaultRouteSettings: Schema_optionalKey(
+        DefaultRouteSettings: optionalKey(
           optionalRestJsonMember(AwsApiGatewayV2RouteSettings),
         ),
-        DeploymentId: Schema_optionalKey(
+        DeploymentId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LastUpdatedDate: Schema_optionalKey(
+        LastUpdatedDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RouteSettings: Schema_optionalKey(
+        RouteSettings: optionalKey(
           optionalRestJsonMember(AwsApiGatewayV2RouteSettings),
         ),
-        StageName: Schema_optionalKey(
+        StageName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StageVariables: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        AccessLogSettings: Schema_optionalKey(
+        StageVariables: optionalKey(optionalRestJsonMember(FieldMap)),
+        AccessLogSettings: optionalKey(
           optionalRestJsonMember(AwsApiGatewayAccessLogSettings),
         ),
-        AutoDeploy: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        LastDeploymentStatusMessage: Schema_optionalKey(
+        AutoDeploy: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        LastDeploymentStatusMessage: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ApiGatewayManaged: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
+        ApiGatewayManaged: optionalKey(optionalRestJsonMember(Schema_Boolean)),
       }).annotate({ identifier: "AwsApiGatewayV2StageDetails" }),
   );
 
@@ -10493,38 +10613,38 @@ export type AwsApiGatewayV2StageDetails = {
   readonly ApiGatewayManaged?: typeof Schema_Boolean.Type;
 };
 
-export const AwsApiGatewayV2ApiDetails: Schema_Codec<AwsApiGatewayV2ApiDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsApiGatewayV2ApiDetails> =>
-      Schema_Struct({
-        ApiEndpoint: Schema_optionalKey(
+export const AwsApiGatewayV2ApiDetails: Codec<AwsApiGatewayV2ApiDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsApiGatewayV2ApiDetails> =>
+      Struct({
+        ApiEndpoint: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ApiId: Schema_optionalKey(
+        ApiId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ApiKeySelectionExpression: Schema_optionalKey(
+        ApiKeySelectionExpression: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CreatedDate: Schema_optionalKey(
+        CreatedDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Version: Schema_optionalKey(
+        Version: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ProtocolType: Schema_optionalKey(
+        ProtocolType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RouteSelectionExpression: Schema_optionalKey(
+        RouteSelectionExpression: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CorsConfiguration: Schema_optionalKey(
+        CorsConfiguration: optionalKey(
           optionalRestJsonMember(AwsCorsConfiguration),
         ),
       }).annotate({ identifier: "AwsApiGatewayV2ApiDetails" }),
@@ -10543,37 +10663,37 @@ export type AwsApiGatewayV2ApiDetails = {
   readonly CorsConfiguration?: AwsCorsConfiguration;
 };
 
-export const AwsApiGatewayRestApiDetails: Schema_Codec<AwsApiGatewayRestApiDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsApiGatewayRestApiDetails> =>
-      Schema_Struct({
-        Id: Schema_optionalKey(
+export const AwsApiGatewayRestApiDetails: Codec<AwsApiGatewayRestApiDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsApiGatewayRestApiDetails> =>
+      Struct({
+        Id: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CreatedDate: Schema_optionalKey(
+        CreatedDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Version: Schema_optionalKey(
+        Version: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        BinaryMediaTypes: Schema_optionalKey(
+        BinaryMediaTypes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        MinimumCompressionSize: Schema_optionalKey(
+        MinimumCompressionSize: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        ApiKeySource: Schema_optionalKey(
+        ApiKeySource: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EndpointConfiguration: Schema_optionalKey(
+        EndpointConfiguration: optionalKey(
           optionalRestJsonMember(AwsApiGatewayEndpointConfiguration),
         ),
       }).annotate({ identifier: "AwsApiGatewayRestApiDetails" }),
@@ -10591,26 +10711,26 @@ export type AwsApiGatewayRestApiDetails = {
   readonly EndpointConfiguration?: AwsApiGatewayEndpointConfiguration;
 };
 
-export const AwsIamGroupDetails: Schema_Codec<AwsIamGroupDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsIamGroupDetails> =>
-      Schema_Struct({
-        AttachedManagedPolicies: Schema_optionalKey(
+export const AwsIamGroupDetails: Codec<AwsIamGroupDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsIamGroupDetails> =>
+      Struct({
+        AttachedManagedPolicies: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsIamAttachedManagedPolicy)),
         ),
-        CreateDate: Schema_optionalKey(
+        CreateDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        GroupId: Schema_optionalKey(
+        GroupId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        GroupName: Schema_optionalKey(
+        GroupName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        GroupPolicyList: Schema_optionalKey(
+        GroupPolicyList: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsIamGroupPolicy)),
         ),
-        Path: Schema_optionalKey(
+        Path: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsIamGroupDetails" }),
@@ -10625,87 +10745,87 @@ export type AwsIamGroupDetails = {
   readonly Path?: typeof Schema_String.Type;
 };
 
-export const AwsRdsDbSnapshotDetails: Schema_Codec<AwsRdsDbSnapshotDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsRdsDbSnapshotDetails> =>
-      Schema_Struct({
-        DbSnapshotIdentifier: Schema_optionalKey(
+export const AwsRdsDbSnapshotDetails: Codec<AwsRdsDbSnapshotDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsRdsDbSnapshotDetails> =>
+      Struct({
+        DbSnapshotIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DbInstanceIdentifier: Schema_optionalKey(
+        DbInstanceIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SnapshotCreateTime: Schema_optionalKey(
+        SnapshotCreateTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Engine: Schema_optionalKey(
+        Engine: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AllocatedStorage: Schema_optionalKey(
+        AllocatedStorage: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Port: Schema_optionalKey(
+        Port: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        AvailabilityZone: Schema_optionalKey(
+        AvailabilityZone: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        InstanceCreateTime: Schema_optionalKey(
+        InstanceCreateTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        MasterUsername: Schema_optionalKey(
+        MasterUsername: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EngineVersion: Schema_optionalKey(
+        EngineVersion: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LicenseModel: Schema_optionalKey(
+        LicenseModel: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SnapshotType: Schema_optionalKey(
+        SnapshotType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Iops: Schema_optionalKey(
+        Iops: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        OptionGroupName: Schema_optionalKey(
+        OptionGroupName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PercentProgress: Schema_optionalKey(
+        PercentProgress: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        SourceRegion: Schema_optionalKey(
+        SourceRegion: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SourceDbSnapshotIdentifier: Schema_optionalKey(
+        SourceDbSnapshotIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StorageType: Schema_optionalKey(
+        StorageType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        TdeCredentialArn: Schema_optionalKey(
+        TdeCredentialArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Encrypted: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        KmsKeyId: Schema_optionalKey(
+        Encrypted: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        KmsKeyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Timezone: Schema_optionalKey(
+        Timezone: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IamDatabaseAuthenticationEnabled: Schema_optionalKey(
+        IamDatabaseAuthenticationEnabled: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        ProcessorFeatures: Schema_optionalKey(
+        ProcessorFeatures: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRdsDbProcessorFeature)),
         ),
-        DbiResourceId: Schema_optionalKey(
+        DbiResourceId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsRdsDbSnapshotDetails" }),
@@ -10741,41 +10861,41 @@ export type AwsRdsDbSnapshotDetails = {
   readonly DbiResourceId?: typeof Schema_String.Type;
 };
 
-export const AwsSnsTopicDetails: Schema_Codec<AwsSnsTopicDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsSnsTopicDetails> =>
-      Schema_Struct({
-        KmsMasterKeyId: Schema_optionalKey(
+export const AwsSnsTopicDetails: Codec<AwsSnsTopicDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsSnsTopicDetails> =>
+      Struct({
+        KmsMasterKeyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Subscription: Schema_optionalKey(
+        Subscription: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsSnsTopicSubscription)),
         ),
-        TopicName: Schema_optionalKey(
+        TopicName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Owner: Schema_optionalKey(
+        Owner: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SqsSuccessFeedbackRoleArn: Schema_optionalKey(
+        SqsSuccessFeedbackRoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SqsFailureFeedbackRoleArn: Schema_optionalKey(
+        SqsFailureFeedbackRoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ApplicationSuccessFeedbackRoleArn: Schema_optionalKey(
+        ApplicationSuccessFeedbackRoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        FirehoseSuccessFeedbackRoleArn: Schema_optionalKey(
+        FirehoseSuccessFeedbackRoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        FirehoseFailureFeedbackRoleArn: Schema_optionalKey(
+        FirehoseFailureFeedbackRoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        HttpSuccessFeedbackRoleArn: Schema_optionalKey(
+        HttpSuccessFeedbackRoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        HttpFailureFeedbackRoleArn: Schema_optionalKey(
+        HttpFailureFeedbackRoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsSnsTopicDetails" }),
@@ -10795,67 +10915,65 @@ export type AwsSnsTopicDetails = {
   readonly HttpFailureFeedbackRoleArn?: typeof Schema_String.Type;
 };
 
-export const AwsRdsDbClusterSnapshotDetails: Schema_Codec<AwsRdsDbClusterSnapshotDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsRdsDbClusterSnapshotDetails> =>
-      Schema_Struct({
-        AvailabilityZones: Schema_optionalKey(
+export const AwsRdsDbClusterSnapshotDetails: Codec<AwsRdsDbClusterSnapshotDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsRdsDbClusterSnapshotDetails> =>
+      Struct({
+        AvailabilityZones: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        SnapshotCreateTime: Schema_optionalKey(
+        SnapshotCreateTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Engine: Schema_optionalKey(
+        Engine: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AllocatedStorage: Schema_optionalKey(
+        AllocatedStorage: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Port: Schema_optionalKey(
+        Port: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClusterCreateTime: Schema_optionalKey(
+        ClusterCreateTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        MasterUsername: Schema_optionalKey(
+        MasterUsername: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EngineVersion: Schema_optionalKey(
+        EngineVersion: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LicenseModel: Schema_optionalKey(
+        LicenseModel: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SnapshotType: Schema_optionalKey(
+        SnapshotType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PercentProgress: Schema_optionalKey(
+        PercentProgress: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        StorageEncrypted: Schema_optionalKey(
+        StorageEncrypted: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        KmsKeyId: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+        ),
+        DbClusterIdentifier: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+        ),
+        DbClusterSnapshotIdentifier: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+        ),
+        IamDatabaseAuthenticationEnabled: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        KmsKeyId: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        DbClusterIdentifier: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        DbClusterSnapshotIdentifier: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        IamDatabaseAuthenticationEnabled: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        DbClusterSnapshotAttributes: Schema_optionalKey(
+        DbClusterSnapshotAttributes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute),
           ),
@@ -10885,132 +11003,124 @@ export type AwsRdsDbClusterSnapshotDetails = {
   readonly DbClusterSnapshotAttributes?: ReadonlyArray<AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute>;
 };
 
-export const AwsRdsDbClusterDetails: Schema_Codec<AwsRdsDbClusterDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsRdsDbClusterDetails> =>
-      Schema_Struct({
-        AllocatedStorage: Schema_optionalKey(
+export const AwsRdsDbClusterDetails: Codec<AwsRdsDbClusterDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsRdsDbClusterDetails> =>
+      Struct({
+        AllocatedStorage: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        AvailabilityZones: Schema_optionalKey(
+        AvailabilityZones: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        BackupRetentionPeriod: Schema_optionalKey(
+        BackupRetentionPeriod: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        DatabaseName: Schema_optionalKey(
+        DatabaseName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Endpoint: Schema_optionalKey(
+        Endpoint: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ReaderEndpoint: Schema_optionalKey(
+        ReaderEndpoint: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CustomEndpoints: Schema_optionalKey(
+        CustomEndpoints: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        MultiAz: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        Engine: Schema_optionalKey(
+        MultiAz: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Engine: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EngineVersion: Schema_optionalKey(
+        EngineVersion: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Port: Schema_optionalKey(
+        Port: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        MasterUsername: Schema_optionalKey(
+        MasterUsername: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PreferredBackupWindow: Schema_optionalKey(
+        PreferredBackupWindow: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PreferredMaintenanceWindow: Schema_optionalKey(
+        PreferredMaintenanceWindow: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ReadReplicaIdentifiers: Schema_optionalKey(
+        ReadReplicaIdentifiers: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        VpcSecurityGroups: Schema_optionalKey(
+        VpcSecurityGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsRdsDbInstanceVpcSecurityGroup),
           ),
         ),
-        HostedZoneId: Schema_optionalKey(
+        HostedZoneId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StorageEncrypted: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        KmsKeyId: Schema_optionalKey(
+        StorageEncrypted: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        KmsKeyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DbClusterResourceId: Schema_optionalKey(
+        DbClusterResourceId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AssociatedRoles: Schema_optionalKey(
+        AssociatedRoles: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRdsDbClusterAssociatedRole)),
         ),
-        ClusterCreateTime: Schema_optionalKey(
+        ClusterCreateTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EnabledCloudWatchLogsExports: Schema_optionalKey(
+        EnabledCloudWatchLogsExports: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        EngineMode: Schema_optionalKey(
+        EngineMode: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DeletionProtection: Schema_optionalKey(
+        DeletionProtection: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        HttpEndpointEnabled: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        HttpEndpointEnabled: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        ActivityStreamStatus: Schema_optionalKey(
+        ActivityStreamStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CopyTagsToSnapshot: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        CrossAccountClone: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        DomainMemberships: Schema_optionalKey(
+        CopyTagsToSnapshot: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        CrossAccountClone: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        DomainMemberships: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRdsDbDomainMembership)),
         ),
-        DbClusterParameterGroup: Schema_optionalKey(
+        DbClusterParameterGroup: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DbSubnetGroup: Schema_optionalKey(
+        DbSubnetGroup: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DbClusterOptionGroupMemberships: Schema_optionalKey(
+        DbClusterOptionGroupMemberships: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsRdsDbClusterOptionGroupMembership),
           ),
         ),
-        DbClusterIdentifier: Schema_optionalKey(
+        DbClusterIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DbClusterMembers: Schema_optionalKey(
+        DbClusterMembers: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRdsDbClusterMember)),
         ),
-        IamDatabaseAuthenticationEnabled: Schema_optionalKey(
+        IamDatabaseAuthenticationEnabled: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        AutoMinorVersionUpgrade: Schema_optionalKey(
+        AutoMinorVersionUpgrade: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
       }).annotate({ identifier: "AwsRdsDbClusterDetails" }),
@@ -11059,20 +11169,20 @@ export type AwsRdsDbClusterDetails = {
   readonly AutoMinorVersionUpgrade?: typeof Schema_Boolean.Type;
 };
 
-export const AwsEcsContainerDetails: Schema_Codec<AwsEcsContainerDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsContainerDetails> =>
-      Schema_Struct({
-        Name: Schema_optionalKey(
+export const AwsEcsContainerDetails: Codec<AwsEcsContainerDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsContainerDetails> =>
+      Struct({
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Image: Schema_optionalKey(
+        Image: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        MountPoints: Schema_optionalKey(
+        MountPoints: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsMountPoint)),
         ),
-        Privileged: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Privileged: optionalKey(optionalRestJsonMember(Schema_Boolean)),
       }).annotate({ identifier: "AwsEcsContainerDetails" }),
   );
 
@@ -11083,29 +11193,29 @@ export type AwsEcsContainerDetails = {
   readonly Privileged?: typeof Schema_Boolean.Type;
 };
 
-export const ContainerDetails: Schema_Codec<ContainerDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ContainerDetails> =>
-      Schema_Struct({
-        ContainerRuntime: Schema_optionalKey(
+export const ContainerDetails: Codec<ContainerDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ContainerDetails> =>
+      Struct({
+        ContainerRuntime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ImageId: Schema_optionalKey(
+        ImageId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ImageName: Schema_optionalKey(
+        ImageName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LaunchedAt: Schema_optionalKey(
+        LaunchedAt: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VolumeMounts: Schema_optionalKey(
+        VolumeMounts: optionalKey(
           optionalRestJsonMember(Schema_Array(VolumeMount)),
         ),
-        Privileged: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Privileged: optionalKey(optionalRestJsonMember(Schema_Boolean)),
       }).annotate({ identifier: "ContainerDetails" }),
   );
 
@@ -11119,49 +11229,47 @@ export type ContainerDetails = {
   readonly Privileged?: typeof Schema_Boolean.Type;
 };
 
-export const AwsEc2VpcEndpointServiceDetails: Schema_Codec<AwsEc2VpcEndpointServiceDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2VpcEndpointServiceDetails> =>
-      Schema_Struct({
-        AcceptanceRequired: Schema_optionalKey(
+export const AwsEc2VpcEndpointServiceDetails: Codec<AwsEc2VpcEndpointServiceDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2VpcEndpointServiceDetails> =>
+      Struct({
+        AcceptanceRequired: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        AvailabilityZones: optionalKey(
+          optionalRestJsonMember(
+            Schema_Array(Schema_String.check(schemaPattern)),
+          ),
+        ),
+        BaseEndpointDnsNames: optionalKey(
+          optionalRestJsonMember(
+            Schema_Array(Schema_String.check(schemaPattern)),
+          ),
+        ),
+        ManagesVpcEndpoints: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        AvailabilityZones: Schema_optionalKey(
+        GatewayLoadBalancerArns: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        BaseEndpointDnsNames: Schema_optionalKey(
+        NetworkLoadBalancerArns: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        ManagesVpcEndpoints: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        GatewayLoadBalancerArns: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Schema_String.check(schemaPattern)),
-          ),
-        ),
-        NetworkLoadBalancerArns: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Schema_String.check(schemaPattern)),
-          ),
-        ),
-        PrivateDnsName: Schema_optionalKey(
+        PrivateDnsName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ServiceId: Schema_optionalKey(
+        ServiceId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ServiceName: Schema_optionalKey(
+        ServiceName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ServiceState: Schema_optionalKey(
+        ServiceState: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ServiceType: Schema_optionalKey(
+        ServiceType: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEc2VpcEndpointServiceServiceTypeDetails),
           ),
@@ -11183,26 +11291,26 @@ export type AwsEc2VpcEndpointServiceDetails = {
   readonly ServiceType?: ReadonlyArray<AwsEc2VpcEndpointServiceServiceTypeDetails>;
 };
 
-export const AwsWafRateBasedRuleDetails: Schema_Codec<AwsWafRateBasedRuleDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafRateBasedRuleDetails> =>
-      Schema_Struct({
-        MetricName: Schema_optionalKey(
+export const AwsWafRateBasedRuleDetails: Codec<AwsWafRateBasedRuleDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafRateBasedRuleDetails> =>
+      Struct({
+        MetricName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RateKey: Schema_optionalKey(
+        RateKey: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RateLimit: Schema_optionalKey(
+        RateLimit: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        RuleId: Schema_optionalKey(
+        RuleId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        MatchPredicates: Schema_optionalKey(
+        MatchPredicates: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsWafRateBasedRuleMatchPredicate),
           ),
@@ -11219,26 +11327,26 @@ export type AwsWafRateBasedRuleDetails = {
   readonly MatchPredicates?: ReadonlyArray<AwsWafRateBasedRuleMatchPredicate>;
 };
 
-export const AwsWafRegionalRateBasedRuleDetails: Schema_Codec<AwsWafRegionalRateBasedRuleDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafRegionalRateBasedRuleDetails> =>
-      Schema_Struct({
-        MetricName: Schema_optionalKey(
+export const AwsWafRegionalRateBasedRuleDetails: Codec<AwsWafRegionalRateBasedRuleDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafRegionalRateBasedRuleDetails> =>
+      Struct({
+        MetricName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RateKey: Schema_optionalKey(
+        RateKey: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RateLimit: Schema_optionalKey(
+        RateLimit: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        RuleId: Schema_optionalKey(
+        RuleId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        MatchPredicates: Schema_optionalKey(
+        MatchPredicates: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsWafRegionalRateBasedRuleMatchPredicate),
           ),
@@ -11255,28 +11363,28 @@ export type AwsWafRegionalRateBasedRuleDetails = {
   readonly MatchPredicates?: ReadonlyArray<AwsWafRegionalRateBasedRuleMatchPredicate>;
 };
 
-export const AwsEcrRepositoryDetails: Schema_Codec<AwsEcrRepositoryDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcrRepositoryDetails> =>
-      Schema_Struct({
-        Arn: Schema_optionalKey(
+export const AwsEcrRepositoryDetails: Codec<AwsEcrRepositoryDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcrRepositoryDetails> =>
+      Struct({
+        Arn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ImageScanningConfiguration: Schema_optionalKey(
+        ImageScanningConfiguration: optionalKey(
           optionalRestJsonMember(
             AwsEcrRepositoryImageScanningConfigurationDetails,
           ),
         ),
-        ImageTagMutability: Schema_optionalKey(
+        ImageTagMutability: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LifecyclePolicy: Schema_optionalKey(
+        LifecyclePolicy: optionalKey(
           optionalRestJsonMember(AwsEcrRepositoryLifecyclePolicyDetails),
         ),
-        RepositoryName: Schema_optionalKey(
+        RepositoryName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RepositoryPolicyText: Schema_optionalKey(
+        RepositoryPolicyText: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEcrRepositoryDetails" }),
@@ -11291,40 +11399,38 @@ export type AwsEcrRepositoryDetails = {
   readonly RepositoryPolicyText?: typeof Schema_String.Type;
 };
 
-export const AwsNetworkFirewallFirewallDetails: Schema_Codec<AwsNetworkFirewallFirewallDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsNetworkFirewallFirewallDetails> =>
-      Schema_Struct({
-        DeleteProtection: Schema_optionalKey(
+export const AwsNetworkFirewallFirewallDetails: Codec<AwsNetworkFirewallFirewallDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsNetworkFirewallFirewallDetails> =>
+      Struct({
+        DeleteProtection: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Description: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+        ),
+        FirewallArn: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+        ),
+        FirewallId: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+        ),
+        FirewallName: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+        ),
+        FirewallPolicyArn: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+        ),
+        FirewallPolicyChangeProtection: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        Description: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        FirewallArn: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        FirewallId: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        FirewallName: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        FirewallPolicyArn: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        FirewallPolicyChangeProtection: Schema_optionalKey(
+        SubnetChangeProtection: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        SubnetChangeProtection: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        SubnetMappings: Schema_optionalKey(
+        SubnetMappings: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsNetworkFirewallFirewallSubnetMappingsDetails),
           ),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsNetworkFirewallFirewallDetails" }),
@@ -11343,31 +11449,31 @@ export type AwsNetworkFirewallFirewallDetails = {
   readonly VpcId?: typeof Schema_String.Type;
 };
 
-export const AwsRdsDbSecurityGroupDetails: Schema_Codec<AwsRdsDbSecurityGroupDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsRdsDbSecurityGroupDetails> =>
-      Schema_Struct({
-        DbSecurityGroupArn: Schema_optionalKey(
+export const AwsRdsDbSecurityGroupDetails: Codec<AwsRdsDbSecurityGroupDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsRdsDbSecurityGroupDetails> =>
+      Struct({
+        DbSecurityGroupArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DbSecurityGroupDescription: Schema_optionalKey(
+        DbSecurityGroupDescription: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DbSecurityGroupName: Schema_optionalKey(
+        DbSecurityGroupName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Ec2SecurityGroups: Schema_optionalKey(
+        Ec2SecurityGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsRdsDbSecurityGroupEc2SecurityGroup),
           ),
         ),
-        IpRanges: Schema_optionalKey(
+        IpRanges: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRdsDbSecurityGroupIpRange)),
         ),
-        OwnerId: Schema_optionalKey(
+        OwnerId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsRdsDbSecurityGroupDetails" }),
@@ -11383,23 +11489,23 @@ export type AwsRdsDbSecurityGroupDetails = {
   readonly VpcId?: typeof Schema_String.Type;
 };
 
-export const AwsKinesisStreamDetails: Schema_Codec<AwsKinesisStreamDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsKinesisStreamDetails> =>
-      Schema_Struct({
-        Name: Schema_optionalKey(
+export const AwsKinesisStreamDetails: Codec<AwsKinesisStreamDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsKinesisStreamDetails> =>
+      Struct({
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Arn: Schema_optionalKey(
+        Arn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StreamEncryption: Schema_optionalKey(
+        StreamEncryption: optionalKey(
           optionalRestJsonMember(AwsKinesisStreamStreamEncryptionDetails),
         ),
-        ShardCount: Schema_optionalKey(
+        ShardCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        RetentionPeriodHours: Schema_optionalKey(
+        RetentionPeriodHours: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
       }).annotate({ identifier: "AwsKinesisStreamDetails" }),
@@ -11413,59 +11519,57 @@ export type AwsKinesisStreamDetails = {
   readonly RetentionPeriodHours?: typeof Schema_Number.Type;
 };
 
-export const AwsCloudFormationStackDetails: Schema_Codec<AwsCloudFormationStackDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCloudFormationStackDetails> =>
-      Schema_Struct({
-        Capabilities: Schema_optionalKey(
+export const AwsCloudFormationStackDetails: Codec<AwsCloudFormationStackDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCloudFormationStackDetails> =>
+      Struct({
+        Capabilities: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        CreationTime: Schema_optionalKey(
+        CreationTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DisableRollback: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        DriftInformation: Schema_optionalKey(
+        DisableRollback: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        DriftInformation: optionalKey(
           optionalRestJsonMember(AwsCloudFormationStackDriftInformationDetails),
         ),
-        EnableTerminationProtection: Schema_optionalKey(
+        EnableTerminationProtection: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        LastUpdatedTime: Schema_optionalKey(
+        LastUpdatedTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NotificationArns: Schema_optionalKey(
+        NotificationArns: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        Outputs: Schema_optionalKey(
+        Outputs: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsCloudFormationStackOutputsDetails),
           ),
         ),
-        RoleArn: Schema_optionalKey(
+        RoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StackId: Schema_optionalKey(
+        StackId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StackName: Schema_optionalKey(
+        StackName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StackStatus: Schema_optionalKey(
+        StackStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StackStatusReason: Schema_optionalKey(
+        StackStatusReason: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        TimeoutInMinutes: Schema_optionalKey(
+        TimeoutInMinutes: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
       }).annotate({ identifier: "AwsCloudFormationStackDetails" }),
@@ -11489,86 +11593,84 @@ export type AwsCloudFormationStackDetails = {
   readonly TimeoutInMinutes?: typeof Schema_Number.Type;
 };
 
-export const AwsCloudWatchAlarmDetails: Schema_Codec<AwsCloudWatchAlarmDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCloudWatchAlarmDetails> =>
-      Schema_Struct({
-        ActionsEnabled: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        AlarmActions: Schema_optionalKey(
+export const AwsCloudWatchAlarmDetails: Codec<AwsCloudWatchAlarmDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCloudWatchAlarmDetails> =>
+      Struct({
+        ActionsEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        AlarmActions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        AlarmArn: Schema_optionalKey(
+        AlarmArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AlarmConfigurationUpdatedTimestamp: Schema_optionalKey(
+        AlarmConfigurationUpdatedTimestamp: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AlarmDescription: Schema_optionalKey(
+        AlarmDescription: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AlarmName: Schema_optionalKey(
+        AlarmName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ComparisonOperator: Schema_optionalKey(
+        ComparisonOperator: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DatapointsToAlarm: Schema_optionalKey(
+        DatapointsToAlarm: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Dimensions: Schema_optionalKey(
+        Dimensions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsCloudWatchAlarmDimensionsDetails),
           ),
         ),
-        EvaluateLowSampleCountPercentile: Schema_optionalKey(
+        EvaluateLowSampleCountPercentile: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EvaluationPeriods: Schema_optionalKey(
+        EvaluationPeriods: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        ExtendedStatistic: Schema_optionalKey(
+        ExtendedStatistic: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        InsufficientDataActions: Schema_optionalKey(
+        InsufficientDataActions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        MetricName: Schema_optionalKey(
+        MetricName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Namespace: Schema_optionalKey(
+        Namespace: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        OkActions: Schema_optionalKey(
+        OkActions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        Period: Schema_optionalKey(
+        Period: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Statistic: Schema_optionalKey(
+        Statistic: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Threshold: Schema_optionalKey(
+        Threshold: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
             ),
           ),
         ),
-        ThresholdMetricId: Schema_optionalKey(
+        ThresholdMetricId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        TreatMissingData: Schema_optionalKey(
+        TreatMissingData: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Unit: Schema_optionalKey(
+        Unit: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsCloudWatchAlarmDetails" }),
@@ -11599,22 +11701,22 @@ export type AwsCloudWatchAlarmDetails = {
   readonly Unit?: typeof Schema_String.Type;
 };
 
-export const AwsWafRegionalRuleDetails: Schema_Codec<AwsWafRegionalRuleDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafRegionalRuleDetails> =>
-      Schema_Struct({
-        MetricName: Schema_optionalKey(
+export const AwsWafRegionalRuleDetails: Codec<AwsWafRegionalRuleDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafRegionalRuleDetails> =>
+      Struct({
+        MetricName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PredicateList: Schema_optionalKey(
+        PredicateList: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsWafRegionalRulePredicateListDetails),
           ),
         ),
-        RuleId: Schema_optionalKey(
+        RuleId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsWafRegionalRuleDetails" }),
@@ -11627,20 +11729,20 @@ export type AwsWafRegionalRuleDetails = {
   readonly RuleId?: typeof Schema_String.Type;
 };
 
-export const AwsWafRuleDetails: Schema_Codec<AwsWafRuleDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafRuleDetails> =>
-      Schema_Struct({
-        MetricName: Schema_optionalKey(
+export const AwsWafRuleDetails: Codec<AwsWafRuleDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafRuleDetails> =>
+      Struct({
+        MetricName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PredicateList: Schema_optionalKey(
+        PredicateList: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsWafRulePredicateListDetails)),
         ),
-        RuleId: Schema_optionalKey(
+        RuleId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsWafRuleDetails" }),
@@ -11653,23 +11755,23 @@ export type AwsWafRuleDetails = {
   readonly RuleId?: typeof Schema_String.Type;
 };
 
-export const AwsBackupBackupVaultDetails: Schema_Codec<AwsBackupBackupVaultDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsBackupBackupVaultDetails> =>
-      Schema_Struct({
-        BackupVaultArn: Schema_optionalKey(
+export const AwsBackupBackupVaultDetails: Codec<AwsBackupBackupVaultDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsBackupBackupVaultDetails> =>
+      Struct({
+        BackupVaultArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        BackupVaultName: Schema_optionalKey(
+        BackupVaultName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EncryptionKeyArn: Schema_optionalKey(
+        EncryptionKeyArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Notifications: Schema_optionalKey(
+        Notifications: optionalKey(
           optionalRestJsonMember(AwsBackupBackupVaultNotificationsDetails),
         ),
-        AccessPolicy: Schema_optionalKey(
+        AccessPolicy: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsBackupBackupVaultDetails" }),
@@ -11683,65 +11785,65 @@ export type AwsBackupBackupVaultDetails = {
   readonly AccessPolicy?: typeof Schema_String.Type;
 };
 
-export const AwsBackupRecoveryPointDetails: Schema_Codec<AwsBackupRecoveryPointDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsBackupRecoveryPointDetails> =>
-      Schema_Struct({
-        BackupSizeInBytes: Schema_optionalKey(
+export const AwsBackupRecoveryPointDetails: Codec<AwsBackupRecoveryPointDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsBackupRecoveryPointDetails> =>
+      Struct({
+        BackupSizeInBytes: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        BackupVaultArn: Schema_optionalKey(
+        BackupVaultArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        BackupVaultName: Schema_optionalKey(
+        BackupVaultName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CalculatedLifecycle: Schema_optionalKey(
+        CalculatedLifecycle: optionalKey(
           optionalRestJsonMember(
             AwsBackupRecoveryPointCalculatedLifecycleDetails,
           ),
         ),
-        CompletionDate: Schema_optionalKey(
+        CompletionDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CreatedBy: Schema_optionalKey(
+        CreatedBy: optionalKey(
           optionalRestJsonMember(AwsBackupRecoveryPointCreatedByDetails),
         ),
-        CreationDate: Schema_optionalKey(
+        CreationDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EncryptionKeyArn: Schema_optionalKey(
+        EncryptionKeyArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IamRoleArn: Schema_optionalKey(
+        IamRoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IsEncrypted: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        LastRestoreTime: Schema_optionalKey(
+        IsEncrypted: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        LastRestoreTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Lifecycle: Schema_optionalKey(
+        Lifecycle: optionalKey(
           optionalRestJsonMember(AwsBackupRecoveryPointLifecycleDetails),
         ),
-        RecoveryPointArn: Schema_optionalKey(
+        RecoveryPointArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ResourceArn: Schema_optionalKey(
+        ResourceArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ResourceType: Schema_optionalKey(
+        ResourceType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SourceBackupVaultArn: Schema_optionalKey(
+        SourceBackupVaultArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StatusMessage: Schema_optionalKey(
+        StatusMessage: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StorageClass: Schema_optionalKey(
+        StorageClass: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsBackupRecoveryPointDetails" }),
@@ -11769,76 +11871,76 @@ export type AwsBackupRecoveryPointDetails = {
   readonly StorageClass?: typeof Schema_String.Type;
 };
 
-export const AwsSageMakerNotebookInstanceDetails: Schema_Codec<AwsSageMakerNotebookInstanceDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsSageMakerNotebookInstanceDetails> =>
-      Schema_Struct({
-        AcceleratorTypes: Schema_optionalKey(
+export const AwsSageMakerNotebookInstanceDetails: Codec<AwsSageMakerNotebookInstanceDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsSageMakerNotebookInstanceDetails> =>
+      Struct({
+        AcceleratorTypes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        AdditionalCodeRepositories: Schema_optionalKey(
+        AdditionalCodeRepositories: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        DefaultCodeRepository: Schema_optionalKey(
+        DefaultCodeRepository: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DirectInternetAccess: Schema_optionalKey(
+        DirectInternetAccess: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        FailureReason: Schema_optionalKey(
+        FailureReason: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        InstanceMetadataServiceConfiguration: Schema_optionalKey(
+        InstanceMetadataServiceConfiguration: optionalKey(
           optionalRestJsonMember(
             AwsSageMakerNotebookInstanceMetadataServiceConfigurationDetails,
           ),
         ),
-        InstanceType: Schema_optionalKey(
+        InstanceType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        KmsKeyId: Schema_optionalKey(
+        KmsKeyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NetworkInterfaceId: Schema_optionalKey(
+        NetworkInterfaceId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NotebookInstanceArn: Schema_optionalKey(
+        NotebookInstanceArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NotebookInstanceLifecycleConfigName: Schema_optionalKey(
+        NotebookInstanceLifecycleConfigName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NotebookInstanceName: Schema_optionalKey(
+        NotebookInstanceName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NotebookInstanceStatus: Schema_optionalKey(
+        NotebookInstanceStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PlatformIdentifier: Schema_optionalKey(
+        PlatformIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RoleArn: Schema_optionalKey(
+        RoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RootAccess: Schema_optionalKey(
+        RootAccess: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SecurityGroups: Schema_optionalKey(
+        SecurityGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        SubnetId: Schema_optionalKey(
+        SubnetId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Url: Schema_optionalKey(
+        Url: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VolumeSizeInGB: Schema_optionalKey(
+        VolumeSizeInGB: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
       }).annotate({ identifier: "AwsSageMakerNotebookInstanceDetails" }),
@@ -11869,24 +11971,24 @@ export type AwsSageMakerNotebookInstanceDetails = {
   readonly VolumeSizeInGB?: typeof Schema_Number.Type;
 };
 
-export const AwsAppSyncGraphQlApiAdditionalAuthenticationProvidersDetails: Schema_Codec<AwsAppSyncGraphQlApiAdditionalAuthenticationProvidersDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsAppSyncGraphQlApiAdditionalAuthenticationProvidersDetails> =>
-      Schema_Struct({
-        AuthenticationType: Schema_optionalKey(
+export const AwsAppSyncGraphQlApiAdditionalAuthenticationProvidersDetails: Codec<AwsAppSyncGraphQlApiAdditionalAuthenticationProvidersDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsAppSyncGraphQlApiAdditionalAuthenticationProvidersDetails> =>
+      Struct({
+        AuthenticationType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LambdaAuthorizerConfig: Schema_optionalKey(
+        LambdaAuthorizerConfig: optionalKey(
           optionalRestJsonMember(
             AwsAppSyncGraphQlApiLambdaAuthorizerConfigDetails,
           ),
         ),
-        OpenIdConnectConfig: Schema_optionalKey(
+        OpenIdConnectConfig: optionalKey(
           optionalRestJsonMember(
             AwsAppSyncGraphQlApiOpenIdConnectConfigDetails,
           ),
         ),
-        UserPoolConfig: Schema_optionalKey(
+        UserPoolConfig: optionalKey(
           optionalRestJsonMember(AwsAppSyncGraphQlApiUserPoolConfigDetails),
         ),
       }).annotate({
@@ -11902,44 +12004,42 @@ export type AwsAppSyncGraphQlApiAdditionalAuthenticationProvidersDetails = {
   readonly UserPoolConfig?: AwsAppSyncGraphQlApiUserPoolConfigDetails;
 };
 
-export const AwsDmsReplicationInstanceDetails: Schema_Codec<AwsDmsReplicationInstanceDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsDmsReplicationInstanceDetails> =>
-      Schema_Struct({
-        AllocatedStorage: Schema_optionalKey(
+export const AwsDmsReplicationInstanceDetails: Codec<AwsDmsReplicationInstanceDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsDmsReplicationInstanceDetails> =>
+      Struct({
+        AllocatedStorage: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        AutoMinorVersionUpgrade: Schema_optionalKey(
+        AutoMinorVersionUpgrade: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        AvailabilityZone: Schema_optionalKey(
+        AvailabilityZone: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EngineVersion: Schema_optionalKey(
+        EngineVersion: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        KmsKeyId: Schema_optionalKey(
+        KmsKeyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        MultiAZ: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        PreferredMaintenanceWindow: Schema_optionalKey(
+        MultiAZ: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        PreferredMaintenanceWindow: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PubliclyAccessible: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        ReplicationInstanceClass: Schema_optionalKey(
+        PubliclyAccessible: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        ReplicationInstanceClass: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ReplicationInstanceIdentifier: Schema_optionalKey(
+        ReplicationInstanceIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ReplicationSubnetGroup: Schema_optionalKey(
+        ReplicationSubnetGroup: optionalKey(
           optionalRestJsonMember(
             AwsDmsReplicationInstanceReplicationSubnetGroupDetails,
           ),
         ),
-        VpcSecurityGroups: Schema_optionalKey(
+        VpcSecurityGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsDmsReplicationInstanceVpcSecurityGroupsDetails),
           ),
@@ -11962,32 +12062,32 @@ export type AwsDmsReplicationInstanceDetails = {
   readonly VpcSecurityGroups?: ReadonlyArray<AwsDmsReplicationInstanceVpcSecurityGroupsDetails>;
 };
 
-export const AwsS3AccessPointDetails: Schema_Codec<AwsS3AccessPointDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3AccessPointDetails> =>
-      Schema_Struct({
-        AccessPointArn: Schema_optionalKey(
+export const AwsS3AccessPointDetails: Codec<AwsS3AccessPointDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3AccessPointDetails> =>
+      Struct({
+        AccessPointArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Alias: Schema_optionalKey(
+        Alias: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Bucket: Schema_optionalKey(
+        Bucket: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        BucketAccountId: Schema_optionalKey(
+        BucketAccountId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NetworkOrigin: Schema_optionalKey(
+        NetworkOrigin: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PublicAccessBlockConfiguration: Schema_optionalKey(
+        PublicAccessBlockConfiguration: optionalKey(
           optionalRestJsonMember(AwsS3AccountPublicAccessBlockDetails),
         ),
-        VpcConfiguration: Schema_optionalKey(
+        VpcConfiguration: optionalKey(
           optionalRestJsonMember(AwsS3AccessPointVpcConfigurationDetails),
         ),
       }).annotate({ identifier: "AwsS3AccessPointDetails" }),
@@ -12004,19 +12104,19 @@ export type AwsS3AccessPointDetails = {
   readonly VpcConfiguration?: AwsS3AccessPointVpcConfigurationDetails;
 };
 
-export const ActionRemoteIpDetails: Schema_Codec<ActionRemoteIpDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ActionRemoteIpDetails> =>
-      Schema_Struct({
-        IpAddressV4: Schema_optionalKey(
+export const ActionRemoteIpDetails: Codec<ActionRemoteIpDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ActionRemoteIpDetails> =>
+      Struct({
+        IpAddressV4: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Organization: Schema_optionalKey(
+        Organization: optionalKey(
           optionalRestJsonMember(IpOrganizationDetails),
         ),
-        Country: Schema_optionalKey(optionalRestJsonMember(Country)),
-        City: Schema_optionalKey(optionalRestJsonMember(City)),
-        GeoLocation: Schema_optionalKey(optionalRestJsonMember(GeoLocation)),
+        Country: optionalKey(optionalRestJsonMember(Country)),
+        City: optionalKey(optionalRestJsonMember(City)),
+        GeoLocation: optionalKey(optionalRestJsonMember(GeoLocation)),
       }).annotate({ identifier: "ActionRemoteIpDetails" }),
   );
 
@@ -12028,33 +12128,33 @@ export type ActionRemoteIpDetails = {
   readonly GeoLocation?: GeoLocation;
 };
 
-export const ConfigurationOptions: Schema_Codec<ConfigurationOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ConfigurationOptions> =>
-      Schema_Union(
+export const ConfigurationOptions: Codec<ConfigurationOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ConfigurationOptions> =>
+      Union(
         [
-          Schema_Struct({
+          Struct({
             Integer: IntegerConfigurationOptions,
           }).annotate({ title: "Integer" }),
-          Schema_Struct({
+          Struct({
             IntegerList: IntegerListConfigurationOptions,
           }).annotate({ title: "IntegerList" }),
-          Schema_Struct({
+          Struct({
             Double: DoubleConfigurationOptions,
           }).annotate({ title: "Double" }),
-          Schema_Struct({
+          Struct({
             String: StringConfigurationOptions,
           }).annotate({ title: "String" }),
-          Schema_Struct({
+          Struct({
             StringList: StringListConfigurationOptions,
           }).annotate({ title: "StringList" }),
-          Schema_Struct({
+          Struct({
             Boolean: BooleanConfigurationOptions,
           }).annotate({ title: "Boolean" }),
-          Schema_Struct({
+          Struct({
             Enum: EnumConfigurationOptions,
           }).annotate({ title: "Enum" }),
-          Schema_Struct({
+          Struct({
             EnumList: EnumListConfigurationOptions,
           }).annotate({ title: "EnumList" }),
         ],
@@ -12090,32 +12190,30 @@ export type ConfigurationOptions =
       readonly EnumList: EnumListConfigurationOptions;
     };
 
-export const AwsCodeBuildProjectEnvironment: Schema_Codec<AwsCodeBuildProjectEnvironment> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCodeBuildProjectEnvironment> =>
-      Schema_Struct({
-        Certificate: Schema_optionalKey(
+export const AwsCodeBuildProjectEnvironment: Codec<AwsCodeBuildProjectEnvironment> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCodeBuildProjectEnvironment> =>
+      Struct({
+        Certificate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EnvironmentVariables: Schema_optionalKey(
+        EnvironmentVariables: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsCodeBuildProjectEnvironmentEnvironmentVariablesDetails,
             ),
           ),
         ),
-        PrivilegedMode: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        ImagePullCredentialsType: Schema_optionalKey(
+        PrivilegedMode: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        ImagePullCredentialsType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RegistryCredential: Schema_optionalKey(
+        RegistryCredential: optionalKey(
           optionalRestJsonMember(
             AwsCodeBuildProjectEnvironmentRegistryCredential,
           ),
         ),
-        Type: Schema_optionalKey(
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsCodeBuildProjectEnvironment" }),
@@ -12130,16 +12228,16 @@ export type AwsCodeBuildProjectEnvironment = {
   readonly Type?: typeof Schema_String.Type;
 };
 
-export const AwsCodeBuildProjectLogsConfigDetails: Schema_Codec<AwsCodeBuildProjectLogsConfigDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCodeBuildProjectLogsConfigDetails> =>
-      Schema_Struct({
-        CloudWatchLogs: Schema_optionalKey(
+export const AwsCodeBuildProjectLogsConfigDetails: Codec<AwsCodeBuildProjectLogsConfigDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCodeBuildProjectLogsConfigDetails> =>
+      Struct({
+        CloudWatchLogs: optionalKey(
           optionalRestJsonMember(
             AwsCodeBuildProjectLogsConfigCloudWatchLogsDetails,
           ),
         ),
-        S3Logs: Schema_optionalKey(
+        S3Logs: optionalKey(
           optionalRestJsonMember(AwsCodeBuildProjectLogsConfigS3LogsDetails),
         ),
       }).annotate({ identifier: "AwsCodeBuildProjectLogsConfigDetails" }),
@@ -12150,11 +12248,11 @@ export type AwsCodeBuildProjectLogsConfigDetails = {
   readonly S3Logs?: AwsCodeBuildProjectLogsConfigS3LogsDetails;
 };
 
-export const AwsCloudFrontDistributionCacheBehaviors: Schema_Codec<AwsCloudFrontDistributionCacheBehaviors> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCloudFrontDistributionCacheBehaviors> =>
-      Schema_Struct({
-        Items: Schema_optionalKey(
+export const AwsCloudFrontDistributionCacheBehaviors: Codec<AwsCloudFrontDistributionCacheBehaviors> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCloudFrontDistributionCacheBehaviors> =>
+      Struct({
+        Items: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsCloudFrontDistributionCacheBehavior),
           ),
@@ -12166,31 +12264,31 @@ export type AwsCloudFrontDistributionCacheBehaviors = {
   readonly Items?: ReadonlyArray<AwsCloudFrontDistributionCacheBehavior>;
 };
 
-export const AwsEc2SecurityGroupIpPermission: Schema_Codec<AwsEc2SecurityGroupIpPermission> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2SecurityGroupIpPermission> =>
-      Schema_Struct({
-        IpProtocol: Schema_optionalKey(
+export const AwsEc2SecurityGroupIpPermission: Codec<AwsEc2SecurityGroupIpPermission> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2SecurityGroupIpPermission> =>
+      Struct({
+        IpProtocol: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        FromPort: Schema_optionalKey(
+        FromPort: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        ToPort: Schema_optionalKey(
+        ToPort: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        UserIdGroupPairs: Schema_optionalKey(
+        UserIdGroupPairs: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEc2SecurityGroupUserIdGroupPair),
           ),
         ),
-        IpRanges: Schema_optionalKey(
+        IpRanges: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsEc2SecurityGroupIpRange)),
         ),
-        Ipv6Ranges: Schema_optionalKey(
+        Ipv6Ranges: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsEc2SecurityGroupIpv6Range)),
         ),
-        PrefixListIds: Schema_optionalKey(
+        PrefixListIds: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsEc2SecurityGroupPrefixListId)),
         ),
       }).annotate({ identifier: "AwsEc2SecurityGroupIpPermission" }),
@@ -12206,26 +12304,26 @@ export type AwsEc2SecurityGroupIpPermission = {
   readonly PrefixListIds?: ReadonlyArray<AwsEc2SecurityGroupPrefixListId>;
 };
 
-export const AwsEc2NetworkAclEntry: Schema_Codec<AwsEc2NetworkAclEntry> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2NetworkAclEntry> =>
-      Schema_Struct({
-        CidrBlock: Schema_optionalKey(
+export const AwsEc2NetworkAclEntry: Codec<AwsEc2NetworkAclEntry> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2NetworkAclEntry> =>
+      Struct({
+        CidrBlock: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Egress: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        IcmpTypeCode: Schema_optionalKey(optionalRestJsonMember(IcmpTypeCode)),
-        Ipv6CidrBlock: Schema_optionalKey(
+        Egress: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        IcmpTypeCode: optionalKey(optionalRestJsonMember(IcmpTypeCode)),
+        Ipv6CidrBlock: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PortRange: Schema_optionalKey(optionalRestJsonMember(PortRangeFromTo)),
-        Protocol: Schema_optionalKey(
+        PortRange: optionalKey(optionalRestJsonMember(PortRangeFromTo)),
+        Protocol: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleAction: Schema_optionalKey(
+        RuleAction: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleNumber: Schema_optionalKey(
+        RuleNumber: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
       }).annotate({ identifier: "AwsEc2NetworkAclEntry" }),
@@ -12242,31 +12340,31 @@ export type AwsEc2NetworkAclEntry = {
   readonly RuleNumber?: typeof Schema_Number.Type;
 };
 
-export const AwsElasticsearchDomainElasticsearchClusterConfigDetails: Schema_Codec<AwsElasticsearchDomainElasticsearchClusterConfigDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsElasticsearchDomainElasticsearchClusterConfigDetails> =>
-      Schema_Struct({
-        DedicatedMasterCount: Schema_optionalKey(
+export const AwsElasticsearchDomainElasticsearchClusterConfigDetails: Codec<AwsElasticsearchDomainElasticsearchClusterConfigDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsElasticsearchDomainElasticsearchClusterConfigDetails> =>
+      Struct({
+        DedicatedMasterCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        DedicatedMasterEnabled: Schema_optionalKey(
+        DedicatedMasterEnabled: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        DedicatedMasterType: Schema_optionalKey(
+        DedicatedMasterType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        InstanceCount: Schema_optionalKey(
+        InstanceCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        InstanceType: Schema_optionalKey(
+        InstanceType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ZoneAwarenessConfig: Schema_optionalKey(
+        ZoneAwarenessConfig: optionalKey(
           optionalRestJsonMember(
             AwsElasticsearchDomainElasticsearchClusterConfigZoneAwarenessConfigDetails,
           ),
         ),
-        ZoneAwarenessEnabled: Schema_optionalKey(
+        ZoneAwarenessEnabled: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
       }).annotate({
@@ -12284,21 +12382,21 @@ export type AwsElasticsearchDomainElasticsearchClusterConfigDetails = {
   readonly ZoneAwarenessEnabled?: typeof Schema_Boolean.Type;
 };
 
-export const AwsElasticsearchDomainLogPublishingOptions: Schema_Codec<AwsElasticsearchDomainLogPublishingOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsElasticsearchDomainLogPublishingOptions> =>
-      Schema_Struct({
-        IndexSlowLogs: Schema_optionalKey(
+export const AwsElasticsearchDomainLogPublishingOptions: Codec<AwsElasticsearchDomainLogPublishingOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsElasticsearchDomainLogPublishingOptions> =>
+      Struct({
+        IndexSlowLogs: optionalKey(
           optionalRestJsonMember(
             AwsElasticsearchDomainLogPublishingOptionsLogConfig,
           ),
         ),
-        SearchSlowLogs: Schema_optionalKey(
+        SearchSlowLogs: optionalKey(
           optionalRestJsonMember(
             AwsElasticsearchDomainLogPublishingOptionsLogConfig,
           ),
         ),
-        AuditLogs: Schema_optionalKey(
+        AuditLogs: optionalKey(
           optionalRestJsonMember(
             AwsElasticsearchDomainLogPublishingOptionsLogConfig,
           ),
@@ -12312,14 +12410,14 @@ export type AwsElasticsearchDomainLogPublishingOptions = {
   readonly AuditLogs?: AwsElasticsearchDomainLogPublishingOptionsLogConfig;
 };
 
-export const AwsIamAccessKeySessionContext: Schema_Codec<AwsIamAccessKeySessionContext> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsIamAccessKeySessionContext> =>
-      Schema_Struct({
-        Attributes: Schema_optionalKey(
+export const AwsIamAccessKeySessionContext: Codec<AwsIamAccessKeySessionContext> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsIamAccessKeySessionContext> =>
+      Struct({
+        Attributes: optionalKey(
           optionalRestJsonMember(AwsIamAccessKeySessionContextAttributes),
         ),
-        SessionIssuer: Schema_optionalKey(
+        SessionIssuer: optionalKey(
           optionalRestJsonMember(AwsIamAccessKeySessionContextSessionIssuer),
         ),
       }).annotate({ identifier: "AwsIamAccessKeySessionContext" }),
@@ -12330,33 +12428,33 @@ export type AwsIamAccessKeySessionContext = {
   readonly SessionIssuer?: AwsIamAccessKeySessionContextSessionIssuer;
 };
 
-export const AwsDynamoDbTableGlobalSecondaryIndex: Schema_Codec<AwsDynamoDbTableGlobalSecondaryIndex> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsDynamoDbTableGlobalSecondaryIndex> =>
-      Schema_Struct({
-        Backfilling: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        IndexArn: Schema_optionalKey(
+export const AwsDynamoDbTableGlobalSecondaryIndex: Codec<AwsDynamoDbTableGlobalSecondaryIndex> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsDynamoDbTableGlobalSecondaryIndex> =>
+      Struct({
+        Backfilling: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        IndexArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IndexName: Schema_optionalKey(
+        IndexName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IndexSizeBytes: Schema_optionalKey(
+        IndexSizeBytes: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        IndexStatus: Schema_optionalKey(
+        IndexStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ItemCount: Schema_optionalKey(
+        ItemCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        KeySchema: Schema_optionalKey(
+        KeySchema: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsDynamoDbTableKeySchema)),
         ),
-        Projection: Schema_optionalKey(
+        Projection: optionalKey(
           optionalRestJsonMember(AwsDynamoDbTableProjection),
         ),
-        ProvisionedThroughput: Schema_optionalKey(
+        ProvisionedThroughput: optionalKey(
           optionalRestJsonMember(AwsDynamoDbTableProvisionedThroughput),
         ),
       }).annotate({ identifier: "AwsDynamoDbTableGlobalSecondaryIndex" }),
@@ -12374,20 +12472,20 @@ export type AwsDynamoDbTableGlobalSecondaryIndex = {
   readonly ProvisionedThroughput?: AwsDynamoDbTableProvisionedThroughput;
 };
 
-export const AwsDynamoDbTableLocalSecondaryIndex: Schema_Codec<AwsDynamoDbTableLocalSecondaryIndex> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsDynamoDbTableLocalSecondaryIndex> =>
-      Schema_Struct({
-        IndexArn: Schema_optionalKey(
+export const AwsDynamoDbTableLocalSecondaryIndex: Codec<AwsDynamoDbTableLocalSecondaryIndex> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsDynamoDbTableLocalSecondaryIndex> =>
+      Struct({
+        IndexArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IndexName: Schema_optionalKey(
+        IndexName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        KeySchema: Schema_optionalKey(
+        KeySchema: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsDynamoDbTableKeySchema)),
         ),
-        Projection: Schema_optionalKey(
+        Projection: optionalKey(
           optionalRestJsonMember(AwsDynamoDbTableProjection),
         ),
       }).annotate({ identifier: "AwsDynamoDbTableLocalSecondaryIndex" }),
@@ -12400,14 +12498,14 @@ export type AwsDynamoDbTableLocalSecondaryIndex = {
   readonly Projection?: AwsDynamoDbTableProjection;
 };
 
-export const AwsDynamoDbTableReplicaGlobalSecondaryIndex: Schema_Codec<AwsDynamoDbTableReplicaGlobalSecondaryIndex> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsDynamoDbTableReplicaGlobalSecondaryIndex> =>
-      Schema_Struct({
-        IndexName: Schema_optionalKey(
+export const AwsDynamoDbTableReplicaGlobalSecondaryIndex: Codec<AwsDynamoDbTableReplicaGlobalSecondaryIndex> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsDynamoDbTableReplicaGlobalSecondaryIndex> =>
+      Struct({
+        IndexName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ProvisionedThroughputOverride: Schema_optionalKey(
+        ProvisionedThroughputOverride: optionalKey(
           optionalRestJsonMember(AwsDynamoDbTableProvisionedThroughputOverride),
         ),
       }).annotate({
@@ -12420,44 +12518,43 @@ export type AwsDynamoDbTableReplicaGlobalSecondaryIndex = {
   readonly ProvisionedThroughputOverride?: AwsDynamoDbTableProvisionedThroughputOverride;
 };
 
-export const AwsSsmPatch: Schema_Codec<AwsSsmPatch> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsSsmPatch> =>
-      Schema_Struct({
-        ComplianceSummary: Schema_optionalKey(
-          optionalRestJsonMember(AwsSsmComplianceSummary),
-        ),
-      }).annotate({ identifier: "AwsSsmPatch" }),
-  );
+export const AwsSsmPatch: Codec<AwsSsmPatch> = /* @__PURE__ */ suspend(
+  (): Codec<AwsSsmPatch> =>
+    Struct({
+      ComplianceSummary: optionalKey(
+        optionalRestJsonMember(AwsSsmComplianceSummary),
+      ),
+    }).annotate({ identifier: "AwsSsmPatch" }),
+);
 
 export type AwsSsmPatch = {
   readonly ComplianceSummary?: AwsSsmComplianceSummary;
 };
 
-export const AwsCertificateManagerCertificateDomainValidationOption: Schema_Codec<AwsCertificateManagerCertificateDomainValidationOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCertificateManagerCertificateDomainValidationOption> =>
-      Schema_Struct({
-        DomainName: Schema_optionalKey(
+export const AwsCertificateManagerCertificateDomainValidationOption: Codec<AwsCertificateManagerCertificateDomainValidationOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCertificateManagerCertificateDomainValidationOption> =>
+      Struct({
+        DomainName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ResourceRecord: Schema_optionalKey(
+        ResourceRecord: optionalKey(
           optionalRestJsonMember(
             AwsCertificateManagerCertificateResourceRecord,
           ),
         ),
-        ValidationDomain: Schema_optionalKey(
+        ValidationDomain: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ValidationEmails: Schema_optionalKey(
+        ValidationEmails: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        ValidationMethod: Schema_optionalKey(
+        ValidationMethod: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ValidationStatus: Schema_optionalKey(
+        ValidationStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -12474,19 +12571,19 @@ export type AwsCertificateManagerCertificateDomainValidationOption = {
   readonly ValidationStatus?: typeof Schema_String.Type;
 };
 
-export const AwsRedshiftClusterClusterParameterGroup: Schema_Codec<AwsRedshiftClusterClusterParameterGroup> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsRedshiftClusterClusterParameterGroup> =>
-      Schema_Struct({
-        ClusterParameterStatusList: Schema_optionalKey(
+export const AwsRedshiftClusterClusterParameterGroup: Codec<AwsRedshiftClusterClusterParameterGroup> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsRedshiftClusterClusterParameterGroup> =>
+      Struct({
+        ClusterParameterStatusList: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsRedshiftClusterClusterParameterStatus),
           ),
         ),
-        ParameterApplyStatus: Schema_optionalKey(
+        ParameterApplyStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ParameterGroupName: Schema_optionalKey(
+        ParameterGroupName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsRedshiftClusterClusterParameterGroup" }),
@@ -12498,14 +12595,14 @@ export type AwsRedshiftClusterClusterParameterGroup = {
   readonly ParameterGroupName?: typeof Schema_String.Type;
 };
 
-export const AwsElbLoadBalancerListenerDescription: Schema_Codec<AwsElbLoadBalancerListenerDescription> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsElbLoadBalancerListenerDescription> =>
-      Schema_Struct({
-        Listener: Schema_optionalKey(
+export const AwsElbLoadBalancerListenerDescription: Codec<AwsElbLoadBalancerListenerDescription> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsElbLoadBalancerListenerDescription> =>
+      Struct({
+        Listener: optionalKey(
           optionalRestJsonMember(AwsElbLoadBalancerListener),
         ),
-        PolicyNames: Schema_optionalKey(
+        PolicyNames: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
@@ -12518,23 +12615,23 @@ export type AwsElbLoadBalancerListenerDescription = {
   readonly PolicyNames?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const AwsElbLoadBalancerAttributes: Schema_Codec<AwsElbLoadBalancerAttributes> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsElbLoadBalancerAttributes> =>
-      Schema_Struct({
-        AccessLog: Schema_optionalKey(
+export const AwsElbLoadBalancerAttributes: Codec<AwsElbLoadBalancerAttributes> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsElbLoadBalancerAttributes> =>
+      Struct({
+        AccessLog: optionalKey(
           optionalRestJsonMember(AwsElbLoadBalancerAccessLog),
         ),
-        ConnectionDraining: Schema_optionalKey(
+        ConnectionDraining: optionalKey(
           optionalRestJsonMember(AwsElbLoadBalancerConnectionDraining),
         ),
-        ConnectionSettings: Schema_optionalKey(
+        ConnectionSettings: optionalKey(
           optionalRestJsonMember(AwsElbLoadBalancerConnectionSettings),
         ),
-        CrossZoneLoadBalancing: Schema_optionalKey(
+        CrossZoneLoadBalancing: optionalKey(
           optionalRestJsonMember(AwsElbLoadBalancerCrossZoneLoadBalancing),
         ),
-        AdditionalAttributes: Schema_optionalKey(
+        AdditionalAttributes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsElbLoadBalancerAdditionalAttribute),
           ),
@@ -12550,17 +12647,17 @@ export type AwsElbLoadBalancerAttributes = {
   readonly AdditionalAttributes?: ReadonlyArray<AwsElbLoadBalancerAdditionalAttribute>;
 };
 
-export const AwsElbLoadBalancerPolicies: Schema_Codec<AwsElbLoadBalancerPolicies> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsElbLoadBalancerPolicies> =>
-      Schema_Struct({
-        AppCookieStickinessPolicies: Schema_optionalKey(
+export const AwsElbLoadBalancerPolicies: Codec<AwsElbLoadBalancerPolicies> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsElbLoadBalancerPolicies> =>
+      Struct({
+        AppCookieStickinessPolicies: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsElbAppCookieStickinessPolicy)),
         ),
-        LbCookieStickinessPolicies: Schema_optionalKey(
+        LbCookieStickinessPolicies: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsElbLbCookieStickinessPolicy)),
         ),
-        OtherPolicies: Schema_optionalKey(
+        OtherPolicies: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
@@ -12574,26 +12671,26 @@ export type AwsElbLoadBalancerPolicies = {
   readonly OtherPolicies?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const AwsIamInstanceProfile: Schema_Codec<AwsIamInstanceProfile> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsIamInstanceProfile> =>
-      Schema_Struct({
-        Arn: Schema_optionalKey(
+export const AwsIamInstanceProfile: Codec<AwsIamInstanceProfile> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsIamInstanceProfile> =>
+      Struct({
+        Arn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CreateDate: Schema_optionalKey(
+        CreateDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        InstanceProfileId: Schema_optionalKey(
+        InstanceProfileId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        InstanceProfileName: Schema_optionalKey(
+        InstanceProfileName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Path: Schema_optionalKey(
+        Path: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Roles: Schema_optionalKey(
+        Roles: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsIamInstanceProfileRole)),
         ),
       }).annotate({ identifier: "AwsIamInstanceProfile" }),
@@ -12608,12 +12705,12 @@ export type AwsIamInstanceProfile = {
   readonly Roles?: ReadonlyArray<AwsIamInstanceProfileRole>;
 };
 
-export const AwsLambdaFunctionEnvironment: Schema_Codec<AwsLambdaFunctionEnvironment> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsLambdaFunctionEnvironment> =>
-      Schema_Struct({
-        Variables: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        Error: Schema_optionalKey(
+export const AwsLambdaFunctionEnvironment: Codec<AwsLambdaFunctionEnvironment> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsLambdaFunctionEnvironment> =>
+      Struct({
+        Variables: optionalKey(optionalRestJsonMember(FieldMap)),
+        Error: optionalKey(
           optionalRestJsonMember(AwsLambdaFunctionEnvironmentError),
         ),
       }).annotate({ identifier: "AwsLambdaFunctionEnvironment" }),
@@ -12624,51 +12721,51 @@ export type AwsLambdaFunctionEnvironment = {
   readonly Error?: AwsLambdaFunctionEnvironmentError;
 };
 
-export const AwsRdsDbPendingModifiedValues: Schema_Codec<AwsRdsDbPendingModifiedValues> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsRdsDbPendingModifiedValues> =>
-      Schema_Struct({
-        DbInstanceClass: Schema_optionalKey(
+export const AwsRdsDbPendingModifiedValues: Codec<AwsRdsDbPendingModifiedValues> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsRdsDbPendingModifiedValues> =>
+      Struct({
+        DbInstanceClass: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AllocatedStorage: Schema_optionalKey(
+        AllocatedStorage: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        MasterUserPassword: Schema_optionalKey(
+        MasterUserPassword: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Port: Schema_optionalKey(
+        Port: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        BackupRetentionPeriod: Schema_optionalKey(
+        BackupRetentionPeriod: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        MultiAZ: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        EngineVersion: Schema_optionalKey(
+        MultiAZ: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        EngineVersion: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LicenseModel: Schema_optionalKey(
+        LicenseModel: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Iops: Schema_optionalKey(
+        Iops: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        DbInstanceIdentifier: Schema_optionalKey(
+        DbInstanceIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StorageType: Schema_optionalKey(
+        StorageType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CaCertificateIdentifier: Schema_optionalKey(
+        CaCertificateIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DbSubnetGroupName: Schema_optionalKey(
+        DbSubnetGroupName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PendingCloudWatchLogsExports: Schema_optionalKey(
+        PendingCloudWatchLogsExports: optionalKey(
           optionalRestJsonMember(AwsRdsPendingCloudWatchLogsExports),
         ),
-        ProcessorFeatures: Schema_optionalKey(
+        ProcessorFeatures: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRdsDbProcessorFeature)),
         ),
       }).annotate({ identifier: "AwsRdsDbPendingModifiedValues" }),
@@ -12692,24 +12789,22 @@ export type AwsRdsDbPendingModifiedValues = {
   readonly ProcessorFeatures?: ReadonlyArray<AwsRdsDbProcessorFeature>;
 };
 
-export const AwsWafWebAclRule: Schema_Codec<AwsWafWebAclRule> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafWebAclRule> =>
-      Schema_Struct({
-        Action: Schema_optionalKey(optionalRestJsonMember(WafAction)),
-        ExcludedRules: Schema_optionalKey(
+export const AwsWafWebAclRule: Codec<AwsWafWebAclRule> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafWebAclRule> =>
+      Struct({
+        Action: optionalKey(optionalRestJsonMember(WafAction)),
+        ExcludedRules: optionalKey(
           optionalRestJsonMember(Schema_Array(WafExcludedRule)),
         ),
-        OverrideAction: Schema_optionalKey(
-          optionalRestJsonMember(WafOverrideAction),
-        ),
-        Priority: Schema_optionalKey(
+        OverrideAction: optionalKey(optionalRestJsonMember(WafOverrideAction)),
+        Priority: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        RuleId: Schema_optionalKey(
+        RuleId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Type: Schema_optionalKey(
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsWafWebAclRule" }),
@@ -12724,21 +12819,21 @@ export type AwsWafWebAclRule = {
   readonly Type?: typeof Schema_String.Type;
 };
 
-export const AwsEcsTaskDefinitionProxyConfigurationDetails: Schema_Codec<AwsEcsTaskDefinitionProxyConfigurationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsTaskDefinitionProxyConfigurationDetails> =>
-      Schema_Struct({
-        ContainerName: Schema_optionalKey(
+export const AwsEcsTaskDefinitionProxyConfigurationDetails: Codec<AwsEcsTaskDefinitionProxyConfigurationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsTaskDefinitionProxyConfigurationDetails> =>
+      Struct({
+        ContainerName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ProxyConfigurationProperties: Schema_optionalKey(
+        ProxyConfigurationProperties: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionProxyConfigurationProxyConfigurationPropertiesDetails,
             ),
           ),
         ),
-        Type: Schema_optionalKey(
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -12752,19 +12847,19 @@ export type AwsEcsTaskDefinitionProxyConfigurationDetails = {
   readonly Type?: typeof Schema_String.Type;
 };
 
-export const AwsEcsServiceDeploymentConfigurationDetails: Schema_Codec<AwsEcsServiceDeploymentConfigurationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsServiceDeploymentConfigurationDetails> =>
-      Schema_Struct({
-        DeploymentCircuitBreaker: Schema_optionalKey(
+export const AwsEcsServiceDeploymentConfigurationDetails: Codec<AwsEcsServiceDeploymentConfigurationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsServiceDeploymentConfigurationDetails> =>
+      Struct({
+        DeploymentCircuitBreaker: optionalKey(
           optionalRestJsonMember(
             AwsEcsServiceDeploymentConfigurationDeploymentCircuitBreakerDetails,
           ),
         ),
-        MaximumPercent: Schema_optionalKey(
+        MaximumPercent: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        MinimumHealthyPercent: Schema_optionalKey(
+        MinimumHealthyPercent: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
       }).annotate({
@@ -12778,11 +12873,11 @@ export type AwsEcsServiceDeploymentConfigurationDetails = {
   readonly MinimumHealthyPercent?: typeof Schema_Number.Type;
 };
 
-export const AwsEcsServiceNetworkConfigurationDetails: Schema_Codec<AwsEcsServiceNetworkConfigurationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsServiceNetworkConfigurationDetails> =>
-      Schema_Struct({
-        AwsVpcConfiguration: Schema_optionalKey(
+export const AwsEcsServiceNetworkConfigurationDetails: Codec<AwsEcsServiceNetworkConfigurationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsServiceNetworkConfigurationDetails> =>
+      Struct({
+        AwsVpcConfiguration: optionalKey(
           optionalRestJsonMember(
             AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails,
           ),
@@ -12794,20 +12889,20 @@ export type AwsEcsServiceNetworkConfigurationDetails = {
   readonly AwsVpcConfiguration?: AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails;
 };
 
-export const AwsAutoScalingLaunchConfigurationBlockDeviceMappingsDetails: Schema_Codec<AwsAutoScalingLaunchConfigurationBlockDeviceMappingsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsAutoScalingLaunchConfigurationBlockDeviceMappingsDetails> =>
-      Schema_Struct({
-        DeviceName: Schema_optionalKey(
+export const AwsAutoScalingLaunchConfigurationBlockDeviceMappingsDetails: Codec<AwsAutoScalingLaunchConfigurationBlockDeviceMappingsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsAutoScalingLaunchConfigurationBlockDeviceMappingsDetails> =>
+      Struct({
+        DeviceName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Ebs: Schema_optionalKey(
+        Ebs: optionalKey(
           optionalRestJsonMember(
             AwsAutoScalingLaunchConfigurationBlockDeviceMappingsEbsDetails,
           ),
         ),
-        NoDevice: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        VirtualName: Schema_optionalKey(
+        NoDevice: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        VirtualName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -12823,14 +12918,12 @@ export type AwsAutoScalingLaunchConfigurationBlockDeviceMappingsDetails = {
   readonly VirtualName?: typeof Schema_String.Type;
 };
 
-export const AwsEc2VpnConnectionOptionsDetails: Schema_Codec<AwsEc2VpnConnectionOptionsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2VpnConnectionOptionsDetails> =>
-      Schema_Struct({
-        StaticRoutesOnly: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        TunnelOptions: Schema_optionalKey(
+export const AwsEc2VpnConnectionOptionsDetails: Codec<AwsEc2VpnConnectionOptionsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2VpnConnectionOptionsDetails> =>
+      Struct({
+        StaticRoutesOnly: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        TunnelOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEc2VpnConnectionOptionsTunnelOptionsDetails),
           ),
@@ -12843,38 +12936,38 @@ export type AwsEc2VpnConnectionOptionsDetails = {
   readonly TunnelOptions?: ReadonlyArray<AwsEc2VpnConnectionOptionsTunnelOptionsDetails>;
 };
 
-export const AwsOpenSearchServiceDomainClusterConfigDetails: Schema_Codec<AwsOpenSearchServiceDomainClusterConfigDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsOpenSearchServiceDomainClusterConfigDetails> =>
-      Schema_Struct({
-        InstanceCount: Schema_optionalKey(
+export const AwsOpenSearchServiceDomainClusterConfigDetails: Codec<AwsOpenSearchServiceDomainClusterConfigDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsOpenSearchServiceDomainClusterConfigDetails> =>
+      Struct({
+        InstanceCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        WarmEnabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        WarmCount: Schema_optionalKey(
+        WarmEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        WarmCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        DedicatedMasterEnabled: Schema_optionalKey(
+        DedicatedMasterEnabled: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        ZoneAwarenessConfig: Schema_optionalKey(
+        ZoneAwarenessConfig: optionalKey(
           optionalRestJsonMember(
             AwsOpenSearchServiceDomainClusterConfigZoneAwarenessConfigDetails,
           ),
         ),
-        DedicatedMasterCount: Schema_optionalKey(
+        DedicatedMasterCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        InstanceType: Schema_optionalKey(
+        InstanceType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        WarmType: Schema_optionalKey(
+        WarmType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ZoneAwarenessEnabled: Schema_optionalKey(
+        ZoneAwarenessEnabled: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        DedicatedMasterType: Schema_optionalKey(
+        DedicatedMasterType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -12895,17 +12988,17 @@ export type AwsOpenSearchServiceDomainClusterConfigDetails = {
   readonly DedicatedMasterType?: typeof Schema_String.Type;
 };
 
-export const AwsOpenSearchServiceDomainLogPublishingOptionsDetails: Schema_Codec<AwsOpenSearchServiceDomainLogPublishingOptionsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsOpenSearchServiceDomainLogPublishingOptionsDetails> =>
-      Schema_Struct({
-        IndexSlowLogs: Schema_optionalKey(
+export const AwsOpenSearchServiceDomainLogPublishingOptionsDetails: Codec<AwsOpenSearchServiceDomainLogPublishingOptionsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsOpenSearchServiceDomainLogPublishingOptionsDetails> =>
+      Struct({
+        IndexSlowLogs: optionalKey(
           optionalRestJsonMember(AwsOpenSearchServiceDomainLogPublishingOption),
         ),
-        SearchSlowLogs: Schema_optionalKey(
+        SearchSlowLogs: optionalKey(
           optionalRestJsonMember(AwsOpenSearchServiceDomainLogPublishingOption),
         ),
-        AuditLogs: Schema_optionalKey(
+        AuditLogs: optionalKey(
           optionalRestJsonMember(AwsOpenSearchServiceDomainLogPublishingOption),
         ),
       }).annotate({
@@ -12919,15 +13012,15 @@ export type AwsOpenSearchServiceDomainLogPublishingOptionsDetails = {
   readonly AuditLogs?: AwsOpenSearchServiceDomainLogPublishingOption;
 };
 
-export const AwsOpenSearchServiceDomainAdvancedSecurityOptionsDetails: Schema_Codec<AwsOpenSearchServiceDomainAdvancedSecurityOptionsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsOpenSearchServiceDomainAdvancedSecurityOptionsDetails> =>
-      Schema_Struct({
-        Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        InternalUserDatabaseEnabled: Schema_optionalKey(
+export const AwsOpenSearchServiceDomainAdvancedSecurityOptionsDetails: Codec<AwsOpenSearchServiceDomainAdvancedSecurityOptionsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsOpenSearchServiceDomainAdvancedSecurityOptionsDetails> =>
+      Struct({
+        Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        InternalUserDatabaseEnabled: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        MasterUserOptions: Schema_optionalKey(
+        MasterUserOptions: optionalKey(
           optionalRestJsonMember(
             AwsOpenSearchServiceDomainMasterUserOptionsDetails,
           ),
@@ -12943,11 +13036,11 @@ export type AwsOpenSearchServiceDomainAdvancedSecurityOptionsDetails = {
   readonly MasterUserOptions?: AwsOpenSearchServiceDomainMasterUserOptionsDetails;
 };
 
-export const AwsEksClusterLoggingDetails: Schema_Codec<AwsEksClusterLoggingDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEksClusterLoggingDetails> =>
-      Schema_Struct({
-        ClusterLogging: Schema_optionalKey(
+export const AwsEksClusterLoggingDetails: Codec<AwsEksClusterLoggingDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEksClusterLoggingDetails> =>
+      Struct({
+        ClusterLogging: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEksClusterLoggingClusterLoggingDetails),
           ),
@@ -12959,16 +13052,16 @@ export type AwsEksClusterLoggingDetails = {
   readonly ClusterLogging?: ReadonlyArray<AwsEksClusterLoggingClusterLoggingDetails>;
 };
 
-export const AwsEfsAccessPointRootDirectoryDetails: Schema_Codec<AwsEfsAccessPointRootDirectoryDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEfsAccessPointRootDirectoryDetails> =>
-      Schema_Struct({
-        CreationInfo: Schema_optionalKey(
+export const AwsEfsAccessPointRootDirectoryDetails: Codec<AwsEfsAccessPointRootDirectoryDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEfsAccessPointRootDirectoryDetails> =>
+      Struct({
+        CreationInfo: optionalKey(
           optionalRestJsonMember(
             AwsEfsAccessPointRootDirectoryCreationInfoDetails,
           ),
         ),
-        Path: Schema_optionalKey(
+        Path: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEfsAccessPointRootDirectoryDetails" }),
@@ -12979,29 +13072,29 @@ export type AwsEfsAccessPointRootDirectoryDetails = {
   readonly Path?: typeof Schema_String.Type;
 };
 
-export const AwsEc2VpcPeeringConnectionVpcInfoDetails: Schema_Codec<AwsEc2VpcPeeringConnectionVpcInfoDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2VpcPeeringConnectionVpcInfoDetails> =>
-      Schema_Struct({
-        CidrBlock: Schema_optionalKey(
+export const AwsEc2VpcPeeringConnectionVpcInfoDetails: Codec<AwsEc2VpcPeeringConnectionVpcInfoDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2VpcPeeringConnectionVpcInfoDetails> =>
+      Struct({
+        CidrBlock: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CidrBlockSet: Schema_optionalKey(
+        CidrBlockSet: optionalKey(
           optionalRestJsonMember(Schema_Array(VpcInfoCidrBlockSetDetails)),
         ),
-        Ipv6CidrBlockSet: Schema_optionalKey(
+        Ipv6CidrBlockSet: optionalKey(
           optionalRestJsonMember(Schema_Array(VpcInfoIpv6CidrBlockSetDetails)),
         ),
-        OwnerId: Schema_optionalKey(
+        OwnerId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PeeringOptions: Schema_optionalKey(
+        PeeringOptions: optionalKey(
           optionalRestJsonMember(VpcInfoPeeringOptionsDetails),
         ),
-        Region: Schema_optionalKey(
+        Region: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEc2VpcPeeringConnectionVpcInfoDetails" }),
@@ -13017,20 +13110,20 @@ export type AwsEc2VpcPeeringConnectionVpcInfoDetails = {
   readonly VpcId?: typeof Schema_String.Type;
 };
 
-export const AwsWafRegionalRuleGroupRulesDetails: Schema_Codec<AwsWafRegionalRuleGroupRulesDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafRegionalRuleGroupRulesDetails> =>
-      Schema_Struct({
-        Action: Schema_optionalKey(
+export const AwsWafRegionalRuleGroupRulesDetails: Codec<AwsWafRegionalRuleGroupRulesDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafRegionalRuleGroupRulesDetails> =>
+      Struct({
+        Action: optionalKey(
           optionalRestJsonMember(AwsWafRegionalRuleGroupRulesActionDetails),
         ),
-        Priority: Schema_optionalKey(
+        Priority: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        RuleId: Schema_optionalKey(
+        RuleId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Type: Schema_optionalKey(
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsWafRegionalRuleGroupRulesDetails" }),
@@ -13043,25 +13136,25 @@ export type AwsWafRegionalRuleGroupRulesDetails = {
   readonly Type?: typeof Schema_String.Type;
 };
 
-export const AwsWafRegionalWebAclRulesListDetails: Schema_Codec<AwsWafRegionalWebAclRulesListDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafRegionalWebAclRulesListDetails> =>
-      Schema_Struct({
-        Action: Schema_optionalKey(
+export const AwsWafRegionalWebAclRulesListDetails: Codec<AwsWafRegionalWebAclRulesListDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafRegionalWebAclRulesListDetails> =>
+      Struct({
+        Action: optionalKey(
           optionalRestJsonMember(AwsWafRegionalWebAclRulesListActionDetails),
         ),
-        OverrideAction: Schema_optionalKey(
+        OverrideAction: optionalKey(
           optionalRestJsonMember(
             AwsWafRegionalWebAclRulesListOverrideActionDetails,
           ),
         ),
-        Priority: Schema_optionalKey(
+        Priority: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        RuleId: Schema_optionalKey(
+        RuleId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Type: Schema_optionalKey(
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsWafRegionalWebAclRulesListDetails" }),
@@ -13075,20 +13168,20 @@ export type AwsWafRegionalWebAclRulesListDetails = {
   readonly Type?: typeof Schema_String.Type;
 };
 
-export const AwsWafRuleGroupRulesDetails: Schema_Codec<AwsWafRuleGroupRulesDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafRuleGroupRulesDetails> =>
-      Schema_Struct({
-        Action: Schema_optionalKey(
+export const AwsWafRuleGroupRulesDetails: Codec<AwsWafRuleGroupRulesDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafRuleGroupRulesDetails> =>
+      Struct({
+        Action: optionalKey(
           optionalRestJsonMember(AwsWafRuleGroupRulesActionDetails),
         ),
-        Priority: Schema_optionalKey(
+        Priority: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        RuleId: Schema_optionalKey(
+        RuleId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Type: Schema_optionalKey(
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsWafRuleGroupRulesDetails" }),
@@ -13101,16 +13194,14 @@ export type AwsWafRuleGroupRulesDetails = {
   readonly Type?: typeof Schema_String.Type;
 };
 
-export const AwsEcsTaskVolumeDetails: Schema_Codec<AwsEcsTaskVolumeDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsTaskVolumeDetails> =>
-      Schema_Struct({
-        Name: Schema_optionalKey(
+export const AwsEcsTaskVolumeDetails: Codec<AwsEcsTaskVolumeDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsTaskVolumeDetails> =>
+      Struct({
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Host: Schema_optionalKey(
-          optionalRestJsonMember(AwsEcsTaskVolumeHostDetails),
-        ),
+        Host: optionalKey(optionalRestJsonMember(AwsEcsTaskVolumeHostDetails)),
       }).annotate({ identifier: "AwsEcsTaskVolumeDetails" }),
   );
 
@@ -13119,11 +13210,11 @@ export type AwsEcsTaskVolumeDetails = {
   readonly Host?: AwsEcsTaskVolumeHostDetails;
 };
 
-export const AwsWafv2WebAclCaptchaConfigDetails: Schema_Codec<AwsWafv2WebAclCaptchaConfigDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafv2WebAclCaptchaConfigDetails> =>
-      Schema_Struct({
-        ImmunityTimeProperty: Schema_optionalKey(
+export const AwsWafv2WebAclCaptchaConfigDetails: Codec<AwsWafv2WebAclCaptchaConfigDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafv2WebAclCaptchaConfigDetails> =>
+      Struct({
+        ImmunityTimeProperty: optionalKey(
           optionalRestJsonMember(
             AwsWafv2WebAclCaptchaConfigImmunityTimePropertyDetails,
           ),
@@ -13135,24 +13226,24 @@ export type AwsWafv2WebAclCaptchaConfigDetails = {
   readonly ImmunityTimeProperty?: AwsWafv2WebAclCaptchaConfigImmunityTimePropertyDetails;
 };
 
-export const AssociationSetDetails: Schema_Codec<AssociationSetDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AssociationSetDetails> =>
-      Schema_Struct({
-        AssociationState: Schema_optionalKey(
+export const AssociationSetDetails: Codec<AssociationSetDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AssociationSetDetails> =>
+      Struct({
+        AssociationState: optionalKey(
           optionalRestJsonMember(AssociationStateDetails),
         ),
-        GatewayId: Schema_optionalKey(
+        GatewayId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Main: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        RouteTableAssociationId: Schema_optionalKey(
+        Main: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        RouteTableAssociationId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RouteTableId: Schema_optionalKey(
+        RouteTableId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SubnetId: Schema_optionalKey(
+        SubnetId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AssociationSetDetails" }),
@@ -13167,19 +13258,19 @@ export type AssociationSetDetails = {
   readonly SubnetId?: typeof Schema_String.Type;
 };
 
-export const AwsAmazonMqBrokerLogsDetails: Schema_Codec<AwsAmazonMqBrokerLogsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsAmazonMqBrokerLogsDetails> =>
-      Schema_Struct({
-        Audit: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        General: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        AuditLogGroup: Schema_optionalKey(
+export const AwsAmazonMqBrokerLogsDetails: Codec<AwsAmazonMqBrokerLogsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsAmazonMqBrokerLogsDetails> =>
+      Struct({
+        Audit: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        General: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        AuditLogGroup: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        GeneralLogGroup: Schema_optionalKey(
+        GeneralLogGroup: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Pending: Schema_optionalKey(
+        Pending: optionalKey(
           optionalRestJsonMember(AwsAmazonMqBrokerLogsPendingDetails),
         ),
       }).annotate({ identifier: "AwsAmazonMqBrokerLogsDetails" }),
@@ -13193,17 +13284,17 @@ export type AwsAmazonMqBrokerLogsDetails = {
   readonly Pending?: AwsAmazonMqBrokerLogsPendingDetails;
 };
 
-export const AwsRoute53HostedZoneObjectDetails: Schema_Codec<AwsRoute53HostedZoneObjectDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsRoute53HostedZoneObjectDetails> =>
-      Schema_Struct({
-        Id: Schema_optionalKey(
+export const AwsRoute53HostedZoneObjectDetails: Codec<AwsRoute53HostedZoneObjectDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsRoute53HostedZoneObjectDetails> =>
+      Struct({
+        Id: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Config: Schema_optionalKey(
+        Config: optionalKey(
           optionalRestJsonMember(AwsRoute53HostedZoneConfigDetails),
         ),
       }).annotate({ identifier: "AwsRoute53HostedZoneObjectDetails" }),
@@ -13215,11 +13306,11 @@ export type AwsRoute53HostedZoneObjectDetails = {
   readonly Config?: AwsRoute53HostedZoneConfigDetails;
 };
 
-export const AwsRoute53QueryLoggingConfigDetails: Schema_Codec<AwsRoute53QueryLoggingConfigDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsRoute53QueryLoggingConfigDetails> =>
-      Schema_Struct({
-        CloudWatchLogsLogGroupArn: Schema_optionalKey(
+export const AwsRoute53QueryLoggingConfigDetails: Codec<AwsRoute53QueryLoggingConfigDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsRoute53QueryLoggingConfigDetails> =>
+      Struct({
+        CloudWatchLogsLogGroupArn: optionalKey(
           optionalRestJsonMember(CloudWatchLogsLogGroupArnConfigDetails),
         ),
       }).annotate({ identifier: "AwsRoute53QueryLoggingConfigDetails" }),
@@ -13229,24 +13320,24 @@ export type AwsRoute53QueryLoggingConfigDetails = {
   readonly CloudWatchLogsLogGroupArn?: CloudWatchLogsLogGroupArnConfigDetails;
 };
 
-export const AwsEc2ClientVpnEndpointAuthenticationOptionsDetails: Schema_Codec<AwsEc2ClientVpnEndpointAuthenticationOptionsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2ClientVpnEndpointAuthenticationOptionsDetails> =>
-      Schema_Struct({
-        Type: Schema_optionalKey(
+export const AwsEc2ClientVpnEndpointAuthenticationOptionsDetails: Codec<AwsEc2ClientVpnEndpointAuthenticationOptionsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2ClientVpnEndpointAuthenticationOptionsDetails> =>
+      Struct({
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ActiveDirectory: Schema_optionalKey(
+        ActiveDirectory: optionalKey(
           optionalRestJsonMember(
             AwsEc2ClientVpnEndpointAuthenticationOptionsActiveDirectoryDetails,
           ),
         ),
-        MutualAuthentication: Schema_optionalKey(
+        MutualAuthentication: optionalKey(
           optionalRestJsonMember(
             AwsEc2ClientVpnEndpointAuthenticationOptionsMutualAuthenticationDetails,
           ),
         ),
-        FederatedAuthentication: Schema_optionalKey(
+        FederatedAuthentication: optionalKey(
           optionalRestJsonMember(
             AwsEc2ClientVpnEndpointAuthenticationOptionsFederatedAuthenticationDetails,
           ),
@@ -13263,15 +13354,15 @@ export type AwsEc2ClientVpnEndpointAuthenticationOptionsDetails = {
   readonly FederatedAuthentication?: AwsEc2ClientVpnEndpointAuthenticationOptionsFederatedAuthenticationDetails;
 };
 
-export const AwsEc2ClientVpnEndpointClientConnectOptionsDetails: Schema_Codec<AwsEc2ClientVpnEndpointClientConnectOptionsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2ClientVpnEndpointClientConnectOptionsDetails> =>
-      Schema_Struct({
-        Enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        LambdaFunctionArn: Schema_optionalKey(
+export const AwsEc2ClientVpnEndpointClientConnectOptionsDetails: Codec<AwsEc2ClientVpnEndpointClientConnectOptionsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2ClientVpnEndpointClientConnectOptionsDetails> =>
+      Struct({
+        Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        LambdaFunctionArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(
             AwsEc2ClientVpnEndpointClientConnectOptionsStatusDetails,
           ),
@@ -13287,25 +13378,24 @@ export type AwsEc2ClientVpnEndpointClientConnectOptionsDetails = {
   readonly Status?: AwsEc2ClientVpnEndpointClientConnectOptionsStatusDetails;
 };
 
-export const ActorUser: Schema_Codec<ActorUser> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ActorUser> =>
-      Schema_Struct({
-        Name: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Uid: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Type: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        CredentialUid: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Account: Schema_optionalKey(optionalRestJsonMember(UserAccount)),
-      }).annotate({ identifier: "ActorUser" }),
-  );
+export const ActorUser: Codec<ActorUser> = /* @__PURE__ */ suspend(
+  (): Codec<ActorUser> =>
+    Struct({
+      Name: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Uid: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Type: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      CredentialUid: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Account: optionalKey(optionalRestJsonMember(UserAccount)),
+    }).annotate({ identifier: "ActorUser" }),
+);
 
 export type ActorUser = {
   readonly Name?: typeof Schema_String.Type;
@@ -13315,24 +13405,21 @@ export type ActorUser = {
   readonly Account?: UserAccount;
 };
 
-export const ActorSession: Schema_Codec<ActorSession> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ActorSession> =>
-      Schema_Struct({
-        Uid: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        MfaStatus: Schema_optionalKey(
-          optionalRestJsonMember(ActorSessionMfaStatus),
-        ),
-        CreatedTime: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-        ),
-        Issuer: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-      }).annotate({ identifier: "ActorSession" }),
-  );
+export const ActorSession: Codec<ActorSession> = /* @__PURE__ */ suspend(
+  (): Codec<ActorSession> =>
+    Struct({
+      Uid: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      MfaStatus: optionalKey(optionalRestJsonMember(ActorSessionMfaStatus)),
+      CreatedTime: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      Issuer: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+    }).annotate({ identifier: "ActorSession" }),
+);
 
 export type ActorSession = {
   readonly Uid?: typeof Schema_String.Type;
@@ -13341,13 +13428,11 @@ export type ActorSession = {
   readonly Issuer?: typeof Schema_String.Type;
 };
 
-export const NetworkConnection: Schema_Codec<NetworkConnection> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NetworkConnection> =>
-      Schema_Struct({
-        Direction: Schema_optionalKey(
-          optionalRestJsonMember(ConnectionDirection),
-        ),
+export const NetworkConnection: Codec<NetworkConnection> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NetworkConnection> =>
+      Struct({
+        Direction: optionalKey(optionalRestJsonMember(ConnectionDirection)),
       }).annotate({ identifier: "NetworkConnection" }),
   );
 
@@ -13355,16 +13440,16 @@ export type NetworkConnection = {
   readonly Direction?: ConnectionDirection;
 };
 
-export const AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateDetails: Schema_Codec<AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateDetails> =>
-      Schema_Struct({
-        LaunchTemplateSpecification: Schema_optionalKey(
+export const AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateDetails: Codec<AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateDetails> =>
+      Struct({
+        LaunchTemplateSpecification: optionalKey(
           optionalRestJsonMember(
             AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification,
           ),
         ),
-        Overrides: Schema_optionalKey(
+        Overrides: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateOverridesListDetails,
@@ -13383,11 +13468,11 @@ export type AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateDeta
     readonly Overrides?: ReadonlyArray<AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateOverridesListDetails>;
   };
 
-export const AwsS3BucketServerSideEncryptionRule: Schema_Codec<AwsS3BucketServerSideEncryptionRule> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketServerSideEncryptionRule> =>
-      Schema_Struct({
-        ApplyServerSideEncryptionByDefault: Schema_optionalKey(
+export const AwsS3BucketServerSideEncryptionRule: Codec<AwsS3BucketServerSideEncryptionRule> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketServerSideEncryptionRule> =>
+      Struct({
+        ApplyServerSideEncryptionByDefault: optionalKey(
           optionalRestJsonMember(AwsS3BucketServerSideEncryptionByDefault),
         ),
       }).annotate({ identifier: "AwsS3BucketServerSideEncryptionRule" }),
@@ -13397,16 +13482,16 @@ export type AwsS3BucketServerSideEncryptionRule = {
   readonly ApplyServerSideEncryptionByDefault?: AwsS3BucketServerSideEncryptionByDefault;
 };
 
-export const AwsS3BucketWebsiteConfigurationRoutingRule: Schema_Codec<AwsS3BucketWebsiteConfigurationRoutingRule> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketWebsiteConfigurationRoutingRule> =>
-      Schema_Struct({
-        Condition: Schema_optionalKey(
+export const AwsS3BucketWebsiteConfigurationRoutingRule: Codec<AwsS3BucketWebsiteConfigurationRoutingRule> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketWebsiteConfigurationRoutingRule> =>
+      Struct({
+        Condition: optionalKey(
           optionalRestJsonMember(
             AwsS3BucketWebsiteConfigurationRoutingRuleCondition,
           ),
         ),
-        Redirect: Schema_optionalKey(
+        Redirect: optionalKey(
           optionalRestJsonMember(
             AwsS3BucketWebsiteConfigurationRoutingRuleRedirect,
           ),
@@ -13419,11 +13504,11 @@ export type AwsS3BucketWebsiteConfigurationRoutingRule = {
   readonly Redirect?: AwsS3BucketWebsiteConfigurationRoutingRuleRedirect;
 };
 
-export const AwsS3BucketObjectLockConfigurationRuleDetails: Schema_Codec<AwsS3BucketObjectLockConfigurationRuleDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketObjectLockConfigurationRuleDetails> =>
-      Schema_Struct({
-        DefaultRetention: Schema_optionalKey(
+export const AwsS3BucketObjectLockConfigurationRuleDetails: Codec<AwsS3BucketObjectLockConfigurationRuleDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketObjectLockConfigurationRuleDetails> =>
+      Struct({
+        DefaultRetention: optionalKey(
           optionalRestJsonMember(
             AwsS3BucketObjectLockConfigurationRuleDefaultRetentionDetails,
           ),
@@ -13437,17 +13522,17 @@ export type AwsS3BucketObjectLockConfigurationRuleDetails = {
   readonly DefaultRetention?: AwsS3BucketObjectLockConfigurationRuleDefaultRetentionDetails;
 };
 
-export const AwsRdsDbSubnetGroupSubnet: Schema_Codec<AwsRdsDbSubnetGroupSubnet> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsRdsDbSubnetGroupSubnet> =>
-      Schema_Struct({
-        SubnetIdentifier: Schema_optionalKey(
+export const AwsRdsDbSubnetGroupSubnet: Codec<AwsRdsDbSubnetGroupSubnet> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsRdsDbSubnetGroupSubnet> =>
+      Struct({
+        SubnetIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SubnetAvailabilityZone: Schema_optionalKey(
+        SubnetAvailabilityZone: optionalKey(
           optionalRestJsonMember(AwsRdsDbSubnetGroupSubnetAvailabilityZone),
         ),
-        SubnetStatus: Schema_optionalKey(
+        SubnetStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsRdsDbSubnetGroupSubnet" }),
@@ -13459,19 +13544,19 @@ export type AwsRdsDbSubnetGroupSubnet = {
   readonly SubnetStatus?: typeof Schema_String.Type;
 };
 
-export const AwsEcsClusterConfigurationExecuteCommandConfigurationDetails: Schema_Codec<AwsEcsClusterConfigurationExecuteCommandConfigurationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsClusterConfigurationExecuteCommandConfigurationDetails> =>
-      Schema_Struct({
-        KmsKeyId: Schema_optionalKey(
+export const AwsEcsClusterConfigurationExecuteCommandConfigurationDetails: Codec<AwsEcsClusterConfigurationExecuteCommandConfigurationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsClusterConfigurationExecuteCommandConfigurationDetails> =>
+      Struct({
+        KmsKeyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LogConfiguration: Schema_optionalKey(
+        LogConfiguration: optionalKey(
           optionalRestJsonMember(
             AwsEcsClusterConfigurationExecuteCommandConfigurationLogConfigurationDetails,
           ),
         ),
-        Logging: Schema_optionalKey(
+        Logging: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -13486,35 +13571,33 @@ export type AwsEcsClusterConfigurationExecuteCommandConfigurationDetails = {
   readonly Logging?: typeof Schema_String.Type;
 };
 
-export const AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails: Schema_Codec<AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails> =>
-      Schema_Struct({
-        Capabilities: Schema_optionalKey(
+export const AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails: Codec<AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails> =>
+      Struct({
+        Capabilities: optionalKey(
           optionalRestJsonMember(
             AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesDetails,
           ),
         ),
-        Devices: Schema_optionalKey(
+        Devices: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesDetails,
             ),
           ),
         ),
-        InitProcessEnabled: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        MaxSwap: Schema_optionalKey(
+        InitProcessEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        MaxSwap: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        SharedMemorySize: Schema_optionalKey(
+        SharedMemorySize: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Swappiness: Schema_optionalKey(
+        Swappiness: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Tmpfs: Schema_optionalKey(
+        Tmpfs: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersTmpfsDetails,
@@ -13537,15 +13620,15 @@ export type AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails = {
   readonly Tmpfs?: ReadonlyArray<AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersTmpfsDetails>;
 };
 
-export const AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails: Schema_Codec<AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails> =>
-      Schema_Struct({
-        LogDriver: Schema_optionalKey(
+export const AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails: Codec<AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails> =>
+      Struct({
+        LogDriver: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Options: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        SecretOptions: Schema_optionalKey(
+        Options: optionalKey(optionalRestJsonMember(FieldMap)),
+        SecretOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationSecretOptionsDetails,
@@ -13564,25 +13647,25 @@ export type AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails = {
   readonly SecretOptions?: ReadonlyArray<AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationSecretOptionsDetails>;
 };
 
-export const AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationDetails: Schema_Codec<AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationDetails> =>
-      Schema_Struct({
-        AuthorizationConfig: Schema_optionalKey(
+export const AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationDetails: Codec<AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationDetails> =>
+      Struct({
+        AuthorizationConfig: optionalKey(
           optionalRestJsonMember(
             AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationAuthorizationConfigDetails,
           ),
         ),
-        FilesystemId: Schema_optionalKey(
+        FilesystemId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RootDirectory: Schema_optionalKey(
+        RootDirectory: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        TransitEncryption: Schema_optionalKey(
+        TransitEncryption: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        TransitEncryptionPort: Schema_optionalKey(
+        TransitEncryptionPort: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
       }).annotate({
@@ -13598,14 +13681,14 @@ export type AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationDetails = {
   readonly TransitEncryptionPort?: typeof Schema_Number.Type;
 };
 
-export const RuleGroupVariables: Schema_Codec<RuleGroupVariables> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RuleGroupVariables> =>
-      Schema_Struct({
-        IpSets: Schema_optionalKey(
+export const RuleGroupVariables: Codec<RuleGroupVariables> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RuleGroupVariables> =>
+      Struct({
+        IpSets: optionalKey(
           optionalRestJsonMember(RuleGroupVariablesIpSetsDetails),
         ),
-        PortSets: Schema_optionalKey(
+        PortSets: optionalKey(
           optionalRestJsonMember(RuleGroupVariablesPortSetsDetails),
         ),
       }).annotate({ identifier: "RuleGroupVariables" }),
@@ -13616,14 +13699,14 @@ export type RuleGroupVariables = {
   readonly PortSets?: RuleGroupVariablesPortSetsDetails;
 };
 
-export const AwsBackupBackupPlanRuleCopyActionsDetails: Schema_Codec<AwsBackupBackupPlanRuleCopyActionsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsBackupBackupPlanRuleCopyActionsDetails> =>
-      Schema_Struct({
-        DestinationBackupVaultArn: Schema_optionalKey(
+export const AwsBackupBackupPlanRuleCopyActionsDetails: Codec<AwsBackupBackupPlanRuleCopyActionsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsBackupBackupPlanRuleCopyActionsDetails> =>
+      Struct({
+        DestinationBackupVaultArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Lifecycle: Schema_optionalKey(
+        Lifecycle: optionalKey(
           optionalRestJsonMember(AwsBackupBackupPlanLifecycleDetails),
         ),
       }).annotate({ identifier: "AwsBackupBackupPlanRuleCopyActionsDetails" }),
@@ -13634,22 +13717,22 @@ export type AwsBackupBackupPlanRuleCopyActionsDetails = {
   readonly Lifecycle?: AwsBackupBackupPlanLifecycleDetails;
 };
 
-export const AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails: Schema_Codec<AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails> =>
-      Schema_Struct({
-        DeviceName: Schema_optionalKey(
+export const AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails: Codec<AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails> =>
+      Struct({
+        DeviceName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Ebs: Schema_optionalKey(
+        Ebs: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataBlockDeviceMappingSetEbsDetails,
           ),
         ),
-        NoDevice: Schema_optionalKey(
+        NoDevice: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VirtualName: Schema_optionalKey(
+        VirtualName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -13664,14 +13747,14 @@ export type AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails = {
   readonly VirtualName?: typeof Schema_String.Type;
 };
 
-export const AwsEc2LaunchTemplateDataCapacityReservationSpecificationDetails: Schema_Codec<AwsEc2LaunchTemplateDataCapacityReservationSpecificationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2LaunchTemplateDataCapacityReservationSpecificationDetails> =>
-      Schema_Struct({
-        CapacityReservationPreference: Schema_optionalKey(
+export const AwsEc2LaunchTemplateDataCapacityReservationSpecificationDetails: Codec<AwsEc2LaunchTemplateDataCapacityReservationSpecificationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2LaunchTemplateDataCapacityReservationSpecificationDetails> =>
+      Struct({
+        CapacityReservationPreference: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CapacityReservationTarget: Schema_optionalKey(
+        CapacityReservationTarget: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataCapacityReservationSpecificationCapacityReservationTargetDetails,
           ),
@@ -13687,14 +13770,14 @@ export type AwsEc2LaunchTemplateDataCapacityReservationSpecificationDetails = {
   readonly CapacityReservationTarget?: AwsEc2LaunchTemplateDataCapacityReservationSpecificationCapacityReservationTargetDetails;
 };
 
-export const AwsEc2LaunchTemplateDataInstanceMarketOptionsDetails: Schema_Codec<AwsEc2LaunchTemplateDataInstanceMarketOptionsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2LaunchTemplateDataInstanceMarketOptionsDetails> =>
-      Schema_Struct({
-        MarketType: Schema_optionalKey(
+export const AwsEc2LaunchTemplateDataInstanceMarketOptionsDetails: Codec<AwsEc2LaunchTemplateDataInstanceMarketOptionsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2LaunchTemplateDataInstanceMarketOptionsDetails> =>
+      Struct({
+        MarketType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SpotOptions: Schema_optionalKey(
+        SpotOptions: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataInstanceMarketOptionsSpotOptionsDetails,
           ),
@@ -13709,99 +13792,99 @@ export type AwsEc2LaunchTemplateDataInstanceMarketOptionsDetails = {
   readonly SpotOptions?: AwsEc2LaunchTemplateDataInstanceMarketOptionsSpotOptionsDetails;
 };
 
-export const AwsEc2LaunchTemplateDataInstanceRequirementsDetails: Schema_Codec<AwsEc2LaunchTemplateDataInstanceRequirementsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2LaunchTemplateDataInstanceRequirementsDetails> =>
-      Schema_Struct({
-        AcceleratorCount: Schema_optionalKey(
+export const AwsEc2LaunchTemplateDataInstanceRequirementsDetails: Codec<AwsEc2LaunchTemplateDataInstanceRequirementsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2LaunchTemplateDataInstanceRequirementsDetails> =>
+      Struct({
+        AcceleratorCount: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataInstanceRequirementsAcceleratorCountDetails,
           ),
         ),
-        AcceleratorManufacturers: Schema_optionalKey(
+        AcceleratorManufacturers: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        AcceleratorNames: Schema_optionalKey(
+        AcceleratorNames: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        AcceleratorTotalMemoryMiB: Schema_optionalKey(
+        AcceleratorTotalMemoryMiB: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataInstanceRequirementsAcceleratorTotalMemoryMiBDetails,
           ),
         ),
-        AcceleratorTypes: Schema_optionalKey(
+        AcceleratorTypes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        BareMetal: Schema_optionalKey(
+        BareMetal: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        BaselineEbsBandwidthMbps: Schema_optionalKey(
+        BaselineEbsBandwidthMbps: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataInstanceRequirementsBaselineEbsBandwidthMbpsDetails,
           ),
         ),
-        BurstablePerformance: Schema_optionalKey(
+        BurstablePerformance: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CpuManufacturers: Schema_optionalKey(
+        CpuManufacturers: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        ExcludedInstanceTypes: Schema_optionalKey(
+        ExcludedInstanceTypes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        InstanceGenerations: Schema_optionalKey(
+        InstanceGenerations: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        LocalStorage: Schema_optionalKey(
+        LocalStorage: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LocalStorageTypes: Schema_optionalKey(
+        LocalStorageTypes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        MemoryGiBPerVCpu: Schema_optionalKey(
+        MemoryGiBPerVCpu: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataInstanceRequirementsMemoryGiBPerVCpuDetails,
           ),
         ),
-        MemoryMiB: Schema_optionalKey(
+        MemoryMiB: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataInstanceRequirementsMemoryMiBDetails,
           ),
         ),
-        NetworkInterfaceCount: Schema_optionalKey(
+        NetworkInterfaceCount: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataInstanceRequirementsNetworkInterfaceCountDetails,
           ),
         ),
-        OnDemandMaxPricePercentageOverLowestPrice: Schema_optionalKey(
+        OnDemandMaxPricePercentageOverLowestPrice: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        RequireHibernateSupport: Schema_optionalKey(
+        RequireHibernateSupport: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        SpotMaxPricePercentageOverLowestPrice: Schema_optionalKey(
+        SpotMaxPricePercentageOverLowestPrice: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        TotalLocalStorageGB: Schema_optionalKey(
+        TotalLocalStorageGB: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataInstanceRequirementsTotalLocalStorageGBDetails,
           ),
         ),
-        VCpuCount: Schema_optionalKey(
+        VCpuCount: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataInstanceRequirementsVCpuCountDetails,
           ),
@@ -13835,83 +13918,83 @@ export type AwsEc2LaunchTemplateDataInstanceRequirementsDetails = {
   readonly VCpuCount?: AwsEc2LaunchTemplateDataInstanceRequirementsVCpuCountDetails;
 };
 
-export const AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails: Schema_Codec<AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails> =>
-      Schema_Struct({
-        AssociateCarrierIpAddress: Schema_optionalKey(
+export const AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails: Codec<AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails> =>
+      Struct({
+        AssociateCarrierIpAddress: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        AssociatePublicIpAddress: Schema_optionalKey(
+        AssociatePublicIpAddress: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        DeleteOnTermination: Schema_optionalKey(
+        DeleteOnTermination: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DeviceIndex: Schema_optionalKey(
+        DeviceIndex: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Groups: Schema_optionalKey(
+        Groups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        InterfaceType: Schema_optionalKey(
+        InterfaceType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Ipv4PrefixCount: Schema_optionalKey(
+        Ipv4PrefixCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Ipv4Prefixes: Schema_optionalKey(
+        Ipv4Prefixes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEc2LaunchTemplateDataNetworkInterfaceSetIpv4PrefixesDetails,
             ),
           ),
         ),
-        Ipv6AddressCount: Schema_optionalKey(
+        Ipv6AddressCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Ipv6Addresses: Schema_optionalKey(
+        Ipv6Addresses: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEc2LaunchTemplateDataNetworkInterfaceSetIpv6AddressesDetails,
             ),
           ),
         ),
-        Ipv6PrefixCount: Schema_optionalKey(
+        Ipv6PrefixCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Ipv6Prefixes: Schema_optionalKey(
+        Ipv6Prefixes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEc2LaunchTemplateDataNetworkInterfaceSetIpv6PrefixesDetails,
             ),
           ),
         ),
-        NetworkCardIndex: Schema_optionalKey(
+        NetworkCardIndex: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        NetworkInterfaceId: Schema_optionalKey(
+        NetworkInterfaceId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PrivateIpAddress: Schema_optionalKey(
+        PrivateIpAddress: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PrivateIpAddresses: Schema_optionalKey(
+        PrivateIpAddresses: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEc2LaunchTemplateDataNetworkInterfaceSetPrivateIpAddressesDetails,
             ),
           ),
         ),
-        SecondaryPrivateIpAddressCount: Schema_optionalKey(
+        SecondaryPrivateIpAddressCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        SubnetId: Schema_optionalKey(
+        SubnetId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -13941,11 +14024,11 @@ export type AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails = {
   readonly SubnetId?: typeof Schema_String.Type;
 };
 
-export const AwsGuardDutyDetectorDataSourcesKubernetesDetails: Schema_Codec<AwsGuardDutyDetectorDataSourcesKubernetesDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsGuardDutyDetectorDataSourcesKubernetesDetails> =>
-      Schema_Struct({
-        AuditLogs: Schema_optionalKey(
+export const AwsGuardDutyDetectorDataSourcesKubernetesDetails: Codec<AwsGuardDutyDetectorDataSourcesKubernetesDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsGuardDutyDetectorDataSourcesKubernetesDetails> =>
+      Struct({
+        AuditLogs: optionalKey(
           optionalRestJsonMember(
             AwsGuardDutyDetectorDataSourcesKubernetesAuditLogsDetails,
           ),
@@ -13959,11 +14042,11 @@ export type AwsGuardDutyDetectorDataSourcesKubernetesDetails = {
   readonly AuditLogs?: AwsGuardDutyDetectorDataSourcesKubernetesAuditLogsDetails;
 };
 
-export const AwsStepFunctionStateMachineLoggingConfigurationDestinationsDetails: Schema_Codec<AwsStepFunctionStateMachineLoggingConfigurationDestinationsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsStepFunctionStateMachineLoggingConfigurationDestinationsDetails> =>
-      Schema_Struct({
-        CloudWatchLogsLogGroup: Schema_optionalKey(
+export const AwsStepFunctionStateMachineLoggingConfigurationDestinationsDetails: Codec<AwsStepFunctionStateMachineLoggingConfigurationDestinationsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsStepFunctionStateMachineLoggingConfigurationDestinationsDetails> =>
+      Struct({
+        CloudWatchLogsLogGroup: optionalKey(
           optionalRestJsonMember(
             AwsStepFunctionStateMachineLoggingConfigurationDestinationsCloudWatchLogsLogGroupDetails,
           ),
@@ -13979,11 +14062,11 @@ export type AwsStepFunctionStateMachineLoggingConfigurationDestinationsDetails =
     readonly CloudWatchLogsLogGroup?: AwsStepFunctionStateMachineLoggingConfigurationDestinationsCloudWatchLogsLogGroupDetails;
   };
 
-export const AwsAthenaWorkGroupConfigurationResultConfigurationDetails: Schema_Codec<AwsAthenaWorkGroupConfigurationResultConfigurationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsAthenaWorkGroupConfigurationResultConfigurationDetails> =>
-      Schema_Struct({
-        EncryptionConfiguration: Schema_optionalKey(
+export const AwsAthenaWorkGroupConfigurationResultConfigurationDetails: Codec<AwsAthenaWorkGroupConfigurationResultConfigurationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsAthenaWorkGroupConfigurationResultConfigurationDetails> =>
+      Struct({
+        EncryptionConfiguration: optionalKey(
           optionalRestJsonMember(
             AwsAthenaWorkGroupConfigurationResultConfigurationEncryptionConfigurationDetails,
           ),
@@ -13997,16 +14080,16 @@ export type AwsAthenaWorkGroupConfigurationResultConfigurationDetails = {
   readonly EncryptionConfiguration?: AwsAthenaWorkGroupConfigurationResultConfigurationEncryptionConfigurationDetails;
 };
 
-export const AwsEventsEndpointRoutingConfigFailoverConfigDetails: Schema_Codec<AwsEventsEndpointRoutingConfigFailoverConfigDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEventsEndpointRoutingConfigFailoverConfigDetails> =>
-      Schema_Struct({
-        Primary: Schema_optionalKey(
+export const AwsEventsEndpointRoutingConfigFailoverConfigDetails: Codec<AwsEventsEndpointRoutingConfigFailoverConfigDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEventsEndpointRoutingConfigFailoverConfigDetails> =>
+      Struct({
+        Primary: optionalKey(
           optionalRestJsonMember(
             AwsEventsEndpointRoutingConfigFailoverConfigPrimaryDetails,
           ),
         ),
-        Secondary: Schema_optionalKey(
+        Secondary: optionalKey(
           optionalRestJsonMember(
             AwsEventsEndpointRoutingConfigFailoverConfigSecondaryDetails,
           ),
@@ -14021,16 +14104,16 @@ export type AwsEventsEndpointRoutingConfigFailoverConfigDetails = {
   readonly Secondary?: AwsEventsEndpointRoutingConfigFailoverConfigSecondaryDetails;
 };
 
-export const AwsMskClusterClusterInfoEncryptionInfoDetails: Schema_Codec<AwsMskClusterClusterInfoEncryptionInfoDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsMskClusterClusterInfoEncryptionInfoDetails> =>
-      Schema_Struct({
-        EncryptionInTransit: Schema_optionalKey(
+export const AwsMskClusterClusterInfoEncryptionInfoDetails: Codec<AwsMskClusterClusterInfoEncryptionInfoDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsMskClusterClusterInfoEncryptionInfoDetails> =>
+      Struct({
+        EncryptionInTransit: optionalKey(
           optionalRestJsonMember(
             AwsMskClusterClusterInfoEncryptionInfoEncryptionInTransitDetails,
           ),
         ),
-        EncryptionAtRest: Schema_optionalKey(
+        EncryptionAtRest: optionalKey(
           optionalRestJsonMember(
             AwsMskClusterClusterInfoEncryptionInfoEncryptionAtRestDetails,
           ),
@@ -14045,14 +14128,14 @@ export type AwsMskClusterClusterInfoEncryptionInfoDetails = {
   readonly EncryptionAtRest?: AwsMskClusterClusterInfoEncryptionInfoEncryptionAtRestDetails;
 };
 
-export const Page: Schema_Codec<Page> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Page> =>
-    Schema_Struct({
-      PageNumber: Schema_optionalKey(
+export const Page: Codec<Page> = /* @__PURE__ */ suspend(
+  (): Codec<Page> =>
+    Struct({
+      PageNumber: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      LineRange: Schema_optionalKey(optionalRestJsonMember(Range)),
-      OffsetRange: Schema_optionalKey(optionalRestJsonMember(Range)),
+      LineRange: optionalKey(optionalRestJsonMember(Range)),
+      OffsetRange: optionalKey(optionalRestJsonMember(Range)),
     }).annotate({ identifier: "Page" }),
 );
 
@@ -14062,26 +14145,26 @@ export type Page = {
   readonly OffsetRange?: Range;
 };
 
-export const AwsCloudFrontDistributionOriginCustomOriginConfig: Schema_Codec<AwsCloudFrontDistributionOriginCustomOriginConfig> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCloudFrontDistributionOriginCustomOriginConfig> =>
-      Schema_Struct({
-        HttpPort: Schema_optionalKey(
+export const AwsCloudFrontDistributionOriginCustomOriginConfig: Codec<AwsCloudFrontDistributionOriginCustomOriginConfig> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCloudFrontDistributionOriginCustomOriginConfig> =>
+      Struct({
+        HttpPort: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        HttpsPort: Schema_optionalKey(
+        HttpsPort: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        OriginKeepaliveTimeout: Schema_optionalKey(
+        OriginKeepaliveTimeout: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        OriginProtocolPolicy: Schema_optionalKey(
+        OriginProtocolPolicy: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        OriginReadTimeout: Schema_optionalKey(
+        OriginReadTimeout: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        OriginSslProtocols: Schema_optionalKey(
+        OriginSslProtocols: optionalKey(
           optionalRestJsonMember(AwsCloudFrontDistributionOriginSslProtocols),
         ),
       }).annotate({
@@ -14098,11 +14181,11 @@ export type AwsCloudFrontDistributionOriginCustomOriginConfig = {
   readonly OriginSslProtocols?: AwsCloudFrontDistributionOriginSslProtocols;
 };
 
-export const AwsCloudFrontDistributionOriginGroupFailover: Schema_Codec<AwsCloudFrontDistributionOriginGroupFailover> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCloudFrontDistributionOriginGroupFailover> =>
-      Schema_Struct({
-        StatusCodes: Schema_optionalKey(
+export const AwsCloudFrontDistributionOriginGroupFailover: Codec<AwsCloudFrontDistributionOriginGroupFailover> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCloudFrontDistributionOriginGroupFailover> =>
+      Struct({
+        StatusCodes: optionalKey(
           optionalRestJsonMember(
             AwsCloudFrontDistributionOriginGroupFailoverStatusCodes,
           ),
@@ -14116,17 +14199,17 @@ export type AwsCloudFrontDistributionOriginGroupFailover = {
   readonly StatusCodes?: AwsCloudFrontDistributionOriginGroupFailoverStatusCodes;
 };
 
-export const RuleGroupSourceStatefulRulesDetails: Schema_Codec<RuleGroupSourceStatefulRulesDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RuleGroupSourceStatefulRulesDetails> =>
-      Schema_Struct({
-        Action: Schema_optionalKey(
+export const RuleGroupSourceStatefulRulesDetails: Codec<RuleGroupSourceStatefulRulesDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RuleGroupSourceStatefulRulesDetails> =>
+      Struct({
+        Action: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Header: Schema_optionalKey(
+        Header: optionalKey(
           optionalRestJsonMember(RuleGroupSourceStatefulRulesHeaderDetails),
         ),
-        RuleOptions: Schema_optionalKey(
+        RuleOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(RuleGroupSourceStatefulRulesOptionsDetails),
           ),
@@ -14140,11 +14223,11 @@ export type RuleGroupSourceStatefulRulesDetails = {
   readonly RuleOptions?: ReadonlyArray<RuleGroupSourceStatefulRulesOptionsDetails>;
 };
 
-export const AwsWafv2CustomRequestHandlingDetails: Schema_Codec<AwsWafv2CustomRequestHandlingDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafv2CustomRequestHandlingDetails> =>
-      Schema_Struct({
-        InsertHeaders: Schema_optionalKey(
+export const AwsWafv2CustomRequestHandlingDetails: Codec<AwsWafv2CustomRequestHandlingDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafv2CustomRequestHandlingDetails> =>
+      Struct({
+        InsertHeaders: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsWafv2CustomHttpHeader)),
         ),
       }).annotate({ identifier: "AwsWafv2CustomRequestHandlingDetails" }),
@@ -14154,17 +14237,17 @@ export type AwsWafv2CustomRequestHandlingDetails = {
   readonly InsertHeaders?: ReadonlyArray<AwsWafv2CustomHttpHeader>;
 };
 
-export const AwsWafv2CustomResponseDetails: Schema_Codec<AwsWafv2CustomResponseDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafv2CustomResponseDetails> =>
-      Schema_Struct({
-        CustomResponseBodyKey: Schema_optionalKey(
+export const AwsWafv2CustomResponseDetails: Codec<AwsWafv2CustomResponseDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafv2CustomResponseDetails> =>
+      Struct({
+        CustomResponseBodyKey: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ResponseCode: Schema_optionalKey(
+        ResponseCode: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        ResponseHeaders: Schema_optionalKey(
+        ResponseHeaders: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsWafv2CustomHttpHeader)),
         ),
       }).annotate({ identifier: "AwsWafv2CustomResponseDetails" }),
@@ -14176,11 +14259,11 @@ export type AwsWafv2CustomResponseDetails = {
   readonly ResponseHeaders?: ReadonlyArray<AwsWafv2CustomHttpHeader>;
 };
 
-export const AwsGuardDutyDetectorDataSourcesMalwareProtectionScanEc2InstanceWithFindingsDetails: Schema_Codec<AwsGuardDutyDetectorDataSourcesMalwareProtectionScanEc2InstanceWithFindingsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsGuardDutyDetectorDataSourcesMalwareProtectionScanEc2InstanceWithFindingsDetails> =>
-      Schema_Struct({
-        EbsVolumes: Schema_optionalKey(
+export const AwsGuardDutyDetectorDataSourcesMalwareProtectionScanEc2InstanceWithFindingsDetails: Codec<AwsGuardDutyDetectorDataSourcesMalwareProtectionScanEc2InstanceWithFindingsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsGuardDutyDetectorDataSourcesMalwareProtectionScanEc2InstanceWithFindingsDetails> =>
+      Struct({
+        EbsVolumes: optionalKey(
           optionalRestJsonMember(
             AwsGuardDutyDetectorDataSourcesMalwareProtectionScanEc2InstanceWithFindingsEbsVolumesDetails,
           ),
@@ -14196,16 +14279,16 @@ export type AwsGuardDutyDetectorDataSourcesMalwareProtectionScanEc2InstanceWithF
     readonly EbsVolumes?: AwsGuardDutyDetectorDataSourcesMalwareProtectionScanEc2InstanceWithFindingsEbsVolumesDetails;
   };
 
-export const AwsMskClusterClusterInfoClientAuthenticationSaslDetails: Schema_Codec<AwsMskClusterClusterInfoClientAuthenticationSaslDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsMskClusterClusterInfoClientAuthenticationSaslDetails> =>
-      Schema_Struct({
-        Iam: Schema_optionalKey(
+export const AwsMskClusterClusterInfoClientAuthenticationSaslDetails: Codec<AwsMskClusterClusterInfoClientAuthenticationSaslDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsMskClusterClusterInfoClientAuthenticationSaslDetails> =>
+      Struct({
+        Iam: optionalKey(
           optionalRestJsonMember(
             AwsMskClusterClusterInfoClientAuthenticationSaslIamDetails,
           ),
         ),
-        Scram: Schema_optionalKey(
+        Scram: optionalKey(
           optionalRestJsonMember(
             AwsMskClusterClusterInfoClientAuthenticationSaslScramDetails,
           ),
@@ -14220,11 +14303,11 @@ export type AwsMskClusterClusterInfoClientAuthenticationSaslDetails = {
   readonly Scram?: AwsMskClusterClusterInfoClientAuthenticationSaslScramDetails;
 };
 
-export const StatelessCustomPublishMetricAction: Schema_Codec<StatelessCustomPublishMetricAction> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StatelessCustomPublishMetricAction> =>
-      Schema_Struct({
-        Dimensions: Schema_optionalKey(
+export const StatelessCustomPublishMetricAction: Codec<StatelessCustomPublishMetricAction> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StatelessCustomPublishMetricAction> =>
+      Struct({
+        Dimensions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(StatelessCustomPublishMetricActionDimension),
           ),
@@ -14236,19 +14319,19 @@ export type StatelessCustomPublishMetricAction = {
   readonly Dimensions?: ReadonlyArray<StatelessCustomPublishMetricActionDimension>;
 };
 
-export const AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsDetails: Schema_Codec<AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsDetails> =>
-      Schema_Struct({
-        Prefix: Schema_optionalKey(
+export const AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsDetails: Codec<AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsDetails> =>
+      Struct({
+        Prefix: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Tag: Schema_optionalKey(
+        Tag: optionalKey(
           optionalRestJsonMember(
             AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsTagDetails,
           ),
         ),
-        Type: Schema_optionalKey(
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -14264,16 +14347,16 @@ export type AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsD
     readonly Type?: typeof Schema_String.Type;
   };
 
-export const AwsS3BucketNotificationConfigurationS3KeyFilterRule: Schema_Codec<AwsS3BucketNotificationConfigurationS3KeyFilterRule> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketNotificationConfigurationS3KeyFilterRule> =>
-      Schema_Struct({
-        Name: Schema_optionalKey(
+export const AwsS3BucketNotificationConfigurationS3KeyFilterRule: Codec<AwsS3BucketNotificationConfigurationS3KeyFilterRule> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketNotificationConfigurationS3KeyFilterRule> =>
+      Struct({
+        Name: optionalKey(
           optionalRestJsonMember(
             AwsS3BucketNotificationConfigurationS3KeyFilterRuleName,
           ),
         ),
-        Value: Schema_optionalKey(
+        Value: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -14286,42 +14369,42 @@ export type AwsS3BucketNotificationConfigurationS3KeyFilterRule = {
   readonly Value?: typeof Schema_String.Type;
 };
 
-export const RuleGroupSourceStatelessRuleMatchAttributes: Schema_Codec<RuleGroupSourceStatelessRuleMatchAttributes> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RuleGroupSourceStatelessRuleMatchAttributes> =>
-      Schema_Struct({
-        DestinationPorts: Schema_optionalKey(
+export const RuleGroupSourceStatelessRuleMatchAttributes: Codec<RuleGroupSourceStatelessRuleMatchAttributes> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RuleGroupSourceStatelessRuleMatchAttributes> =>
+      Struct({
+        DestinationPorts: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               RuleGroupSourceStatelessRuleMatchAttributesDestinationPorts,
             ),
           ),
         ),
-        Destinations: Schema_optionalKey(
+        Destinations: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               RuleGroupSourceStatelessRuleMatchAttributesDestinations,
             ),
           ),
         ),
-        Protocols: Schema_optionalKey(
+        Protocols: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_Number.check(Schema_isFinite())),
           ),
         ),
-        SourcePorts: Schema_optionalKey(
+        SourcePorts: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               RuleGroupSourceStatelessRuleMatchAttributesSourcePorts,
             ),
           ),
         ),
-        Sources: Schema_optionalKey(
+        Sources: optionalKey(
           optionalRestJsonMember(
             Schema_Array(RuleGroupSourceStatelessRuleMatchAttributesSources),
           ),
         ),
-        TcpFlags: Schema_optionalKey(
+        TcpFlags: optionalKey(
           optionalRestJsonMember(
             Schema_Array(RuleGroupSourceStatelessRuleMatchAttributesTcpFlags),
           ),
@@ -14340,54 +14423,52 @@ export type RuleGroupSourceStatelessRuleMatchAttributes = {
   readonly TcpFlags?: ReadonlyArray<RuleGroupSourceStatelessRuleMatchAttributesTcpFlags>;
 };
 
-export const AwsApiGatewayStageDetails: Schema_Codec<AwsApiGatewayStageDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsApiGatewayStageDetails> =>
-      Schema_Struct({
-        DeploymentId: Schema_optionalKey(
+export const AwsApiGatewayStageDetails: Codec<AwsApiGatewayStageDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsApiGatewayStageDetails> =>
+      Struct({
+        DeploymentId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClientCertificateId: Schema_optionalKey(
+        ClientCertificateId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StageName: Schema_optionalKey(
+        StageName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CacheClusterEnabled: Schema_optionalKey(
+        CacheClusterEnabled: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        CacheClusterSize: Schema_optionalKey(
+        CacheClusterSize: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CacheClusterStatus: Schema_optionalKey(
+        CacheClusterStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        MethodSettings: Schema_optionalKey(
+        MethodSettings: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsApiGatewayMethodSettings)),
         ),
-        Variables: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        DocumentationVersion: Schema_optionalKey(
+        Variables: optionalKey(optionalRestJsonMember(FieldMap)),
+        DocumentationVersion: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AccessLogSettings: Schema_optionalKey(
+        AccessLogSettings: optionalKey(
           optionalRestJsonMember(AwsApiGatewayAccessLogSettings),
         ),
-        CanarySettings: Schema_optionalKey(
+        CanarySettings: optionalKey(
           optionalRestJsonMember(AwsApiGatewayCanarySettings),
         ),
-        TracingEnabled: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        CreatedDate: Schema_optionalKey(
+        TracingEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        CreatedDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LastUpdatedDate: Schema_optionalKey(
+        LastUpdatedDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        WebAclArn: Schema_optionalKey(
+        WebAclArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsApiGatewayStageDetails" }),
@@ -14412,17 +14493,17 @@ export type AwsApiGatewayStageDetails = {
   readonly WebAclArn?: typeof Schema_String.Type;
 };
 
-export const UnprocessedConfigurationPolicyAssociation: Schema_Codec<UnprocessedConfigurationPolicyAssociation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<UnprocessedConfigurationPolicyAssociation> =>
-      Schema_Struct({
-        ConfigurationPolicyAssociationIdentifiers: Schema_optionalKey(
+export const UnprocessedConfigurationPolicyAssociation: Codec<UnprocessedConfigurationPolicyAssociation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<UnprocessedConfigurationPolicyAssociation> =>
+      Struct({
+        ConfigurationPolicyAssociationIdentifiers: optionalKey(
           optionalRestJsonMember(ConfigurationPolicyAssociation),
         ),
-        ErrorCode: Schema_optionalKey(
+        ErrorCode: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ErrorReason: Schema_optionalKey(
+        ErrorReason: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "UnprocessedConfigurationPolicyAssociation" }),
@@ -14434,13 +14515,13 @@ export type UnprocessedConfigurationPolicyAssociation = {
   readonly ErrorReason?: typeof Schema_String.Type;
 };
 
-export const UnprocessedStandardsControlAssociationUpdate: Schema_Codec<UnprocessedStandardsControlAssociationUpdate> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<UnprocessedStandardsControlAssociationUpdate> =>
-      Schema_Struct({
+export const UnprocessedStandardsControlAssociationUpdate: Codec<UnprocessedStandardsControlAssociationUpdate> =
+  /* @__PURE__ */ suspend(
+    (): Codec<UnprocessedStandardsControlAssociationUpdate> =>
+      Struct({
         StandardsControlAssociationUpdate: StandardsControlAssociationUpdate,
         ErrorCode: UnprocessedErrorCode,
-        ErrorReason: Schema_optionalKey(
+        ErrorReason: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -14454,43 +14535,41 @@ export type UnprocessedStandardsControlAssociationUpdate = {
   readonly ErrorReason?: typeof Schema_String.Type;
 };
 
-export const FindingProviderFields: Schema_Codec<FindingProviderFields> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<FindingProviderFields> =>
-      Schema_Struct({
-        Confidence: Schema_optionalKey(
+export const FindingProviderFields: Codec<FindingProviderFields> =
+  /* @__PURE__ */ suspend(
+    (): Codec<FindingProviderFields> =>
+      Struct({
+        Confidence: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(0).annotate({
+              isGreaterThanOrEqualTo(0).annotate({
                 expected: "a value greater than or equal to 0",
               }),
-              Schema_isLessThanOrEqualTo(100).annotate({
+              isLessThanOrEqualTo(100).annotate({
                 expected: "a value less than or equal to 100",
               }),
             ),
           ),
         ),
-        Criticality: Schema_optionalKey(
+        Criticality: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(0).annotate({
+              isGreaterThanOrEqualTo(0).annotate({
                 expected: "a value greater than or equal to 0",
               }),
-              Schema_isLessThanOrEqualTo(100).annotate({
+              isLessThanOrEqualTo(100).annotate({
                 expected: "a value less than or equal to 100",
               }),
             ),
           ),
         ),
-        RelatedFindings: Schema_optionalKey(
+        RelatedFindings: optionalKey(
           optionalRestJsonMember(Schema_Array(RelatedFinding)),
         ),
-        Severity: Schema_optionalKey(
-          optionalRestJsonMember(FindingProviderSeverity),
-        ),
-        Types: Schema_optionalKey(
+        Severity: optionalKey(optionalRestJsonMember(FindingProviderSeverity)),
+        Types: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
@@ -14506,49 +14585,49 @@ export type FindingProviderFields = {
   readonly Types?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const AutomationRulesFindingFieldsUpdate: Schema_Codec<AutomationRulesFindingFieldsUpdate> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AutomationRulesFindingFieldsUpdate> =>
-      Schema_Struct({
-        Note: Schema_optionalKey(optionalRestJsonMember(NoteUpdate)),
-        Severity: Schema_optionalKey(optionalRestJsonMember(SeverityUpdate)),
-        VerificationState: Schema_optionalKey(
+export const AutomationRulesFindingFieldsUpdate: Codec<AutomationRulesFindingFieldsUpdate> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AutomationRulesFindingFieldsUpdate> =>
+      Struct({
+        Note: optionalKey(optionalRestJsonMember(NoteUpdate)),
+        Severity: optionalKey(optionalRestJsonMember(SeverityUpdate)),
+        VerificationState: optionalKey(
           optionalRestJsonMember(VerificationState),
         ),
-        Confidence: Schema_optionalKey(
+        Confidence: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(0).annotate({
+              isGreaterThanOrEqualTo(0).annotate({
                 expected: "a value greater than or equal to 0",
               }),
-              Schema_isLessThanOrEqualTo(100).annotate({
+              isLessThanOrEqualTo(100).annotate({
                 expected: "a value less than or equal to 100",
               }),
             ),
           ),
         ),
-        Criticality: Schema_optionalKey(
+        Criticality: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(0).annotate({
+              isGreaterThanOrEqualTo(0).annotate({
                 expected: "a value greater than or equal to 0",
               }),
-              Schema_isLessThanOrEqualTo(100).annotate({
+              isLessThanOrEqualTo(100).annotate({
                 expected: "a value less than or equal to 100",
               }),
             ),
           ),
         ),
-        Types: Schema_optionalKey(
+        Types: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        UserDefinedFields: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        Workflow: Schema_optionalKey(optionalRestJsonMember(WorkflowUpdate)),
-        RelatedFindings: Schema_optionalKey(
+        UserDefinedFields: optionalKey(optionalRestJsonMember(FieldMap)),
+        Workflow: optionalKey(optionalRestJsonMember(WorkflowUpdate)),
+        RelatedFindings: optionalKey(
           optionalRestJsonMember(Schema_Array(RelatedFinding)),
         ),
       }).annotate({ identifier: "AutomationRulesFindingFieldsUpdate" }),
@@ -14566,47 +14645,47 @@ export type AutomationRulesFindingFieldsUpdate = {
   readonly RelatedFindings?: ReadonlyArray<RelatedFinding>;
 };
 
-export const AutomationRulesMetadataV2: Schema_Codec<AutomationRulesMetadataV2> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AutomationRulesMetadataV2> =>
-      Schema_Struct({
-        RuleArn: Schema_optionalKey(
+export const AutomationRulesMetadataV2: Codec<AutomationRulesMetadataV2> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AutomationRulesMetadataV2> =>
+      Struct({
+        RuleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleId: Schema_optionalKey(
+        RuleId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleOrder: Schema_optionalKey(
+        RuleOrder: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "float" }).check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
+              isGreaterThanOrEqualTo(1).annotate({
                 expected: "a value greater than or equal to 1",
               }),
-              Schema_isLessThanOrEqualTo(1000).annotate({
+              isLessThanOrEqualTo(1000).annotate({
                 expected: "a value less than or equal to 1000",
               }),
             ),
           ),
         ),
-        RuleName: Schema_optionalKey(
+        RuleName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleStatus: Schema_optionalKey(optionalRestJsonMember(RuleStatusV2)),
-        Description: Schema_optionalKey(
+        RuleStatus: optionalKey(optionalRestJsonMember(RuleStatusV2)),
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Actions: Schema_optionalKey(
+        Actions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AutomationRulesActionTypeObjectV2),
           ),
         ),
-        CreatedAt: Schema_optionalKey(
+        CreatedAt: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "date-time" }),
           ),
         ),
-        UpdatedAt: Schema_optionalKey(
+        UpdatedAt: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "date-time" }),
           ),
@@ -14626,18 +14705,18 @@ export type AutomationRulesMetadataV2 = {
   readonly UpdatedAt?: typeof Schema_String.Type;
 };
 
-export const AutomationRulesActionV2: Schema_Codec<AutomationRulesActionV2> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AutomationRulesActionV2> =>
-      Schema_Struct({
+export const AutomationRulesActionV2: Codec<AutomationRulesActionV2> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AutomationRulesActionV2> =>
+      Struct({
         Type: AutomationRulesActionTypeV2,
-        FindingFieldsUpdate: Schema_optionalKey(
+        FindingFieldsUpdate: optionalKey(
           optionalRestJsonMember(AutomationRulesFindingFieldsUpdateV2),
         ),
-        ExternalIntegrationConfiguration: Schema_optionalKey(
+        ExternalIntegrationConfiguration: optionalKey(
           optionalRestJsonMember(ExternalIntegrationConfiguration),
         ),
-        ResourceFieldsUpdate: Schema_optionalKey(
+        ResourceFieldsUpdate: optionalKey(
           optionalRestJsonMember(AutomationRulesResourceFieldsUpdateV2),
         ),
       }).annotate({ identifier: "AutomationRulesActionV2" }),
@@ -14650,21 +14729,21 @@ export type AutomationRulesActionV2 = {
   readonly ResourceFieldsUpdate?: AutomationRulesResourceFieldsUpdateV2;
 };
 
-export const StandardsSubscription: Schema_Codec<StandardsSubscription> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StandardsSubscription> =>
-      Schema_Struct({
+export const StandardsSubscription: Codec<StandardsSubscription> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StandardsSubscription> =>
+      Struct({
         StandardsSubscriptionArn: Schema_String.check(schemaPattern),
         StandardsArn: Schema_String.check(schemaPattern),
         StandardsInput: StandardsInputParameterMap,
         StandardsStatus: StandardsStatus,
-        StandardsControlsUpdatable: Schema_optionalKey(
+        StandardsControlsUpdatable: optionalKey(
           optionalRestJsonMember(StandardsControlsUpdatable),
         ),
-        StandardsStatusReason: Schema_optionalKey(
+        StandardsStatusReason: optionalKey(
           optionalRestJsonMember(StandardsStatusReason),
         ),
-        Provider: Schema_optionalKey(optionalRestJsonMember(StandardsProvider)),
+        Provider: optionalKey(optionalRestJsonMember(StandardsProvider)),
       }).annotate({ identifier: "StandardsSubscription" }),
   );
 
@@ -14678,21 +14757,18 @@ export type StandardsSubscription = {
   readonly Provider?: StandardsProvider;
 };
 
-export const NetworkHeader: Schema_Codec<NetworkHeader> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NetworkHeader> =>
-      Schema_Struct({
-        Protocol: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Destination: Schema_optionalKey(
-          optionalRestJsonMember(NetworkPathComponentDetails),
-        ),
-        Source: Schema_optionalKey(
-          optionalRestJsonMember(NetworkPathComponentDetails),
-        ),
-      }).annotate({ identifier: "NetworkHeader" }),
-  );
+export const NetworkHeader: Codec<NetworkHeader> = /* @__PURE__ */ suspend(
+  (): Codec<NetworkHeader> =>
+    Struct({
+      Protocol: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Destination: optionalKey(
+        optionalRestJsonMember(NetworkPathComponentDetails),
+      ),
+      Source: optionalKey(optionalRestJsonMember(NetworkPathComponentDetails)),
+    }).annotate({ identifier: "NetworkHeader" }),
+);
 
 export type NetworkHeader = {
   readonly Protocol?: typeof Schema_String.Type;
@@ -14700,14 +14776,14 @@ export type NetworkHeader = {
   readonly Source?: NetworkPathComponentDetails;
 };
 
-export const FindingsTrendsStringFilter: Schema_Codec<FindingsTrendsStringFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<FindingsTrendsStringFilter> =>
-      Schema_Struct({
-        FieldName: Schema_optionalKey(
+export const FindingsTrendsStringFilter: Codec<FindingsTrendsStringFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<FindingsTrendsStringFilter> =>
+      Struct({
+        FieldName: optionalKey(
           optionalRestJsonMember(FindingsTrendsStringField),
         ),
-        Filter: Schema_optionalKey(optionalRestJsonMember(StringFilter)),
+        Filter: optionalKey(optionalRestJsonMember(StringFilter)),
       }).annotate({ identifier: "FindingsTrendsStringFilter" }),
   );
 
@@ -14716,12 +14792,12 @@ export type FindingsTrendsStringFilter = {
   readonly Filter?: StringFilter;
 };
 
-export const OcsfStringFilter: Schema_Codec<OcsfStringFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<OcsfStringFilter> =>
-      Schema_Struct({
-        FieldName: Schema_optionalKey(optionalRestJsonMember(OcsfStringField)),
-        Filter: Schema_optionalKey(optionalRestJsonMember(StringFilter)),
+export const OcsfStringFilter: Codec<OcsfStringFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<OcsfStringFilter> =>
+      Struct({
+        FieldName: optionalKey(optionalRestJsonMember(OcsfStringField)),
+        Filter: optionalKey(optionalRestJsonMember(StringFilter)),
       }).annotate({ identifier: "OcsfStringFilter" }),
   );
 
@@ -14730,14 +14806,14 @@ export type OcsfStringFilter = {
   readonly Filter?: StringFilter;
 };
 
-export const ResourcesTrendsStringFilter: Schema_Codec<ResourcesTrendsStringFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourcesTrendsStringFilter> =>
-      Schema_Struct({
-        FieldName: Schema_optionalKey(
+export const ResourcesTrendsStringFilter: Codec<ResourcesTrendsStringFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ResourcesTrendsStringFilter> =>
+      Struct({
+        FieldName: optionalKey(
           optionalRestJsonMember(ResourcesTrendsStringField),
         ),
-        Filter: Schema_optionalKey(optionalRestJsonMember(StringFilter)),
+        Filter: optionalKey(optionalRestJsonMember(StringFilter)),
       }).annotate({ identifier: "ResourcesTrendsStringFilter" }),
   );
 
@@ -14746,14 +14822,12 @@ export type ResourcesTrendsStringFilter = {
   readonly Filter?: StringFilter;
 };
 
-export const ResourcesStringFilter: Schema_Codec<ResourcesStringFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourcesStringFilter> =>
-      Schema_Struct({
-        FieldName: Schema_optionalKey(
-          optionalRestJsonMember(ResourcesStringField),
-        ),
-        Filter: Schema_optionalKey(optionalRestJsonMember(StringFilter)),
+export const ResourcesStringFilter: Codec<ResourcesStringFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ResourcesStringFilter> =>
+      Struct({
+        FieldName: optionalKey(optionalRestJsonMember(ResourcesStringField)),
+        Filter: optionalKey(optionalRestJsonMember(StringFilter)),
       }).annotate({ identifier: "ResourcesStringFilter" }),
   );
 
@@ -14762,28 +14836,39 @@ export type ResourcesStringFilter = {
   readonly Filter?: StringFilter;
 };
 
-export const OcsfMapFilter: Schema_Codec<OcsfMapFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<OcsfMapFilter> =>
-      Schema_Struct({
-        FieldName: Schema_optionalKey(optionalRestJsonMember(OcsfMapField)),
-        Filter: Schema_optionalKey(optionalRestJsonMember(MapFilter)),
-      }).annotate({ identifier: "OcsfMapFilter" }),
+export const SoftwareStringFilter: Codec<SoftwareStringFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SoftwareStringFilter> =>
+      Struct({
+        FieldName: optionalKey(optionalRestJsonMember(SoftwareStringField)),
+        Filter: optionalKey(optionalRestJsonMember(StringFilter)),
+      }).annotate({ identifier: "SoftwareStringFilter" }),
   );
+
+export type SoftwareStringFilter = {
+  readonly FieldName?: SoftwareStringField;
+  readonly Filter?: StringFilter;
+};
+
+export const OcsfMapFilter: Codec<OcsfMapFilter> = /* @__PURE__ */ suspend(
+  (): Codec<OcsfMapFilter> =>
+    Struct({
+      FieldName: optionalKey(optionalRestJsonMember(OcsfMapField)),
+      Filter: optionalKey(optionalRestJsonMember(MapFilter)),
+    }).annotate({ identifier: "OcsfMapFilter" }),
+);
 
 export type OcsfMapFilter = {
   readonly FieldName?: OcsfMapField;
   readonly Filter?: MapFilter;
 };
 
-export const ResourcesMapFilter: Schema_Codec<ResourcesMapFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourcesMapFilter> =>
-      Schema_Struct({
-        FieldName: Schema_optionalKey(
-          optionalRestJsonMember(ResourcesMapField),
-        ),
-        Filter: Schema_optionalKey(optionalRestJsonMember(MapFilter)),
+export const ResourcesMapFilter: Codec<ResourcesMapFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ResourcesMapFilter> =>
+      Struct({
+        FieldName: optionalKey(optionalRestJsonMember(ResourcesMapField)),
+        Filter: optionalKey(optionalRestJsonMember(MapFilter)),
       }).annotate({ identifier: "ResourcesMapFilter" }),
   );
 
@@ -14792,10 +14877,10 @@ export type ResourcesMapFilter = {
   readonly Filter?: MapFilter;
 };
 
-export const Features: Schema_Codec<Features> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Features> =>
+export const Features: Codec<Features> = /* @__PURE__ */ suspend(
+  (): Codec<Features> =>
     Schema_Record(Schema_String, FeatureDetail).check(
-      Schema_isPropertyNames(Schema_String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "Features",
         expected: "an object with property names matching the schema",
       }),
@@ -14806,20 +14891,17 @@ export type Features = Readonly<
   Record<typeof Schema_String.Type, FeatureDetail>
 >;
 
-export const CspmHealthCheck: Schema_Codec<CspmHealthCheck> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<CspmHealthCheck> =>
-      Schema_Struct({
-        ConnectorStatus: CspmConnectorStatus,
-        Message: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        LastCheckedAt: Schema_String.annotate({ format: "date-time" }),
-        Issues: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(HealthIssue)),
-        ),
-      }).annotate({ identifier: "CspmHealthCheck" }),
-  );
+export const CspmHealthCheck: Codec<CspmHealthCheck> = /* @__PURE__ */ suspend(
+  (): Codec<CspmHealthCheck> =>
+    Struct({
+      ConnectorStatus: CspmConnectorStatus,
+      Message: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      LastCheckedAt: Schema_String.annotate({ format: "date-time" }),
+      Issues: optionalKey(optionalRestJsonMember(Schema_Array(HealthIssue))),
+    }).annotate({ identifier: "CspmHealthCheck" }),
+);
 
 export type CspmHealthCheck = {
   readonly ConnectorStatus: CspmConnectorStatus;
@@ -14828,20 +14910,17 @@ export type CspmHealthCheck = {
   readonly Issues?: ReadonlyArray<HealthIssue>;
 };
 
-export const HealthCheck: Schema_Codec<HealthCheck> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<HealthCheck> =>
-      Schema_Struct({
-        ConnectorStatus: ConnectorStatus,
-        Message: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        LastCheckedAt: Schema_String.annotate({ format: "date-time" }),
-        Issues: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(HealthIssue)),
-        ),
-      }).annotate({ identifier: "HealthCheck" }),
-  );
+export const HealthCheck: Codec<HealthCheck> = /* @__PURE__ */ suspend(
+  (): Codec<HealthCheck> =>
+    Struct({
+      ConnectorStatus: ConnectorStatus,
+      Message: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      LastCheckedAt: Schema_String.annotate({ format: "date-time" }),
+      Issues: optionalKey(optionalRestJsonMember(Schema_Array(HealthIssue))),
+    }).annotate({ identifier: "HealthCheck" }),
+);
 
 export type HealthCheck = {
   readonly ConnectorStatus: ConnectorStatus;
@@ -14850,12 +14929,12 @@ export type HealthCheck = {
   readonly Issues?: ReadonlyArray<HealthIssue>;
 };
 
-export const ExportOutputSummary: Schema_Codec<ExportOutputSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ExportOutputSummary> =>
-      Schema_Union(
+export const ExportOutputSummary: Codec<ExportOutputSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ExportOutputSummary> =>
+      Union(
         [
-          Schema_Struct({
+          Struct({
             Findings: FindingsOutputSummary,
           }).annotate({ title: "Findings" }),
         ],
@@ -14869,28 +14948,26 @@ export type ExportOutputSummary = {
   readonly Findings: FindingsOutputSummary;
 };
 
-export const FindingHistoryRecord: Schema_Codec<FindingHistoryRecord> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<FindingHistoryRecord> =>
-      Schema_Struct({
-        FindingIdentifier: Schema_optionalKey(
+export const FindingHistoryRecord: Codec<FindingHistoryRecord> =
+  /* @__PURE__ */ suspend(
+    (): Codec<FindingHistoryRecord> =>
+      Struct({
+        FindingIdentifier: optionalKey(
           optionalRestJsonMember(AwsSecurityFindingIdentifier),
         ),
-        UpdateTime: Schema_optionalKey(
+        UpdateTime: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "date-time" }),
           ),
         ),
-        FindingCreated: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        UpdateSource: Schema_optionalKey(
+        FindingCreated: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        UpdateSource: optionalKey(
           optionalRestJsonMember(FindingHistoryUpdateSource),
         ),
-        Updates: Schema_optionalKey(
+        Updates: optionalKey(
           optionalRestJsonMember(Schema_Array(FindingHistoryUpdate)),
         ),
-        NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+        NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       }).annotate({ identifier: "FindingHistoryRecord" }),
   );
 
@@ -14903,10 +14980,10 @@ export type FindingHistoryRecord = {
   readonly NextToken?: typeof Schema_String.Type;
 };
 
-export const TrendsMetricsResult: Schema_Codec<TrendsMetricsResult> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TrendsMetricsResult> =>
-      Schema_Struct({
+export const TrendsMetricsResult: Codec<TrendsMetricsResult> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TrendsMetricsResult> =>
+      Struct({
         Timestamp: Schema_String.annotate({ format: "date-time" }),
         TrendsValues: TrendsValues,
       }).annotate({ identifier: "TrendsMetricsResult" }),
@@ -14917,10 +14994,10 @@ export type TrendsMetricsResult = {
   readonly TrendsValues: TrendsValues;
 };
 
-export const ResourcesTrendsMetricsResult: Schema_Codec<ResourcesTrendsMetricsResult> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourcesTrendsMetricsResult> =>
-      Schema_Struct({
+export const ResourcesTrendsMetricsResult: Codec<ResourcesTrendsMetricsResult> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ResourcesTrendsMetricsResult> =>
+      Struct({
         Timestamp: Schema_String.annotate({ format: "date-time" }),
         TrendsValues: ResourcesTrendsValues,
       }).annotate({ identifier: "ResourcesTrendsMetricsResult" }),
@@ -14931,72 +15008,64 @@ export type ResourcesTrendsMetricsResult = {
   readonly TrendsValues: ResourcesTrendsValues;
 };
 
-export const ResourceResult: Schema_Codec<ResourceResult> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourceResult> =>
-      Schema_Struct({
-        ResourceGuid: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+export const ResourceResult: Codec<ResourceResult> = /* @__PURE__ */ suspend(
+  (): Codec<ResourceResult> =>
+    Struct({
+      ResourceGuid: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      ResourceId: Schema_String.check(schemaPattern),
+      AccountId: Schema_String.check(schemaPattern),
+      AccountName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Region: Schema_String.check(schemaPattern),
+      ResourceProvider: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      ResourceOwnerAccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      ResourceOwnerOrgId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      ResourceCloudPartition: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      ResourceRegion: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      ResourceCategory: optionalKey(optionalRestJsonMember(ResourceCategory)),
+      ResourceType: Schema_String.check(schemaPattern),
+      ResourceName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      ResourceCreationTimeDt: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      ResourceDetailCaptureTimeDt: Schema_String.check(schemaPattern),
+      FindingsSummary: optionalKey(
+        optionalRestJsonMember(Schema_Array(ResourceFindingsSummary)),
+      ),
+      ResourceTags: optionalKey(
+        optionalRestJsonMember(Schema_Array(ResourceTag)),
+      ),
+      ResourceConfig: Json.annotate({ expected: "JSON value" }),
+      ResourceSubCategory: optionalKey(
+        optionalRestJsonMember(ResourceSubCategory),
+      ),
+      DiscoveryType: optionalKey(optionalRestJsonMember(DiscoveryType)),
+      ResourceInfo: optionalKey(optionalRestJsonMember(ResourceInfo)),
+      ResourceCriticality: optionalKey(
+        optionalRestJsonMember(ResourceCriticality),
+      ),
+      CriticalitySources: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(CriticalitySource).check(isMinLength(0), isMaxLength(5)),
         ),
-        ResourceId: Schema_String.check(schemaPattern),
-        AccountId: Schema_String.check(schemaPattern),
-        AccountName: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Region: Schema_String.check(schemaPattern),
-        ResourceProvider: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        ResourceOwnerAccountId: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        ResourceOwnerOrgId: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        ResourceCloudPartition: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        ResourceRegion: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        ResourceCategory: Schema_optionalKey(
-          optionalRestJsonMember(ResourceCategory),
-        ),
-        ResourceType: Schema_String.check(schemaPattern),
-        ResourceName: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        ResourceCreationTimeDt: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        ResourceDetailCaptureTimeDt: Schema_String.check(schemaPattern),
-        FindingsSummary: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(ResourceFindingsSummary)),
-        ),
-        ResourceTags: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(ResourceTag)),
-        ),
-        ResourceConfig: Schema_Json.annotate({ expected: "JSON value" }),
-        ResourceSubCategory: Schema_optionalKey(
-          optionalRestJsonMember(ResourceSubCategory),
-        ),
-        DiscoveryType: Schema_optionalKey(
-          optionalRestJsonMember(DiscoveryType),
-        ),
-        ResourceInfo: Schema_optionalKey(optionalRestJsonMember(ResourceInfo)),
-        ResourceCriticality: Schema_optionalKey(
-          optionalRestJsonMember(ResourceCriticality),
-        ),
-        CriticalitySources: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(CriticalitySource).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(3),
-            ),
-          ),
-        ),
-      }).annotate({ identifier: "ResourceResult" }),
-  );
+      ),
+    }).annotate({ identifier: "ResourceResult" }),
+);
 
 export type ResourceResult = {
   readonly ResourceGuid?: typeof Schema_String.Type;
@@ -15016,7 +15085,7 @@ export type ResourceResult = {
   readonly ResourceDetailCaptureTimeDt: typeof Schema_String.Type;
   readonly FindingsSummary?: ReadonlyArray<ResourceFindingsSummary>;
   readonly ResourceTags?: ReadonlyArray<ResourceTag>;
-  readonly ResourceConfig: typeof Schema_Json.Type;
+  readonly ResourceConfig: typeof Json.Type;
   readonly ResourceSubCategory?: ResourceSubCategory;
   readonly DiscoveryType?: DiscoveryType;
   readonly ResourceInfo?: ResourceInfo;
@@ -15024,15 +15093,15 @@ export type ResourceResult = {
   readonly CriticalitySources?: ReadonlyArray<CriticalitySource>;
 };
 
-export const AccountFreeTrialStatus: Schema_Codec<AccountFreeTrialStatus> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AccountFreeTrialStatus> =>
-      Schema_Struct({
-        AccountId: Schema_String.check(schemaPattern_4),
+export const AccountFreeTrialStatus: Codec<AccountFreeTrialStatus> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AccountFreeTrialStatus> =>
+      Struct({
+        AccountId: Schema_String.check(schemaPattern_8),
         EvaluatedAt: Schema_String.annotate({ format: "date-time" }),
         FreeTrialStatuses: Schema_Array(FreeTrialStatus).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(50),
+          isMinLength(0),
+          isMaxLength(50),
         ),
       }).annotate({ identifier: "AccountFreeTrialStatus" }),
   );
@@ -15043,64 +15112,58 @@ export type AccountFreeTrialStatus = {
   readonly FreeTrialStatuses: ReadonlyArray<FreeTrialStatus>;
 };
 
-export const Parameters: Schema_Codec<Parameters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<Parameters> =>
-      Schema_Record(Schema_String, ParameterConfiguration).check(
-        Schema_isPropertyNames(Schema_String.check(schemaPattern)).annotate({
-          identifier: "Parameters",
-          expected: "an object with property names matching the schema",
-        }),
-      ),
-  );
+export const Parameters: Codec<Parameters> = /* @__PURE__ */ suspend(
+  (): Codec<Parameters> =>
+    Schema_Record(Schema_String, ParameterConfiguration).check(
+      isPropertyNames(Schema_String.check(schemaPattern)).annotate({
+        identifier: "Parameters",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+);
 
 export type Parameters = Readonly<
   Record<typeof Schema_String.Type, ParameterConfiguration>
 >;
 
-export const Vulnerability: Schema_Codec<Vulnerability> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<Vulnerability> =>
-      Schema_Struct({
-        Id: Schema_String.check(schemaPattern),
-        VulnerablePackages: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(SoftwarePackage)),
+export const Vulnerability: Codec<Vulnerability> = /* @__PURE__ */ suspend(
+  (): Codec<Vulnerability> =>
+    Struct({
+      Id: Schema_String.check(schemaPattern),
+      VulnerablePackages: optionalKey(
+        optionalRestJsonMember(Schema_Array(SoftwarePackage)),
+      ),
+      Cvss: optionalKey(optionalRestJsonMember(Schema_Array(Cvss))),
+      RelatedVulnerabilities: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Schema_String.check(schemaPattern)),
         ),
-        Cvss: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Cvss))),
-        RelatedVulnerabilities: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Schema_String.check(schemaPattern)),
-          ),
+      ),
+      Vendor: optionalKey(optionalRestJsonMember(VulnerabilityVendor)),
+      ReferenceUrls: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Schema_String.check(schemaPattern)),
         ),
-        Vendor: Schema_optionalKey(optionalRestJsonMember(VulnerabilityVendor)),
-        ReferenceUrls: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Schema_String.check(schemaPattern)),
-          ),
+      ),
+      FixAvailable: optionalKey(
+        optionalRestJsonMember(VulnerabilityFixAvailable),
+      ),
+      EpssScore: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
-        FixAvailable: Schema_optionalKey(
-          optionalRestJsonMember(VulnerabilityFixAvailable),
-        ),
-        EpssScore: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Number.annotate({ format: "double" }).check(
-              Schema_isFinite(),
-            ),
-          ),
-        ),
-        ExploitAvailable: Schema_optionalKey(
-          optionalRestJsonMember(VulnerabilityExploitAvailable),
-        ),
-        LastKnownExploitAt: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        CodeVulnerabilities: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(VulnerabilityCodeVulnerabilities),
-          ),
-        ),
-      }).annotate({ identifier: "Vulnerability" }),
-  );
+      ),
+      ExploitAvailable: optionalKey(
+        optionalRestJsonMember(VulnerabilityExploitAvailable),
+      ),
+      LastKnownExploitAt: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      CodeVulnerabilities: optionalKey(
+        optionalRestJsonMember(Schema_Array(VulnerabilityCodeVulnerabilities)),
+      ),
+    }).annotate({ identifier: "Vulnerability" }),
+);
 
 export type Vulnerability = {
   readonly Id: typeof Schema_String.Type;
@@ -15116,19 +15179,18 @@ export type Vulnerability = {
   readonly CodeVulnerabilities?: ReadonlyArray<VulnerabilityCodeVulnerabilities>;
 };
 
-export const DateFilter: Schema_Codec<DateFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<DateFilter> =>
-      Schema_Struct({
-        Start: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        End: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        DateRange: Schema_optionalKey(optionalRestJsonMember(DateRange)),
-      }).annotate({ identifier: "DateFilter" }),
-  );
+export const DateFilter: Codec<DateFilter> = /* @__PURE__ */ suspend(
+  (): Codec<DateFilter> =>
+    Struct({
+      Start: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      End: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      DateRange: optionalKey(optionalRestJsonMember(DateRange)),
+    }).annotate({ identifier: "DateFilter" }),
+);
 
 export type DateFilter = {
   readonly Start?: typeof Schema_String.Type;
@@ -15136,15 +15198,15 @@ export type DateFilter = {
   readonly DateRange?: DateRange;
 };
 
-export const AzureProviderConfiguration: Schema_Codec<AzureProviderConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AzureProviderConfiguration> =>
-      Schema_Struct({
+export const AzureProviderConfiguration: Codec<AzureProviderConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AzureProviderConfiguration> =>
+      Struct({
         AWSConfigConnectorArn: Schema_String.check(schemaPattern),
         ScopeConfiguration: AzureScopeConfiguration,
         AzureRegions: Schema_Array(Schema_String.check(schemaPattern)).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(100),
+          isMinLength(1),
+          isMaxLength(100),
         ),
       }).annotate({ identifier: "AzureProviderConfiguration" }),
   );
@@ -15155,18 +15217,17 @@ export type AzureProviderConfiguration = {
   readonly AzureRegions: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const AzureDetail: Schema_Codec<AzureDetail> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AzureDetail> =>
-      Schema_Struct({
-        AWSConfigConnectorArn: Schema_String.check(schemaPattern),
-        ScopeConfiguration: AzureScopeConfiguration,
-        AzureRegions: Schema_Array(Schema_String.check(schemaPattern)).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(100),
-        ),
-      }).annotate({ identifier: "AzureDetail" }),
-  );
+export const AzureDetail: Codec<AzureDetail> = /* @__PURE__ */ suspend(
+  (): Codec<AzureDetail> =>
+    Struct({
+      AWSConfigConnectorArn: Schema_String.check(schemaPattern),
+      ScopeConfiguration: AzureScopeConfiguration,
+      AzureRegions: Schema_Array(Schema_String.check(schemaPattern)).check(
+        isMinLength(1),
+        isMaxLength(100),
+      ),
+    }).annotate({ identifier: "AzureDetail" }),
+);
 
 export type AzureDetail = {
   readonly AWSConfigConnectorArn: typeof Schema_String.Type;
@@ -15174,14 +15235,14 @@ export type AzureDetail = {
   readonly AzureRegions: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const AzureUpdateConfiguration: Schema_Codec<AzureUpdateConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AzureUpdateConfiguration> =>
-      Schema_Struct({
+export const AzureUpdateConfiguration: Codec<AzureUpdateConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AzureUpdateConfiguration> =>
+      Struct({
         ScopeConfiguration: AzureScopeConfiguration,
         AzureRegions: Schema_Array(Schema_String.check(schemaPattern)).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(100),
+          isMinLength(1),
+          isMaxLength(100),
         ),
       }).annotate({ identifier: "AzureUpdateConfiguration" }),
   );
@@ -15191,15 +15252,69 @@ export type AzureUpdateConfiguration = {
   readonly AzureRegions: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const RemediationCompositeFilter: Schema_Codec<RemediationCompositeFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RemediationCompositeFilter> =>
-      Schema_Struct({
-        StringFilters: Schema_optionalKey(
+export const GcpProviderConfiguration: Codec<GcpProviderConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<GcpProviderConfiguration> =>
+      Struct({
+        AWSConfigConnectorArn: Schema_String.check(schemaPattern),
+        ScopeConfiguration: GcpScopeConfiguration,
+        GCPRegions: Schema_Array(Schema_String.check(schemaPattern)).check(
+          isMinLength(1),
+          isMaxLength(256),
+        ),
+      }).annotate({ identifier: "GcpProviderConfiguration" }),
+  );
+
+export type GcpProviderConfiguration = {
+  readonly AWSConfigConnectorArn: typeof Schema_String.Type;
+  readonly ScopeConfiguration: GcpScopeConfiguration;
+  readonly GCPRegions: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const GcpDetail: Codec<GcpDetail> = /* @__PURE__ */ suspend(
+  (): Codec<GcpDetail> =>
+    Struct({
+      AWSConfigConnectorArn: Schema_String.check(schemaPattern),
+      ScopeConfiguration: GcpScopeConfiguration,
+      GCPRegions: Schema_Array(Schema_String.check(schemaPattern)).check(
+        isMinLength(1),
+        isMaxLength(256),
+      ),
+    }).annotate({ identifier: "GcpDetail" }),
+);
+
+export type GcpDetail = {
+  readonly AWSConfigConnectorArn: typeof Schema_String.Type;
+  readonly ScopeConfiguration: GcpScopeConfiguration;
+  readonly GCPRegions: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const GcpUpdateConfiguration: Codec<GcpUpdateConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<GcpUpdateConfiguration> =>
+      Struct({
+        ScopeConfiguration: GcpScopeConfiguration,
+        GCPRegions: Schema_Array(Schema_String.check(schemaPattern)).check(
+          isMinLength(1),
+          isMaxLength(256),
+        ),
+      }).annotate({ identifier: "GcpUpdateConfiguration" }),
+  );
+
+export type GcpUpdateConfiguration = {
+  readonly ScopeConfiguration: GcpScopeConfiguration;
+  readonly GCPRegions: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const RemediationCompositeFilter: Codec<RemediationCompositeFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RemediationCompositeFilter> =>
+      Struct({
+        StringFilters: optionalKey(
           optionalRestJsonMember(
             Schema_Array(RemediationStringFilter).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(2),
+              isMinLength(0),
+              isMaxLength(2),
             ),
           ),
         ),
@@ -15210,10 +15325,10 @@ export type RemediationCompositeFilter = {
   readonly StringFilters?: ReadonlyArray<RemediationStringFilter>;
 };
 
-export const RemediationGuidance: Schema_Codec<RemediationGuidance> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RemediationGuidance> =>
-      Schema_Struct({
+export const RemediationGuidance: Codec<RemediationGuidance> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RemediationGuidance> =>
+      Struct({
         TargetTypeName: Schema_String.check(schemaPattern),
         Pattern: Schema_String.check(schemaPattern),
         Version: Schema_String.check(schemaPattern),
@@ -15234,50 +15349,50 @@ export type RemediationGuidance = {
   readonly Metadata: RemediationGuidanceMetadata;
 };
 
-export const AwsAppSyncGraphQlApiDetails: Schema_Codec<AwsAppSyncGraphQlApiDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsAppSyncGraphQlApiDetails> =>
-      Schema_Struct({
-        ApiId: Schema_optionalKey(
+export const AwsAppSyncGraphQlApiDetails: Codec<AwsAppSyncGraphQlApiDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsAppSyncGraphQlApiDetails> =>
+      Struct({
+        ApiId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Id: Schema_optionalKey(
+        Id: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        OpenIdConnectConfig: Schema_optionalKey(
+        OpenIdConnectConfig: optionalKey(
           optionalRestJsonMember(
             AwsAppSyncGraphQlApiOpenIdConnectConfigDetails,
           ),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LambdaAuthorizerConfig: Schema_optionalKey(
+        LambdaAuthorizerConfig: optionalKey(
           optionalRestJsonMember(
             AwsAppSyncGraphQlApiLambdaAuthorizerConfigDetails,
           ),
         ),
-        XrayEnabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        Arn: Schema_optionalKey(
+        XrayEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Arn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        UserPoolConfig: Schema_optionalKey(
+        UserPoolConfig: optionalKey(
           optionalRestJsonMember(AwsAppSyncGraphQlApiUserPoolConfigDetails),
         ),
-        AuthenticationType: Schema_optionalKey(
+        AuthenticationType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LogConfig: Schema_optionalKey(
+        LogConfig: optionalKey(
           optionalRestJsonMember(AwsAppSyncGraphQlApiLogConfigDetails),
         ),
-        AdditionalAuthenticationProviders: Schema_optionalKey(
+        AdditionalAuthenticationProviders: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsAppSyncGraphQlApiAdditionalAuthenticationProvidersDetails,
             ),
           ),
         ),
-        WafWebAclArn: Schema_optionalKey(
+        WafWebAclArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsAppSyncGraphQlApiDetails" }),
@@ -15298,26 +15413,26 @@ export type AwsAppSyncGraphQlApiDetails = {
   readonly WafWebAclArn?: typeof Schema_String.Type;
 };
 
-export const NetworkConnectionAction: Schema_Codec<NetworkConnectionAction> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NetworkConnectionAction> =>
-      Schema_Struct({
-        ConnectionDirection: Schema_optionalKey(
+export const NetworkConnectionAction: Codec<NetworkConnectionAction> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NetworkConnectionAction> =>
+      Struct({
+        ConnectionDirection: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RemoteIpDetails: Schema_optionalKey(
+        RemoteIpDetails: optionalKey(
           optionalRestJsonMember(ActionRemoteIpDetails),
         ),
-        RemotePortDetails: Schema_optionalKey(
+        RemotePortDetails: optionalKey(
           optionalRestJsonMember(ActionRemotePortDetails),
         ),
-        LocalPortDetails: Schema_optionalKey(
+        LocalPortDetails: optionalKey(
           optionalRestJsonMember(ActionLocalPortDetails),
         ),
-        Protocol: Schema_optionalKey(
+        Protocol: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Blocked: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Blocked: optionalKey(optionalRestJsonMember(Schema_Boolean)),
       }).annotate({ identifier: "NetworkConnectionAction" }),
   );
 
@@ -15330,30 +15445,30 @@ export type NetworkConnectionAction = {
   readonly Blocked?: typeof Schema_Boolean.Type;
 };
 
-export const AwsApiCallAction: Schema_Codec<AwsApiCallAction> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsApiCallAction> =>
-      Schema_Struct({
-        Api: Schema_optionalKey(
+export const AwsApiCallAction: Codec<AwsApiCallAction> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsApiCallAction> =>
+      Struct({
+        Api: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ServiceName: Schema_optionalKey(
+        ServiceName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CallerType: Schema_optionalKey(
+        CallerType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RemoteIpDetails: Schema_optionalKey(
+        RemoteIpDetails: optionalKey(
           optionalRestJsonMember(ActionRemoteIpDetails),
         ),
-        DomainDetails: Schema_optionalKey(
+        DomainDetails: optionalKey(
           optionalRestJsonMember(AwsApiCallActionDomainDetails),
         ),
-        AffectedResources: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        FirstSeen: Schema_optionalKey(
+        AffectedResources: optionalKey(optionalRestJsonMember(FieldMap)),
+        FirstSeen: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LastSeen: Schema_optionalKey(
+        LastSeen: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsApiCallAction" }),
@@ -15370,21 +15485,18 @@ export type AwsApiCallAction = {
   readonly LastSeen?: typeof Schema_String.Type;
 };
 
-export const PortProbeDetail: Schema_Codec<PortProbeDetail> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PortProbeDetail> =>
-      Schema_Struct({
-        LocalPortDetails: Schema_optionalKey(
-          optionalRestJsonMember(ActionLocalPortDetails),
-        ),
-        LocalIpDetails: Schema_optionalKey(
-          optionalRestJsonMember(ActionLocalIpDetails),
-        ),
-        RemoteIpDetails: Schema_optionalKey(
-          optionalRestJsonMember(ActionRemoteIpDetails),
-        ),
-      }).annotate({ identifier: "PortProbeDetail" }),
-  );
+export const PortProbeDetail: Codec<PortProbeDetail> = /* @__PURE__ */ suspend(
+  (): Codec<PortProbeDetail> =>
+    Struct({
+      LocalPortDetails: optionalKey(
+        optionalRestJsonMember(ActionLocalPortDetails),
+      ),
+      LocalIpDetails: optionalKey(optionalRestJsonMember(ActionLocalIpDetails)),
+      RemoteIpDetails: optionalKey(
+        optionalRestJsonMember(ActionRemoteIpDetails),
+      ),
+    }).annotate({ identifier: "PortProbeDetail" }),
+);
 
 export type PortProbeDetail = {
   readonly LocalPortDetails?: ActionLocalPortDetails;
@@ -15392,10 +15504,10 @@ export type PortProbeDetail = {
   readonly RemoteIpDetails?: ActionRemoteIpDetails;
 };
 
-export const ParameterDefinition: Schema_Codec<ParameterDefinition> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ParameterDefinition> =>
-      Schema_Struct({
+export const ParameterDefinition: Codec<ParameterDefinition> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ParameterDefinition> =>
+      Struct({
         Description: Schema_String.check(schemaPattern),
         ConfigurationOptions: ConfigurationOptions,
       }).annotate({ identifier: "ParameterDefinition" }),
@@ -15406,37 +15518,35 @@ export type ParameterDefinition = {
   readonly ConfigurationOptions: ConfigurationOptions;
 };
 
-export const AwsCodeBuildProjectDetails: Schema_Codec<AwsCodeBuildProjectDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCodeBuildProjectDetails> =>
-      Schema_Struct({
-        EncryptionKey: Schema_optionalKey(
+export const AwsCodeBuildProjectDetails: Codec<AwsCodeBuildProjectDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCodeBuildProjectDetails> =>
+      Struct({
+        EncryptionKey: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Artifacts: Schema_optionalKey(
+        Artifacts: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsCodeBuildProjectArtifactsDetails),
           ),
         ),
-        Environment: Schema_optionalKey(
+        Environment: optionalKey(
           optionalRestJsonMember(AwsCodeBuildProjectEnvironment),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Source: Schema_optionalKey(
-          optionalRestJsonMember(AwsCodeBuildProjectSource),
-        ),
-        ServiceRole: Schema_optionalKey(
+        Source: optionalKey(optionalRestJsonMember(AwsCodeBuildProjectSource)),
+        ServiceRole: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LogsConfig: Schema_optionalKey(
+        LogsConfig: optionalKey(
           optionalRestJsonMember(AwsCodeBuildProjectLogsConfigDetails),
         ),
-        VpcConfig: Schema_optionalKey(
+        VpcConfig: optionalKey(
           optionalRestJsonMember(AwsCodeBuildProjectVpcConfig),
         ),
-        SecondaryArtifacts: Schema_optionalKey(
+        SecondaryArtifacts: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsCodeBuildProjectArtifactsDetails),
           ),
@@ -15456,26 +15566,26 @@ export type AwsCodeBuildProjectDetails = {
   readonly SecondaryArtifacts?: ReadonlyArray<AwsCodeBuildProjectArtifactsDetails>;
 };
 
-export const AwsEc2SecurityGroupDetails: Schema_Codec<AwsEc2SecurityGroupDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2SecurityGroupDetails> =>
-      Schema_Struct({
-        GroupName: Schema_optionalKey(
+export const AwsEc2SecurityGroupDetails: Codec<AwsEc2SecurityGroupDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2SecurityGroupDetails> =>
+      Struct({
+        GroupName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        GroupId: Schema_optionalKey(
+        GroupId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        OwnerId: Schema_optionalKey(
+        OwnerId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IpPermissions: Schema_optionalKey(
+        IpPermissions: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsEc2SecurityGroupIpPermission)),
         ),
-        IpPermissionsEgress: Schema_optionalKey(
+        IpPermissionsEgress: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsEc2SecurityGroupIpPermission)),
         ),
       }).annotate({ identifier: "AwsEc2SecurityGroupDetails" }),
@@ -15490,24 +15600,24 @@ export type AwsEc2SecurityGroupDetails = {
   readonly IpPermissionsEgress?: ReadonlyArray<AwsEc2SecurityGroupIpPermission>;
 };
 
-export const AwsEc2NetworkAclDetails: Schema_Codec<AwsEc2NetworkAclDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2NetworkAclDetails> =>
-      Schema_Struct({
-        IsDefault: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        NetworkAclId: Schema_optionalKey(
+export const AwsEc2NetworkAclDetails: Codec<AwsEc2NetworkAclDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2NetworkAclDetails> =>
+      Struct({
+        IsDefault: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        NetworkAclId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        OwnerId: Schema_optionalKey(
+        OwnerId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Associations: Schema_optionalKey(
+        Associations: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsEc2NetworkAclAssociation)),
         ),
-        Entries: Schema_optionalKey(
+        Entries: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsEc2NetworkAclEntry)),
         ),
       }).annotate({ identifier: "AwsEc2NetworkAclDetails" }),
@@ -15522,49 +15632,49 @@ export type AwsEc2NetworkAclDetails = {
   readonly Entries?: ReadonlyArray<AwsEc2NetworkAclEntry>;
 };
 
-export const AwsElasticsearchDomainDetails: Schema_Codec<AwsElasticsearchDomainDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsElasticsearchDomainDetails> =>
-      Schema_Struct({
-        AccessPolicies: Schema_optionalKey(
+export const AwsElasticsearchDomainDetails: Codec<AwsElasticsearchDomainDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsElasticsearchDomainDetails> =>
+      Struct({
+        AccessPolicies: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DomainEndpointOptions: Schema_optionalKey(
+        DomainEndpointOptions: optionalKey(
           optionalRestJsonMember(AwsElasticsearchDomainDomainEndpointOptions),
         ),
-        DomainId: Schema_optionalKey(
+        DomainId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DomainName: Schema_optionalKey(
+        DomainName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Endpoint: Schema_optionalKey(
+        Endpoint: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Endpoints: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        ElasticsearchVersion: Schema_optionalKey(
+        Endpoints: optionalKey(optionalRestJsonMember(FieldMap)),
+        ElasticsearchVersion: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ElasticsearchClusterConfig: Schema_optionalKey(
+        ElasticsearchClusterConfig: optionalKey(
           optionalRestJsonMember(
             AwsElasticsearchDomainElasticsearchClusterConfigDetails,
           ),
         ),
-        EncryptionAtRestOptions: Schema_optionalKey(
+        EncryptionAtRestOptions: optionalKey(
           optionalRestJsonMember(AwsElasticsearchDomainEncryptionAtRestOptions),
         ),
-        LogPublishingOptions: Schema_optionalKey(
+        LogPublishingOptions: optionalKey(
           optionalRestJsonMember(AwsElasticsearchDomainLogPublishingOptions),
         ),
-        NodeToNodeEncryptionOptions: Schema_optionalKey(
+        NodeToNodeEncryptionOptions: optionalKey(
           optionalRestJsonMember(
             AwsElasticsearchDomainNodeToNodeEncryptionOptions,
           ),
         ),
-        ServiceSoftwareOptions: Schema_optionalKey(
+        ServiceSoftwareOptions: optionalKey(
           optionalRestJsonMember(AwsElasticsearchDomainServiceSoftwareOptions),
         ),
-        VPCOptions: Schema_optionalKey(
+        VPCOptions: optionalKey(
           optionalRestJsonMember(AwsElasticsearchDomainVPCOptions),
         ),
       }).annotate({ identifier: "AwsElasticsearchDomainDetails" }),
@@ -15586,35 +15696,33 @@ export type AwsElasticsearchDomainDetails = {
   readonly VPCOptions?: AwsElasticsearchDomainVPCOptions;
 };
 
-export const AwsIamAccessKeyDetails: Schema_Codec<AwsIamAccessKeyDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsIamAccessKeyDetails> =>
-      Schema_Struct({
-        UserName: Schema_optionalKey(
+export const AwsIamAccessKeyDetails: Codec<AwsIamAccessKeyDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsIamAccessKeyDetails> =>
+      Struct({
+        UserName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Status: Schema_optionalKey(
-          optionalRestJsonMember(AwsIamAccessKeyStatus),
-        ),
-        CreatedAt: Schema_optionalKey(
+        Status: optionalKey(optionalRestJsonMember(AwsIamAccessKeyStatus)),
+        CreatedAt: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PrincipalId: Schema_optionalKey(
+        PrincipalId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PrincipalType: Schema_optionalKey(
+        PrincipalType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PrincipalName: Schema_optionalKey(
+        PrincipalName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AccountId: Schema_optionalKey(
+        AccountId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AccessKeyId: Schema_optionalKey(
+        AccessKeyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SessionContext: Schema_optionalKey(
+        SessionContext: optionalKey(
           optionalRestJsonMember(AwsIamAccessKeySessionContext),
         ),
       }).annotate({ identifier: "AwsIamAccessKeyDetails" }),
@@ -15632,28 +15740,28 @@ export type AwsIamAccessKeyDetails = {
   readonly SessionContext?: AwsIamAccessKeySessionContext;
 };
 
-export const AwsDynamoDbTableReplica: Schema_Codec<AwsDynamoDbTableReplica> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsDynamoDbTableReplica> =>
-      Schema_Struct({
-        GlobalSecondaryIndexes: Schema_optionalKey(
+export const AwsDynamoDbTableReplica: Codec<AwsDynamoDbTableReplica> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsDynamoDbTableReplica> =>
+      Struct({
+        GlobalSecondaryIndexes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsDynamoDbTableReplicaGlobalSecondaryIndex),
           ),
         ),
-        KmsMasterKeyId: Schema_optionalKey(
+        KmsMasterKeyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ProvisionedThroughputOverride: Schema_optionalKey(
+        ProvisionedThroughputOverride: optionalKey(
           optionalRestJsonMember(AwsDynamoDbTableProvisionedThroughputOverride),
         ),
-        RegionName: Schema_optionalKey(
+        RegionName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ReplicaStatus: Schema_optionalKey(
+        ReplicaStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ReplicaStatusDescription: Schema_optionalKey(
+        ReplicaStatusDescription: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsDynamoDbTableReplica" }),
@@ -15668,11 +15776,11 @@ export type AwsDynamoDbTableReplica = {
   readonly ReplicaStatusDescription?: typeof Schema_String.Type;
 };
 
-export const AwsSsmPatchComplianceDetails: Schema_Codec<AwsSsmPatchComplianceDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsSsmPatchComplianceDetails> =>
-      Schema_Struct({
-        Patch: Schema_optionalKey(optionalRestJsonMember(AwsSsmPatch)),
+export const AwsSsmPatchComplianceDetails: Codec<AwsSsmPatchComplianceDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsSsmPatchComplianceDetails> =>
+      Struct({
+        Patch: optionalKey(optionalRestJsonMember(AwsSsmPatch)),
       }).annotate({ identifier: "AwsSsmPatchComplianceDetails" }),
   );
 
@@ -15680,24 +15788,24 @@ export type AwsSsmPatchComplianceDetails = {
   readonly Patch?: AwsSsmPatch;
 };
 
-export const AwsCertificateManagerCertificateRenewalSummary: Schema_Codec<AwsCertificateManagerCertificateRenewalSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCertificateManagerCertificateRenewalSummary> =>
-      Schema_Struct({
-        DomainValidationOptions: Schema_optionalKey(
+export const AwsCertificateManagerCertificateRenewalSummary: Codec<AwsCertificateManagerCertificateRenewalSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCertificateManagerCertificateRenewalSummary> =>
+      Struct({
+        DomainValidationOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsCertificateManagerCertificateDomainValidationOption,
             ),
           ),
         ),
-        RenewalStatus: Schema_optionalKey(
+        RenewalStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RenewalStatusReason: Schema_optionalKey(
+        RenewalStatusReason: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        UpdatedAt: Schema_optionalKey(
+        UpdatedAt: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -15712,148 +15820,144 @@ export type AwsCertificateManagerCertificateRenewalSummary = {
   readonly UpdatedAt?: typeof Schema_String.Type;
 };
 
-export const AwsRedshiftClusterDetails: Schema_Codec<AwsRedshiftClusterDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsRedshiftClusterDetails> =>
-      Schema_Struct({
-        AllowVersionUpgrade: Schema_optionalKey(
+export const AwsRedshiftClusterDetails: Codec<AwsRedshiftClusterDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsRedshiftClusterDetails> =>
+      Struct({
+        AllowVersionUpgrade: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        AutomatedSnapshotRetentionPeriod: Schema_optionalKey(
+        AutomatedSnapshotRetentionPeriod: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        AvailabilityZone: Schema_optionalKey(
+        AvailabilityZone: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClusterAvailabilityStatus: Schema_optionalKey(
+        ClusterAvailabilityStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClusterCreateTime: Schema_optionalKey(
+        ClusterCreateTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClusterIdentifier: Schema_optionalKey(
+        ClusterIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClusterNodes: Schema_optionalKey(
+        ClusterNodes: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRedshiftClusterClusterNode)),
         ),
-        ClusterParameterGroups: Schema_optionalKey(
+        ClusterParameterGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsRedshiftClusterClusterParameterGroup),
           ),
         ),
-        ClusterPublicKey: Schema_optionalKey(
+        ClusterPublicKey: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClusterRevisionNumber: Schema_optionalKey(
+        ClusterRevisionNumber: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClusterSecurityGroups: Schema_optionalKey(
+        ClusterSecurityGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsRedshiftClusterClusterSecurityGroup),
           ),
         ),
-        ClusterSnapshotCopyStatus: Schema_optionalKey(
+        ClusterSnapshotCopyStatus: optionalKey(
           optionalRestJsonMember(AwsRedshiftClusterClusterSnapshotCopyStatus),
         ),
-        ClusterStatus: Schema_optionalKey(
+        ClusterStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClusterSubnetGroupName: Schema_optionalKey(
+        ClusterSubnetGroupName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClusterVersion: Schema_optionalKey(
+        ClusterVersion: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DBName: Schema_optionalKey(
+        DBName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DeferredMaintenanceWindows: Schema_optionalKey(
+        DeferredMaintenanceWindows: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsRedshiftClusterDeferredMaintenanceWindow),
           ),
         ),
-        ElasticIpStatus: Schema_optionalKey(
+        ElasticIpStatus: optionalKey(
           optionalRestJsonMember(AwsRedshiftClusterElasticIpStatus),
         ),
-        ElasticResizeNumberOfNodeOptions: Schema_optionalKey(
+        ElasticResizeNumberOfNodeOptions: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Encrypted: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        Endpoint: Schema_optionalKey(
+        Encrypted: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Endpoint: optionalKey(
           optionalRestJsonMember(AwsRedshiftClusterEndpoint),
         ),
-        EnhancedVpcRouting: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        ExpectedNextSnapshotScheduleTime: Schema_optionalKey(
+        EnhancedVpcRouting: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        ExpectedNextSnapshotScheduleTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ExpectedNextSnapshotScheduleTimeStatus: Schema_optionalKey(
+        ExpectedNextSnapshotScheduleTimeStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        HsmStatus: Schema_optionalKey(
+        HsmStatus: optionalKey(
           optionalRestJsonMember(AwsRedshiftClusterHsmStatus),
         ),
-        IamRoles: Schema_optionalKey(
+        IamRoles: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRedshiftClusterIamRole)),
         ),
-        KmsKeyId: Schema_optionalKey(
+        KmsKeyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        MaintenanceTrackName: Schema_optionalKey(
+        MaintenanceTrackName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ManualSnapshotRetentionPeriod: Schema_optionalKey(
+        ManualSnapshotRetentionPeriod: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        MasterUsername: Schema_optionalKey(
+        MasterUsername: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NextMaintenanceWindowStartTime: Schema_optionalKey(
+        NextMaintenanceWindowStartTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NodeType: Schema_optionalKey(
+        NodeType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NumberOfNodes: Schema_optionalKey(
+        NumberOfNodes: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        PendingActions: Schema_optionalKey(
+        PendingActions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        PendingModifiedValues: Schema_optionalKey(
+        PendingModifiedValues: optionalKey(
           optionalRestJsonMember(AwsRedshiftClusterPendingModifiedValues),
         ),
-        PreferredMaintenanceWindow: Schema_optionalKey(
+        PreferredMaintenanceWindow: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PubliclyAccessible: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        ResizeInfo: Schema_optionalKey(
+        PubliclyAccessible: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        ResizeInfo: optionalKey(
           optionalRestJsonMember(AwsRedshiftClusterResizeInfo),
         ),
-        RestoreStatus: Schema_optionalKey(
+        RestoreStatus: optionalKey(
           optionalRestJsonMember(AwsRedshiftClusterRestoreStatus),
         ),
-        SnapshotScheduleIdentifier: Schema_optionalKey(
+        SnapshotScheduleIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SnapshotScheduleState: Schema_optionalKey(
+        SnapshotScheduleState: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VpcSecurityGroups: Schema_optionalKey(
+        VpcSecurityGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsRedshiftClusterVpcSecurityGroup),
           ),
         ),
-        LoggingStatus: Schema_optionalKey(
+        LoggingStatus: optionalKey(
           optionalRestJsonMember(AwsRedshiftClusterLoggingStatus),
         ),
       }).annotate({ identifier: "AwsRedshiftClusterDetails" }),
@@ -15906,69 +16010,69 @@ export type AwsRedshiftClusterDetails = {
   readonly LoggingStatus?: AwsRedshiftClusterLoggingStatus;
 };
 
-export const AwsElbLoadBalancerDetails: Schema_Codec<AwsElbLoadBalancerDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsElbLoadBalancerDetails> =>
-      Schema_Struct({
-        AvailabilityZones: Schema_optionalKey(
+export const AwsElbLoadBalancerDetails: Codec<AwsElbLoadBalancerDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsElbLoadBalancerDetails> =>
+      Struct({
+        AvailabilityZones: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        BackendServerDescriptions: Schema_optionalKey(
+        BackendServerDescriptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsElbLoadBalancerBackendServerDescription),
           ),
         ),
-        CanonicalHostedZoneName: Schema_optionalKey(
+        CanonicalHostedZoneName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CanonicalHostedZoneNameID: Schema_optionalKey(
+        CanonicalHostedZoneNameID: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CreatedTime: Schema_optionalKey(
+        CreatedTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DnsName: Schema_optionalKey(
+        DnsName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        HealthCheck: Schema_optionalKey(
+        HealthCheck: optionalKey(
           optionalRestJsonMember(AwsElbLoadBalancerHealthCheck),
         ),
-        Instances: Schema_optionalKey(
+        Instances: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsElbLoadBalancerInstance)),
         ),
-        ListenerDescriptions: Schema_optionalKey(
+        ListenerDescriptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsElbLoadBalancerListenerDescription),
           ),
         ),
-        LoadBalancerAttributes: Schema_optionalKey(
+        LoadBalancerAttributes: optionalKey(
           optionalRestJsonMember(AwsElbLoadBalancerAttributes),
         ),
-        LoadBalancerName: Schema_optionalKey(
+        LoadBalancerName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Policies: Schema_optionalKey(
+        Policies: optionalKey(
           optionalRestJsonMember(AwsElbLoadBalancerPolicies),
         ),
-        Scheme: Schema_optionalKey(
+        Scheme: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SecurityGroups: Schema_optionalKey(
+        SecurityGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        SourceSecurityGroup: Schema_optionalKey(
+        SourceSecurityGroup: optionalKey(
           optionalRestJsonMember(AwsElbLoadBalancerSourceSecurityGroup),
         ),
-        Subnets: Schema_optionalKey(
+        Subnets: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsElbLoadBalancerDetails" }),
@@ -15994,44 +16098,44 @@ export type AwsElbLoadBalancerDetails = {
   readonly VpcId?: typeof Schema_String.Type;
 };
 
-export const AwsIamRoleDetails: Schema_Codec<AwsIamRoleDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsIamRoleDetails> =>
-      Schema_Struct({
-        AssumeRolePolicyDocument: Schema_optionalKey(
+export const AwsIamRoleDetails: Codec<AwsIamRoleDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsIamRoleDetails> =>
+      Struct({
+        AssumeRolePolicyDocument: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(131072),
-              schemaPattern_8,
+              isMinLength(1),
+              isMaxCodePoints(131072),
+              schemaPattern_14,
             ),
           ),
         ),
-        AttachedManagedPolicies: Schema_optionalKey(
+        AttachedManagedPolicies: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsIamAttachedManagedPolicy)),
         ),
-        CreateDate: Schema_optionalKey(
+        CreateDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        InstanceProfileList: Schema_optionalKey(
+        InstanceProfileList: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsIamInstanceProfile)),
         ),
-        PermissionsBoundary: Schema_optionalKey(
+        PermissionsBoundary: optionalKey(
           optionalRestJsonMember(AwsIamPermissionsBoundary),
         ),
-        RoleId: Schema_optionalKey(
+        RoleId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RoleName: Schema_optionalKey(
+        RoleName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RolePolicyList: Schema_optionalKey(
+        RolePolicyList: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsIamRolePolicy)),
         ),
-        MaxSessionDuration: Schema_optionalKey(
+        MaxSessionDuration: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Path: Schema_optionalKey(
+        Path: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsIamRoleDetails" }),
@@ -16050,68 +16154,68 @@ export type AwsIamRoleDetails = {
   readonly Path?: typeof Schema_String.Type;
 };
 
-export const AwsLambdaFunctionDetails: Schema_Codec<AwsLambdaFunctionDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsLambdaFunctionDetails> =>
-      Schema_Struct({
-        Code: Schema_optionalKey(optionalRestJsonMember(AwsLambdaFunctionCode)),
-        CodeSha256: Schema_optionalKey(
+export const AwsLambdaFunctionDetails: Codec<AwsLambdaFunctionDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsLambdaFunctionDetails> =>
+      Struct({
+        Code: optionalKey(optionalRestJsonMember(AwsLambdaFunctionCode)),
+        CodeSha256: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DeadLetterConfig: Schema_optionalKey(
+        DeadLetterConfig: optionalKey(
           optionalRestJsonMember(AwsLambdaFunctionDeadLetterConfig),
         ),
-        Environment: Schema_optionalKey(
+        Environment: optionalKey(
           optionalRestJsonMember(AwsLambdaFunctionEnvironment),
         ),
-        FunctionName: Schema_optionalKey(
+        FunctionName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Handler: Schema_optionalKey(
+        Handler: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        KmsKeyArn: Schema_optionalKey(
+        KmsKeyArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LastModified: Schema_optionalKey(
+        LastModified: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Layers: Schema_optionalKey(
+        Layers: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsLambdaFunctionLayer)),
         ),
-        MasterArn: Schema_optionalKey(
+        MasterArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        MemorySize: Schema_optionalKey(
+        MemorySize: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        RevisionId: Schema_optionalKey(
+        RevisionId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Role: Schema_optionalKey(
+        Role: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Runtime: Schema_optionalKey(
+        Runtime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Timeout: Schema_optionalKey(
+        Timeout: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        TracingConfig: Schema_optionalKey(
+        TracingConfig: optionalKey(
           optionalRestJsonMember(AwsLambdaFunctionTracingConfig),
         ),
-        VpcConfig: Schema_optionalKey(
+        VpcConfig: optionalKey(
           optionalRestJsonMember(AwsLambdaFunctionVpcConfig),
         ),
-        Version: Schema_optionalKey(
+        Version: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Architectures: Schema_optionalKey(
+        Architectures: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        PackageType: Schema_optionalKey(
+        PackageType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsLambdaFunctionDetails" }),
@@ -16140,20 +16244,20 @@ export type AwsLambdaFunctionDetails = {
   readonly PackageType?: typeof Schema_String.Type;
 };
 
-export const AwsWafWebAclDetails: Schema_Codec<AwsWafWebAclDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafWebAclDetails> =>
-      Schema_Struct({
-        Name: Schema_optionalKey(
+export const AwsWafWebAclDetails: Codec<AwsWafWebAclDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafWebAclDetails> =>
+      Struct({
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DefaultAction: Schema_optionalKey(
+        DefaultAction: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Rules: Schema_optionalKey(
+        Rules: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsWafWebAclRule)),
         ),
-        WebAclId: Schema_optionalKey(
+        WebAclId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsWafWebAclDetails" }),
@@ -16166,84 +16270,84 @@ export type AwsWafWebAclDetails = {
   readonly WebAclId?: typeof Schema_String.Type;
 };
 
-export const AwsEcsServiceDetails: Schema_Codec<AwsEcsServiceDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsServiceDetails> =>
-      Schema_Struct({
-        CapacityProviderStrategy: Schema_optionalKey(
+export const AwsEcsServiceDetails: Codec<AwsEcsServiceDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsServiceDetails> =>
+      Struct({
+        CapacityProviderStrategy: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEcsServiceCapacityProviderStrategyDetails),
           ),
         ),
-        Cluster: Schema_optionalKey(
+        Cluster: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DeploymentConfiguration: Schema_optionalKey(
+        DeploymentConfiguration: optionalKey(
           optionalRestJsonMember(AwsEcsServiceDeploymentConfigurationDetails),
         ),
-        DeploymentController: Schema_optionalKey(
+        DeploymentController: optionalKey(
           optionalRestJsonMember(AwsEcsServiceDeploymentControllerDetails),
         ),
-        DesiredCount: Schema_optionalKey(
+        DesiredCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        EnableEcsManagedTags: Schema_optionalKey(
+        EnableEcsManagedTags: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        EnableExecuteCommand: Schema_optionalKey(
+        EnableExecuteCommand: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        HealthCheckGracePeriodSeconds: Schema_optionalKey(
+        HealthCheckGracePeriodSeconds: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        LaunchType: Schema_optionalKey(
+        LaunchType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LoadBalancers: Schema_optionalKey(
+        LoadBalancers: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEcsServiceLoadBalancersDetails),
           ),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NetworkConfiguration: Schema_optionalKey(
+        NetworkConfiguration: optionalKey(
           optionalRestJsonMember(AwsEcsServiceNetworkConfigurationDetails),
         ),
-        PlacementConstraints: Schema_optionalKey(
+        PlacementConstraints: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEcsServicePlacementConstraintsDetails),
           ),
         ),
-        PlacementStrategies: Schema_optionalKey(
+        PlacementStrategies: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEcsServicePlacementStrategiesDetails),
           ),
         ),
-        PlatformVersion: Schema_optionalKey(
+        PlatformVersion: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PropagateTags: Schema_optionalKey(
+        PropagateTags: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Role: Schema_optionalKey(
+        Role: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SchedulingStrategy: Schema_optionalKey(
+        SchedulingStrategy: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ServiceArn: Schema_optionalKey(
+        ServiceArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ServiceName: Schema_optionalKey(
+        ServiceName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ServiceRegistries: Schema_optionalKey(
+        ServiceRegistries: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEcsServiceServiceRegistriesDetails),
           ),
         ),
-        TaskDefinition: Schema_optionalKey(
+        TaskDefinition: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEcsServiceDetails" }),
@@ -16274,75 +16378,73 @@ export type AwsEcsServiceDetails = {
   readonly TaskDefinition?: typeof Schema_String.Type;
 };
 
-export const AwsAutoScalingLaunchConfigurationDetails: Schema_Codec<AwsAutoScalingLaunchConfigurationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsAutoScalingLaunchConfigurationDetails> =>
-      Schema_Struct({
-        AssociatePublicIpAddress: Schema_optionalKey(
+export const AwsAutoScalingLaunchConfigurationDetails: Codec<AwsAutoScalingLaunchConfigurationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsAutoScalingLaunchConfigurationDetails> =>
+      Struct({
+        AssociatePublicIpAddress: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        BlockDeviceMappings: Schema_optionalKey(
+        BlockDeviceMappings: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsAutoScalingLaunchConfigurationBlockDeviceMappingsDetails,
             ),
           ),
         ),
-        ClassicLinkVpcId: Schema_optionalKey(
+        ClassicLinkVpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClassicLinkVpcSecurityGroups: Schema_optionalKey(
+        ClassicLinkVpcSecurityGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        CreatedTime: Schema_optionalKey(
+        CreatedTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EbsOptimized: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        IamInstanceProfile: Schema_optionalKey(
+        EbsOptimized: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        IamInstanceProfile: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ImageId: Schema_optionalKey(
+        ImageId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        InstanceMonitoring: Schema_optionalKey(
+        InstanceMonitoring: optionalKey(
           optionalRestJsonMember(
             AwsAutoScalingLaunchConfigurationInstanceMonitoringDetails,
           ),
         ),
-        InstanceType: Schema_optionalKey(
+        InstanceType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        KernelId: Schema_optionalKey(
+        KernelId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        KeyName: Schema_optionalKey(
+        KeyName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LaunchConfigurationName: Schema_optionalKey(
+        LaunchConfigurationName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PlacementTenancy: Schema_optionalKey(
+        PlacementTenancy: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RamdiskId: Schema_optionalKey(
+        RamdiskId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SecurityGroups: Schema_optionalKey(
+        SecurityGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        SpotPrice: Schema_optionalKey(
+        SpotPrice: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        UserData: Schema_optionalKey(
+        UserData: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        MetadataOptions: Schema_optionalKey(
+        MetadataOptions: optionalKey(
           optionalRestJsonMember(
             AwsAutoScalingLaunchConfigurationMetadataOptions,
           ),
@@ -16374,45 +16476,45 @@ export type AwsAutoScalingLaunchConfigurationDetails = {
   readonly MetadataOptions?: AwsAutoScalingLaunchConfigurationMetadataOptions;
 };
 
-export const AwsEc2VpnConnectionDetails: Schema_Codec<AwsEc2VpnConnectionDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2VpnConnectionDetails> =>
-      Schema_Struct({
-        VpnConnectionId: Schema_optionalKey(
+export const AwsEc2VpnConnectionDetails: Codec<AwsEc2VpnConnectionDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2VpnConnectionDetails> =>
+      Struct({
+        VpnConnectionId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        State: Schema_optionalKey(
+        State: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CustomerGatewayId: Schema_optionalKey(
+        CustomerGatewayId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CustomerGatewayConfiguration: Schema_optionalKey(
+        CustomerGatewayConfiguration: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Type: Schema_optionalKey(
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VpnGatewayId: Schema_optionalKey(
+        VpnGatewayId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Category: Schema_optionalKey(
+        Category: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VgwTelemetry: Schema_optionalKey(
+        VgwTelemetry: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEc2VpnConnectionVgwTelemetryDetails),
           ),
         ),
-        Options: Schema_optionalKey(
+        Options: optionalKey(
           optionalRestJsonMember(AwsEc2VpnConnectionOptionsDetails),
         ),
-        Routes: Schema_optionalKey(
+        Routes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEc2VpnConnectionRoutesDetails),
           ),
         ),
-        TransitGatewayId: Schema_optionalKey(
+        TransitGatewayId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEc2VpnConnectionDetails" }),
@@ -16432,63 +16534,63 @@ export type AwsEc2VpnConnectionDetails = {
   readonly TransitGatewayId?: typeof Schema_String.Type;
 };
 
-export const AwsOpenSearchServiceDomainDetails: Schema_Codec<AwsOpenSearchServiceDomainDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsOpenSearchServiceDomainDetails> =>
-      Schema_Struct({
-        Arn: Schema_optionalKey(
+export const AwsOpenSearchServiceDomainDetails: Codec<AwsOpenSearchServiceDomainDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsOpenSearchServiceDomainDetails> =>
+      Struct({
+        Arn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AccessPolicies: Schema_optionalKey(
+        AccessPolicies: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DomainName: Schema_optionalKey(
+        DomainName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Id: Schema_optionalKey(
+        Id: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DomainEndpoint: Schema_optionalKey(
+        DomainEndpoint: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EngineVersion: Schema_optionalKey(
+        EngineVersion: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EncryptionAtRestOptions: Schema_optionalKey(
+        EncryptionAtRestOptions: optionalKey(
           optionalRestJsonMember(
             AwsOpenSearchServiceDomainEncryptionAtRestOptionsDetails,
           ),
         ),
-        NodeToNodeEncryptionOptions: Schema_optionalKey(
+        NodeToNodeEncryptionOptions: optionalKey(
           optionalRestJsonMember(
             AwsOpenSearchServiceDomainNodeToNodeEncryptionOptionsDetails,
           ),
         ),
-        ServiceSoftwareOptions: Schema_optionalKey(
+        ServiceSoftwareOptions: optionalKey(
           optionalRestJsonMember(
             AwsOpenSearchServiceDomainServiceSoftwareOptionsDetails,
           ),
         ),
-        ClusterConfig: Schema_optionalKey(
+        ClusterConfig: optionalKey(
           optionalRestJsonMember(
             AwsOpenSearchServiceDomainClusterConfigDetails,
           ),
         ),
-        DomainEndpointOptions: Schema_optionalKey(
+        DomainEndpointOptions: optionalKey(
           optionalRestJsonMember(
             AwsOpenSearchServiceDomainDomainEndpointOptionsDetails,
           ),
         ),
-        VpcOptions: Schema_optionalKey(
+        VpcOptions: optionalKey(
           optionalRestJsonMember(AwsOpenSearchServiceDomainVpcOptionsDetails),
         ),
-        LogPublishingOptions: Schema_optionalKey(
+        LogPublishingOptions: optionalKey(
           optionalRestJsonMember(
             AwsOpenSearchServiceDomainLogPublishingOptionsDetails,
           ),
         ),
-        DomainEndpoints: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        AdvancedSecurityOptions: Schema_optionalKey(
+        DomainEndpoints: optionalKey(optionalRestJsonMember(FieldMap)),
+        AdvancedSecurityOptions: optionalKey(
           optionalRestJsonMember(
             AwsOpenSearchServiceDomainAdvancedSecurityOptionsDetails,
           ),
@@ -16514,35 +16616,35 @@ export type AwsOpenSearchServiceDomainDetails = {
   readonly AdvancedSecurityOptions?: AwsOpenSearchServiceDomainAdvancedSecurityOptionsDetails;
 };
 
-export const AwsEksClusterDetails: Schema_Codec<AwsEksClusterDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEksClusterDetails> =>
-      Schema_Struct({
-        Arn: Schema_optionalKey(
+export const AwsEksClusterDetails: Codec<AwsEksClusterDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEksClusterDetails> =>
+      Struct({
+        Arn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CertificateAuthorityData: Schema_optionalKey(
+        CertificateAuthorityData: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClusterStatus: Schema_optionalKey(
+        ClusterStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Endpoint: Schema_optionalKey(
+        Endpoint: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ResourcesVpcConfig: Schema_optionalKey(
+        ResourcesVpcConfig: optionalKey(
           optionalRestJsonMember(AwsEksClusterResourcesVpcConfigDetails),
         ),
-        RoleArn: Schema_optionalKey(
+        RoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Version: Schema_optionalKey(
+        Version: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Logging: Schema_optionalKey(
+        Logging: optionalKey(
           optionalRestJsonMember(AwsEksClusterLoggingDetails),
         ),
       }).annotate({ identifier: "AwsEksClusterDetails" }),
@@ -16560,26 +16662,26 @@ export type AwsEksClusterDetails = {
   readonly Logging?: AwsEksClusterLoggingDetails;
 };
 
-export const AwsEfsAccessPointDetails: Schema_Codec<AwsEfsAccessPointDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEfsAccessPointDetails> =>
-      Schema_Struct({
-        AccessPointId: Schema_optionalKey(
+export const AwsEfsAccessPointDetails: Codec<AwsEfsAccessPointDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEfsAccessPointDetails> =>
+      Struct({
+        AccessPointId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Arn: Schema_optionalKey(
+        Arn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClientToken: Schema_optionalKey(
+        ClientToken: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        FileSystemId: Schema_optionalKey(
+        FileSystemId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PosixUser: Schema_optionalKey(
+        PosixUser: optionalKey(
           optionalRestJsonMember(AwsEfsAccessPointPosixUserDetails),
         ),
-        RootDirectory: Schema_optionalKey(
+        RootDirectory: optionalKey(
           optionalRestJsonMember(AwsEfsAccessPointRootDirectoryDetails),
         ),
       }).annotate({ identifier: "AwsEfsAccessPointDetails" }),
@@ -16594,23 +16696,23 @@ export type AwsEfsAccessPointDetails = {
   readonly RootDirectory?: AwsEfsAccessPointRootDirectoryDetails;
 };
 
-export const AwsEc2VpcPeeringConnectionDetails: Schema_Codec<AwsEc2VpcPeeringConnectionDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2VpcPeeringConnectionDetails> =>
-      Schema_Struct({
-        AccepterVpcInfo: Schema_optionalKey(
+export const AwsEc2VpcPeeringConnectionDetails: Codec<AwsEc2VpcPeeringConnectionDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2VpcPeeringConnectionDetails> =>
+      Struct({
+        AccepterVpcInfo: optionalKey(
           optionalRestJsonMember(AwsEc2VpcPeeringConnectionVpcInfoDetails),
         ),
-        ExpirationTime: Schema_optionalKey(
+        ExpirationTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RequesterVpcInfo: Schema_optionalKey(
+        RequesterVpcInfo: optionalKey(
           optionalRestJsonMember(AwsEc2VpcPeeringConnectionVpcInfoDetails),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(AwsEc2VpcPeeringConnectionStatusDetails),
         ),
-        VpcPeeringConnectionId: Schema_optionalKey(
+        VpcPeeringConnectionId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEc2VpcPeeringConnectionDetails" }),
@@ -16624,20 +16726,20 @@ export type AwsEc2VpcPeeringConnectionDetails = {
   readonly VpcPeeringConnectionId?: typeof Schema_String.Type;
 };
 
-export const AwsWafRegionalRuleGroupDetails: Schema_Codec<AwsWafRegionalRuleGroupDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafRegionalRuleGroupDetails> =>
-      Schema_Struct({
-        MetricName: Schema_optionalKey(
+export const AwsWafRegionalRuleGroupDetails: Codec<AwsWafRegionalRuleGroupDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafRegionalRuleGroupDetails> =>
+      Struct({
+        MetricName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleGroupId: Schema_optionalKey(
+        RuleGroupId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Rules: Schema_optionalKey(
+        Rules: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsWafRegionalRuleGroupRulesDetails),
           ),
@@ -16652,25 +16754,25 @@ export type AwsWafRegionalRuleGroupDetails = {
   readonly Rules?: ReadonlyArray<AwsWafRegionalRuleGroupRulesDetails>;
 };
 
-export const AwsWafRegionalWebAclDetails: Schema_Codec<AwsWafRegionalWebAclDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafRegionalWebAclDetails> =>
-      Schema_Struct({
-        DefaultAction: Schema_optionalKey(
+export const AwsWafRegionalWebAclDetails: Codec<AwsWafRegionalWebAclDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafRegionalWebAclDetails> =>
+      Struct({
+        DefaultAction: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        MetricName: Schema_optionalKey(
+        MetricName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RulesList: Schema_optionalKey(
+        RulesList: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsWafRegionalWebAclRulesListDetails),
           ),
         ),
-        WebAclId: Schema_optionalKey(
+        WebAclId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsWafRegionalWebAclDetails" }),
@@ -16684,20 +16786,20 @@ export type AwsWafRegionalWebAclDetails = {
   readonly WebAclId?: typeof Schema_String.Type;
 };
 
-export const AwsWafRuleGroupDetails: Schema_Codec<AwsWafRuleGroupDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafRuleGroupDetails> =>
-      Schema_Struct({
-        MetricName: Schema_optionalKey(
+export const AwsWafRuleGroupDetails: Codec<AwsWafRuleGroupDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafRuleGroupDetails> =>
+      Struct({
+        MetricName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleGroupId: Schema_optionalKey(
+        RuleGroupId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Rules: Schema_optionalKey(
+        Rules: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsWafRuleGroupRulesDetails)),
         ),
       }).annotate({ identifier: "AwsWafRuleGroupDetails" }),
@@ -16710,35 +16812,35 @@ export type AwsWafRuleGroupDetails = {
   readonly Rules?: ReadonlyArray<AwsWafRuleGroupRulesDetails>;
 };
 
-export const AwsEcsTaskDetails: Schema_Codec<AwsEcsTaskDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsTaskDetails> =>
-      Schema_Struct({
-        ClusterArn: Schema_optionalKey(
+export const AwsEcsTaskDetails: Codec<AwsEcsTaskDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsTaskDetails> =>
+      Struct({
+        ClusterArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        TaskDefinitionArn: Schema_optionalKey(
+        TaskDefinitionArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Version: Schema_optionalKey(
+        Version: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CreatedAt: Schema_optionalKey(
+        CreatedAt: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StartedAt: Schema_optionalKey(
+        StartedAt: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StartedBy: Schema_optionalKey(
+        StartedBy: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Group: Schema_optionalKey(
+        Group: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Volumes: Schema_optionalKey(
+        Volumes: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsEcsTaskVolumeDetails)),
         ),
-        Containers: Schema_optionalKey(
+        Containers: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsEcsContainerDetails)),
         ),
       }).annotate({ identifier: "AwsEcsTaskDetails" }),
@@ -16756,26 +16858,26 @@ export type AwsEcsTaskDetails = {
   readonly Containers?: ReadonlyArray<AwsEcsContainerDetails>;
 };
 
-export const AwsEc2RouteTableDetails: Schema_Codec<AwsEc2RouteTableDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2RouteTableDetails> =>
-      Schema_Struct({
-        AssociationSet: Schema_optionalKey(
+export const AwsEc2RouteTableDetails: Codec<AwsEc2RouteTableDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2RouteTableDetails> =>
+      Struct({
+        AssociationSet: optionalKey(
           optionalRestJsonMember(Schema_Array(AssociationSetDetails)),
         ),
-        OwnerId: Schema_optionalKey(
+        OwnerId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PropagatingVgwSet: Schema_optionalKey(
+        PropagatingVgwSet: optionalKey(
           optionalRestJsonMember(Schema_Array(PropagatingVgwSetDetails)),
         ),
-        RouteTableId: Schema_optionalKey(
+        RouteTableId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RouteSet: Schema_optionalKey(
+        RouteSet: optionalKey(
           optionalRestJsonMember(Schema_Array(RouteSetDetails)),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEc2RouteTableDetails" }),
@@ -16790,68 +16892,64 @@ export type AwsEc2RouteTableDetails = {
   readonly VpcId?: typeof Schema_String.Type;
 };
 
-export const AwsAmazonMqBrokerDetails: Schema_Codec<AwsAmazonMqBrokerDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsAmazonMqBrokerDetails> =>
-      Schema_Struct({
-        AuthenticationStrategy: Schema_optionalKey(
+export const AwsAmazonMqBrokerDetails: Codec<AwsAmazonMqBrokerDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsAmazonMqBrokerDetails> =>
+      Struct({
+        AuthenticationStrategy: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AutoMinorVersionUpgrade: Schema_optionalKey(
+        AutoMinorVersionUpgrade: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        BrokerArn: Schema_optionalKey(
+        BrokerArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        BrokerName: Schema_optionalKey(
+        BrokerName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DeploymentMode: Schema_optionalKey(
+        DeploymentMode: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EncryptionOptions: Schema_optionalKey(
+        EncryptionOptions: optionalKey(
           optionalRestJsonMember(AwsAmazonMqBrokerEncryptionOptionsDetails),
         ),
-        EngineType: Schema_optionalKey(
+        EngineType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EngineVersion: Schema_optionalKey(
+        EngineVersion: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        HostInstanceType: Schema_optionalKey(
+        HostInstanceType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        BrokerId: Schema_optionalKey(
+        BrokerId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LdapServerMetadata: Schema_optionalKey(
+        LdapServerMetadata: optionalKey(
           optionalRestJsonMember(AwsAmazonMqBrokerLdapServerMetadataDetails),
         ),
-        Logs: Schema_optionalKey(
-          optionalRestJsonMember(AwsAmazonMqBrokerLogsDetails),
-        ),
-        MaintenanceWindowStartTime: Schema_optionalKey(
+        Logs: optionalKey(optionalRestJsonMember(AwsAmazonMqBrokerLogsDetails)),
+        MaintenanceWindowStartTime: optionalKey(
           optionalRestJsonMember(
             AwsAmazonMqBrokerMaintenanceWindowStartTimeDetails,
           ),
         ),
-        PubliclyAccessible: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        SecurityGroups: Schema_optionalKey(
+        PubliclyAccessible: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        SecurityGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        StorageType: Schema_optionalKey(
+        StorageType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SubnetIds: Schema_optionalKey(
+        SubnetIds: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        Users: Schema_optionalKey(
+        Users: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsAmazonMqBrokerUsersDetails)),
         ),
       }).annotate({ identifier: "AwsAmazonMqBrokerDetails" }),
@@ -16878,22 +16976,22 @@ export type AwsAmazonMqBrokerDetails = {
   readonly Users?: ReadonlyArray<AwsAmazonMqBrokerUsersDetails>;
 };
 
-export const AwsRoute53HostedZoneDetails: Schema_Codec<AwsRoute53HostedZoneDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsRoute53HostedZoneDetails> =>
-      Schema_Struct({
-        HostedZone: Schema_optionalKey(
+export const AwsRoute53HostedZoneDetails: Codec<AwsRoute53HostedZoneDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsRoute53HostedZoneDetails> =>
+      Struct({
+        HostedZone: optionalKey(
           optionalRestJsonMember(AwsRoute53HostedZoneObjectDetails),
         ),
-        Vpcs: Schema_optionalKey(
+        Vpcs: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRoute53HostedZoneVpcDetails)),
         ),
-        NameServers: Schema_optionalKey(
+        NameServers: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        QueryLoggingConfig: Schema_optionalKey(
+        QueryLoggingConfig: optionalKey(
           optionalRestJsonMember(AwsRoute53QueryLoggingConfigDetails),
         ),
       }).annotate({ identifier: "AwsRoute53HostedZoneDetails" }),
@@ -16906,64 +17004,64 @@ export type AwsRoute53HostedZoneDetails = {
   readonly QueryLoggingConfig?: AwsRoute53QueryLoggingConfigDetails;
 };
 
-export const AwsEc2ClientVpnEndpointDetails: Schema_Codec<AwsEc2ClientVpnEndpointDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2ClientVpnEndpointDetails> =>
-      Schema_Struct({
-        ClientVpnEndpointId: Schema_optionalKey(
+export const AwsEc2ClientVpnEndpointDetails: Codec<AwsEc2ClientVpnEndpointDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2ClientVpnEndpointDetails> =>
+      Struct({
+        ClientVpnEndpointId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClientCidrBlock: Schema_optionalKey(
+        ClientCidrBlock: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DnsServer: Schema_optionalKey(
+        DnsServer: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        SplitTunnel: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        TransportProtocol: Schema_optionalKey(
+        SplitTunnel: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        TransportProtocol: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VpnPort: Schema_optionalKey(
+        VpnPort: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        ServerCertificateArn: Schema_optionalKey(
+        ServerCertificateArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AuthenticationOptions: Schema_optionalKey(
+        AuthenticationOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEc2ClientVpnEndpointAuthenticationOptionsDetails),
           ),
         ),
-        ConnectionLogOptions: Schema_optionalKey(
+        ConnectionLogOptions: optionalKey(
           optionalRestJsonMember(
             AwsEc2ClientVpnEndpointConnectionLogOptionsDetails,
           ),
         ),
-        SecurityGroupIdSet: Schema_optionalKey(
+        SecurityGroupIdSet: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SelfServicePortalUrl: Schema_optionalKey(
+        SelfServicePortalUrl: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClientConnectOptions: Schema_optionalKey(
+        ClientConnectOptions: optionalKey(
           optionalRestJsonMember(
             AwsEc2ClientVpnEndpointClientConnectOptionsDetails,
           ),
         ),
-        SessionTimeoutHours: Schema_optionalKey(
+        SessionTimeoutHours: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        ClientLoginBannerOptions: Schema_optionalKey(
+        ClientLoginBannerOptions: optionalKey(
           optionalRestJsonMember(
             AwsEc2ClientVpnEndpointClientLoginBannerOptionsDetails,
           ),
@@ -16990,14 +17088,14 @@ export type AwsEc2ClientVpnEndpointDetails = {
   readonly ClientLoginBannerOptions?: AwsEc2ClientVpnEndpointClientLoginBannerOptionsDetails;
 };
 
-export const Actor: Schema_Codec<Actor> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Actor> =>
-    Schema_Struct({
-      Id: Schema_optionalKey(
+export const Actor: Codec<Actor> = /* @__PURE__ */ suspend(
+  (): Codec<Actor> =>
+    Struct({
+      Id: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      User: Schema_optionalKey(optionalRestJsonMember(ActorUser)),
-      Session: Schema_optionalKey(optionalRestJsonMember(ActorSession)),
+      User: optionalKey(optionalRestJsonMember(ActorUser)),
+      Session: optionalKey(optionalRestJsonMember(ActorSession)),
     }).annotate({ identifier: "Actor" }),
 );
 
@@ -17007,33 +17105,28 @@ export type Actor = {
   readonly Session?: ActorSession;
 };
 
-export const NetworkEndpoint: Schema_Codec<NetworkEndpoint> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NetworkEndpoint> =>
-      Schema_Struct({
-        Id: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Ip: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Domain: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        Port: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-        ),
-        Location: Schema_optionalKey(
-          optionalRestJsonMember(NetworkGeoLocation),
-        ),
-        AutonomousSystem: Schema_optionalKey(
-          optionalRestJsonMember(NetworkAutonomousSystem),
-        ),
-        Connection: Schema_optionalKey(
-          optionalRestJsonMember(NetworkConnection),
-        ),
-      }).annotate({ identifier: "NetworkEndpoint" }),
-  );
+export const NetworkEndpoint: Codec<NetworkEndpoint> = /* @__PURE__ */ suspend(
+  (): Codec<NetworkEndpoint> =>
+    Struct({
+      Id: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Ip: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Domain: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      Port: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      Location: optionalKey(optionalRestJsonMember(NetworkGeoLocation)),
+      AutonomousSystem: optionalKey(
+        optionalRestJsonMember(NetworkAutonomousSystem),
+      ),
+      Connection: optionalKey(optionalRestJsonMember(NetworkConnection)),
+    }).annotate({ identifier: "NetworkEndpoint" }),
+);
 
 export type NetworkEndpoint = {
   readonly Id?: typeof Schema_String.Type;
@@ -17045,16 +17138,16 @@ export type NetworkEndpoint = {
   readonly Connection?: NetworkConnection;
 };
 
-export const AwsAutoScalingAutoScalingGroupMixedInstancesPolicyDetails: Schema_Codec<AwsAutoScalingAutoScalingGroupMixedInstancesPolicyDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsAutoScalingAutoScalingGroupMixedInstancesPolicyDetails> =>
-      Schema_Struct({
-        InstancesDistribution: Schema_optionalKey(
+export const AwsAutoScalingAutoScalingGroupMixedInstancesPolicyDetails: Codec<AwsAutoScalingAutoScalingGroupMixedInstancesPolicyDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsAutoScalingAutoScalingGroupMixedInstancesPolicyDetails> =>
+      Struct({
+        InstancesDistribution: optionalKey(
           optionalRestJsonMember(
             AwsAutoScalingAutoScalingGroupMixedInstancesPolicyInstancesDistributionDetails,
           ),
         ),
-        LaunchTemplate: Schema_optionalKey(
+        LaunchTemplate: optionalKey(
           optionalRestJsonMember(
             AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateDetails,
           ),
@@ -17069,11 +17162,11 @@ export type AwsAutoScalingAutoScalingGroupMixedInstancesPolicyDetails = {
   readonly LaunchTemplate?: AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateDetails;
 };
 
-export const AwsS3BucketServerSideEncryptionConfiguration: Schema_Codec<AwsS3BucketServerSideEncryptionConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketServerSideEncryptionConfiguration> =>
-      Schema_Struct({
-        Rules: Schema_optionalKey(
+export const AwsS3BucketServerSideEncryptionConfiguration: Codec<AwsS3BucketServerSideEncryptionConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketServerSideEncryptionConfiguration> =>
+      Struct({
+        Rules: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsS3BucketServerSideEncryptionRule),
           ),
@@ -17087,20 +17180,20 @@ export type AwsS3BucketServerSideEncryptionConfiguration = {
   readonly Rules?: ReadonlyArray<AwsS3BucketServerSideEncryptionRule>;
 };
 
-export const AwsS3BucketWebsiteConfiguration: Schema_Codec<AwsS3BucketWebsiteConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketWebsiteConfiguration> =>
-      Schema_Struct({
-        ErrorDocument: Schema_optionalKey(
+export const AwsS3BucketWebsiteConfiguration: Codec<AwsS3BucketWebsiteConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketWebsiteConfiguration> =>
+      Struct({
+        ErrorDocument: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IndexDocumentSuffix: Schema_optionalKey(
+        IndexDocumentSuffix: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RedirectAllRequestsTo: Schema_optionalKey(
+        RedirectAllRequestsTo: optionalKey(
           optionalRestJsonMember(AwsS3BucketWebsiteConfigurationRedirectTo),
         ),
-        RoutingRules: Schema_optionalKey(
+        RoutingRules: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsS3BucketWebsiteConfigurationRoutingRule),
           ),
@@ -17115,14 +17208,14 @@ export type AwsS3BucketWebsiteConfiguration = {
   readonly RoutingRules?: ReadonlyArray<AwsS3BucketWebsiteConfigurationRoutingRule>;
 };
 
-export const AwsS3BucketObjectLockConfiguration: Schema_Codec<AwsS3BucketObjectLockConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketObjectLockConfiguration> =>
-      Schema_Struct({
-        ObjectLockEnabled: Schema_optionalKey(
+export const AwsS3BucketObjectLockConfiguration: Codec<AwsS3BucketObjectLockConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketObjectLockConfiguration> =>
+      Struct({
+        ObjectLockEnabled: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Rule: Schema_optionalKey(
+        Rule: optionalKey(
           optionalRestJsonMember(AwsS3BucketObjectLockConfigurationRuleDetails),
         ),
       }).annotate({ identifier: "AwsS3BucketObjectLockConfiguration" }),
@@ -17133,26 +17226,26 @@ export type AwsS3BucketObjectLockConfiguration = {
   readonly Rule?: AwsS3BucketObjectLockConfigurationRuleDetails;
 };
 
-export const AwsRdsDbSubnetGroup: Schema_Codec<AwsRdsDbSubnetGroup> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsRdsDbSubnetGroup> =>
-      Schema_Struct({
-        DbSubnetGroupName: Schema_optionalKey(
+export const AwsRdsDbSubnetGroup: Codec<AwsRdsDbSubnetGroup> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsRdsDbSubnetGroup> =>
+      Struct({
+        DbSubnetGroupName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DbSubnetGroupDescription: Schema_optionalKey(
+        DbSubnetGroupDescription: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VpcId: Schema_optionalKey(
+        VpcId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SubnetGroupStatus: Schema_optionalKey(
+        SubnetGroupStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Subnets: Schema_optionalKey(
+        Subnets: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRdsDbSubnetGroupSubnet)),
         ),
-        DbSubnetGroupArn: Schema_optionalKey(
+        DbSubnetGroupArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsRdsDbSubnetGroup" }),
@@ -17167,11 +17260,11 @@ export type AwsRdsDbSubnetGroup = {
   readonly DbSubnetGroupArn?: typeof Schema_String.Type;
 };
 
-export const AwsEcsClusterConfigurationDetails: Schema_Codec<AwsEcsClusterConfigurationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsClusterConfigurationDetails> =>
-      Schema_Struct({
-        ExecuteCommandConfiguration: Schema_optionalKey(
+export const AwsEcsClusterConfigurationDetails: Codec<AwsEcsClusterConfigurationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsClusterConfigurationDetails> =>
+      Struct({
+        ExecuteCommandConfiguration: optionalKey(
           optionalRestJsonMember(
             AwsEcsClusterConfigurationExecuteCommandConfigurationDetails,
           ),
@@ -17183,183 +17276,179 @@ export type AwsEcsClusterConfigurationDetails = {
   readonly ExecuteCommandConfiguration?: AwsEcsClusterConfigurationExecuteCommandConfigurationDetails;
 };
 
-export const AwsEcsTaskDefinitionContainerDefinitionsDetails: Schema_Codec<AwsEcsTaskDefinitionContainerDefinitionsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsTaskDefinitionContainerDefinitionsDetails> =>
-      Schema_Struct({
-        Command: Schema_optionalKey(
+export const AwsEcsTaskDefinitionContainerDefinitionsDetails: Codec<AwsEcsTaskDefinitionContainerDefinitionsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsTaskDefinitionContainerDefinitionsDetails> =>
+      Struct({
+        Command: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        Cpu: Schema_optionalKey(
+        Cpu: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        DependsOn: Schema_optionalKey(
+        DependsOn: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionContainerDefinitionsDependsOnDetails,
             ),
           ),
         ),
-        DisableNetworking: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        DnsSearchDomains: Schema_optionalKey(
+        DisableNetworking: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        DnsSearchDomains: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        DnsServers: Schema_optionalKey(
+        DnsServers: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        DockerLabels: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        DockerSecurityOptions: Schema_optionalKey(
+        DockerLabels: optionalKey(optionalRestJsonMember(FieldMap)),
+        DockerSecurityOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        EntryPoint: Schema_optionalKey(
+        EntryPoint: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        Environment: Schema_optionalKey(
+        Environment: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionContainerDefinitionsEnvironmentDetails,
             ),
           ),
         ),
-        EnvironmentFiles: Schema_optionalKey(
+        EnvironmentFiles: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionContainerDefinitionsEnvironmentFilesDetails,
             ),
           ),
         ),
-        Essential: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        ExtraHosts: Schema_optionalKey(
+        Essential: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        ExtraHosts: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionContainerDefinitionsExtraHostsDetails,
             ),
           ),
         ),
-        FirelensConfiguration: Schema_optionalKey(
+        FirelensConfiguration: optionalKey(
           optionalRestJsonMember(
             AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails,
           ),
         ),
-        HealthCheck: Schema_optionalKey(
+        HealthCheck: optionalKey(
           optionalRestJsonMember(
             AwsEcsTaskDefinitionContainerDefinitionsHealthCheckDetails,
           ),
         ),
-        Hostname: Schema_optionalKey(
+        Hostname: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Image: Schema_optionalKey(
+        Image: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Interactive: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        Links: Schema_optionalKey(
+        Interactive: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Links: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        LinuxParameters: Schema_optionalKey(
+        LinuxParameters: optionalKey(
           optionalRestJsonMember(
             AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails,
           ),
         ),
-        LogConfiguration: Schema_optionalKey(
+        LogConfiguration: optionalKey(
           optionalRestJsonMember(
             AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails,
           ),
         ),
-        Memory: Schema_optionalKey(
+        Memory: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        MemoryReservation: Schema_optionalKey(
+        MemoryReservation: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        MountPoints: Schema_optionalKey(
+        MountPoints: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionContainerDefinitionsMountPointsDetails,
             ),
           ),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PortMappings: Schema_optionalKey(
+        PortMappings: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionContainerDefinitionsPortMappingsDetails,
             ),
           ),
         ),
-        Privileged: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        PseudoTerminal: Schema_optionalKey(
+        Privileged: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        PseudoTerminal: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        ReadonlyRootFilesystem: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        ReadonlyRootFilesystem: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        RepositoryCredentials: Schema_optionalKey(
+        RepositoryCredentials: optionalKey(
           optionalRestJsonMember(
             AwsEcsTaskDefinitionContainerDefinitionsRepositoryCredentialsDetails,
           ),
         ),
-        ResourceRequirements: Schema_optionalKey(
+        ResourceRequirements: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionContainerDefinitionsResourceRequirementsDetails,
             ),
           ),
         ),
-        Secrets: Schema_optionalKey(
+        Secrets: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionContainerDefinitionsSecretsDetails,
             ),
           ),
         ),
-        StartTimeout: Schema_optionalKey(
+        StartTimeout: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        StopTimeout: Schema_optionalKey(
+        StopTimeout: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        SystemControls: Schema_optionalKey(
+        SystemControls: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionContainerDefinitionsSystemControlsDetails,
             ),
           ),
         ),
-        Ulimits: Schema_optionalKey(
+        Ulimits: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionContainerDefinitionsUlimitsDetails,
             ),
           ),
         ),
-        User: Schema_optionalKey(
+        User: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VolumesFrom: Schema_optionalKey(
+        VolumesFrom: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEcsTaskDefinitionContainerDefinitionsVolumesFromDetails,
             ),
           ),
         ),
-        WorkingDirectory: Schema_optionalKey(
+        WorkingDirectory: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -17409,24 +17498,24 @@ export type AwsEcsTaskDefinitionContainerDefinitionsDetails = {
   readonly WorkingDirectory?: typeof Schema_String.Type;
 };
 
-export const AwsEcsTaskDefinitionVolumesDetails: Schema_Codec<AwsEcsTaskDefinitionVolumesDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsTaskDefinitionVolumesDetails> =>
-      Schema_Struct({
-        DockerVolumeConfiguration: Schema_optionalKey(
+export const AwsEcsTaskDefinitionVolumesDetails: Codec<AwsEcsTaskDefinitionVolumesDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsTaskDefinitionVolumesDetails> =>
+      Struct({
+        DockerVolumeConfiguration: optionalKey(
           optionalRestJsonMember(
             AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails,
           ),
         ),
-        EfsVolumeConfiguration: Schema_optionalKey(
+        EfsVolumeConfiguration: optionalKey(
           optionalRestJsonMember(
             AwsEcsTaskDefinitionVolumesEfsVolumeConfigurationDetails,
           ),
         ),
-        Host: Schema_optionalKey(
+        Host: optionalKey(
           optionalRestJsonMember(AwsEcsTaskDefinitionVolumesHostDetails),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEcsTaskDefinitionVolumesDetails" }),
@@ -17439,37 +17528,37 @@ export type AwsEcsTaskDefinitionVolumesDetails = {
   readonly Name?: typeof Schema_String.Type;
 };
 
-export const AwsBackupBackupPlanRuleDetails: Schema_Codec<AwsBackupBackupPlanRuleDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsBackupBackupPlanRuleDetails> =>
-      Schema_Struct({
-        TargetBackupVault: Schema_optionalKey(
+export const AwsBackupBackupPlanRuleDetails: Codec<AwsBackupBackupPlanRuleDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsBackupBackupPlanRuleDetails> =>
+      Struct({
+        TargetBackupVault: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StartWindowMinutes: Schema_optionalKey(
+        StartWindowMinutes: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        ScheduleExpression: Schema_optionalKey(
+        ScheduleExpression: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleName: Schema_optionalKey(
+        RuleName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleId: Schema_optionalKey(
+        RuleId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EnableContinuousBackup: Schema_optionalKey(
+        EnableContinuousBackup: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        CompletionWindowMinutes: Schema_optionalKey(
+        CompletionWindowMinutes: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        CopyActions: Schema_optionalKey(
+        CopyActions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsBackupBackupPlanRuleCopyActionsDetails),
           ),
         ),
-        Lifecycle: Schema_optionalKey(
+        Lifecycle: optionalKey(
           optionalRestJsonMember(AwsBackupBackupPlanLifecycleDetails),
         ),
       }).annotate({ identifier: "AwsBackupBackupPlanRuleDetails" }),
@@ -17487,134 +17576,130 @@ export type AwsBackupBackupPlanRuleDetails = {
   readonly Lifecycle?: AwsBackupBackupPlanLifecycleDetails;
 };
 
-export const AwsEc2LaunchTemplateDataDetails: Schema_Codec<AwsEc2LaunchTemplateDataDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2LaunchTemplateDataDetails> =>
-      Schema_Struct({
-        BlockDeviceMappingSet: Schema_optionalKey(
+export const AwsEc2LaunchTemplateDataDetails: Codec<AwsEc2LaunchTemplateDataDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2LaunchTemplateDataDetails> =>
+      Struct({
+        BlockDeviceMappingSet: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails),
           ),
         ),
-        CapacityReservationSpecification: Schema_optionalKey(
+        CapacityReservationSpecification: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataCapacityReservationSpecificationDetails,
           ),
         ),
-        CpuOptions: Schema_optionalKey(
+        CpuOptions: optionalKey(
           optionalRestJsonMember(AwsEc2LaunchTemplateDataCpuOptionsDetails),
         ),
-        CreditSpecification: Schema_optionalKey(
+        CreditSpecification: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataCreditSpecificationDetails,
           ),
         ),
-        DisableApiStop: Schema_optionalKey(
+        DisableApiStop: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        DisableApiTermination: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        DisableApiTermination: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        EbsOptimized: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        ElasticGpuSpecificationSet: Schema_optionalKey(
+        EbsOptimized: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        ElasticGpuSpecificationSet: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEc2LaunchTemplateDataElasticGpuSpecificationSetDetails,
             ),
           ),
         ),
-        ElasticInferenceAcceleratorSet: Schema_optionalKey(
+        ElasticInferenceAcceleratorSet: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsEc2LaunchTemplateDataElasticInferenceAcceleratorSetDetails,
             ),
           ),
         ),
-        EnclaveOptions: Schema_optionalKey(
+        EnclaveOptions: optionalKey(
           optionalRestJsonMember(AwsEc2LaunchTemplateDataEnclaveOptionsDetails),
         ),
-        HibernationOptions: Schema_optionalKey(
+        HibernationOptions: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataHibernationOptionsDetails,
           ),
         ),
-        IamInstanceProfile: Schema_optionalKey(
+        IamInstanceProfile: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataIamInstanceProfileDetails,
           ),
         ),
-        ImageId: Schema_optionalKey(
+        ImageId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        InstanceInitiatedShutdownBehavior: Schema_optionalKey(
+        InstanceInitiatedShutdownBehavior: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        InstanceMarketOptions: Schema_optionalKey(
+        InstanceMarketOptions: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataInstanceMarketOptionsDetails,
           ),
         ),
-        InstanceRequirements: Schema_optionalKey(
+        InstanceRequirements: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataInstanceRequirementsDetails,
           ),
         ),
-        InstanceType: Schema_optionalKey(
+        InstanceType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        KernelId: Schema_optionalKey(
+        KernelId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        KeyName: Schema_optionalKey(
+        KeyName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LicenseSet: Schema_optionalKey(
+        LicenseSet: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEc2LaunchTemplateDataLicenseSetDetails),
           ),
         ),
-        MaintenanceOptions: Schema_optionalKey(
+        MaintenanceOptions: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataMaintenanceOptionsDetails,
           ),
         ),
-        MetadataOptions: Schema_optionalKey(
+        MetadataOptions: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataMetadataOptionsDetails,
           ),
         ),
-        Monitoring: Schema_optionalKey(
+        Monitoring: optionalKey(
           optionalRestJsonMember(AwsEc2LaunchTemplateDataMonitoringDetails),
         ),
-        NetworkInterfaceSet: Schema_optionalKey(
+        NetworkInterfaceSet: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails),
           ),
         ),
-        Placement: Schema_optionalKey(
+        Placement: optionalKey(
           optionalRestJsonMember(AwsEc2LaunchTemplateDataPlacementDetails),
         ),
-        PrivateDnsNameOptions: Schema_optionalKey(
+        PrivateDnsNameOptions: optionalKey(
           optionalRestJsonMember(
             AwsEc2LaunchTemplateDataPrivateDnsNameOptionsDetails,
           ),
         ),
-        RamDiskId: Schema_optionalKey(
+        RamDiskId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SecurityGroupIdSet: Schema_optionalKey(
+        SecurityGroupIdSet: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        SecurityGroupSet: Schema_optionalKey(
+        SecurityGroupSet: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        UserData: Schema_optionalKey(
+        UserData: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEc2LaunchTemplateDataDetails" }),
@@ -17653,21 +17738,21 @@ export type AwsEc2LaunchTemplateDataDetails = {
   readonly UserData?: typeof Schema_String.Type;
 };
 
-export const AwsStepFunctionStateMachineLoggingConfigurationDetails: Schema_Codec<AwsStepFunctionStateMachineLoggingConfigurationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsStepFunctionStateMachineLoggingConfigurationDetails> =>
-      Schema_Struct({
-        Destinations: Schema_optionalKey(
+export const AwsStepFunctionStateMachineLoggingConfigurationDetails: Codec<AwsStepFunctionStateMachineLoggingConfigurationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsStepFunctionStateMachineLoggingConfigurationDetails> =>
+      Struct({
+        Destinations: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsStepFunctionStateMachineLoggingConfigurationDestinationsDetails,
             ),
           ),
         ),
-        IncludeExecutionData: Schema_optionalKey(
+        IncludeExecutionData: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        Level: Schema_optionalKey(
+        Level: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -17681,11 +17766,11 @@ export type AwsStepFunctionStateMachineLoggingConfigurationDetails = {
   readonly Level?: typeof Schema_String.Type;
 };
 
-export const AwsAthenaWorkGroupConfigurationDetails: Schema_Codec<AwsAthenaWorkGroupConfigurationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsAthenaWorkGroupConfigurationDetails> =>
-      Schema_Struct({
-        ResultConfiguration: Schema_optionalKey(
+export const AwsAthenaWorkGroupConfigurationDetails: Codec<AwsAthenaWorkGroupConfigurationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsAthenaWorkGroupConfigurationDetails> =>
+      Struct({
+        ResultConfiguration: optionalKey(
           optionalRestJsonMember(
             AwsAthenaWorkGroupConfigurationResultConfigurationDetails,
           ),
@@ -17697,11 +17782,11 @@ export type AwsAthenaWorkGroupConfigurationDetails = {
   readonly ResultConfiguration?: AwsAthenaWorkGroupConfigurationResultConfigurationDetails;
 };
 
-export const AwsEventsEndpointRoutingConfigDetails: Schema_Codec<AwsEventsEndpointRoutingConfigDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEventsEndpointRoutingConfigDetails> =>
-      Schema_Struct({
-        FailoverConfig: Schema_optionalKey(
+export const AwsEventsEndpointRoutingConfigDetails: Codec<AwsEventsEndpointRoutingConfigDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEventsEndpointRoutingConfigDetails> =>
+      Struct({
+        FailoverConfig: optionalKey(
           optionalRestJsonMember(
             AwsEventsEndpointRoutingConfigFailoverConfigDetails,
           ),
@@ -17713,23 +17798,16 @@ export type AwsEventsEndpointRoutingConfigDetails = {
   readonly FailoverConfig?: AwsEventsEndpointRoutingConfigFailoverConfigDetails;
 };
 
-export const Occurrences: Schema_Codec<Occurrences> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<Occurrences> =>
-      Schema_Struct({
-        LineRanges: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(Range)),
-        ),
-        OffsetRanges: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(Range)),
-        ),
-        Pages: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Page))),
-        Records: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(Record1)),
-        ),
-        Cells: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Cell))),
-      }).annotate({ identifier: "Occurrences" }),
-  );
+export const Occurrences: Codec<Occurrences> = /* @__PURE__ */ suspend(
+  (): Codec<Occurrences> =>
+    Struct({
+      LineRanges: optionalKey(optionalRestJsonMember(Schema_Array(Range))),
+      OffsetRanges: optionalKey(optionalRestJsonMember(Schema_Array(Range))),
+      Pages: optionalKey(optionalRestJsonMember(Schema_Array(Page))),
+      Records: optionalKey(optionalRestJsonMember(Schema_Array(Record1))),
+      Cells: optionalKey(optionalRestJsonMember(Schema_Array(Cell))),
+    }).annotate({ identifier: "Occurrences" }),
+);
 
 export type Occurrences = {
   readonly LineRanges?: ReadonlyArray<Range>;
@@ -17739,23 +17817,23 @@ export type Occurrences = {
   readonly Cells?: ReadonlyArray<Cell>;
 };
 
-export const AwsCloudFrontDistributionOriginItem: Schema_Codec<AwsCloudFrontDistributionOriginItem> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCloudFrontDistributionOriginItem> =>
-      Schema_Struct({
-        DomainName: Schema_optionalKey(
+export const AwsCloudFrontDistributionOriginItem: Codec<AwsCloudFrontDistributionOriginItem> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCloudFrontDistributionOriginItem> =>
+      Struct({
+        DomainName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Id: Schema_optionalKey(
+        Id: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        OriginPath: Schema_optionalKey(
+        OriginPath: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        S3OriginConfig: Schema_optionalKey(
+        S3OriginConfig: optionalKey(
           optionalRestJsonMember(AwsCloudFrontDistributionOriginS3OriginConfig),
         ),
-        CustomOriginConfig: Schema_optionalKey(
+        CustomOriginConfig: optionalKey(
           optionalRestJsonMember(
             AwsCloudFrontDistributionOriginCustomOriginConfig,
           ),
@@ -17771,11 +17849,11 @@ export type AwsCloudFrontDistributionOriginItem = {
   readonly CustomOriginConfig?: AwsCloudFrontDistributionOriginCustomOriginConfig;
 };
 
-export const AwsCloudFrontDistributionOriginGroup: Schema_Codec<AwsCloudFrontDistributionOriginGroup> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCloudFrontDistributionOriginGroup> =>
-      Schema_Struct({
-        FailoverCriteria: Schema_optionalKey(
+export const AwsCloudFrontDistributionOriginGroup: Codec<AwsCloudFrontDistributionOriginGroup> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCloudFrontDistributionOriginGroup> =>
+      Struct({
+        FailoverCriteria: optionalKey(
           optionalRestJsonMember(AwsCloudFrontDistributionOriginGroupFailover),
         ),
       }).annotate({ identifier: "AwsCloudFrontDistributionOriginGroup" }),
@@ -17785,11 +17863,11 @@ export type AwsCloudFrontDistributionOriginGroup = {
   readonly FailoverCriteria?: AwsCloudFrontDistributionOriginGroupFailover;
 };
 
-export const AwsWafv2ActionAllowDetails: Schema_Codec<AwsWafv2ActionAllowDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafv2ActionAllowDetails> =>
-      Schema_Struct({
-        CustomRequestHandling: Schema_optionalKey(
+export const AwsWafv2ActionAllowDetails: Codec<AwsWafv2ActionAllowDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafv2ActionAllowDetails> =>
+      Struct({
+        CustomRequestHandling: optionalKey(
           optionalRestJsonMember(AwsWafv2CustomRequestHandlingDetails),
         ),
       }).annotate({ identifier: "AwsWafv2ActionAllowDetails" }),
@@ -17799,11 +17877,11 @@ export type AwsWafv2ActionAllowDetails = {
   readonly CustomRequestHandling?: AwsWafv2CustomRequestHandlingDetails;
 };
 
-export const AwsWafv2RulesActionCaptchaDetails: Schema_Codec<AwsWafv2RulesActionCaptchaDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafv2RulesActionCaptchaDetails> =>
-      Schema_Struct({
-        CustomRequestHandling: Schema_optionalKey(
+export const AwsWafv2RulesActionCaptchaDetails: Codec<AwsWafv2RulesActionCaptchaDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafv2RulesActionCaptchaDetails> =>
+      Struct({
+        CustomRequestHandling: optionalKey(
           optionalRestJsonMember(AwsWafv2CustomRequestHandlingDetails),
         ),
       }).annotate({ identifier: "AwsWafv2RulesActionCaptchaDetails" }),
@@ -17813,11 +17891,11 @@ export type AwsWafv2RulesActionCaptchaDetails = {
   readonly CustomRequestHandling?: AwsWafv2CustomRequestHandlingDetails;
 };
 
-export const AwsWafv2RulesActionCountDetails: Schema_Codec<AwsWafv2RulesActionCountDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafv2RulesActionCountDetails> =>
-      Schema_Struct({
-        CustomRequestHandling: Schema_optionalKey(
+export const AwsWafv2RulesActionCountDetails: Codec<AwsWafv2RulesActionCountDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafv2RulesActionCountDetails> =>
+      Struct({
+        CustomRequestHandling: optionalKey(
           optionalRestJsonMember(AwsWafv2CustomRequestHandlingDetails),
         ),
       }).annotate({ identifier: "AwsWafv2RulesActionCountDetails" }),
@@ -17827,11 +17905,11 @@ export type AwsWafv2RulesActionCountDetails = {
   readonly CustomRequestHandling?: AwsWafv2CustomRequestHandlingDetails;
 };
 
-export const AwsWafv2ActionBlockDetails: Schema_Codec<AwsWafv2ActionBlockDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafv2ActionBlockDetails> =>
-      Schema_Struct({
-        CustomResponse: Schema_optionalKey(
+export const AwsWafv2ActionBlockDetails: Codec<AwsWafv2ActionBlockDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafv2ActionBlockDetails> =>
+      Struct({
+        CustomResponse: optionalKey(
           optionalRestJsonMember(AwsWafv2CustomResponseDetails),
         ),
       }).annotate({ identifier: "AwsWafv2ActionBlockDetails" }),
@@ -17841,16 +17919,16 @@ export type AwsWafv2ActionBlockDetails = {
   readonly CustomResponse?: AwsWafv2CustomResponseDetails;
 };
 
-export const AwsGuardDutyDetectorDataSourcesMalwareProtectionDetails: Schema_Codec<AwsGuardDutyDetectorDataSourcesMalwareProtectionDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsGuardDutyDetectorDataSourcesMalwareProtectionDetails> =>
-      Schema_Struct({
-        ScanEc2InstanceWithFindings: Schema_optionalKey(
+export const AwsGuardDutyDetectorDataSourcesMalwareProtectionDetails: Codec<AwsGuardDutyDetectorDataSourcesMalwareProtectionDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsGuardDutyDetectorDataSourcesMalwareProtectionDetails> =>
+      Struct({
+        ScanEc2InstanceWithFindings: optionalKey(
           optionalRestJsonMember(
             AwsGuardDutyDetectorDataSourcesMalwareProtectionScanEc2InstanceWithFindingsDetails,
           ),
         ),
-        ServiceRole: Schema_optionalKey(
+        ServiceRole: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -17863,21 +17941,21 @@ export type AwsGuardDutyDetectorDataSourcesMalwareProtectionDetails = {
   readonly ServiceRole?: typeof Schema_String.Type;
 };
 
-export const AwsMskClusterClusterInfoClientAuthenticationDetails: Schema_Codec<AwsMskClusterClusterInfoClientAuthenticationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsMskClusterClusterInfoClientAuthenticationDetails> =>
-      Schema_Struct({
-        Sasl: Schema_optionalKey(
+export const AwsMskClusterClusterInfoClientAuthenticationDetails: Codec<AwsMskClusterClusterInfoClientAuthenticationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsMskClusterClusterInfoClientAuthenticationDetails> =>
+      Struct({
+        Sasl: optionalKey(
           optionalRestJsonMember(
             AwsMskClusterClusterInfoClientAuthenticationSaslDetails,
           ),
         ),
-        Unauthenticated: Schema_optionalKey(
+        Unauthenticated: optionalKey(
           optionalRestJsonMember(
             AwsMskClusterClusterInfoClientAuthenticationUnauthenticatedDetails,
           ),
         ),
-        Tls: Schema_optionalKey(
+        Tls: optionalKey(
           optionalRestJsonMember(
             AwsMskClusterClusterInfoClientAuthenticationTlsDetails,
           ),
@@ -17893,11 +17971,11 @@ export type AwsMskClusterClusterInfoClientAuthenticationDetails = {
   readonly Tls?: AwsMskClusterClusterInfoClientAuthenticationTlsDetails;
 };
 
-export const StatelessCustomActionDefinition: Schema_Codec<StatelessCustomActionDefinition> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StatelessCustomActionDefinition> =>
-      Schema_Struct({
-        PublishMetricAction: Schema_optionalKey(
+export const StatelessCustomActionDefinition: Codec<StatelessCustomActionDefinition> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StatelessCustomActionDefinition> =>
+      Struct({
+        PublishMetricAction: optionalKey(
           optionalRestJsonMember(StatelessCustomPublishMetricAction),
         ),
       }).annotate({ identifier: "StatelessCustomActionDefinition" }),
@@ -17907,26 +17985,26 @@ export type StatelessCustomActionDefinition = {
   readonly PublishMetricAction?: StatelessCustomPublishMetricAction;
 };
 
-export const AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateDetails: Schema_Codec<AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateDetails> =>
-      Schema_Struct({
-        Operands: Schema_optionalKey(
+export const AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateDetails: Codec<AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateDetails> =>
+      Struct({
+        Operands: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsDetails,
             ),
           ),
         ),
-        Prefix: Schema_optionalKey(
+        Prefix: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Tag: Schema_optionalKey(
+        Tag: optionalKey(
           optionalRestJsonMember(
             AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateTagDetails,
           ),
         ),
-        Type: Schema_optionalKey(
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -17943,11 +18021,11 @@ export type AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateDetails =
     readonly Type?: typeof Schema_String.Type;
   };
 
-export const AwsS3BucketNotificationConfigurationS3KeyFilter: Schema_Codec<AwsS3BucketNotificationConfigurationS3KeyFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketNotificationConfigurationS3KeyFilter> =>
-      Schema_Struct({
-        FilterRules: Schema_optionalKey(
+export const AwsS3BucketNotificationConfigurationS3KeyFilter: Codec<AwsS3BucketNotificationConfigurationS3KeyFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketNotificationConfigurationS3KeyFilter> =>
+      Struct({
+        FilterRules: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsS3BucketNotificationConfigurationS3KeyFilterRule),
           ),
@@ -17961,16 +18039,16 @@ export type AwsS3BucketNotificationConfigurationS3KeyFilter = {
   readonly FilterRules?: ReadonlyArray<AwsS3BucketNotificationConfigurationS3KeyFilterRule>;
 };
 
-export const RuleGroupSourceStatelessRuleDefinition: Schema_Codec<RuleGroupSourceStatelessRuleDefinition> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RuleGroupSourceStatelessRuleDefinition> =>
-      Schema_Struct({
-        Actions: Schema_optionalKey(
+export const RuleGroupSourceStatelessRuleDefinition: Codec<RuleGroupSourceStatelessRuleDefinition> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RuleGroupSourceStatelessRuleDefinition> =>
+      Struct({
+        Actions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        MatchAttributes: Schema_optionalKey(
+        MatchAttributes: optionalKey(
           optionalRestJsonMember(RuleGroupSourceStatelessRuleMatchAttributes),
         ),
       }).annotate({ identifier: "RuleGroupSourceStatelessRuleDefinition" }),
@@ -17981,14 +18059,12 @@ export type RuleGroupSourceStatelessRuleDefinition = {
   readonly MatchAttributes?: RuleGroupSourceStatelessRuleMatchAttributes;
 };
 
-export const AutomationRulesAction: Schema_Codec<AutomationRulesAction> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AutomationRulesAction> =>
-      Schema_Struct({
-        Type: Schema_optionalKey(
-          optionalRestJsonMember(AutomationRulesActionType),
-        ),
-        FindingFieldsUpdate: Schema_optionalKey(
+export const AutomationRulesAction: Codec<AutomationRulesAction> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AutomationRulesAction> =>
+      Struct({
+        Type: optionalKey(optionalRestJsonMember(AutomationRulesActionType)),
+        FindingFieldsUpdate: optionalKey(
           optionalRestJsonMember(AutomationRulesFindingFieldsUpdate),
         ),
       }).annotate({ identifier: "AutomationRulesAction" }),
@@ -17999,18 +18075,18 @@ export type AutomationRulesAction = {
   readonly FindingFieldsUpdate?: AutomationRulesFindingFieldsUpdate;
 };
 
-export const NetworkPathComponent: Schema_Codec<NetworkPathComponent> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NetworkPathComponent> =>
-      Schema_Struct({
-        ComponentId: Schema_optionalKey(
+export const NetworkPathComponent: Codec<NetworkPathComponent> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NetworkPathComponent> =>
+      Struct({
+        ComponentId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ComponentType: Schema_optionalKey(
+        ComponentType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Egress: Schema_optionalKey(optionalRestJsonMember(NetworkHeader)),
-        Ingress: Schema_optionalKey(optionalRestJsonMember(NetworkHeader)),
+        Egress: optionalKey(optionalRestJsonMember(NetworkHeader)),
+        Ingress: optionalKey(optionalRestJsonMember(NetworkHeader)),
       }).annotate({ identifier: "NetworkPathComponent" }),
   );
 
@@ -18021,24 +18097,24 @@ export type NetworkPathComponent = {
   readonly Ingress?: NetworkHeader;
 };
 
-export const FindingsTrendsCompositeFilter: Schema_Codec<FindingsTrendsCompositeFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<FindingsTrendsCompositeFilter> =>
-      Schema_Struct({
-        StringFilters: Schema_optionalKey(
+export const FindingsTrendsCompositeFilter: Codec<FindingsTrendsCompositeFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<FindingsTrendsCompositeFilter> =>
+      Struct({
+        StringFilters: optionalKey(
           optionalRestJsonMember(Schema_Array(FindingsTrendsStringFilter)),
         ),
-        NestedCompositeFilters: Schema_optionalKey(
+        NestedCompositeFilters: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
-              Schema_suspend(
-                (): Schema_Codec<FindingsTrendsCompositeFilter> =>
+              suspend(
+                (): Codec<FindingsTrendsCompositeFilter> =>
                   FindingsTrendsCompositeFilter,
               ),
             ),
           ),
         ),
-        Operator: Schema_optionalKey(optionalRestJsonMember(AllowedOperators)),
+        Operator: optionalKey(optionalRestJsonMember(AllowedOperators)),
       }).annotate({ identifier: "FindingsTrendsCompositeFilter" }),
   );
 
@@ -18048,24 +18124,24 @@ export type FindingsTrendsCompositeFilter = {
   readonly Operator?: AllowedOperators;
 };
 
-export const ResourcesTrendsCompositeFilter: Schema_Codec<ResourcesTrendsCompositeFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourcesTrendsCompositeFilter> =>
-      Schema_Struct({
-        StringFilters: Schema_optionalKey(
+export const ResourcesTrendsCompositeFilter: Codec<ResourcesTrendsCompositeFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ResourcesTrendsCompositeFilter> =>
+      Struct({
+        StringFilters: optionalKey(
           optionalRestJsonMember(Schema_Array(ResourcesTrendsStringFilter)),
         ),
-        NestedCompositeFilters: Schema_optionalKey(
+        NestedCompositeFilters: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
-              Schema_suspend(
-                (): Schema_Codec<ResourcesTrendsCompositeFilter> =>
+              suspend(
+                (): Codec<ResourcesTrendsCompositeFilter> =>
                   ResourcesTrendsCompositeFilter,
               ),
             ),
           ),
         ),
-        Operator: Schema_optionalKey(optionalRestJsonMember(AllowedOperators)),
+        Operator: optionalKey(optionalRestJsonMember(AllowedOperators)),
       }).annotate({ identifier: "ResourcesTrendsCompositeFilter" }),
   );
 
@@ -18075,44 +18151,62 @@ export type ResourcesTrendsCompositeFilter = {
   readonly Operator?: AllowedOperators;
 };
 
-export const ExportSummary: Schema_Codec<ExportSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ExportSummary> =>
-      Schema_Struct({
-        ExportJobId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern_2,
+export const SoftwareCompositeFilter: Codec<SoftwareCompositeFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SoftwareCompositeFilter> =>
+      Struct({
+        StringFilters: optionalKey(
+          optionalRestJsonMember(Schema_Array(SoftwareStringFilter)),
         ),
-        Name: Schema_optionalKey(
+        NestedCompositeFilters: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(256),
+            Schema_Array(
+              suspend(
+                (): Codec<SoftwareCompositeFilter> => SoftwareCompositeFilter,
+              ),
             ),
           ),
         ),
-        Status: ExportStatus,
-        DataType: ExportDataType,
-        OutputConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(ExportOutputSummary),
-        ),
-        Scopes: Schema_optionalKey(optionalRestJsonMember(ExportScopes)),
-        Destination: ExportDestination,
-        FailureCode: Schema_optionalKey(
-          optionalRestJsonMember(ExportFailureCode),
-        ),
-        FailureMessage: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        StartedAt: Schema_String.annotate({ format: "date-time" }),
-        EndedAt: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.annotate({ format: "date-time" }),
-          ),
-        ),
-      }).annotate({ identifier: "ExportSummary" }),
+        Operator: optionalKey(optionalRestJsonMember(AllowedOperators)),
+      }).annotate({ identifier: "SoftwareCompositeFilter" }),
   );
+
+export type SoftwareCompositeFilter = {
+  readonly StringFilters?: ReadonlyArray<SoftwareStringFilter>;
+  readonly NestedCompositeFilters?: ReadonlyArray<SoftwareCompositeFilter>;
+  readonly Operator?: AllowedOperators;
+};
+
+export const ExportSummary: Codec<ExportSummary> = /* @__PURE__ */ suspend(
+  (): Codec<ExportSummary> =>
+    Struct({
+      ExportJobId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_2,
+      ),
+      Name: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      Status: ExportStatus,
+      DataType: ExportDataType,
+      OutputConfiguration: optionalKey(
+        optionalRestJsonMember(ExportOutputSummary),
+      ),
+      Scopes: optionalKey(optionalRestJsonMember(ExportScopes)),
+      Destination: ExportDestination,
+      FailureCode: optionalKey(optionalRestJsonMember(ExportFailureCode)),
+      FailureMessage: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      StartedAt: Schema_String.annotate({ format: "date-time" }),
+      EndedAt: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+      ),
+    }).annotate({ identifier: "ExportSummary" }),
+);
 
 export type ExportSummary = {
   readonly ExportJobId: typeof Schema_String.Type;
@@ -18128,27 +18222,24 @@ export type ExportSummary = {
   readonly EndedAt?: typeof Schema_String.Type;
 };
 
-export const SecurityControl: Schema_Codec<SecurityControl> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SecurityControl> =>
-      Schema_Struct({
-        SecurityControlId: Schema_String.check(schemaPattern),
-        SecurityControlArn: Schema_String.check(schemaPattern),
-        Title: Schema_String.check(schemaPattern),
-        Description: Schema_String.check(schemaPattern),
-        RemediationUrl: Schema_String.check(schemaPattern),
-        SeverityRating: SeverityRating,
-        SecurityControlStatus: ControlStatus,
-        UpdateStatus: Schema_optionalKey(optionalRestJsonMember(UpdateStatus)),
-        Parameters: Schema_optionalKey(optionalRestJsonMember(Parameters)),
-        LastUpdateReason: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern_7)),
-        ),
-        Provider: Schema_optionalKey(
-          optionalRestJsonMember(SecurityControlsProvider),
-        ),
-      }).annotate({ identifier: "SecurityControl" }),
-  );
+export const SecurityControl: Codec<SecurityControl> = /* @__PURE__ */ suspend(
+  (): Codec<SecurityControl> =>
+    Struct({
+      SecurityControlId: Schema_String.check(schemaPattern),
+      SecurityControlArn: Schema_String.check(schemaPattern),
+      Title: Schema_String.check(schemaPattern),
+      Description: Schema_String.check(schemaPattern),
+      RemediationUrl: Schema_String.check(schemaPattern),
+      SeverityRating: SeverityRating,
+      SecurityControlStatus: ControlStatus,
+      UpdateStatus: optionalKey(optionalRestJsonMember(UpdateStatus)),
+      Parameters: optionalKey(optionalRestJsonMember(Parameters)),
+      LastUpdateReason: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_12)),
+      ),
+      Provider: optionalKey(optionalRestJsonMember(SecurityControlsProvider)),
+    }).annotate({ identifier: "SecurityControl" }),
+);
 
 export type SecurityControl = {
   readonly SecurityControlId: typeof Schema_String.Type;
@@ -18164,14 +18255,14 @@ export type SecurityControl = {
   readonly Provider?: SecurityControlsProvider;
 };
 
-export const SecurityControlCustomParameter: Schema_Codec<SecurityControlCustomParameter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SecurityControlCustomParameter> =>
-      Schema_Struct({
-        SecurityControlId: Schema_optionalKey(
+export const SecurityControlCustomParameter: Codec<SecurityControlCustomParameter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SecurityControlCustomParameter> =>
+      Struct({
+        SecurityControlId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Parameters: Schema_optionalKey(optionalRestJsonMember(Parameters)),
+        Parameters: optionalKey(optionalRestJsonMember(Parameters)),
       }).annotate({ identifier: "SecurityControlCustomParameter" }),
   );
 
@@ -18180,131 +18271,125 @@ export type SecurityControlCustomParameter = {
   readonly Parameters?: Parameters;
 };
 
-export const AutomationRulesFindingFilters: Schema_Codec<AutomationRulesFindingFilters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AutomationRulesFindingFilters> =>
-      Schema_Struct({
-        ProductArn: Schema_optionalKey(
+export const AutomationRulesFindingFilters: Codec<AutomationRulesFindingFilters> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AutomationRulesFindingFilters> =>
+      Struct({
+        ProductArn: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        AwsAccountId: Schema_optionalKey(
+        AwsAccountId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        Id: Schema_optionalKey(
+        Id: optionalKey(optionalRestJsonMember(Schema_Array(StringFilter))),
+        GeneratorId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        GeneratorId: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(StringFilter)),
-        ),
-        Type: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(StringFilter)),
-        ),
-        FirstObservedAt: Schema_optionalKey(
+        Type: optionalKey(optionalRestJsonMember(Schema_Array(StringFilter))),
+        FirstObservedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        LastObservedAt: Schema_optionalKey(
+        LastObservedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        CreatedAt: Schema_optionalKey(
+        CreatedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        UpdatedAt: Schema_optionalKey(
+        UpdatedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        Confidence: Schema_optionalKey(
+        Confidence: optionalKey(
           optionalRestJsonMember(Schema_Array(NumberFilter)),
         ),
-        Criticality: Schema_optionalKey(
+        Criticality: optionalKey(
           optionalRestJsonMember(Schema_Array(NumberFilter)),
         ),
-        Title: Schema_optionalKey(
+        Title: optionalKey(optionalRestJsonMember(Schema_Array(StringFilter))),
+        Description: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        Description: Schema_optionalKey(
+        SourceUrl: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        SourceUrl: Schema_optionalKey(
+        ProductName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ProductName: Schema_optionalKey(
+        CompanyName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        CompanyName: Schema_optionalKey(
+        SeverityLabel: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        SeverityLabel: Schema_optionalKey(
+        ResourceType: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceType: Schema_optionalKey(
+        ResourceId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceId: Schema_optionalKey(
+        ResourcePartition: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourcePartition: Schema_optionalKey(
+        ResourceRegion: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceRegion: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(StringFilter)),
-        ),
-        ResourceTags: Schema_optionalKey(
+        ResourceTags: optionalKey(
           optionalRestJsonMember(Schema_Array(MapFilter)),
         ),
-        ResourceDetailsOther: Schema_optionalKey(
+        ResourceDetailsOther: optionalKey(
           optionalRestJsonMember(Schema_Array(MapFilter)),
         ),
-        ComplianceStatus: Schema_optionalKey(
+        ComplianceStatus: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ComplianceSecurityControlId: Schema_optionalKey(
+        ComplianceSecurityControlId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ComplianceAssociatedStandardsId: Schema_optionalKey(
+        ComplianceAssociatedStandardsId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        VerificationState: Schema_optionalKey(
+        VerificationState: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        WorkflowStatus: Schema_optionalKey(
+        WorkflowStatus: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        RecordState: Schema_optionalKey(
+        RecordState: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        RelatedFindingsProductArn: Schema_optionalKey(
+        RelatedFindingsProductArn: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        RelatedFindingsId: Schema_optionalKey(
+        RelatedFindingsId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        NoteText: Schema_optionalKey(
+        NoteText: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        NoteUpdatedAt: Schema_optionalKey(
+        NoteUpdatedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        NoteUpdatedBy: Schema_optionalKey(
+        NoteUpdatedBy: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        UserDefinedFields: Schema_optionalKey(
+        UserDefinedFields: optionalKey(
           optionalRestJsonMember(Schema_Array(MapFilter)),
         ),
-        ResourceApplicationArn: Schema_optionalKey(
+        ResourceApplicationArn: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceApplicationName: Schema_optionalKey(
+        ResourceApplicationName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        AwsAccountName: Schema_optionalKey(
+        AwsAccountName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceProvider: Schema_optionalKey(
+        ResourceProvider: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceOwnerAccountId: Schema_optionalKey(
+        ResourceOwnerAccountId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceOwnerOrgId: Schema_optionalKey(
+        ResourceOwnerOrgId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
       }).annotate({ identifier: "AutomationRulesFindingFilters" }),
@@ -18354,329 +18439,321 @@ export type AutomationRulesFindingFilters = {
   readonly ResourceOwnerOrgId?: ReadonlyArray<StringFilter>;
 };
 
-export const AwsSecurityFindingFilters: Schema_Codec<AwsSecurityFindingFilters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsSecurityFindingFilters> =>
-      Schema_Struct({
-        ProductArn: Schema_optionalKey(
+export const AwsSecurityFindingFilters: Codec<AwsSecurityFindingFilters> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsSecurityFindingFilters> =>
+      Struct({
+        ProductArn: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        AwsAccountId: Schema_optionalKey(
+        AwsAccountId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        Id: Schema_optionalKey(
+        Id: optionalKey(optionalRestJsonMember(Schema_Array(StringFilter))),
+        GeneratorId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        GeneratorId: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(StringFilter)),
-        ),
-        Region: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(StringFilter)),
-        ),
-        Type: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(StringFilter)),
-        ),
-        FirstObservedAt: Schema_optionalKey(
+        Region: optionalKey(optionalRestJsonMember(Schema_Array(StringFilter))),
+        Type: optionalKey(optionalRestJsonMember(Schema_Array(StringFilter))),
+        FirstObservedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        LastObservedAt: Schema_optionalKey(
+        LastObservedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        CreatedAt: Schema_optionalKey(
+        CreatedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        UpdatedAt: Schema_optionalKey(
+        UpdatedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        SeverityProduct: Schema_optionalKey(
+        SeverityProduct: optionalKey(
           optionalRestJsonMember(Schema_Array(NumberFilter)),
         ),
-        SeverityNormalized: Schema_optionalKey(
+        SeverityNormalized: optionalKey(
           optionalRestJsonMember(Schema_Array(NumberFilter)),
         ),
-        SeverityLabel: Schema_optionalKey(
+        SeverityLabel: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        Confidence: Schema_optionalKey(
+        Confidence: optionalKey(
           optionalRestJsonMember(Schema_Array(NumberFilter)),
         ),
-        Criticality: Schema_optionalKey(
+        Criticality: optionalKey(
           optionalRestJsonMember(Schema_Array(NumberFilter)),
         ),
-        Title: Schema_optionalKey(
+        Title: optionalKey(optionalRestJsonMember(Schema_Array(StringFilter))),
+        Description: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        Description: Schema_optionalKey(
+        RecommendationText: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        RecommendationText: Schema_optionalKey(
+        SourceUrl: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        SourceUrl: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(StringFilter)),
-        ),
-        ProductFields: Schema_optionalKey(
+        ProductFields: optionalKey(
           optionalRestJsonMember(Schema_Array(MapFilter)),
         ),
-        ProductName: Schema_optionalKey(
+        ProductName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        CompanyName: Schema_optionalKey(
+        CompanyName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        UserDefinedFields: Schema_optionalKey(
+        UserDefinedFields: optionalKey(
           optionalRestJsonMember(Schema_Array(MapFilter)),
         ),
-        MalwareName: Schema_optionalKey(
+        MalwareName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        MalwareType: Schema_optionalKey(
+        MalwareType: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        MalwarePath: Schema_optionalKey(
+        MalwarePath: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        MalwareState: Schema_optionalKey(
+        MalwareState: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        NetworkDirection: Schema_optionalKey(
+        NetworkDirection: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        NetworkProtocol: Schema_optionalKey(
+        NetworkProtocol: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        NetworkSourceIpV4: Schema_optionalKey(
+        NetworkSourceIpV4: optionalKey(
           optionalRestJsonMember(Schema_Array(IpFilter)),
         ),
-        NetworkSourceIpV6: Schema_optionalKey(
+        NetworkSourceIpV6: optionalKey(
           optionalRestJsonMember(Schema_Array(IpFilter)),
         ),
-        NetworkSourcePort: Schema_optionalKey(
+        NetworkSourcePort: optionalKey(
           optionalRestJsonMember(Schema_Array(NumberFilter)),
         ),
-        NetworkSourceDomain: Schema_optionalKey(
+        NetworkSourceDomain: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        NetworkSourceMac: Schema_optionalKey(
+        NetworkSourceMac: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        NetworkDestinationIpV4: Schema_optionalKey(
+        NetworkDestinationIpV4: optionalKey(
           optionalRestJsonMember(Schema_Array(IpFilter)),
         ),
-        NetworkDestinationIpV6: Schema_optionalKey(
+        NetworkDestinationIpV6: optionalKey(
           optionalRestJsonMember(Schema_Array(IpFilter)),
         ),
-        NetworkDestinationPort: Schema_optionalKey(
+        NetworkDestinationPort: optionalKey(
           optionalRestJsonMember(Schema_Array(NumberFilter)),
         ),
-        NetworkDestinationDomain: Schema_optionalKey(
+        NetworkDestinationDomain: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ProcessName: Schema_optionalKey(
+        ProcessName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ProcessPath: Schema_optionalKey(
+        ProcessPath: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ProcessPid: Schema_optionalKey(
+        ProcessPid: optionalKey(
           optionalRestJsonMember(Schema_Array(NumberFilter)),
         ),
-        ProcessParentPid: Schema_optionalKey(
+        ProcessParentPid: optionalKey(
           optionalRestJsonMember(Schema_Array(NumberFilter)),
         ),
-        ProcessLaunchedAt: Schema_optionalKey(
+        ProcessLaunchedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        ProcessTerminatedAt: Schema_optionalKey(
+        ProcessTerminatedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        ThreatIntelIndicatorType: Schema_optionalKey(
+        ThreatIntelIndicatorType: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ThreatIntelIndicatorValue: Schema_optionalKey(
+        ThreatIntelIndicatorValue: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ThreatIntelIndicatorCategory: Schema_optionalKey(
+        ThreatIntelIndicatorCategory: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ThreatIntelIndicatorLastObservedAt: Schema_optionalKey(
+        ThreatIntelIndicatorLastObservedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        ThreatIntelIndicatorSource: Schema_optionalKey(
+        ThreatIntelIndicatorSource: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ThreatIntelIndicatorSourceUrl: Schema_optionalKey(
+        ThreatIntelIndicatorSourceUrl: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceType: Schema_optionalKey(
+        ResourceType: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceId: Schema_optionalKey(
+        ResourceId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourcePartition: Schema_optionalKey(
+        ResourcePartition: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceRegion: Schema_optionalKey(
+        ResourceRegion: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceTags: Schema_optionalKey(
+        ResourceTags: optionalKey(
           optionalRestJsonMember(Schema_Array(MapFilter)),
         ),
-        ResourceAwsEc2InstanceType: Schema_optionalKey(
+        ResourceAwsEc2InstanceType: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceAwsEc2InstanceImageId: Schema_optionalKey(
+        ResourceAwsEc2InstanceImageId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceAwsEc2InstanceIpV4Addresses: Schema_optionalKey(
+        ResourceAwsEc2InstanceIpV4Addresses: optionalKey(
           optionalRestJsonMember(Schema_Array(IpFilter)),
         ),
-        ResourceAwsEc2InstanceIpV6Addresses: Schema_optionalKey(
+        ResourceAwsEc2InstanceIpV6Addresses: optionalKey(
           optionalRestJsonMember(Schema_Array(IpFilter)),
         ),
-        ResourceAwsEc2InstanceKeyName: Schema_optionalKey(
+        ResourceAwsEc2InstanceKeyName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceAwsEc2InstanceIamInstanceProfileArn: Schema_optionalKey(
+        ResourceAwsEc2InstanceIamInstanceProfileArn: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceAwsEc2InstanceVpcId: Schema_optionalKey(
+        ResourceAwsEc2InstanceVpcId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceAwsEc2InstanceSubnetId: Schema_optionalKey(
+        ResourceAwsEc2InstanceSubnetId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceAwsEc2InstanceLaunchedAt: Schema_optionalKey(
+        ResourceAwsEc2InstanceLaunchedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        ResourceAwsS3BucketOwnerId: Schema_optionalKey(
+        ResourceAwsS3BucketOwnerId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceAwsS3BucketOwnerName: Schema_optionalKey(
+        ResourceAwsS3BucketOwnerName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceAwsIamAccessKeyUserName: Schema_optionalKey(
+        ResourceAwsIamAccessKeyUserName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceAwsIamAccessKeyPrincipalName: Schema_optionalKey(
+        ResourceAwsIamAccessKeyPrincipalName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceAwsIamAccessKeyStatus: Schema_optionalKey(
+        ResourceAwsIamAccessKeyStatus: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceAwsIamAccessKeyCreatedAt: Schema_optionalKey(
+        ResourceAwsIamAccessKeyCreatedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        ResourceAwsIamUserUserName: Schema_optionalKey(
+        ResourceAwsIamUserUserName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceContainerName: Schema_optionalKey(
+        ResourceContainerName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceContainerImageId: Schema_optionalKey(
+        ResourceContainerImageId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceContainerImageName: Schema_optionalKey(
+        ResourceContainerImageName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceContainerLaunchedAt: Schema_optionalKey(
+        ResourceContainerLaunchedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        ResourceDetailsOther: Schema_optionalKey(
+        ResourceDetailsOther: optionalKey(
           optionalRestJsonMember(Schema_Array(MapFilter)),
         ),
-        ComplianceStatus: Schema_optionalKey(
+        ComplianceStatus: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        VerificationState: Schema_optionalKey(
+        VerificationState: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        WorkflowState: Schema_optionalKey(
+        WorkflowState: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        WorkflowStatus: Schema_optionalKey(
+        WorkflowStatus: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        RecordState: Schema_optionalKey(
+        RecordState: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        RelatedFindingsProductArn: Schema_optionalKey(
+        RelatedFindingsProductArn: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        RelatedFindingsId: Schema_optionalKey(
+        RelatedFindingsId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        NoteText: Schema_optionalKey(
+        NoteText: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        NoteUpdatedAt: Schema_optionalKey(
+        NoteUpdatedAt: optionalKey(
           optionalRestJsonMember(Schema_Array(DateFilter)),
         ),
-        NoteUpdatedBy: Schema_optionalKey(
+        NoteUpdatedBy: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        Keyword: Schema_optionalKey(
+        Keyword: optionalKey(
           optionalRestJsonMember(Schema_Array(KeywordFilter)),
         ),
-        FindingProviderFieldsConfidence: Schema_optionalKey(
+        FindingProviderFieldsConfidence: optionalKey(
           optionalRestJsonMember(Schema_Array(NumberFilter)),
         ),
-        FindingProviderFieldsCriticality: Schema_optionalKey(
+        FindingProviderFieldsCriticality: optionalKey(
           optionalRestJsonMember(Schema_Array(NumberFilter)),
         ),
-        FindingProviderFieldsRelatedFindingsId: Schema_optionalKey(
+        FindingProviderFieldsRelatedFindingsId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        FindingProviderFieldsRelatedFindingsProductArn: Schema_optionalKey(
+        FindingProviderFieldsRelatedFindingsProductArn: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        FindingProviderFieldsSeverityLabel: Schema_optionalKey(
+        FindingProviderFieldsSeverityLabel: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        FindingProviderFieldsSeverityOriginal: Schema_optionalKey(
+        FindingProviderFieldsSeverityOriginal: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        FindingProviderFieldsTypes: Schema_optionalKey(
+        FindingProviderFieldsTypes: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        Sample: Schema_optionalKey(
+        Sample: optionalKey(
           optionalRestJsonMember(Schema_Array(BooleanFilter)),
         ),
-        ComplianceSecurityControlId: Schema_optionalKey(
+        ComplianceSecurityControlId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ComplianceAssociatedStandardsId: Schema_optionalKey(
+        ComplianceAssociatedStandardsId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        VulnerabilitiesExploitAvailable: Schema_optionalKey(
+        VulnerabilitiesExploitAvailable: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        VulnerabilitiesFixAvailable: Schema_optionalKey(
+        VulnerabilitiesFixAvailable: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ComplianceSecurityControlParametersName: Schema_optionalKey(
+        ComplianceSecurityControlParametersName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ComplianceSecurityControlParametersValue: Schema_optionalKey(
+        ComplianceSecurityControlParametersValue: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        AwsAccountName: Schema_optionalKey(
+        AwsAccountName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceApplicationName: Schema_optionalKey(
+        ResourceApplicationName: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceApplicationArn: Schema_optionalKey(
+        ResourceApplicationArn: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceOwnerAccountId: Schema_optionalKey(
+        ResourceOwnerAccountId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceOwnerOrgId: Schema_optionalKey(
+        ResourceOwnerOrgId: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
-        ResourceProvider: Schema_optionalKey(
+        ResourceProvider: optionalKey(
           optionalRestJsonMember(Schema_Array(StringFilter)),
         ),
       }).annotate({ identifier: "AwsSecurityFindingFilters" }),
@@ -18792,28 +18869,25 @@ export type AwsSecurityFindingFilters = {
   readonly ResourceProvider?: ReadonlyArray<StringFilter>;
 };
 
-export const OcsfDateFilter: Schema_Codec<OcsfDateFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<OcsfDateFilter> =>
-      Schema_Struct({
-        FieldName: Schema_optionalKey(optionalRestJsonMember(OcsfDateField)),
-        Filter: Schema_optionalKey(optionalRestJsonMember(DateFilter)),
-      }).annotate({ identifier: "OcsfDateFilter" }),
-  );
+export const OcsfDateFilter: Codec<OcsfDateFilter> = /* @__PURE__ */ suspend(
+  (): Codec<OcsfDateFilter> =>
+    Struct({
+      FieldName: optionalKey(optionalRestJsonMember(OcsfDateField)),
+      Filter: optionalKey(optionalRestJsonMember(DateFilter)),
+    }).annotate({ identifier: "OcsfDateFilter" }),
+);
 
 export type OcsfDateFilter = {
   readonly FieldName?: OcsfDateField;
   readonly Filter?: DateFilter;
 };
 
-export const ResourcesDateFilter: Schema_Codec<ResourcesDateFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourcesDateFilter> =>
-      Schema_Struct({
-        FieldName: Schema_optionalKey(
-          optionalRestJsonMember(ResourcesDateField),
-        ),
-        Filter: Schema_optionalKey(optionalRestJsonMember(DateFilter)),
+export const ResourcesDateFilter: Codec<ResourcesDateFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ResourcesDateFilter> =>
+      Struct({
+        FieldName: optionalKey(optionalRestJsonMember(ResourcesDateField)),
+        Filter: optionalKey(optionalRestJsonMember(DateFilter)),
       }).annotate({ identifier: "ResourcesDateFilter" }),
   );
 
@@ -18822,14 +18896,17 @@ export type ResourcesDateFilter = {
   readonly Filter?: DateFilter;
 };
 
-export const CspmProviderConfiguration: Schema_Codec<CspmProviderConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<CspmProviderConfiguration> =>
-      Schema_Union(
+export const CspmProviderConfiguration: Codec<CspmProviderConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<CspmProviderConfiguration> =>
+      Union(
         [
-          Schema_Struct({
+          Struct({
             Azure: AzureProviderConfiguration,
           }).annotate({ title: "Azure" }),
+          Struct({
+            GCP: GcpProviderConfiguration,
+          }).annotate({ title: "GCP" }),
         ],
         {
           mode: "oneOf",
@@ -18837,24 +18914,31 @@ export const CspmProviderConfiguration: Schema_Codec<CspmProviderConfiguration> 
       ).annotate({ identifier: "CspmProviderConfiguration" }),
   );
 
-export type CspmProviderConfiguration = {
-  readonly Azure: AzureProviderConfiguration;
-};
+export type CspmProviderConfiguration =
+  | {
+      readonly Azure: AzureProviderConfiguration;
+    }
+  | {
+      readonly GCP: GcpProviderConfiguration;
+    };
 
-export const ProviderConfiguration: Schema_Codec<ProviderConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ProviderConfiguration> =>
-      Schema_Union(
+export const ProviderConfiguration: Codec<ProviderConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ProviderConfiguration> =>
+      Union(
         [
-          Schema_Struct({
+          Struct({
             JiraCloud: JiraCloudProviderConfiguration,
           }).annotate({ title: "JiraCloud" }),
-          Schema_Struct({
+          Struct({
             ServiceNow: ServiceNowProviderConfiguration,
           }).annotate({ title: "ServiceNow" }),
-          Schema_Struct({
+          Struct({
             Azure: AzureProviderConfiguration,
           }).annotate({ title: "Azure" }),
+          Struct({
+            GCP: GcpProviderConfiguration,
+          }).annotate({ title: "GCP" }),
         ],
         {
           mode: "oneOf",
@@ -18871,16 +18955,22 @@ export type ProviderConfiguration =
     }
   | {
       readonly Azure: AzureProviderConfiguration;
+    }
+  | {
+      readonly GCP: GcpProviderConfiguration;
     };
 
-export const CspmProviderDetail: Schema_Codec<CspmProviderDetail> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<CspmProviderDetail> =>
-      Schema_Union(
+export const CspmProviderDetail: Codec<CspmProviderDetail> =
+  /* @__PURE__ */ suspend(
+    (): Codec<CspmProviderDetail> =>
+      Union(
         [
-          Schema_Struct({
+          Struct({
             Azure: AzureDetail,
           }).annotate({ title: "Azure" }),
+          Struct({
+            GCP: GcpDetail,
+          }).annotate({ title: "GCP" }),
         ],
         {
           mode: "oneOf",
@@ -18888,30 +18978,36 @@ export const CspmProviderDetail: Schema_Codec<CspmProviderDetail> =
       ).annotate({ identifier: "CspmProviderDetail" }),
   );
 
-export type CspmProviderDetail = {
-  readonly Azure: AzureDetail;
-};
+export type CspmProviderDetail =
+  | {
+      readonly Azure: AzureDetail;
+    }
+  | {
+      readonly GCP: GcpDetail;
+    };
 
-export const ProviderDetail: Schema_Codec<ProviderDetail> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ProviderDetail> =>
-      Schema_Union(
-        [
-          Schema_Struct({
-            JiraCloud: JiraCloudDetail,
-          }).annotate({ title: "JiraCloud" }),
-          Schema_Struct({
-            ServiceNow: ServiceNowDetail,
-          }).annotate({ title: "ServiceNow" }),
-          Schema_Struct({
-            Azure: AzureDetail,
-          }).annotate({ title: "Azure" }),
-        ],
-        {
-          mode: "oneOf",
-        },
-      ).annotate({ identifier: "ProviderDetail" }),
-  );
+export const ProviderDetail: Codec<ProviderDetail> = /* @__PURE__ */ suspend(
+  (): Codec<ProviderDetail> =>
+    Union(
+      [
+        Struct({
+          JiraCloud: JiraCloudDetail,
+        }).annotate({ title: "JiraCloud" }),
+        Struct({
+          ServiceNow: ServiceNowDetail,
+        }).annotate({ title: "ServiceNow" }),
+        Struct({
+          Azure: AzureDetail,
+        }).annotate({ title: "Azure" }),
+        Struct({
+          GCP: GcpDetail,
+        }).annotate({ title: "GCP" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "ProviderDetail" }),
+);
 
 export type ProviderDetail =
   | {
@@ -18922,16 +19018,22 @@ export type ProviderDetail =
     }
   | {
       readonly Azure: AzureDetail;
+    }
+  | {
+      readonly GCP: GcpDetail;
     };
 
-export const CspmProviderUpdateConfiguration: Schema_Codec<CspmProviderUpdateConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<CspmProviderUpdateConfiguration> =>
-      Schema_Union(
+export const CspmProviderUpdateConfiguration: Codec<CspmProviderUpdateConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<CspmProviderUpdateConfiguration> =>
+      Union(
         [
-          Schema_Struct({
+          Struct({
             Azure: AzureUpdateConfiguration,
           }).annotate({ title: "Azure" }),
+          Struct({
+            GCP: GcpUpdateConfiguration,
+          }).annotate({ title: "GCP" }),
         ],
         {
           mode: "oneOf",
@@ -18939,24 +19041,31 @@ export const CspmProviderUpdateConfiguration: Schema_Codec<CspmProviderUpdateCon
       ).annotate({ identifier: "CspmProviderUpdateConfiguration" }),
   );
 
-export type CspmProviderUpdateConfiguration = {
-  readonly Azure: AzureUpdateConfiguration;
-};
+export type CspmProviderUpdateConfiguration =
+  | {
+      readonly Azure: AzureUpdateConfiguration;
+    }
+  | {
+      readonly GCP: GcpUpdateConfiguration;
+    };
 
-export const ProviderUpdateConfiguration: Schema_Codec<ProviderUpdateConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ProviderUpdateConfiguration> =>
-      Schema_Union(
+export const ProviderUpdateConfiguration: Codec<ProviderUpdateConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ProviderUpdateConfiguration> =>
+      Union(
         [
-          Schema_Struct({
+          Struct({
             JiraCloud: JiraCloudUpdateConfiguration,
           }).annotate({ title: "JiraCloud" }),
-          Schema_Struct({
+          Struct({
             ServiceNow: ServiceNowUpdateConfiguration,
           }).annotate({ title: "ServiceNow" }),
-          Schema_Struct({
+          Struct({
             Azure: AzureUpdateConfiguration,
           }).annotate({ title: "Azure" }),
+          Struct({
+            GCP: GcpUpdateConfiguration,
+          }).annotate({ title: "GCP" }),
         ],
         {
           mode: "oneOf",
@@ -18973,17 +19082,20 @@ export type ProviderUpdateConfiguration =
     }
   | {
       readonly Azure: AzureUpdateConfiguration;
+    }
+  | {
+      readonly GCP: GcpUpdateConfiguration;
     };
 
-export const RemediationFilters: Schema_Codec<RemediationFilters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RemediationFilters> =>
-      Schema_Struct({
-        CompositeFilters: Schema_optionalKey(
+export const RemediationFilters: Codec<RemediationFilters> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RemediationFilters> =>
+      Struct({
+        CompositeFilters: optionalKey(
           optionalRestJsonMember(
             Schema_Array(RemediationCompositeFilter).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(1),
+              isMinLength(0),
+              isMaxLength(1),
             ),
           ),
         ),
@@ -18994,10 +19106,10 @@ export type RemediationFilters = {
   readonly CompositeFilters?: ReadonlyArray<RemediationCompositeFilter>;
 };
 
-export const RemediationV2Item: Schema_Codec<RemediationV2Item> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RemediationV2Item> =>
-      Schema_Struct({
+export const RemediationV2Item: Codec<RemediationV2Item> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RemediationV2Item> =>
+      Struct({
         TargetUid: Schema_String.check(schemaPattern),
         Outcome: RemediationOutcome,
         Priority: RemediationPriority,
@@ -19005,10 +19117,8 @@ export const RemediationV2Item: Schema_Codec<RemediationV2Item> =
         Resource: RemediationResource,
         Status: RemediationStatus,
         Trait: RemediationTrait,
-        Guidance: Schema_optionalKey(
-          optionalRestJsonMember(RemediationGuidance),
-        ),
-        UpdatedAt: Schema_optionalKey(
+        Guidance: optionalKey(optionalRestJsonMember(RemediationGuidance)),
+        UpdatedAt: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "date-time" }),
           ),
@@ -19028,27 +19138,26 @@ export type RemediationV2Item = {
   readonly UpdatedAt?: typeof Schema_String.Type;
 };
 
-export const PortProbeAction: Schema_Codec<PortProbeAction> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PortProbeAction> =>
-      Schema_Struct({
-        PortProbeDetails: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(PortProbeDetail)),
-        ),
-        Blocked: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      }).annotate({ identifier: "PortProbeAction" }),
-  );
+export const PortProbeAction: Codec<PortProbeAction> = /* @__PURE__ */ suspend(
+  (): Codec<PortProbeAction> =>
+    Struct({
+      PortProbeDetails: optionalKey(
+        optionalRestJsonMember(Schema_Array(PortProbeDetail)),
+      ),
+      Blocked: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    }).annotate({ identifier: "PortProbeAction" }),
+);
 
 export type PortProbeAction = {
   readonly PortProbeDetails?: ReadonlyArray<PortProbeDetail>;
   readonly Blocked?: typeof Schema_Boolean.Type;
 };
 
-export const ParameterDefinitions: Schema_Codec<ParameterDefinitions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ParameterDefinitions> =>
+export const ParameterDefinitions: Codec<ParameterDefinitions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ParameterDefinitions> =>
       Schema_Record(Schema_String, ParameterDefinition).check(
-        Schema_isPropertyNames(Schema_String.check(schemaPattern)).annotate({
+        isPropertyNames(Schema_String.check(schemaPattern)).annotate({
           identifier: "ParameterDefinitions",
           expected: "an object with property names matching the schema",
         }),
@@ -19059,74 +19168,74 @@ export type ParameterDefinitions = Readonly<
   Record<typeof Schema_String.Type, ParameterDefinition>
 >;
 
-export const AwsDynamoDbTableDetails: Schema_Codec<AwsDynamoDbTableDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsDynamoDbTableDetails> =>
-      Schema_Struct({
-        AttributeDefinitions: Schema_optionalKey(
+export const AwsDynamoDbTableDetails: Codec<AwsDynamoDbTableDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsDynamoDbTableDetails> =>
+      Struct({
+        AttributeDefinitions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsDynamoDbTableAttributeDefinition),
           ),
         ),
-        BillingModeSummary: Schema_optionalKey(
+        BillingModeSummary: optionalKey(
           optionalRestJsonMember(AwsDynamoDbTableBillingModeSummary),
         ),
-        CreationDateTime: Schema_optionalKey(
+        CreationDateTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        GlobalSecondaryIndexes: Schema_optionalKey(
+        GlobalSecondaryIndexes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsDynamoDbTableGlobalSecondaryIndex),
           ),
         ),
-        GlobalTableVersion: Schema_optionalKey(
+        GlobalTableVersion: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ItemCount: Schema_optionalKey(
+        ItemCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        KeySchema: Schema_optionalKey(
+        KeySchema: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsDynamoDbTableKeySchema)),
         ),
-        LatestStreamArn: Schema_optionalKey(
+        LatestStreamArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LatestStreamLabel: Schema_optionalKey(
+        LatestStreamLabel: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LocalSecondaryIndexes: Schema_optionalKey(
+        LocalSecondaryIndexes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsDynamoDbTableLocalSecondaryIndex),
           ),
         ),
-        ProvisionedThroughput: Schema_optionalKey(
+        ProvisionedThroughput: optionalKey(
           optionalRestJsonMember(AwsDynamoDbTableProvisionedThroughput),
         ),
-        Replicas: Schema_optionalKey(
+        Replicas: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsDynamoDbTableReplica)),
         ),
-        RestoreSummary: Schema_optionalKey(
+        RestoreSummary: optionalKey(
           optionalRestJsonMember(AwsDynamoDbTableRestoreSummary),
         ),
-        SseDescription: Schema_optionalKey(
+        SseDescription: optionalKey(
           optionalRestJsonMember(AwsDynamoDbTableSseDescription),
         ),
-        StreamSpecification: Schema_optionalKey(
+        StreamSpecification: optionalKey(
           optionalRestJsonMember(AwsDynamoDbTableStreamSpecification),
         ),
-        TableId: Schema_optionalKey(
+        TableId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        TableName: Schema_optionalKey(
+        TableName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        TableSizeBytes: Schema_optionalKey(
+        TableSizeBytes: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        TableStatus: Schema_optionalKey(
+        TableStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DeletionProtectionEnabled: Schema_optionalKey(
+        DeletionProtectionEnabled: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
       }).annotate({ identifier: "AwsDynamoDbTableDetails" }),
@@ -19155,91 +19264,91 @@ export type AwsDynamoDbTableDetails = {
   readonly DeletionProtectionEnabled?: typeof Schema_Boolean.Type;
 };
 
-export const AwsCertificateManagerCertificateDetails: Schema_Codec<AwsCertificateManagerCertificateDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCertificateManagerCertificateDetails> =>
-      Schema_Struct({
-        CertificateAuthorityArn: Schema_optionalKey(
+export const AwsCertificateManagerCertificateDetails: Codec<AwsCertificateManagerCertificateDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCertificateManagerCertificateDetails> =>
+      Struct({
+        CertificateAuthorityArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CreatedAt: Schema_optionalKey(
+        CreatedAt: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DomainName: Schema_optionalKey(
+        DomainName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DomainValidationOptions: Schema_optionalKey(
+        DomainValidationOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsCertificateManagerCertificateDomainValidationOption,
             ),
           ),
         ),
-        ExtendedKeyUsages: Schema_optionalKey(
+        ExtendedKeyUsages: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsCertificateManagerCertificateExtendedKeyUsage),
           ),
         ),
-        FailureReason: Schema_optionalKey(
+        FailureReason: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ImportedAt: Schema_optionalKey(
+        ImportedAt: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        InUseBy: Schema_optionalKey(
+        InUseBy: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        IssuedAt: Schema_optionalKey(
+        IssuedAt: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Issuer: Schema_optionalKey(
+        Issuer: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        KeyAlgorithm: Schema_optionalKey(
+        KeyAlgorithm: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        KeyUsages: Schema_optionalKey(
+        KeyUsages: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsCertificateManagerCertificateKeyUsage),
           ),
         ),
-        NotAfter: Schema_optionalKey(
+        NotAfter: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NotBefore: Schema_optionalKey(
+        NotBefore: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Options: Schema_optionalKey(
+        Options: optionalKey(
           optionalRestJsonMember(AwsCertificateManagerCertificateOptions),
         ),
-        RenewalEligibility: Schema_optionalKey(
+        RenewalEligibility: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RenewalSummary: Schema_optionalKey(
+        RenewalSummary: optionalKey(
           optionalRestJsonMember(
             AwsCertificateManagerCertificateRenewalSummary,
           ),
         ),
-        Serial: Schema_optionalKey(
+        Serial: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SignatureAlgorithm: Schema_optionalKey(
+        SignatureAlgorithm: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Subject: Schema_optionalKey(
+        Subject: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SubjectAlternativeNames: Schema_optionalKey(
+        SubjectAlternativeNames: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        Type: Schema_optionalKey(
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsCertificateManagerCertificateDetails" }),
@@ -19271,42 +19380,30 @@ export type AwsCertificateManagerCertificateDetails = {
   readonly Type?: typeof Schema_String.Type;
 };
 
-export const Sequence: Schema_Codec<Sequence> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Sequence> =>
-    Schema_Struct({
-      Uid: Schema_optionalKey(
+export const Sequence: Codec<Sequence> = /* @__PURE__ */ suspend(
+  (): Codec<Sequence> =>
+    Struct({
+      Uid: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Actors: Schema_optionalKey(
+      Actors: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Actor).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(10),
-          ),
+          Schema_Array(Actor).check(isMinLength(0), isMaxLength(10)),
         ),
       ),
-      Endpoints: Schema_optionalKey(
+      Endpoints: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(NetworkEndpoint).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(10),
-          ),
+          Schema_Array(NetworkEndpoint).check(isMinLength(0), isMaxLength(10)),
         ),
       ),
-      Signals: Schema_optionalKey(
+      Signals: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Signal).check(
-            Schema_isMinLength(1),
-            Schema_isMaxLength(100),
-          ),
+          Schema_Array(Signal).check(isMinLength(1), isMaxLength(100)),
         ),
       ),
-      SequenceIndicators: Schema_optionalKey(
+      SequenceIndicators: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Indicator).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(100),
-          ),
+          Schema_Array(Indicator).check(isMinLength(0), isMaxLength(100)),
         ),
       ),
     }).annotate({ identifier: "Sequence" }),
@@ -19320,47 +19417,45 @@ export type Sequence = {
   readonly SequenceIndicators?: ReadonlyArray<Indicator>;
 };
 
-export const AwsAutoScalingAutoScalingGroupDetails: Schema_Codec<AwsAutoScalingAutoScalingGroupDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsAutoScalingAutoScalingGroupDetails> =>
-      Schema_Struct({
-        LaunchConfigurationName: Schema_optionalKey(
+export const AwsAutoScalingAutoScalingGroupDetails: Codec<AwsAutoScalingAutoScalingGroupDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsAutoScalingAutoScalingGroupDetails> =>
+      Struct({
+        LaunchConfigurationName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LoadBalancerNames: Schema_optionalKey(
+        LoadBalancerNames: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        HealthCheckType: Schema_optionalKey(
+        HealthCheckType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        HealthCheckGracePeriod: Schema_optionalKey(
+        HealthCheckGracePeriod: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        CreatedTime: Schema_optionalKey(
+        CreatedTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        MixedInstancesPolicy: Schema_optionalKey(
+        MixedInstancesPolicy: optionalKey(
           optionalRestJsonMember(
             AwsAutoScalingAutoScalingGroupMixedInstancesPolicyDetails,
           ),
         ),
-        AvailabilityZones: Schema_optionalKey(
+        AvailabilityZones: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsAutoScalingAutoScalingGroupAvailabilityZonesListDetails,
             ),
           ),
         ),
-        LaunchTemplate: Schema_optionalKey(
+        LaunchTemplate: optionalKey(
           optionalRestJsonMember(
             AwsAutoScalingAutoScalingGroupLaunchTemplateLaunchTemplateSpecification,
           ),
         ),
-        CapacityRebalance: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
+        CapacityRebalance: optionalKey(optionalRestJsonMember(Schema_Boolean)),
       }).annotate({ identifier: "AwsAutoScalingAutoScalingGroupDetails" }),
   );
 
@@ -19376,187 +19471,175 @@ export type AwsAutoScalingAutoScalingGroupDetails = {
   readonly CapacityRebalance?: typeof Schema_Boolean.Type;
 };
 
-export const AwsRdsDbInstanceDetails: Schema_Codec<AwsRdsDbInstanceDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsRdsDbInstanceDetails> =>
-      Schema_Struct({
-        AssociatedRoles: Schema_optionalKey(
+export const AwsRdsDbInstanceDetails: Codec<AwsRdsDbInstanceDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsRdsDbInstanceDetails> =>
+      Struct({
+        AssociatedRoles: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRdsDbInstanceAssociatedRole)),
         ),
-        CACertificateIdentifier: Schema_optionalKey(
+        CACertificateIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DBClusterIdentifier: Schema_optionalKey(
+        DBClusterIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DBInstanceIdentifier: Schema_optionalKey(
+        DBInstanceIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DBInstanceClass: Schema_optionalKey(
+        DBInstanceClass: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DbInstancePort: Schema_optionalKey(
+        DbInstancePort: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        DbiResourceId: Schema_optionalKey(
+        DbiResourceId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DBName: Schema_optionalKey(
+        DBName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DeletionProtection: Schema_optionalKey(
+        DeletionProtection: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Endpoint: optionalKey(optionalRestJsonMember(AwsRdsDbInstanceEndpoint)),
+        Engine: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+        ),
+        EngineVersion: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+        ),
+        IAMDatabaseAuthenticationEnabled: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        Endpoint: Schema_optionalKey(
-          optionalRestJsonMember(AwsRdsDbInstanceEndpoint),
-        ),
-        Engine: Schema_optionalKey(
+        InstanceCreateTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EngineVersion: Schema_optionalKey(
+        KmsKeyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IAMDatabaseAuthenticationEnabled: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        InstanceCreateTime: Schema_optionalKey(
+        PubliclyAccessible: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        StorageEncrypted: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        TdeCredentialArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        KmsKeyId: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        PubliclyAccessible: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        StorageEncrypted: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        TdeCredentialArn: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        VpcSecurityGroups: Schema_optionalKey(
+        VpcSecurityGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsRdsDbInstanceVpcSecurityGroup),
           ),
         ),
-        MultiAz: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        EnhancedMonitoringResourceArn: Schema_optionalKey(
+        MultiAz: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        EnhancedMonitoringResourceArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DbInstanceStatus: Schema_optionalKey(
+        DbInstanceStatus: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        MasterUsername: Schema_optionalKey(
+        MasterUsername: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AllocatedStorage: Schema_optionalKey(
+        AllocatedStorage: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        PreferredBackupWindow: Schema_optionalKey(
+        PreferredBackupWindow: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        BackupRetentionPeriod: Schema_optionalKey(
+        BackupRetentionPeriod: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        DbSecurityGroups: Schema_optionalKey(
+        DbSecurityGroups: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        DbParameterGroups: Schema_optionalKey(
+        DbParameterGroups: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRdsDbParameterGroup)),
         ),
-        AvailabilityZone: Schema_optionalKey(
+        AvailabilityZone: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DbSubnetGroup: Schema_optionalKey(
-          optionalRestJsonMember(AwsRdsDbSubnetGroup),
-        ),
-        PreferredMaintenanceWindow: Schema_optionalKey(
+        DbSubnetGroup: optionalKey(optionalRestJsonMember(AwsRdsDbSubnetGroup)),
+        PreferredMaintenanceWindow: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PendingModifiedValues: Schema_optionalKey(
+        PendingModifiedValues: optionalKey(
           optionalRestJsonMember(AwsRdsDbPendingModifiedValues),
         ),
-        LatestRestorableTime: Schema_optionalKey(
+        LatestRestorableTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AutoMinorVersionUpgrade: Schema_optionalKey(
+        AutoMinorVersionUpgrade: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        ReadReplicaSourceDBInstanceIdentifier: Schema_optionalKey(
+        ReadReplicaSourceDBInstanceIdentifier: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ReadReplicaDBInstanceIdentifiers: Schema_optionalKey(
+        ReadReplicaDBInstanceIdentifiers: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        ReadReplicaDBClusterIdentifiers: Schema_optionalKey(
+        ReadReplicaDBClusterIdentifiers: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        LicenseModel: Schema_optionalKey(
+        LicenseModel: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Iops: Schema_optionalKey(
+        Iops: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        OptionGroupMemberships: Schema_optionalKey(
+        OptionGroupMemberships: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRdsDbOptionGroupMembership)),
         ),
-        CharacterSetName: Schema_optionalKey(
+        CharacterSetName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SecondaryAvailabilityZone: Schema_optionalKey(
+        SecondaryAvailabilityZone: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StatusInfos: Schema_optionalKey(
+        StatusInfos: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRdsDbStatusInfo)),
         ),
-        StorageType: Schema_optionalKey(
+        StorageType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DomainMemberships: Schema_optionalKey(
+        DomainMemberships: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRdsDbDomainMembership)),
         ),
-        CopyTagsToSnapshot: Schema_optionalKey(
+        CopyTagsToSnapshot: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        MonitoringInterval: optionalKey(
+          optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+        ),
+        MonitoringRoleArn: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+        ),
+        PromotionTier: optionalKey(
+          optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+        ),
+        Timezone: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+        ),
+        PerformanceInsightsEnabled: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        MonitoringInterval: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-        ),
-        MonitoringRoleArn: Schema_optionalKey(
+        PerformanceInsightsKmsKeyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PromotionTier: Schema_optionalKey(
+        PerformanceInsightsRetentionPeriod: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Timezone: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        PerformanceInsightsEnabled: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        PerformanceInsightsKmsKeyId: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
-        ),
-        PerformanceInsightsRetentionPeriod: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-        ),
-        EnabledCloudWatchLogsExports: Schema_optionalKey(
+        EnabledCloudWatchLogsExports: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        ProcessorFeatures: Schema_optionalKey(
+        ProcessorFeatures: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsRdsDbProcessorFeature)),
         ),
-        ListenerEndpoint: Schema_optionalKey(
+        ListenerEndpoint: optionalKey(
           optionalRestJsonMember(AwsRdsDbInstanceEndpoint),
         ),
-        MaxAllocatedStorage: Schema_optionalKey(
+        MaxAllocatedStorage: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
       }).annotate({ identifier: "AwsRdsDbInstanceDetails" }),
@@ -19628,44 +19711,44 @@ export type AwsRdsDbInstanceDetails = {
   readonly MaxAllocatedStorage?: typeof Schema_Number.Type;
 };
 
-export const AwsEcsClusterDetails: Schema_Codec<AwsEcsClusterDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsClusterDetails> =>
-      Schema_Struct({
-        ClusterArn: Schema_optionalKey(
+export const AwsEcsClusterDetails: Codec<AwsEcsClusterDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsClusterDetails> =>
+      Struct({
+        ClusterArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ActiveServicesCount: Schema_optionalKey(
+        ActiveServicesCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        CapacityProviders: Schema_optionalKey(
+        CapacityProviders: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        ClusterSettings: Schema_optionalKey(
+        ClusterSettings: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEcsClusterClusterSettingsDetails),
           ),
         ),
-        Configuration: Schema_optionalKey(
+        Configuration: optionalKey(
           optionalRestJsonMember(AwsEcsClusterConfigurationDetails),
         ),
-        DefaultCapacityProviderStrategy: Schema_optionalKey(
+        DefaultCapacityProviderStrategy: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEcsClusterDefaultCapacityProviderStrategyDetails),
           ),
         ),
-        ClusterName: Schema_optionalKey(
+        ClusterName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RegisteredContainerInstancesCount: Schema_optionalKey(
+        RegisteredContainerInstancesCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        RunningTasksCount: Schema_optionalKey(
+        RunningTasksCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEcsClusterDetails" }),
@@ -19684,63 +19767,63 @@ export type AwsEcsClusterDetails = {
   readonly Status?: typeof Schema_String.Type;
 };
 
-export const AwsEcsTaskDefinitionDetails: Schema_Codec<AwsEcsTaskDefinitionDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEcsTaskDefinitionDetails> =>
-      Schema_Struct({
-        ContainerDefinitions: Schema_optionalKey(
+export const AwsEcsTaskDefinitionDetails: Codec<AwsEcsTaskDefinitionDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEcsTaskDefinitionDetails> =>
+      Struct({
+        ContainerDefinitions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEcsTaskDefinitionContainerDefinitionsDetails),
           ),
         ),
-        Cpu: Schema_optionalKey(
+        Cpu: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ExecutionRoleArn: Schema_optionalKey(
+        ExecutionRoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Family: Schema_optionalKey(
+        Family: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        InferenceAccelerators: Schema_optionalKey(
+        InferenceAccelerators: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEcsTaskDefinitionInferenceAcceleratorsDetails),
           ),
         ),
-        IpcMode: Schema_optionalKey(
+        IpcMode: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Memory: Schema_optionalKey(
+        Memory: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NetworkMode: Schema_optionalKey(
+        NetworkMode: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PidMode: Schema_optionalKey(
+        PidMode: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        PlacementConstraints: Schema_optionalKey(
+        PlacementConstraints: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEcsTaskDefinitionPlacementConstraintsDetails),
           ),
         ),
-        ProxyConfiguration: Schema_optionalKey(
+        ProxyConfiguration: optionalKey(
           optionalRestJsonMember(AwsEcsTaskDefinitionProxyConfigurationDetails),
         ),
-        RequiresCompatibilities: Schema_optionalKey(
+        RequiresCompatibilities: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        TaskRoleArn: Schema_optionalKey(
+        TaskRoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Volumes: Schema_optionalKey(
+        Volumes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEcsTaskDefinitionVolumesDetails),
           ),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEcsTaskDefinitionDetails" }),
@@ -19764,19 +19847,19 @@ export type AwsEcsTaskDefinitionDetails = {
   readonly Status?: typeof Schema_String.Type;
 };
 
-export const AwsBackupBackupPlanBackupPlanDetails: Schema_Codec<AwsBackupBackupPlanBackupPlanDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsBackupBackupPlanBackupPlanDetails> =>
-      Schema_Struct({
-        BackupPlanName: Schema_optionalKey(
+export const AwsBackupBackupPlanBackupPlanDetails: Codec<AwsBackupBackupPlanBackupPlanDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsBackupBackupPlanBackupPlanDetails> =>
+      Struct({
+        BackupPlanName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AdvancedBackupSettings: Schema_optionalKey(
+        AdvancedBackupSettings: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsBackupBackupPlanAdvancedBackupSettingsDetails),
           ),
         ),
-        BackupPlanRule: Schema_optionalKey(
+        BackupPlanRule: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsBackupBackupPlanRuleDetails)),
         ),
       }).annotate({ identifier: "AwsBackupBackupPlanBackupPlanDetails" }),
@@ -19788,23 +19871,23 @@ export type AwsBackupBackupPlanBackupPlanDetails = {
   readonly BackupPlanRule?: ReadonlyArray<AwsBackupBackupPlanRuleDetails>;
 };
 
-export const AwsEc2LaunchTemplateDetails: Schema_Codec<AwsEc2LaunchTemplateDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEc2LaunchTemplateDetails> =>
-      Schema_Struct({
-        LaunchTemplateName: Schema_optionalKey(
+export const AwsEc2LaunchTemplateDetails: Codec<AwsEc2LaunchTemplateDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEc2LaunchTemplateDetails> =>
+      Struct({
+        LaunchTemplateName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Id: Schema_optionalKey(
+        Id: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LaunchTemplateData: Schema_optionalKey(
+        LaunchTemplateData: optionalKey(
           optionalRestJsonMember(AwsEc2LaunchTemplateDataDetails),
         ),
-        DefaultVersionNumber: Schema_optionalKey(
+        DefaultVersionNumber: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        LatestVersionNumber: Schema_optionalKey(
+        LatestVersionNumber: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
       }).annotate({ identifier: "AwsEc2LaunchTemplateDetails" }),
@@ -19818,36 +19901,36 @@ export type AwsEc2LaunchTemplateDetails = {
   readonly LatestVersionNumber?: typeof Schema_Number.Type;
 };
 
-export const AwsStepFunctionStateMachineDetails: Schema_Codec<AwsStepFunctionStateMachineDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsStepFunctionStateMachineDetails> =>
-      Schema_Struct({
-        Label: Schema_optionalKey(
+export const AwsStepFunctionStateMachineDetails: Codec<AwsStepFunctionStateMachineDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsStepFunctionStateMachineDetails> =>
+      Struct({
+        Label: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LoggingConfiguration: Schema_optionalKey(
+        LoggingConfiguration: optionalKey(
           optionalRestJsonMember(
             AwsStepFunctionStateMachineLoggingConfigurationDetails,
           ),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RoleArn: Schema_optionalKey(
+        RoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StateMachineArn: Schema_optionalKey(
+        StateMachineArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        TracingConfiguration: Schema_optionalKey(
+        TracingConfiguration: optionalKey(
           optionalRestJsonMember(
             AwsStepFunctionStateMachineTracingConfigurationDetails,
           ),
         ),
-        Type: Schema_optionalKey(
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsStepFunctionStateMachineDetails" }),
@@ -19864,20 +19947,20 @@ export type AwsStepFunctionStateMachineDetails = {
   readonly Type?: typeof Schema_String.Type;
 };
 
-export const AwsAthenaWorkGroupDetails: Schema_Codec<AwsAthenaWorkGroupDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsAthenaWorkGroupDetails> =>
-      Schema_Struct({
-        Name: Schema_optionalKey(
+export const AwsAthenaWorkGroupDetails: Codec<AwsAthenaWorkGroupDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsAthenaWorkGroupDetails> =>
+      Struct({
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        State: Schema_optionalKey(
+        State: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Configuration: Schema_optionalKey(
+        Configuration: optionalKey(
           optionalRestJsonMember(AwsAthenaWorkGroupConfigurationDetails),
         ),
       }).annotate({ identifier: "AwsAthenaWorkGroupDetails" }),
@@ -19890,43 +19973,43 @@ export type AwsAthenaWorkGroupDetails = {
   readonly Configuration?: AwsAthenaWorkGroupConfigurationDetails;
 };
 
-export const AwsEventsEndpointDetails: Schema_Codec<AwsEventsEndpointDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsEventsEndpointDetails> =>
-      Schema_Struct({
-        Arn: Schema_optionalKey(
+export const AwsEventsEndpointDetails: Codec<AwsEventsEndpointDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsEventsEndpointDetails> =>
+      Struct({
+        Arn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EndpointId: Schema_optionalKey(
+        EndpointId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EndpointUrl: Schema_optionalKey(
+        EndpointUrl: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EventBuses: Schema_optionalKey(
+        EventBuses: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsEventsEndpointEventBusesDetails),
           ),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ReplicationConfig: Schema_optionalKey(
+        ReplicationConfig: optionalKey(
           optionalRestJsonMember(AwsEventsEndpointReplicationConfigDetails),
         ),
-        RoleArn: Schema_optionalKey(
+        RoleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RoutingConfig: Schema_optionalKey(
+        RoutingConfig: optionalKey(
           optionalRestJsonMember(AwsEventsEndpointRoutingConfigDetails),
         ),
-        State: Schema_optionalKey(
+        State: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        StateReason: Schema_optionalKey(
+        StateReason: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsEventsEndpointDetails" }),
@@ -19946,17 +20029,17 @@ export type AwsEventsEndpointDetails = {
   readonly StateReason?: typeof Schema_String.Type;
 };
 
-export const SensitiveDataDetections: Schema_Codec<SensitiveDataDetections> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SensitiveDataDetections> =>
-      Schema_Struct({
-        Count: Schema_optionalKey(
+export const SensitiveDataDetections: Codec<SensitiveDataDetections> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SensitiveDataDetections> =>
+      Struct({
+        Count: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Type: Schema_optionalKey(
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Occurrences: Schema_optionalKey(optionalRestJsonMember(Occurrences)),
+        Occurrences: optionalKey(optionalRestJsonMember(Occurrences)),
       }).annotate({ identifier: "SensitiveDataDetections" }),
   );
 
@@ -19966,20 +20049,20 @@ export type SensitiveDataDetections = {
   readonly Occurrences?: Occurrences;
 };
 
-export const CustomDataIdentifiersDetections: Schema_Codec<CustomDataIdentifiersDetections> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<CustomDataIdentifiersDetections> =>
-      Schema_Struct({
-        Count: Schema_optionalKey(
+export const CustomDataIdentifiersDetections: Codec<CustomDataIdentifiersDetections> =
+  /* @__PURE__ */ suspend(
+    (): Codec<CustomDataIdentifiersDetections> =>
+      Struct({
+        Count: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Arn: Schema_optionalKey(
+        Arn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Occurrences: Schema_optionalKey(optionalRestJsonMember(Occurrences)),
+        Occurrences: optionalKey(optionalRestJsonMember(Occurrences)),
       }).annotate({ identifier: "CustomDataIdentifiersDetections" }),
   );
 
@@ -19990,11 +20073,11 @@ export type CustomDataIdentifiersDetections = {
   readonly Occurrences?: Occurrences;
 };
 
-export const AwsCloudFrontDistributionOrigins: Schema_Codec<AwsCloudFrontDistributionOrigins> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCloudFrontDistributionOrigins> =>
-      Schema_Struct({
-        Items: Schema_optionalKey(
+export const AwsCloudFrontDistributionOrigins: Codec<AwsCloudFrontDistributionOrigins> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCloudFrontDistributionOrigins> =>
+      Struct({
+        Items: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsCloudFrontDistributionOriginItem),
           ),
@@ -20006,11 +20089,11 @@ export type AwsCloudFrontDistributionOrigins = {
   readonly Items?: ReadonlyArray<AwsCloudFrontDistributionOriginItem>;
 };
 
-export const AwsCloudFrontDistributionOriginGroups: Schema_Codec<AwsCloudFrontDistributionOriginGroups> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCloudFrontDistributionOriginGroups> =>
-      Schema_Struct({
-        Items: Schema_optionalKey(
+export const AwsCloudFrontDistributionOriginGroups: Codec<AwsCloudFrontDistributionOriginGroups> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCloudFrontDistributionOriginGroups> =>
+      Struct({
+        Items: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsCloudFrontDistributionOriginGroup),
           ),
@@ -20022,16 +20105,12 @@ export type AwsCloudFrontDistributionOriginGroups = {
   readonly Items?: ReadonlyArray<AwsCloudFrontDistributionOriginGroup>;
 };
 
-export const AwsWafv2WebAclActionDetails: Schema_Codec<AwsWafv2WebAclActionDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafv2WebAclActionDetails> =>
-      Schema_Struct({
-        Allow: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafv2ActionAllowDetails),
-        ),
-        Block: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafv2ActionBlockDetails),
-        ),
+export const AwsWafv2WebAclActionDetails: Codec<AwsWafv2WebAclActionDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafv2WebAclActionDetails> =>
+      Struct({
+        Allow: optionalKey(optionalRestJsonMember(AwsWafv2ActionAllowDetails)),
+        Block: optionalKey(optionalRestJsonMember(AwsWafv2ActionBlockDetails)),
       }).annotate({ identifier: "AwsWafv2WebAclActionDetails" }),
   );
 
@@ -20040,20 +20119,16 @@ export type AwsWafv2WebAclActionDetails = {
   readonly Block?: AwsWafv2ActionBlockDetails;
 };
 
-export const AwsWafv2RulesActionDetails: Schema_Codec<AwsWafv2RulesActionDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafv2RulesActionDetails> =>
-      Schema_Struct({
-        Allow: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafv2ActionAllowDetails),
-        ),
-        Block: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafv2ActionBlockDetails),
-        ),
-        Captcha: Schema_optionalKey(
+export const AwsWafv2RulesActionDetails: Codec<AwsWafv2RulesActionDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafv2RulesActionDetails> =>
+      Struct({
+        Allow: optionalKey(optionalRestJsonMember(AwsWafv2ActionAllowDetails)),
+        Block: optionalKey(optionalRestJsonMember(AwsWafv2ActionBlockDetails)),
+        Captcha: optionalKey(
           optionalRestJsonMember(AwsWafv2RulesActionCaptchaDetails),
         ),
-        Count: Schema_optionalKey(
+        Count: optionalKey(
           optionalRestJsonMember(AwsWafv2RulesActionCountDetails),
         ),
       }).annotate({ identifier: "AwsWafv2RulesActionDetails" }),
@@ -20066,34 +20141,34 @@ export type AwsWafv2RulesActionDetails = {
   readonly Count?: AwsWafv2RulesActionCountDetails;
 };
 
-export const AwsGuardDutyDetectorDataSourcesDetails: Schema_Codec<AwsGuardDutyDetectorDataSourcesDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsGuardDutyDetectorDataSourcesDetails> =>
-      Schema_Struct({
-        CloudTrail: Schema_optionalKey(
+export const AwsGuardDutyDetectorDataSourcesDetails: Codec<AwsGuardDutyDetectorDataSourcesDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsGuardDutyDetectorDataSourcesDetails> =>
+      Struct({
+        CloudTrail: optionalKey(
           optionalRestJsonMember(
             AwsGuardDutyDetectorDataSourcesCloudTrailDetails,
           ),
         ),
-        DnsLogs: Schema_optionalKey(
+        DnsLogs: optionalKey(
           optionalRestJsonMember(AwsGuardDutyDetectorDataSourcesDnsLogsDetails),
         ),
-        FlowLogs: Schema_optionalKey(
+        FlowLogs: optionalKey(
           optionalRestJsonMember(
             AwsGuardDutyDetectorDataSourcesFlowLogsDetails,
           ),
         ),
-        Kubernetes: Schema_optionalKey(
+        Kubernetes: optionalKey(
           optionalRestJsonMember(
             AwsGuardDutyDetectorDataSourcesKubernetesDetails,
           ),
         ),
-        MalwareProtection: Schema_optionalKey(
+        MalwareProtection: optionalKey(
           optionalRestJsonMember(
             AwsGuardDutyDetectorDataSourcesMalwareProtectionDetails,
           ),
         ),
-        S3Logs: Schema_optionalKey(
+        S3Logs: optionalKey(
           optionalRestJsonMember(AwsGuardDutyDetectorDataSourcesS3LogsDetails),
         ),
       }).annotate({ identifier: "AwsGuardDutyDetectorDataSourcesDetails" }),
@@ -20108,28 +20183,28 @@ export type AwsGuardDutyDetectorDataSourcesDetails = {
   readonly S3Logs?: AwsGuardDutyDetectorDataSourcesS3LogsDetails;
 };
 
-export const AwsMskClusterClusterInfoDetails: Schema_Codec<AwsMskClusterClusterInfoDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsMskClusterClusterInfoDetails> =>
-      Schema_Struct({
-        EncryptionInfo: Schema_optionalKey(
+export const AwsMskClusterClusterInfoDetails: Codec<AwsMskClusterClusterInfoDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsMskClusterClusterInfoDetails> =>
+      Struct({
+        EncryptionInfo: optionalKey(
           optionalRestJsonMember(AwsMskClusterClusterInfoEncryptionInfoDetails),
         ),
-        CurrentVersion: Schema_optionalKey(
+        CurrentVersion: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NumberOfBrokerNodes: Schema_optionalKey(
+        NumberOfBrokerNodes: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        ClusterName: Schema_optionalKey(
+        ClusterName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ClientAuthentication: Schema_optionalKey(
+        ClientAuthentication: optionalKey(
           optionalRestJsonMember(
             AwsMskClusterClusterInfoClientAuthenticationDetails,
           ),
         ),
-        EnhancedMonitoring: Schema_optionalKey(
+        EnhancedMonitoring: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsMskClusterClusterInfoDetails" }),
@@ -20144,14 +20219,14 @@ export type AwsMskClusterClusterInfoDetails = {
   readonly EnhancedMonitoring?: typeof Schema_String.Type;
 };
 
-export const FirewallPolicyStatelessCustomActionsDetails: Schema_Codec<FirewallPolicyStatelessCustomActionsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<FirewallPolicyStatelessCustomActionsDetails> =>
-      Schema_Struct({
-        ActionDefinition: Schema_optionalKey(
+export const FirewallPolicyStatelessCustomActionsDetails: Codec<FirewallPolicyStatelessCustomActionsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<FirewallPolicyStatelessCustomActionsDetails> =>
+      Struct({
+        ActionDefinition: optionalKey(
           optionalRestJsonMember(StatelessCustomActionDefinition),
         ),
-        ActionName: Schema_optionalKey(
+        ActionName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({
@@ -20164,14 +20239,14 @@ export type FirewallPolicyStatelessCustomActionsDetails = {
   readonly ActionName?: typeof Schema_String.Type;
 };
 
-export const RuleGroupSourceCustomActionsDetails: Schema_Codec<RuleGroupSourceCustomActionsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RuleGroupSourceCustomActionsDetails> =>
-      Schema_Struct({
-        ActionDefinition: Schema_optionalKey(
+export const RuleGroupSourceCustomActionsDetails: Codec<RuleGroupSourceCustomActionsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RuleGroupSourceCustomActionsDetails> =>
+      Struct({
+        ActionDefinition: optionalKey(
           optionalRestJsonMember(StatelessCustomActionDefinition),
         ),
-        ActionName: Schema_optionalKey(
+        ActionName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "RuleGroupSourceCustomActionsDetails" }),
@@ -20182,11 +20257,11 @@ export type RuleGroupSourceCustomActionsDetails = {
   readonly ActionName?: typeof Schema_String.Type;
 };
 
-export const AwsS3BucketBucketLifecycleConfigurationRulesFilterDetails: Schema_Codec<AwsS3BucketBucketLifecycleConfigurationRulesFilterDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketBucketLifecycleConfigurationRulesFilterDetails> =>
-      Schema_Struct({
-        Predicate: Schema_optionalKey(
+export const AwsS3BucketBucketLifecycleConfigurationRulesFilterDetails: Codec<AwsS3BucketBucketLifecycleConfigurationRulesFilterDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketBucketLifecycleConfigurationRulesFilterDetails> =>
+      Struct({
+        Predicate: optionalKey(
           optionalRestJsonMember(
             AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateDetails,
           ),
@@ -20200,11 +20275,11 @@ export type AwsS3BucketBucketLifecycleConfigurationRulesFilterDetails = {
   readonly Predicate?: AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateDetails;
 };
 
-export const AwsS3BucketNotificationConfigurationFilter: Schema_Codec<AwsS3BucketNotificationConfigurationFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketNotificationConfigurationFilter> =>
-      Schema_Struct({
-        S3KeyFilter: Schema_optionalKey(
+export const AwsS3BucketNotificationConfigurationFilter: Codec<AwsS3BucketNotificationConfigurationFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketNotificationConfigurationFilter> =>
+      Struct({
+        S3KeyFilter: optionalKey(
           optionalRestJsonMember(
             AwsS3BucketNotificationConfigurationS3KeyFilter,
           ),
@@ -20216,14 +20291,14 @@ export type AwsS3BucketNotificationConfigurationFilter = {
   readonly S3KeyFilter?: AwsS3BucketNotificationConfigurationS3KeyFilter;
 };
 
-export const RuleGroupSourceStatelessRulesDetails: Schema_Codec<RuleGroupSourceStatelessRulesDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RuleGroupSourceStatelessRulesDetails> =>
-      Schema_Struct({
-        Priority: Schema_optionalKey(
+export const RuleGroupSourceStatelessRulesDetails: Codec<RuleGroupSourceStatelessRulesDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RuleGroupSourceStatelessRulesDetails> =>
+      Struct({
+        Priority: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        RuleDefinition: Schema_optionalKey(
+        RuleDefinition: optionalKey(
           optionalRestJsonMember(RuleGroupSourceStatelessRuleDefinition),
         ),
       }).annotate({ identifier: "RuleGroupSourceStatelessRulesDetails" }),
@@ -20234,14 +20309,14 @@ export type RuleGroupSourceStatelessRulesDetails = {
   readonly RuleDefinition?: RuleGroupSourceStatelessRuleDefinition;
 };
 
-export const FindingsTrendsFilters: Schema_Codec<FindingsTrendsFilters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<FindingsTrendsFilters> =>
-      Schema_Struct({
-        CompositeFilters: Schema_optionalKey(
+export const FindingsTrendsFilters: Codec<FindingsTrendsFilters> =
+  /* @__PURE__ */ suspend(
+    (): Codec<FindingsTrendsFilters> =>
+      Struct({
+        CompositeFilters: optionalKey(
           optionalRestJsonMember(Schema_Array(FindingsTrendsCompositeFilter)),
         ),
-        CompositeOperator: Schema_optionalKey(
+        CompositeOperator: optionalKey(
           optionalRestJsonMember(AllowedOperators),
         ),
       }).annotate({ identifier: "FindingsTrendsFilters" }),
@@ -20252,14 +20327,14 @@ export type FindingsTrendsFilters = {
   readonly CompositeOperator?: AllowedOperators;
 };
 
-export const ResourcesTrendsFilters: Schema_Codec<ResourcesTrendsFilters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourcesTrendsFilters> =>
-      Schema_Struct({
-        CompositeFilters: Schema_optionalKey(
+export const ResourcesTrendsFilters: Codec<ResourcesTrendsFilters> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ResourcesTrendsFilters> =>
+      Struct({
+        CompositeFilters: optionalKey(
           optionalRestJsonMember(Schema_Array(ResourcesTrendsCompositeFilter)),
         ),
-        CompositeOperator: Schema_optionalKey(
+        CompositeOperator: optionalKey(
           optionalRestJsonMember(AllowedOperators),
         ),
       }).annotate({ identifier: "ResourcesTrendsFilters" }),
@@ -20270,21 +20345,36 @@ export type ResourcesTrendsFilters = {
   readonly CompositeOperator?: AllowedOperators;
 };
 
-export const SecurityControlsConfiguration: Schema_Codec<SecurityControlsConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SecurityControlsConfiguration> =>
-      Schema_Struct({
-        EnabledSecurityControlIdentifiers: Schema_optionalKey(
+export const SoftwareFilters: Codec<SoftwareFilters> = /* @__PURE__ */ suspend(
+  (): Codec<SoftwareFilters> =>
+    Struct({
+      CompositeFilters: optionalKey(
+        optionalRestJsonMember(Schema_Array(SoftwareCompositeFilter)),
+      ),
+      CompositeOperator: optionalKey(optionalRestJsonMember(AllowedOperators)),
+    }).annotate({ identifier: "SoftwareFilters" }),
+);
+
+export type SoftwareFilters = {
+  readonly CompositeFilters?: ReadonlyArray<SoftwareCompositeFilter>;
+  readonly CompositeOperator?: AllowedOperators;
+};
+
+export const SecurityControlsConfiguration: Codec<SecurityControlsConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SecurityControlsConfiguration> =>
+      Struct({
+        EnabledSecurityControlIdentifiers: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        DisabledSecurityControlIdentifiers: Schema_optionalKey(
+        DisabledSecurityControlIdentifiers: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        SecurityControlCustomParameters: Schema_optionalKey(
+        SecurityControlCustomParameters: optionalKey(
           optionalRestJsonMember(Schema_Array(SecurityControlCustomParameter)),
         ),
       }).annotate({ identifier: "SecurityControlsConfiguration" }),
@@ -20300,56 +20390,56 @@ export type SecurityControlsConfiguration = {
   readonly SecurityControlCustomParameters?: ReadonlyArray<SecurityControlCustomParameter>;
 };
 
-export const AutomationRulesConfig: Schema_Codec<AutomationRulesConfig> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AutomationRulesConfig> =>
-      Schema_Struct({
-        RuleArn: Schema_optionalKey(
+export const AutomationRulesConfig: Codec<AutomationRulesConfig> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AutomationRulesConfig> =>
+      Struct({
+        RuleArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleStatus: Schema_optionalKey(optionalRestJsonMember(RuleStatus)),
-        RuleOrder: Schema_optionalKey(
+        RuleStatus: optionalKey(optionalRestJsonMember(RuleStatus)),
+        RuleOrder: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
+              isGreaterThanOrEqualTo(1).annotate({
                 expected: "a value greater than or equal to 1",
               }),
-              Schema_isLessThanOrEqualTo(1000).annotate({
+              isLessThanOrEqualTo(1000).annotate({
                 expected: "a value less than or equal to 1000",
               }),
             ),
           ),
         ),
-        RuleName: Schema_optionalKey(
+        RuleName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IsTerminal: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        Criteria: Schema_optionalKey(
+        IsTerminal: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Criteria: optionalKey(
           optionalRestJsonMember(AutomationRulesFindingFilters),
         ),
-        Actions: Schema_optionalKey(
+        Actions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AutomationRulesAction).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(1),
+              isMinLength(1),
+              isMaxLength(1),
             ),
           ),
         ),
-        CreatedAt: Schema_optionalKey(
+        CreatedAt: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "date-time" }),
           ),
         ),
-        UpdatedAt: Schema_optionalKey(
+        UpdatedAt: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "date-time" }),
           ),
         ),
-        CreatedBy: Schema_optionalKey(
+        CreatedBy: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AutomationRulesConfig" }),
@@ -20369,40 +20459,40 @@ export type AutomationRulesConfig = {
   readonly CreatedBy?: typeof Schema_String.Type;
 };
 
-export const UpdateAutomationRulesRequestItem: Schema_Codec<UpdateAutomationRulesRequestItem> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<UpdateAutomationRulesRequestItem> =>
-      Schema_Struct({
+export const UpdateAutomationRulesRequestItem: Codec<UpdateAutomationRulesRequestItem> =
+  /* @__PURE__ */ suspend(
+    (): Codec<UpdateAutomationRulesRequestItem> =>
+      Struct({
         RuleArn: Schema_String.check(schemaPattern),
-        RuleStatus: Schema_optionalKey(optionalRestJsonMember(RuleStatus)),
-        RuleOrder: Schema_optionalKey(
+        RuleStatus: optionalKey(optionalRestJsonMember(RuleStatus)),
+        RuleOrder: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
+              isGreaterThanOrEqualTo(1).annotate({
                 expected: "a value greater than or equal to 1",
               }),
-              Schema_isLessThanOrEqualTo(1000).annotate({
+              isLessThanOrEqualTo(1000).annotate({
                 expected: "a value less than or equal to 1000",
               }),
             ),
           ),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleName: Schema_optionalKey(
+        RuleName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        IsTerminal: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        Criteria: Schema_optionalKey(
+        IsTerminal: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        Criteria: optionalKey(
           optionalRestJsonMember(AutomationRulesFindingFilters),
         ),
-        Actions: Schema_optionalKey(
+        Actions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AutomationRulesAction).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(1),
+              isMinLength(1),
+              isMaxLength(1),
             ),
           ),
         ),
@@ -20420,9 +20510,9 @@ export type UpdateAutomationRulesRequestItem = {
   readonly Actions?: ReadonlyArray<AutomationRulesAction>;
 };
 
-export const Insight: Schema_Codec<Insight> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Insight> =>
-    Schema_Struct({
+export const Insight: Codec<Insight> = /* @__PURE__ */ suspend(
+  (): Codec<Insight> =>
+    Struct({
       InsightArn: Schema_String.check(schemaPattern),
       Name: Schema_String.check(schemaPattern),
       Filters: AwsSecurityFindingFilters,
@@ -20437,40 +20527,35 @@ export type Insight = {
   readonly GroupByAttribute: typeof Schema_String.Type;
 };
 
-export const CompositeFilter: Schema_Codec<CompositeFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<CompositeFilter> =>
-      Schema_Struct({
-        StringFilters: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(OcsfStringFilter)),
+export const CompositeFilter: Codec<CompositeFilter> = /* @__PURE__ */ suspend(
+  (): Codec<CompositeFilter> =>
+    Struct({
+      StringFilters: optionalKey(
+        optionalRestJsonMember(Schema_Array(OcsfStringFilter)),
+      ),
+      DateFilters: optionalKey(
+        optionalRestJsonMember(Schema_Array(OcsfDateFilter)),
+      ),
+      BooleanFilters: optionalKey(
+        optionalRestJsonMember(Schema_Array(OcsfBooleanFilter)),
+      ),
+      NumberFilters: optionalKey(
+        optionalRestJsonMember(Schema_Array(OcsfNumberFilter)),
+      ),
+      MapFilters: optionalKey(
+        optionalRestJsonMember(Schema_Array(OcsfMapFilter)),
+      ),
+      IpFilters: optionalKey(
+        optionalRestJsonMember(Schema_Array(OcsfIpFilter)),
+      ),
+      NestedCompositeFilters: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(suspend((): Codec<CompositeFilter> => CompositeFilter)),
         ),
-        DateFilters: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(OcsfDateFilter)),
-        ),
-        BooleanFilters: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(OcsfBooleanFilter)),
-        ),
-        NumberFilters: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(OcsfNumberFilter)),
-        ),
-        MapFilters: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(OcsfMapFilter)),
-        ),
-        IpFilters: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(OcsfIpFilter)),
-        ),
-        NestedCompositeFilters: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(
-              Schema_suspend(
-                (): Schema_Codec<CompositeFilter> => CompositeFilter,
-              ),
-            ),
-          ),
-        ),
-        Operator: Schema_optionalKey(optionalRestJsonMember(AllowedOperators)),
-      }).annotate({ identifier: "CompositeFilter" }),
-  );
+      ),
+      Operator: optionalKey(optionalRestJsonMember(AllowedOperators)),
+    }).annotate({ identifier: "CompositeFilter" }),
+);
 
 export type CompositeFilter = {
   readonly StringFilters?: ReadonlyArray<OcsfStringFilter>;
@@ -20483,33 +20568,32 @@ export type CompositeFilter = {
   readonly Operator?: AllowedOperators;
 };
 
-export const ResourcesCompositeFilter: Schema_Codec<ResourcesCompositeFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourcesCompositeFilter> =>
-      Schema_Struct({
-        StringFilters: Schema_optionalKey(
+export const ResourcesCompositeFilter: Codec<ResourcesCompositeFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ResourcesCompositeFilter> =>
+      Struct({
+        StringFilters: optionalKey(
           optionalRestJsonMember(Schema_Array(ResourcesStringFilter)),
         ),
-        DateFilters: Schema_optionalKey(
+        DateFilters: optionalKey(
           optionalRestJsonMember(Schema_Array(ResourcesDateFilter)),
         ),
-        NumberFilters: Schema_optionalKey(
+        NumberFilters: optionalKey(
           optionalRestJsonMember(Schema_Array(ResourcesNumberFilter)),
         ),
-        MapFilters: Schema_optionalKey(
+        MapFilters: optionalKey(
           optionalRestJsonMember(Schema_Array(ResourcesMapFilter)),
         ),
-        NestedCompositeFilters: Schema_optionalKey(
+        NestedCompositeFilters: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
-              Schema_suspend(
-                (): Schema_Codec<ResourcesCompositeFilter> =>
-                  ResourcesCompositeFilter,
+              suspend(
+                (): Codec<ResourcesCompositeFilter> => ResourcesCompositeFilter,
               ),
             ),
           ),
         ),
-        Operator: Schema_optionalKey(optionalRestJsonMember(AllowedOperators)),
+        Operator: optionalKey(optionalRestJsonMember(AllowedOperators)),
       }).annotate({ identifier: "ResourcesCompositeFilter" }),
   );
 
@@ -20522,17 +20606,17 @@ export type ResourcesCompositeFilter = {
   readonly Operator?: AllowedOperators;
 };
 
-export const CspmProviderSummary: Schema_Codec<CspmProviderSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<CspmProviderSummary> =>
-      Schema_Struct({
-        ProviderName: Schema_optionalKey(
+export const CspmProviderSummary: Codec<CspmProviderSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<CspmProviderSummary> =>
+      Struct({
+        ProviderName: optionalKey(
           optionalRestJsonMember(CspmConnectorProviderName),
         ),
-        ConnectorStatus: Schema_optionalKey(
+        ConnectorStatus: optionalKey(
           optionalRestJsonMember(CspmConnectorStatus),
         ),
-        ProviderConfiguration: Schema_optionalKey(
+        ProviderConfiguration: optionalKey(
           optionalRestJsonMember(CspmProviderDetail),
         ),
       }).annotate({ identifier: "CspmProviderSummary" }),
@@ -20544,21 +20628,16 @@ export type CspmProviderSummary = {
   readonly ProviderConfiguration?: CspmProviderDetail;
 };
 
-export const ProviderSummary: Schema_Codec<ProviderSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ProviderSummary> =>
-      Schema_Struct({
-        ProviderName: Schema_optionalKey(
-          optionalRestJsonMember(ConnectorProviderName),
-        ),
-        ConnectorStatus: Schema_optionalKey(
-          optionalRestJsonMember(ConnectorStatus),
-        ),
-        ProviderConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(ProviderDetail),
-        ),
-      }).annotate({ identifier: "ProviderSummary" }),
-  );
+export const ProviderSummary: Codec<ProviderSummary> = /* @__PURE__ */ suspend(
+  (): Codec<ProviderSummary> =>
+    Struct({
+      ProviderName: optionalKey(optionalRestJsonMember(ConnectorProviderName)),
+      ConnectorStatus: optionalKey(optionalRestJsonMember(ConnectorStatus)),
+      ProviderConfiguration: optionalKey(
+        optionalRestJsonMember(ProviderDetail),
+      ),
+    }).annotate({ identifier: "ProviderSummary" }),
+);
 
 export type ProviderSummary = {
   readonly ProviderName?: ConnectorProviderName;
@@ -20566,24 +20645,18 @@ export type ProviderSummary = {
   readonly ProviderConfiguration?: ProviderDetail;
 };
 
-export const Action: Schema_Codec<Action> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Action> =>
-    Schema_Struct({
-      ActionType: Schema_optionalKey(
+export const Action: Codec<Action> = /* @__PURE__ */ suspend(
+  (): Codec<Action> =>
+    Struct({
+      ActionType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      NetworkConnectionAction: Schema_optionalKey(
+      NetworkConnectionAction: optionalKey(
         optionalRestJsonMember(NetworkConnectionAction),
       ),
-      AwsApiCallAction: Schema_optionalKey(
-        optionalRestJsonMember(AwsApiCallAction),
-      ),
-      DnsRequestAction: Schema_optionalKey(
-        optionalRestJsonMember(DnsRequestAction),
-      ),
-      PortProbeAction: Schema_optionalKey(
-        optionalRestJsonMember(PortProbeAction),
-      ),
+      AwsApiCallAction: optionalKey(optionalRestJsonMember(AwsApiCallAction)),
+      DnsRequestAction: optionalKey(optionalRestJsonMember(DnsRequestAction)),
+      PortProbeAction: optionalKey(optionalRestJsonMember(PortProbeAction)),
     }).annotate({ identifier: "Action" }),
 );
 
@@ -20595,25 +20668,23 @@ export type Action = {
   readonly PortProbeAction?: PortProbeAction;
 };
 
-export const SecurityControlDefinition: Schema_Codec<SecurityControlDefinition> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SecurityControlDefinition> =>
-      Schema_Struct({
+export const SecurityControlDefinition: Codec<SecurityControlDefinition> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SecurityControlDefinition> =>
+      Struct({
         SecurityControlId: Schema_String.check(schemaPattern),
         Title: Schema_String.check(schemaPattern),
         Description: Schema_String.check(schemaPattern),
         RemediationUrl: Schema_String.check(schemaPattern),
         SeverityRating: SeverityRating,
         CurrentRegionAvailability: RegionAvailabilityStatus,
-        CustomizableProperties: Schema_optionalKey(
+        CustomizableProperties: optionalKey(
           optionalRestJsonMember(Schema_Array(SecurityControlProperty)),
         ),
-        ParameterDefinitions: Schema_optionalKey(
+        ParameterDefinitions: optionalKey(
           optionalRestJsonMember(ParameterDefinitions),
         ),
-        Provider: Schema_optionalKey(
-          optionalRestJsonMember(SecurityControlsProvider),
-        ),
+        Provider: optionalKey(optionalRestJsonMember(SecurityControlsProvider)),
       }).annotate({ identifier: "SecurityControlDefinition" }),
   );
 
@@ -20629,32 +20700,31 @@ export type SecurityControlDefinition = {
   readonly Provider?: SecurityControlsProvider;
 };
 
-export const Detection: Schema_Codec<Detection> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<Detection> =>
-      Schema_Struct({
-        Sequence: Schema_optionalKey(optionalRestJsonMember(Sequence)),
-      }).annotate({ identifier: "Detection" }),
-  );
+export const Detection: Codec<Detection> = /* @__PURE__ */ suspend(
+  (): Codec<Detection> =>
+    Struct({
+      Sequence: optionalKey(optionalRestJsonMember(Sequence)),
+    }).annotate({ identifier: "Detection" }),
+);
 
 export type Detection = {
   readonly Sequence?: Sequence;
 };
 
-export const AwsBackupBackupPlanDetails: Schema_Codec<AwsBackupBackupPlanDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsBackupBackupPlanDetails> =>
-      Schema_Struct({
-        BackupPlan: Schema_optionalKey(
+export const AwsBackupBackupPlanDetails: Codec<AwsBackupBackupPlanDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsBackupBackupPlanDetails> =>
+      Struct({
+        BackupPlan: optionalKey(
           optionalRestJsonMember(AwsBackupBackupPlanBackupPlanDetails),
         ),
-        BackupPlanArn: Schema_optionalKey(
+        BackupPlanArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        BackupPlanId: Schema_optionalKey(
+        BackupPlanId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VersionId: Schema_optionalKey(
+        VersionId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsBackupBackupPlanDetails" }),
@@ -20667,17 +20737,17 @@ export type AwsBackupBackupPlanDetails = {
   readonly VersionId?: typeof Schema_String.Type;
 };
 
-export const SensitiveDataResult: Schema_Codec<SensitiveDataResult> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SensitiveDataResult> =>
-      Schema_Struct({
-        Category: Schema_optionalKey(
+export const SensitiveDataResult: Codec<SensitiveDataResult> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SensitiveDataResult> =>
+      Struct({
+        Category: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Detections: Schema_optionalKey(
+        Detections: optionalKey(
           optionalRestJsonMember(Schema_Array(SensitiveDataDetections)),
         ),
-        TotalCount: Schema_optionalKey(
+        TotalCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
       }).annotate({ identifier: "SensitiveDataResult" }),
@@ -20689,14 +20759,14 @@ export type SensitiveDataResult = {
   readonly TotalCount?: typeof Schema_Number.Type;
 };
 
-export const CustomDataIdentifiersResult: Schema_Codec<CustomDataIdentifiersResult> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<CustomDataIdentifiersResult> =>
-      Schema_Struct({
-        Detections: Schema_optionalKey(
+export const CustomDataIdentifiersResult: Codec<CustomDataIdentifiersResult> =
+  /* @__PURE__ */ suspend(
+    (): Codec<CustomDataIdentifiersResult> =>
+      Struct({
+        Detections: optionalKey(
           optionalRestJsonMember(Schema_Array(CustomDataIdentifiersDetections)),
         ),
-        TotalCount: Schema_optionalKey(
+        TotalCount: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
       }).annotate({ identifier: "CustomDataIdentifiersResult" }),
@@ -20707,44 +20777,44 @@ export type CustomDataIdentifiersResult = {
   readonly TotalCount?: typeof Schema_Number.Type;
 };
 
-export const AwsCloudFrontDistributionDetails: Schema_Codec<AwsCloudFrontDistributionDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsCloudFrontDistributionDetails> =>
-      Schema_Struct({
-        CacheBehaviors: Schema_optionalKey(
+export const AwsCloudFrontDistributionDetails: Codec<AwsCloudFrontDistributionDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsCloudFrontDistributionDetails> =>
+      Struct({
+        CacheBehaviors: optionalKey(
           optionalRestJsonMember(AwsCloudFrontDistributionCacheBehaviors),
         ),
-        DefaultCacheBehavior: Schema_optionalKey(
+        DefaultCacheBehavior: optionalKey(
           optionalRestJsonMember(AwsCloudFrontDistributionDefaultCacheBehavior),
         ),
-        DefaultRootObject: Schema_optionalKey(
+        DefaultRootObject: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        DomainName: Schema_optionalKey(
+        DomainName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ETag: Schema_optionalKey(
+        ETag: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LastModifiedTime: Schema_optionalKey(
+        LastModifiedTime: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Logging: Schema_optionalKey(
+        Logging: optionalKey(
           optionalRestJsonMember(AwsCloudFrontDistributionLogging),
         ),
-        Origins: Schema_optionalKey(
+        Origins: optionalKey(
           optionalRestJsonMember(AwsCloudFrontDistributionOrigins),
         ),
-        OriginGroups: Schema_optionalKey(
+        OriginGroups: optionalKey(
           optionalRestJsonMember(AwsCloudFrontDistributionOriginGroups),
         ),
-        ViewerCertificate: Schema_optionalKey(
+        ViewerCertificate: optionalKey(
           optionalRestJsonMember(AwsCloudFrontDistributionViewerCertificate),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        WebAclId: Schema_optionalKey(
+        WebAclId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsCloudFrontDistributionDetails" }),
@@ -20765,23 +20835,21 @@ export type AwsCloudFrontDistributionDetails = {
   readonly WebAclId?: typeof Schema_String.Type;
 };
 
-export const AwsWafv2RulesDetails: Schema_Codec<AwsWafv2RulesDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafv2RulesDetails> =>
-      Schema_Struct({
-        Action: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafv2RulesActionDetails),
-        ),
-        Name: Schema_optionalKey(
+export const AwsWafv2RulesDetails: Codec<AwsWafv2RulesDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafv2RulesDetails> =>
+      Struct({
+        Action: optionalKey(optionalRestJsonMember(AwsWafv2RulesActionDetails)),
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        OverrideAction: Schema_optionalKey(
+        OverrideAction: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Priority: Schema_optionalKey(
+        Priority: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        VisibilityConfig: Schema_optionalKey(
+        VisibilityConfig: optionalKey(
           optionalRestJsonMember(AwsWafv2VisibilityConfigDetails),
         ),
       }).annotate({ identifier: "AwsWafv2RulesDetails" }),
@@ -20795,25 +20863,25 @@ export type AwsWafv2RulesDetails = {
   readonly VisibilityConfig?: AwsWafv2VisibilityConfigDetails;
 };
 
-export const AwsGuardDutyDetectorDetails: Schema_Codec<AwsGuardDutyDetectorDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsGuardDutyDetectorDetails> =>
-      Schema_Struct({
-        DataSources: Schema_optionalKey(
+export const AwsGuardDutyDetectorDetails: Codec<AwsGuardDutyDetectorDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsGuardDutyDetectorDetails> =>
+      Struct({
+        DataSources: optionalKey(
           optionalRestJsonMember(AwsGuardDutyDetectorDataSourcesDetails),
         ),
-        Features: Schema_optionalKey(
+        Features: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsGuardDutyDetectorFeaturesDetails),
           ),
         ),
-        FindingPublishingFrequency: Schema_optionalKey(
+        FindingPublishingFrequency: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ServiceRole: Schema_optionalKey(
+        ServiceRole: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsGuardDutyDetectorDetails" }),
@@ -20827,11 +20895,11 @@ export type AwsGuardDutyDetectorDetails = {
   readonly Status?: typeof Schema_String.Type;
 };
 
-export const AwsMskClusterDetails: Schema_Codec<AwsMskClusterDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsMskClusterDetails> =>
-      Schema_Struct({
-        ClusterInfo: Schema_optionalKey(
+export const AwsMskClusterDetails: Codec<AwsMskClusterDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsMskClusterDetails> =>
+      Struct({
+        ClusterInfo: optionalKey(
           optionalRestJsonMember(AwsMskClusterClusterInfoDetails),
         ),
       }).annotate({ identifier: "AwsMskClusterDetails" }),
@@ -20841,31 +20909,31 @@ export type AwsMskClusterDetails = {
   readonly ClusterInfo?: AwsMskClusterClusterInfoDetails;
 };
 
-export const FirewallPolicyDetails: Schema_Codec<FirewallPolicyDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<FirewallPolicyDetails> =>
-      Schema_Struct({
-        StatefulRuleGroupReferences: Schema_optionalKey(
+export const FirewallPolicyDetails: Codec<FirewallPolicyDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<FirewallPolicyDetails> =>
+      Struct({
+        StatefulRuleGroupReferences: optionalKey(
           optionalRestJsonMember(
             Schema_Array(FirewallPolicyStatefulRuleGroupReferencesDetails),
           ),
         ),
-        StatelessCustomActions: Schema_optionalKey(
+        StatelessCustomActions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(FirewallPolicyStatelessCustomActionsDetails),
           ),
         ),
-        StatelessDefaultActions: Schema_optionalKey(
+        StatelessDefaultActions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        StatelessFragmentDefaultActions: Schema_optionalKey(
+        StatelessFragmentDefaultActions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        StatelessRuleGroupReferences: Schema_optionalKey(
+        StatelessRuleGroupReferences: optionalKey(
           optionalRestJsonMember(
             Schema_Array(FirewallPolicyStatelessRuleGroupReferencesDetails),
           ),
@@ -20883,49 +20951,49 @@ export type FirewallPolicyDetails = {
   readonly StatelessRuleGroupReferences?: ReadonlyArray<FirewallPolicyStatelessRuleGroupReferencesDetails>;
 };
 
-export const AwsS3BucketBucketLifecycleConfigurationRulesDetails: Schema_Codec<AwsS3BucketBucketLifecycleConfigurationRulesDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketBucketLifecycleConfigurationRulesDetails> =>
-      Schema_Struct({
-        AbortIncompleteMultipartUpload: Schema_optionalKey(
+export const AwsS3BucketBucketLifecycleConfigurationRulesDetails: Codec<AwsS3BucketBucketLifecycleConfigurationRulesDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketBucketLifecycleConfigurationRulesDetails> =>
+      Struct({
+        AbortIncompleteMultipartUpload: optionalKey(
           optionalRestJsonMember(
             AwsS3BucketBucketLifecycleConfigurationRulesAbortIncompleteMultipartUploadDetails,
           ),
         ),
-        ExpirationDate: Schema_optionalKey(
+        ExpirationDate: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ExpirationInDays: Schema_optionalKey(
+        ExpirationInDays: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        ExpiredObjectDeleteMarker: Schema_optionalKey(
+        ExpiredObjectDeleteMarker: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        Filter: Schema_optionalKey(
+        Filter: optionalKey(
           optionalRestJsonMember(
             AwsS3BucketBucketLifecycleConfigurationRulesFilterDetails,
           ),
         ),
-        ID: Schema_optionalKey(
+        ID: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        NoncurrentVersionExpirationInDays: Schema_optionalKey(
+        NoncurrentVersionExpirationInDays: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        NoncurrentVersionTransitions: Schema_optionalKey(
+        NoncurrentVersionTransitions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsS3BucketBucketLifecycleConfigurationRulesNoncurrentVersionTransitionsDetails,
             ),
           ),
         ),
-        Prefix: Schema_optionalKey(
+        Prefix: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Transitions: Schema_optionalKey(
+        Transitions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               AwsS3BucketBucketLifecycleConfigurationRulesTransitionsDetails,
@@ -20951,22 +21019,22 @@ export type AwsS3BucketBucketLifecycleConfigurationRulesDetails = {
   readonly Transitions?: ReadonlyArray<AwsS3BucketBucketLifecycleConfigurationRulesTransitionsDetails>;
 };
 
-export const AwsS3BucketNotificationConfigurationDetail: Schema_Codec<AwsS3BucketNotificationConfigurationDetail> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketNotificationConfigurationDetail> =>
-      Schema_Struct({
-        Events: Schema_optionalKey(
+export const AwsS3BucketNotificationConfigurationDetail: Codec<AwsS3BucketNotificationConfigurationDetail> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketNotificationConfigurationDetail> =>
+      Struct({
+        Events: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        Filter: Schema_optionalKey(
+        Filter: optionalKey(
           optionalRestJsonMember(AwsS3BucketNotificationConfigurationFilter),
         ),
-        Destination: Schema_optionalKey(
+        Destination: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Type: Schema_optionalKey(
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsS3BucketNotificationConfigurationDetail" }),
@@ -20979,16 +21047,16 @@ export type AwsS3BucketNotificationConfigurationDetail = {
   readonly Type?: typeof Schema_String.Type;
 };
 
-export const RuleGroupSourceStatelessRulesAndCustomActionsDetails: Schema_Codec<RuleGroupSourceStatelessRulesAndCustomActionsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RuleGroupSourceStatelessRulesAndCustomActionsDetails> =>
-      Schema_Struct({
-        CustomActions: Schema_optionalKey(
+export const RuleGroupSourceStatelessRulesAndCustomActionsDetails: Codec<RuleGroupSourceStatelessRulesAndCustomActionsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RuleGroupSourceStatelessRulesAndCustomActionsDetails> =>
+      Struct({
+        CustomActions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(RuleGroupSourceCustomActionsDetails),
           ),
         ),
-        StatelessRules: Schema_optionalKey(
+        StatelessRules: optionalKey(
           optionalRestJsonMember(
             Schema_Array(RuleGroupSourceStatelessRulesDetails),
           ),
@@ -21003,19 +21071,31 @@ export type RuleGroupSourceStatelessRulesAndCustomActionsDetails = {
   readonly StatelessRules?: ReadonlyArray<RuleGroupSourceStatelessRulesDetails>;
 };
 
-export const SecurityHubPolicy: Schema_Codec<SecurityHubPolicy> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SecurityHubPolicy> =>
-      Schema_Struct({
-        ServiceEnabled: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        EnabledStandardIdentifiers: Schema_optionalKey(
+export const SoftwareGroupByRule: Codec<SoftwareGroupByRule> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SoftwareGroupByRule> =>
+      Struct({
+        GroupByField: SoftwareGroupByField,
+        Filters: optionalKey(optionalRestJsonMember(SoftwareFilters)),
+      }).annotate({ identifier: "SoftwareGroupByRule" }),
+  );
+
+export type SoftwareGroupByRule = {
+  readonly GroupByField: SoftwareGroupByField;
+  readonly Filters?: SoftwareFilters;
+};
+
+export const SecurityHubPolicy: Codec<SecurityHubPolicy> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SecurityHubPolicy> =>
+      Struct({
+        ServiceEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        EnabledStandardIdentifiers: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        SecurityControlsConfiguration: Schema_optionalKey(
+        SecurityControlsConfiguration: optionalKey(
           optionalRestJsonMember(SecurityControlsConfiguration),
         ),
       }).annotate({ identifier: "SecurityHubPolicy" }),
@@ -21029,14 +21109,14 @@ export type SecurityHubPolicy = {
   readonly SecurityControlsConfiguration?: SecurityControlsConfiguration;
 };
 
-export const OcsfFindingFilters: Schema_Codec<OcsfFindingFilters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<OcsfFindingFilters> =>
-      Schema_Struct({
-        CompositeFilters: Schema_optionalKey(
+export const OcsfFindingFilters: Codec<OcsfFindingFilters> =
+  /* @__PURE__ */ suspend(
+    (): Codec<OcsfFindingFilters> =>
+      Struct({
+        CompositeFilters: optionalKey(
           optionalRestJsonMember(Schema_Array(CompositeFilter)),
         ),
-        CompositeOperator: Schema_optionalKey(
+        CompositeOperator: optionalKey(
           optionalRestJsonMember(AllowedOperators),
         ),
       }).annotate({ identifier: "OcsfFindingFilters" }),
@@ -21047,14 +21127,14 @@ export type OcsfFindingFilters = {
   readonly CompositeOperator?: AllowedOperators;
 };
 
-export const ResourcesFilters: Schema_Codec<ResourcesFilters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourcesFilters> =>
-      Schema_Struct({
-        CompositeFilters: Schema_optionalKey(
+export const ResourcesFilters: Codec<ResourcesFilters> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ResourcesFilters> =>
+      Struct({
+        CompositeFilters: optionalKey(
           optionalRestJsonMember(Schema_Array(ResourcesCompositeFilter)),
         ),
-        CompositeOperator: Schema_optionalKey(
+        CompositeOperator: optionalKey(
           optionalRestJsonMember(AllowedOperators),
         ),
       }).annotate({ identifier: "ResourcesFilters" }),
@@ -21065,34 +21145,34 @@ export type ResourcesFilters = {
   readonly CompositeOperator?: AllowedOperators;
 };
 
-export const CspmConnectorSummary: Schema_Codec<CspmConnectorSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<CspmConnectorSummary> =>
-      Schema_Struct({
-        ConnectorArn: Schema_optionalKey(
+export const CspmConnectorSummary: Codec<CspmConnectorSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<CspmConnectorSummary> =>
+      Struct({
+        ConnectorArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ConnectorId: Schema_optionalKey(
+        ConnectorId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ProviderSummary: Schema_optionalKey(
+        ProviderSummary: optionalKey(
           optionalRestJsonMember(CspmProviderSummary),
         ),
-        CreatedAt: Schema_optionalKey(
+        CreatedAt: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "date-time" }),
           ),
         ),
-        CreatedBy: Schema_optionalKey(
+        CreatedBy: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        EnablementStatus: Schema_optionalKey(
+        EnablementStatus: optionalKey(
           optionalRestJsonMember(CspmEnablementStatus),
         ),
       }).annotate({ identifier: "CspmConnectorSummary" }),
@@ -21109,24 +21189,22 @@ export type CspmConnectorSummary = {
   readonly EnablementStatus?: CspmEnablementStatus;
 };
 
-export const ConnectorSummary: Schema_Codec<ConnectorSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ConnectorSummary> =>
-      Schema_Struct({
-        ConnectorArn: Schema_optionalKey(
+export const ConnectorSummary: Codec<ConnectorSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ConnectorSummary> =>
+      Struct({
+        ConnectorArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
         ConnectorId: Schema_String.check(schemaPattern),
         Name: Schema_String.check(schemaPattern),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
         ProviderSummary: ProviderSummary,
         CreatedAt: Schema_String.annotate({ format: "date-time" }),
-        EnablementStatus: Schema_optionalKey(
-          optionalRestJsonMember(EnablementStatus),
-        ),
-        EnablementStatusReason: Schema_optionalKey(
+        EnablementStatus: optionalKey(optionalRestJsonMember(EnablementStatus)),
+        EnablementStatusReason: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "ConnectorSummary" }),
@@ -21143,26 +21221,24 @@ export type ConnectorSummary = {
   readonly EnablementStatusReason?: typeof Schema_String.Type;
 };
 
-export const ClassificationResult: Schema_Codec<ClassificationResult> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ClassificationResult> =>
-      Schema_Struct({
-        MimeType: Schema_optionalKey(
+export const ClassificationResult: Codec<ClassificationResult> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ClassificationResult> =>
+      Struct({
+        MimeType: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        SizeClassified: Schema_optionalKey(
+        SizeClassified: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        AdditionalOccurrences: Schema_optionalKey(
+        AdditionalOccurrences: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        Status: Schema_optionalKey(
-          optionalRestJsonMember(ClassificationStatus),
-        ),
-        SensitiveData: Schema_optionalKey(
+        Status: optionalKey(optionalRestJsonMember(ClassificationStatus)),
+        SensitiveData: optionalKey(
           optionalRestJsonMember(Schema_Array(SensitiveDataResult)),
         ),
-        CustomDataIdentifiers: Schema_optionalKey(
+        CustomDataIdentifiers: optionalKey(
           optionalRestJsonMember(CustomDataIdentifiersResult),
         ),
       }).annotate({ identifier: "ClassificationResult" }),
@@ -21177,38 +21253,38 @@ export type ClassificationResult = {
   readonly CustomDataIdentifiers?: CustomDataIdentifiersResult;
 };
 
-export const AwsWafv2WebAclDetails: Schema_Codec<AwsWafv2WebAclDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafv2WebAclDetails> =>
-      Schema_Struct({
-        Name: Schema_optionalKey(
+export const AwsWafv2WebAclDetails: Codec<AwsWafv2WebAclDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafv2WebAclDetails> =>
+      Struct({
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Arn: Schema_optionalKey(
+        Arn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ManagedbyFirewallManager: Schema_optionalKey(
+        ManagedbyFirewallManager: optionalKey(
           optionalRestJsonMember(Schema_Boolean),
         ),
-        Id: Schema_optionalKey(
+        Id: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Capacity: Schema_optionalKey(
+        Capacity: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        CaptchaConfig: Schema_optionalKey(
+        CaptchaConfig: optionalKey(
           optionalRestJsonMember(AwsWafv2WebAclCaptchaConfigDetails),
         ),
-        DefaultAction: Schema_optionalKey(
+        DefaultAction: optionalKey(
           optionalRestJsonMember(AwsWafv2WebAclActionDetails),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Rules: Schema_optionalKey(
+        Rules: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsWafv2RulesDetails)),
         ),
-        VisibilityConfig: Schema_optionalKey(
+        VisibilityConfig: optionalKey(
           optionalRestJsonMember(AwsWafv2VisibilityConfigDetails),
         ),
       }).annotate({ identifier: "AwsWafv2WebAclDetails" }),
@@ -21227,32 +21303,32 @@ export type AwsWafv2WebAclDetails = {
   readonly VisibilityConfig?: AwsWafv2VisibilityConfigDetails;
 };
 
-export const AwsWafv2RuleGroupDetails: Schema_Codec<AwsWafv2RuleGroupDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsWafv2RuleGroupDetails> =>
-      Schema_Struct({
-        Capacity: Schema_optionalKey(
+export const AwsWafv2RuleGroupDetails: Codec<AwsWafv2RuleGroupDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsWafv2RuleGroupDetails> =>
+      Struct({
+        Capacity: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Id: Schema_optionalKey(
+        Id: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Arn: Schema_optionalKey(
+        Arn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Rules: Schema_optionalKey(
+        Rules: optionalKey(
           optionalRestJsonMember(Schema_Array(AwsWafv2RulesDetails)),
         ),
-        Scope: Schema_optionalKey(
+        Scope: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        VisibilityConfig: Schema_optionalKey(
+        VisibilityConfig: optionalKey(
           optionalRestJsonMember(AwsWafv2VisibilityConfigDetails),
         ),
       }).annotate({ identifier: "AwsWafv2RuleGroupDetails" }),
@@ -21269,23 +21345,23 @@ export type AwsWafv2RuleGroupDetails = {
   readonly VisibilityConfig?: AwsWafv2VisibilityConfigDetails;
 };
 
-export const AwsNetworkFirewallFirewallPolicyDetails: Schema_Codec<AwsNetworkFirewallFirewallPolicyDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsNetworkFirewallFirewallPolicyDetails> =>
-      Schema_Struct({
-        FirewallPolicy: Schema_optionalKey(
+export const AwsNetworkFirewallFirewallPolicyDetails: Codec<AwsNetworkFirewallFirewallPolicyDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsNetworkFirewallFirewallPolicyDetails> =>
+      Struct({
+        FirewallPolicy: optionalKey(
           optionalRestJsonMember(FirewallPolicyDetails),
         ),
-        FirewallPolicyArn: Schema_optionalKey(
+        FirewallPolicyArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        FirewallPolicyId: Schema_optionalKey(
+        FirewallPolicyId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        FirewallPolicyName: Schema_optionalKey(
+        FirewallPolicyName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsNetworkFirewallFirewallPolicyDetails" }),
@@ -21299,11 +21375,11 @@ export type AwsNetworkFirewallFirewallPolicyDetails = {
   readonly Description?: typeof Schema_String.Type;
 };
 
-export const AwsS3BucketBucketLifecycleConfigurationDetails: Schema_Codec<AwsS3BucketBucketLifecycleConfigurationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketBucketLifecycleConfigurationDetails> =>
-      Schema_Struct({
-        Rules: Schema_optionalKey(
+export const AwsS3BucketBucketLifecycleConfigurationDetails: Codec<AwsS3BucketBucketLifecycleConfigurationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketBucketLifecycleConfigurationDetails> =>
+      Struct({
+        Rules: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsS3BucketBucketLifecycleConfigurationRulesDetails),
           ),
@@ -21317,11 +21393,11 @@ export type AwsS3BucketBucketLifecycleConfigurationDetails = {
   readonly Rules?: ReadonlyArray<AwsS3BucketBucketLifecycleConfigurationRulesDetails>;
 };
 
-export const AwsS3BucketNotificationConfiguration: Schema_Codec<AwsS3BucketNotificationConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketNotificationConfiguration> =>
-      Schema_Struct({
-        Configurations: Schema_optionalKey(
+export const AwsS3BucketNotificationConfiguration: Codec<AwsS3BucketNotificationConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketNotificationConfiguration> =>
+      Struct({
+        Configurations: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AwsS3BucketNotificationConfigurationDetail),
           ),
@@ -21333,28 +21409,27 @@ export type AwsS3BucketNotificationConfiguration = {
   readonly Configurations?: ReadonlyArray<AwsS3BucketNotificationConfigurationDetail>;
 };
 
-export const RuleGroupSource: Schema_Codec<RuleGroupSource> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RuleGroupSource> =>
-      Schema_Struct({
-        RulesSourceList: Schema_optionalKey(
-          optionalRestJsonMember(RuleGroupSourceListDetails),
+export const RuleGroupSource: Codec<RuleGroupSource> = /* @__PURE__ */ suspend(
+  (): Codec<RuleGroupSource> =>
+    Struct({
+      RulesSourceList: optionalKey(
+        optionalRestJsonMember(RuleGroupSourceListDetails),
+      ),
+      RulesString: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      StatefulRules: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(RuleGroupSourceStatefulRulesDetails),
         ),
-        RulesString: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      StatelessRulesAndCustomActions: optionalKey(
+        optionalRestJsonMember(
+          RuleGroupSourceStatelessRulesAndCustomActionsDetails,
         ),
-        StatefulRules: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(RuleGroupSourceStatefulRulesDetails),
-          ),
-        ),
-        StatelessRulesAndCustomActions: Schema_optionalKey(
-          optionalRestJsonMember(
-            RuleGroupSourceStatelessRulesAndCustomActionsDetails,
-          ),
-        ),
-      }).annotate({ identifier: "RuleGroupSource" }),
-  );
+      ),
+    }).annotate({ identifier: "RuleGroupSource" }),
+);
 
 export type RuleGroupSource = {
   readonly RulesSourceList?: RuleGroupSourceListDetails;
@@ -21363,11 +21438,11 @@ export type RuleGroupSource = {
   readonly StatelessRulesAndCustomActions?: RuleGroupSourceStatelessRulesAndCustomActionsDetails;
 };
 
-export const Policy: Schema_Codec<Policy> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Policy> =>
-    Schema_Union(
+export const Policy: Codec<Policy> = /* @__PURE__ */ suspend(
+  (): Codec<Policy> =>
+    Union(
       [
-        Schema_Struct({
+        Struct({
           SecurityHub: SecurityHubPolicy,
         }).annotate({ title: "SecurityHub" }),
       ],
@@ -21381,36 +21456,34 @@ export type Policy = {
   readonly SecurityHub: SecurityHubPolicy;
 };
 
-export const GroupByRule: Schema_Codec<GroupByRule> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<GroupByRule> =>
-      Schema_Struct({
-        Filters: Schema_optionalKey(optionalRestJsonMember(OcsfFindingFilters)),
-        GroupByField: GroupByField,
-      }).annotate({ identifier: "GroupByRule" }),
-  );
+export const GroupByRule: Codec<GroupByRule> = /* @__PURE__ */ suspend(
+  (): Codec<GroupByRule> =>
+    Struct({
+      Filters: optionalKey(optionalRestJsonMember(OcsfFindingFilters)),
+      GroupByField: GroupByField,
+    }).annotate({ identifier: "GroupByRule" }),
+);
 
 export type GroupByRule = {
   readonly Filters?: OcsfFindingFilters;
   readonly GroupByField: GroupByField;
 };
 
-export const FindingsOutput: Schema_Codec<FindingsOutput> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<FindingsOutput> =>
-      Schema_Struct({
-        Format: FindingsExportFormat,
-        Filters: Schema_optionalKey(optionalRestJsonMember(OcsfFindingFilters)),
-        SelectedFields: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(FindingsSelectableField).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(50),
-            ),
+export const FindingsOutput: Codec<FindingsOutput> = /* @__PURE__ */ suspend(
+  (): Codec<FindingsOutput> =>
+    Struct({
+      Format: FindingsExportFormat,
+      Filters: optionalKey(optionalRestJsonMember(OcsfFindingFilters)),
+      SelectedFields: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(FindingsSelectableField).check(
+            isMinLength(1),
+            isMaxLength(50),
           ),
         ),
-      }).annotate({ identifier: "FindingsOutput" }),
-  );
+      ),
+    }).annotate({ identifier: "FindingsOutput" }),
+);
 
 export type FindingsOutput = {
   readonly Format: FindingsExportFormat;
@@ -21418,14 +21491,14 @@ export type FindingsOutput = {
   readonly SelectedFields?: ReadonlyArray<FindingsSelectableField>;
 };
 
-export const Criteria: Schema_Codec<Criteria> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Criteria> =>
-    Schema_Union(
+export const Criteria: Codec<Criteria> = /* @__PURE__ */ suspend(
+  (): Codec<Criteria> =>
+    Union(
       [
-        Schema_Struct({
+        Struct({
           OcsfFindingCriteria: OcsfFindingFilters,
         }).annotate({ title: "OcsfFindingCriteria" }),
-        Schema_Struct({
+        Struct({
           ResourceCriteria: ResourcesFilters,
         }).annotate({ title: "ResourceCriteria" }),
       ],
@@ -21443,12 +21516,12 @@ export type Criteria =
       readonly ResourceCriteria: ResourcesFilters;
     };
 
-export const ResourceGroupByRule: Schema_Codec<ResourceGroupByRule> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourceGroupByRule> =>
-      Schema_Struct({
+export const ResourceGroupByRule: Codec<ResourceGroupByRule> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ResourceGroupByRule> =>
+      Struct({
         GroupByField: ResourceGroupByField,
-        Filters: Schema_optionalKey(optionalRestJsonMember(ResourcesFilters)),
+        Filters: optionalKey(optionalRestJsonMember(ResourcesFilters)),
       }).annotate({ identifier: "ResourceGroupByRule" }),
   );
 
@@ -21457,16 +21530,14 @@ export type ResourceGroupByRule = {
   readonly Filters?: ResourcesFilters;
 };
 
-export const DataClassificationDetails: Schema_Codec<DataClassificationDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<DataClassificationDetails> =>
-      Schema_Struct({
-        DetailedResultsLocation: Schema_optionalKey(
+export const DataClassificationDetails: Codec<DataClassificationDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<DataClassificationDetails> =>
+      Struct({
+        DetailedResultsLocation: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Result: Schema_optionalKey(
-          optionalRestJsonMember(ClassificationResult),
-        ),
+        Result: optionalKey(optionalRestJsonMember(ClassificationResult)),
       }).annotate({ identifier: "DataClassificationDetails" }),
   );
 
@@ -21475,52 +21546,52 @@ export type DataClassificationDetails = {
   readonly Result?: ClassificationResult;
 };
 
-export const AwsS3BucketDetails: Schema_Codec<AwsS3BucketDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsS3BucketDetails> =>
-      Schema_Struct({
-        OwnerId: Schema_optionalKey(
+export const AwsS3BucketDetails: Codec<AwsS3BucketDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsS3BucketDetails> =>
+      Struct({
+        OwnerId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        OwnerName: Schema_optionalKey(
+        OwnerName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        OwnerAccountId: Schema_optionalKey(
+        OwnerAccountId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CreatedAt: Schema_optionalKey(
+        CreatedAt: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ServerSideEncryptionConfiguration: Schema_optionalKey(
+        ServerSideEncryptionConfiguration: optionalKey(
           optionalRestJsonMember(AwsS3BucketServerSideEncryptionConfiguration),
         ),
-        BucketLifecycleConfiguration: Schema_optionalKey(
+        BucketLifecycleConfiguration: optionalKey(
           optionalRestJsonMember(
             AwsS3BucketBucketLifecycleConfigurationDetails,
           ),
         ),
-        PublicAccessBlockConfiguration: Schema_optionalKey(
+        PublicAccessBlockConfiguration: optionalKey(
           optionalRestJsonMember(AwsS3AccountPublicAccessBlockDetails),
         ),
-        AccessControlList: Schema_optionalKey(
+        AccessControlList: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        BucketLoggingConfiguration: Schema_optionalKey(
+        BucketLoggingConfiguration: optionalKey(
           optionalRestJsonMember(AwsS3BucketLoggingConfiguration),
         ),
-        BucketWebsiteConfiguration: Schema_optionalKey(
+        BucketWebsiteConfiguration: optionalKey(
           optionalRestJsonMember(AwsS3BucketWebsiteConfiguration),
         ),
-        BucketNotificationConfiguration: Schema_optionalKey(
+        BucketNotificationConfiguration: optionalKey(
           optionalRestJsonMember(AwsS3BucketNotificationConfiguration),
         ),
-        BucketVersioningConfiguration: Schema_optionalKey(
+        BucketVersioningConfiguration: optionalKey(
           optionalRestJsonMember(AwsS3BucketBucketVersioningConfiguration),
         ),
-        ObjectLockConfiguration: Schema_optionalKey(
+        ObjectLockConfiguration: optionalKey(
           optionalRestJsonMember(AwsS3BucketObjectLockConfiguration),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsS3BucketDetails" }),
@@ -21543,16 +21614,12 @@ export type AwsS3BucketDetails = {
   readonly Name?: typeof Schema_String.Type;
 };
 
-export const RuleGroupDetails: Schema_Codec<RuleGroupDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RuleGroupDetails> =>
-      Schema_Struct({
-        RuleVariables: Schema_optionalKey(
-          optionalRestJsonMember(RuleGroupVariables),
-        ),
-        RulesSource: Schema_optionalKey(
-          optionalRestJsonMember(RuleGroupSource),
-        ),
+export const RuleGroupDetails: Codec<RuleGroupDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RuleGroupDetails> =>
+      Struct({
+        RuleVariables: optionalKey(optionalRestJsonMember(RuleGroupVariables)),
+        RulesSource: optionalKey(optionalRestJsonMember(RuleGroupSource)),
       }).annotate({ identifier: "RuleGroupDetails" }),
   );
 
@@ -21561,46 +21628,45 @@ export type RuleGroupDetails = {
   readonly RulesSource?: RuleGroupSource;
 };
 
-export const ExportOutput: Schema_Codec<ExportOutput> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ExportOutput> =>
-      Schema_Union(
-        [
-          Schema_Struct({
-            Findings: FindingsOutput,
-          }).annotate({ title: "Findings" }),
-        ],
-        {
-          mode: "oneOf",
-        },
-      ).annotate({ identifier: "ExportOutput" }),
-  );
+export const ExportOutput: Codec<ExportOutput> = /* @__PURE__ */ suspend(
+  (): Codec<ExportOutput> =>
+    Union(
+      [
+        Struct({
+          Findings: FindingsOutput,
+        }).annotate({ title: "Findings" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "ExportOutput" }),
+);
 
 export type ExportOutput = {
   readonly Findings: FindingsOutput;
 };
 
-export const AwsNetworkFirewallRuleGroupDetails: Schema_Codec<AwsNetworkFirewallRuleGroupDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsNetworkFirewallRuleGroupDetails> =>
-      Schema_Struct({
-        Capacity: Schema_optionalKey(
+export const AwsNetworkFirewallRuleGroupDetails: Codec<AwsNetworkFirewallRuleGroupDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsNetworkFirewallRuleGroupDetails> =>
+      Struct({
+        Capacity: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Description: Schema_optionalKey(
+        Description: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleGroup: Schema_optionalKey(optionalRestJsonMember(RuleGroupDetails)),
-        RuleGroupArn: Schema_optionalKey(
+        RuleGroup: optionalKey(optionalRestJsonMember(RuleGroupDetails)),
+        RuleGroupArn: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleGroupId: Schema_optionalKey(
+        RuleGroupId: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        RuleGroupName: Schema_optionalKey(
+        RuleGroupName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Type: Schema_optionalKey(
+        Type: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
       }).annotate({ identifier: "AwsNetworkFirewallRuleGroupDetails" }),
@@ -21616,307 +21682,273 @@ export type AwsNetworkFirewallRuleGroupDetails = {
   readonly Type?: typeof Schema_String.Type;
 };
 
-export const ResourceDetails: Schema_Codec<ResourceDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourceDetails> =>
-      Schema_Struct({
-        AwsAutoScalingAutoScalingGroup: Schema_optionalKey(
-          optionalRestJsonMember(AwsAutoScalingAutoScalingGroupDetails),
-        ),
-        AwsCodeBuildProject: Schema_optionalKey(
-          optionalRestJsonMember(AwsCodeBuildProjectDetails),
-        ),
-        AwsCloudFrontDistribution: Schema_optionalKey(
-          optionalRestJsonMember(AwsCloudFrontDistributionDetails),
-        ),
-        AwsEc2Instance: Schema_optionalKey(
-          optionalRestJsonMember(AwsEc2InstanceDetails),
-        ),
-        AwsEc2NetworkInterface: Schema_optionalKey(
-          optionalRestJsonMember(AwsEc2NetworkInterfaceDetails),
-        ),
-        AwsEc2SecurityGroup: Schema_optionalKey(
-          optionalRestJsonMember(AwsEc2SecurityGroupDetails),
-        ),
-        AwsEc2Volume: Schema_optionalKey(
-          optionalRestJsonMember(AwsEc2VolumeDetails),
-        ),
-        AwsEc2Vpc: Schema_optionalKey(optionalRestJsonMember(AwsEc2VpcDetails)),
-        AwsEc2Eip: Schema_optionalKey(optionalRestJsonMember(AwsEc2EipDetails)),
-        AwsEc2Subnet: Schema_optionalKey(
-          optionalRestJsonMember(AwsEc2SubnetDetails),
-        ),
-        AwsEc2NetworkAcl: Schema_optionalKey(
-          optionalRestJsonMember(AwsEc2NetworkAclDetails),
-        ),
-        AwsElbv2LoadBalancer: Schema_optionalKey(
-          optionalRestJsonMember(AwsElbv2LoadBalancerDetails),
-        ),
-        AwsElasticBeanstalkEnvironment: Schema_optionalKey(
-          optionalRestJsonMember(AwsElasticBeanstalkEnvironmentDetails),
-        ),
-        AwsElasticsearchDomain: Schema_optionalKey(
-          optionalRestJsonMember(AwsElasticsearchDomainDetails),
-        ),
-        AwsS3Bucket: Schema_optionalKey(
-          optionalRestJsonMember(AwsS3BucketDetails),
-        ),
-        AwsS3AccountPublicAccessBlock: Schema_optionalKey(
-          optionalRestJsonMember(AwsS3AccountPublicAccessBlockDetails),
-        ),
-        AwsS3Object: Schema_optionalKey(
-          optionalRestJsonMember(AwsS3ObjectDetails),
-        ),
-        AwsSecretsManagerSecret: Schema_optionalKey(
-          optionalRestJsonMember(AwsSecretsManagerSecretDetails),
-        ),
-        AwsIamAccessKey: Schema_optionalKey(
-          optionalRestJsonMember(AwsIamAccessKeyDetails),
-        ),
-        AwsIamUser: Schema_optionalKey(
-          optionalRestJsonMember(AwsIamUserDetails),
-        ),
-        AwsIamPolicy: Schema_optionalKey(
-          optionalRestJsonMember(AwsIamPolicyDetails),
-        ),
-        AwsApiGatewayV2Stage: Schema_optionalKey(
-          optionalRestJsonMember(AwsApiGatewayV2StageDetails),
-        ),
-        AwsApiGatewayV2Api: Schema_optionalKey(
-          optionalRestJsonMember(AwsApiGatewayV2ApiDetails),
-        ),
-        AwsDynamoDbTable: Schema_optionalKey(
-          optionalRestJsonMember(AwsDynamoDbTableDetails),
-        ),
-        AwsApiGatewayStage: Schema_optionalKey(
-          optionalRestJsonMember(AwsApiGatewayStageDetails),
-        ),
-        AwsApiGatewayRestApi: Schema_optionalKey(
-          optionalRestJsonMember(AwsApiGatewayRestApiDetails),
-        ),
-        AwsCloudTrailTrail: Schema_optionalKey(
-          optionalRestJsonMember(AwsCloudTrailTrailDetails),
-        ),
-        AwsSsmPatchCompliance: Schema_optionalKey(
-          optionalRestJsonMember(AwsSsmPatchComplianceDetails),
-        ),
-        AwsCertificateManagerCertificate: Schema_optionalKey(
-          optionalRestJsonMember(AwsCertificateManagerCertificateDetails),
-        ),
-        AwsRedshiftCluster: Schema_optionalKey(
-          optionalRestJsonMember(AwsRedshiftClusterDetails),
-        ),
-        AwsElbLoadBalancer: Schema_optionalKey(
-          optionalRestJsonMember(AwsElbLoadBalancerDetails),
-        ),
-        AwsIamGroup: Schema_optionalKey(
-          optionalRestJsonMember(AwsIamGroupDetails),
-        ),
-        AwsIamRole: Schema_optionalKey(
-          optionalRestJsonMember(AwsIamRoleDetails),
-        ),
-        AwsKmsKey: Schema_optionalKey(optionalRestJsonMember(AwsKmsKeyDetails)),
-        AwsLambdaFunction: Schema_optionalKey(
-          optionalRestJsonMember(AwsLambdaFunctionDetails),
-        ),
-        AwsLambdaLayerVersion: Schema_optionalKey(
-          optionalRestJsonMember(AwsLambdaLayerVersionDetails),
-        ),
-        AwsRdsDbInstance: Schema_optionalKey(
-          optionalRestJsonMember(AwsRdsDbInstanceDetails),
-        ),
-        AwsSnsTopic: Schema_optionalKey(
-          optionalRestJsonMember(AwsSnsTopicDetails),
-        ),
-        AwsSqsQueue: Schema_optionalKey(
-          optionalRestJsonMember(AwsSqsQueueDetails),
-        ),
-        AwsWafWebAcl: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafWebAclDetails),
-        ),
-        AwsRdsDbSnapshot: Schema_optionalKey(
-          optionalRestJsonMember(AwsRdsDbSnapshotDetails),
-        ),
-        AwsRdsDbClusterSnapshot: Schema_optionalKey(
-          optionalRestJsonMember(AwsRdsDbClusterSnapshotDetails),
-        ),
-        AwsRdsDbCluster: Schema_optionalKey(
-          optionalRestJsonMember(AwsRdsDbClusterDetails),
-        ),
-        AwsEcsCluster: Schema_optionalKey(
-          optionalRestJsonMember(AwsEcsClusterDetails),
-        ),
-        AwsEcsContainer: Schema_optionalKey(
-          optionalRestJsonMember(AwsEcsContainerDetails),
-        ),
-        AwsEcsTaskDefinition: Schema_optionalKey(
-          optionalRestJsonMember(AwsEcsTaskDefinitionDetails),
-        ),
-        Container: Schema_optionalKey(optionalRestJsonMember(ContainerDetails)),
-        Other: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        AwsRdsEventSubscription: Schema_optionalKey(
-          optionalRestJsonMember(AwsRdsEventSubscriptionDetails),
-        ),
-        AwsEcsService: Schema_optionalKey(
-          optionalRestJsonMember(AwsEcsServiceDetails),
-        ),
-        AwsAutoScalingLaunchConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(AwsAutoScalingLaunchConfigurationDetails),
-        ),
-        AwsEc2VpnConnection: Schema_optionalKey(
-          optionalRestJsonMember(AwsEc2VpnConnectionDetails),
-        ),
-        AwsEcrContainerImage: Schema_optionalKey(
-          optionalRestJsonMember(AwsEcrContainerImageDetails),
-        ),
-        AwsOpenSearchServiceDomain: Schema_optionalKey(
-          optionalRestJsonMember(AwsOpenSearchServiceDomainDetails),
-        ),
-        AwsEc2VpcEndpointService: Schema_optionalKey(
-          optionalRestJsonMember(AwsEc2VpcEndpointServiceDetails),
-        ),
-        AwsXrayEncryptionConfig: Schema_optionalKey(
-          optionalRestJsonMember(AwsXrayEncryptionConfigDetails),
-        ),
-        AwsWafRateBasedRule: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafRateBasedRuleDetails),
-        ),
-        AwsWafRegionalRateBasedRule: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafRegionalRateBasedRuleDetails),
-        ),
-        AwsEcrRepository: Schema_optionalKey(
-          optionalRestJsonMember(AwsEcrRepositoryDetails),
-        ),
-        AwsEksCluster: Schema_optionalKey(
-          optionalRestJsonMember(AwsEksClusterDetails),
-        ),
-        AwsNetworkFirewallFirewallPolicy: Schema_optionalKey(
-          optionalRestJsonMember(AwsNetworkFirewallFirewallPolicyDetails),
-        ),
-        AwsNetworkFirewallFirewall: Schema_optionalKey(
-          optionalRestJsonMember(AwsNetworkFirewallFirewallDetails),
-        ),
-        AwsNetworkFirewallRuleGroup: Schema_optionalKey(
-          optionalRestJsonMember(AwsNetworkFirewallRuleGroupDetails),
-        ),
-        AwsRdsDbSecurityGroup: Schema_optionalKey(
-          optionalRestJsonMember(AwsRdsDbSecurityGroupDetails),
-        ),
-        AwsKinesisStream: Schema_optionalKey(
-          optionalRestJsonMember(AwsKinesisStreamDetails),
-        ),
-        AwsEc2TransitGateway: Schema_optionalKey(
-          optionalRestJsonMember(AwsEc2TransitGatewayDetails),
-        ),
-        AwsEfsAccessPoint: Schema_optionalKey(
-          optionalRestJsonMember(AwsEfsAccessPointDetails),
-        ),
-        AwsCloudFormationStack: Schema_optionalKey(
-          optionalRestJsonMember(AwsCloudFormationStackDetails),
-        ),
-        AwsCloudWatchAlarm: Schema_optionalKey(
-          optionalRestJsonMember(AwsCloudWatchAlarmDetails),
-        ),
-        AwsEc2VpcPeeringConnection: Schema_optionalKey(
-          optionalRestJsonMember(AwsEc2VpcPeeringConnectionDetails),
-        ),
-        AwsWafRegionalRuleGroup: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafRegionalRuleGroupDetails),
-        ),
-        AwsWafRegionalRule: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafRegionalRuleDetails),
-        ),
-        AwsWafRegionalWebAcl: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafRegionalWebAclDetails),
-        ),
-        AwsWafRule: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafRuleDetails),
-        ),
-        AwsWafRuleGroup: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafRuleGroupDetails),
-        ),
-        AwsEcsTask: Schema_optionalKey(
-          optionalRestJsonMember(AwsEcsTaskDetails),
-        ),
-        AwsBackupBackupVault: Schema_optionalKey(
-          optionalRestJsonMember(AwsBackupBackupVaultDetails),
-        ),
-        AwsBackupBackupPlan: Schema_optionalKey(
-          optionalRestJsonMember(AwsBackupBackupPlanDetails),
-        ),
-        AwsBackupRecoveryPoint: Schema_optionalKey(
-          optionalRestJsonMember(AwsBackupRecoveryPointDetails),
-        ),
-        AwsEc2LaunchTemplate: Schema_optionalKey(
-          optionalRestJsonMember(AwsEc2LaunchTemplateDetails),
-        ),
-        AwsSageMakerNotebookInstance: Schema_optionalKey(
-          optionalRestJsonMember(AwsSageMakerNotebookInstanceDetails),
-        ),
-        AwsWafv2WebAcl: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafv2WebAclDetails),
-        ),
-        AwsWafv2RuleGroup: Schema_optionalKey(
-          optionalRestJsonMember(AwsWafv2RuleGroupDetails),
-        ),
-        AwsEc2RouteTable: Schema_optionalKey(
-          optionalRestJsonMember(AwsEc2RouteTableDetails),
-        ),
-        AwsAmazonMqBroker: Schema_optionalKey(
-          optionalRestJsonMember(AwsAmazonMqBrokerDetails),
-        ),
-        AwsAppSyncGraphQlApi: Schema_optionalKey(
-          optionalRestJsonMember(AwsAppSyncGraphQlApiDetails),
-        ),
-        AwsEventSchemasRegistry: Schema_optionalKey(
-          optionalRestJsonMember(AwsEventSchemasRegistryDetails),
-        ),
-        AwsGuardDutyDetector: Schema_optionalKey(
-          optionalRestJsonMember(AwsGuardDutyDetectorDetails),
-        ),
-        AwsStepFunctionStateMachine: Schema_optionalKey(
-          optionalRestJsonMember(AwsStepFunctionStateMachineDetails),
-        ),
-        AwsAthenaWorkGroup: Schema_optionalKey(
-          optionalRestJsonMember(AwsAthenaWorkGroupDetails),
-        ),
-        AwsEventsEventbus: Schema_optionalKey(
-          optionalRestJsonMember(AwsEventsEventbusDetails),
-        ),
-        AwsDmsEndpoint: Schema_optionalKey(
-          optionalRestJsonMember(AwsDmsEndpointDetails),
-        ),
-        AwsEventsEndpoint: Schema_optionalKey(
-          optionalRestJsonMember(AwsEventsEndpointDetails),
-        ),
-        AwsDmsReplicationTask: Schema_optionalKey(
-          optionalRestJsonMember(AwsDmsReplicationTaskDetails),
-        ),
-        AwsDmsReplicationInstance: Schema_optionalKey(
-          optionalRestJsonMember(AwsDmsReplicationInstanceDetails),
-        ),
-        AwsRoute53HostedZone: Schema_optionalKey(
-          optionalRestJsonMember(AwsRoute53HostedZoneDetails),
-        ),
-        AwsMskCluster: Schema_optionalKey(
-          optionalRestJsonMember(AwsMskClusterDetails),
-        ),
-        AwsS3AccessPoint: Schema_optionalKey(
-          optionalRestJsonMember(AwsS3AccessPointDetails),
-        ),
-        AwsEc2ClientVpnEndpoint: Schema_optionalKey(
-          optionalRestJsonMember(AwsEc2ClientVpnEndpointDetails),
-        ),
-        CodeRepository: Schema_optionalKey(
-          optionalRestJsonMember(CodeRepositoryDetails),
-        ),
-        AzureResource: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Json.annotate({ expected: "JSON value" }),
-          ),
-        ),
-      }).annotate({ identifier: "ResourceDetails" }),
-  );
+export const ResourceDetails: Codec<ResourceDetails> = /* @__PURE__ */ suspend(
+  (): Codec<ResourceDetails> =>
+    Struct({
+      AwsAutoScalingAutoScalingGroup: optionalKey(
+        optionalRestJsonMember(AwsAutoScalingAutoScalingGroupDetails),
+      ),
+      AwsCodeBuildProject: optionalKey(
+        optionalRestJsonMember(AwsCodeBuildProjectDetails),
+      ),
+      AwsCloudFrontDistribution: optionalKey(
+        optionalRestJsonMember(AwsCloudFrontDistributionDetails),
+      ),
+      AwsEc2Instance: optionalKey(
+        optionalRestJsonMember(AwsEc2InstanceDetails),
+      ),
+      AwsEc2NetworkInterface: optionalKey(
+        optionalRestJsonMember(AwsEc2NetworkInterfaceDetails),
+      ),
+      AwsEc2SecurityGroup: optionalKey(
+        optionalRestJsonMember(AwsEc2SecurityGroupDetails),
+      ),
+      AwsEc2Volume: optionalKey(optionalRestJsonMember(AwsEc2VolumeDetails)),
+      AwsEc2Vpc: optionalKey(optionalRestJsonMember(AwsEc2VpcDetails)),
+      AwsEc2Eip: optionalKey(optionalRestJsonMember(AwsEc2EipDetails)),
+      AwsEc2Subnet: optionalKey(optionalRestJsonMember(AwsEc2SubnetDetails)),
+      AwsEc2NetworkAcl: optionalKey(
+        optionalRestJsonMember(AwsEc2NetworkAclDetails),
+      ),
+      AwsElbv2LoadBalancer: optionalKey(
+        optionalRestJsonMember(AwsElbv2LoadBalancerDetails),
+      ),
+      AwsElasticBeanstalkEnvironment: optionalKey(
+        optionalRestJsonMember(AwsElasticBeanstalkEnvironmentDetails),
+      ),
+      AwsElasticsearchDomain: optionalKey(
+        optionalRestJsonMember(AwsElasticsearchDomainDetails),
+      ),
+      AwsS3Bucket: optionalKey(optionalRestJsonMember(AwsS3BucketDetails)),
+      AwsS3AccountPublicAccessBlock: optionalKey(
+        optionalRestJsonMember(AwsS3AccountPublicAccessBlockDetails),
+      ),
+      AwsS3Object: optionalKey(optionalRestJsonMember(AwsS3ObjectDetails)),
+      AwsSecretsManagerSecret: optionalKey(
+        optionalRestJsonMember(AwsSecretsManagerSecretDetails),
+      ),
+      AwsIamAccessKey: optionalKey(
+        optionalRestJsonMember(AwsIamAccessKeyDetails),
+      ),
+      AwsIamUser: optionalKey(optionalRestJsonMember(AwsIamUserDetails)),
+      AwsIamPolicy: optionalKey(optionalRestJsonMember(AwsIamPolicyDetails)),
+      AwsApiGatewayV2Stage: optionalKey(
+        optionalRestJsonMember(AwsApiGatewayV2StageDetails),
+      ),
+      AwsApiGatewayV2Api: optionalKey(
+        optionalRestJsonMember(AwsApiGatewayV2ApiDetails),
+      ),
+      AwsDynamoDbTable: optionalKey(
+        optionalRestJsonMember(AwsDynamoDbTableDetails),
+      ),
+      AwsApiGatewayStage: optionalKey(
+        optionalRestJsonMember(AwsApiGatewayStageDetails),
+      ),
+      AwsApiGatewayRestApi: optionalKey(
+        optionalRestJsonMember(AwsApiGatewayRestApiDetails),
+      ),
+      AwsCloudTrailTrail: optionalKey(
+        optionalRestJsonMember(AwsCloudTrailTrailDetails),
+      ),
+      AwsSsmPatchCompliance: optionalKey(
+        optionalRestJsonMember(AwsSsmPatchComplianceDetails),
+      ),
+      AwsCertificateManagerCertificate: optionalKey(
+        optionalRestJsonMember(AwsCertificateManagerCertificateDetails),
+      ),
+      AwsRedshiftCluster: optionalKey(
+        optionalRestJsonMember(AwsRedshiftClusterDetails),
+      ),
+      AwsElbLoadBalancer: optionalKey(
+        optionalRestJsonMember(AwsElbLoadBalancerDetails),
+      ),
+      AwsIamGroup: optionalKey(optionalRestJsonMember(AwsIamGroupDetails)),
+      AwsIamRole: optionalKey(optionalRestJsonMember(AwsIamRoleDetails)),
+      AwsKmsKey: optionalKey(optionalRestJsonMember(AwsKmsKeyDetails)),
+      AwsLambdaFunction: optionalKey(
+        optionalRestJsonMember(AwsLambdaFunctionDetails),
+      ),
+      AwsLambdaLayerVersion: optionalKey(
+        optionalRestJsonMember(AwsLambdaLayerVersionDetails),
+      ),
+      AwsRdsDbInstance: optionalKey(
+        optionalRestJsonMember(AwsRdsDbInstanceDetails),
+      ),
+      AwsSnsTopic: optionalKey(optionalRestJsonMember(AwsSnsTopicDetails)),
+      AwsSqsQueue: optionalKey(optionalRestJsonMember(AwsSqsQueueDetails)),
+      AwsWafWebAcl: optionalKey(optionalRestJsonMember(AwsWafWebAclDetails)),
+      AwsRdsDbSnapshot: optionalKey(
+        optionalRestJsonMember(AwsRdsDbSnapshotDetails),
+      ),
+      AwsRdsDbClusterSnapshot: optionalKey(
+        optionalRestJsonMember(AwsRdsDbClusterSnapshotDetails),
+      ),
+      AwsRdsDbCluster: optionalKey(
+        optionalRestJsonMember(AwsRdsDbClusterDetails),
+      ),
+      AwsEcsCluster: optionalKey(optionalRestJsonMember(AwsEcsClusterDetails)),
+      AwsEcsContainer: optionalKey(
+        optionalRestJsonMember(AwsEcsContainerDetails),
+      ),
+      AwsEcsTaskDefinition: optionalKey(
+        optionalRestJsonMember(AwsEcsTaskDefinitionDetails),
+      ),
+      Container: optionalKey(optionalRestJsonMember(ContainerDetails)),
+      Other: optionalKey(optionalRestJsonMember(FieldMap)),
+      AwsRdsEventSubscription: optionalKey(
+        optionalRestJsonMember(AwsRdsEventSubscriptionDetails),
+      ),
+      AwsEcsService: optionalKey(optionalRestJsonMember(AwsEcsServiceDetails)),
+      AwsAutoScalingLaunchConfiguration: optionalKey(
+        optionalRestJsonMember(AwsAutoScalingLaunchConfigurationDetails),
+      ),
+      AwsEc2VpnConnection: optionalKey(
+        optionalRestJsonMember(AwsEc2VpnConnectionDetails),
+      ),
+      AwsEcrContainerImage: optionalKey(
+        optionalRestJsonMember(AwsEcrContainerImageDetails),
+      ),
+      AwsOpenSearchServiceDomain: optionalKey(
+        optionalRestJsonMember(AwsOpenSearchServiceDomainDetails),
+      ),
+      AwsEc2VpcEndpointService: optionalKey(
+        optionalRestJsonMember(AwsEc2VpcEndpointServiceDetails),
+      ),
+      AwsXrayEncryptionConfig: optionalKey(
+        optionalRestJsonMember(AwsXrayEncryptionConfigDetails),
+      ),
+      AwsWafRateBasedRule: optionalKey(
+        optionalRestJsonMember(AwsWafRateBasedRuleDetails),
+      ),
+      AwsWafRegionalRateBasedRule: optionalKey(
+        optionalRestJsonMember(AwsWafRegionalRateBasedRuleDetails),
+      ),
+      AwsEcrRepository: optionalKey(
+        optionalRestJsonMember(AwsEcrRepositoryDetails),
+      ),
+      AwsEksCluster: optionalKey(optionalRestJsonMember(AwsEksClusterDetails)),
+      AwsNetworkFirewallFirewallPolicy: optionalKey(
+        optionalRestJsonMember(AwsNetworkFirewallFirewallPolicyDetails),
+      ),
+      AwsNetworkFirewallFirewall: optionalKey(
+        optionalRestJsonMember(AwsNetworkFirewallFirewallDetails),
+      ),
+      AwsNetworkFirewallRuleGroup: optionalKey(
+        optionalRestJsonMember(AwsNetworkFirewallRuleGroupDetails),
+      ),
+      AwsRdsDbSecurityGroup: optionalKey(
+        optionalRestJsonMember(AwsRdsDbSecurityGroupDetails),
+      ),
+      AwsKinesisStream: optionalKey(
+        optionalRestJsonMember(AwsKinesisStreamDetails),
+      ),
+      AwsEc2TransitGateway: optionalKey(
+        optionalRestJsonMember(AwsEc2TransitGatewayDetails),
+      ),
+      AwsEfsAccessPoint: optionalKey(
+        optionalRestJsonMember(AwsEfsAccessPointDetails),
+      ),
+      AwsCloudFormationStack: optionalKey(
+        optionalRestJsonMember(AwsCloudFormationStackDetails),
+      ),
+      AwsCloudWatchAlarm: optionalKey(
+        optionalRestJsonMember(AwsCloudWatchAlarmDetails),
+      ),
+      AwsEc2VpcPeeringConnection: optionalKey(
+        optionalRestJsonMember(AwsEc2VpcPeeringConnectionDetails),
+      ),
+      AwsWafRegionalRuleGroup: optionalKey(
+        optionalRestJsonMember(AwsWafRegionalRuleGroupDetails),
+      ),
+      AwsWafRegionalRule: optionalKey(
+        optionalRestJsonMember(AwsWafRegionalRuleDetails),
+      ),
+      AwsWafRegionalWebAcl: optionalKey(
+        optionalRestJsonMember(AwsWafRegionalWebAclDetails),
+      ),
+      AwsWafRule: optionalKey(optionalRestJsonMember(AwsWafRuleDetails)),
+      AwsWafRuleGroup: optionalKey(
+        optionalRestJsonMember(AwsWafRuleGroupDetails),
+      ),
+      AwsEcsTask: optionalKey(optionalRestJsonMember(AwsEcsTaskDetails)),
+      AwsBackupBackupVault: optionalKey(
+        optionalRestJsonMember(AwsBackupBackupVaultDetails),
+      ),
+      AwsBackupBackupPlan: optionalKey(
+        optionalRestJsonMember(AwsBackupBackupPlanDetails),
+      ),
+      AwsBackupRecoveryPoint: optionalKey(
+        optionalRestJsonMember(AwsBackupRecoveryPointDetails),
+      ),
+      AwsEc2LaunchTemplate: optionalKey(
+        optionalRestJsonMember(AwsEc2LaunchTemplateDetails),
+      ),
+      AwsSageMakerNotebookInstance: optionalKey(
+        optionalRestJsonMember(AwsSageMakerNotebookInstanceDetails),
+      ),
+      AwsWafv2WebAcl: optionalKey(
+        optionalRestJsonMember(AwsWafv2WebAclDetails),
+      ),
+      AwsWafv2RuleGroup: optionalKey(
+        optionalRestJsonMember(AwsWafv2RuleGroupDetails),
+      ),
+      AwsEc2RouteTable: optionalKey(
+        optionalRestJsonMember(AwsEc2RouteTableDetails),
+      ),
+      AwsAmazonMqBroker: optionalKey(
+        optionalRestJsonMember(AwsAmazonMqBrokerDetails),
+      ),
+      AwsAppSyncGraphQlApi: optionalKey(
+        optionalRestJsonMember(AwsAppSyncGraphQlApiDetails),
+      ),
+      AwsEventSchemasRegistry: optionalKey(
+        optionalRestJsonMember(AwsEventSchemasRegistryDetails),
+      ),
+      AwsGuardDutyDetector: optionalKey(
+        optionalRestJsonMember(AwsGuardDutyDetectorDetails),
+      ),
+      AwsStepFunctionStateMachine: optionalKey(
+        optionalRestJsonMember(AwsStepFunctionStateMachineDetails),
+      ),
+      AwsAthenaWorkGroup: optionalKey(
+        optionalRestJsonMember(AwsAthenaWorkGroupDetails),
+      ),
+      AwsEventsEventbus: optionalKey(
+        optionalRestJsonMember(AwsEventsEventbusDetails),
+      ),
+      AwsDmsEndpoint: optionalKey(
+        optionalRestJsonMember(AwsDmsEndpointDetails),
+      ),
+      AwsEventsEndpoint: optionalKey(
+        optionalRestJsonMember(AwsEventsEndpointDetails),
+      ),
+      AwsDmsReplicationTask: optionalKey(
+        optionalRestJsonMember(AwsDmsReplicationTaskDetails),
+      ),
+      AwsDmsReplicationInstance: optionalKey(
+        optionalRestJsonMember(AwsDmsReplicationInstanceDetails),
+      ),
+      AwsRoute53HostedZone: optionalKey(
+        optionalRestJsonMember(AwsRoute53HostedZoneDetails),
+      ),
+      AwsMskCluster: optionalKey(optionalRestJsonMember(AwsMskClusterDetails)),
+      AwsS3AccessPoint: optionalKey(
+        optionalRestJsonMember(AwsS3AccessPointDetails),
+      ),
+      AwsEc2ClientVpnEndpoint: optionalKey(
+        optionalRestJsonMember(AwsEc2ClientVpnEndpointDetails),
+      ),
+      CodeRepository: optionalKey(
+        optionalRestJsonMember(CodeRepositoryDetails),
+      ),
+      AzureResource: optionalKey(
+        optionalRestJsonMember(Json.annotate({ expected: "JSON value" })),
+      ),
+      GcpResource: optionalKey(
+        optionalRestJsonMember(Json.annotate({ expected: "JSON value" })),
+      ),
+    }).annotate({ identifier: "ResourceDetails" }),
+);
 
 export type ResourceDetails = {
   readonly AwsAutoScalingAutoScalingGroup?: AwsAutoScalingAutoScalingGroupDetails;
@@ -22019,32 +22051,33 @@ export type ResourceDetails = {
   readonly AwsS3AccessPoint?: AwsS3AccessPointDetails;
   readonly AwsEc2ClientVpnEndpoint?: AwsEc2ClientVpnEndpointDetails;
   readonly CodeRepository?: CodeRepositoryDetails;
-  readonly AzureResource?: typeof Schema_Json.Type;
+  readonly AzureResource?: typeof Json.Type;
+  readonly GcpResource?: typeof Json.Type;
 };
 
-export const Resource: Schema_Codec<Resource> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Resource> =>
-    Schema_Struct({
+export const Resource: Codec<Resource> = /* @__PURE__ */ suspend(
+  (): Codec<Resource> =>
+    Struct({
       Type: Schema_String.check(schemaPattern),
       Id: Schema_String.check(schemaPattern),
-      Partition: Schema_optionalKey(optionalRestJsonMember(Partition)),
-      Region: Schema_optionalKey(
+      Partition: optionalKey(optionalRestJsonMember(Partition)),
+      Region: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Provider: Schema_optionalKey(optionalRestJsonMember(CloudProviderName)),
-      Owner: Schema_optionalKey(optionalRestJsonMember(ResourceOwner)),
-      ResourceRole: Schema_optionalKey(
+      Provider: optionalKey(optionalRestJsonMember(CloudProviderName)),
+      Owner: optionalKey(optionalRestJsonMember(ResourceOwner)),
+      ResourceRole: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Tags: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-      DataClassification: Schema_optionalKey(
+      Tags: optionalKey(optionalRestJsonMember(FieldMap)),
+      DataClassification: optionalKey(
         optionalRestJsonMember(DataClassificationDetails),
       ),
-      Details: Schema_optionalKey(optionalRestJsonMember(ResourceDetails)),
-      ApplicationName: Schema_optionalKey(
+      Details: optionalKey(optionalRestJsonMember(ResourceDetails)),
+      ApplicationName: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      ApplicationArn: Schema_optionalKey(
+      ApplicationArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }).annotate({ identifier: "Resource" }),
@@ -22065,99 +22098,91 @@ export type Resource = {
   readonly ApplicationArn?: typeof Schema_String.Type;
 };
 
-export const AwsSecurityFinding: Schema_Codec<AwsSecurityFinding> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<AwsSecurityFinding> =>
-      Schema_Struct({
+export const AwsSecurityFinding: Codec<AwsSecurityFinding> =
+  /* @__PURE__ */ suspend(
+    (): Codec<AwsSecurityFinding> =>
+      Struct({
         SchemaVersion: Schema_String.check(schemaPattern),
         Id: Schema_String.check(schemaPattern),
         ProductArn: Schema_String.check(schemaPattern),
-        ProductName: Schema_optionalKey(
+        ProductName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        CompanyName: Schema_optionalKey(
+        CompanyName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Region: Schema_optionalKey(
+        Region: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
         GeneratorId: Schema_String.check(schemaPattern),
         AwsAccountId: Schema_String.check(schemaPattern),
-        Types: Schema_optionalKey(
+        Types: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.check(schemaPattern)),
           ),
         ),
-        FirstObservedAt: Schema_optionalKey(
+        FirstObservedAt: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        LastObservedAt: Schema_optionalKey(
+        LastObservedAt: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
         CreatedAt: Schema_String.check(schemaPattern),
         UpdatedAt: Schema_String.check(schemaPattern),
-        Severity: Schema_optionalKey(optionalRestJsonMember(Severity)),
-        Confidence: Schema_optionalKey(
+        Severity: optionalKey(optionalRestJsonMember(Severity)),
+        Confidence: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        Criticality: Schema_optionalKey(
+        Criticality: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
         Title: Schema_String.check(schemaPattern),
         Description: Schema_String.check(schemaPattern),
-        Remediation: Schema_optionalKey(optionalRestJsonMember(Remediation)),
-        SourceUrl: Schema_optionalKey(
+        Remediation: optionalKey(optionalRestJsonMember(Remediation)),
+        SourceUrl: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        ProductFields: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        UserDefinedFields: Schema_optionalKey(optionalRestJsonMember(FieldMap)),
-        Malware: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(Malware)),
-        ),
-        Network: Schema_optionalKey(optionalRestJsonMember(Network)),
-        NetworkPath: Schema_optionalKey(
+        ProductFields: optionalKey(optionalRestJsonMember(FieldMap)),
+        UserDefinedFields: optionalKey(optionalRestJsonMember(FieldMap)),
+        Malware: optionalKey(optionalRestJsonMember(Schema_Array(Malware))),
+        Network: optionalKey(optionalRestJsonMember(Network)),
+        NetworkPath: optionalKey(
           optionalRestJsonMember(Schema_Array(NetworkPathComponent)),
         ),
-        Process: Schema_optionalKey(optionalRestJsonMember(ProcessDetails)),
-        Threats: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(Threat)),
-        ),
-        ThreatIntelIndicators: Schema_optionalKey(
+        Process: optionalKey(optionalRestJsonMember(ProcessDetails)),
+        Threats: optionalKey(optionalRestJsonMember(Schema_Array(Threat))),
+        ThreatIntelIndicators: optionalKey(
           optionalRestJsonMember(Schema_Array(ThreatIntelIndicator)),
         ),
         Resources: Schema_Array(Resource),
-        Compliance: Schema_optionalKey(optionalRestJsonMember(Compliance)),
-        VerificationState: Schema_optionalKey(
+        Compliance: optionalKey(optionalRestJsonMember(Compliance)),
+        VerificationState: optionalKey(
           optionalRestJsonMember(VerificationState),
         ),
-        WorkflowState: Schema_optionalKey(
-          optionalRestJsonMember(WorkflowState),
-        ),
-        Workflow: Schema_optionalKey(optionalRestJsonMember(Workflow)),
-        RecordState: Schema_optionalKey(optionalRestJsonMember(RecordState)),
-        RelatedFindings: Schema_optionalKey(
+        WorkflowState: optionalKey(optionalRestJsonMember(WorkflowState)),
+        Workflow: optionalKey(optionalRestJsonMember(Workflow)),
+        RecordState: optionalKey(optionalRestJsonMember(RecordState)),
+        RelatedFindings: optionalKey(
           optionalRestJsonMember(Schema_Array(RelatedFinding)),
         ),
-        Note: Schema_optionalKey(optionalRestJsonMember(Note)),
-        Vulnerabilities: Schema_optionalKey(
+        Note: optionalKey(optionalRestJsonMember(Note)),
+        Vulnerabilities: optionalKey(
           optionalRestJsonMember(Schema_Array(Vulnerability)),
         ),
-        PatchSummary: Schema_optionalKey(optionalRestJsonMember(PatchSummary)),
-        Action: Schema_optionalKey(optionalRestJsonMember(Action)),
-        FindingProviderFields: Schema_optionalKey(
+        PatchSummary: optionalKey(optionalRestJsonMember(PatchSummary)),
+        Action: optionalKey(optionalRestJsonMember(Action)),
+        FindingProviderFields: optionalKey(
           optionalRestJsonMember(FindingProviderFields),
         ),
-        Sample: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-        GeneratorDetails: Schema_optionalKey(
-          optionalRestJsonMember(GeneratorDetails),
-        ),
-        ProcessedAt: Schema_optionalKey(
+        Sample: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        GeneratorDetails: optionalKey(optionalRestJsonMember(GeneratorDetails)),
+        ProcessedAt: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        AwsAccountName: Schema_optionalKey(
+        AwsAccountName: optionalKey(
           optionalRestJsonMember(Schema_String.check(schemaPattern)),
         ),
-        Detection: Schema_optionalKey(optionalRestJsonMember(Detection)),
+        Detection: optionalKey(optionalRestJsonMember(Detection)),
       }).annotate({ identifier: "AwsSecurityFinding" }),
   );
 

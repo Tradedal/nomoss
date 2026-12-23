@@ -1,105 +1,105 @@
-import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import {
   awsQueryClient as AwsClient,
   awsQueryOperationClient as AwsOperationClient,
   awsQueryOperation,
 } from "@nomoss/aws-sdk/rest-xml-codecs";
-import { map as FxEffect_map } from "effect/Effect";
-import { Void as FxSchema_Void } from "effect/Schema";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
+import { map } from "effect/Effect";
+import { Void } from "effect/Schema";
 import {
-  AbortEnvironmentUpdateMessage as Schemas_AbortEnvironmentUpdateMessage,
-  ApplicationDescriptionMessage as Schemas_ApplicationDescriptionMessage,
-  ApplicationDescriptionsMessage as Schemas_ApplicationDescriptionsMessage,
-  ApplicationResourceLifecycleDescriptionMessage as Schemas_ApplicationResourceLifecycleDescriptionMessage,
-  ApplicationVersionDescriptionMessage as Schemas_ApplicationVersionDescriptionMessage,
-  ApplicationVersionDescriptionsMessage as Schemas_ApplicationVersionDescriptionsMessage,
-  ApplyEnvironmentManagedActionRequest as Schemas_ApplyEnvironmentManagedActionRequest,
-  ApplyEnvironmentManagedActionResult as Schemas_ApplyEnvironmentManagedActionResult,
-  AssociateEnvironmentOperationsRoleMessage as Schemas_AssociateEnvironmentOperationsRoleMessage,
-  CheckDNSAvailabilityMessage as Schemas_CheckDNSAvailabilityMessage,
-  CheckDNSAvailabilityResultMessage as Schemas_CheckDNSAvailabilityResultMessage,
-  CodeBuildNotInServiceRegionException as Schemas_CodeBuildNotInServiceRegionException,
-  ComposeEnvironmentsMessage as Schemas_ComposeEnvironmentsMessage,
-  ConfigurationOptionsDescription as Schemas_ConfigurationOptionsDescription,
-  ConfigurationSettingsDescription1 as Schemas_ConfigurationSettingsDescription1,
-  ConfigurationSettingsDescriptions as Schemas_ConfigurationSettingsDescriptions,
-  ConfigurationSettingsValidationMessages as Schemas_ConfigurationSettingsValidationMessages,
-  CreateApplicationMessage as Schemas_CreateApplicationMessage,
-  CreateApplicationVersionMessage as Schemas_CreateApplicationVersionMessage,
-  CreateConfigurationTemplateMessage as Schemas_CreateConfigurationTemplateMessage,
-  CreateEnvironmentMessage as Schemas_CreateEnvironmentMessage,
-  CreatePlatformVersionRequest as Schemas_CreatePlatformVersionRequest,
-  CreatePlatformVersionResult as Schemas_CreatePlatformVersionResult,
-  CreateStorageLocationResultMessage as Schemas_CreateStorageLocationResultMessage,
-  DeleteApplicationMessage as Schemas_DeleteApplicationMessage,
-  DeleteApplicationVersionMessage as Schemas_DeleteApplicationVersionMessage,
-  DeleteConfigurationTemplateMessage as Schemas_DeleteConfigurationTemplateMessage,
-  DeleteEnvironmentConfigurationMessage as Schemas_DeleteEnvironmentConfigurationMessage,
-  DeletePlatformVersionRequest as Schemas_DeletePlatformVersionRequest,
-  DeletePlatformVersionResult as Schemas_DeletePlatformVersionResult,
-  DescribeAccountAttributesResult as Schemas_DescribeAccountAttributesResult,
-  DescribeApplicationsMessage as Schemas_DescribeApplicationsMessage,
-  DescribeApplicationVersionsMessage as Schemas_DescribeApplicationVersionsMessage,
-  DescribeConfigurationOptionsMessage as Schemas_DescribeConfigurationOptionsMessage,
-  DescribeConfigurationSettingsMessage as Schemas_DescribeConfigurationSettingsMessage,
-  DescribeEnvironmentHealthRequest as Schemas_DescribeEnvironmentHealthRequest,
-  DescribeEnvironmentHealthResult as Schemas_DescribeEnvironmentHealthResult,
-  DescribeEnvironmentManagedActionHistoryRequest as Schemas_DescribeEnvironmentManagedActionHistoryRequest,
-  DescribeEnvironmentManagedActionHistoryResult as Schemas_DescribeEnvironmentManagedActionHistoryResult,
-  DescribeEnvironmentManagedActionsRequest as Schemas_DescribeEnvironmentManagedActionsRequest,
-  DescribeEnvironmentManagedActionsResult as Schemas_DescribeEnvironmentManagedActionsResult,
-  DescribeEnvironmentResourcesMessage as Schemas_DescribeEnvironmentResourcesMessage,
-  DescribeEnvironmentsMessage as Schemas_DescribeEnvironmentsMessage,
-  DescribeEventsMessage as Schemas_DescribeEventsMessage,
-  DescribeInstancesHealthRequest as Schemas_DescribeInstancesHealthRequest,
-  DescribeInstancesHealthResult as Schemas_DescribeInstancesHealthResult,
-  DescribePlatformVersionRequest as Schemas_DescribePlatformVersionRequest,
-  DescribePlatformVersionResult as Schemas_DescribePlatformVersionResult,
-  DisassociateEnvironmentOperationsRoleMessage as Schemas_DisassociateEnvironmentOperationsRoleMessage,
-  ElasticBeanstalkServiceException as Schemas_ElasticBeanstalkServiceException,
-  EnvironmentDescription1 as Schemas_EnvironmentDescription1,
-  EnvironmentDescriptionsMessage as Schemas_EnvironmentDescriptionsMessage,
-  EnvironmentResourceDescriptionsMessage as Schemas_EnvironmentResourceDescriptionsMessage,
-  EventDescriptionsMessage as Schemas_EventDescriptionsMessage,
-  InsufficientPrivilegesException as Schemas_InsufficientPrivilegesException,
-  InvalidRequestException as Schemas_InvalidRequestException,
-  ListAvailableSolutionStacksResultMessage as Schemas_ListAvailableSolutionStacksResultMessage,
-  ListPlatformBranchesRequest as Schemas_ListPlatformBranchesRequest,
-  ListPlatformBranchesResult as Schemas_ListPlatformBranchesResult,
-  ListPlatformVersionsRequest as Schemas_ListPlatformVersionsRequest,
-  ListPlatformVersionsResult as Schemas_ListPlatformVersionsResult,
-  ListTagsForResourceMessage as Schemas_ListTagsForResourceMessage,
-  ManagedActionInvalidStateException as Schemas_ManagedActionInvalidStateException,
-  OperationInProgressException as Schemas_OperationInProgressException,
-  PlatformVersionStillReferencedException as Schemas_PlatformVersionStillReferencedException,
-  RebuildEnvironmentMessage as Schemas_RebuildEnvironmentMessage,
-  RequestEnvironmentInfoMessage as Schemas_RequestEnvironmentInfoMessage,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ResourceTagsDescriptionMessage as Schemas_ResourceTagsDescriptionMessage,
-  ResourceTypeNotSupportedException as Schemas_ResourceTypeNotSupportedException,
-  RestartAppServerMessage as Schemas_RestartAppServerMessage,
-  RetrieveEnvironmentInfoMessage as Schemas_RetrieveEnvironmentInfoMessage,
-  RetrieveEnvironmentInfoResultMessage as Schemas_RetrieveEnvironmentInfoResultMessage,
-  S3LocationNotInServiceRegionException as Schemas_S3LocationNotInServiceRegionException,
-  S3SubscriptionRequiredException as Schemas_S3SubscriptionRequiredException,
-  SourceBundleDeletionException as Schemas_SourceBundleDeletionException,
-  SwapEnvironmentCNAMEsMessage as Schemas_SwapEnvironmentCNAMEsMessage,
-  TerminateEnvironmentMessage as Schemas_TerminateEnvironmentMessage,
-  TooManyApplicationsException as Schemas_TooManyApplicationsException,
-  TooManyApplicationVersionsException as Schemas_TooManyApplicationVersionsException,
-  TooManyBucketsException as Schemas_TooManyBucketsException,
-  TooManyConfigurationTemplatesException as Schemas_TooManyConfigurationTemplatesException,
-  TooManyEnvironmentsException as Schemas_TooManyEnvironmentsException,
-  TooManyPlatformsException as Schemas_TooManyPlatformsException,
-  TooManyTagsException as Schemas_TooManyTagsException,
-  Unit as Schemas_Unit,
-  UpdateApplicationMessage as Schemas_UpdateApplicationMessage,
-  UpdateApplicationResourceLifecycleMessage as Schemas_UpdateApplicationResourceLifecycleMessage,
-  UpdateApplicationVersionMessage as Schemas_UpdateApplicationVersionMessage,
-  UpdateConfigurationTemplateMessage as Schemas_UpdateConfigurationTemplateMessage,
-  UpdateEnvironmentMessage as Schemas_UpdateEnvironmentMessage,
-  UpdateTagsForResourceMessage as Schemas_UpdateTagsForResourceMessage,
-  ValidateConfigurationSettingsMessage as Schemas_ValidateConfigurationSettingsMessage,
+  AbortEnvironmentUpdateMessage,
+  ApplicationDescriptionMessage,
+  ApplicationDescriptionsMessage,
+  ApplicationResourceLifecycleDescriptionMessage,
+  ApplicationVersionDescriptionMessage,
+  ApplicationVersionDescriptionsMessage,
+  ApplyEnvironmentManagedActionRequest,
+  ApplyEnvironmentManagedActionResult,
+  AssociateEnvironmentOperationsRoleMessage,
+  CheckDNSAvailabilityMessage,
+  CheckDNSAvailabilityResultMessage,
+  CodeBuildNotInServiceRegionException,
+  ComposeEnvironmentsMessage,
+  ConfigurationOptionsDescription,
+  ConfigurationSettingsDescription1,
+  ConfigurationSettingsDescriptions,
+  ConfigurationSettingsValidationMessages,
+  CreateApplicationMessage,
+  CreateApplicationVersionMessage,
+  CreateConfigurationTemplateMessage,
+  CreateEnvironmentMessage,
+  CreatePlatformVersionRequest,
+  CreatePlatformVersionResult,
+  CreateStorageLocationResultMessage,
+  DeleteApplicationMessage,
+  DeleteApplicationVersionMessage,
+  DeleteConfigurationTemplateMessage,
+  DeleteEnvironmentConfigurationMessage,
+  DeletePlatformVersionRequest,
+  DeletePlatformVersionResult,
+  DescribeAccountAttributesResult,
+  DescribeApplicationsMessage,
+  DescribeApplicationVersionsMessage,
+  DescribeConfigurationOptionsMessage,
+  DescribeConfigurationSettingsMessage,
+  DescribeEnvironmentHealthRequest,
+  DescribeEnvironmentHealthResult,
+  DescribeEnvironmentManagedActionHistoryRequest,
+  DescribeEnvironmentManagedActionHistoryResult,
+  DescribeEnvironmentManagedActionsRequest,
+  DescribeEnvironmentManagedActionsResult,
+  DescribeEnvironmentResourcesMessage,
+  DescribeEnvironmentsMessage,
+  DescribeEventsMessage,
+  DescribeInstancesHealthRequest,
+  DescribeInstancesHealthResult,
+  DescribePlatformVersionRequest,
+  DescribePlatformVersionResult,
+  DisassociateEnvironmentOperationsRoleMessage,
+  ElasticBeanstalkServiceException,
+  EnvironmentDescription1,
+  EnvironmentDescriptionsMessage,
+  EnvironmentResourceDescriptionsMessage,
+  EventDescriptionsMessage,
+  InsufficientPrivilegesException,
+  InvalidRequestException,
+  ListAvailableSolutionStacksResultMessage,
+  ListPlatformBranchesRequest,
+  ListPlatformBranchesResult,
+  ListPlatformVersionsRequest,
+  ListPlatformVersionsResult,
+  ListTagsForResourceMessage,
+  ManagedActionInvalidStateException,
+  OperationInProgressException,
+  PlatformVersionStillReferencedException,
+  RebuildEnvironmentMessage,
+  RequestEnvironmentInfoMessage,
+  ResourceNotFoundException,
+  ResourceTagsDescriptionMessage,
+  ResourceTypeNotSupportedException,
+  RestartAppServerMessage,
+  RetrieveEnvironmentInfoMessage,
+  RetrieveEnvironmentInfoResultMessage,
+  S3LocationNotInServiceRegionException,
+  S3SubscriptionRequiredException,
+  SourceBundleDeletionException,
+  SwapEnvironmentCNAMEsMessage,
+  TerminateEnvironmentMessage,
+  TooManyApplicationsException,
+  TooManyApplicationVersionsException,
+  TooManyBucketsException,
+  TooManyConfigurationTemplatesException,
+  TooManyEnvironmentsException,
+  TooManyPlatformsException,
+  TooManyTagsException,
+  Unit,
+  UpdateApplicationMessage,
+  UpdateApplicationResourceLifecycleMessage,
+  UpdateApplicationVersionMessage,
+  UpdateConfigurationTemplateMessage,
+  UpdateEnvironmentMessage,
+  UpdateTagsForResourceMessage,
+  ValidateConfigurationSettingsMessage,
 } from "./schemas.js";
 
 export const elasticBeanstalkService: AwsServiceDefinition = {
@@ -238,146 +238,146 @@ const elasticBeanstalkErrorInsufficientPrivilegesException = {
   name: "InsufficientPrivilegesException",
   code: "InsufficientPrivilegesException",
   retryable: null,
-  schema: Schemas_InsufficientPrivilegesException,
+  schema: InsufficientPrivilegesException,
 };
 
 const elasticBeanstalkErrorElasticBeanstalkServiceException = {
   name: "ElasticBeanstalkServiceException",
   retryable: null,
-  schema: Schemas_ElasticBeanstalkServiceException,
+  schema: ElasticBeanstalkServiceException,
 };
 
 const elasticBeanstalkErrorManagedActionInvalidStateException = {
   name: "ManagedActionInvalidStateException",
   code: "ManagedActionInvalidStateException",
   retryable: null,
-  schema: Schemas_ManagedActionInvalidStateException,
+  schema: ManagedActionInvalidStateException,
 };
 
 const elasticBeanstalkErrorTooManyEnvironmentsException = {
   name: "TooManyEnvironmentsException",
   code: "TooManyEnvironmentsException",
   retryable: null,
-  schema: Schemas_TooManyEnvironmentsException,
+  schema: TooManyEnvironmentsException,
 };
 
 const elasticBeanstalkErrorTooManyApplicationsException = {
   name: "TooManyApplicationsException",
   code: "TooManyApplicationsException",
   retryable: null,
-  schema: Schemas_TooManyApplicationsException,
+  schema: TooManyApplicationsException,
 };
 
 const elasticBeanstalkErrorCodeBuildNotInServiceRegionException = {
   name: "CodeBuildNotInServiceRegionException",
   code: "CodeBuildNotInServiceRegionException",
   retryable: null,
-  schema: Schemas_CodeBuildNotInServiceRegionException,
+  schema: CodeBuildNotInServiceRegionException,
 };
 
 const elasticBeanstalkErrorS3LocationNotInServiceRegionException = {
   name: "S3LocationNotInServiceRegionException",
   code: "S3LocationNotInServiceRegionException",
   retryable: null,
-  schema: Schemas_S3LocationNotInServiceRegionException,
+  schema: S3LocationNotInServiceRegionException,
 };
 
 const elasticBeanstalkErrorTooManyApplicationVersionsException = {
   name: "TooManyApplicationVersionsException",
   retryable: null,
-  schema: Schemas_TooManyApplicationVersionsException,
+  schema: TooManyApplicationVersionsException,
 };
 
 const elasticBeanstalkErrorTooManyBucketsException = {
   name: "TooManyBucketsException",
   code: "TooManyBucketsException",
   retryable: null,
-  schema: Schemas_TooManyBucketsException,
+  schema: TooManyBucketsException,
 };
 
 const elasticBeanstalkErrorTooManyConfigurationTemplatesException = {
   name: "TooManyConfigurationTemplatesException",
   code: "TooManyConfigurationTemplatesException",
   retryable: null,
-  schema: Schemas_TooManyConfigurationTemplatesException,
+  schema: TooManyConfigurationTemplatesException,
 };
 
 const elasticBeanstalkErrorTooManyPlatformsException = {
   name: "TooManyPlatformsException",
   code: "TooManyPlatformsException",
   retryable: null,
-  schema: Schemas_TooManyPlatformsException,
+  schema: TooManyPlatformsException,
 };
 
 const elasticBeanstalkErrorS3SubscriptionRequiredException = {
   name: "S3SubscriptionRequiredException",
   code: "S3SubscriptionRequiredException",
   retryable: null,
-  schema: Schemas_S3SubscriptionRequiredException,
+  schema: S3SubscriptionRequiredException,
 };
 
 const elasticBeanstalkErrorOperationInProgressException = {
   name: "OperationInProgressException",
   code: "OperationInProgressFailure",
   retryable: null,
-  schema: Schemas_OperationInProgressException,
+  schema: OperationInProgressException,
 };
 
 const elasticBeanstalkErrorSourceBundleDeletionException = {
   name: "SourceBundleDeletionException",
   code: "SourceBundleDeletionFailure",
   retryable: null,
-  schema: Schemas_SourceBundleDeletionException,
+  schema: SourceBundleDeletionException,
 };
 
 const elasticBeanstalkErrorPlatformVersionStillReferencedException = {
   name: "PlatformVersionStillReferencedException",
   code: "PlatformVersionStillReferencedException",
   retryable: null,
-  schema: Schemas_PlatformVersionStillReferencedException,
+  schema: PlatformVersionStillReferencedException,
 };
 
 const elasticBeanstalkErrorInvalidRequestException = {
   name: "InvalidRequestException",
   code: "InvalidRequestException",
   retryable: null,
-  schema: Schemas_InvalidRequestException,
+  schema: InvalidRequestException,
 };
 
 const elasticBeanstalkErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   code: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const elasticBeanstalkErrorResourceTypeNotSupportedException = {
   name: "ResourceTypeNotSupportedException",
   code: "ResourceTypeNotSupportedException",
   retryable: null,
-  schema: Schemas_ResourceTypeNotSupportedException,
+  schema: ResourceTypeNotSupportedException,
 };
 
 const elasticBeanstalkErrorTooManyTagsException = {
   name: "TooManyTagsException",
   code: "TooManyTagsException",
   retryable: null,
-  schema: Schemas_TooManyTagsException,
+  schema: TooManyTagsException,
 };
 
 const abortEnvironmentUpdateOperation = () =>
   queryOperation({
     name: "AbortEnvironmentUpdate",
-    input: Schemas_AbortEnvironmentUpdateMessage,
-    output: FxSchema_Void,
+    input: AbortEnvironmentUpdateMessage,
+    output: Void,
     errors: [elasticBeanstalkErrorInsufficientPrivilegesException],
   } as const);
 
 const applyEnvironmentManagedActionOperation = () =>
   queryOperation({
     name: "ApplyEnvironmentManagedAction",
-    input: Schemas_ApplyEnvironmentManagedActionRequest,
-    output: Schemas_ApplyEnvironmentManagedActionResult,
+    input: ApplyEnvironmentManagedActionRequest,
+    output: ApplyEnvironmentManagedActionResult,
     errors: [
       elasticBeanstalkErrorElasticBeanstalkServiceException,
       elasticBeanstalkErrorManagedActionInvalidStateException,
@@ -387,24 +387,24 @@ const applyEnvironmentManagedActionOperation = () =>
 const associateEnvironmentOperationsRoleOperation = () =>
   queryOperation({
     name: "AssociateEnvironmentOperationsRole",
-    input: Schemas_AssociateEnvironmentOperationsRoleMessage,
-    output: FxSchema_Void,
+    input: AssociateEnvironmentOperationsRoleMessage,
+    output: Void,
     errors: [elasticBeanstalkErrorInsufficientPrivilegesException],
   } as const);
 
 const checkDNSAvailabilityOperation = () =>
   queryOperation({
     name: "CheckDNSAvailability",
-    input: Schemas_CheckDNSAvailabilityMessage,
-    output: Schemas_CheckDNSAvailabilityResultMessage,
+    input: CheckDNSAvailabilityMessage,
+    output: CheckDNSAvailabilityResultMessage,
     errors: [],
   } as const);
 
 const composeEnvironmentsOperation = () =>
   queryOperation({
     name: "ComposeEnvironments",
-    input: Schemas_ComposeEnvironmentsMessage,
-    output: Schemas_EnvironmentDescriptionsMessage,
+    input: ComposeEnvironmentsMessage,
+    output: EnvironmentDescriptionsMessage,
     errors: [
       elasticBeanstalkErrorInsufficientPrivilegesException,
       elasticBeanstalkErrorTooManyEnvironmentsException,
@@ -414,16 +414,16 @@ const composeEnvironmentsOperation = () =>
 const createApplicationOperation = () =>
   queryOperation({
     name: "CreateApplication",
-    input: Schemas_CreateApplicationMessage,
-    output: Schemas_ApplicationDescriptionMessage,
+    input: CreateApplicationMessage,
+    output: ApplicationDescriptionMessage,
     errors: [elasticBeanstalkErrorTooManyApplicationsException],
   } as const);
 
 const createApplicationVersionOperation = () =>
   queryOperation({
     name: "CreateApplicationVersion",
-    input: Schemas_CreateApplicationVersionMessage,
-    output: Schemas_ApplicationVersionDescriptionMessage,
+    input: CreateApplicationVersionMessage,
+    output: ApplicationVersionDescriptionMessage,
     errors: [
       elasticBeanstalkErrorCodeBuildNotInServiceRegionException,
       elasticBeanstalkErrorInsufficientPrivilegesException,
@@ -436,8 +436,8 @@ const createApplicationVersionOperation = () =>
 const createConfigurationTemplateOperation = () =>
   queryOperation({
     name: "CreateConfigurationTemplate",
-    input: Schemas_CreateConfigurationTemplateMessage,
-    output: Schemas_ConfigurationSettingsDescription1,
+    input: CreateConfigurationTemplateMessage,
+    output: ConfigurationSettingsDescription1,
     errors: [
       elasticBeanstalkErrorInsufficientPrivilegesException,
       elasticBeanstalkErrorTooManyBucketsException,
@@ -448,8 +448,8 @@ const createConfigurationTemplateOperation = () =>
 const createEnvironmentOperation = () =>
   queryOperation({
     name: "CreateEnvironment",
-    input: Schemas_CreateEnvironmentMessage,
-    output: Schemas_EnvironmentDescription1,
+    input: CreateEnvironmentMessage,
+    output: EnvironmentDescription1,
     errors: [
       elasticBeanstalkErrorInsufficientPrivilegesException,
       elasticBeanstalkErrorTooManyEnvironmentsException,
@@ -459,8 +459,8 @@ const createEnvironmentOperation = () =>
 const createPlatformVersionOperation = () =>
   queryOperation({
     name: "CreatePlatformVersion",
-    input: Schemas_CreatePlatformVersionRequest,
-    output: Schemas_CreatePlatformVersionResult,
+    input: CreatePlatformVersionRequest,
+    output: CreatePlatformVersionResult,
     errors: [
       elasticBeanstalkErrorElasticBeanstalkServiceException,
       elasticBeanstalkErrorInsufficientPrivilegesException,
@@ -471,8 +471,8 @@ const createPlatformVersionOperation = () =>
 const createStorageLocationOperation = () =>
   queryOperation({
     name: "CreateStorageLocation",
-    input: Schemas_Unit,
-    output: Schemas_CreateStorageLocationResultMessage,
+    input: Unit,
+    output: CreateStorageLocationResultMessage,
     errors: [
       elasticBeanstalkErrorInsufficientPrivilegesException,
       elasticBeanstalkErrorS3SubscriptionRequiredException,
@@ -483,16 +483,16 @@ const createStorageLocationOperation = () =>
 const deleteApplicationOperation = () =>
   queryOperation({
     name: "DeleteApplication",
-    input: Schemas_DeleteApplicationMessage,
-    output: FxSchema_Void,
+    input: DeleteApplicationMessage,
+    output: Void,
     errors: [elasticBeanstalkErrorOperationInProgressException],
   } as const);
 
 const deleteApplicationVersionOperation = () =>
   queryOperation({
     name: "DeleteApplicationVersion",
-    input: Schemas_DeleteApplicationVersionMessage,
-    output: FxSchema_Void,
+    input: DeleteApplicationVersionMessage,
+    output: Void,
     errors: [
       elasticBeanstalkErrorInsufficientPrivilegesException,
       elasticBeanstalkErrorOperationInProgressException,
@@ -504,24 +504,24 @@ const deleteApplicationVersionOperation = () =>
 const deleteConfigurationTemplateOperation = () =>
   queryOperation({
     name: "DeleteConfigurationTemplate",
-    input: Schemas_DeleteConfigurationTemplateMessage,
-    output: FxSchema_Void,
+    input: DeleteConfigurationTemplateMessage,
+    output: Void,
     errors: [elasticBeanstalkErrorOperationInProgressException],
   } as const);
 
 const deleteEnvironmentConfigurationOperation = () =>
   queryOperation({
     name: "DeleteEnvironmentConfiguration",
-    input: Schemas_DeleteEnvironmentConfigurationMessage,
-    output: FxSchema_Void,
+    input: DeleteEnvironmentConfigurationMessage,
+    output: Void,
     errors: [],
   } as const);
 
 const deletePlatformVersionOperation = () =>
   queryOperation({
     name: "DeletePlatformVersion",
-    input: Schemas_DeletePlatformVersionRequest,
-    output: Schemas_DeletePlatformVersionResult,
+    input: DeletePlatformVersionRequest,
+    output: DeletePlatformVersionResult,
     errors: [
       elasticBeanstalkErrorElasticBeanstalkServiceException,
       elasticBeanstalkErrorInsufficientPrivilegesException,
@@ -533,48 +533,48 @@ const deletePlatformVersionOperation = () =>
 const describeAccountAttributesOperation = () =>
   queryOperation({
     name: "DescribeAccountAttributes",
-    input: Schemas_Unit,
-    output: Schemas_DescribeAccountAttributesResult,
+    input: Unit,
+    output: DescribeAccountAttributesResult,
     errors: [elasticBeanstalkErrorInsufficientPrivilegesException],
   } as const);
 
 const describeApplicationVersionsOperation = () =>
   queryOperation({
     name: "DescribeApplicationVersions",
-    input: Schemas_DescribeApplicationVersionsMessage,
-    output: Schemas_ApplicationVersionDescriptionsMessage,
+    input: DescribeApplicationVersionsMessage,
+    output: ApplicationVersionDescriptionsMessage,
     errors: [],
   } as const);
 
 const describeApplicationsOperation = () =>
   queryOperation({
     name: "DescribeApplications",
-    input: Schemas_DescribeApplicationsMessage,
-    output: Schemas_ApplicationDescriptionsMessage,
+    input: DescribeApplicationsMessage,
+    output: ApplicationDescriptionsMessage,
     errors: [],
   } as const);
 
 const describeConfigurationOptionsOperation = () =>
   queryOperation({
     name: "DescribeConfigurationOptions",
-    input: Schemas_DescribeConfigurationOptionsMessage,
-    output: Schemas_ConfigurationOptionsDescription,
+    input: DescribeConfigurationOptionsMessage,
+    output: ConfigurationOptionsDescription,
     errors: [elasticBeanstalkErrorTooManyBucketsException],
   } as const);
 
 const describeConfigurationSettingsOperation = () =>
   queryOperation({
     name: "DescribeConfigurationSettings",
-    input: Schemas_DescribeConfigurationSettingsMessage,
-    output: Schemas_ConfigurationSettingsDescriptions,
+    input: DescribeConfigurationSettingsMessage,
+    output: ConfigurationSettingsDescriptions,
     errors: [elasticBeanstalkErrorTooManyBucketsException],
   } as const);
 
 const describeEnvironmentHealthOperation = () =>
   queryOperation({
     name: "DescribeEnvironmentHealth",
-    input: Schemas_DescribeEnvironmentHealthRequest,
-    output: Schemas_DescribeEnvironmentHealthResult,
+    input: DescribeEnvironmentHealthRequest,
+    output: DescribeEnvironmentHealthResult,
     errors: [
       elasticBeanstalkErrorElasticBeanstalkServiceException,
       elasticBeanstalkErrorInvalidRequestException,
@@ -588,32 +588,32 @@ const describeEnvironmentManagedActionHistoryOperation = () =>
       inputToken: "NextToken",
       outputToken: "NextToken",
     },
-    input: Schemas_DescribeEnvironmentManagedActionHistoryRequest,
-    output: Schemas_DescribeEnvironmentManagedActionHistoryResult,
+    input: DescribeEnvironmentManagedActionHistoryRequest,
+    output: DescribeEnvironmentManagedActionHistoryResult,
     errors: [elasticBeanstalkErrorElasticBeanstalkServiceException],
   } as const);
 
 const describeEnvironmentManagedActionsOperation = () =>
   queryOperation({
     name: "DescribeEnvironmentManagedActions",
-    input: Schemas_DescribeEnvironmentManagedActionsRequest,
-    output: Schemas_DescribeEnvironmentManagedActionsResult,
+    input: DescribeEnvironmentManagedActionsRequest,
+    output: DescribeEnvironmentManagedActionsResult,
     errors: [elasticBeanstalkErrorElasticBeanstalkServiceException],
   } as const);
 
 const describeEnvironmentResourcesOperation = () =>
   queryOperation({
     name: "DescribeEnvironmentResources",
-    input: Schemas_DescribeEnvironmentResourcesMessage,
-    output: Schemas_EnvironmentResourceDescriptionsMessage,
+    input: DescribeEnvironmentResourcesMessage,
+    output: EnvironmentResourceDescriptionsMessage,
     errors: [elasticBeanstalkErrorInsufficientPrivilegesException],
   } as const);
 
 const describeEnvironmentsOperation = () =>
   queryOperation({
     name: "DescribeEnvironments",
-    input: Schemas_DescribeEnvironmentsMessage,
-    output: Schemas_EnvironmentDescriptionsMessage,
+    input: DescribeEnvironmentsMessage,
+    output: EnvironmentDescriptionsMessage,
     errors: [],
   } as const);
 
@@ -624,16 +624,16 @@ const describeEventsOperation = () =>
       inputToken: "NextToken",
       outputToken: "NextToken",
     },
-    input: Schemas_DescribeEventsMessage,
-    output: Schemas_EventDescriptionsMessage,
+    input: DescribeEventsMessage,
+    output: EventDescriptionsMessage,
     errors: [],
   } as const);
 
 const describeInstancesHealthOperation = () =>
   queryOperation({
     name: "DescribeInstancesHealth",
-    input: Schemas_DescribeInstancesHealthRequest,
-    output: Schemas_DescribeInstancesHealthResult,
+    input: DescribeInstancesHealthRequest,
+    output: DescribeInstancesHealthResult,
     errors: [
       elasticBeanstalkErrorElasticBeanstalkServiceException,
       elasticBeanstalkErrorInvalidRequestException,
@@ -643,8 +643,8 @@ const describeInstancesHealthOperation = () =>
 const describePlatformVersionOperation = () =>
   queryOperation({
     name: "DescribePlatformVersion",
-    input: Schemas_DescribePlatformVersionRequest,
-    output: Schemas_DescribePlatformVersionResult,
+    input: DescribePlatformVersionRequest,
+    output: DescribePlatformVersionResult,
     errors: [
       elasticBeanstalkErrorElasticBeanstalkServiceException,
       elasticBeanstalkErrorInsufficientPrivilegesException,
@@ -654,16 +654,16 @@ const describePlatformVersionOperation = () =>
 const disassociateEnvironmentOperationsRoleOperation = () =>
   queryOperation({
     name: "DisassociateEnvironmentOperationsRole",
-    input: Schemas_DisassociateEnvironmentOperationsRoleMessage,
-    output: FxSchema_Void,
+    input: DisassociateEnvironmentOperationsRoleMessage,
+    output: Void,
     errors: [elasticBeanstalkErrorInsufficientPrivilegesException],
   } as const);
 
 const listAvailableSolutionStacksOperation = () =>
   queryOperation({
     name: "ListAvailableSolutionStacks",
-    input: Schemas_Unit,
-    output: Schemas_ListAvailableSolutionStacksResultMessage,
+    input: Unit,
+    output: ListAvailableSolutionStacksResultMessage,
     errors: [],
   } as const);
 
@@ -674,8 +674,8 @@ const listPlatformBranchesOperation = () =>
       inputToken: "NextToken",
       outputToken: "NextToken",
     },
-    input: Schemas_ListPlatformBranchesRequest,
-    output: Schemas_ListPlatformBranchesResult,
+    input: ListPlatformBranchesRequest,
+    output: ListPlatformBranchesResult,
     errors: [],
   } as const);
 
@@ -686,8 +686,8 @@ const listPlatformVersionsOperation = () =>
       inputToken: "NextToken",
       outputToken: "NextToken",
     },
-    input: Schemas_ListPlatformVersionsRequest,
-    output: Schemas_ListPlatformVersionsResult,
+    input: ListPlatformVersionsRequest,
+    output: ListPlatformVersionsResult,
     errors: [
       elasticBeanstalkErrorElasticBeanstalkServiceException,
       elasticBeanstalkErrorInsufficientPrivilegesException,
@@ -697,8 +697,8 @@ const listPlatformVersionsOperation = () =>
 const listTagsForResourceOperation = () =>
   queryOperation({
     name: "ListTagsForResource",
-    input: Schemas_ListTagsForResourceMessage,
-    output: Schemas_ResourceTagsDescriptionMessage,
+    input: ListTagsForResourceMessage,
+    output: ResourceTagsDescriptionMessage,
     errors: [
       elasticBeanstalkErrorInsufficientPrivilegesException,
       elasticBeanstalkErrorResourceNotFoundException,
@@ -709,80 +709,80 @@ const listTagsForResourceOperation = () =>
 const rebuildEnvironmentOperation = () =>
   queryOperation({
     name: "RebuildEnvironment",
-    input: Schemas_RebuildEnvironmentMessage,
-    output: FxSchema_Void,
+    input: RebuildEnvironmentMessage,
+    output: Void,
     errors: [elasticBeanstalkErrorInsufficientPrivilegesException],
   } as const);
 
 const requestEnvironmentInfoOperation = () =>
   queryOperation({
     name: "RequestEnvironmentInfo",
-    input: Schemas_RequestEnvironmentInfoMessage,
-    output: FxSchema_Void,
+    input: RequestEnvironmentInfoMessage,
+    output: Void,
     errors: [],
   } as const);
 
 const restartAppServerOperation = () =>
   queryOperation({
     name: "RestartAppServer",
-    input: Schemas_RestartAppServerMessage,
-    output: FxSchema_Void,
+    input: RestartAppServerMessage,
+    output: Void,
     errors: [],
   } as const);
 
 const retrieveEnvironmentInfoOperation = () =>
   queryOperation({
     name: "RetrieveEnvironmentInfo",
-    input: Schemas_RetrieveEnvironmentInfoMessage,
-    output: Schemas_RetrieveEnvironmentInfoResultMessage,
+    input: RetrieveEnvironmentInfoMessage,
+    output: RetrieveEnvironmentInfoResultMessage,
     errors: [],
   } as const);
 
 const swapEnvironmentCNAMEsOperation = () =>
   queryOperation({
     name: "SwapEnvironmentCNAMEs",
-    input: Schemas_SwapEnvironmentCNAMEsMessage,
-    output: FxSchema_Void,
+    input: SwapEnvironmentCNAMEsMessage,
+    output: Void,
     errors: [],
   } as const);
 
 const terminateEnvironmentOperation = () =>
   queryOperation({
     name: "TerminateEnvironment",
-    input: Schemas_TerminateEnvironmentMessage,
-    output: Schemas_EnvironmentDescription1,
+    input: TerminateEnvironmentMessage,
+    output: EnvironmentDescription1,
     errors: [elasticBeanstalkErrorInsufficientPrivilegesException],
   } as const);
 
 const updateApplicationOperation = () =>
   queryOperation({
     name: "UpdateApplication",
-    input: Schemas_UpdateApplicationMessage,
-    output: Schemas_ApplicationDescriptionMessage,
+    input: UpdateApplicationMessage,
+    output: ApplicationDescriptionMessage,
     errors: [],
   } as const);
 
 const updateApplicationResourceLifecycleOperation = () =>
   queryOperation({
     name: "UpdateApplicationResourceLifecycle",
-    input: Schemas_UpdateApplicationResourceLifecycleMessage,
-    output: Schemas_ApplicationResourceLifecycleDescriptionMessage,
+    input: UpdateApplicationResourceLifecycleMessage,
+    output: ApplicationResourceLifecycleDescriptionMessage,
     errors: [elasticBeanstalkErrorInsufficientPrivilegesException],
   } as const);
 
 const updateApplicationVersionOperation = () =>
   queryOperation({
     name: "UpdateApplicationVersion",
-    input: Schemas_UpdateApplicationVersionMessage,
-    output: Schemas_ApplicationVersionDescriptionMessage,
+    input: UpdateApplicationVersionMessage,
+    output: ApplicationVersionDescriptionMessage,
     errors: [],
   } as const);
 
 const updateConfigurationTemplateOperation = () =>
   queryOperation({
     name: "UpdateConfigurationTemplate",
-    input: Schemas_UpdateConfigurationTemplateMessage,
-    output: Schemas_ConfigurationSettingsDescription1,
+    input: UpdateConfigurationTemplateMessage,
+    output: ConfigurationSettingsDescription1,
     errors: [
       elasticBeanstalkErrorInsufficientPrivilegesException,
       elasticBeanstalkErrorTooManyBucketsException,
@@ -792,8 +792,8 @@ const updateConfigurationTemplateOperation = () =>
 const updateEnvironmentOperation = () =>
   queryOperation({
     name: "UpdateEnvironment",
-    input: Schemas_UpdateEnvironmentMessage,
-    output: Schemas_EnvironmentDescription1,
+    input: UpdateEnvironmentMessage,
+    output: EnvironmentDescription1,
     errors: [
       elasticBeanstalkErrorInsufficientPrivilegesException,
       elasticBeanstalkErrorTooManyBucketsException,
@@ -803,8 +803,8 @@ const updateEnvironmentOperation = () =>
 const updateTagsForResourceOperation = () =>
   queryOperation({
     name: "UpdateTagsForResource",
-    input: Schemas_UpdateTagsForResourceMessage,
-    output: FxSchema_Void,
+    input: UpdateTagsForResourceMessage,
+    output: Void,
     errors: [
       elasticBeanstalkErrorInsufficientPrivilegesException,
       elasticBeanstalkErrorOperationInProgressException,
@@ -817,8 +817,8 @@ const updateTagsForResourceOperation = () =>
 const validateConfigurationSettingsOperation = () =>
   queryOperation({
     name: "ValidateConfigurationSettings",
-    input: Schemas_ValidateConfigurationSettingsMessage,
-    output: Schemas_ConfigurationSettingsValidationMessages,
+    input: ValidateConfigurationSettingsMessage,
+    output: ConfigurationSettingsValidationMessages,
     errors: [
       elasticBeanstalkErrorInsufficientPrivilegesException,
       elasticBeanstalkErrorTooManyBucketsException,
@@ -831,7 +831,7 @@ const queryOperation = /* @__PURE__ */ awsQueryOperation(
 
 /** Cancels in-progress environment configuration update or application version deployment. Success means AWS accepted the request. */
 export const makeAbortEnvironmentUpdate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       abortEnvironmentUpdateOperation(),
     ),
@@ -839,7 +839,7 @@ export const makeAbortEnvironmentUpdate = () =>
 
 /** Applies a scheduled managed action immediately. A managed action can be applied only if its status is Scheduled. Get the status and action ID of a managed action with DescribeEnvironmentManagedActions. */
 export const makeApplyEnvironmentManagedAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       applyEnvironmentManagedActionOperation(),
     ),
@@ -847,7 +847,7 @@ export const makeApplyEnvironmentManagedAction = () =>
 
 /** The operations role feature of Elastic Beanstalk is in beta release and is subject to change. Success means AWS accepted the request. */
 export const makeAssociateEnvironmentOperationsRole = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       associateEnvironmentOperationsRoleOperation(),
     ),
@@ -855,25 +855,25 @@ export const makeAssociateEnvironmentOperationsRole = () =>
 
 /** Checks if the specified CNAME is available. */
 export const makeCheckDNSAvailability = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(checkDNSAvailabilityOperation()),
   );
 
 /** Create or update a group of environments that each run a separate component of a single application. Takes a list of version labels that specify application source bundles for each of the environments to create or update. The name of each environment and other required information must be included in the source bundles in an environment manifest named env.yaml. See Compose Environments for details. */
 export const makeComposeEnvironments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(composeEnvironmentsOperation()),
   );
 
 /** Creates an application that has one configuration template named default and no application versions. */
 export const makeCreateApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(createApplicationOperation()),
   );
 
 /** Creates an application version for the specified application. You can create an application version from a source bundle in Amazon S3, a commit in CodeCommit, or the output of an CodeBuild build as follows: */
 export const makeCreateApplicationVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       createApplicationVersionOperation(),
     ),
@@ -881,7 +881,7 @@ export const makeCreateApplicationVersion = () =>
 
 /** Creates an Elastic Beanstalk configuration template, associated with a specific Elastic Beanstalk application. You define application configuration settings in a configuration template. You can then use the configuration template to deploy different versions of the application with the same configuration settings. */
 export const makeCreateConfigurationTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       createConfigurationTemplateOperation(),
     ),
@@ -889,13 +889,13 @@ export const makeCreateConfigurationTemplate = () =>
 
 /** Launches an Elastic Beanstalk environment for the specified application using the specified configuration. */
 export const makeCreateEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(createEnvironmentOperation()),
   );
 
 /** Create a new version of your custom platform. */
 export const makeCreatePlatformVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       createPlatformVersionOperation(),
     ),
@@ -903,7 +903,7 @@ export const makeCreatePlatformVersion = () =>
 
 /** Creates a bucket in Amazon S3 to store application versions, logs, and other files used by Elastic Beanstalk environments. The Elastic Beanstalk console and EB CLI call this API the first time you create an environment in a region. If the storage location already exists, CreateStorageLocation still returns the bucket name but does not create a new bucket. */
 export const makeCreateStorageLocation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       createStorageLocationOperation(),
     ),
@@ -911,13 +911,13 @@ export const makeCreateStorageLocation = () =>
 
 /** Deletes the specified application along with all associated versions and configurations. The application versions will not be deleted from your Amazon S3 bucket. Success means AWS accepted the request. */
 export const makeDeleteApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(deleteApplicationOperation()),
   );
 
 /** Deletes the specified version from the specified application. Success means AWS accepted the request. */
 export const makeDeleteApplicationVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       deleteApplicationVersionOperation(),
     ),
@@ -925,7 +925,7 @@ export const makeDeleteApplicationVersion = () =>
 
 /** Deletes the specified configuration template. Success means AWS accepted the request. */
 export const makeDeleteConfigurationTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       deleteConfigurationTemplateOperation(),
     ),
@@ -933,7 +933,7 @@ export const makeDeleteConfigurationTemplate = () =>
 
 /** Deletes the draft configuration associated with the running environment. Success means AWS accepted the request. */
 export const makeDeleteEnvironmentConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       deleteEnvironmentConfigurationOperation(),
     ),
@@ -941,7 +941,7 @@ export const makeDeleteEnvironmentConfiguration = () =>
 
 /** Deletes the specified version of a custom platform. */
 export const makeDeletePlatformVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       deletePlatformVersionOperation(),
     ),
@@ -949,7 +949,7 @@ export const makeDeletePlatformVersion = () =>
 
 /** Returns attributes related to Elastic Beanstalk that are associated with the calling Amazon Web Services account. */
 export const makeDescribeAccountAttributes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       describeAccountAttributesOperation(),
     ),
@@ -957,7 +957,7 @@ export const makeDescribeAccountAttributes = () =>
 
 /** Retrieve a list of application versions. */
 export const makeDescribeApplicationVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       describeApplicationVersionsOperation(),
     ),
@@ -965,13 +965,13 @@ export const makeDescribeApplicationVersions = () =>
 
 /** Returns the descriptions of existing applications. */
 export const makeDescribeApplications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(describeApplicationsOperation()),
   );
 
 /** Describes the configuration options that are used in a particular configuration template or environment, or that a specified solution stack defines. The description includes the values the options, their default values, and an indication of the required action on a running environment if an option value is changed. */
 export const makeDescribeConfigurationOptions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       describeConfigurationOptionsOperation(),
     ),
@@ -979,7 +979,7 @@ export const makeDescribeConfigurationOptions = () =>
 
 /** Returns a description of the settings for the specified configuration set, that is, either a configuration template or the configuration set associated with a running environment. */
 export const makeDescribeConfigurationSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       describeConfigurationSettingsOperation(),
     ),
@@ -987,7 +987,7 @@ export const makeDescribeConfigurationSettings = () =>
 
 /** Returns information about the overall health of the specified environment. The DescribeEnvironmentHealth operation is only available with Elastic Beanstalk Enhanced Health. */
 export const makeDescribeEnvironmentHealth = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       describeEnvironmentHealthOperation(),
     ),
@@ -995,7 +995,7 @@ export const makeDescribeEnvironmentHealth = () =>
 
 /** Lists an environment's completed and failed managed actions. This call returns one page. Use describeEnvironmentManagedActionHistoryPages to read subsequent pages. */
 export const makeDescribeEnvironmentManagedActionHistory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       describeEnvironmentManagedActionHistoryOperation(),
     ),
@@ -1003,7 +1003,7 @@ export const makeDescribeEnvironmentManagedActionHistory = () =>
 
 /** Lists an environment's upcoming and in-progress managed actions. */
 export const makeDescribeEnvironmentManagedActions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       describeEnvironmentManagedActionsOperation(),
     ),
@@ -1011,7 +1011,7 @@ export const makeDescribeEnvironmentManagedActions = () =>
 
 /** Returns Amazon Web Services resources for this environment. */
 export const makeDescribeEnvironmentResources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       describeEnvironmentResourcesOperation(),
     ),
@@ -1019,19 +1019,19 @@ export const makeDescribeEnvironmentResources = () =>
 
 /** Returns descriptions for existing environments. */
 export const makeDescribeEnvironments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(describeEnvironmentsOperation()),
   );
 
 /** Returns list of event descriptions matching criteria up to the last 6 weeks. This call returns one page. Use describeEventsPages to read subsequent pages. */
 export const makeDescribeEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(describeEventsOperation()),
   );
 
 /** Retrieves detailed information about the health of instances in your Elastic Beanstalk environments. This operation requires enhanced health reporting. */
 export const makeDescribeInstancesHealth = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       describeInstancesHealthOperation(),
     ),
@@ -1039,7 +1039,7 @@ export const makeDescribeInstancesHealth = () =>
 
 /** Describes a platform version. Provides full details. Compare to ListPlatformVersions, which provides summary information about a list of platform versions. */
 export const makeDescribePlatformVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       describePlatformVersionOperation(),
     ),
@@ -1047,7 +1047,7 @@ export const makeDescribePlatformVersion = () =>
 
 /** The operations role feature of Elastic Beanstalk is in beta release and is subject to change. Success means AWS accepted the request. */
 export const makeDisassociateEnvironmentOperationsRole = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       disassociateEnvironmentOperationsRoleOperation(),
     ),
@@ -1055,7 +1055,7 @@ export const makeDisassociateEnvironmentOperationsRole = () =>
 
 /** Returns a list of the available solution stack names, with the public version first and then in reverse chronological order. */
 export const makeListAvailableSolutionStacks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       listAvailableSolutionStacksOperation(),
     ),
@@ -1063,31 +1063,31 @@ export const makeListAvailableSolutionStacks = () =>
 
 /** Lists the platform branches available for your account in an Amazon Web Services Region. Provides summary information about each platform branch. This call returns one page. Use listPlatformBranchesPages to read subsequent pages. */
 export const makeListPlatformBranches = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(listPlatformBranchesOperation()),
   );
 
 /** Lists the platform versions available for your account in an Amazon Web Services Region. Provides summary information about each platform version. Compare to DescribePlatformVersion, which provides full details about a single platform version. This call returns one page. Use listPlatformVersionsPages to read subsequent pages. */
 export const makeListPlatformVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(listPlatformVersionsOperation()),
   );
 
 /** Return the tags applied to an Elastic Beanstalk resource. The response contains a list of tag key-value pairs. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(listTagsForResourceOperation()),
   );
 
 /** Deletes and recreates all of the Amazon Web Services resources (for example: the Auto Scaling group, load balancer, etc.) for a specified environment and forces a restart. Success means AWS accepted the request. */
 export const makeRebuildEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(rebuildEnvironmentOperation()),
   );
 
 /** Initiates a request to compile the specified type of information of the deployed environment. Success means AWS accepted the request. */
 export const makeRequestEnvironmentInfo = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       requestEnvironmentInfoOperation(),
     ),
@@ -1095,13 +1095,13 @@ export const makeRequestEnvironmentInfo = () =>
 
 /** Causes the environment to restart the application container server running on each Amazon EC2 instance. Success means AWS accepted the request. */
 export const makeRestartAppServer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(restartAppServerOperation()),
   );
 
 /** Retrieves the compiled information from a RequestEnvironmentInfo request. */
 export const makeRetrieveEnvironmentInfo = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       retrieveEnvironmentInfoOperation(),
     ),
@@ -1109,7 +1109,7 @@ export const makeRetrieveEnvironmentInfo = () =>
 
 /** Swaps the CNAMEs of two environments. Success means AWS accepted the request. */
 export const makeSwapEnvironmentCNAMEs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       swapEnvironmentCNAMEsOperation(),
     ),
@@ -1117,19 +1117,19 @@ export const makeSwapEnvironmentCNAMEs = () =>
 
 /** Terminates the specified environment. */
 export const makeTerminateEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(terminateEnvironmentOperation()),
   );
 
 /** Updates the specified application to have the specified properties. */
 export const makeUpdateApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(updateApplicationOperation()),
   );
 
 /** Modifies lifecycle settings for an application. */
 export const makeUpdateApplicationResourceLifecycle = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       updateApplicationResourceLifecycleOperation(),
     ),
@@ -1137,7 +1137,7 @@ export const makeUpdateApplicationResourceLifecycle = () =>
 
 /** Updates the specified application version to have the specified properties. */
 export const makeUpdateApplicationVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       updateApplicationVersionOperation(),
     ),
@@ -1145,7 +1145,7 @@ export const makeUpdateApplicationVersion = () =>
 
 /** Updates the specified configuration template to have the specified properties or configuration option values. */
 export const makeUpdateConfigurationTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       updateConfigurationTemplateOperation(),
     ),
@@ -1153,13 +1153,13 @@ export const makeUpdateConfigurationTemplate = () =>
 
 /** Updates the environment description, deploys a new application version, updates the configuration settings to an entirely new configuration template, or updates select configuration option values in the running environment. */
 export const makeUpdateEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(updateEnvironmentOperation()),
   );
 
 /** Update the list of tags applied to an Elastic Beanstalk resource. Two lists can be passed: TagsToAdd for tags to add or update, and TagsToRemove. Success means AWS accepted the request. */
 export const makeUpdateTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       updateTagsForResourceOperation(),
     ),
@@ -1167,14 +1167,14 @@ export const makeUpdateTagsForResource = () =>
 
 /** Takes a set of configuration settings and either a configuration template or environment, and determines whether those values are valid. */
 export const makeValidateConfigurationSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elasticBeanstalkService)(
       validateConfigurationSettingsOperation(),
     ),
   );
 
 /** The makeElasticBeanstalkClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeElasticBeanstalkClient = /* @__PURE__ */ FxEffect_map(
+export const makeElasticBeanstalkClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(elasticBeanstalkService);

@@ -3,68 +3,81 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  CreateBrandProfileAttributesInput as Schemas_CreateBrandProfileAttributesInput,
-  CreateBrandProfileAttributesResponseContent as Schemas_CreateBrandProfileAttributesResponseContent,
-  CreateBrandProfileFromRegistrationInput as Schemas_CreateBrandProfileFromRegistrationInput,
-  CreateBrandProfileFromRegistrationResponseContent as Schemas_CreateBrandProfileFromRegistrationResponseContent,
-  CreateBrandProfileInput as Schemas_CreateBrandProfileInput,
-  CreateBrandProfileResponseContent as Schemas_CreateBrandProfileResponseContent,
-  CreateNotifyCodeConfigurationInput as Schemas_CreateNotifyCodeConfigurationInput,
-  CreateNotifyCodeConfigurationResponseContent as Schemas_CreateNotifyCodeConfigurationResponseContent,
-  CreateRegistrationsFromBrandProfileInput as Schemas_CreateRegistrationsFromBrandProfileInput,
-  CreateRegistrationsFromBrandProfileResponseContent as Schemas_CreateRegistrationsFromBrandProfileResponseContent,
-  DeleteBrandProfileAttributeInput as Schemas_DeleteBrandProfileAttributeInput,
-  DeleteBrandProfileAttributeResponseContent as Schemas_DeleteBrandProfileAttributeResponseContent,
-  DeleteBrandProfileInput as Schemas_DeleteBrandProfileInput,
-  DeleteBrandProfileResponseContent as Schemas_DeleteBrandProfileResponseContent,
-  DeleteNotifyCodeConfigurationInput as Schemas_DeleteNotifyCodeConfigurationInput,
-  GetBrandProfileAttributeInput as Schemas_GetBrandProfileAttributeInput,
-  GetBrandProfileAttributeResponseContent as Schemas_GetBrandProfileAttributeResponseContent,
-  GetBrandProfileInput as Schemas_GetBrandProfileInput,
-  GetBrandProfileResponseContent as Schemas_GetBrandProfileResponseContent,
-  GetJobInput as Schemas_GetJobInput,
-  GetJobResponseContent as Schemas_GetJobResponseContent,
-  GetNotifyCodeConfigurationInput as Schemas_GetNotifyCodeConfigurationInput,
-  GetNotifyCodeConfigurationResponseContent as Schemas_GetNotifyCodeConfigurationResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListBrandProfileAttributesInput as Schemas_ListBrandProfileAttributesInput,
-  ListBrandProfileAttributesResponseContent as Schemas_ListBrandProfileAttributesResponseContent,
-  ListBrandProfilesInput as Schemas_ListBrandProfilesInput,
-  ListBrandProfilesResponseContent as Schemas_ListBrandProfilesResponseContent,
-  ListJobsInput as Schemas_ListJobsInput,
-  ListJobsResponseContent as Schemas_ListJobsResponseContent,
-  ListNotifyCodeConfigurationsInput as Schemas_ListNotifyCodeConfigurationsInput,
-  ListNotifyCodeConfigurationsResponseContent as Schemas_ListNotifyCodeConfigurationsResponseContent,
-  ListRegistrationsFromBrandProfileInput as Schemas_ListRegistrationsFromBrandProfileInput,
-  ListRegistrationsFromBrandProfileResponseContent as Schemas_ListRegistrationsFromBrandProfileResponseContent,
-  ListTagsForResourceInput as Schemas_ListTagsForResourceInput,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  SendNotifyCodeVerificationInput as Schemas_SendNotifyCodeVerificationInput,
-  SendNotifyCodeVerificationResponseContent as Schemas_SendNotifyCodeVerificationResponseContent,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceInput as Schemas_TagResourceInput,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceInput as Schemas_UntagResourceInput,
-  UpdateBrandProfileAttributeInput as Schemas_UpdateBrandProfileAttributeInput,
-  UpdateBrandProfileAttributeResponseContent as Schemas_UpdateBrandProfileAttributeResponseContent,
-  UpdateBrandProfileFromRegistrationInput as Schemas_UpdateBrandProfileFromRegistrationInput,
-  UpdateBrandProfileFromRegistrationResponseContent as Schemas_UpdateBrandProfileFromRegistrationResponseContent,
-  UpdateBrandProfileInput as Schemas_UpdateBrandProfileInput,
-  UpdateBrandProfileResponseContent as Schemas_UpdateBrandProfileResponseContent,
-  UpdateNotifyCodeConfigurationInput as Schemas_UpdateNotifyCodeConfigurationInput,
-  UpdateNotifyCodeConfigurationResponseContent as Schemas_UpdateNotifyCodeConfigurationResponseContent,
-  UpdateRegistrationsFromBrandProfileInput as Schemas_UpdateRegistrationsFromBrandProfileInput,
-  UpdateRegistrationsFromBrandProfileResponseContent as Schemas_UpdateRegistrationsFromBrandProfileResponseContent,
-  ValidateNotifyCodeVerificationInput as Schemas_ValidateNotifyCodeVerificationInput,
-  ValidateNotifyCodeVerificationResponseContent as Schemas_ValidateNotifyCodeVerificationResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  CreateAgreementAcceptanceInput,
+  CreateAgreementAcceptanceResponseContent,
+  CreateBrandProfileAttributesInput,
+  CreateBrandProfileAttributesResponseContent,
+  CreateBrandProfileFromRegistrationInput,
+  CreateBrandProfileFromRegistrationResponseContent,
+  CreateBrandProfileInput,
+  CreateBrandProfileResponseContent,
+  CreateNotifyCodeConfigurationInput,
+  CreateNotifyCodeConfigurationResponseContent,
+  CreateRegistrationsFromBrandProfileInput,
+  CreateRegistrationsFromBrandProfileResponseContent,
+  DeleteAgreementAcceptanceInput,
+  DeleteBrandProfileAttributeInput,
+  DeleteBrandProfileAttributeResponseContent,
+  DeleteBrandProfileInput,
+  DeleteBrandProfileResponseContent,
+  DeleteNotifyCodeConfigurationInput,
+  GetAgreementAcceptanceInput,
+  GetAgreementAcceptanceResponseContent,
+  GetAgreementInput,
+  GetAgreementResponseContent,
+  GetBrandProfileAttributeInput,
+  GetBrandProfileAttributeResponseContent,
+  GetBrandProfileInput,
+  GetBrandProfileResponseContent,
+  GetJobInput,
+  GetJobResponseContent,
+  GetNotifyCodeConfigurationInput,
+  GetNotifyCodeConfigurationResponseContent,
+  InternalServerException,
+  ListAgreementAcceptancesInput,
+  ListAgreementAcceptancesResponseContent,
+  ListAgreementsInput,
+  ListAgreementsResponseContent,
+  ListBrandProfileAttributesInput,
+  ListBrandProfileAttributesResponseContent,
+  ListBrandProfilesInput,
+  ListBrandProfilesResponseContent,
+  ListJobsInput,
+  ListJobsResponseContent,
+  ListNotifyCodeConfigurationsInput,
+  ListNotifyCodeConfigurationsResponseContent,
+  ListRegistrationsFromBrandProfileInput,
+  ListRegistrationsFromBrandProfileResponseContent,
+  ListTagsForResourceInput,
+  ListTagsForResourceResponseContent,
+  ResourceNotFoundException,
+  SendNotifyCodeVerificationInput,
+  SendNotifyCodeVerificationResponseContent,
+  ServiceQuotaExceededException,
+  TagResourceInput,
+  ThrottlingException,
+  UntagResourceInput,
+  UpdateAgreementAcceptanceInput,
+  UpdateAgreementAcceptanceResponseContent,
+  UpdateBrandProfileAttributeInput,
+  UpdateBrandProfileAttributeResponseContent,
+  UpdateBrandProfileFromRegistrationInput,
+  UpdateBrandProfileFromRegistrationResponseContent,
+  UpdateBrandProfileInput,
+  UpdateBrandProfileResponseContent,
+  UpdateNotifyCodeConfigurationInput,
+  UpdateNotifyCodeConfigurationResponseContent,
+  UpdateRegistrationsFromBrandProfileInput,
+  UpdateRegistrationsFromBrandProfileResponseContent,
+  ValidateNotifyCodeVerificationInput,
+  ValidateNotifyCodeVerificationResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const endUserMessagingService: AwsServiceDefinition = {
@@ -197,25 +210,25 @@ export const endUserMessagingService: AwsServiceDefinition = {
 const endUserMessagingErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const endUserMessagingErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const endUserMessagingErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const endUserMessagingErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const endUserMessagingErrorThrottlingException = {
@@ -223,20 +236,45 @@ const endUserMessagingErrorThrottlingException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const endUserMessagingErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const endUserMessagingErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
+
+const createAgreementAcceptanceOperation = () =>
+  ({
+    name: "CreateAgreementAcceptance",
+    method: "POST",
+    path: "/v1/agreement-acceptances",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: CreateAgreementAcceptanceInput.mapFields(
+        pick(["agreementName", "tags"]),
+      ),
+    },
+    input: CreateAgreementAcceptanceInput,
+    output: CreateAgreementAcceptanceResponseContent,
+    errors: [
+      endUserMessagingErrorAccessDeniedException,
+      endUserMessagingErrorConflictException,
+      endUserMessagingErrorInternalServerException,
+      endUserMessagingErrorServiceQuotaExceededException,
+      endUserMessagingErrorThrottlingException,
+      endUserMessagingErrorValidationException,
+    ],
+  }) as const;
 
 const createBrandProfileOperation = () =>
   ({
@@ -248,8 +286,8 @@ const createBrandProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateBrandProfileInput.mapFields(
-        FxStruct_pick([
+      payload: CreateBrandProfileInput.mapFields(
+        pick([
           "clientToken",
           "brandProfileName",
           "deletionProtectionEnabled",
@@ -257,8 +295,8 @@ const createBrandProfileOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateBrandProfileInput,
-    output: Schemas_CreateBrandProfileResponseContent,
+    input: CreateBrandProfileInput,
+    output: CreateBrandProfileResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorConflictException,
@@ -279,15 +317,15 @@ const createBrandProfileAttributesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateBrandProfileAttributesInput.mapFields(
-        FxStruct_pick(["brandProfileId"]),
+      params: CreateBrandProfileAttributesInput.mapFields(
+        pick(["brandProfileId"]),
       ),
-      payload: Schemas_CreateBrandProfileAttributesInput.mapFields(
-        FxStruct_pick(["clientToken", "attributes"]),
+      payload: CreateBrandProfileAttributesInput.mapFields(
+        pick(["clientToken", "attributes"]),
       ),
     },
-    input: Schemas_CreateBrandProfileAttributesInput,
-    output: Schemas_CreateBrandProfileAttributesResponseContent,
+    input: CreateBrandProfileAttributesInput,
+    output: CreateBrandProfileAttributesResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorConflictException,
@@ -309,8 +347,8 @@ const createBrandProfileFromRegistrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateBrandProfileFromRegistrationInput.mapFields(
-        FxStruct_pick([
+      payload: CreateBrandProfileFromRegistrationInput.mapFields(
+        pick([
           "clientToken",
           "registrationId",
           "brandProfileName",
@@ -319,8 +357,8 @@ const createBrandProfileFromRegistrationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateBrandProfileFromRegistrationInput,
-    output: Schemas_CreateBrandProfileFromRegistrationResponseContent,
+    input: CreateBrandProfileFromRegistrationInput,
+    output: CreateBrandProfileFromRegistrationResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorConflictException,
@@ -342,8 +380,8 @@ const createNotifyCodeConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateNotifyCodeConfigurationInput.mapFields(
-        FxStruct_pick([
+      payload: CreateNotifyCodeConfigurationInput.mapFields(
+        pick([
           "clientToken",
           "notifyCodeConfigurationName",
           "channelParameters",
@@ -353,8 +391,8 @@ const createNotifyCodeConfigurationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateNotifyCodeConfigurationInput,
-    output: Schemas_CreateNotifyCodeConfigurationResponseContent,
+    input: CreateNotifyCodeConfigurationInput,
+    output: CreateNotifyCodeConfigurationResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorConflictException,
@@ -375,18 +413,40 @@ const createRegistrationsFromBrandProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateRegistrationsFromBrandProfileInput.mapFields(
-        FxStruct_pick(["brandProfileId"]),
+      params: CreateRegistrationsFromBrandProfileInput.mapFields(
+        pick(["brandProfileId"]),
       ),
-      payload: Schemas_CreateRegistrationsFromBrandProfileInput.mapFields(
-        FxStruct_pick(["registrationTypes", "clientToken", "smartMatch"]),
+      payload: CreateRegistrationsFromBrandProfileInput.mapFields(
+        pick(["registrationTypes", "clientToken", "smartMatch"]),
       ),
     },
-    input: Schemas_CreateRegistrationsFromBrandProfileInput,
-    output: Schemas_CreateRegistrationsFromBrandProfileResponseContent,
+    input: CreateRegistrationsFromBrandProfileInput,
+    output: CreateRegistrationsFromBrandProfileResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorConflictException,
+      endUserMessagingErrorInternalServerException,
+      endUserMessagingErrorResourceNotFoundException,
+      endUserMessagingErrorThrottlingException,
+      endUserMessagingErrorValidationException,
+    ],
+  }) as const;
+
+const deleteAgreementAcceptanceOperation = () =>
+  ({
+    name: "DeleteAgreementAcceptance",
+    method: "DELETE",
+    path: "/v1/agreement-acceptances/{acceptanceId+}",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: DeleteAgreementAcceptanceInput.mapFields(pick(["acceptanceId"])),
+    },
+    input: DeleteAgreementAcceptanceInput,
+    output: Empty(200),
+    errors: [
+      endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorInternalServerException,
       endUserMessagingErrorResourceNotFoundException,
       endUserMessagingErrorThrottlingException,
@@ -403,12 +463,10 @@ const deleteBrandProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteBrandProfileInput.mapFields(
-        FxStruct_pick(["brandProfileId"]),
-      ),
+      params: DeleteBrandProfileInput.mapFields(pick(["brandProfileId"])),
     },
-    input: Schemas_DeleteBrandProfileInput,
-    output: Schemas_DeleteBrandProfileResponseContent,
+    input: DeleteBrandProfileInput,
+    output: DeleteBrandProfileResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorConflictException,
@@ -428,12 +486,12 @@ const deleteBrandProfileAttributeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteBrandProfileAttributeInput.mapFields(
-        FxStruct_pick(["brandProfileId", "attributeName"]),
+      params: DeleteBrandProfileAttributeInput.mapFields(
+        pick(["brandProfileId", "attributeName"]),
       ),
     },
-    input: Schemas_DeleteBrandProfileAttributeInput,
-    output: Schemas_DeleteBrandProfileAttributeResponseContent,
+    input: DeleteBrandProfileAttributeInput,
+    output: DeleteBrandProfileAttributeResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorConflictException,
@@ -453,15 +511,60 @@ const deleteNotifyCodeConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteNotifyCodeConfigurationInput.mapFields(
-        FxStruct_pick(["notifyCodeConfigurationId"]),
+      params: DeleteNotifyCodeConfigurationInput.mapFields(
+        pick(["notifyCodeConfigurationId"]),
       ),
     },
-    input: Schemas_DeleteNotifyCodeConfigurationInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteNotifyCodeConfigurationInput,
+    output: Empty(200),
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorConflictException,
+      endUserMessagingErrorInternalServerException,
+      endUserMessagingErrorResourceNotFoundException,
+      endUserMessagingErrorThrottlingException,
+      endUserMessagingErrorValidationException,
+    ],
+  }) as const;
+
+const getAgreementOperation = () =>
+  ({
+    name: "GetAgreement",
+    method: "GET",
+    path: "/v1/agreements/:agreementName",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetAgreementInput.mapFields(pick(["agreementName"])),
+      query: GetAgreementInput.mapFields(pick(["agreementVersion"])),
+    },
+    input: GetAgreementInput,
+    output: GetAgreementResponseContent,
+    errors: [
+      endUserMessagingErrorAccessDeniedException,
+      endUserMessagingErrorInternalServerException,
+      endUserMessagingErrorThrottlingException,
+      endUserMessagingErrorValidationException,
+    ],
+  }) as const;
+
+const getAgreementAcceptanceOperation = () =>
+  ({
+    name: "GetAgreementAcceptance",
+    method: "GET",
+    path: "/v1/agreement-acceptances/{acceptanceId+}",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetAgreementAcceptanceInput.mapFields(pick(["acceptanceId"])),
+      query: GetAgreementAcceptanceInput.mapFields(pick(["includeAgreement"])),
+    },
+    input: GetAgreementAcceptanceInput,
+    output: GetAgreementAcceptanceResponseContent,
+    errors: [
+      endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorInternalServerException,
       endUserMessagingErrorResourceNotFoundException,
       endUserMessagingErrorThrottlingException,
@@ -478,12 +581,10 @@ const getBrandProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetBrandProfileInput.mapFields(
-        FxStruct_pick(["brandProfileId"]),
-      ),
+      params: GetBrandProfileInput.mapFields(pick(["brandProfileId"])),
     },
-    input: Schemas_GetBrandProfileInput,
-    output: Schemas_GetBrandProfileResponseContent,
+    input: GetBrandProfileInput,
+    output: GetBrandProfileResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorInternalServerException,
@@ -502,12 +603,12 @@ const getBrandProfileAttributeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetBrandProfileAttributeInput.mapFields(
-        FxStruct_pick(["brandProfileId", "attributeName"]),
+      params: GetBrandProfileAttributeInput.mapFields(
+        pick(["brandProfileId", "attributeName"]),
       ),
     },
-    input: Schemas_GetBrandProfileAttributeInput,
-    output: Schemas_GetBrandProfileAttributeResponseContent,
+    input: GetBrandProfileAttributeInput,
+    output: GetBrandProfileAttributeResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorInternalServerException,
@@ -526,10 +627,10 @@ const getJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetJobInput.mapFields(FxStruct_pick(["jobId"])),
+      params: GetJobInput.mapFields(pick(["jobId"])),
     },
-    input: Schemas_GetJobInput,
-    output: Schemas_GetJobResponseContent,
+    input: GetJobInput,
+    output: GetJobResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorInternalServerException,
@@ -548,16 +649,70 @@ const getNotifyCodeConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetNotifyCodeConfigurationInput.mapFields(
-        FxStruct_pick(["notifyCodeConfigurationId"]),
+      params: GetNotifyCodeConfigurationInput.mapFields(
+        pick(["notifyCodeConfigurationId"]),
       ),
     },
-    input: Schemas_GetNotifyCodeConfigurationInput,
-    output: Schemas_GetNotifyCodeConfigurationResponseContent,
+    input: GetNotifyCodeConfigurationInput,
+    output: GetNotifyCodeConfigurationResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorInternalServerException,
       endUserMessagingErrorResourceNotFoundException,
+      endUserMessagingErrorThrottlingException,
+      endUserMessagingErrorValidationException,
+    ],
+  }) as const;
+
+const listAgreementAcceptancesOperation = () =>
+  ({
+    name: "ListAgreementAcceptances",
+    method: "POST",
+    path: "/v1/agreement-acceptances/list",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: ListAgreementAcceptancesInput.mapFields(
+        pick(["maxResults", "nextToken", "filters"]),
+      ),
+    },
+    input: ListAgreementAcceptancesInput,
+    output: ListAgreementAcceptancesResponseContent,
+    errors: [
+      endUserMessagingErrorAccessDeniedException,
+      endUserMessagingErrorInternalServerException,
+      endUserMessagingErrorThrottlingException,
+      endUserMessagingErrorValidationException,
+    ],
+  }) as const;
+
+const listAgreementsOperation = () =>
+  ({
+    name: "ListAgreements",
+    method: "POST",
+    path: "/v1/agreements/list",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: ListAgreementsInput.mapFields(
+        pick(["maxResults", "nextToken", "filters"]),
+      ),
+    },
+    input: ListAgreementsInput,
+    output: ListAgreementsResponseContent,
+    errors: [
+      endUserMessagingErrorAccessDeniedException,
+      endUserMessagingErrorInternalServerException,
       endUserMessagingErrorThrottlingException,
       endUserMessagingErrorValidationException,
     ],
@@ -576,15 +731,15 @@ const listBrandProfileAttributesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListBrandProfileAttributesInput.mapFields(
-        FxStruct_pick(["brandProfileId"]),
+      params: ListBrandProfileAttributesInput.mapFields(
+        pick(["brandProfileId"]),
       ),
-      query: Schemas_ListBrandProfileAttributesInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListBrandProfileAttributesInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListBrandProfileAttributesInput,
-    output: Schemas_ListBrandProfileAttributesResponseContent,
+    input: ListBrandProfileAttributesInput,
+    output: ListBrandProfileAttributesResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorInternalServerException,
@@ -607,12 +762,12 @@ const listBrandProfilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListBrandProfilesInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListBrandProfilesInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListBrandProfilesInput,
-    output: Schemas_ListBrandProfilesResponseContent,
+    input: ListBrandProfilesInput,
+    output: ListBrandProfilesResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorInternalServerException,
@@ -634,8 +789,8 @@ const listJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListJobsInput.mapFields(
-        FxStruct_pick([
+      query: ListJobsInput.mapFields(
+        pick([
           "brandProfileId",
           "maxResults",
           "nextToken",
@@ -644,8 +799,8 @@ const listJobsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListJobsInput,
-    output: Schemas_ListJobsResponseContent,
+    input: ListJobsInput,
+    output: ListJobsResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorInternalServerException,
@@ -667,12 +822,12 @@ const listNotifyCodeConfigurationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListNotifyCodeConfigurationsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListNotifyCodeConfigurationsInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListNotifyCodeConfigurationsInput,
-    output: Schemas_ListNotifyCodeConfigurationsResponseContent,
+    input: ListNotifyCodeConfigurationsInput,
+    output: ListNotifyCodeConfigurationsResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorInternalServerException,
@@ -694,15 +849,15 @@ const listRegistrationsFromBrandProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListRegistrationsFromBrandProfileInput.mapFields(
-        FxStruct_pick(["brandProfileId"]),
+      params: ListRegistrationsFromBrandProfileInput.mapFields(
+        pick(["brandProfileId"]),
       ),
-      query: Schemas_ListRegistrationsFromBrandProfileInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListRegistrationsFromBrandProfileInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListRegistrationsFromBrandProfileInput,
-    output: Schemas_ListRegistrationsFromBrandProfileResponseContent,
+    input: ListRegistrationsFromBrandProfileInput,
+    output: ListRegistrationsFromBrandProfileResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorInternalServerException,
@@ -721,12 +876,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceInput.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceInput,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorInternalServerException,
@@ -745,8 +898,8 @@ const sendNotifyCodeVerificationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SendNotifyCodeVerificationInput.mapFields(
-        FxStruct_pick([
+      payload: SendNotifyCodeVerificationInput.mapFields(
+        pick([
           "overrideChannelParameters",
           "channel",
           "context",
@@ -759,8 +912,8 @@ const sendNotifyCodeVerificationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_SendNotifyCodeVerificationInput,
-    output: Schemas_SendNotifyCodeVerificationResponseContent,
+    input: SendNotifyCodeVerificationInput,
+    output: SendNotifyCodeVerificationResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorConflictException,
@@ -781,13 +934,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceInput.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceInput.mapFields(pick(["resourceArn"])),
+      payload: TagResourceInput.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceInput,
+    output: Empty(200),
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorInternalServerException,
@@ -807,15 +958,39 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceInput.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceInput.mapFields(pick(["resourceArn"])),
+      query: UntagResourceInput.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceInput,
+    output: Empty(200),
     errors: [
       endUserMessagingErrorAccessDeniedException,
+      endUserMessagingErrorInternalServerException,
+      endUserMessagingErrorResourceNotFoundException,
+      endUserMessagingErrorThrottlingException,
+      endUserMessagingErrorValidationException,
+    ],
+  }) as const;
+
+const updateAgreementAcceptanceOperation = () =>
+  ({
+    name: "UpdateAgreementAcceptance",
+    method: "PUT",
+    path: "/v1/agreement-acceptances/{acceptanceId+}",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: UpdateAgreementAcceptanceInput.mapFields(pick(["acceptanceId"])),
+      payload: UpdateAgreementAcceptanceInput.mapFields(
+        pick(["acceptedAgreementVersion", "acceptanceStatus"]),
+      ),
+    },
+    input: UpdateAgreementAcceptanceInput,
+    output: UpdateAgreementAcceptanceResponseContent,
+    errors: [
+      endUserMessagingErrorAccessDeniedException,
+      endUserMessagingErrorConflictException,
       endUserMessagingErrorInternalServerException,
       endUserMessagingErrorResourceNotFoundException,
       endUserMessagingErrorThrottlingException,
@@ -832,15 +1007,13 @@ const updateBrandProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateBrandProfileInput.mapFields(
-        FxStruct_pick(["brandProfileId"]),
-      ),
-      payload: Schemas_UpdateBrandProfileInput.mapFields(
-        FxStruct_pick(["brandProfileName", "deletionProtectionEnabled"]),
+      params: UpdateBrandProfileInput.mapFields(pick(["brandProfileId"])),
+      payload: UpdateBrandProfileInput.mapFields(
+        pick(["brandProfileName", "deletionProtectionEnabled"]),
       ),
     },
-    input: Schemas_UpdateBrandProfileInput,
-    output: Schemas_UpdateBrandProfileResponseContent,
+    input: UpdateBrandProfileInput,
+    output: UpdateBrandProfileResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorConflictException,
@@ -860,20 +1033,15 @@ const updateBrandProfileAttributeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateBrandProfileAttributeInput.mapFields(
-        FxStruct_pick(["brandProfileId", "attributeName"]),
+      params: UpdateBrandProfileAttributeInput.mapFields(
+        pick(["brandProfileId", "attributeName"]),
       ),
-      payload: Schemas_UpdateBrandProfileAttributeInput.mapFields(
-        FxStruct_pick([
-          "attributeValue",
-          "description",
-          "attachmentBody",
-          "category",
-        ]),
+      payload: UpdateBrandProfileAttributeInput.mapFields(
+        pick(["attributeValue", "description", "attachmentBody", "category"]),
       ),
     },
-    input: Schemas_UpdateBrandProfileAttributeInput,
-    output: Schemas_UpdateBrandProfileAttributeResponseContent,
+    input: UpdateBrandProfileAttributeInput,
+    output: UpdateBrandProfileAttributeResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorConflictException,
@@ -894,11 +1062,11 @@ const updateBrandProfileFromRegistrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateBrandProfileFromRegistrationInput.mapFields(
-        FxStruct_pick(["brandProfileId"]),
+      params: UpdateBrandProfileFromRegistrationInput.mapFields(
+        pick(["brandProfileId"]),
       ),
-      payload: Schemas_UpdateBrandProfileFromRegistrationInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateBrandProfileFromRegistrationInput.mapFields(
+        pick([
           "onAttributeConflict",
           "clientToken",
           "registrationId",
@@ -906,8 +1074,8 @@ const updateBrandProfileFromRegistrationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateBrandProfileFromRegistrationInput,
-    output: Schemas_UpdateBrandProfileFromRegistrationResponseContent,
+    input: UpdateBrandProfileFromRegistrationInput,
+    output: UpdateBrandProfileFromRegistrationResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorConflictException,
@@ -927,11 +1095,11 @@ const updateNotifyCodeConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateNotifyCodeConfigurationInput.mapFields(
-        FxStruct_pick(["notifyCodeConfigurationId"]),
+      params: UpdateNotifyCodeConfigurationInput.mapFields(
+        pick(["notifyCodeConfigurationId"]),
       ),
-      payload: Schemas_UpdateNotifyCodeConfigurationInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateNotifyCodeConfigurationInput.mapFields(
+        pick([
           "notifyCodeConfigurationName",
           "channelParameters",
           "deletionProtectionEnabled",
@@ -939,8 +1107,8 @@ const updateNotifyCodeConfigurationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateNotifyCodeConfigurationInput,
-    output: Schemas_UpdateNotifyCodeConfigurationResponseContent,
+    input: UpdateNotifyCodeConfigurationInput,
+    output: UpdateNotifyCodeConfigurationResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorConflictException,
@@ -961,11 +1129,11 @@ const updateRegistrationsFromBrandProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateRegistrationsFromBrandProfileInput.mapFields(
-        FxStruct_pick(["brandProfileId"]),
+      params: UpdateRegistrationsFromBrandProfileInput.mapFields(
+        pick(["brandProfileId"]),
       ),
-      payload: Schemas_UpdateRegistrationsFromBrandProfileInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateRegistrationsFromBrandProfileInput.mapFields(
+        pick([
           "onAttributeConflict",
           "clientToken",
           "registrationIds",
@@ -973,8 +1141,8 @@ const updateRegistrationsFromBrandProfileOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateRegistrationsFromBrandProfileInput,
-    output: Schemas_UpdateRegistrationsFromBrandProfileResponseContent,
+    input: UpdateRegistrationsFromBrandProfileInput,
+    output: UpdateRegistrationsFromBrandProfileResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorConflictException,
@@ -994,12 +1162,12 @@ const validateNotifyCodeVerificationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ValidateNotifyCodeVerificationInput.mapFields(
-        FxStruct_pick(["code", "referenceId", "destinationIdentity"]),
+      payload: ValidateNotifyCodeVerificationInput.mapFields(
+        pick(["code", "referenceId", "destinationIdentity"]),
       ),
     },
-    input: Schemas_ValidateNotifyCodeVerificationInput,
-    output: Schemas_ValidateNotifyCodeVerificationResponseContent,
+    input: ValidateNotifyCodeVerificationInput,
+    output: ValidateNotifyCodeVerificationResponseContent,
     errors: [
       endUserMessagingErrorAccessDeniedException,
       endUserMessagingErrorInternalServerException,
@@ -1008,15 +1176,23 @@ const validateNotifyCodeVerificationOperation = () =>
     ],
   }) as const;
 
+/** Accepts an agreement for your account. An account has at most one agreement acceptance for each agreement, in any status. If you withdrew an acceptance, use UpdateAgreementAcceptance to accept again. If AWS revoked your acceptance, you can't create a new one. */
+export const makeCreateAgreementAcceptance = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(endUserMessagingService)(
+      createAgreementAcceptanceOperation(),
+    ),
+  );
+
 /** Creates a brand profile. A brand profile is a lightweight container that holds your brand identity information as flexible attributes. After you create a brand profile, use the CreateBrandProfileAttributes operation to add company information, addresses, compliance documents, and logos. */
 export const makeCreateBrandProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(createBrandProfileOperation()),
   );
 
 /** Creates up to 10 attributes for a brand profile in a single request. For attributes of type IMAGE or DOCUMENT, the response includes a presigned Amazon S3 URL that you use to upload the media. This operation is atomic: either all of the attributes are created, or none of them are. */
 export const makeCreateBrandProfileAttributes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       createBrandProfileAttributesOperation(),
     ),
@@ -1024,7 +1200,7 @@ export const makeCreateBrandProfileAttributes = () =>
 
 /** Creates a brand profile and populates its attributes from an existing registration. This operation runs asynchronously. Use the GetJob operation to track its progress. */
 export const makeCreateBrandProfileFromRegistration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       createBrandProfileFromRegistrationOperation(),
     ),
@@ -1032,7 +1208,7 @@ export const makeCreateBrandProfileFromRegistration = () =>
 
 /** Creates a notify code configuration. A notify code configuration is a reusable policy that defines how one-time passcodes are generated and rendered, including the code type, length, validity period, maximum number of attempts, and channel templates. */
 export const makeCreateNotifyCodeConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       createNotifyCodeConfigurationOperation(),
     ),
@@ -1040,21 +1216,29 @@ export const makeCreateNotifyCodeConfiguration = () =>
 
 /** Creates one or more registrations in the DRAFT state and prefills their fields from the attributes of a brand profile. This operation runs asynchronously. Use the GetJob operation to track its progress. */
 export const makeCreateRegistrationsFromBrandProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       createRegistrationsFromBrandProfileOperation(),
     ),
   );
 
+/** Deletes an agreement acceptance. A later CreateAgreementAcceptance returns a new ID. You can't delete an agreement acceptance while its status is REVOKED. To withdraw your acceptance but keep the record visible, use UpdateAgreementAcceptance with an acceptanceStatus of WITHDRAWN. Success means AWS accepted the request. */
+export const makeDeleteAgreementAcceptance = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(endUserMessagingService)(
+      deleteAgreementAcceptanceOperation(),
+    ),
+  );
+
 /** Deletes a brand profile. This operation also deletes the attributes of the profile and any associated media. The request fails if deletion protection is enabled for the profile. */
 export const makeDeleteBrandProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(deleteBrandProfileOperation()),
   );
 
 /** Deletes a brand profile attribute. If the attribute stores media, this operation also deletes the associated media. */
 export const makeDeleteBrandProfileAttribute = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       deleteBrandProfileAttributeOperation(),
     ),
@@ -1062,21 +1246,35 @@ export const makeDeleteBrandProfileAttribute = () =>
 
 /** Deletes a notify code configuration. Verifications that are already in progress are not affected, because they capture the policy at the time that the passcode was sent. Success means AWS accepted the request. */
 export const makeDeleteNotifyCodeConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       deleteNotifyCodeConfigurationOperation(),
     ),
   );
 
+/** Retrieves an agreement, including a presigned URL for its document. If the agreement name or version doesn't exist, the operation returns a ValidationException. The operation also returns agreements that aren't active, so that you can preview upcoming features. */
+export const makeGetAgreement = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(endUserMessagingService)(getAgreementOperation()),
+  );
+
+/** Retrieves an agreement acceptance. */
+export const makeGetAgreementAcceptance = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(endUserMessagingService)(
+      getAgreementAcceptanceOperation(),
+    ),
+  );
+
 /** Retrieves the metadata for a brand profile, including its name, status, deletion protection setting, and timestamps. To retrieve the attributes of the profile, use the ListBrandProfileAttributes operation. */
 export const makeGetBrandProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(getBrandProfileOperation()),
   );
 
 /** Retrieves a single brand profile attribute. */
 export const makeGetBrandProfileAttribute = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       getBrandProfileAttributeOperation(),
     ),
@@ -1084,21 +1282,35 @@ export const makeGetBrandProfileAttribute = () =>
 
 /** Retrieves the current state of an asynchronous job, including its status and any resources that it created or updated. */
 export const makeGetJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(getJobOperation()),
   );
 
 /** Retrieves a notify code configuration. */
 export const makeGetNotifyCodeConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       getNotifyCodeConfigurationOperation(),
     ),
   );
 
+/** Retrieves a paginated list of the agreement acceptances in your account. The response doesn't include the agreements. Use the nextToken parameter to retrieve additional results. You can filter by the agreementName and acceptanceStatus names. This call returns one page. Use listAgreementAcceptancesPages to read subsequent pages. */
+export const makeListAgreementAcceptances = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(endUserMessagingService)(
+      listAgreementAcceptancesOperation(),
+    ),
+  );
+
+/** Retrieves a paginated list of agreements. The response doesn't include the agreementUrl of each agreement. To retrieve the document, use GetAgreement. Use the nextToken parameter to retrieve additional results. You can filter by the agreementName and agreementStatus names. This call returns one page. Use listAgreementsPages to read subsequent pages. */
+export const makeListAgreements = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(endUserMessagingService)(listAgreementsOperation()),
+  );
+
 /** Retrieves a paginated list of the attributes for a brand profile. This call returns one page. Use listBrandProfileAttributesPages to read subsequent pages. */
 export const makeListBrandProfileAttributes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       listBrandProfileAttributesOperation(),
     ),
@@ -1106,19 +1318,19 @@ export const makeListBrandProfileAttributes = () =>
 
 /** Retrieves a paginated list of the brand profiles in your account. Use the nextToken parameter to retrieve additional results. This call returns one page. Use listBrandProfilesPages to read subsequent pages. */
 export const makeListBrandProfiles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(listBrandProfilesOperation()),
   );
 
 /** Retrieves a paginated list of the asynchronous jobs in your account. You can filter the results by status, brand profile, or operation type. This call returns one page. Use listJobsPages to read subsequent pages. */
 export const makeListJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(listJobsOperation()),
   );
 
 /** Retrieves a paginated list of the notify code configurations in your account. This call returns one page. Use listNotifyCodeConfigurationsPages to read subsequent pages. */
 export const makeListNotifyCodeConfigurations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       listNotifyCodeConfigurationsOperation(),
     ),
@@ -1126,7 +1338,7 @@ export const makeListNotifyCodeConfigurations = () =>
 
 /** Retrieves a paginated list of the registrations that were created from a brand profile through the synchronization operations. This call returns one page. Use listRegistrationsFromBrandProfilePages to read subsequent pages. */
 export const makeListRegistrationsFromBrandProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       listRegistrationsFromBrandProfileOperation(),
     ),
@@ -1134,13 +1346,13 @@ export const makeListRegistrationsFromBrandProfile = () =>
 
 /** Retrieves the tags that are associated with a resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(listTagsForResourceOperation()),
   );
 
 /** Generates a one-time passcode and delivers it to a recipient over the requested channel. The passcode policy is captured from the referenced notify code configuration at the time of the request, so later updates to the configuration do not affect verifications that are already in progress. */
 export const makeSendNotifyCodeVerification = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       sendNotifyCodeVerificationOperation(),
     ),
@@ -1148,25 +1360,33 @@ export const makeSendNotifyCodeVerification = () =>
 
 /** Adds or overwrites the tags on a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(tagResourceOperation()),
   );
 
 /** Removes the specified tags from a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(untagResourceOperation()),
+  );
+
+/** Withdraws an agreement acceptance, accepts again after a withdrawal, or accepts the latest version of the agreement. You can't update an agreement acceptance while its status is REVOKED. */
+export const makeUpdateAgreementAcceptance = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(endUserMessagingService)(
+      updateAgreementAcceptanceOperation(),
+    ),
   );
 
 /** Updates the name or the deletion protection setting of a brand profile. To change the information that is stored in the profile, use the brand profile attribute operations. */
 export const makeUpdateBrandProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(updateBrandProfileOperation()),
   );
 
 /** Updates the value, description, or category of an existing brand profile attribute. */
 export const makeUpdateBrandProfileAttribute = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       updateBrandProfileAttributeOperation(),
     ),
@@ -1174,7 +1394,7 @@ export const makeUpdateBrandProfileAttribute = () =>
 
 /** Imports or refreshes the attributes of an existing brand profile from an existing registration. This operation runs asynchronously. Use the GetJob operation to track its progress. */
 export const makeUpdateBrandProfileFromRegistration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       updateBrandProfileFromRegistrationOperation(),
     ),
@@ -1182,7 +1402,7 @@ export const makeUpdateBrandProfileFromRegistration = () =>
 
 /** Updates the mutable fields of a notify code configuration. Only the fields that you supply are changed. For the template and language fields, supplying an empty value clears the currently stored value. */
 export const makeUpdateNotifyCodeConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       updateNotifyCodeConfigurationOperation(),
     ),
@@ -1190,7 +1410,7 @@ export const makeUpdateNotifyCodeConfiguration = () =>
 
 /** Repushes the attributes of a brand profile into existing DRAFT registrations. This operation runs asynchronously. Use the GetJob operation to track its progress. */
 export const makeUpdateRegistrationsFromBrandProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       updateRegistrationsFromBrandProfileOperation(),
     ),
@@ -1198,18 +1418,21 @@ export const makeUpdateRegistrationsFromBrandProfile = () =>
 
 /** Validates a one-time passcode that a recipient submitted. Validation succeeds when the passcode matches, the validity period has not elapsed, and the maximum number of attempts has not been exceeded. */
 export const makeValidateNotifyCodeVerification = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(endUserMessagingService)(
       validateNotifyCodeVerificationOperation(),
     ),
   );
 
 /** The makeEndUserMessagingClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeEndUserMessagingClient = /* @__PURE__ */ FxEffect_map(
+export const makeEndUserMessagingClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(endUserMessagingService);
     const bindOperationPages = aws.bindOperationPages(endUserMessagingService);
+    const listAgreementAcceptancesOperationDefinition =
+      listAgreementAcceptancesOperation();
+    const listAgreementsOperationDefinition = listAgreementsOperation();
     const listBrandProfileAttributesOperationDefinition =
       listBrandProfileAttributesOperation();
     const listBrandProfilesOperationDefinition = listBrandProfilesOperation();
@@ -1219,6 +1442,10 @@ export const makeEndUserMessagingClient = /* @__PURE__ */ FxEffect_map(
     const listRegistrationsFromBrandProfileOperationDefinition =
       listRegistrationsFromBrandProfileOperation();
     return {
+      /** Accepts an agreement for your account. An account has at most one agreement acceptance for each agreement, in any status. If you withdrew an acceptance, use UpdateAgreementAcceptance to accept again. If AWS revoked your acceptance, you can't create a new one. */
+      createAgreementAcceptance: bindOperation(
+        createAgreementAcceptanceOperation(),
+      ),
       /** Creates a brand profile. A brand profile is a lightweight container that holds your brand identity information as flexible attributes. After you create a brand profile, use the CreateBrandProfileAttributes operation to add company information, addresses, compliance documents, and logos. */
       createBrandProfile: bindOperation(createBrandProfileOperation()),
       /** Creates up to 10 attributes for a brand profile in a single request. For attributes of type IMAGE or DOCUMENT, the response includes a presigned Amazon S3 URL that you use to upload the media. This operation is atomic: either all of the attributes are created, or none of them are. */
@@ -1237,6 +1464,10 @@ export const makeEndUserMessagingClient = /* @__PURE__ */ FxEffect_map(
       createRegistrationsFromBrandProfile: bindOperation(
         createRegistrationsFromBrandProfileOperation(),
       ),
+      /** Deletes an agreement acceptance. A later CreateAgreementAcceptance returns a new ID. You can't delete an agreement acceptance while its status is REVOKED. To withdraw your acceptance but keep the record visible, use UpdateAgreementAcceptance with an acceptanceStatus of WITHDRAWN. Success means AWS accepted the request. */
+      deleteAgreementAcceptance: bindOperation(
+        deleteAgreementAcceptanceOperation(),
+      ),
       /** Deletes a brand profile. This operation also deletes the attributes of the profile and any associated media. The request fails if deletion protection is enabled for the profile. */
       deleteBrandProfile: bindOperation(deleteBrandProfileOperation()),
       /** Deletes a brand profile attribute. If the attribute stores media, this operation also deletes the associated media. */
@@ -1247,6 +1478,10 @@ export const makeEndUserMessagingClient = /* @__PURE__ */ FxEffect_map(
       deleteNotifyCodeConfiguration: bindOperation(
         deleteNotifyCodeConfigurationOperation(),
       ),
+      /** Retrieves an agreement, including a presigned URL for its document. If the agreement name or version doesn't exist, the operation returns a ValidationException. The operation also returns agreements that aren't active, so that you can preview upcoming features. */
+      getAgreement: bindOperation(getAgreementOperation()),
+      /** Retrieves an agreement acceptance. */
+      getAgreementAcceptance: bindOperation(getAgreementAcceptanceOperation()),
       /** Retrieves the metadata for a brand profile, including its name, status, deletion protection setting, and timestamps. To retrieve the attributes of the profile, use the ListBrandProfileAttributes operation. */
       getBrandProfile: bindOperation(getBrandProfileOperation()),
       /** Retrieves a single brand profile attribute. */
@@ -1259,6 +1494,12 @@ export const makeEndUserMessagingClient = /* @__PURE__ */ FxEffect_map(
       getNotifyCodeConfiguration: bindOperation(
         getNotifyCodeConfigurationOperation(),
       ),
+      /** Retrieves a paginated list of the agreement acceptances in your account. The response doesn't include the agreements. Use the nextToken parameter to retrieve additional results. You can filter by the agreementName and acceptanceStatus names. This call returns one page. Use listAgreementAcceptancesPages to read subsequent pages. */
+      listAgreementAcceptances: bindOperation(
+        listAgreementAcceptancesOperationDefinition,
+      ),
+      /** Retrieves a paginated list of agreements. The response doesn't include the agreementUrl of each agreement. To retrieve the document, use GetAgreement. Use the nextToken parameter to retrieve additional results. You can filter by the agreementName and agreementStatus names. This call returns one page. Use listAgreementsPages to read subsequent pages. */
+      listAgreements: bindOperation(listAgreementsOperationDefinition),
       /** Retrieves a paginated list of the attributes for a brand profile. This call returns one page. Use listBrandProfileAttributesPages to read subsequent pages. */
       listBrandProfileAttributes: bindOperation(
         listBrandProfileAttributesOperationDefinition,
@@ -1285,6 +1526,10 @@ export const makeEndUserMessagingClient = /* @__PURE__ */ FxEffect_map(
       tagResource: bindOperation(tagResourceOperation()),
       /** Removes the specified tags from a resource. Success means AWS accepted the request. */
       untagResource: bindOperation(untagResourceOperation()),
+      /** Withdraws an agreement acceptance, accepts again after a withdrawal, or accepts the latest version of the agreement. You can't update an agreement acceptance while its status is REVOKED. */
+      updateAgreementAcceptance: bindOperation(
+        updateAgreementAcceptanceOperation(),
+      ),
       /** Updates the name or the deletion protection setting of a brand profile. To change the information that is stored in the profile, use the brand profile attribute operations. */
       updateBrandProfile: bindOperation(updateBrandProfileOperation()),
       /** Updates the value, description, or category of an existing brand profile attribute. */
@@ -1306,6 +1551,14 @@ export const makeEndUserMessagingClient = /* @__PURE__ */ FxEffect_map(
       /** Validates a one-time passcode that a recipient submitted. Validation succeeds when the passcode matches, the validity period has not elapsed, and the maximum number of attempts has not been exceeded. */
       validateNotifyCodeVerification: bindOperation(
         validateNotifyCodeVerificationOperation(),
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listAgreementAcceptancesPages: bindOperationPages(
+        listAgreementAcceptancesOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listAgreementsPages: bindOperationPages(
+        listAgreementsOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listBrandProfileAttributesPages: bindOperationPages(

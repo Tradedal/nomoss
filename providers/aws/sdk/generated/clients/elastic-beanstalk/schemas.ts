@@ -4,41 +4,41 @@
 import { awsXmlList, awsXmlStruct } from "@nomoss/aws-sdk/rest-xml-codecs";
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  Literal,
+  Never,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  Literal as Schema_Literal,
-  Never as Schema_Never,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^.+\\/.+$", "u")),
+  isPattern(new globalThis.RegExp("^.+\\/.+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("\\S", "u")),
+  isPattern(new globalThis.RegExp("\\S", "u")),
 );
 
 export const InsufficientPrivilegesException = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        message: Schema_optionalKey(Schema_String),
+      Struct({
+        message: optionalKey(Schema_String),
       }),
     ),
 );
@@ -48,9 +48,9 @@ export type InsufficientPrivilegesException =
 
 export const ApplyEnvironmentManagedActionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EnvironmentName: Schema_optionalKey(Schema_String),
-      EnvironmentId: Schema_optionalKey(Schema_String),
+    Struct({
+      EnvironmentName: optionalKey(Schema_String),
+      EnvironmentId: optionalKey(Schema_String),
       ActionId: Schema_String,
     }),
   );
@@ -112,7 +112,7 @@ export const TooManyPlatformsException = InsufficientPrivilegesException;
 export type TooManyPlatformsException = typeof TooManyPlatformsException.Type;
 
 export const Unit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(Schema_String, Schema_Never),
+  Schema_Record(Schema_String, Never),
 );
 
 export type Unit = typeof Unit.Type;
@@ -135,8 +135,8 @@ export type SourceBundleDeletionException =
 export const DeletePlatformVersionRequest = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        PlatformArn: Schema_optionalKey(Schema_String),
+      Struct({
+        PlatformArn: optionalKey(Schema_String),
       }),
     ),
 );
@@ -160,7 +160,7 @@ export type DescribePlatformVersionRequest =
   typeof DescribePlatformVersionRequest.Type;
 
 export const ListTagsForResourceMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Schema_String,
   }),
 );
@@ -183,18 +183,18 @@ export type TooManyTagsException = typeof TooManyTagsException.Type;
 
 export const EnvironmentName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(4),
-    Schema_isMaxCodePoints(40).annotate({ identifier: "EnvironmentName" }),
+    isMinCodePoints(4),
+    isMaxCodePoints(40).annotate({ identifier: "EnvironmentName" }),
   ),
 );
 
 export type EnvironmentName = typeof EnvironmentName.Type;
 
 export const ActionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("InstanceRefresh"),
-    Schema_Literal("PlatformUpdate"),
-    Schema_Literal("Unknown"),
+  Union([
+    Literal("InstanceRefresh"),
+    Literal("PlatformUpdate"),
+    Literal("Unknown"),
   ]).annotate({ identifier: "ActionType" }),
 );
 
@@ -202,8 +202,8 @@ export type ActionType = typeof ActionType.Type;
 
 export const OperationsRole = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "OperationsRole" }),
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "OperationsRole" }),
   ),
 );
 
@@ -211,8 +211,8 @@ export type OperationsRole = typeof OperationsRole.Type;
 
 export const DNSCnamePrefix = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(4),
-    Schema_isMaxCodePoints(63).annotate({ identifier: "DNSCnamePrefix" }),
+    isMinCodePoints(4),
+    isMaxCodePoints(63).annotate({ identifier: "DNSCnamePrefix" }),
   ),
 );
 
@@ -220,8 +220,8 @@ export type DNSCnamePrefix = typeof DNSCnamePrefix.Type;
 
 export const DNSCname = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255).annotate({ identifier: "DNSCname" }),
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "DNSCname" }),
   ),
 );
 
@@ -229,8 +229,8 @@ export type DNSCname = typeof DNSCname.Type;
 
 export const ApplicationName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100).annotate({ identifier: "ApplicationName" }),
+    isMinLength(1),
+    isMaxCodePoints(100).annotate({ identifier: "ApplicationName" }),
   ),
 );
 
@@ -238,8 +238,8 @@ export type ApplicationName = typeof ApplicationName.Type;
 
 export const GroupName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(19).annotate({ identifier: "GroupName" }),
+    isMinLength(1),
+    isMaxCodePoints(19).annotate({ identifier: "GroupName" }),
   ),
 );
 
@@ -247,8 +247,8 @@ export type GroupName = typeof GroupName.Type;
 
 export const VersionLabel = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100).annotate({ identifier: "VersionLabel" }),
+    isMinLength(1),
+    isMaxCodePoints(100).annotate({ identifier: "VersionLabel" }),
   ),
 );
 
@@ -256,8 +256,8 @@ export type VersionLabel = typeof VersionLabel.Type;
 
 export const Description = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(200).annotate({ identifier: "Description" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(200).annotate({ identifier: "Description" }),
   ),
 );
 
@@ -265,10 +265,8 @@ export type Description = typeof Description.Type;
 
 export const ConfigurationTemplateName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100).annotate({
-      identifier: "ConfigurationTemplateName",
-    }),
+    isMinLength(1),
+    isMaxCodePoints(100).annotate({ identifier: "ConfigurationTemplateName" }),
   ),
 );
 
@@ -276,10 +274,10 @@ export type ConfigurationTemplateName = typeof ConfigurationTemplateName.Type;
 
 export const ConfigurationDeploymentStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("deployed"),
-      Schema_Literal("pending"),
-      Schema_Literal("failed"),
+    Union([
+      Literal("deployed"),
+      Literal("pending"),
+      Literal("failed"),
     ]).annotate({ identifier: "ConfigurationDeploymentStatus" }),
 );
 
@@ -288,10 +286,10 @@ export type ConfigurationDeploymentStatus =
 
 export const EnvironmentTier = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Name: Schema_optionalKey(Schema_String),
-      Type: Schema_optionalKey(Schema_String),
-      Version: Schema_optionalKey(Schema_String),
+    Struct({
+      Name: optionalKey(Schema_String),
+      Type: optionalKey(Schema_String),
+      Version: optionalKey(Schema_String),
     }).annotate({ identifier: "EnvironmentTier" }),
   ),
 );
@@ -299,42 +297,42 @@ export const EnvironmentTier = /* @__PURE__ */ initializeSchema(() =>
 export type EnvironmentTier = typeof EnvironmentTier.Type;
 
 export const EnvironmentStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Aborting"),
-    Schema_Literal("Launching"),
-    Schema_Literal("Updating"),
-    Schema_Literal("LinkingFrom"),
-    Schema_Literal("LinkingTo"),
-    Schema_Literal("Ready"),
-    Schema_Literal("Terminating"),
-    Schema_Literal("Terminated"),
+  Union([
+    Literal("Aborting"),
+    Literal("Launching"),
+    Literal("Updating"),
+    Literal("LinkingFrom"),
+    Literal("LinkingTo"),
+    Literal("Ready"),
+    Literal("Terminating"),
+    Literal("Terminated"),
   ]).annotate({ identifier: "EnvironmentStatus" }),
 );
 
 export type EnvironmentStatus = typeof EnvironmentStatus.Type;
 
 export const EnvironmentHealth = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Green"),
-    Schema_Literal("Yellow"),
-    Schema_Literal("Red"),
-    Schema_Literal("Grey"),
+  Union([
+    Literal("Green"),
+    Literal("Yellow"),
+    Literal("Red"),
+    Literal("Grey"),
   ]).annotate({ identifier: "EnvironmentHealth" }),
 );
 
 export type EnvironmentHealth = typeof EnvironmentHealth.Type;
 
 export const EnvironmentHealthStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("NoData"),
-    Schema_Literal("Unknown"),
-    Schema_Literal("Pending"),
-    Schema_Literal("Ok"),
-    Schema_Literal("Info"),
-    Schema_Literal("Warning"),
-    Schema_Literal("Degraded"),
-    Schema_Literal("Severe"),
-    Schema_Literal("Suspended"),
+  Union([
+    Literal("NoData"),
+    Literal("Unknown"),
+    Literal("Pending"),
+    Literal("Ok"),
+    Literal("Info"),
+    Literal("Warning"),
+    Literal("Degraded"),
+    Literal("Severe"),
+    Literal("Suspended"),
   ]).annotate({ identifier: "EnvironmentHealthStatus" }),
 );
 
@@ -342,9 +340,9 @@ export type EnvironmentHealthStatus = typeof EnvironmentHealthStatus.Type;
 
 export const EnvironmentLink = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      LinkName: Schema_optionalKey(Schema_String),
-      EnvironmentName: Schema_optionalKey(Schema_String),
+    Struct({
+      LinkName: optionalKey(Schema_String),
+      EnvironmentName: optionalKey(Schema_String),
     }).annotate({ identifier: "EnvironmentLink" }),
   ),
 );
@@ -353,8 +351,8 @@ export type EnvironmentLink = typeof EnvironmentLink.Type;
 
 export const Builder = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ARN: Schema_optionalKey(Schema_String),
+    Struct({
+      ARN: optionalKey(Schema_String),
     }).annotate({ identifier: "Builder" }),
   ),
 );
@@ -363,23 +361,23 @@ export type Builder = typeof Builder.Type;
 
 export const S3Bucket = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(255).annotate({ identifier: "S3Bucket" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(255).annotate({ identifier: "S3Bucket" }),
   ),
 );
 
 export type S3Bucket = typeof S3Bucket.Type;
 
 export const EnvironmentHealthAttribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Status"),
-    Schema_Literal("Color"),
-    Schema_Literal("Causes"),
-    Schema_Literal("ApplicationMetrics"),
-    Schema_Literal("InstancesHealth"),
-    Schema_Literal("All"),
-    Schema_Literal("HealthStatus"),
-    Schema_Literal("RefreshedAt"),
+  Union([
+    Literal("Status"),
+    Literal("Color"),
+    Literal("Causes"),
+    Literal("ApplicationMetrics"),
+    Literal("InstancesHealth"),
+    Literal("All"),
+    Literal("HealthStatus"),
+    Literal("RefreshedAt"),
   ]).annotate({ identifier: "EnvironmentHealthAttribute" }),
 );
 
@@ -387,8 +385,8 @@ export type EnvironmentHealthAttribute = typeof EnvironmentHealthAttribute.Type;
 
 export const Cause = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255).annotate({ identifier: "Cause" }),
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "Cause" }),
   ),
 );
 
@@ -396,15 +394,15 @@ export type Cause = typeof Cause.Type;
 
 export const InstanceHealthSummary = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      NoData: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Unknown: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Pending: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Ok: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Info: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Warning: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Degraded: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Severe: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
+    Struct({
+      NoData: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Unknown: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Pending: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Ok: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Info: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Warning: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Degraded: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Severe: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "InstanceHealthSummary" }),
   ),
 );
@@ -412,42 +410,42 @@ export const InstanceHealthSummary = /* @__PURE__ */ initializeSchema(() =>
 export type InstanceHealthSummary = typeof InstanceHealthSummary.Type;
 
 export const ActionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Scheduled"),
-    Schema_Literal("Pending"),
-    Schema_Literal("Running"),
-    Schema_Literal("Unknown"),
+  Union([
+    Literal("Scheduled"),
+    Literal("Pending"),
+    Literal("Running"),
+    Literal("Unknown"),
   ]).annotate({ identifier: "ActionStatus" }),
 );
 
 export type ActionStatus = typeof ActionStatus.Type;
 
 export const EventSeverity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("TRACE"),
-    Schema_Literal("DEBUG"),
-    Schema_Literal("INFO"),
-    Schema_Literal("WARN"),
-    Schema_Literal("ERROR"),
-    Schema_Literal("FATAL"),
+  Union([
+    Literal("TRACE"),
+    Literal("DEBUG"),
+    Literal("INFO"),
+    Literal("WARN"),
+    Literal("ERROR"),
+    Literal("FATAL"),
   ]).annotate({ identifier: "EventSeverity" }),
 );
 
 export type EventSeverity = typeof EventSeverity.Type;
 
 export const InstancesHealthAttribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("HealthStatus"),
-    Schema_Literal("Color"),
-    Schema_Literal("Causes"),
-    Schema_Literal("ApplicationMetrics"),
-    Schema_Literal("RefreshedAt"),
-    Schema_Literal("LaunchedAt"),
-    Schema_Literal("System"),
-    Schema_Literal("Deployment"),
-    Schema_Literal("AvailabilityZone"),
-    Schema_Literal("InstanceType"),
-    Schema_Literal("All"),
+  Union([
+    Literal("HealthStatus"),
+    Literal("Color"),
+    Literal("Causes"),
+    Literal("ApplicationMetrics"),
+    Literal("RefreshedAt"),
+    Literal("LaunchedAt"),
+    Literal("System"),
+    Literal("Deployment"),
+    Literal("AvailabilityZone"),
+    Literal("InstanceType"),
+    Literal("All"),
   ]).annotate({ identifier: "InstancesHealthAttribute" }),
 );
 
@@ -455,8 +453,8 @@ export type InstancesHealthAttribute = typeof InstancesHealthAttribute.Type;
 
 export const NextToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100).annotate({ identifier: "NextToken" }),
+    isMinLength(1),
+    isMaxCodePoints(100).annotate({ identifier: "NextToken" }),
   ),
 );
 
@@ -464,10 +462,10 @@ export type NextToken = typeof NextToken.Type;
 
 export const SearchFilter = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Attribute: Schema_optionalKey(Schema_String),
-      Operator: Schema_optionalKey(Schema_String),
-      Values: Schema_optionalKey(
+    Struct({
+      Attribute: optionalKey(Schema_String),
+      Operator: optionalKey(Schema_String),
+      Values: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
     }).annotate({ identifier: "SearchFilter" }),
@@ -478,14 +476,14 @@ export type SearchFilter = typeof SearchFilter.Type;
 
 export const PlatformBranchSummary = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      PlatformName: Schema_optionalKey(Schema_String),
-      BranchName: Schema_optionalKey(Schema_String),
-      LifecycleState: Schema_optionalKey(Schema_String),
-      BranchOrder: Schema_optionalKey(
+    Struct({
+      PlatformName: optionalKey(Schema_String),
+      BranchName: optionalKey(Schema_String),
+      LifecycleState: optionalKey(Schema_String),
+      BranchOrder: optionalKey(
         Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
-      SupportedTierList: Schema_optionalKey(
+      SupportedTierList: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
     }).annotate({ identifier: "PlatformBranchSummary" }),
@@ -496,10 +494,10 @@ export type PlatformBranchSummary = typeof PlatformBranchSummary.Type;
 
 export const PlatformFilter = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Type: Schema_optionalKey(Schema_String),
-      Operator: Schema_optionalKey(Schema_String),
-      Values: Schema_optionalKey(
+    Struct({
+      Type: optionalKey(Schema_String),
+      Operator: optionalKey(Schema_String),
+      Values: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
     }).annotate({ identifier: "PlatformFilter" }),
@@ -509,19 +507,17 @@ export const PlatformFilter = /* @__PURE__ */ initializeSchema(() =>
 export type PlatformFilter = typeof PlatformFilter.Type;
 
 export const EnvironmentInfoType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("tail"),
-    Schema_Literal("bundle"),
-    Schema_Literal("analyze"),
-  ]).annotate({ identifier: "EnvironmentInfoType" }),
+  Union([Literal("tail"), Literal("bundle"), Literal("analyze")]).annotate({
+    identifier: "EnvironmentInfoType",
+  }),
 );
 
 export type EnvironmentInfoType = typeof EnvironmentInfoType.Type;
 
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128).annotate({ identifier: "TagKey" }),
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "TagKey" }),
   ),
 );
 
@@ -529,15 +525,15 @@ export type TagKey = typeof TagKey.Type;
 
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "TagValue" }),
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "TagValue" }),
   ),
 );
 
 export type TagValue = typeof TagValue.Type;
 
 export const SourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("Git"), Schema_Literal("Zip")]).annotate({
+  Union([Literal("Git"), Literal("Zip")]).annotate({
     identifier: "SourceType",
   }),
 );
@@ -545,7 +541,7 @@ export const SourceType = /* @__PURE__ */ initializeSchema(() =>
 export type SourceType = typeof SourceType.Type;
 
 export const SourceRepository = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("CodeCommit"), Schema_Literal("S3")]).annotate({
+  Union([Literal("CodeCommit"), Literal("S3")]).annotate({
     identifier: "SourceRepository",
   }),
 );
@@ -554,8 +550,8 @@ export type SourceRepository = typeof SourceRepository.Type;
 
 export const SourceLocation = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(3),
-    Schema_isMaxCodePoints(255),
+    isMinCodePoints(3),
+    isMaxCodePoints(255),
     schemaPattern.annotate({ identifier: "SourceLocation" }),
   ),
 );
@@ -564,8 +560,8 @@ export type SourceLocation = typeof SourceLocation.Type;
 
 export const S3Key = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024).annotate({ identifier: "S3Key" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024).annotate({ identifier: "S3Key" }),
   ),
 );
 
@@ -580,10 +576,10 @@ export const NonEmptyString = /* @__PURE__ */ initializeSchema(() =>
 export type NonEmptyString = typeof NonEmptyString.Type;
 
 export const ComputeType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("BUILD_GENERAL1_SMALL"),
-    Schema_Literal("BUILD_GENERAL1_MEDIUM"),
-    Schema_Literal("BUILD_GENERAL1_LARGE"),
+  Union([
+    Literal("BUILD_GENERAL1_SMALL"),
+    Literal("BUILD_GENERAL1_MEDIUM"),
+    Literal("BUILD_GENERAL1_LARGE"),
   ]).annotate({ identifier: "ComputeType" }),
 );
 
@@ -591,8 +587,8 @@ export type ComputeType = typeof ComputeType.Type;
 
 export const ImageSource = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Uri: Schema_optionalKey(Schema_String),
+    Struct({
+      Uri: optionalKey(Schema_String),
     }).annotate({ identifier: "ImageSource" }),
   ),
 );
@@ -600,12 +596,12 @@ export const ImageSource = /* @__PURE__ */ initializeSchema(() =>
 export type ImageSource = typeof ImageSource.Type;
 
 export const ApplicationVersionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Processed"),
-    Schema_Literal("Unprocessed"),
-    Schema_Literal("Failed"),
-    Schema_Literal("Processing"),
-    Schema_Literal("Building"),
+  Union([
+    Literal("Processed"),
+    Literal("Unprocessed"),
+    Literal("Failed"),
+    Literal("Processing"),
+    Literal("Building"),
   ]).annotate({ identifier: "ApplicationVersionStatus" }),
 );
 
@@ -613,20 +609,20 @@ export type ApplicationVersionStatus = typeof ApplicationVersionStatus.Type;
 
 export const ResourceName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "ResourceName" }),
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "ResourceName" }),
   ),
 );
 
 export type ResourceName = typeof ResourceName.Type;
 
 export const PlatformStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Creating"),
-    Schema_Literal("Failed"),
-    Schema_Literal("Ready"),
-    Schema_Literal("Deleting"),
-    Schema_Literal("Deleted"),
+  Union([
+    Literal("Creating"),
+    Literal("Failed"),
+    Literal("Ready"),
+    Literal("Deleting"),
+    Literal("Deleted"),
   ]).annotate({ identifier: "PlatformStatus" }),
 );
 
@@ -634,8 +630,8 @@ export type PlatformStatus = typeof PlatformStatus.Type;
 
 export const ResourceQuota = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Maximum: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
+    Struct({
+      Maximum: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "ResourceQuota" }),
   ),
 );
@@ -644,7 +640,7 @@ export type ResourceQuota = typeof ResourceQuota.Type;
 
 export const ConfigurationOptionValueType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([Schema_Literal("Scalar"), Schema_Literal("List")]).annotate({
+    Union([Literal("Scalar"), Literal("List")]).annotate({
       identifier: "ConfigurationOptionValueType",
     }),
 );
@@ -654,9 +650,9 @@ export type ConfigurationOptionValueType =
 
 export const OptionRestrictionRegex = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Pattern: Schema_optionalKey(Schema_String),
-      Label: Schema_optionalKey(Schema_String),
+    Struct({
+      Pattern: optionalKey(Schema_String),
+      Label: optionalKey(Schema_String),
     }).annotate({ identifier: "OptionRestrictionRegex" }),
   ),
 );
@@ -665,11 +661,11 @@ export type OptionRestrictionRegex = typeof OptionRestrictionRegex.Type;
 
 export const StatusCodes = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Status2xx: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Status3xx: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Status4xx: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Status5xx: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
+    Struct({
+      Status2xx: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Status3xx: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Status4xx: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Status5xx: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "StatusCodes" }),
   ),
 );
@@ -678,29 +674,29 @@ export type StatusCodes = typeof StatusCodes.Type;
 
 export const Latency = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      P999: Schema_optionalKey(
+    Struct({
+      P999: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      P99: Schema_optionalKey(
+      P99: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      P95: Schema_optionalKey(
+      P95: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      P90: Schema_optionalKey(
+      P90: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      P85: Schema_optionalKey(
+      P85: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      P75: Schema_optionalKey(
+      P75: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      P50: Schema_optionalKey(
+      P50: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      P10: Schema_optionalKey(
+      P10: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "Latency" }),
@@ -710,33 +706,31 @@ export const Latency = /* @__PURE__ */ initializeSchema(() =>
 export type Latency = typeof Latency.Type;
 
 export const FailureType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("UpdateCancelled"),
-    Schema_Literal("CancellationFailed"),
-    Schema_Literal("RollbackFailed"),
-    Schema_Literal("RollbackSuccessful"),
-    Schema_Literal("InternalFailure"),
-    Schema_Literal("InvalidEnvironmentState"),
-    Schema_Literal("PermissionsError"),
+  Union([
+    Literal("UpdateCancelled"),
+    Literal("CancellationFailed"),
+    Literal("RollbackFailed"),
+    Literal("RollbackSuccessful"),
+    Literal("InternalFailure"),
+    Literal("InvalidEnvironmentState"),
+    Literal("PermissionsError"),
   ]).annotate({ identifier: "FailureType" }),
 );
 
 export type FailureType = typeof FailureType.Type;
 
 export const ActionHistoryStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Completed"),
-    Schema_Literal("Failed"),
-    Schema_Literal("Unknown"),
-  ]).annotate({ identifier: "ActionHistoryStatus" }),
+  Union([Literal("Completed"), Literal("Failed"), Literal("Unknown")]).annotate(
+    { identifier: "ActionHistoryStatus" },
+  ),
 );
 
 export type ActionHistoryStatus = typeof ActionHistoryStatus.Type;
 
 export const AutoScalingGroup = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Name: Schema_optionalKey(Schema_String),
+    Struct({
+      Name: optionalKey(Schema_String),
     }).annotate({ identifier: "AutoScalingGroup" }),
   ),
 );
@@ -745,8 +739,8 @@ export type AutoScalingGroup = typeof AutoScalingGroup.Type;
 
 export const Cluster = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ClusterArn: Schema_optionalKey(Schema_String),
+    Struct({
+      ClusterArn: optionalKey(Schema_String),
     }).annotate({ identifier: "Cluster" }),
   ),
 );
@@ -755,8 +749,8 @@ export type Cluster = typeof Cluster.Type;
 
 export const Instance = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Id: Schema_optionalKey(Schema_String),
+    Struct({
+      Id: optionalKey(Schema_String),
     }).annotate({ identifier: "Instance" }),
   ),
 );
@@ -765,8 +759,8 @@ export type Instance = typeof Instance.Type;
 
 export const LaunchConfiguration = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Name: Schema_optionalKey(Schema_String),
+    Struct({
+      Name: optionalKey(Schema_String),
     }).annotate({ identifier: "LaunchConfiguration" }),
   ),
 );
@@ -775,8 +769,8 @@ export type LaunchConfiguration = typeof LaunchConfiguration.Type;
 
 export const LaunchTemplate = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Id: Schema_optionalKey(Schema_String),
+    Struct({
+      Id: optionalKey(Schema_String),
     }).annotate({ identifier: "LaunchTemplate" }),
   ),
 );
@@ -785,8 +779,8 @@ export type LaunchTemplate = typeof LaunchTemplate.Type;
 
 export const LoadBalancer = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Name: Schema_optionalKey(Schema_String),
+    Struct({
+      Name: optionalKey(Schema_String),
     }).annotate({ identifier: "LoadBalancer" }),
   ),
 );
@@ -795,8 +789,8 @@ export type LoadBalancer = typeof LoadBalancer.Type;
 
 export const Trigger = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Name: Schema_optionalKey(Schema_String),
+    Struct({
+      Name: optionalKey(Schema_String),
     }).annotate({ identifier: "Trigger" }),
   ),
 );
@@ -805,9 +799,9 @@ export type Trigger = typeof Trigger.Type;
 
 export const Queue = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Name: Schema_optionalKey(Schema_String),
-      URL: Schema_optionalKey(Schema_String),
+    Struct({
+      Name: optionalKey(Schema_String),
+      URL: optionalKey(Schema_String),
     }).annotate({ identifier: "Queue" }),
   ),
 );
@@ -816,8 +810,8 @@ export type Queue = typeof Queue.Type;
 
 export const InstanceId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255).annotate({ identifier: "InstanceId" }),
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "InstanceId" }),
   ),
 );
 
@@ -825,11 +819,11 @@ export type InstanceId = typeof InstanceId.Type;
 
 export const Deployment = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      VersionLabel: Schema_optionalKey(Schema_String),
-      DeploymentId: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Status: Schema_optionalKey(Schema_String),
-      DeploymentTime: Schema_optionalKey(
+    Struct({
+      VersionLabel: optionalKey(Schema_String),
+      DeploymentId: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Status: optionalKey(Schema_String),
+      DeploymentTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
     }).annotate({ identifier: "Deployment" }),
@@ -841,9 +835,9 @@ export type Deployment = typeof Deployment.Type;
 export const PlatformProgrammingLanguage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        Name: Schema_optionalKey(Schema_String),
-        Version: Schema_optionalKey(Schema_String),
+      Struct({
+        Name: optionalKey(Schema_String),
+        Version: optionalKey(Schema_String),
       }).annotate({ identifier: "PlatformProgrammingLanguage" }),
     ),
 );
@@ -853,9 +847,9 @@ export type PlatformProgrammingLanguage =
 
 export const PlatformFramework = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Name: Schema_optionalKey(Schema_String),
-      Version: Schema_optionalKey(Schema_String),
+    Struct({
+      Name: optionalKey(Schema_String),
+      Version: optionalKey(Schema_String),
     }).annotate({ identifier: "PlatformFramework" }),
   ),
 );
@@ -864,9 +858,9 @@ export type PlatformFramework = typeof PlatformFramework.Type;
 
 export const CustomAmi = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      VirtualizationType: Schema_optionalKey(Schema_String),
-      ImageId: Schema_optionalKey(Schema_String),
+    Struct({
+      VirtualizationType: optionalKey(Schema_String),
+      ImageId: optionalKey(Schema_String),
     }).annotate({ identifier: "CustomAmi" }),
   ),
 );
@@ -875,15 +869,15 @@ export type CustomAmi = typeof CustomAmi.Type;
 
 export const FileTypeExtension = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100).annotate({ identifier: "FileTypeExtension" }),
+    isMinLength(1),
+    isMaxCodePoints(100).annotate({ identifier: "FileTypeExtension" }),
   ),
 );
 
 export type FileTypeExtension = typeof FileTypeExtension.Type;
 
 export const ValidationSeverity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("error"), Schema_Literal("warning")]).annotate({
+  Union([Literal("error"), Literal("warning")]).annotate({
     identifier: "ValidationSeverity",
   }),
 );
@@ -891,36 +885,35 @@ export const ValidationSeverity = /* @__PURE__ */ initializeSchema(() =>
 export type ValidationSeverity = typeof ValidationSeverity.Type;
 
 export const MaxCountRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Enabled: Schema_Boolean,
-    MaxCount: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-    DeleteSourceFromS3: Schema_optionalKey(Schema_Boolean),
+    MaxCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+    DeleteSourceFromS3: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "MaxCountRule" }),
 );
 
 export type MaxCountRule = typeof MaxCountRule.Type;
 
 export const MaxAgeRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Enabled: Schema_Boolean,
-    MaxAgeInDays: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-    DeleteSourceFromS3: Schema_optionalKey(Schema_Boolean),
+    MaxAgeInDays: optionalKey(Schema_Number.check(Schema_isFinite())),
+    DeleteSourceFromS3: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "MaxAgeRule" }),
 );
 
 export type MaxAgeRule = typeof MaxAgeRule.Type;
 
 export const ImageBuildType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("docker"),
-    Schema_Literal("buildpack"),
-  ]).annotate({ identifier: "ImageBuildType" }),
+  Union([Literal("docker"), Literal("buildpack")]).annotate({
+    identifier: "ImageBuildType",
+  }),
 );
 
 export type ImageBuildType = typeof ImageBuildType.Type;
 
 export const ArchitectureType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("amd64"), Schema_Literal("arm64")]).annotate({
+  Union([Literal("amd64"), Literal("arm64")]).annotate({
     identifier: "ArchitectureType",
   }),
 );
@@ -929,9 +922,9 @@ export type ArchitectureType = typeof ArchitectureType.Type;
 
 export const Listener = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Protocol: Schema_optionalKey(Schema_String),
-      Port: Schema_optionalKey(
+    Struct({
+      Protocol: optionalKey(Schema_String),
+      Port: optionalKey(
         Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "Listener" }),
@@ -942,29 +935,29 @@ export type Listener = typeof Listener.Type;
 
 export const CPUUtilization = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      User: Schema_optionalKey(
+    Struct({
+      User: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Nice: Schema_optionalKey(
+      Nice: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      System: Schema_optionalKey(
+      System: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Idle: Schema_optionalKey(
+      Idle: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      IOWait: Schema_optionalKey(
+      IOWait: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      IRQ: Schema_optionalKey(
+      IRQ: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      SoftIRQ: Schema_optionalKey(
+      SoftIRQ: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Privileged: Schema_optionalKey(
+      Privileged: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "CPUUtilization" }),
@@ -973,12 +966,20 @@ export const CPUUtilization = /* @__PURE__ */ initializeSchema(() =>
 
 export type CPUUtilization = typeof CPUUtilization.Type;
 
+export const AmiArchitecture = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("x86_64"), Literal("arm64")]).annotate({
+    identifier: "AmiArchitecture",
+  }),
+);
+
+export type AmiArchitecture = typeof AmiArchitecture.Type;
+
 export const AbortEnvironmentUpdateMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        EnvironmentId: Schema_optionalKey(Schema_String),
-        EnvironmentName: Schema_optionalKey(EnvironmentName),
+      Struct({
+        EnvironmentId: optionalKey(Schema_String),
+        EnvironmentName: optionalKey(EnvironmentName),
       }),
     ),
 );
@@ -989,17 +990,17 @@ export type AbortEnvironmentUpdateMessage =
 export const DescribeEnvironmentManagedActionHistoryRequest =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        EnvironmentId: Schema_optionalKey(Schema_String),
-        EnvironmentName: Schema_optionalKey(EnvironmentName),
-        NextToken: Schema_optionalKey(Schema_String),
-        MaxItems: Schema_optionalKey(
+      Struct({
+        EnvironmentId: optionalKey(Schema_String),
+        EnvironmentName: optionalKey(EnvironmentName),
+        NextToken: optionalKey(Schema_String),
+        MaxItems: optionalKey(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
@@ -1019,7 +1020,7 @@ export type DescribeEnvironmentResourcesMessage =
 
 export const DisassociateEnvironmentOperationsRoleMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       EnvironmentName: EnvironmentName,
     }),
   );
@@ -1038,11 +1039,11 @@ export type RestartAppServerMessage = typeof RestartAppServerMessage.Type;
 export const SwapEnvironmentCNAMEsMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        SourceEnvironmentId: Schema_optionalKey(Schema_String),
-        SourceEnvironmentName: Schema_optionalKey(EnvironmentName),
-        DestinationEnvironmentId: Schema_optionalKey(Schema_String),
-        DestinationEnvironmentName: Schema_optionalKey(EnvironmentName),
+      Struct({
+        SourceEnvironmentId: optionalKey(Schema_String),
+        SourceEnvironmentName: optionalKey(EnvironmentName),
+        DestinationEnvironmentId: optionalKey(Schema_String),
+        DestinationEnvironmentName: optionalKey(EnvironmentName),
       }),
     ),
 );
@@ -1053,11 +1054,11 @@ export type SwapEnvironmentCNAMEsMessage =
 export const TerminateEnvironmentMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        EnvironmentId: Schema_optionalKey(Schema_String),
-        EnvironmentName: Schema_optionalKey(EnvironmentName),
-        TerminateResources: Schema_optionalKey(Schema_Boolean),
-        ForceTerminate: Schema_optionalKey(Schema_Boolean),
+      Struct({
+        EnvironmentId: optionalKey(Schema_String),
+        EnvironmentName: optionalKey(EnvironmentName),
+        TerminateResources: optionalKey(Schema_Boolean),
+        ForceTerminate: optionalKey(Schema_Boolean),
       }),
     ),
 );
@@ -1068,11 +1069,11 @@ export type TerminateEnvironmentMessage =
 export const ApplyEnvironmentManagedActionResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ActionId: Schema_optionalKey(Schema_String),
-        ActionDescription: Schema_optionalKey(Schema_String),
-        ActionType: Schema_optionalKey(ActionType),
-        Status: Schema_optionalKey(Schema_String),
+      Struct({
+        ActionId: optionalKey(Schema_String),
+        ActionDescription: optionalKey(Schema_String),
+        ActionType: optionalKey(ActionType),
+        Status: optionalKey(Schema_String),
       }),
     ),
   );
@@ -1082,7 +1083,7 @@ export type ApplyEnvironmentManagedActionResult =
 
 export const AssociateEnvironmentOperationsRoleMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       EnvironmentName: EnvironmentName,
       OperationsRole: OperationsRole,
     }),
@@ -1093,7 +1094,7 @@ export type AssociateEnvironmentOperationsRoleMessage =
 
 export const CheckDNSAvailabilityMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       CNAMEPrefix: DNSCnamePrefix,
     }),
 );
@@ -1104,9 +1105,9 @@ export type CheckDNSAvailabilityMessage =
 export const CheckDNSAvailabilityResultMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        Available: Schema_optionalKey(Schema_Boolean),
-        FullyQualifiedCNAME: Schema_optionalKey(DNSCname),
+      Struct({
+        Available: optionalKey(Schema_Boolean),
+        FullyQualifiedCNAME: optionalKey(DNSCname),
       }),
     ),
   );
@@ -1115,9 +1116,9 @@ export type CheckDNSAvailabilityResultMessage =
   typeof CheckDNSAvailabilityResultMessage.Type;
 
 export const DeleteApplicationMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ApplicationName: ApplicationName,
-    TerminateEnvByForce: Schema_optionalKey(Schema_Boolean),
+    TerminateEnvByForce: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -1125,7 +1126,7 @@ export type DeleteApplicationMessage = typeof DeleteApplicationMessage.Type;
 
 export const DeleteEnvironmentConfigurationMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ApplicationName: ApplicationName,
       EnvironmentName: EnvironmentName,
     }),
@@ -1137,8 +1138,8 @@ export type DeleteEnvironmentConfigurationMessage =
 export const DescribeApplicationsMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        ApplicationNames: Schema_optionalKey(
+      Struct({
+        ApplicationNames: optionalKey(
           awsXmlList(Schema_Array(ApplicationName), "member", true),
         ),
       }),
@@ -1150,10 +1151,10 @@ export type DescribeApplicationsMessage =
 
 export const ComposeEnvironmentsMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ApplicationName: Schema_optionalKey(ApplicationName),
-      GroupName: Schema_optionalKey(GroupName),
-      VersionLabels: Schema_optionalKey(
+    Struct({
+      ApplicationName: optionalKey(ApplicationName),
+      GroupName: optionalKey(GroupName),
+      VersionLabels: optionalKey(
         awsXmlList(Schema_Array(VersionLabel), "member", true),
       ),
     }),
@@ -1164,10 +1165,10 @@ export type ComposeEnvironmentsMessage = typeof ComposeEnvironmentsMessage.Type;
 
 export const DeleteApplicationVersionMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ApplicationName: ApplicationName,
       VersionLabel: VersionLabel,
-      DeleteSourceBundle: Schema_optionalKey(Schema_Boolean),
+      DeleteSourceBundle: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -1177,23 +1178,23 @@ export type DeleteApplicationVersionMessage =
 export const DescribeApplicationVersionsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ApplicationName: Schema_optionalKey(ApplicationName),
-        VersionLabels: Schema_optionalKey(
+      Struct({
+        ApplicationName: optionalKey(ApplicationName),
+        VersionLabels: optionalKey(
           awsXmlList(Schema_Array(VersionLabel), "member", true),
         ),
-        MaxRecords: Schema_optionalKey(
+        MaxRecords: optionalKey(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
         ),
-        NextToken: Schema_optionalKey(Schema_String),
+        NextToken: optionalKey(Schema_String),
       }),
     ),
   );
@@ -1204,31 +1205,31 @@ export type DescribeApplicationVersionsMessage =
 export const DescribeEnvironmentsMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        ApplicationName: Schema_optionalKey(ApplicationName),
-        VersionLabel: Schema_optionalKey(VersionLabel),
-        EnvironmentIds: Schema_optionalKey(
+      Struct({
+        ApplicationName: optionalKey(ApplicationName),
+        VersionLabel: optionalKey(VersionLabel),
+        EnvironmentIds: optionalKey(
           awsXmlList(Schema_Array(Schema_String), "member", true),
         ),
-        EnvironmentNames: Schema_optionalKey(
+        EnvironmentNames: optionalKey(
           awsXmlList(Schema_Array(EnvironmentName), "member", true),
         ),
-        IncludeDeleted: Schema_optionalKey(Schema_Boolean),
-        IncludedDeletedBackTo: Schema_optionalKey(
+        IncludeDeleted: optionalKey(Schema_Boolean),
+        IncludedDeletedBackTo: optionalKey(
           Schema_String.annotate({ format: "date-time" }),
         ),
-        MaxRecords: Schema_optionalKey(
+        MaxRecords: optionalKey(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
         ),
-        NextToken: Schema_optionalKey(Schema_String),
+        NextToken: optionalKey(Schema_String),
       }),
     ),
 );
@@ -1237,9 +1238,9 @@ export type DescribeEnvironmentsMessage =
   typeof DescribeEnvironmentsMessage.Type;
 
 export const UpdateApplicationMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ApplicationName: ApplicationName,
-    Description: Schema_optionalKey(Description),
+    Description: optionalKey(Description),
   }),
 );
 
@@ -1247,10 +1248,10 @@ export type UpdateApplicationMessage = typeof UpdateApplicationMessage.Type;
 
 export const UpdateApplicationVersionMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ApplicationName: ApplicationName,
       VersionLabel: VersionLabel,
-      Description: Schema_optionalKey(Description),
+      Description: optionalKey(Description),
     }),
 );
 
@@ -1259,7 +1260,7 @@ export type UpdateApplicationVersionMessage =
 
 export const DeleteConfigurationTemplateMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ApplicationName: ApplicationName,
       TemplateName: ConfigurationTemplateName,
     }),
@@ -1270,10 +1271,10 @@ export type DeleteConfigurationTemplateMessage =
 
 export const DescribeConfigurationSettingsMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ApplicationName: ApplicationName,
-      TemplateName: Schema_optionalKey(ConfigurationTemplateName),
-      EnvironmentName: Schema_optionalKey(EnvironmentName),
+      TemplateName: optionalKey(ConfigurationTemplateName),
+      EnvironmentName: optionalKey(EnvironmentName),
     }),
   );
 
@@ -1282,9 +1283,9 @@ export type DescribeConfigurationSettingsMessage =
 
 export const SourceConfiguration = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ApplicationName: Schema_optionalKey(ApplicationName),
-      TemplateName: Schema_optionalKey(ConfigurationTemplateName),
+    Struct({
+      ApplicationName: optionalKey(ApplicationName),
+      TemplateName: optionalKey(ConfigurationTemplateName),
     }).annotate({ identifier: "SourceConfiguration" }),
   ),
 );
@@ -1294,8 +1295,8 @@ export type SourceConfiguration = typeof SourceConfiguration.Type;
 export const CreateStorageLocationResultMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        S3Bucket: Schema_optionalKey(S3Bucket),
+      Struct({
+        S3Bucket: optionalKey(S3Bucket),
       }),
     ),
   );
@@ -1306,10 +1307,10 @@ export type CreateStorageLocationResultMessage =
 export const DescribeEnvironmentHealthRequest =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        EnvironmentName: Schema_optionalKey(EnvironmentName),
-        EnvironmentId: Schema_optionalKey(Schema_String),
-        AttributeNames: Schema_optionalKey(
+      Struct({
+        EnvironmentName: optionalKey(EnvironmentName),
+        EnvironmentId: optionalKey(Schema_String),
+        AttributeNames: optionalKey(
           awsXmlList(Schema_Array(EnvironmentHealthAttribute), "member", true),
         ),
       }),
@@ -1322,10 +1323,10 @@ export type DescribeEnvironmentHealthRequest =
 export const DescribeEnvironmentManagedActionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        EnvironmentName: Schema_optionalKey(Schema_String),
-        EnvironmentId: Schema_optionalKey(Schema_String),
-        Status: Schema_optionalKey(ActionStatus),
+      Struct({
+        EnvironmentName: optionalKey(Schema_String),
+        EnvironmentId: optionalKey(Schema_String),
+        Status: optionalKey(ActionStatus),
       }),
     ),
   );
@@ -1335,12 +1336,12 @@ export type DescribeEnvironmentManagedActionsRequest =
 
 export const ManagedAction = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ActionId: Schema_optionalKey(Schema_String),
-      ActionDescription: Schema_optionalKey(Schema_String),
-      ActionType: Schema_optionalKey(ActionType),
-      Status: Schema_optionalKey(ActionStatus),
-      WindowStartTime: Schema_optionalKey(
+    Struct({
+      ActionId: optionalKey(Schema_String),
+      ActionDescription: optionalKey(Schema_String),
+      ActionType: optionalKey(ActionType),
+      Status: optionalKey(ActionStatus),
+      WindowStartTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
     }).annotate({ identifier: "ManagedAction" }),
@@ -1351,33 +1352,29 @@ export type ManagedAction = typeof ManagedAction.Type;
 
 export const DescribeEventsMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ApplicationName: Schema_optionalKey(ApplicationName),
-      VersionLabel: Schema_optionalKey(VersionLabel),
-      TemplateName: Schema_optionalKey(ConfigurationTemplateName),
-      EnvironmentId: Schema_optionalKey(Schema_String),
-      EnvironmentName: Schema_optionalKey(EnvironmentName),
-      PlatformArn: Schema_optionalKey(Schema_String),
-      RequestId: Schema_optionalKey(Schema_String),
-      Severity: Schema_optionalKey(EventSeverity),
-      StartTime: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      EndTime: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      MaxRecords: Schema_optionalKey(
+    Struct({
+      ApplicationName: optionalKey(ApplicationName),
+      VersionLabel: optionalKey(VersionLabel),
+      TemplateName: optionalKey(ConfigurationTemplateName),
+      EnvironmentId: optionalKey(Schema_String),
+      EnvironmentName: optionalKey(EnvironmentName),
+      PlatformArn: optionalKey(Schema_String),
+      RequestId: optionalKey(Schema_String),
+      Severity: optionalKey(EventSeverity),
+      StartTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      EndTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      MaxRecords: optionalKey(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
+      NextToken: optionalKey(Schema_String),
     }),
   ),
 );
@@ -1386,18 +1383,16 @@ export type DescribeEventsMessage = typeof DescribeEventsMessage.Type;
 
 export const EventDescription = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      EventDate: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      Message: Schema_optionalKey(Schema_String),
-      ApplicationName: Schema_optionalKey(ApplicationName),
-      VersionLabel: Schema_optionalKey(VersionLabel),
-      TemplateName: Schema_optionalKey(ConfigurationTemplateName),
-      EnvironmentName: Schema_optionalKey(EnvironmentName),
-      PlatformArn: Schema_optionalKey(Schema_String),
-      RequestId: Schema_optionalKey(Schema_String),
-      Severity: Schema_optionalKey(EventSeverity),
+    Struct({
+      EventDate: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      Message: optionalKey(Schema_String),
+      ApplicationName: optionalKey(ApplicationName),
+      VersionLabel: optionalKey(VersionLabel),
+      TemplateName: optionalKey(ConfigurationTemplateName),
+      EnvironmentName: optionalKey(EnvironmentName),
+      PlatformArn: optionalKey(Schema_String),
+      RequestId: optionalKey(Schema_String),
+      Severity: optionalKey(EventSeverity),
     }).annotate({ identifier: "EventDescription" }),
   ),
 );
@@ -1407,13 +1402,13 @@ export type EventDescription = typeof EventDescription.Type;
 export const DescribeInstancesHealthRequest = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        EnvironmentName: Schema_optionalKey(EnvironmentName),
-        EnvironmentId: Schema_optionalKey(Schema_String),
-        AttributeNames: Schema_optionalKey(
+      Struct({
+        EnvironmentName: optionalKey(EnvironmentName),
+        EnvironmentId: optionalKey(Schema_String),
+        AttributeNames: optionalKey(
           awsXmlList(Schema_Array(InstancesHealthAttribute), "member", true),
         ),
-        NextToken: Schema_optionalKey(NextToken),
+        NextToken: optionalKey(NextToken),
       }),
     ),
 );
@@ -1424,19 +1419,19 @@ export type DescribeInstancesHealthRequest =
 export const ListPlatformBranchesRequest = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        Filters: Schema_optionalKey(
+      Struct({
+        Filters: optionalKey(
           awsXmlList(Schema_Array(SearchFilter), "member", true),
         ),
-        MaxRecords: Schema_optionalKey(
+        MaxRecords: optionalKey(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
           ),
         ),
-        NextToken: Schema_optionalKey(Schema_String),
+        NextToken: optionalKey(Schema_String),
       }),
     ),
 );
@@ -1446,11 +1441,11 @@ export type ListPlatformBranchesRequest =
 
 export const ListPlatformBranchesResult = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      PlatformBranchSummaryList: Schema_optionalKey(
+    Struct({
+      PlatformBranchSummaryList: optionalKey(
         awsXmlList(Schema_Array(PlatformBranchSummary), "member", true),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
+      NextToken: optionalKey(Schema_String),
     }),
   ),
 );
@@ -1460,19 +1455,19 @@ export type ListPlatformBranchesResult = typeof ListPlatformBranchesResult.Type;
 export const ListPlatformVersionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        Filters: Schema_optionalKey(
+      Struct({
+        Filters: optionalKey(
           awsXmlList(Schema_Array(PlatformFilter), "member", true),
         ),
-        MaxRecords: Schema_optionalKey(
+        MaxRecords: optionalKey(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
           ),
         ),
-        NextToken: Schema_optionalKey(Schema_String),
+        NextToken: optionalKey(Schema_String),
       }),
     ),
 );
@@ -1482,9 +1477,9 @@ export type ListPlatformVersionsRequest =
 
 export const RequestEnvironmentInfoMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      EnvironmentId: Schema_optionalKey(Schema_String),
-      EnvironmentName: Schema_optionalKey(EnvironmentName),
+    Struct({
+      EnvironmentId: optionalKey(Schema_String),
+      EnvironmentName: optionalKey(EnvironmentName),
       InfoType: EnvironmentInfoType,
     }),
 );
@@ -1499,13 +1494,13 @@ export type RetrieveEnvironmentInfoMessage =
 
 export const EnvironmentInfoDescription = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      InfoType: Schema_optionalKey(EnvironmentInfoType),
-      Ec2InstanceId: Schema_optionalKey(Schema_String),
-      SampleTimestamp: Schema_optionalKey(
+    Struct({
+      InfoType: optionalKey(EnvironmentInfoType),
+      Ec2InstanceId: optionalKey(Schema_String),
+      SampleTimestamp: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      Message: Schema_optionalKey(Schema_String),
+      Message: optionalKey(Schema_String),
     }).annotate({ identifier: "EnvironmentInfoDescription" }),
   ),
 );
@@ -1514,9 +1509,9 @@ export type EnvironmentInfoDescription = typeof EnvironmentInfoDescription.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Key: Schema_optionalKey(TagKey),
-      Value: Schema_optionalKey(TagValue),
+    Struct({
+      Key: optionalKey(TagKey),
+      Value: optionalKey(TagValue),
     }).annotate({ identifier: "Tag" }),
   ),
 );
@@ -1524,7 +1519,7 @@ export const Tag = /* @__PURE__ */ initializeSchema(() =>
 export type Tag = typeof Tag.Type;
 
 export const SourceBuildInformation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SourceType: SourceType,
     SourceRepository: SourceRepository,
     SourceLocation: SourceLocation,
@@ -1535,9 +1530,9 @@ export type SourceBuildInformation = typeof SourceBuildInformation.Type;
 
 export const S3Location = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      S3Bucket: Schema_optionalKey(S3Bucket),
-      S3Key: Schema_optionalKey(S3Key),
+    Struct({
+      S3Bucket: optionalKey(S3Bucket),
+      S3Key: optionalKey(S3Key),
     }).annotate({ identifier: "S3Location" }),
   ),
 );
@@ -1545,14 +1540,12 @@ export const S3Location = /* @__PURE__ */ initializeSchema(() =>
 export type S3Location = typeof S3Location.Type;
 
 export const BuildConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ArtifactName: Schema_optionalKey(Schema_String),
+  Struct({
+    ArtifactName: optionalKey(Schema_String),
     CodeBuildServiceRole: NonEmptyString,
-    ComputeType: Schema_optionalKey(ComputeType),
+    ComputeType: optionalKey(ComputeType),
     Image: NonEmptyString,
-    TimeoutInMinutes: Schema_optionalKey(
-      Schema_Number.check(Schema_isFinite()),
-    ),
+    TimeoutInMinutes: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).annotate({ identifier: "BuildConfiguration" }),
 );
 
@@ -1560,11 +1553,11 @@ export type BuildConfiguration = typeof BuildConfiguration.Type;
 
 export const ConfigurationOptionSetting = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ResourceName: Schema_optionalKey(ResourceName),
-      Namespace: Schema_optionalKey(Schema_String),
-      OptionName: Schema_optionalKey(Schema_String),
-      Value: Schema_optionalKey(Schema_String),
+    Struct({
+      ResourceName: optionalKey(ResourceName),
+      Namespace: optionalKey(Schema_String),
+      OptionName: optionalKey(Schema_String),
+      Value: optionalKey(Schema_String),
     }).annotate({ identifier: "ConfigurationOptionSetting" }),
   ),
 );
@@ -1573,10 +1566,10 @@ export type ConfigurationOptionSetting = typeof ConfigurationOptionSetting.Type;
 
 export const OptionSpecification = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ResourceName: Schema_optionalKey(ResourceName),
-      Namespace: Schema_optionalKey(Schema_String),
-      OptionName: Schema_optionalKey(Schema_String),
+    Struct({
+      ResourceName: optionalKey(ResourceName),
+      Namespace: optionalKey(Schema_String),
+      OptionName: optionalKey(Schema_String),
     }).annotate({ identifier: "OptionSpecification" }),
   ),
 );
@@ -1585,23 +1578,23 @@ export type OptionSpecification = typeof OptionSpecification.Type;
 
 export const PlatformSummary = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      PlatformArn: Schema_optionalKey(Schema_String),
-      PlatformOwner: Schema_optionalKey(Schema_String),
-      PlatformStatus: Schema_optionalKey(PlatformStatus),
-      PlatformCategory: Schema_optionalKey(Schema_String),
-      OperatingSystemName: Schema_optionalKey(Schema_String),
-      OperatingSystemVersion: Schema_optionalKey(Schema_String),
-      SupportedTierList: Schema_optionalKey(
+    Struct({
+      PlatformArn: optionalKey(Schema_String),
+      PlatformOwner: optionalKey(Schema_String),
+      PlatformStatus: optionalKey(PlatformStatus),
+      PlatformCategory: optionalKey(Schema_String),
+      OperatingSystemName: optionalKey(Schema_String),
+      OperatingSystemVersion: optionalKey(Schema_String),
+      SupportedTierList: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      SupportedAddonList: Schema_optionalKey(
+      SupportedAddonList: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      PlatformLifecycleState: Schema_optionalKey(Schema_String),
-      PlatformVersion: Schema_optionalKey(Schema_String),
-      PlatformBranchName: Schema_optionalKey(Schema_String),
-      PlatformBranchLifecycleState: Schema_optionalKey(Schema_String),
+      PlatformLifecycleState: optionalKey(Schema_String),
+      PlatformVersion: optionalKey(Schema_String),
+      PlatformBranchName: optionalKey(Schema_String),
+      PlatformBranchLifecycleState: optionalKey(Schema_String),
     }).annotate({ identifier: "PlatformSummary" }),
   ),
 );
@@ -1610,12 +1603,12 @@ export type PlatformSummary = typeof PlatformSummary.Type;
 
 export const ResourceQuotas = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ApplicationQuota: Schema_optionalKey(ResourceQuota),
-      ApplicationVersionQuota: Schema_optionalKey(ResourceQuota),
-      EnvironmentQuota: Schema_optionalKey(ResourceQuota),
-      ConfigurationTemplateQuota: Schema_optionalKey(ResourceQuota),
-      CustomPlatformQuota: Schema_optionalKey(ResourceQuota),
+    Struct({
+      ApplicationQuota: optionalKey(ResourceQuota),
+      ApplicationVersionQuota: optionalKey(ResourceQuota),
+      EnvironmentQuota: optionalKey(ResourceQuota),
+      ConfigurationTemplateQuota: optionalKey(ResourceQuota),
+      CustomPlatformQuota: optionalKey(ResourceQuota),
     }).annotate({ identifier: "ResourceQuotas" }),
   ),
 );
@@ -1625,20 +1618,20 @@ export type ResourceQuotas = typeof ResourceQuotas.Type;
 export const ConfigurationOptionDescription = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        Namespace: Schema_optionalKey(Schema_String),
-        Name: Schema_optionalKey(Schema_String),
-        DefaultValue: Schema_optionalKey(Schema_String),
-        ChangeSeverity: Schema_optionalKey(Schema_String),
-        UserDefined: Schema_optionalKey(Schema_Boolean),
-        ValueType: Schema_optionalKey(ConfigurationOptionValueType),
-        ValueOptions: Schema_optionalKey(
+      Struct({
+        Namespace: optionalKey(Schema_String),
+        Name: optionalKey(Schema_String),
+        DefaultValue: optionalKey(Schema_String),
+        ChangeSeverity: optionalKey(Schema_String),
+        UserDefined: optionalKey(Schema_Boolean),
+        ValueType: optionalKey(ConfigurationOptionValueType),
+        ValueOptions: optionalKey(
           awsXmlList(Schema_Array(Schema_String), "member", true),
         ),
-        MinValue: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        MaxValue: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        MaxLength: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Regex: Schema_optionalKey(OptionRestrictionRegex),
+        MinValue: optionalKey(Schema_Number.check(Schema_isFinite())),
+        MaxValue: optionalKey(Schema_Number.check(Schema_isFinite())),
+        MaxLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Regex: optionalKey(OptionRestrictionRegex),
       }).annotate({ identifier: "ConfigurationOptionDescription" }),
     ),
 );
@@ -1648,13 +1641,13 @@ export type ConfigurationOptionDescription =
 
 export const ApplicationMetrics = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Duration: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      RequestCount: Schema_optionalKey(
+    Struct({
+      Duration: optionalKey(Schema_Number.check(Schema_isFinite())),
+      RequestCount: optionalKey(
         Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
-      StatusCodes: Schema_optionalKey(StatusCodes),
-      Latency: Schema_optionalKey(Latency),
+      StatusCodes: optionalKey(StatusCodes),
+      Latency: optionalKey(Latency),
     }).annotate({ identifier: "ApplicationMetrics" }),
   ),
 );
@@ -1663,17 +1656,17 @@ export type ApplicationMetrics = typeof ApplicationMetrics.Type;
 
 export const ManagedActionHistoryItem = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ActionId: Schema_optionalKey(Schema_String),
-      ActionType: Schema_optionalKey(ActionType),
-      ActionDescription: Schema_optionalKey(Schema_String),
-      FailureType: Schema_optionalKey(FailureType),
-      Status: Schema_optionalKey(ActionHistoryStatus),
-      FailureDescription: Schema_optionalKey(Schema_String),
-      ExecutedTime: Schema_optionalKey(
+    Struct({
+      ActionId: optionalKey(Schema_String),
+      ActionType: optionalKey(ActionType),
+      ActionDescription: optionalKey(Schema_String),
+      FailureType: optionalKey(FailureType),
+      Status: optionalKey(ActionHistoryStatus),
+      FailureDescription: optionalKey(Schema_String),
+      ExecutedTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      FinishedTime: Schema_optionalKey(
+      FinishedTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
     }).annotate({ identifier: "ManagedActionHistoryItem" }),
@@ -1685,30 +1678,28 @@ export type ManagedActionHistoryItem = typeof ManagedActionHistoryItem.Type;
 export const EnvironmentResourceDescription = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        EnvironmentName: Schema_optionalKey(EnvironmentName),
-        AutoScalingGroups: Schema_optionalKey(
+      Struct({
+        EnvironmentName: optionalKey(EnvironmentName),
+        AutoScalingGroups: optionalKey(
           awsXmlList(Schema_Array(AutoScalingGroup), "member", true),
         ),
-        Cluster: Schema_optionalKey(Cluster),
-        Instances: Schema_optionalKey(
+        Cluster: optionalKey(Cluster),
+        Instances: optionalKey(
           awsXmlList(Schema_Array(Instance), "member", true),
         ),
-        LaunchConfigurations: Schema_optionalKey(
+        LaunchConfigurations: optionalKey(
           awsXmlList(Schema_Array(LaunchConfiguration), "member", true),
         ),
-        LaunchTemplates: Schema_optionalKey(
+        LaunchTemplates: optionalKey(
           awsXmlList(Schema_Array(LaunchTemplate), "member", true),
         ),
-        LoadBalancers: Schema_optionalKey(
+        LoadBalancers: optionalKey(
           awsXmlList(Schema_Array(LoadBalancer), "member", true),
         ),
-        Triggers: Schema_optionalKey(
+        Triggers: optionalKey(
           awsXmlList(Schema_Array(Trigger), "member", true),
         ),
-        Queues: Schema_optionalKey(
-          awsXmlList(Schema_Array(Queue), "member", true),
-        ),
+        Queues: optionalKey(awsXmlList(Schema_Array(Queue), "member", true)),
       }).annotate({ identifier: "EnvironmentResourceDescription" }),
     ),
 );
@@ -1716,55 +1707,11 @@ export const EnvironmentResourceDescription = /* @__PURE__ */ initializeSchema(
 export type EnvironmentResourceDescription =
   typeof EnvironmentResourceDescription.Type;
 
-export const PlatformDescription = /* @__PURE__ */ initializeSchema(() =>
-  awsXmlStruct(
-    Schema_Struct({
-      PlatformArn: Schema_optionalKey(Schema_String),
-      PlatformOwner: Schema_optionalKey(Schema_String),
-      PlatformName: Schema_optionalKey(Schema_String),
-      PlatformVersion: Schema_optionalKey(Schema_String),
-      SolutionStackName: Schema_optionalKey(Schema_String),
-      PlatformStatus: Schema_optionalKey(PlatformStatus),
-      DateCreated: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      DateUpdated: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      PlatformCategory: Schema_optionalKey(Schema_String),
-      Description: Schema_optionalKey(Description),
-      Maintainer: Schema_optionalKey(Schema_String),
-      OperatingSystemName: Schema_optionalKey(Schema_String),
-      OperatingSystemVersion: Schema_optionalKey(Schema_String),
-      ProgrammingLanguages: Schema_optionalKey(
-        awsXmlList(Schema_Array(PlatformProgrammingLanguage), "member", true),
-      ),
-      Frameworks: Schema_optionalKey(
-        awsXmlList(Schema_Array(PlatformFramework), "member", true),
-      ),
-      CustomAmiList: Schema_optionalKey(
-        awsXmlList(Schema_Array(CustomAmi), "member", true),
-      ),
-      SupportedTierList: Schema_optionalKey(
-        awsXmlList(Schema_Array(Schema_String), "member", true),
-      ),
-      SupportedAddonList: Schema_optionalKey(
-        awsXmlList(Schema_Array(Schema_String), "member", true),
-      ),
-      PlatformLifecycleState: Schema_optionalKey(Schema_String),
-      PlatformBranchName: Schema_optionalKey(Schema_String),
-      PlatformBranchLifecycleState: Schema_optionalKey(Schema_String),
-    }).annotate({ identifier: "PlatformDescription" }),
-  ),
-);
-
-export type PlatformDescription = typeof PlatformDescription.Type;
-
 export const SolutionStackDescription = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      SolutionStackName: Schema_optionalKey(Schema_String),
-      PermittedFileTypes: Schema_optionalKey(
+    Struct({
+      SolutionStackName: optionalKey(Schema_String),
+      PermittedFileTypes: optionalKey(
         awsXmlList(Schema_Array(FileTypeExtension), "member", true),
       ),
     }).annotate({ identifier: "SolutionStackDescription" }),
@@ -1775,11 +1722,11 @@ export type SolutionStackDescription = typeof SolutionStackDescription.Type;
 
 export const ValidationMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Message: Schema_optionalKey(Schema_String),
-      Severity: Schema_optionalKey(ValidationSeverity),
-      Namespace: Schema_optionalKey(Schema_String),
-      OptionName: Schema_optionalKey(Schema_String),
+    Struct({
+      Message: optionalKey(Schema_String),
+      Severity: optionalKey(ValidationSeverity),
+      Namespace: optionalKey(Schema_String),
+      OptionName: optionalKey(Schema_String),
     }).annotate({ identifier: "ValidationMessage" }),
   ),
 );
@@ -1789,9 +1736,9 @@ export type ValidationMessage = typeof ValidationMessage.Type;
 export const ApplicationVersionLifecycleConfig =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        MaxCountRule: Schema_optionalKey(MaxCountRule),
-        MaxAgeRule: Schema_optionalKey(MaxAgeRule),
+      Struct({
+        MaxCountRule: optionalKey(MaxCountRule),
+        MaxAgeRule: optionalKey(MaxAgeRule),
       }).annotate({ identifier: "ApplicationVersionLifecycleConfig" }),
     ),
   );
@@ -1801,16 +1748,14 @@ export type ApplicationVersionLifecycleConfig =
 
 export const ImageBuildConfiguration = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Type: Schema_optionalKey(ImageBuildType),
-      DockerfileLocation: Schema_optionalKey(Schema_String),
-      Buildpack: Schema_optionalKey(Schema_String),
-      Architecture: Schema_optionalKey(ArchitectureType),
-      CodeBuildServiceRole: Schema_optionalKey(NonEmptyString),
-      ComputeType: Schema_optionalKey(ComputeType),
-      TimeoutInMinutes: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
+    Struct({
+      Type: optionalKey(ImageBuildType),
+      DockerfileLocation: optionalKey(Schema_String),
+      Buildpack: optionalKey(Schema_String),
+      Architecture: optionalKey(ArchitectureType),
+      CodeBuildServiceRole: optionalKey(NonEmptyString),
+      ComputeType: optionalKey(ComputeType),
+      TimeoutInMinutes: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "ImageBuildConfiguration" }),
   ),
 );
@@ -1819,10 +1764,10 @@ export type ImageBuildConfiguration = typeof ImageBuildConfiguration.Type;
 
 export const LoadBalancerDescription = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      LoadBalancerName: Schema_optionalKey(Schema_String),
-      Domain: Schema_optionalKey(Schema_String),
-      Listeners: Schema_optionalKey(
+    Struct({
+      LoadBalancerName: optionalKey(Schema_String),
+      Domain: optionalKey(Schema_String),
+      Listeners: optionalKey(
         awsXmlList(Schema_Array(Listener), "member", true),
       ),
     }).annotate({ identifier: "LoadBalancerDescription" }),
@@ -1833,9 +1778,9 @@ export type LoadBalancerDescription = typeof LoadBalancerDescription.Type;
 
 export const SystemStatus = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CPUUtilization: Schema_optionalKey(CPUUtilization),
-      LoadAverage: Schema_optionalKey(
+    Struct({
+      CPUUtilization: optionalKey(CPUUtilization),
+      LoadAverage: optionalKey(
         awsXmlList(
           Schema_Array(
             Schema_Number.annotate({ format: "double", default: 0 }).check(
@@ -1852,16 +1797,24 @@ export const SystemStatus = /* @__PURE__ */ initializeSchema(() =>
 
 export type SystemStatus = typeof SystemStatus.Type;
 
+export const DefaultAmi = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Struct({
+      Architecture: optionalKey(AmiArchitecture),
+      ImageId: optionalKey(Schema_String),
+    }).annotate({ identifier: "DefaultAmi" }),
+  ),
+);
+
+export type DefaultAmi = typeof DefaultAmi.Type;
+
 export const DescribeEnvironmentManagedActionsResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ManagedActions: Schema_optionalKey(
+      Struct({
+        ManagedActions: optionalKey(
           awsXmlList(
-            Schema_Array(ManagedAction).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(100),
-            ),
+            Schema_Array(ManagedAction).check(isMinLength(1), isMaxLength(100)),
             "member",
             true,
           ),
@@ -1875,11 +1828,11 @@ export type DescribeEnvironmentManagedActionsResult =
 
 export const EventDescriptionsMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Events: Schema_optionalKey(
+    Struct({
+      Events: optionalKey(
         awsXmlList(Schema_Array(EventDescription), "member", true),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
+      NextToken: optionalKey(Schema_String),
     }),
   ),
 );
@@ -1889,8 +1842,8 @@ export type EventDescriptionsMessage = typeof EventDescriptionsMessage.Type;
 export const RetrieveEnvironmentInfoResultMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        EnvironmentInfo: Schema_optionalKey(
+      Struct({
+        EnvironmentInfo: optionalKey(
           awsXmlList(Schema_Array(EnvironmentInfoDescription), "member", true),
         ),
       }),
@@ -1903,9 +1856,9 @@ export type RetrieveEnvironmentInfoResultMessage =
 export const ResourceTagsDescriptionMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        ResourceArn: Schema_optionalKey(Schema_String),
-        ResourceTags: Schema_optionalKey(
+      Struct({
+        ResourceArn: optionalKey(Schema_String),
+        ResourceTags: optionalKey(
           awsXmlList(Schema_Array(Tag), "member", true),
         ),
       }),
@@ -1917,12 +1870,10 @@ export type ResourceTagsDescriptionMessage =
 
 export const UpdateTagsForResourceMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ResourceArn: Schema_String,
-      TagsToAdd: Schema_optionalKey(
-        awsXmlList(Schema_Array(Tag), "member", true),
-      ),
-      TagsToRemove: Schema_optionalKey(
+      TagsToAdd: optionalKey(awsXmlList(Schema_Array(Tag), "member", true)),
+      TagsToRemove: optionalKey(
         awsXmlList(Schema_Array(TagKey), "member", true),
       ),
     }),
@@ -1933,18 +1884,18 @@ export type UpdateTagsForResourceMessage =
 
 export const CreateConfigurationTemplateMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ApplicationName: ApplicationName,
       TemplateName: ConfigurationTemplateName,
-      SolutionStackName: Schema_optionalKey(Schema_String),
-      PlatformArn: Schema_optionalKey(Schema_String),
-      SourceConfiguration: Schema_optionalKey(SourceConfiguration),
-      EnvironmentId: Schema_optionalKey(Schema_String),
-      Description: Schema_optionalKey(Description),
-      OptionSettings: Schema_optionalKey(
+      SolutionStackName: optionalKey(Schema_String),
+      PlatformArn: optionalKey(Schema_String),
+      SourceConfiguration: optionalKey(SourceConfiguration),
+      EnvironmentId: optionalKey(Schema_String),
+      Description: optionalKey(Description),
+      OptionSettings: optionalKey(
         awsXmlList(Schema_Array(ConfigurationOptionSetting), "member", true),
       ),
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "member", true)),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "member", true)),
     }),
   );
 
@@ -1954,21 +1905,21 @@ export type CreateConfigurationTemplateMessage =
 export const ConfigurationSettingsDescription1 =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        SolutionStackName: Schema_optionalKey(Schema_String),
-        PlatformArn: Schema_optionalKey(Schema_String),
-        ApplicationName: Schema_optionalKey(ApplicationName),
-        TemplateName: Schema_optionalKey(ConfigurationTemplateName),
-        Description: Schema_optionalKey(Description),
-        EnvironmentName: Schema_optionalKey(EnvironmentName),
-        DeploymentStatus: Schema_optionalKey(ConfigurationDeploymentStatus),
-        DateCreated: Schema_optionalKey(
+      Struct({
+        SolutionStackName: optionalKey(Schema_String),
+        PlatformArn: optionalKey(Schema_String),
+        ApplicationName: optionalKey(ApplicationName),
+        TemplateName: optionalKey(ConfigurationTemplateName),
+        Description: optionalKey(Description),
+        EnvironmentName: optionalKey(EnvironmentName),
+        DeploymentStatus: optionalKey(ConfigurationDeploymentStatus),
+        DateCreated: optionalKey(
           Schema_String.annotate({ format: "date-time" }),
         ),
-        DateUpdated: Schema_optionalKey(
+        DateUpdated: optionalKey(
           Schema_String.annotate({ format: "date-time" }),
         ),
-        OptionSettings: Schema_optionalKey(
+        OptionSettings: optionalKey(
           awsXmlList(Schema_Array(ConfigurationOptionSetting), "member", true),
         ),
       }),
@@ -1980,15 +1931,15 @@ export type ConfigurationSettingsDescription1 =
 
 export const CreatePlatformVersionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       PlatformName: Schema_String,
       PlatformVersion: Schema_String,
       PlatformDefinitionBundle: S3Location,
-      EnvironmentName: Schema_optionalKey(EnvironmentName),
-      OptionSettings: Schema_optionalKey(
+      EnvironmentName: optionalKey(EnvironmentName),
+      OptionSettings: optionalKey(
         awsXmlList(Schema_Array(ConfigurationOptionSetting), "member", true),
       ),
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "member", true)),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "member", true)),
     }),
 );
 
@@ -1997,10 +1948,10 @@ export type CreatePlatformVersionRequest =
 
 export const ValidateConfigurationSettingsMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ApplicationName: ApplicationName,
-      TemplateName: Schema_optionalKey(ConfigurationTemplateName),
-      EnvironmentName: Schema_optionalKey(EnvironmentName),
+      TemplateName: optionalKey(ConfigurationTemplateName),
+      EnvironmentName: optionalKey(EnvironmentName),
       OptionSettings: awsXmlList(
         Schema_Array(ConfigurationOptionSetting),
         "member",
@@ -2015,21 +1966,21 @@ export type ValidateConfigurationSettingsMessage =
 export const ConfigurationSettingsDescription =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        SolutionStackName: Schema_optionalKey(Schema_String),
-        PlatformArn: Schema_optionalKey(Schema_String),
-        ApplicationName: Schema_optionalKey(ApplicationName),
-        TemplateName: Schema_optionalKey(ConfigurationTemplateName),
-        Description: Schema_optionalKey(Description),
-        EnvironmentName: Schema_optionalKey(EnvironmentName),
-        DeploymentStatus: Schema_optionalKey(ConfigurationDeploymentStatus),
-        DateCreated: Schema_optionalKey(
+      Struct({
+        SolutionStackName: optionalKey(Schema_String),
+        PlatformArn: optionalKey(Schema_String),
+        ApplicationName: optionalKey(ApplicationName),
+        TemplateName: optionalKey(ConfigurationTemplateName),
+        Description: optionalKey(Description),
+        EnvironmentName: optionalKey(EnvironmentName),
+        DeploymentStatus: optionalKey(ConfigurationDeploymentStatus),
+        DateCreated: optionalKey(
           Schema_String.annotate({ format: "date-time" }),
         ),
-        DateUpdated: Schema_optionalKey(
+        DateUpdated: optionalKey(
           Schema_String.annotate({ format: "date-time" }),
         ),
-        OptionSettings: Schema_optionalKey(
+        OptionSettings: optionalKey(
           awsXmlList(Schema_Array(ConfigurationOptionSetting), "member", true),
         ),
       }).annotate({ identifier: "ConfigurationSettingsDescription" }),
@@ -2040,25 +1991,25 @@ export type ConfigurationSettingsDescription =
   typeof ConfigurationSettingsDescription.Type;
 
 export const CreateEnvironmentMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ApplicationName: ApplicationName,
-    EnvironmentName: Schema_optionalKey(EnvironmentName),
-    GroupName: Schema_optionalKey(GroupName),
-    Description: Schema_optionalKey(Description),
-    CNAMEPrefix: Schema_optionalKey(DNSCnamePrefix),
-    Tier: Schema_optionalKey(EnvironmentTier),
-    Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "member", true)),
-    VersionLabel: Schema_optionalKey(VersionLabel),
-    TemplateName: Schema_optionalKey(ConfigurationTemplateName),
-    SolutionStackName: Schema_optionalKey(Schema_String),
-    PlatformArn: Schema_optionalKey(Schema_String),
-    OptionSettings: Schema_optionalKey(
+    EnvironmentName: optionalKey(EnvironmentName),
+    GroupName: optionalKey(GroupName),
+    Description: optionalKey(Description),
+    CNAMEPrefix: optionalKey(DNSCnamePrefix),
+    Tier: optionalKey(EnvironmentTier),
+    Tags: optionalKey(awsXmlList(Schema_Array(Tag), "member", true)),
+    VersionLabel: optionalKey(VersionLabel),
+    TemplateName: optionalKey(ConfigurationTemplateName),
+    SolutionStackName: optionalKey(Schema_String),
+    PlatformArn: optionalKey(Schema_String),
+    OptionSettings: optionalKey(
       awsXmlList(Schema_Array(ConfigurationOptionSetting), "member", true),
     ),
-    OptionsToRemove: Schema_optionalKey(
+    OptionsToRemove: optionalKey(
       awsXmlList(Schema_Array(OptionSpecification), "member", true),
     ),
-    OperationsRole: Schema_optionalKey(OperationsRole),
+    OperationsRole: optionalKey(OperationsRole),
   }),
 );
 
@@ -2067,13 +2018,13 @@ export type CreateEnvironmentMessage = typeof CreateEnvironmentMessage.Type;
 export const DescribeConfigurationOptionsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ApplicationName: Schema_optionalKey(ApplicationName),
-        TemplateName: Schema_optionalKey(ConfigurationTemplateName),
-        EnvironmentName: Schema_optionalKey(EnvironmentName),
-        SolutionStackName: Schema_optionalKey(Schema_String),
-        PlatformArn: Schema_optionalKey(Schema_String),
-        Options: Schema_optionalKey(
+      Struct({
+        ApplicationName: optionalKey(ApplicationName),
+        TemplateName: optionalKey(ConfigurationTemplateName),
+        EnvironmentName: optionalKey(EnvironmentName),
+        SolutionStackName: optionalKey(Schema_String),
+        PlatformArn: optionalKey(Schema_String),
+        Options: optionalKey(
           awsXmlList(Schema_Array(OptionSpecification), "member", true),
         ),
       }),
@@ -2085,14 +2036,14 @@ export type DescribeConfigurationOptionsMessage =
 
 export const UpdateConfigurationTemplateMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ApplicationName: ApplicationName,
       TemplateName: ConfigurationTemplateName,
-      Description: Schema_optionalKey(Description),
-      OptionSettings: Schema_optionalKey(
+      Description: optionalKey(Description),
+      OptionSettings: optionalKey(
         awsXmlList(Schema_Array(ConfigurationOptionSetting), "member", true),
       ),
-      OptionsToRemove: Schema_optionalKey(
+      OptionsToRemove: optionalKey(
         awsXmlList(Schema_Array(OptionSpecification), "member", true),
       ),
     }),
@@ -2103,21 +2054,21 @@ export type UpdateConfigurationTemplateMessage =
 
 export const UpdateEnvironmentMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ApplicationName: Schema_optionalKey(ApplicationName),
-      EnvironmentId: Schema_optionalKey(Schema_String),
-      EnvironmentName: Schema_optionalKey(EnvironmentName),
-      GroupName: Schema_optionalKey(GroupName),
-      Description: Schema_optionalKey(Description),
-      Tier: Schema_optionalKey(EnvironmentTier),
-      VersionLabel: Schema_optionalKey(VersionLabel),
-      TemplateName: Schema_optionalKey(ConfigurationTemplateName),
-      SolutionStackName: Schema_optionalKey(Schema_String),
-      PlatformArn: Schema_optionalKey(Schema_String),
-      OptionSettings: Schema_optionalKey(
+    Struct({
+      ApplicationName: optionalKey(ApplicationName),
+      EnvironmentId: optionalKey(Schema_String),
+      EnvironmentName: optionalKey(EnvironmentName),
+      GroupName: optionalKey(GroupName),
+      Description: optionalKey(Description),
+      Tier: optionalKey(EnvironmentTier),
+      VersionLabel: optionalKey(VersionLabel),
+      TemplateName: optionalKey(ConfigurationTemplateName),
+      SolutionStackName: optionalKey(Schema_String),
+      PlatformArn: optionalKey(Schema_String),
+      OptionSettings: optionalKey(
         awsXmlList(Schema_Array(ConfigurationOptionSetting), "member", true),
       ),
-      OptionsToRemove: Schema_optionalKey(
+      OptionsToRemove: optionalKey(
         awsXmlList(Schema_Array(OptionSpecification), "member", true),
       ),
     }),
@@ -2129,9 +2080,9 @@ export type UpdateEnvironmentMessage = typeof UpdateEnvironmentMessage.Type;
 export const CreatePlatformVersionResult = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        PlatformSummary: Schema_optionalKey(PlatformSummary),
-        Builder: Schema_optionalKey(Builder),
+      Struct({
+        PlatformSummary: optionalKey(PlatformSummary),
+        Builder: optionalKey(Builder),
       }),
     ),
 );
@@ -2142,8 +2093,8 @@ export type CreatePlatformVersionResult =
 export const DeletePlatformVersionResult = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        PlatformSummary: Schema_optionalKey(PlatformSummary),
+      Struct({
+        PlatformSummary: optionalKey(PlatformSummary),
       }),
     ),
 );
@@ -2153,11 +2104,11 @@ export type DeletePlatformVersionResult =
 
 export const ListPlatformVersionsResult = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      PlatformSummaryList: Schema_optionalKey(
+    Struct({
+      PlatformSummaryList: optionalKey(
         awsXmlList(Schema_Array(PlatformSummary), "member", true),
       ),
-      NextToken: Schema_optionalKey(Schema_String),
+      NextToken: optionalKey(Schema_String),
     }),
   ),
 );
@@ -2167,8 +2118,8 @@ export type ListPlatformVersionsResult = typeof ListPlatformVersionsResult.Type;
 export const DescribeAccountAttributesResult = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        ResourceQuotas: Schema_optionalKey(ResourceQuotas),
+      Struct({
+        ResourceQuotas: optionalKey(ResourceQuotas),
       }),
     ),
 );
@@ -2179,10 +2130,10 @@ export type DescribeAccountAttributesResult =
 export const ConfigurationOptionsDescription = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        SolutionStackName: Schema_optionalKey(Schema_String),
-        PlatformArn: Schema_optionalKey(Schema_String),
-        Options: Schema_optionalKey(
+      Struct({
+        SolutionStackName: optionalKey(Schema_String),
+        PlatformArn: optionalKey(Schema_String),
+        Options: optionalKey(
           awsXmlList(
             Schema_Array(ConfigurationOptionDescription),
             "member",
@@ -2199,17 +2150,15 @@ export type ConfigurationOptionsDescription =
 export const DescribeEnvironmentHealthResult = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        EnvironmentName: Schema_optionalKey(EnvironmentName),
-        HealthStatus: Schema_optionalKey(Schema_String),
-        Status: Schema_optionalKey(EnvironmentHealth),
-        Color: Schema_optionalKey(Schema_String),
-        Causes: Schema_optionalKey(
-          awsXmlList(Schema_Array(Cause), "member", true),
-        ),
-        ApplicationMetrics: Schema_optionalKey(ApplicationMetrics),
-        InstancesHealth: Schema_optionalKey(InstanceHealthSummary),
-        RefreshedAt: Schema_optionalKey(
+      Struct({
+        EnvironmentName: optionalKey(EnvironmentName),
+        HealthStatus: optionalKey(Schema_String),
+        Status: optionalKey(EnvironmentHealth),
+        Color: optionalKey(Schema_String),
+        Causes: optionalKey(awsXmlList(Schema_Array(Cause), "member", true)),
+        ApplicationMetrics: optionalKey(ApplicationMetrics),
+        InstancesHealth: optionalKey(InstanceHealthSummary),
+        RefreshedAt: optionalKey(
           Schema_String.annotate({ format: "date-time" }),
         ),
       }),
@@ -2222,18 +2171,18 @@ export type DescribeEnvironmentHealthResult =
 export const DescribeEnvironmentManagedActionHistoryResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ManagedActionHistoryItems: Schema_optionalKey(
+      Struct({
+        ManagedActionHistoryItems: optionalKey(
           awsXmlList(
             Schema_Array(ManagedActionHistoryItem).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(100),
+              isMinLength(1),
+              isMaxLength(100),
             ),
             "member",
             true,
           ),
         ),
-        NextToken: Schema_optionalKey(Schema_String),
+        NextToken: optionalKey(Schema_String),
       }),
     ),
   );
@@ -2244,10 +2193,8 @@ export type DescribeEnvironmentManagedActionHistoryResult =
 export const EnvironmentResourceDescriptionsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        EnvironmentResources: Schema_optionalKey(
-          EnvironmentResourceDescription,
-        ),
+      Struct({
+        EnvironmentResources: optionalKey(EnvironmentResourceDescription),
       }),
     ),
   );
@@ -2255,26 +2202,14 @@ export const EnvironmentResourceDescriptionsMessage =
 export type EnvironmentResourceDescriptionsMessage =
   typeof EnvironmentResourceDescriptionsMessage.Type;
 
-export const DescribePlatformVersionResult = /* @__PURE__ */ initializeSchema(
-  () =>
-    awsXmlStruct(
-      Schema_Struct({
-        PlatformDescription: Schema_optionalKey(PlatformDescription),
-      }),
-    ),
-);
-
-export type DescribePlatformVersionResult =
-  typeof DescribePlatformVersionResult.Type;
-
 export const ListAvailableSolutionStacksResultMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        SolutionStacks: Schema_optionalKey(
+      Struct({
+        SolutionStacks: optionalKey(
           awsXmlList(Schema_Array(Schema_String), "member", true),
         ),
-        SolutionStackDetails: Schema_optionalKey(
+        SolutionStackDetails: optionalKey(
           awsXmlList(Schema_Array(SolutionStackDescription), "member", true),
         ),
       }),
@@ -2287,8 +2222,8 @@ export type ListAvailableSolutionStacksResultMessage =
 export const ConfigurationSettingsValidationMessages =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        Messages: Schema_optionalKey(
+      Struct({
+        Messages: optionalKey(
           awsXmlList(Schema_Array(ValidationMessage), "member", true),
         ),
       }),
@@ -2301,11 +2236,9 @@ export type ConfigurationSettingsValidationMessages =
 export const ApplicationResourceLifecycleConfig =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ServiceRole: Schema_optionalKey(Schema_String),
-        VersionLifecycleConfig: Schema_optionalKey(
-          ApplicationVersionLifecycleConfig,
-        ),
+      Struct({
+        ServiceRole: optionalKey(Schema_String),
+        VersionLifecycleConfig: optionalKey(ApplicationVersionLifecycleConfig),
       }).annotate({ identifier: "ApplicationResourceLifecycleConfig" }),
     ),
   );
@@ -2315,9 +2248,9 @@ export type ApplicationResourceLifecycleConfig =
 
 export const ImageConfiguration = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Source: Schema_optionalKey(ImageSource),
-      Build: Schema_optionalKey(ImageBuildConfiguration),
+    Struct({
+      Source: optionalKey(ImageSource),
+      Build: optionalKey(ImageBuildConfiguration),
     }).annotate({ identifier: "ImageConfiguration" }),
   ),
 );
@@ -2327,24 +2260,24 @@ export type ImageConfiguration = typeof ImageConfiguration.Type;
 export const ApplicationVersionDescription = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        ApplicationVersionArn: Schema_optionalKey(Schema_String),
-        ApplicationName: Schema_optionalKey(ApplicationName),
-        Description: Schema_optionalKey(Description),
-        VersionLabel: Schema_optionalKey(VersionLabel),
-        SourceBuildInformation: Schema_optionalKey(SourceBuildInformation),
-        BuildArn: Schema_optionalKey(Schema_String),
-        SourceBundle: Schema_optionalKey(S3Location),
-        ImageSource: Schema_optionalKey(ImageSource),
-        ImageBuildConfiguration: Schema_optionalKey(ImageBuildConfiguration),
-        Process: Schema_optionalKey(Schema_Boolean),
-        DateCreated: Schema_optionalKey(
+      Struct({
+        ApplicationVersionArn: optionalKey(Schema_String),
+        ApplicationName: optionalKey(ApplicationName),
+        Description: optionalKey(Description),
+        VersionLabel: optionalKey(VersionLabel),
+        SourceBuildInformation: optionalKey(SourceBuildInformation),
+        BuildArn: optionalKey(Schema_String),
+        SourceBundle: optionalKey(S3Location),
+        ImageSource: optionalKey(ImageSource),
+        ImageBuildConfiguration: optionalKey(ImageBuildConfiguration),
+        Process: optionalKey(Schema_Boolean),
+        DateCreated: optionalKey(
           Schema_String.annotate({ format: "date-time" }),
         ),
-        DateUpdated: Schema_optionalKey(
+        DateUpdated: optionalKey(
           Schema_String.annotate({ format: "date-time" }),
         ),
-        Status: Schema_optionalKey(ApplicationVersionStatus),
+        Status: optionalKey(ApplicationVersionStatus),
       }).annotate({ identifier: "ApplicationVersionDescription" }),
     ),
 );
@@ -2355,8 +2288,8 @@ export type ApplicationVersionDescription =
 export const EnvironmentResourcesDescription = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        LoadBalancer: Schema_optionalKey(LoadBalancerDescription),
+      Struct({
+        LoadBalancer: optionalKey(LoadBalancerDescription),
       }).annotate({ identifier: "EnvironmentResourcesDescription" }),
     ),
 );
@@ -2366,32 +2299,71 @@ export type EnvironmentResourcesDescription =
 
 export const SingleInstanceHealth = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      InstanceId: Schema_optionalKey(InstanceId),
-      HealthStatus: Schema_optionalKey(Schema_String),
-      Color: Schema_optionalKey(Schema_String),
-      Causes: Schema_optionalKey(
-        awsXmlList(Schema_Array(Cause), "member", true),
-      ),
-      LaunchedAt: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      ApplicationMetrics: Schema_optionalKey(ApplicationMetrics),
-      System: Schema_optionalKey(SystemStatus),
-      Deployment: Schema_optionalKey(Deployment),
-      AvailabilityZone: Schema_optionalKey(Schema_String),
-      InstanceType: Schema_optionalKey(Schema_String),
+    Struct({
+      InstanceId: optionalKey(InstanceId),
+      HealthStatus: optionalKey(Schema_String),
+      Color: optionalKey(Schema_String),
+      Causes: optionalKey(awsXmlList(Schema_Array(Cause), "member", true)),
+      LaunchedAt: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      ApplicationMetrics: optionalKey(ApplicationMetrics),
+      System: optionalKey(SystemStatus),
+      Deployment: optionalKey(Deployment),
+      AvailabilityZone: optionalKey(Schema_String),
+      InstanceType: optionalKey(Schema_String),
     }).annotate({ identifier: "SingleInstanceHealth" }),
   ),
 );
 
 export type SingleInstanceHealth = typeof SingleInstanceHealth.Type;
 
+export const PlatformDescription = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Struct({
+      PlatformArn: optionalKey(Schema_String),
+      PlatformOwner: optionalKey(Schema_String),
+      PlatformName: optionalKey(Schema_String),
+      PlatformVersion: optionalKey(Schema_String),
+      SolutionStackName: optionalKey(Schema_String),
+      PlatformStatus: optionalKey(PlatformStatus),
+      DateCreated: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      DateUpdated: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      PlatformCategory: optionalKey(Schema_String),
+      Description: optionalKey(Description),
+      Maintainer: optionalKey(Schema_String),
+      OperatingSystemName: optionalKey(Schema_String),
+      OperatingSystemVersion: optionalKey(Schema_String),
+      ProgrammingLanguages: optionalKey(
+        awsXmlList(Schema_Array(PlatformProgrammingLanguage), "member", true),
+      ),
+      Frameworks: optionalKey(
+        awsXmlList(Schema_Array(PlatformFramework), "member", true),
+      ),
+      CustomAmiList: optionalKey(
+        awsXmlList(Schema_Array(CustomAmi), "member", true),
+      ),
+      DefaultAmiList: optionalKey(
+        awsXmlList(Schema_Array(DefaultAmi), "member", true),
+      ),
+      SupportedTierList: optionalKey(
+        awsXmlList(Schema_Array(Schema_String), "member", true),
+      ),
+      SupportedAddonList: optionalKey(
+        awsXmlList(Schema_Array(Schema_String), "member", true),
+      ),
+      PlatformLifecycleState: optionalKey(Schema_String),
+      PlatformBranchName: optionalKey(Schema_String),
+      PlatformBranchLifecycleState: optionalKey(Schema_String),
+    }).annotate({ identifier: "PlatformDescription" }),
+  ),
+);
+
+export type PlatformDescription = typeof PlatformDescription.Type;
+
 export const ConfigurationSettingsDescriptions =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ConfigurationSettings: Schema_optionalKey(
+      Struct({
+        ConfigurationSettings: optionalKey(
           awsXmlList(
             Schema_Array(ConfigurationSettingsDescription),
             "member",
@@ -2406,13 +2378,11 @@ export type ConfigurationSettingsDescriptions =
   typeof ConfigurationSettingsDescriptions.Type;
 
 export const CreateApplicationMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ApplicationName: ApplicationName,
-    Description: Schema_optionalKey(Description),
-    ResourceLifecycleConfig: Schema_optionalKey(
-      ApplicationResourceLifecycleConfig,
-    ),
-    Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "member", true)),
+    Description: optionalKey(Description),
+    ResourceLifecycleConfig: optionalKey(ApplicationResourceLifecycleConfig),
+    Tags: optionalKey(awsXmlList(Schema_Array(Tag), "member", true)),
   }),
 );
 
@@ -2420,7 +2390,7 @@ export type CreateApplicationMessage = typeof CreateApplicationMessage.Type;
 
 export const UpdateApplicationResourceLifecycleMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ApplicationName: ApplicationName,
       ResourceLifecycleConfig: ApplicationResourceLifecycleConfig,
     }),
@@ -2432,9 +2402,9 @@ export type UpdateApplicationResourceLifecycleMessage =
 export const ApplicationResourceLifecycleDescriptionMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ApplicationName: Schema_optionalKey(ApplicationName),
-        ResourceLifecycleConfig: Schema_optionalKey(
+      Struct({
+        ApplicationName: optionalKey(ApplicationName),
+        ResourceLifecycleConfig: optionalKey(
           ApplicationResourceLifecycleConfig,
         ),
       }),
@@ -2446,25 +2416,19 @@ export type ApplicationResourceLifecycleDescriptionMessage =
 
 export const ApplicationDescription = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ApplicationArn: Schema_optionalKey(Schema_String),
-      ApplicationName: Schema_optionalKey(ApplicationName),
-      Description: Schema_optionalKey(Description),
-      DateCreated: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      DateUpdated: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      Versions: Schema_optionalKey(
+    Struct({
+      ApplicationArn: optionalKey(Schema_String),
+      ApplicationName: optionalKey(ApplicationName),
+      Description: optionalKey(Description),
+      DateCreated: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      DateUpdated: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      Versions: optionalKey(
         awsXmlList(Schema_Array(VersionLabel), "member", true),
       ),
-      ConfigurationTemplates: Schema_optionalKey(
+      ConfigurationTemplates: optionalKey(
         awsXmlList(Schema_Array(ConfigurationTemplateName), "member", true),
       ),
-      ResourceLifecycleConfig: Schema_optionalKey(
-        ApplicationResourceLifecycleConfig,
-      ),
+      ResourceLifecycleConfig: optionalKey(ApplicationResourceLifecycleConfig),
     }).annotate({ identifier: "ApplicationDescription" }),
   ),
 );
@@ -2473,17 +2437,17 @@ export type ApplicationDescription = typeof ApplicationDescription.Type;
 
 export const CreateApplicationVersionMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ApplicationName: ApplicationName,
       VersionLabel: VersionLabel,
-      Description: Schema_optionalKey(Description),
-      SourceBuildInformation: Schema_optionalKey(SourceBuildInformation),
-      SourceBundle: Schema_optionalKey(S3Location),
-      BuildConfiguration: Schema_optionalKey(BuildConfiguration),
-      AutoCreateApplication: Schema_optionalKey(Schema_Boolean),
-      Process: Schema_optionalKey(Schema_Boolean),
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "member", true)),
-      ImageConfiguration: Schema_optionalKey(ImageConfiguration),
+      Description: optionalKey(Description),
+      SourceBuildInformation: optionalKey(SourceBuildInformation),
+      SourceBundle: optionalKey(S3Location),
+      BuildConfiguration: optionalKey(BuildConfiguration),
+      AutoCreateApplication: optionalKey(Schema_Boolean),
+      Process: optionalKey(Schema_Boolean),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "member", true)),
+      ImageConfiguration: optionalKey(ImageConfiguration),
     }),
 );
 
@@ -2493,8 +2457,8 @@ export type CreateApplicationVersionMessage =
 export const ApplicationVersionDescriptionMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ApplicationVersion: Schema_optionalKey(ApplicationVersionDescription),
+      Struct({
+        ApplicationVersion: optionalKey(ApplicationVersionDescription),
       }),
     ),
   );
@@ -2505,15 +2469,15 @@ export type ApplicationVersionDescriptionMessage =
 export const ApplicationVersionDescriptionsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ApplicationVersions: Schema_optionalKey(
+      Struct({
+        ApplicationVersions: optionalKey(
           awsXmlList(
             Schema_Array(ApplicationVersionDescription),
             "member",
             true,
           ),
         ),
-        NextToken: Schema_optionalKey(Schema_String),
+        NextToken: optionalKey(Schema_String),
       }),
     ),
   );
@@ -2523,34 +2487,30 @@ export type ApplicationVersionDescriptionsMessage =
 
 export const EnvironmentDescription1 = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      EnvironmentName: Schema_optionalKey(EnvironmentName),
-      EnvironmentId: Schema_optionalKey(Schema_String),
-      ApplicationName: Schema_optionalKey(ApplicationName),
-      VersionLabel: Schema_optionalKey(VersionLabel),
-      SolutionStackName: Schema_optionalKey(Schema_String),
-      PlatformArn: Schema_optionalKey(Schema_String),
-      TemplateName: Schema_optionalKey(ConfigurationTemplateName),
-      Description: Schema_optionalKey(Description),
-      EndpointURL: Schema_optionalKey(Schema_String),
-      CNAME: Schema_optionalKey(DNSCname),
-      DateCreated: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      DateUpdated: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      Status: Schema_optionalKey(EnvironmentStatus),
-      AbortableOperationInProgress: Schema_optionalKey(Schema_Boolean),
-      Health: Schema_optionalKey(EnvironmentHealth),
-      HealthStatus: Schema_optionalKey(EnvironmentHealthStatus),
-      Resources: Schema_optionalKey(EnvironmentResourcesDescription),
-      Tier: Schema_optionalKey(EnvironmentTier),
-      EnvironmentLinks: Schema_optionalKey(
+    Struct({
+      EnvironmentName: optionalKey(EnvironmentName),
+      EnvironmentId: optionalKey(Schema_String),
+      ApplicationName: optionalKey(ApplicationName),
+      VersionLabel: optionalKey(VersionLabel),
+      SolutionStackName: optionalKey(Schema_String),
+      PlatformArn: optionalKey(Schema_String),
+      TemplateName: optionalKey(ConfigurationTemplateName),
+      Description: optionalKey(Description),
+      EndpointURL: optionalKey(Schema_String),
+      CNAME: optionalKey(DNSCname),
+      DateCreated: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      DateUpdated: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      Status: optionalKey(EnvironmentStatus),
+      AbortableOperationInProgress: optionalKey(Schema_Boolean),
+      Health: optionalKey(EnvironmentHealth),
+      HealthStatus: optionalKey(EnvironmentHealthStatus),
+      Resources: optionalKey(EnvironmentResourcesDescription),
+      Tier: optionalKey(EnvironmentTier),
+      EnvironmentLinks: optionalKey(
         awsXmlList(Schema_Array(EnvironmentLink), "member", true),
       ),
-      EnvironmentArn: Schema_optionalKey(Schema_String),
-      OperationsRole: Schema_optionalKey(OperationsRole),
+      EnvironmentArn: optionalKey(Schema_String),
+      OperationsRole: optionalKey(OperationsRole),
     }),
   ),
 );
@@ -2559,34 +2519,30 @@ export type EnvironmentDescription1 = typeof EnvironmentDescription1.Type;
 
 export const EnvironmentDescription = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      EnvironmentName: Schema_optionalKey(EnvironmentName),
-      EnvironmentId: Schema_optionalKey(Schema_String),
-      ApplicationName: Schema_optionalKey(ApplicationName),
-      VersionLabel: Schema_optionalKey(VersionLabel),
-      SolutionStackName: Schema_optionalKey(Schema_String),
-      PlatformArn: Schema_optionalKey(Schema_String),
-      TemplateName: Schema_optionalKey(ConfigurationTemplateName),
-      Description: Schema_optionalKey(Description),
-      EndpointURL: Schema_optionalKey(Schema_String),
-      CNAME: Schema_optionalKey(DNSCname),
-      DateCreated: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      DateUpdated: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      Status: Schema_optionalKey(EnvironmentStatus),
-      AbortableOperationInProgress: Schema_optionalKey(Schema_Boolean),
-      Health: Schema_optionalKey(EnvironmentHealth),
-      HealthStatus: Schema_optionalKey(EnvironmentHealthStatus),
-      Resources: Schema_optionalKey(EnvironmentResourcesDescription),
-      Tier: Schema_optionalKey(EnvironmentTier),
-      EnvironmentLinks: Schema_optionalKey(
+    Struct({
+      EnvironmentName: optionalKey(EnvironmentName),
+      EnvironmentId: optionalKey(Schema_String),
+      ApplicationName: optionalKey(ApplicationName),
+      VersionLabel: optionalKey(VersionLabel),
+      SolutionStackName: optionalKey(Schema_String),
+      PlatformArn: optionalKey(Schema_String),
+      TemplateName: optionalKey(ConfigurationTemplateName),
+      Description: optionalKey(Description),
+      EndpointURL: optionalKey(Schema_String),
+      CNAME: optionalKey(DNSCname),
+      DateCreated: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      DateUpdated: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      Status: optionalKey(EnvironmentStatus),
+      AbortableOperationInProgress: optionalKey(Schema_Boolean),
+      Health: optionalKey(EnvironmentHealth),
+      HealthStatus: optionalKey(EnvironmentHealthStatus),
+      Resources: optionalKey(EnvironmentResourcesDescription),
+      Tier: optionalKey(EnvironmentTier),
+      EnvironmentLinks: optionalKey(
         awsXmlList(Schema_Array(EnvironmentLink), "member", true),
       ),
-      EnvironmentArn: Schema_optionalKey(Schema_String),
-      OperationsRole: Schema_optionalKey(OperationsRole),
+      EnvironmentArn: optionalKey(Schema_String),
+      OperationsRole: optionalKey(OperationsRole),
     }).annotate({ identifier: "EnvironmentDescription" }),
   ),
 );
@@ -2596,14 +2552,14 @@ export type EnvironmentDescription = typeof EnvironmentDescription.Type;
 export const DescribeInstancesHealthResult = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        InstanceHealthList: Schema_optionalKey(
+      Struct({
+        InstanceHealthList: optionalKey(
           awsXmlList(Schema_Array(SingleInstanceHealth), "member", true),
         ),
-        RefreshedAt: Schema_optionalKey(
+        RefreshedAt: optionalKey(
           Schema_String.annotate({ format: "date-time" }),
         ),
-        NextToken: Schema_optionalKey(NextToken),
+        NextToken: optionalKey(NextToken),
       }),
     ),
 );
@@ -2611,11 +2567,23 @@ export const DescribeInstancesHealthResult = /* @__PURE__ */ initializeSchema(
 export type DescribeInstancesHealthResult =
   typeof DescribeInstancesHealthResult.Type;
 
+export const DescribePlatformVersionResult = /* @__PURE__ */ initializeSchema(
+  () =>
+    awsXmlStruct(
+      Struct({
+        PlatformDescription: optionalKey(PlatformDescription),
+      }),
+    ),
+);
+
+export type DescribePlatformVersionResult =
+  typeof DescribePlatformVersionResult.Type;
+
 export const ApplicationDescriptionMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        Application: Schema_optionalKey(ApplicationDescription),
+      Struct({
+        Application: optionalKey(ApplicationDescription),
       }),
     ),
 );
@@ -2626,8 +2594,8 @@ export type ApplicationDescriptionMessage =
 export const ApplicationDescriptionsMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        Applications: Schema_optionalKey(
+      Struct({
+        Applications: optionalKey(
           awsXmlList(Schema_Array(ApplicationDescription), "member", true),
         ),
       }),
@@ -2640,11 +2608,11 @@ export type ApplicationDescriptionsMessage =
 export const EnvironmentDescriptionsMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        Environments: Schema_optionalKey(
+      Struct({
+        Environments: optionalKey(
           awsXmlList(Schema_Array(EnvironmentDescription), "member", true),
         ),
-        NextToken: Schema_optionalKey(Schema_String),
+        NextToken: optionalKey(Schema_String),
       }),
     ),
 );

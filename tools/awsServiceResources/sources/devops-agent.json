@@ -2,8 +2,8 @@
   "serviceName": "DevOpsAgent",
   "smithy": {
     "specification": "refs/aws-api-models/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "204b1bc709264dc0b653d823060b2ff4e6573bd64561b9406b4ad224247bdfa0",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "031d760b2b26d23d1791993a760fee78f5f6e98fcccd7d2a63d83122a7d56585",
     "serviceId": "com.amazonaws.devopsagent#DevOpsAgent",
     "corrections": [
       {

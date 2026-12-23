@@ -1,0 +1,9 @@
+{
+  "serviceName": "CODA",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/coda/service/2026-10-07/coda-2026-10-07.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "3be945bae4f328e814ea7b8457ea4d9a9e96d721c708b3499deb755a0906c5f6",
+    "serviceId": "com.amazonaws.coda#CODA_20261007"
+  }
+}

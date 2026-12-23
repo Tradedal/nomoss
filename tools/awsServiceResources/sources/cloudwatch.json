@@ -1,8 +1,8 @@
 {
   "smithy": {
     "specification": "refs/aws-api-models/models/cloudwatch/service/2010-08-01/cloudwatch-2010-08-01.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "b6e768889b22fd2548d861890b48398f2a2bd61946816c0e6e2dae5b9999d107",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "ca1b23f7d1c70faa6ab5c32eb91c3240bbe1a6680df2c4da96f0142959c1ecfe",
     "serviceId": "com.amazonaws.cloudwatch#GraniteServiceVersion20100801",
     "corrections": [{
       "id": "cloudwatch-template-name-unicode-pattern",

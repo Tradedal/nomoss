@@ -2,8 +2,8 @@
   "serviceName": "AgentRegistry",
   "smithy": {
     "specification": "refs/aws-api-models/models/agent-registry/service/2025-12-01/agent-registry-2025-12-01.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "c86d1254b3eb025587f4d0b1a85235bca122d09853676aac35d8cb9a5d61b860",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "38a35676dcb8925ccfef22ff428208d440f829fdce076023a3c0a661bc97f693",
     "serviceId": "com.amazonaws.agentregistry#AgentRegistry"
   }
 }

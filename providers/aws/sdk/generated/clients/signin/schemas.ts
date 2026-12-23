@@ -3,39 +3,66 @@
 
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
-import * as Schema from "effect/Schema";
+import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  Never,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  Record as Schema_Record,
+  String as Schema_String,
+  Struct,
+} from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^aws_sigv4$", "u")),
-);
-
-const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^client_credentials$", "u")),
-);
-
-const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^Bearer$", "u")),
-);
-
-const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
-      "^urn:ietf:params:oauth:grant-type:token-exchange$",
+      "^arn:aws:((iam::[0-9]{12}:role\\/[a-zA-Z0-9_+=,.@-]{1,64})|(iam::[0-9]{12}:user\\/[a-zA-Z0-9_+=,.@-]{1,64})|(sts::[0-9]{12}:federated-user\\/[a-zA-Z0-9_+=,.@-]{2,193})|(iam::[0-9]{12}:root)|(iam::[0-9]{12}:[*]))$",
       "u",
     ),
   ),
 );
 
+const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^client_credentials$", "u")),
+);
+
+const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^Bearer$", "u")),
+);
+
+const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^aws_sigv4$", "u")),
+);
+
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^urn:ietf:params:oauth:token-type:.+$", "u"),
+  isPattern(
+    new globalThis.RegExp(
+      "^urn:ietf:params:oauth:grant-type:(token-exchange|jwt-bearer)$",
+      "u",
+    ),
   ),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
+    new globalThis.RegExp("^urn:ietf:params:oauth:token-type:.+$", "u"),
+  ),
+);
+
+const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^urn:ietf:params:oauth:token-type:access_token$",
       "u",
@@ -43,54 +70,22 @@ const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp("^(\\d{12}|o-[a-z0-9]{10}|r-[0-9a-z]{4,32})$", "u"),
   ),
 );
 
-const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[A-Za-z0-9+/]{64}=?$", "u")),
-);
-
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[!-~]+$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9+/]{64}=?$", "u")),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^ASO[AR][A-Za-z0-9+/=_\\-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[!-~]+$", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^(access_token|refresh_token)$", "u"),
-  ),
-);
-
-const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
-);
-
-const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[-a-zA-Z0-9+=/_]*$", "u")),
-);
-
-const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^vpc-([0-9a-f]{8}|[0-9a-f]{17})$", "u"),
-  ),
-);
-
-const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^vpce-[a-z0-9]{8,20}$", "u")),
-);
-
-const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-z]{2}(-[a-z]+)+-\\d+$", "u")),
-);
-
-const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws:((iam::[0-9]{12}:role\\/[a-zA-Z0-9_+=,.@-]{1,64})|(iam::[0-9]{12}:user\\/[a-zA-Z0-9_+=,.@-]{1,64})|(sts::[0-9]{12}:federated-user\\/[a-zA-Z0-9_+=,.@-]{2,193})|(iam::[0-9]{12}:root))$",
       "u",
@@ -98,12 +93,49 @@ const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
+const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^ASO[AR][A-Za-z0-9+/=_\\-]+$", "u")),
+);
+
+const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(access_token|refresh_token)$", "u")),
+);
+
+const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
+);
+
+const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[-a-zA-Z0-9+=/_]*$", "u")),
+);
+
+const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^vpc-([0-9a-f]{8}|[0-9a-f]{17})$", "u")),
+);
+
+const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^vpce-[a-z0-9]{8,20}$", "u")),
+);
+
 const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^ASOR[A-Za-z0-9+/=_\\-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-z]{2}(-[a-z]+)+-\\d+$", "u")),
 );
 
 const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws(-[a-z]+)*:((iam::[0-9]{12}:role\\/[a-zA-Z0-9_+=,.@-]{1,64})|(iam::[0-9]{12}:user\\/[a-zA-Z0-9_+=,.@-]{1,64})|(sts::[0-9]{12}:federated-user\\/[a-zA-Z0-9_+=,.@-]{2,193})|(iam::[0-9]{12}:root))$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^ASOR[A-Za-z0-9+/=_\\-]+$", "u")),
+);
+
+const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws:signin:::devtools\\/(cross-device|same-device)$",
       "u",
@@ -111,24 +143,82 @@ const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^(authorization_code|refresh_token)$", "u"),
-  ),
+const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(authorization_code|refresh_token)$", "u")),
 );
 
-const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[A-Za-z0-9\\-._~]+$", "u")),
+const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9\\-._~]+$", "u")),
 );
+
+export const BatchRevokeSessionsInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    principalArn: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
+          schemaPattern,
+        ),
+      ),
+    ),
+    sessionArns: Schema_Array(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    ).check(isMinLength(1), isMaxLength(5)),
+    reason: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
+  }),
+);
+
+export type BatchRevokeSessionsInput = typeof BatchRevokeSessionsInput.Type;
+
+export const CreateBearerTokenRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    grant_type: Schema_String.check(schemaPattern_2),
+    resource: Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+    duration: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(300).annotate({
+            expected: "a value greater than or equal to 300",
+          }),
+        ),
+      ),
+    ),
+  }),
+);
+
+export type CreateBearerTokenRequest = typeof CreateBearerTokenRequest.Type;
+
+export const CreateBearerTokenResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      access_token: Schema_String.annotate({ format: "password" }).check(
+        isMinLength(1),
+        isMaxCodePoints(4096),
+      ),
+      token_type: Schema_String.check(schemaPattern_3),
+      expires_in: Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
+    }),
+  );
+
+export type CreateBearerTokenResponseContent =
+  typeof CreateBearerTokenResponseContent.Type;
 
 export const CreateOAuth2TokenWithIAMRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      grant_type: Schema.String.check(schemaPattern_2),
-      resource: Schema.String.check(
-        Schema.isMinLength(1),
-        Schema.isMaxCodePoints(2048),
-      ),
+    Struct({
+      grant_type: Schema_String.check(schemaPattern_2),
+      resource: Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
     }),
 );
 
@@ -137,18 +227,18 @@ export type CreateOAuth2TokenWithIAMRequest =
 
 export const CreateOAuth2TokenWithIAMResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      access_token: Schema.String.annotate({ format: "password" }).check(
-        Schema.isMinLength(1),
-        Schema.isMaxCodePoints(4096),
+    Struct({
+      access_token: Schema_String.annotate({ format: "password" }).check(
+        isMinLength(1),
+        isMaxCodePoints(4096),
       ),
-      token_type: Schema.String.check(schemaPattern_3),
-      expires_in: Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+      token_type: Schema_String.check(schemaPattern_3),
+      expires_in: Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(3600).annotate({
+        isLessThanOrEqualTo(3600).annotate({
           expected: "a value less than or equal to 3600",
         }),
       ),
@@ -160,33 +250,40 @@ export type CreateOAuth2TokenWithIAMResponseContent =
 
 export const CreateOAuth2TokenWithTokenExchangeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      grant_type: Schema.String.check(schemaPattern_4),
-      subject_token: Schema.optionalKey(
+    Struct({
+      grant_type: Schema_String.check(schemaPattern_5),
+      subject_token: optionalKey(
         optionalRestJsonMember(
-          Schema.String.annotate({ format: "password" }).check(
-            Schema.isMinCodePoints(4),
-            Schema.isMaxCodePoints(20000),
+          Schema_String.annotate({ format: "password" }).check(
+            isMinCodePoints(4),
+            isMaxCodePoints(20000),
           ),
         ),
       ),
-      subject_token_type: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_5)),
+      subject_token_type: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_6)),
       ),
-      resource: Schema.optionalKey(
+      assertion: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1),
-            Schema.isMaxCodePoints(2048),
+          Schema_String.annotate({ format: "password" }).check(
+            isMinCodePoints(4),
+            isMaxCodePoints(20000),
           ),
         ),
       ),
-      scope: Schema.optionalKey(
+      client_id: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1),
-            Schema.isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(212)),
+        ),
+      ),
+      resource: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+        ),
+      ),
+      scope: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
         ),
       ),
     }),
@@ -197,23 +294,33 @@ export type CreateOAuth2TokenWithTokenExchangeRequest =
 
 export const CreateOAuth2TokenWithTokenExchangeResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      access_token: Schema.String.annotate({ format: "password" }).check(
-        Schema.isMinLength(1),
-        Schema.isMaxCodePoints(4096),
+    Struct({
+      access_token: Schema_String.annotate({ format: "password" }).check(
+        isMinLength(1),
+        isMaxCodePoints(4096),
       ),
-      issued_token_type: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_6)),
+      issued_token_type: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_7)),
       ),
-      token_type: Schema.String.check(schemaPattern_3),
-      expires_in: Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+      token_type: Schema_String.check(schemaPattern_3),
+      expires_in: Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(3600).annotate({
+        isLessThanOrEqualTo(3600).annotate({
           expected: "a value less than or equal to 3600",
         }),
+      ),
+      resource: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+        ),
+      ),
+      scope: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
+        ),
       ),
     }),
   );
@@ -223,13 +330,13 @@ export type CreateOAuth2TokenWithTokenExchangeResponseContent =
 
 export const DeleteConsoleAuthorizationConfigurationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      targetId: Schema.optionalKey(
+    Struct({
+      targetId: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinCodePoints(12),
-            Schema.isMaxCodePoints(32),
-            schemaPattern_7,
+          Schema_String.check(
+            isMinCodePoints(12),
+            isMaxCodePoints(32),
+            schemaPattern_8,
           ),
         ),
       ),
@@ -241,14 +348,14 @@ export type DeleteConsoleAuthorizationConfigurationInput =
 
 export const DeleteConsoleAuthorizationConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      targetId: Schema.String.check(
-        Schema.isMinCodePoints(12),
-        Schema.isMaxCodePoints(32),
-        schemaPattern_7,
+    Struct({
+      targetId: Schema_String.check(
+        isMinCodePoints(12),
+        isMaxCodePoints(32),
+        schemaPattern_8,
       ),
-      scope: Schema.String,
-      consoleAuthorizationEnabled: Schema.Boolean,
+      scope: Schema_String,
+      consoleAuthorizationEnabled: Schema_Boolean,
     }),
   );
 
@@ -257,14 +364,14 @@ export type DeleteConsoleAuthorizationConfigurationResponseContent =
 
 export const DeleteResourcePermissionStatementInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      statementId: Schema.String.check(schemaPattern_8),
-      clientToken: Schema.optionalKey(
+    Struct({
+      statementId: Schema_String.check(schemaPattern_9),
+      clientToken: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1),
-            Schema.isMaxCodePoints(64),
-            schemaPattern_9,
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_10,
           ),
         ),
       ),
@@ -287,21 +394,38 @@ export type GetConsoleAuthorizationConfigurationResponseContent =
   typeof GetConsoleAuthorizationConfigurationResponseContent.Type;
 
 export const GetResourcePolicyInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.Never),
+  Schema_Record(Schema_String, Never),
 );
 
 export type GetResourcePolicyInput = typeof GetResourcePolicyInput.Type;
 
+export const GetSessionInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    sessionArn: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    principalArn: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
+          schemaPattern,
+        ),
+      ),
+    ),
+  }),
+);
+
+export type GetSessionInput = typeof GetSessionInput.Type;
+
 export const IntrospectOAuth2TokenWithIAMRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      token: Schema.String.annotate({ format: "password" }).check(
-        Schema.isMinLength(1),
-        Schema.isMaxCodePoints(4096),
-        schemaPattern_10,
+    Struct({
+      token: Schema_String.annotate({ format: "password" }).check(
+        isMinLength(1),
+        isMaxCodePoints(12288),
+        schemaPattern_12,
       ),
-      token_type_hint: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_11)),
+      token_type_hint: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_13)),
       ),
     }),
   );
@@ -311,42 +435,39 @@ export type IntrospectOAuth2TokenWithIAMRequest =
 
 export const IntrospectOAuth2TokenWithIAMResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      active: Schema.Boolean,
-      client_id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      user_id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      token_type: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_11)),
+    Struct({
+      active: Schema_Boolean,
+      client_id: optionalKey(optionalRestJsonMember(Schema_String)),
+      user_id: optionalKey(optionalRestJsonMember(Schema_String)),
+      token_type: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_13)),
       ),
-      exp: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Number.check(Schema.isFinite())),
+      exp: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      iat: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Number.check(Schema.isFinite())),
+      iat: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      nbf: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Number.check(Schema.isFinite())),
+      nbf: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      sub: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      aud: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      iss: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      jti: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      account_id: Schema.optionalKey(
+      sub: optionalKey(optionalRestJsonMember(Schema_String)),
+      aud: optionalKey(optionalRestJsonMember(Schema_String)),
+      iss: optionalKey(optionalRestJsonMember(Schema_String)),
+      jti: optionalKey(optionalRestJsonMember(Schema_String)),
+      account_id: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinCodePoints(12),
-            Schema.isMaxCodePoints(12),
-            schemaPattern_12,
+          Schema_String.check(
+            isMinCodePoints(12),
+            isMaxCodePoints(12),
+            schemaPattern_14,
           ),
         ),
       ),
-      signin_session: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      resource: Schema.optionalKey(
+      signin_session: optionalKey(optionalRestJsonMember(Schema_String)),
+      resource: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1),
-            Schema.isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
         ),
       ),
     }),
@@ -357,26 +478,26 @@ export type IntrospectOAuth2TokenWithIAMResponseContent =
 
 export const ListResourcePermissionStatementsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      maxResults: Schema.optionalKey(
+    Struct({
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite(),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      nextToken: Schema.optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinCodePoints(0),
-            Schema.isMaxCodePoints(2048),
-            schemaPattern_13,
+          Schema_String.check(
+            isMinCodePoints(0),
+            isMaxCodePoints(2048),
+            schemaPattern_15,
           ),
         ),
       ),
@@ -400,36 +521,36 @@ export type PutConsoleAuthorizationConfigurationResponseContent =
 
 export const PutResourcePermissionStatementInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      sourceVpc: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_14)),
+    Struct({
+      sourceVpc: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_16)),
       ),
-      signinSourceVpce: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_15)),
+      signinSourceVpce: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_17)),
       ),
-      consoleSourceVpce: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_15)),
+      consoleSourceVpce: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_17)),
       ),
-      vpcSourceIp: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      sourceIp: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      requestedRegion: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_16)),
+      vpcSourceIp: optionalKey(optionalRestJsonMember(Schema_String)),
+      sourceIp: optionalKey(optionalRestJsonMember(Schema_String)),
+      requestedRegion: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_18)),
       ),
-      excludedPrincipal: Schema.optionalKey(
+      excludedPrincipal: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinCodePoints(20),
-            Schema.isMaxCodePoints(2048),
-            schemaPattern_17,
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_19,
           ),
         ),
       ),
-      clientToken: Schema.optionalKey(
+      clientToken: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1),
-            Schema.isMaxCodePoints(64),
-            schemaPattern_9,
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_10,
           ),
         ),
       ),
@@ -441,8 +562,8 @@ export type PutResourcePermissionStatementInput =
 
 export const PutResourcePermissionStatementResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      statementId: Schema.String.check(schemaPattern_8),
+    Struct({
+      statementId: Schema_String.check(schemaPattern_9),
     }),
   );
 
@@ -451,11 +572,11 @@ export type PutResourcePermissionStatementResponseContent =
 
 export const RevokeOAuth2TokenWithIAMRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      token: Schema.String.annotate({ format: "password" }).check(
-        Schema.isMinLength(1),
-        Schema.isMaxCodePoints(4096),
-        schemaPattern_18,
+    Struct({
+      token: Schema_String.annotate({ format: "password" }).check(
+        isMinLength(1),
+        isMaxCodePoints(12288),
+        schemaPattern_20,
       ),
     }),
 );
@@ -463,41 +584,59 @@ export const RevokeOAuth2TokenWithIAMRequest = /* @__PURE__ */ initializeSchema(
 export type RevokeOAuth2TokenWithIAMRequest =
   typeof RevokeOAuth2TokenWithIAMRequest.Type;
 
+export const RevokedSession = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    sessionArn: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+  }).annotate({ identifier: "RevokedSession" }),
+);
+
+export type RevokedSession = typeof RevokedSession.Type;
+
+export const BatchRevokeSessionError = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    sessionArn: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    code: Schema_String,
+    message: Schema_String,
+  }).annotate({ identifier: "BatchRevokeSessionError" }),
+);
+
+export type BatchRevokeSessionError = typeof BatchRevokeSessionError.Type;
+
+export const OAuth2ErrorCode = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "OAuth2ErrorCode" }),
+);
+
+export type OAuth2ErrorCode = typeof OAuth2ErrorCode.Type;
+
 export const CreateOAuth2TokenRequestBody = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      clientId: Schema.String.check(schemaPattern_19),
-      grantType: Schema.String.check(schemaPattern_20),
-      code: Schema.optionalKey(
+    Struct({
+      clientId: Schema_String.check(schemaPattern_21),
+      grantType: Schema_String.check(schemaPattern_22),
+      code: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1),
-            Schema.isMaxCodePoints(512),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
+        ),
+      ),
+      redirectUri: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+        ),
+      ),
+      codeVerifier: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(43),
+            isMaxCodePoints(128),
+            schemaPattern_23,
           ),
         ),
       ),
-      redirectUri: Schema.optionalKey(
+      refreshToken: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1),
-            Schema.isMaxCodePoints(2048),
-          ),
-        ),
-      ),
-      codeVerifier: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinCodePoints(43),
-            Schema.isMaxCodePoints(128),
-            schemaPattern_21,
-          ),
-        ),
-      ),
-      refreshToken: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.String.annotate({ format: "password" }).check(
-            Schema.isMinLength(1),
-            Schema.isMaxCodePoints(2048),
+          Schema_String.annotate({ format: "password" }).check(
+            isMinLength(1),
+            isMaxCodePoints(12288),
           ),
         ),
       ),
@@ -508,24 +647,30 @@ export type CreateOAuth2TokenRequestBody =
   typeof CreateOAuth2TokenRequestBody.Type;
 
 export const AccessToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    accessKeyId: Schema.String,
-    secretAccessKey: Schema.String,
-    sessionToken: Schema.String,
+  Struct({
+    accessKeyId: Schema_String,
+    secretAccessKey: Schema_String,
+    sessionToken: Schema_String,
   }).annotate({ identifier: "AccessToken", format: "password" }),
 );
 
 export type AccessToken = typeof AccessToken.Type;
 
-export const OAuth2ErrorCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "OAuth2ErrorCode" }),
+export const SessionStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "SessionStatus" }),
 );
 
-export type OAuth2ErrorCode = typeof OAuth2ErrorCode.Type;
+export type SessionStatus = typeof SessionStatus.Type;
+
+export const ClientType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ClientType" }),
+);
+
+export type ClientType = typeof ClientType.Type;
 
 export const Principal = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "Principal",
       expected: "an object with property names matching the schema",
     }),
@@ -535,8 +680,8 @@ export const Principal = /* @__PURE__ */ initializeSchema(() =>
 export type Principal = typeof Principal.Type;
 
 export const Condition = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.Array(Schema.String)).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_Array(Schema_String)).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "Condition",
       expected: "an object with property names matching the schema",
     }),
@@ -545,50 +690,21 @@ export const Condition = /* @__PURE__ */ initializeSchema(() =>
 
 export type Condition = typeof Condition.Type;
 
-export const CreateOAuth2TokenRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    tokenInput: CreateOAuth2TokenRequestBody,
-  }),
-);
-
-export type CreateOAuth2TokenRequest = typeof CreateOAuth2TokenRequest.Type;
-
-export const CreateOAuth2TokenResponseBody = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Struct({
-      accessToken: AccessToken,
-      tokenType: Schema.String.check(schemaPattern),
-      expiresIn: Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema.isLessThanOrEqualTo(900).annotate({
-          expected: "a value less than or equal to 900",
-        }),
-      ),
-      refreshToken: Schema.String.annotate({ format: "password" }).check(
-        Schema.isMinLength(1),
-        Schema.isMaxCodePoints(2048),
-      ),
-      idToken: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1),
-            Schema.isMaxCodePoints(4096),
-          ),
-        ),
-      ),
+export const BatchRevokeSessionsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      revokedSessions: Schema_Array(RevokedSession),
+      errors: Schema_Array(BatchRevokeSessionError),
     }),
-);
+  );
 
-export type CreateOAuth2TokenResponseBody =
-  typeof CreateOAuth2TokenResponseBody.Type;
+export type BatchRevokeSessionsResponseContent =
+  typeof BatchRevokeSessionsResponseContent.Type;
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     error: OAuth2ErrorCode,
-    message: Schema.String,
+    message: Schema_String,
   }),
 );
 
@@ -597,6 +713,10 @@ export type AccessDeniedException = typeof AccessDeniedException.Type;
 export const InternalServerException = AccessDeniedException;
 
 export type InternalServerException = typeof InternalServerException.Type;
+
+export const ResourceNotFoundException = AccessDeniedException;
+
+export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
 
 export const TooManyRequestsError = AccessDeniedException;
 
@@ -619,10 +739,6 @@ export const ServiceUnavailableException = AccessDeniedException;
 export type ServiceUnavailableException =
   typeof ServiceUnavailableException.Type;
 
-export const ResourceNotFoundException = AccessDeniedException;
-
-export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
-
 export const ConflictException = AccessDeniedException;
 
 export type ConflictException = typeof ConflictException.Type;
@@ -632,9 +748,158 @@ export const ServiceQuotaExceededException = AccessDeniedException;
 export type ServiceQuotaExceededException =
   typeof ServiceQuotaExceededException.Type;
 
+export const CreateOAuth2TokenRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    tokenInput: CreateOAuth2TokenRequestBody,
+  }),
+);
+
+export type CreateOAuth2TokenRequest = typeof CreateOAuth2TokenRequest.Type;
+
+export const CreateOAuth2TokenResponseBody = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      accessToken: AccessToken,
+      tokenType: Schema_String.check(schemaPattern_4),
+      expiresIn: Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        isLessThanOrEqualTo(900).annotate({
+          expected: "a value less than or equal to 900",
+        }),
+      ),
+      refreshToken: Schema_String.annotate({ format: "password" }).check(
+        isMinLength(1),
+        isMaxCodePoints(12288),
+      ),
+      idToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
+        ),
+      ),
+    }),
+);
+
+export type CreateOAuth2TokenResponseBody =
+  typeof CreateOAuth2TokenResponseBody.Type;
+
+export const ListSessionsInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    principalArn: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
+          schemaPattern,
+        ),
+      ),
+    ),
+    maxResults: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+    ),
+    nextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(2048),
+          schemaPattern_15,
+        ),
+      ),
+    ),
+    status: optionalKey(optionalRestJsonMember(SessionStatus)),
+    clientId: optionalKey(optionalRestJsonMember(Schema_String)),
+    issuedAfter: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    issuedBefore: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+  }),
+);
+
+export type ListSessionsInput = typeof ListSessionsInput.Type;
+
+export const GetSessionResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    sessionArn: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    principalArn: Schema_String.check(
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
+      schemaPattern_11,
+    ),
+    role: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
+          schemaPattern_11,
+        ),
+      ),
+    ),
+    status: optionalKey(optionalRestJsonMember(SessionStatus)),
+    clientId: optionalKey(optionalRestJsonMember(Schema_String)),
+    clientType: optionalKey(optionalRestJsonMember(ClientType)),
+    resource: optionalKey(optionalRestJsonMember(Schema_String)),
+    issuedAt: Schema_Number.check(Schema_isFinite()),
+    expiresAt: Schema_Number.check(Schema_isFinite()),
+    lastUsedAt: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    issuedInRegion: optionalKey(optionalRestJsonMember(Schema_String)),
+    originSessionArn: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
+    userAgent: optionalKey(optionalRestJsonMember(Schema_String)),
+  }),
+);
+
+export type GetSessionResponseContent = typeof GetSessionResponseContent.Type;
+
+export const Session = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    sessionArn: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    principalArn: Schema_String.check(
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
+      schemaPattern_11,
+    ),
+    role: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
+          schemaPattern_11,
+        ),
+      ),
+    ),
+    status: optionalKey(optionalRestJsonMember(SessionStatus)),
+    issuedAt: Schema_Number.check(Schema_isFinite()),
+    expiresAt: Schema_Number.check(Schema_isFinite()),
+    clientId: optionalKey(optionalRestJsonMember(Schema_String)),
+    clientType: optionalKey(optionalRestJsonMember(ClientType)),
+    resource: optionalKey(optionalRestJsonMember(Schema_String)),
+  }).annotate({ identifier: "Session" }),
+);
+
+export type Session = typeof Session.Type;
+
 export const ConditionBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Condition).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Condition).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "ConditionBlock",
       expected: "an object with property names matching the schema",
     }),
@@ -643,24 +908,41 @@ export const ConditionBlock = /* @__PURE__ */ initializeSchema(() =>
 
 export type ConditionBlock = typeof ConditionBlock.Type;
 
+export const ListSessionsResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      items: Schema_Array(Session),
+      nextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(0),
+            isMaxCodePoints(2048),
+            schemaPattern_15,
+          ),
+        ),
+      ),
+    }),
+);
+
+export type ListSessionsResponseContent =
+  typeof ListSessionsResponseContent.Type;
+
 export const PermissionStatementSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    sid: Schema.String.check(schemaPattern_8),
-    condition: Schema.optionalKey(optionalRestJsonMember(ConditionBlock)),
+  Struct({
+    sid: Schema_String.check(schemaPattern_9),
+    condition: optionalKey(optionalRestJsonMember(ConditionBlock)),
   }).annotate({ identifier: "PermissionStatementSummary" }),
 );
 
 export type PermissionStatementSummary = typeof PermissionStatementSummary.Type;
 
 export const PolicyStatement = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Effect: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Principal: Schema.optionalKey(optionalRestJsonMember(Principal)),
-    Action: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    Resource: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Condition: Schema.optionalKey(optionalRestJsonMember(ConditionBlock)),
+  Struct({
+    Effect: optionalKey(optionalRestJsonMember(Schema_String)),
+    Principal: optionalKey(optionalRestJsonMember(Principal)),
+    Action: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    Resource: optionalKey(optionalRestJsonMember(Schema_String)),
+    Condition: optionalKey(optionalRestJsonMember(ConditionBlock)),
   }).annotate({ identifier: "PolicyStatement" }),
 );
 
@@ -668,14 +950,14 @@ export type PolicyStatement = typeof PolicyStatement.Type;
 
 export const ListResourcePermissionStatementsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      permissionStatements: Schema.Array(PermissionStatementSummary),
-      nextToken: Schema.optionalKey(
+    Struct({
+      permissionStatements: Schema_Array(PermissionStatementSummary),
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinCodePoints(0),
-            Schema.isMaxCodePoints(2048),
-            schemaPattern_13,
+          Schema_String.check(
+            isMinCodePoints(0),
+            isMaxCodePoints(2048),
+            schemaPattern_15,
           ),
         ),
       ),
@@ -686,10 +968,10 @@ export type ListResourcePermissionStatementsResponseContent =
   typeof ListResourcePermissionStatementsResponseContent.Type;
 
 export const SigninResourceBasedPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Statement: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(PolicyStatement)),
+  Struct({
+    Version: optionalKey(optionalRestJsonMember(Schema_String)),
+    Statement: optionalKey(
+      optionalRestJsonMember(Schema_Array(PolicyStatement)),
     ),
   }).annotate({ identifier: "SigninResourceBasedPolicy" }),
 );
@@ -698,7 +980,7 @@ export type SigninResourceBasedPolicy = typeof SigninResourceBasedPolicy.Type;
 
 export const GetResourcePolicyResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       signinResourceBasedPolicy: SigninResourceBasedPolicy,
     }),
   );

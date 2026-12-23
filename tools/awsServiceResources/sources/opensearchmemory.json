@@ -1,0 +1,9 @@
+{
+  "serviceName": "OpenSearchMemory",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/opensearchmemory/service/2026-08-24/opensearchmemory-2026-08-24.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "14641aa62e12e7a62922c2c459ba88e352bd3b75f2cec721323433f3cecb2a30",
+    "serviceId": "com.amazonaws.opensearchmemory#OpenSearchMemory"
+  }
+}

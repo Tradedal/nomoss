@@ -3,206 +3,206 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  BatchGetCollaborationAnalysisTemplateInput as Schemas_BatchGetCollaborationAnalysisTemplateInput,
-  BatchGetCollaborationAnalysisTemplateResponseContent as Schemas_BatchGetCollaborationAnalysisTemplateResponseContent,
-  BatchGetSchemaAnalysisRuleInput as Schemas_BatchGetSchemaAnalysisRuleInput,
-  BatchGetSchemaAnalysisRuleResponseContent as Schemas_BatchGetSchemaAnalysisRuleResponseContent,
-  BatchGetSchemaInput as Schemas_BatchGetSchemaInput,
-  BatchGetSchemaResponseContent as Schemas_BatchGetSchemaResponseContent,
-  ConflictException as Schemas_ConflictException,
-  CreateAnalysisTemplateInput as Schemas_CreateAnalysisTemplateInput,
-  CreateAnalysisTemplateResponseContent as Schemas_CreateAnalysisTemplateResponseContent,
-  CreateCollaborationChangeRequestInput as Schemas_CreateCollaborationChangeRequestInput,
-  CreateCollaborationChangeRequestResponseContent as Schemas_CreateCollaborationChangeRequestResponseContent,
-  CreateCollaborationInput as Schemas_CreateCollaborationInput,
-  CreateCollaborationResponseContent as Schemas_CreateCollaborationResponseContent,
-  CreateConfiguredAudienceModelAssociationInput as Schemas_CreateConfiguredAudienceModelAssociationInput,
-  CreateConfiguredAudienceModelAssociationResponseContent as Schemas_CreateConfiguredAudienceModelAssociationResponseContent,
-  CreateConfiguredTableAnalysisRuleInput as Schemas_CreateConfiguredTableAnalysisRuleInput,
-  CreateConfiguredTableAnalysisRuleResponseContent as Schemas_CreateConfiguredTableAnalysisRuleResponseContent,
-  CreateConfiguredTableAssociationAnalysisRuleInput as Schemas_CreateConfiguredTableAssociationAnalysisRuleInput,
-  CreateConfiguredTableAssociationAnalysisRuleResponseContent as Schemas_CreateConfiguredTableAssociationAnalysisRuleResponseContent,
-  CreateConfiguredTableAssociationInput as Schemas_CreateConfiguredTableAssociationInput,
-  CreateConfiguredTableAssociationResponseContent as Schemas_CreateConfiguredTableAssociationResponseContent,
-  CreateConfiguredTableInput as Schemas_CreateConfiguredTableInput,
-  CreateConfiguredTableResponseContent as Schemas_CreateConfiguredTableResponseContent,
-  CreateIdMappingTableInput as Schemas_CreateIdMappingTableInput,
-  CreateIdMappingTableResponseContent as Schemas_CreateIdMappingTableResponseContent,
-  CreateIdNamespaceAssociationInput as Schemas_CreateIdNamespaceAssociationInput,
-  CreateIdNamespaceAssociationResponseContent as Schemas_CreateIdNamespaceAssociationResponseContent,
-  CreateIntermediateTableAnalysisRuleInput as Schemas_CreateIntermediateTableAnalysisRuleInput,
-  CreateIntermediateTableAnalysisRuleResponseContent as Schemas_CreateIntermediateTableAnalysisRuleResponseContent,
-  CreateIntermediateTableInput as Schemas_CreateIntermediateTableInput,
-  CreateIntermediateTableResponseContent as Schemas_CreateIntermediateTableResponseContent,
-  CreateMembershipInput as Schemas_CreateMembershipInput,
-  CreateMembershipResponseContent as Schemas_CreateMembershipResponseContent,
-  CreatePrivacyBudgetTemplateInput as Schemas_CreatePrivacyBudgetTemplateInput,
-  CreatePrivacyBudgetTemplateResponseContent as Schemas_CreatePrivacyBudgetTemplateResponseContent,
-  DeleteAnalysisTemplateInput as Schemas_DeleteAnalysisTemplateInput,
-  DeleteCollaborationInput as Schemas_DeleteCollaborationInput,
-  DeleteConfiguredAudienceModelAssociationInput as Schemas_DeleteConfiguredAudienceModelAssociationInput,
-  DeleteConfiguredTableAnalysisRuleInput as Schemas_DeleteConfiguredTableAnalysisRuleInput,
-  DeleteConfiguredTableAssociationAnalysisRuleInput as Schemas_DeleteConfiguredTableAssociationAnalysisRuleInput,
-  DeleteConfiguredTableAssociationInput as Schemas_DeleteConfiguredTableAssociationInput,
-  DeleteConfiguredTableInput as Schemas_DeleteConfiguredTableInput,
-  DeleteIdMappingTableInput as Schemas_DeleteIdMappingTableInput,
-  DeleteIdNamespaceAssociationInput as Schemas_DeleteIdNamespaceAssociationInput,
-  DeleteIntermediateTableAnalysisRuleInput as Schemas_DeleteIntermediateTableAnalysisRuleInput,
-  DeleteIntermediateTableInput as Schemas_DeleteIntermediateTableInput,
-  DeleteMemberInput as Schemas_DeleteMemberInput,
-  DeleteMembershipInput as Schemas_DeleteMembershipInput,
-  DeletePrivacyBudgetTemplateInput as Schemas_DeletePrivacyBudgetTemplateInput,
-  DisallowIntermediateTableInput as Schemas_DisallowIntermediateTableInput,
-  GetAnalysisLogExportInput as Schemas_GetAnalysisLogExportInput,
-  GetAnalysisLogExportResponseContent as Schemas_GetAnalysisLogExportResponseContent,
-  GetAnalysisTemplateInput as Schemas_GetAnalysisTemplateInput,
-  GetAnalysisTemplateResponseContent as Schemas_GetAnalysisTemplateResponseContent,
-  GetCollaborationAnalysisTemplateInput as Schemas_GetCollaborationAnalysisTemplateInput,
-  GetCollaborationAnalysisTemplateResponseContent as Schemas_GetCollaborationAnalysisTemplateResponseContent,
-  GetCollaborationChangeRequestInput as Schemas_GetCollaborationChangeRequestInput,
-  GetCollaborationChangeRequestResponseContent as Schemas_GetCollaborationChangeRequestResponseContent,
-  GetCollaborationConfiguredAudienceModelAssociationInput as Schemas_GetCollaborationConfiguredAudienceModelAssociationInput,
-  GetCollaborationConfiguredAudienceModelAssociationResponseContent as Schemas_GetCollaborationConfiguredAudienceModelAssociationResponseContent,
-  GetCollaborationIdNamespaceAssociationInput as Schemas_GetCollaborationIdNamespaceAssociationInput,
-  GetCollaborationIdNamespaceAssociationResponseContent as Schemas_GetCollaborationIdNamespaceAssociationResponseContent,
-  GetCollaborationInput as Schemas_GetCollaborationInput,
-  GetCollaborationPrivacyBudgetTemplateInput as Schemas_GetCollaborationPrivacyBudgetTemplateInput,
-  GetCollaborationPrivacyBudgetTemplateResponseContent as Schemas_GetCollaborationPrivacyBudgetTemplateResponseContent,
-  GetCollaborationResponseContent as Schemas_GetCollaborationResponseContent,
-  GetConfiguredAudienceModelAssociationInput as Schemas_GetConfiguredAudienceModelAssociationInput,
-  GetConfiguredAudienceModelAssociationResponseContent as Schemas_GetConfiguredAudienceModelAssociationResponseContent,
-  GetConfiguredTableAnalysisRuleInput as Schemas_GetConfiguredTableAnalysisRuleInput,
-  GetConfiguredTableAnalysisRuleResponseContent as Schemas_GetConfiguredTableAnalysisRuleResponseContent,
-  GetConfiguredTableAssociationAnalysisRuleInput as Schemas_GetConfiguredTableAssociationAnalysisRuleInput,
-  GetConfiguredTableAssociationAnalysisRuleResponseContent as Schemas_GetConfiguredTableAssociationAnalysisRuleResponseContent,
-  GetConfiguredTableAssociationInput as Schemas_GetConfiguredTableAssociationInput,
-  GetConfiguredTableAssociationResponseContent as Schemas_GetConfiguredTableAssociationResponseContent,
-  GetConfiguredTableInput as Schemas_GetConfiguredTableInput,
-  GetConfiguredTableResponseContent as Schemas_GetConfiguredTableResponseContent,
-  GetIdMappingTableInput as Schemas_GetIdMappingTableInput,
-  GetIdMappingTableResponseContent as Schemas_GetIdMappingTableResponseContent,
-  GetIdNamespaceAssociationInput as Schemas_GetIdNamespaceAssociationInput,
-  GetIdNamespaceAssociationResponseContent as Schemas_GetIdNamespaceAssociationResponseContent,
-  GetIntermediateTableAnalysisRuleInput as Schemas_GetIntermediateTableAnalysisRuleInput,
-  GetIntermediateTableAnalysisRuleResponseContent as Schemas_GetIntermediateTableAnalysisRuleResponseContent,
-  GetIntermediateTableInput as Schemas_GetIntermediateTableInput,
-  GetIntermediateTableResponseContent as Schemas_GetIntermediateTableResponseContent,
-  GetMembershipInput as Schemas_GetMembershipInput,
-  GetMembershipResponseContent as Schemas_GetMembershipResponseContent,
-  GetPrivacyBudgetTemplateInput as Schemas_GetPrivacyBudgetTemplateInput,
-  GetPrivacyBudgetTemplateResponseContent as Schemas_GetPrivacyBudgetTemplateResponseContent,
-  GetProtectedJobInput as Schemas_GetProtectedJobInput,
-  GetProtectedJobResponseContent as Schemas_GetProtectedJobResponseContent,
-  GetProtectedQueryInput as Schemas_GetProtectedQueryInput,
-  GetProtectedQueryResponseContent as Schemas_GetProtectedQueryResponseContent,
-  GetSchemaAnalysisRuleInput as Schemas_GetSchemaAnalysisRuleInput,
-  GetSchemaAnalysisRuleResponseContent as Schemas_GetSchemaAnalysisRuleResponseContent,
-  GetSchemaInput as Schemas_GetSchemaInput,
-  GetSchemaResponseContent as Schemas_GetSchemaResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListAnalysisLogExportsInput as Schemas_ListAnalysisLogExportsInput,
-  ListAnalysisLogExportsResponseContent as Schemas_ListAnalysisLogExportsResponseContent,
-  ListAnalysisTemplatesInput as Schemas_ListAnalysisTemplatesInput,
-  ListAnalysisTemplatesResponseContent as Schemas_ListAnalysisTemplatesResponseContent,
-  ListCollaborationAnalysisTemplatesInput as Schemas_ListCollaborationAnalysisTemplatesInput,
-  ListCollaborationAnalysisTemplatesResponseContent as Schemas_ListCollaborationAnalysisTemplatesResponseContent,
-  ListCollaborationChangeRequestsInput as Schemas_ListCollaborationChangeRequestsInput,
-  ListCollaborationChangeRequestsResponseContent as Schemas_ListCollaborationChangeRequestsResponseContent,
-  ListCollaborationConfiguredAudienceModelAssociationsInput as Schemas_ListCollaborationConfiguredAudienceModelAssociationsInput,
-  ListCollaborationConfiguredAudienceModelAssociationsResponseContent as Schemas_ListCollaborationConfiguredAudienceModelAssociationsResponseContent,
-  ListCollaborationIdNamespaceAssociationsInput as Schemas_ListCollaborationIdNamespaceAssociationsInput,
-  ListCollaborationIdNamespaceAssociationsResponseContent as Schemas_ListCollaborationIdNamespaceAssociationsResponseContent,
-  ListCollaborationPrivacyBudgetsInput as Schemas_ListCollaborationPrivacyBudgetsInput,
-  ListCollaborationPrivacyBudgetsResponseContent as Schemas_ListCollaborationPrivacyBudgetsResponseContent,
-  ListCollaborationPrivacyBudgetTemplatesInput as Schemas_ListCollaborationPrivacyBudgetTemplatesInput,
-  ListCollaborationPrivacyBudgetTemplatesResponseContent as Schemas_ListCollaborationPrivacyBudgetTemplatesResponseContent,
-  ListCollaborationsInput as Schemas_ListCollaborationsInput,
-  ListCollaborationsResponseContent as Schemas_ListCollaborationsResponseContent,
-  ListConfiguredAudienceModelAssociationsInput as Schemas_ListConfiguredAudienceModelAssociationsInput,
-  ListConfiguredAudienceModelAssociationsResponseContent as Schemas_ListConfiguredAudienceModelAssociationsResponseContent,
-  ListConfiguredTableAssociationsInput as Schemas_ListConfiguredTableAssociationsInput,
-  ListConfiguredTableAssociationsResponseContent as Schemas_ListConfiguredTableAssociationsResponseContent,
-  ListConfiguredTablesInput as Schemas_ListConfiguredTablesInput,
-  ListConfiguredTablesResponseContent as Schemas_ListConfiguredTablesResponseContent,
-  ListIdMappingTablesInput as Schemas_ListIdMappingTablesInput,
-  ListIdMappingTablesResponseContent as Schemas_ListIdMappingTablesResponseContent,
-  ListIdNamespaceAssociationsInput as Schemas_ListIdNamespaceAssociationsInput,
-  ListIdNamespaceAssociationsResponseContent as Schemas_ListIdNamespaceAssociationsResponseContent,
-  ListIntermediateTablesInput as Schemas_ListIntermediateTablesInput,
-  ListIntermediateTablesResponseContent as Schemas_ListIntermediateTablesResponseContent,
-  ListIntermediateTableVersionsInput as Schemas_ListIntermediateTableVersionsInput,
-  ListIntermediateTableVersionsResponseContent as Schemas_ListIntermediateTableVersionsResponseContent,
-  ListMembershipsInput as Schemas_ListMembershipsInput,
-  ListMembershipsResponseContent as Schemas_ListMembershipsResponseContent,
-  ListMembersInput as Schemas_ListMembersInput,
-  ListMembersResponseContent as Schemas_ListMembersResponseContent,
-  ListPrivacyBudgetsInput as Schemas_ListPrivacyBudgetsInput,
-  ListPrivacyBudgetsResponseContent as Schemas_ListPrivacyBudgetsResponseContent,
-  ListPrivacyBudgetTemplatesInput as Schemas_ListPrivacyBudgetTemplatesInput,
-  ListPrivacyBudgetTemplatesResponseContent as Schemas_ListPrivacyBudgetTemplatesResponseContent,
-  ListProtectedJobsInput as Schemas_ListProtectedJobsInput,
-  ListProtectedJobsResponseContent as Schemas_ListProtectedJobsResponseContent,
-  ListProtectedQueriesInput as Schemas_ListProtectedQueriesInput,
-  ListProtectedQueriesResponseContent as Schemas_ListProtectedQueriesResponseContent,
-  ListSchemasInput as Schemas_ListSchemasInput,
-  ListSchemasResponseContent as Schemas_ListSchemasResponseContent,
-  ListTagsForResourceInput as Schemas_ListTagsForResourceInput,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  PopulateIdMappingTableInput as Schemas_PopulateIdMappingTableInput,
-  PopulateIdMappingTableResponseContent as Schemas_PopulateIdMappingTableResponseContent,
-  PopulateIntermediateTableInput as Schemas_PopulateIntermediateTableInput,
-  PopulateIntermediateTableResponseContent as Schemas_PopulateIntermediateTableResponseContent,
-  PreviewPrivacyImpactInput as Schemas_PreviewPrivacyImpactInput,
-  PreviewPrivacyImpactResponseContent as Schemas_PreviewPrivacyImpactResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartAnalysisLogExportInput as Schemas_StartAnalysisLogExportInput,
-  StartAnalysisLogExportResponseContent as Schemas_StartAnalysisLogExportResponseContent,
-  StartProtectedJobInput as Schemas_StartProtectedJobInput,
-  StartProtectedJobResponseContent as Schemas_StartProtectedJobResponseContent,
-  StartProtectedQueryInput as Schemas_StartProtectedQueryInput,
-  StartProtectedQueryResponseContent as Schemas_StartProtectedQueryResponseContent,
-  TagResourceInput as Schemas_TagResourceInput,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceInput as Schemas_UntagResourceInput,
-  UpdateAnalysisTemplateInput as Schemas_UpdateAnalysisTemplateInput,
-  UpdateAnalysisTemplateResponseContent as Schemas_UpdateAnalysisTemplateResponseContent,
-  UpdateCollaborationChangeRequestInput as Schemas_UpdateCollaborationChangeRequestInput,
-  UpdateCollaborationChangeRequestResponseContent as Schemas_UpdateCollaborationChangeRequestResponseContent,
-  UpdateCollaborationInput as Schemas_UpdateCollaborationInput,
-  UpdateCollaborationResponseContent as Schemas_UpdateCollaborationResponseContent,
-  UpdateConfiguredAudienceModelAssociationInput as Schemas_UpdateConfiguredAudienceModelAssociationInput,
-  UpdateConfiguredAudienceModelAssociationResponseContent as Schemas_UpdateConfiguredAudienceModelAssociationResponseContent,
-  UpdateConfiguredTableAnalysisRuleInput as Schemas_UpdateConfiguredTableAnalysisRuleInput,
-  UpdateConfiguredTableAnalysisRuleResponseContent as Schemas_UpdateConfiguredTableAnalysisRuleResponseContent,
-  UpdateConfiguredTableAssociationAnalysisRuleInput as Schemas_UpdateConfiguredTableAssociationAnalysisRuleInput,
-  UpdateConfiguredTableAssociationAnalysisRuleResponseContent as Schemas_UpdateConfiguredTableAssociationAnalysisRuleResponseContent,
-  UpdateConfiguredTableAssociationInput as Schemas_UpdateConfiguredTableAssociationInput,
-  UpdateConfiguredTableAssociationResponseContent as Schemas_UpdateConfiguredTableAssociationResponseContent,
-  UpdateConfiguredTableInput as Schemas_UpdateConfiguredTableInput,
-  UpdateConfiguredTableResponseContent as Schemas_UpdateConfiguredTableResponseContent,
-  UpdateIdMappingTableInput as Schemas_UpdateIdMappingTableInput,
-  UpdateIdMappingTableResponseContent as Schemas_UpdateIdMappingTableResponseContent,
-  UpdateIdNamespaceAssociationInput as Schemas_UpdateIdNamespaceAssociationInput,
-  UpdateIdNamespaceAssociationResponseContent as Schemas_UpdateIdNamespaceAssociationResponseContent,
-  UpdateIntermediateTableAnalysisRuleInput as Schemas_UpdateIntermediateTableAnalysisRuleInput,
-  UpdateIntermediateTableAnalysisRuleResponseContent as Schemas_UpdateIntermediateTableAnalysisRuleResponseContent,
-  UpdateIntermediateTableInput as Schemas_UpdateIntermediateTableInput,
-  UpdateIntermediateTableResponseContent as Schemas_UpdateIntermediateTableResponseContent,
-  UpdateMembershipInput as Schemas_UpdateMembershipInput,
-  UpdateMembershipResponseContent as Schemas_UpdateMembershipResponseContent,
-  UpdatePrivacyBudgetTemplateInput as Schemas_UpdatePrivacyBudgetTemplateInput,
-  UpdatePrivacyBudgetTemplateResponseContent as Schemas_UpdatePrivacyBudgetTemplateResponseContent,
-  UpdateProtectedJobInput as Schemas_UpdateProtectedJobInput,
-  UpdateProtectedJobResponseContent as Schemas_UpdateProtectedJobResponseContent,
-  UpdateProtectedQueryInput as Schemas_UpdateProtectedQueryInput,
-  UpdateProtectedQueryResponseContent as Schemas_UpdateProtectedQueryResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  BatchGetCollaborationAnalysisTemplateInput,
+  BatchGetCollaborationAnalysisTemplateResponseContent,
+  BatchGetSchemaAnalysisRuleInput,
+  BatchGetSchemaAnalysisRuleResponseContent,
+  BatchGetSchemaInput,
+  BatchGetSchemaResponseContent,
+  ConflictException,
+  CreateAnalysisTemplateInput,
+  CreateAnalysisTemplateResponseContent,
+  CreateCollaborationChangeRequestInput,
+  CreateCollaborationChangeRequestResponseContent,
+  CreateCollaborationInput,
+  CreateCollaborationResponseContent,
+  CreateConfiguredAudienceModelAssociationInput,
+  CreateConfiguredAudienceModelAssociationResponseContent,
+  CreateConfiguredTableAnalysisRuleInput,
+  CreateConfiguredTableAnalysisRuleResponseContent,
+  CreateConfiguredTableAssociationAnalysisRuleInput,
+  CreateConfiguredTableAssociationAnalysisRuleResponseContent,
+  CreateConfiguredTableAssociationInput,
+  CreateConfiguredTableAssociationResponseContent,
+  CreateConfiguredTableInput,
+  CreateConfiguredTableResponseContent,
+  CreateIdMappingTableInput,
+  CreateIdMappingTableResponseContent,
+  CreateIdNamespaceAssociationInput,
+  CreateIdNamespaceAssociationResponseContent,
+  CreateIntermediateTableAnalysisRuleInput,
+  CreateIntermediateTableAnalysisRuleResponseContent,
+  CreateIntermediateTableInput,
+  CreateIntermediateTableResponseContent,
+  CreateMembershipInput,
+  CreateMembershipResponseContent,
+  CreatePrivacyBudgetTemplateInput,
+  CreatePrivacyBudgetTemplateResponseContent,
+  DeleteAnalysisTemplateInput,
+  DeleteCollaborationInput,
+  DeleteConfiguredAudienceModelAssociationInput,
+  DeleteConfiguredTableAnalysisRuleInput,
+  DeleteConfiguredTableAssociationAnalysisRuleInput,
+  DeleteConfiguredTableAssociationInput,
+  DeleteConfiguredTableInput,
+  DeleteIdMappingTableInput,
+  DeleteIdNamespaceAssociationInput,
+  DeleteIntermediateTableAnalysisRuleInput,
+  DeleteIntermediateTableInput,
+  DeleteMemberInput,
+  DeleteMembershipInput,
+  DeletePrivacyBudgetTemplateInput,
+  DisallowIntermediateTableInput,
+  GetAnalysisLogExportInput,
+  GetAnalysisLogExportResponseContent,
+  GetAnalysisTemplateInput,
+  GetAnalysisTemplateResponseContent,
+  GetCollaborationAnalysisTemplateInput,
+  GetCollaborationAnalysisTemplateResponseContent,
+  GetCollaborationChangeRequestInput,
+  GetCollaborationChangeRequestResponseContent,
+  GetCollaborationConfiguredAudienceModelAssociationInput,
+  GetCollaborationConfiguredAudienceModelAssociationResponseContent,
+  GetCollaborationIdNamespaceAssociationInput,
+  GetCollaborationIdNamespaceAssociationResponseContent,
+  GetCollaborationInput,
+  GetCollaborationPrivacyBudgetTemplateInput,
+  GetCollaborationPrivacyBudgetTemplateResponseContent,
+  GetCollaborationResponseContent,
+  GetConfiguredAudienceModelAssociationInput,
+  GetConfiguredAudienceModelAssociationResponseContent,
+  GetConfiguredTableAnalysisRuleInput,
+  GetConfiguredTableAnalysisRuleResponseContent,
+  GetConfiguredTableAssociationAnalysisRuleInput,
+  GetConfiguredTableAssociationAnalysisRuleResponseContent,
+  GetConfiguredTableAssociationInput,
+  GetConfiguredTableAssociationResponseContent,
+  GetConfiguredTableInput,
+  GetConfiguredTableResponseContent,
+  GetIdMappingTableInput,
+  GetIdMappingTableResponseContent,
+  GetIdNamespaceAssociationInput,
+  GetIdNamespaceAssociationResponseContent,
+  GetIntermediateTableAnalysisRuleInput,
+  GetIntermediateTableAnalysisRuleResponseContent,
+  GetIntermediateTableInput,
+  GetIntermediateTableResponseContent,
+  GetMembershipInput,
+  GetMembershipResponseContent,
+  GetPrivacyBudgetTemplateInput,
+  GetPrivacyBudgetTemplateResponseContent,
+  GetProtectedJobInput,
+  GetProtectedJobResponseContent,
+  GetProtectedQueryInput,
+  GetProtectedQueryResponseContent,
+  GetSchemaAnalysisRuleInput,
+  GetSchemaAnalysisRuleResponseContent,
+  GetSchemaInput,
+  GetSchemaResponseContent,
+  InternalServerException,
+  ListAnalysisLogExportsInput,
+  ListAnalysisLogExportsResponseContent,
+  ListAnalysisTemplatesInput,
+  ListAnalysisTemplatesResponseContent,
+  ListCollaborationAnalysisTemplatesInput,
+  ListCollaborationAnalysisTemplatesResponseContent,
+  ListCollaborationChangeRequestsInput,
+  ListCollaborationChangeRequestsResponseContent,
+  ListCollaborationConfiguredAudienceModelAssociationsInput,
+  ListCollaborationConfiguredAudienceModelAssociationsResponseContent,
+  ListCollaborationIdNamespaceAssociationsInput,
+  ListCollaborationIdNamespaceAssociationsResponseContent,
+  ListCollaborationPrivacyBudgetsInput,
+  ListCollaborationPrivacyBudgetsResponseContent,
+  ListCollaborationPrivacyBudgetTemplatesInput,
+  ListCollaborationPrivacyBudgetTemplatesResponseContent,
+  ListCollaborationsInput,
+  ListCollaborationsResponseContent,
+  ListConfiguredAudienceModelAssociationsInput,
+  ListConfiguredAudienceModelAssociationsResponseContent,
+  ListConfiguredTableAssociationsInput,
+  ListConfiguredTableAssociationsResponseContent,
+  ListConfiguredTablesInput,
+  ListConfiguredTablesResponseContent,
+  ListIdMappingTablesInput,
+  ListIdMappingTablesResponseContent,
+  ListIdNamespaceAssociationsInput,
+  ListIdNamespaceAssociationsResponseContent,
+  ListIntermediateTablesInput,
+  ListIntermediateTablesResponseContent,
+  ListIntermediateTableVersionsInput,
+  ListIntermediateTableVersionsResponseContent,
+  ListMembershipsInput,
+  ListMembershipsResponseContent,
+  ListMembersInput,
+  ListMembersResponseContent,
+  ListPrivacyBudgetsInput,
+  ListPrivacyBudgetsResponseContent,
+  ListPrivacyBudgetTemplatesInput,
+  ListPrivacyBudgetTemplatesResponseContent,
+  ListProtectedJobsInput,
+  ListProtectedJobsResponseContent,
+  ListProtectedQueriesInput,
+  ListProtectedQueriesResponseContent,
+  ListSchemasInput,
+  ListSchemasResponseContent,
+  ListTagsForResourceInput,
+  ListTagsForResourceResponseContent,
+  PopulateIdMappingTableInput,
+  PopulateIdMappingTableResponseContent,
+  PopulateIntermediateTableInput,
+  PopulateIntermediateTableResponseContent,
+  PreviewPrivacyImpactInput,
+  PreviewPrivacyImpactResponseContent,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  StartAnalysisLogExportInput,
+  StartAnalysisLogExportResponseContent,
+  StartProtectedJobInput,
+  StartProtectedJobResponseContent,
+  StartProtectedQueryInput,
+  StartProtectedQueryResponseContent,
+  TagResourceInput,
+  ThrottlingException,
+  UntagResourceInput,
+  UpdateAnalysisTemplateInput,
+  UpdateAnalysisTemplateResponseContent,
+  UpdateCollaborationChangeRequestInput,
+  UpdateCollaborationChangeRequestResponseContent,
+  UpdateCollaborationInput,
+  UpdateCollaborationResponseContent,
+  UpdateConfiguredAudienceModelAssociationInput,
+  UpdateConfiguredAudienceModelAssociationResponseContent,
+  UpdateConfiguredTableAnalysisRuleInput,
+  UpdateConfiguredTableAnalysisRuleResponseContent,
+  UpdateConfiguredTableAssociationAnalysisRuleInput,
+  UpdateConfiguredTableAssociationAnalysisRuleResponseContent,
+  UpdateConfiguredTableAssociationInput,
+  UpdateConfiguredTableAssociationResponseContent,
+  UpdateConfiguredTableInput,
+  UpdateConfiguredTableResponseContent,
+  UpdateIdMappingTableInput,
+  UpdateIdMappingTableResponseContent,
+  UpdateIdNamespaceAssociationInput,
+  UpdateIdNamespaceAssociationResponseContent,
+  UpdateIntermediateTableAnalysisRuleInput,
+  UpdateIntermediateTableAnalysisRuleResponseContent,
+  UpdateIntermediateTableInput,
+  UpdateIntermediateTableResponseContent,
+  UpdateMembershipInput,
+  UpdateMembershipResponseContent,
+  UpdatePrivacyBudgetTemplateInput,
+  UpdatePrivacyBudgetTemplateResponseContent,
+  UpdateProtectedJobInput,
+  UpdateProtectedJobResponseContent,
+  UpdateProtectedQueryInput,
+  UpdateProtectedQueryResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const cleanRoomsService: AwsServiceDefinition = {
@@ -335,43 +335,43 @@ export const cleanRoomsService: AwsServiceDefinition = {
 const cleanRoomsErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const cleanRoomsErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const cleanRoomsErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const cleanRoomsErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const cleanRoomsErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const cleanRoomsErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const cleanRoomsErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const batchGetCollaborationAnalysisTemplateOperation = () =>
@@ -383,15 +383,15 @@ const batchGetCollaborationAnalysisTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_BatchGetCollaborationAnalysisTemplateInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier"]),
+      params: BatchGetCollaborationAnalysisTemplateInput.mapFields(
+        pick(["collaborationIdentifier"]),
       ),
-      payload: Schemas_BatchGetCollaborationAnalysisTemplateInput.mapFields(
-        FxStruct_pick(["analysisTemplateArns"]),
+      payload: BatchGetCollaborationAnalysisTemplateInput.mapFields(
+        pick(["analysisTemplateArns"]),
       ),
     },
-    input: Schemas_BatchGetCollaborationAnalysisTemplateInput,
-    output: Schemas_BatchGetCollaborationAnalysisTemplateResponseContent,
+    input: BatchGetCollaborationAnalysisTemplateInput,
+    output: BatchGetCollaborationAnalysisTemplateResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -410,13 +410,11 @@ const batchGetSchemaOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_BatchGetSchemaInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier"]),
-      ),
-      payload: Schemas_BatchGetSchemaInput.mapFields(FxStruct_pick(["names"])),
+      params: BatchGetSchemaInput.mapFields(pick(["collaborationIdentifier"])),
+      payload: BatchGetSchemaInput.mapFields(pick(["names"])),
     },
-    input: Schemas_BatchGetSchemaInput,
-    output: Schemas_BatchGetSchemaResponseContent,
+    input: BatchGetSchemaInput,
+    output: BatchGetSchemaResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -435,15 +433,15 @@ const batchGetSchemaAnalysisRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_BatchGetSchemaAnalysisRuleInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier"]),
+      params: BatchGetSchemaAnalysisRuleInput.mapFields(
+        pick(["collaborationIdentifier"]),
       ),
-      payload: Schemas_BatchGetSchemaAnalysisRuleInput.mapFields(
-        FxStruct_pick(["schemaAnalysisRuleRequests"]),
+      payload: BatchGetSchemaAnalysisRuleInput.mapFields(
+        pick(["schemaAnalysisRuleRequests"]),
       ),
     },
-    input: Schemas_BatchGetSchemaAnalysisRuleInput,
-    output: Schemas_BatchGetSchemaAnalysisRuleResponseContent,
+    input: BatchGetSchemaAnalysisRuleInput,
+    output: BatchGetSchemaAnalysisRuleResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -462,11 +460,11 @@ const createAnalysisTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateAnalysisTemplateInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: CreateAnalysisTemplateInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      payload: Schemas_CreateAnalysisTemplateInput.mapFields(
-        FxStruct_pick([
+      payload: CreateAnalysisTemplateInput.mapFields(
+        pick([
           "schema",
           "name",
           "format",
@@ -479,8 +477,8 @@ const createAnalysisTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateAnalysisTemplateInput,
-    output: Schemas_CreateAnalysisTemplateResponseContent,
+    input: CreateAnalysisTemplateInput,
+    output: CreateAnalysisTemplateResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -501,8 +499,8 @@ const createCollaborationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateCollaborationInput.mapFields(
-        FxStruct_pick([
+      payload: CreateCollaborationInput.mapFields(
+        pick([
           "isMetricsEnabled",
           "dataEncryptionMetadata",
           "jobLogStatus",
@@ -521,8 +519,8 @@ const createCollaborationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateCollaborationInput,
-    output: Schemas_CreateCollaborationResponseContent,
+    input: CreateCollaborationInput,
+    output: CreateCollaborationResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -541,15 +539,15 @@ const createCollaborationChangeRequestOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateCollaborationChangeRequestInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier"]),
+      params: CreateCollaborationChangeRequestInput.mapFields(
+        pick(["collaborationIdentifier"]),
       ),
-      payload: Schemas_CreateCollaborationChangeRequestInput.mapFields(
-        FxStruct_pick(["changes"]),
+      payload: CreateCollaborationChangeRequestInput.mapFields(
+        pick(["changes"]),
       ),
     },
-    input: Schemas_CreateCollaborationChangeRequestInput,
-    output: Schemas_CreateCollaborationChangeRequestResponseContent,
+    input: CreateCollaborationChangeRequestInput,
+    output: CreateCollaborationChangeRequestResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -570,11 +568,11 @@ const createConfiguredAudienceModelAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateConfiguredAudienceModelAssociationInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: CreateConfiguredAudienceModelAssociationInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      payload: Schemas_CreateConfiguredAudienceModelAssociationInput.mapFields(
-        FxStruct_pick([
+      payload: CreateConfiguredAudienceModelAssociationInput.mapFields(
+        pick([
           "manageResourcePolicies",
           "configuredAudienceModelArn",
           "configuredAudienceModelAssociationName",
@@ -583,8 +581,8 @@ const createConfiguredAudienceModelAssociationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateConfiguredAudienceModelAssociationInput,
-    output: Schemas_CreateConfiguredAudienceModelAssociationResponseContent,
+    input: CreateConfiguredAudienceModelAssociationInput,
+    output: CreateConfiguredAudienceModelAssociationResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -605,8 +603,8 @@ const createConfiguredTableOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateConfiguredTableInput.mapFields(
-        FxStruct_pick([
+      payload: CreateConfiguredTableInput.mapFields(
+        pick([
           "tableReference",
           "analysisMethod",
           "selectedAnalysisMethods",
@@ -617,8 +615,8 @@ const createConfiguredTableOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateConfiguredTableInput,
-    output: Schemas_CreateConfiguredTableResponseContent,
+    input: CreateConfiguredTableInput,
+    output: CreateConfiguredTableResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -639,15 +637,15 @@ const createConfiguredTableAnalysisRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateConfiguredTableAnalysisRuleInput.mapFields(
-        FxStruct_pick(["configuredTableIdentifier"]),
+      params: CreateConfiguredTableAnalysisRuleInput.mapFields(
+        pick(["configuredTableIdentifier"]),
       ),
-      payload: Schemas_CreateConfiguredTableAnalysisRuleInput.mapFields(
-        FxStruct_pick(["analysisRuleType", "analysisRulePolicy"]),
+      payload: CreateConfiguredTableAnalysisRuleInput.mapFields(
+        pick(["analysisRuleType", "analysisRulePolicy"]),
       ),
     },
-    input: Schemas_CreateConfiguredTableAnalysisRuleInput,
-    output: Schemas_CreateConfiguredTableAnalysisRuleResponseContent,
+    input: CreateConfiguredTableAnalysisRuleInput,
+    output: CreateConfiguredTableAnalysisRuleResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -668,11 +666,11 @@ const createConfiguredTableAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateConfiguredTableAssociationInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: CreateConfiguredTableAssociationInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      payload: Schemas_CreateConfiguredTableAssociationInput.mapFields(
-        FxStruct_pick([
+      payload: CreateConfiguredTableAssociationInput.mapFields(
+        pick([
           "configuredTableIdentifier",
           "roleArn",
           "name",
@@ -681,8 +679,8 @@ const createConfiguredTableAssociationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateConfiguredTableAssociationInput,
-    output: Schemas_CreateConfiguredTableAssociationResponseContent,
+    input: CreateConfiguredTableAssociationInput,
+    output: CreateConfiguredTableAssociationResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -703,20 +701,15 @@ const createConfiguredTableAssociationAnalysisRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params:
-        Schemas_CreateConfiguredTableAssociationAnalysisRuleInput.mapFields(
-          FxStruct_pick([
-            "membershipIdentifier",
-            "configuredTableAssociationIdentifier",
-          ]),
-        ),
-      payload:
-        Schemas_CreateConfiguredTableAssociationAnalysisRuleInput.mapFields(
-          FxStruct_pick(["analysisRuleType", "analysisRulePolicy"]),
-        ),
+      params: CreateConfiguredTableAssociationAnalysisRuleInput.mapFields(
+        pick(["membershipIdentifier", "configuredTableAssociationIdentifier"]),
+      ),
+      payload: CreateConfiguredTableAssociationAnalysisRuleInput.mapFields(
+        pick(["analysisRuleType", "analysisRulePolicy"]),
+      ),
     },
-    input: Schemas_CreateConfiguredTableAssociationAnalysisRuleInput,
-    output: Schemas_CreateConfiguredTableAssociationAnalysisRuleResponseContent,
+    input: CreateConfiguredTableAssociationAnalysisRuleInput,
+    output: CreateConfiguredTableAssociationAnalysisRuleResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -736,11 +729,11 @@ const createIdMappingTableOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateIdMappingTableInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: CreateIdMappingTableInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      payload: Schemas_CreateIdMappingTableInput.mapFields(
-        FxStruct_pick([
+      payload: CreateIdMappingTableInput.mapFields(
+        pick([
           "kmsKeyArn",
           "name",
           "description",
@@ -749,8 +742,8 @@ const createIdMappingTableOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateIdMappingTableInput,
-    output: Schemas_CreateIdMappingTableResponseContent,
+    input: CreateIdMappingTableInput,
+    output: CreateIdMappingTableResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -771,11 +764,11 @@ const createIdNamespaceAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateIdNamespaceAssociationInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: CreateIdNamespaceAssociationInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      payload: Schemas_CreateIdNamespaceAssociationInput.mapFields(
-        FxStruct_pick([
+      payload: CreateIdNamespaceAssociationInput.mapFields(
+        pick([
           "idMappingConfig",
           "name",
           "description",
@@ -784,8 +777,8 @@ const createIdNamespaceAssociationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateIdNamespaceAssociationInput,
-    output: Schemas_CreateIdNamespaceAssociationResponseContent,
+    input: CreateIdNamespaceAssociationInput,
+    output: CreateIdNamespaceAssociationResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -806,11 +799,11 @@ const createIntermediateTableOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateIntermediateTableInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: CreateIntermediateTableInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      payload: Schemas_CreateIntermediateTableInput.mapFields(
-        FxStruct_pick([
+      payload: CreateIntermediateTableInput.mapFields(
+        pick([
           "retentionInDays",
           "kmsKeyArn",
           "populationAnalysisConfiguration",
@@ -820,8 +813,8 @@ const createIntermediateTableOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateIntermediateTableInput,
-    output: Schemas_CreateIntermediateTableResponseContent,
+    input: CreateIntermediateTableInput,
+    output: CreateIntermediateTableResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -842,15 +835,15 @@ const createIntermediateTableAnalysisRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateIntermediateTableAnalysisRuleInput.mapFields(
-        FxStruct_pick(["intermediateTableIdentifier", "membershipIdentifier"]),
+      params: CreateIntermediateTableAnalysisRuleInput.mapFields(
+        pick(["intermediateTableIdentifier", "membershipIdentifier"]),
       ),
-      payload: Schemas_CreateIntermediateTableAnalysisRuleInput.mapFields(
-        FxStruct_pick(["analysisRuleType", "analysisRulePolicy"]),
+      payload: CreateIntermediateTableAnalysisRuleInput.mapFields(
+        pick(["analysisRuleType", "analysisRulePolicy"]),
       ),
     },
-    input: Schemas_CreateIntermediateTableAnalysisRuleInput,
-    output: Schemas_CreateIntermediateTableAnalysisRuleResponseContent,
+    input: CreateIntermediateTableAnalysisRuleInput,
+    output: CreateIntermediateTableAnalysisRuleResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -871,8 +864,8 @@ const createMembershipOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateMembershipInput.mapFields(
-        FxStruct_pick([
+      payload: CreateMembershipInput.mapFields(
+        pick([
           "isMetricsEnabled",
           "jobLogStatus",
           "queryLogStatus",
@@ -884,8 +877,8 @@ const createMembershipOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateMembershipInput,
-    output: Schemas_CreateMembershipResponseContent,
+    input: CreateMembershipInput,
+    output: CreateMembershipResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -906,20 +899,15 @@ const createPrivacyBudgetTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreatePrivacyBudgetTemplateInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: CreatePrivacyBudgetTemplateInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      payload: Schemas_CreatePrivacyBudgetTemplateInput.mapFields(
-        FxStruct_pick([
-          "autoRefresh",
-          "privacyBudgetType",
-          "parameters",
-          "tags",
-        ]),
+      payload: CreatePrivacyBudgetTemplateInput.mapFields(
+        pick(["autoRefresh", "privacyBudgetType", "parameters", "tags"]),
       ),
     },
-    input: Schemas_CreatePrivacyBudgetTemplateInput,
-    output: Schemas_CreatePrivacyBudgetTemplateResponseContent,
+    input: CreatePrivacyBudgetTemplateInput,
+    output: CreatePrivacyBudgetTemplateResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -940,12 +928,12 @@ const deleteAnalysisTemplateOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteAnalysisTemplateInput.mapFields(
-        FxStruct_pick(["analysisTemplateIdentifier", "membershipIdentifier"]),
+      params: DeleteAnalysisTemplateInput.mapFields(
+        pick(["analysisTemplateIdentifier", "membershipIdentifier"]),
       ),
     },
-    input: Schemas_DeleteAnalysisTemplateInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteAnalysisTemplateInput,
+    output: Empty(204),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -964,12 +952,12 @@ const deleteCollaborationOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteCollaborationInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier"]),
+      params: DeleteCollaborationInput.mapFields(
+        pick(["collaborationIdentifier"]),
       ),
     },
-    input: Schemas_DeleteCollaborationInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteCollaborationInput,
+    output: Empty(204),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -987,15 +975,15 @@ const deleteConfiguredAudienceModelAssociationOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteConfiguredAudienceModelAssociationInput.mapFields(
-        FxStruct_pick([
+      params: DeleteConfiguredAudienceModelAssociationInput.mapFields(
+        pick([
           "membershipIdentifier",
           "configuredAudienceModelAssociationIdentifier",
         ]),
       ),
     },
-    input: Schemas_DeleteConfiguredAudienceModelAssociationInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteConfiguredAudienceModelAssociationInput,
+    output: Empty(204),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1014,12 +1002,12 @@ const deleteConfiguredTableOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteConfiguredTableInput.mapFields(
-        FxStruct_pick(["configuredTableIdentifier"]),
+      params: DeleteConfiguredTableInput.mapFields(
+        pick(["configuredTableIdentifier"]),
       ),
     },
-    input: Schemas_DeleteConfiguredTableInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteConfiguredTableInput,
+    output: Empty(204),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -1039,12 +1027,12 @@ const deleteConfiguredTableAnalysisRuleOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteConfiguredTableAnalysisRuleInput.mapFields(
-        FxStruct_pick(["configuredTableIdentifier", "analysisRuleType"]),
+      params: DeleteConfiguredTableAnalysisRuleInput.mapFields(
+        pick(["configuredTableIdentifier", "analysisRuleType"]),
       ),
     },
-    input: Schemas_DeleteConfiguredTableAnalysisRuleInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteConfiguredTableAnalysisRuleInput,
+    output: Empty(204),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -1064,15 +1052,12 @@ const deleteConfiguredTableAssociationOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteConfiguredTableAssociationInput.mapFields(
-        FxStruct_pick([
-          "membershipIdentifier",
-          "configuredTableAssociationIdentifier",
-        ]),
+      params: DeleteConfiguredTableAssociationInput.mapFields(
+        pick(["membershipIdentifier", "configuredTableAssociationIdentifier"]),
       ),
     },
-    input: Schemas_DeleteConfiguredTableAssociationInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteConfiguredTableAssociationInput,
+    output: Empty(204),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -1092,17 +1077,16 @@ const deleteConfiguredTableAssociationAnalysisRuleOperation = () =>
       status: 204,
     },
     requestFields: {
-      params:
-        Schemas_DeleteConfiguredTableAssociationAnalysisRuleInput.mapFields(
-          FxStruct_pick([
-            "membershipIdentifier",
-            "configuredTableAssociationIdentifier",
-            "analysisRuleType",
-          ]),
-        ),
+      params: DeleteConfiguredTableAssociationAnalysisRuleInput.mapFields(
+        pick([
+          "membershipIdentifier",
+          "configuredTableAssociationIdentifier",
+          "analysisRuleType",
+        ]),
+      ),
     },
-    input: Schemas_DeleteConfiguredTableAssociationAnalysisRuleInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteConfiguredTableAssociationAnalysisRuleInput,
+    output: Empty(204),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -1122,12 +1106,12 @@ const deleteIdMappingTableOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteIdMappingTableInput.mapFields(
-        FxStruct_pick(["idMappingTableIdentifier", "membershipIdentifier"]),
+      params: DeleteIdMappingTableInput.mapFields(
+        pick(["idMappingTableIdentifier", "membershipIdentifier"]),
       ),
     },
-    input: Schemas_DeleteIdMappingTableInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteIdMappingTableInput,
+    output: Empty(204),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1146,15 +1130,12 @@ const deleteIdNamespaceAssociationOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteIdNamespaceAssociationInput.mapFields(
-        FxStruct_pick([
-          "idNamespaceAssociationIdentifier",
-          "membershipIdentifier",
-        ]),
+      params: DeleteIdNamespaceAssociationInput.mapFields(
+        pick(["idNamespaceAssociationIdentifier", "membershipIdentifier"]),
       ),
     },
-    input: Schemas_DeleteIdNamespaceAssociationInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteIdNamespaceAssociationInput,
+    output: Empty(204),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1173,12 +1154,12 @@ const deleteIntermediateTableOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteIntermediateTableInput.mapFields(
-        FxStruct_pick(["intermediateTableIdentifier", "membershipIdentifier"]),
+      params: DeleteIntermediateTableInput.mapFields(
+        pick(["intermediateTableIdentifier", "membershipIdentifier"]),
       ),
     },
-    input: Schemas_DeleteIntermediateTableInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteIntermediateTableInput,
+    output: Empty(204),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -1198,16 +1179,16 @@ const deleteIntermediateTableAnalysisRuleOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteIntermediateTableAnalysisRuleInput.mapFields(
-        FxStruct_pick([
+      params: DeleteIntermediateTableAnalysisRuleInput.mapFields(
+        pick([
           "intermediateTableIdentifier",
           "membershipIdentifier",
           "analysisRuleType",
         ]),
       ),
     },
-    input: Schemas_DeleteIntermediateTableAnalysisRuleInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteIntermediateTableAnalysisRuleInput,
+    output: Empty(204),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -1227,12 +1208,12 @@ const deleteMemberOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteMemberInput.mapFields(
-        FxStruct_pick(["accountId", "collaborationIdentifier"]),
+      params: DeleteMemberInput.mapFields(
+        pick(["accountId", "collaborationIdentifier"]),
       ),
     },
-    input: Schemas_DeleteMemberInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteMemberInput,
+    output: Empty(204),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -1252,12 +1233,10 @@ const deleteMembershipOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteMembershipInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
-      ),
+      params: DeleteMembershipInput.mapFields(pick(["membershipIdentifier"])),
     },
-    input: Schemas_DeleteMembershipInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteMembershipInput,
+    output: Empty(204),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -1277,15 +1256,12 @@ const deletePrivacyBudgetTemplateOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeletePrivacyBudgetTemplateInput.mapFields(
-        FxStruct_pick([
-          "membershipIdentifier",
-          "privacyBudgetTemplateIdentifier",
-        ]),
+      params: DeletePrivacyBudgetTemplateInput.mapFields(
+        pick(["membershipIdentifier", "privacyBudgetTemplateIdentifier"]),
       ),
     },
-    input: Schemas_DeletePrivacyBudgetTemplateInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeletePrivacyBudgetTemplateInput,
+    output: Empty(204),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1304,15 +1280,15 @@ const disallowIntermediateTableOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DisallowIntermediateTableInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: DisallowIntermediateTableInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      payload: Schemas_DisallowIntermediateTableInput.mapFields(
-        FxStruct_pick(["intermediateTableName", "includeDescendants"]),
+      payload: DisallowIntermediateTableInput.mapFields(
+        pick(["intermediateTableName", "includeDescendants"]),
       ),
     },
-    input: Schemas_DisallowIntermediateTableInput,
-    output: HttpApiSchema_Empty(200),
+    input: DisallowIntermediateTableInput,
+    output: Empty(200),
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -1332,12 +1308,12 @@ const getAnalysisLogExportOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAnalysisLogExportInput.mapFields(
-        FxStruct_pick(["membershipIdentifier", "analysisLogExportIdentifier"]),
+      params: GetAnalysisLogExportInput.mapFields(
+        pick(["membershipIdentifier", "analysisLogExportIdentifier"]),
       ),
     },
-    input: Schemas_GetAnalysisLogExportInput,
-    output: Schemas_GetAnalysisLogExportResponseContent,
+    input: GetAnalysisLogExportInput,
+    output: GetAnalysisLogExportResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1356,12 +1332,12 @@ const getAnalysisTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAnalysisTemplateInput.mapFields(
-        FxStruct_pick(["analysisTemplateIdentifier", "membershipIdentifier"]),
+      params: GetAnalysisTemplateInput.mapFields(
+        pick(["analysisTemplateIdentifier", "membershipIdentifier"]),
       ),
     },
-    input: Schemas_GetAnalysisTemplateInput,
-    output: Schemas_GetAnalysisTemplateResponseContent,
+    input: GetAnalysisTemplateInput,
+    output: GetAnalysisTemplateResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1380,12 +1356,12 @@ const getCollaborationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCollaborationInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier"]),
+      params: GetCollaborationInput.mapFields(
+        pick(["collaborationIdentifier"]),
       ),
     },
-    input: Schemas_GetCollaborationInput,
-    output: Schemas_GetCollaborationResponseContent,
+    input: GetCollaborationInput,
+    output: GetCollaborationResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1403,12 +1379,12 @@ const getCollaborationAnalysisTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCollaborationAnalysisTemplateInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier", "analysisTemplateArn"]),
+      params: GetCollaborationAnalysisTemplateInput.mapFields(
+        pick(["collaborationIdentifier", "analysisTemplateArn"]),
       ),
     },
-    input: Schemas_GetCollaborationAnalysisTemplateInput,
-    output: Schemas_GetCollaborationAnalysisTemplateResponseContent,
+    input: GetCollaborationAnalysisTemplateInput,
+    output: GetCollaborationAnalysisTemplateResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1427,12 +1403,12 @@ const getCollaborationChangeRequestOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCollaborationChangeRequestInput.mapFields(
-        FxStruct_pick(["changeRequestIdentifier", "collaborationIdentifier"]),
+      params: GetCollaborationChangeRequestInput.mapFields(
+        pick(["changeRequestIdentifier", "collaborationIdentifier"]),
       ),
     },
-    input: Schemas_GetCollaborationChangeRequestInput,
-    output: Schemas_GetCollaborationChangeRequestResponseContent,
+    input: GetCollaborationChangeRequestInput,
+    output: GetCollaborationChangeRequestResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1451,17 +1427,15 @@ const getCollaborationConfiguredAudienceModelAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params:
-        Schemas_GetCollaborationConfiguredAudienceModelAssociationInput.mapFields(
-          FxStruct_pick([
-            "configuredAudienceModelAssociationIdentifier",
-            "collaborationIdentifier",
-          ]),
-        ),
+      params: GetCollaborationConfiguredAudienceModelAssociationInput.mapFields(
+        pick([
+          "configuredAudienceModelAssociationIdentifier",
+          "collaborationIdentifier",
+        ]),
+      ),
     },
-    input: Schemas_GetCollaborationConfiguredAudienceModelAssociationInput,
-    output:
-      Schemas_GetCollaborationConfiguredAudienceModelAssociationResponseContent,
+    input: GetCollaborationConfiguredAudienceModelAssociationInput,
+    output: GetCollaborationConfiguredAudienceModelAssociationResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1480,15 +1454,12 @@ const getCollaborationIdNamespaceAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCollaborationIdNamespaceAssociationInput.mapFields(
-        FxStruct_pick([
-          "idNamespaceAssociationIdentifier",
-          "collaborationIdentifier",
-        ]),
+      params: GetCollaborationIdNamespaceAssociationInput.mapFields(
+        pick(["idNamespaceAssociationIdentifier", "collaborationIdentifier"]),
       ),
     },
-    input: Schemas_GetCollaborationIdNamespaceAssociationInput,
-    output: Schemas_GetCollaborationIdNamespaceAssociationResponseContent,
+    input: GetCollaborationIdNamespaceAssociationInput,
+    output: GetCollaborationIdNamespaceAssociationResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1507,15 +1478,12 @@ const getCollaborationPrivacyBudgetTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCollaborationPrivacyBudgetTemplateInput.mapFields(
-        FxStruct_pick([
-          "collaborationIdentifier",
-          "privacyBudgetTemplateIdentifier",
-        ]),
+      params: GetCollaborationPrivacyBudgetTemplateInput.mapFields(
+        pick(["collaborationIdentifier", "privacyBudgetTemplateIdentifier"]),
       ),
     },
-    input: Schemas_GetCollaborationPrivacyBudgetTemplateInput,
-    output: Schemas_GetCollaborationPrivacyBudgetTemplateResponseContent,
+    input: GetCollaborationPrivacyBudgetTemplateInput,
+    output: GetCollaborationPrivacyBudgetTemplateResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1534,15 +1502,15 @@ const getConfiguredAudienceModelAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConfiguredAudienceModelAssociationInput.mapFields(
-        FxStruct_pick([
+      params: GetConfiguredAudienceModelAssociationInput.mapFields(
+        pick([
           "membershipIdentifier",
           "configuredAudienceModelAssociationIdentifier",
         ]),
       ),
     },
-    input: Schemas_GetConfiguredAudienceModelAssociationInput,
-    output: Schemas_GetConfiguredAudienceModelAssociationResponseContent,
+    input: GetConfiguredAudienceModelAssociationInput,
+    output: GetConfiguredAudienceModelAssociationResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1561,12 +1529,12 @@ const getConfiguredTableOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConfiguredTableInput.mapFields(
-        FxStruct_pick(["configuredTableIdentifier"]),
+      params: GetConfiguredTableInput.mapFields(
+        pick(["configuredTableIdentifier"]),
       ),
     },
-    input: Schemas_GetConfiguredTableInput,
-    output: Schemas_GetConfiguredTableResponseContent,
+    input: GetConfiguredTableInput,
+    output: GetConfiguredTableResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1585,12 +1553,12 @@ const getConfiguredTableAnalysisRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConfiguredTableAnalysisRuleInput.mapFields(
-        FxStruct_pick(["configuredTableIdentifier", "analysisRuleType"]),
+      params: GetConfiguredTableAnalysisRuleInput.mapFields(
+        pick(["configuredTableIdentifier", "analysisRuleType"]),
       ),
     },
-    input: Schemas_GetConfiguredTableAnalysisRuleInput,
-    output: Schemas_GetConfiguredTableAnalysisRuleResponseContent,
+    input: GetConfiguredTableAnalysisRuleInput,
+    output: GetConfiguredTableAnalysisRuleResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1609,15 +1577,12 @@ const getConfiguredTableAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConfiguredTableAssociationInput.mapFields(
-        FxStruct_pick([
-          "membershipIdentifier",
-          "configuredTableAssociationIdentifier",
-        ]),
+      params: GetConfiguredTableAssociationInput.mapFields(
+        pick(["membershipIdentifier", "configuredTableAssociationIdentifier"]),
       ),
     },
-    input: Schemas_GetConfiguredTableAssociationInput,
-    output: Schemas_GetConfiguredTableAssociationResponseContent,
+    input: GetConfiguredTableAssociationInput,
+    output: GetConfiguredTableAssociationResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1636,16 +1601,16 @@ const getConfiguredTableAssociationAnalysisRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConfiguredTableAssociationAnalysisRuleInput.mapFields(
-        FxStruct_pick([
+      params: GetConfiguredTableAssociationAnalysisRuleInput.mapFields(
+        pick([
           "membershipIdentifier",
           "configuredTableAssociationIdentifier",
           "analysisRuleType",
         ]),
       ),
     },
-    input: Schemas_GetConfiguredTableAssociationAnalysisRuleInput,
-    output: Schemas_GetConfiguredTableAssociationAnalysisRuleResponseContent,
+    input: GetConfiguredTableAssociationAnalysisRuleInput,
+    output: GetConfiguredTableAssociationAnalysisRuleResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1664,12 +1629,12 @@ const getIdMappingTableOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetIdMappingTableInput.mapFields(
-        FxStruct_pick(["idMappingTableIdentifier", "membershipIdentifier"]),
+      params: GetIdMappingTableInput.mapFields(
+        pick(["idMappingTableIdentifier", "membershipIdentifier"]),
       ),
     },
-    input: Schemas_GetIdMappingTableInput,
-    output: Schemas_GetIdMappingTableResponseContent,
+    input: GetIdMappingTableInput,
+    output: GetIdMappingTableResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1688,15 +1653,12 @@ const getIdNamespaceAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetIdNamespaceAssociationInput.mapFields(
-        FxStruct_pick([
-          "idNamespaceAssociationIdentifier",
-          "membershipIdentifier",
-        ]),
+      params: GetIdNamespaceAssociationInput.mapFields(
+        pick(["idNamespaceAssociationIdentifier", "membershipIdentifier"]),
       ),
     },
-    input: Schemas_GetIdNamespaceAssociationInput,
-    output: Schemas_GetIdNamespaceAssociationResponseContent,
+    input: GetIdNamespaceAssociationInput,
+    output: GetIdNamespaceAssociationResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1715,12 +1677,12 @@ const getIntermediateTableOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetIntermediateTableInput.mapFields(
-        FxStruct_pick(["intermediateTableIdentifier", "membershipIdentifier"]),
+      params: GetIntermediateTableInput.mapFields(
+        pick(["intermediateTableIdentifier", "membershipIdentifier"]),
       ),
     },
-    input: Schemas_GetIntermediateTableInput,
-    output: Schemas_GetIntermediateTableResponseContent,
+    input: GetIntermediateTableInput,
+    output: GetIntermediateTableResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1739,16 +1701,16 @@ const getIntermediateTableAnalysisRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetIntermediateTableAnalysisRuleInput.mapFields(
-        FxStruct_pick([
+      params: GetIntermediateTableAnalysisRuleInput.mapFields(
+        pick([
           "intermediateTableIdentifier",
           "membershipIdentifier",
           "analysisRuleType",
         ]),
       ),
     },
-    input: Schemas_GetIntermediateTableAnalysisRuleInput,
-    output: Schemas_GetIntermediateTableAnalysisRuleResponseContent,
+    input: GetIntermediateTableAnalysisRuleInput,
+    output: GetIntermediateTableAnalysisRuleResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1767,12 +1729,10 @@ const getMembershipOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetMembershipInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
-      ),
+      params: GetMembershipInput.mapFields(pick(["membershipIdentifier"])),
     },
-    input: Schemas_GetMembershipInput,
-    output: Schemas_GetMembershipResponseContent,
+    input: GetMembershipInput,
+    output: GetMembershipResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1791,15 +1751,12 @@ const getPrivacyBudgetTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetPrivacyBudgetTemplateInput.mapFields(
-        FxStruct_pick([
-          "membershipIdentifier",
-          "privacyBudgetTemplateIdentifier",
-        ]),
+      params: GetPrivacyBudgetTemplateInput.mapFields(
+        pick(["membershipIdentifier", "privacyBudgetTemplateIdentifier"]),
       ),
     },
-    input: Schemas_GetPrivacyBudgetTemplateInput,
-    output: Schemas_GetPrivacyBudgetTemplateResponseContent,
+    input: GetPrivacyBudgetTemplateInput,
+    output: GetPrivacyBudgetTemplateResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1818,12 +1775,12 @@ const getProtectedJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetProtectedJobInput.mapFields(
-        FxStruct_pick(["protectedJobIdentifier", "membershipIdentifier"]),
+      params: GetProtectedJobInput.mapFields(
+        pick(["protectedJobIdentifier", "membershipIdentifier"]),
       ),
     },
-    input: Schemas_GetProtectedJobInput,
-    output: Schemas_GetProtectedJobResponseContent,
+    input: GetProtectedJobInput,
+    output: GetProtectedJobResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1842,12 +1799,12 @@ const getProtectedQueryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetProtectedQueryInput.mapFields(
-        FxStruct_pick(["protectedQueryIdentifier", "membershipIdentifier"]),
+      params: GetProtectedQueryInput.mapFields(
+        pick(["protectedQueryIdentifier", "membershipIdentifier"]),
       ),
     },
-    input: Schemas_GetProtectedQueryInput,
-    output: Schemas_GetProtectedQueryResponseContent,
+    input: GetProtectedQueryInput,
+    output: GetProtectedQueryResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1866,12 +1823,12 @@ const getSchemaOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSchemaInput.mapFields(
-        FxStruct_pick(["name", "collaborationIdentifier"]),
+      params: GetSchemaInput.mapFields(
+        pick(["name", "collaborationIdentifier"]),
       ),
     },
-    input: Schemas_GetSchemaInput,
-    output: Schemas_GetSchemaResponseContent,
+    input: GetSchemaInput,
+    output: GetSchemaResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1890,12 +1847,12 @@ const getSchemaAnalysisRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSchemaAnalysisRuleInput.mapFields(
-        FxStruct_pick(["name", "collaborationIdentifier", "type"]),
+      params: GetSchemaAnalysisRuleInput.mapFields(
+        pick(["name", "collaborationIdentifier", "type"]),
       ),
     },
-    input: Schemas_GetSchemaAnalysisRuleInput,
-    output: Schemas_GetSchemaAnalysisRuleResponseContent,
+    input: GetSchemaAnalysisRuleInput,
+    output: GetSchemaAnalysisRuleResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1918,20 +1875,15 @@ const listAnalysisLogExportsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAnalysisLogExportsInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: ListAnalysisLogExportsInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      query: Schemas_ListAnalysisLogExportsInput.mapFields(
-        FxStruct_pick([
-          "nextToken",
-          "maxResults",
-          "analysisIdentifier",
-          "status",
-        ]),
+      query: ListAnalysisLogExportsInput.mapFields(
+        pick(["nextToken", "maxResults", "analysisIdentifier", "status"]),
       ),
     },
-    input: Schemas_ListAnalysisLogExportsInput,
-    output: Schemas_ListAnalysisLogExportsResponseContent,
+    input: ListAnalysisLogExportsInput,
+    output: ListAnalysisLogExportsResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1954,15 +1906,15 @@ const listAnalysisTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAnalysisTemplatesInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: ListAnalysisTemplatesInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      query: Schemas_ListAnalysisTemplatesInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListAnalysisTemplatesInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListAnalysisTemplatesInput,
-    output: Schemas_ListAnalysisTemplatesResponseContent,
+    input: ListAnalysisTemplatesInput,
+    output: ListAnalysisTemplatesResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -1985,15 +1937,15 @@ const listCollaborationAnalysisTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListCollaborationAnalysisTemplatesInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier"]),
+      params: ListCollaborationAnalysisTemplatesInput.mapFields(
+        pick(["collaborationIdentifier"]),
       ),
-      query: Schemas_ListCollaborationAnalysisTemplatesInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListCollaborationAnalysisTemplatesInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListCollaborationAnalysisTemplatesInput,
-    output: Schemas_ListCollaborationAnalysisTemplatesResponseContent,
+    input: ListCollaborationAnalysisTemplatesInput,
+    output: ListCollaborationAnalysisTemplatesResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2016,15 +1968,15 @@ const listCollaborationChangeRequestsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListCollaborationChangeRequestsInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier"]),
+      params: ListCollaborationChangeRequestsInput.mapFields(
+        pick(["collaborationIdentifier"]),
       ),
-      query: Schemas_ListCollaborationChangeRequestsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "status"]),
+      query: ListCollaborationChangeRequestsInput.mapFields(
+        pick(["nextToken", "maxResults", "status"]),
       ),
     },
-    input: Schemas_ListCollaborationChangeRequestsInput,
-    output: Schemas_ListCollaborationChangeRequestsResponseContent,
+    input: ListCollaborationChangeRequestsInput,
+    output: ListCollaborationChangeRequestsResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2048,17 +2000,16 @@ const listCollaborationConfiguredAudienceModelAssociationsOperation = () =>
     },
     requestFields: {
       params:
-        Schemas_ListCollaborationConfiguredAudienceModelAssociationsInput.mapFields(
-          FxStruct_pick(["collaborationIdentifier"]),
+        ListCollaborationConfiguredAudienceModelAssociationsInput.mapFields(
+          pick(["collaborationIdentifier"]),
         ),
       query:
-        Schemas_ListCollaborationConfiguredAudienceModelAssociationsInput.mapFields(
-          FxStruct_pick(["nextToken", "maxResults"]),
+        ListCollaborationConfiguredAudienceModelAssociationsInput.mapFields(
+          pick(["nextToken", "maxResults"]),
         ),
     },
-    input: Schemas_ListCollaborationConfiguredAudienceModelAssociationsInput,
-    output:
-      Schemas_ListCollaborationConfiguredAudienceModelAssociationsResponseContent,
+    input: ListCollaborationConfiguredAudienceModelAssociationsInput,
+    output: ListCollaborationConfiguredAudienceModelAssociationsResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2081,15 +2032,15 @@ const listCollaborationIdNamespaceAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListCollaborationIdNamespaceAssociationsInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier"]),
+      params: ListCollaborationIdNamespaceAssociationsInput.mapFields(
+        pick(["collaborationIdentifier"]),
       ),
-      query: Schemas_ListCollaborationIdNamespaceAssociationsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListCollaborationIdNamespaceAssociationsInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListCollaborationIdNamespaceAssociationsInput,
-    output: Schemas_ListCollaborationIdNamespaceAssociationsResponseContent,
+    input: ListCollaborationIdNamespaceAssociationsInput,
+    output: ListCollaborationIdNamespaceAssociationsResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2112,15 +2063,15 @@ const listCollaborationPrivacyBudgetTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListCollaborationPrivacyBudgetTemplatesInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier"]),
+      params: ListCollaborationPrivacyBudgetTemplatesInput.mapFields(
+        pick(["collaborationIdentifier"]),
       ),
-      query: Schemas_ListCollaborationPrivacyBudgetTemplatesInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListCollaborationPrivacyBudgetTemplatesInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListCollaborationPrivacyBudgetTemplatesInput,
-    output: Schemas_ListCollaborationPrivacyBudgetTemplatesResponseContent,
+    input: ListCollaborationPrivacyBudgetTemplatesInput,
+    output: ListCollaborationPrivacyBudgetTemplatesResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2143,11 +2094,11 @@ const listCollaborationPrivacyBudgetsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListCollaborationPrivacyBudgetsInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier"]),
+      params: ListCollaborationPrivacyBudgetsInput.mapFields(
+        pick(["collaborationIdentifier"]),
       ),
-      query: Schemas_ListCollaborationPrivacyBudgetsInput.mapFields(
-        FxStruct_pick([
+      query: ListCollaborationPrivacyBudgetsInput.mapFields(
+        pick([
           "privacyBudgetType",
           "maxResults",
           "nextToken",
@@ -2155,8 +2106,8 @@ const listCollaborationPrivacyBudgetsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListCollaborationPrivacyBudgetsInput,
-    output: Schemas_ListCollaborationPrivacyBudgetsResponseContent,
+    input: ListCollaborationPrivacyBudgetsInput,
+    output: ListCollaborationPrivacyBudgetsResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2179,12 +2130,12 @@ const listCollaborationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListCollaborationsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "memberStatus"]),
+      query: ListCollaborationsInput.mapFields(
+        pick(["nextToken", "maxResults", "memberStatus"]),
       ),
     },
-    input: Schemas_ListCollaborationsInput,
-    output: Schemas_ListCollaborationsResponseContent,
+    input: ListCollaborationsInput,
+    output: ListCollaborationsResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2206,15 +2157,15 @@ const listConfiguredAudienceModelAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListConfiguredAudienceModelAssociationsInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: ListConfiguredAudienceModelAssociationsInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      query: Schemas_ListConfiguredAudienceModelAssociationsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListConfiguredAudienceModelAssociationsInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListConfiguredAudienceModelAssociationsInput,
-    output: Schemas_ListConfiguredAudienceModelAssociationsResponseContent,
+    input: ListConfiguredAudienceModelAssociationsInput,
+    output: ListConfiguredAudienceModelAssociationsResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2237,15 +2188,15 @@ const listConfiguredTableAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListConfiguredTableAssociationsInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: ListConfiguredTableAssociationsInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      query: Schemas_ListConfiguredTableAssociationsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListConfiguredTableAssociationsInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListConfiguredTableAssociationsInput,
-    output: Schemas_ListConfiguredTableAssociationsResponseContent,
+    input: ListConfiguredTableAssociationsInput,
+    output: ListConfiguredTableAssociationsResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2268,12 +2219,12 @@ const listConfiguredTablesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListConfiguredTablesInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListConfiguredTablesInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListConfiguredTablesInput,
-    output: Schemas_ListConfiguredTablesResponseContent,
+    input: ListConfiguredTablesInput,
+    output: ListConfiguredTablesResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2295,15 +2246,15 @@ const listIdMappingTablesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListIdMappingTablesInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: ListIdMappingTablesInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      query: Schemas_ListIdMappingTablesInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListIdMappingTablesInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListIdMappingTablesInput,
-    output: Schemas_ListIdMappingTablesResponseContent,
+    input: ListIdMappingTablesInput,
+    output: ListIdMappingTablesResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2326,15 +2277,15 @@ const listIdNamespaceAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListIdNamespaceAssociationsInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: ListIdNamespaceAssociationsInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      query: Schemas_ListIdNamespaceAssociationsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListIdNamespaceAssociationsInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListIdNamespaceAssociationsInput,
-    output: Schemas_ListIdNamespaceAssociationsResponseContent,
+    input: ListIdNamespaceAssociationsInput,
+    output: ListIdNamespaceAssociationsResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2357,15 +2308,15 @@ const listIntermediateTableVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListIntermediateTableVersionsInput.mapFields(
-        FxStruct_pick(["intermediateTableIdentifier", "membershipIdentifier"]),
+      params: ListIntermediateTableVersionsInput.mapFields(
+        pick(["intermediateTableIdentifier", "membershipIdentifier"]),
       ),
-      query: Schemas_ListIntermediateTableVersionsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListIntermediateTableVersionsInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListIntermediateTableVersionsInput,
-    output: Schemas_ListIntermediateTableVersionsResponseContent,
+    input: ListIntermediateTableVersionsInput,
+    output: ListIntermediateTableVersionsResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2388,15 +2339,15 @@ const listIntermediateTablesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListIntermediateTablesInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: ListIntermediateTablesInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      query: Schemas_ListIntermediateTablesInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListIntermediateTablesInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListIntermediateTablesInput,
-    output: Schemas_ListIntermediateTablesResponseContent,
+    input: ListIntermediateTablesInput,
+    output: ListIntermediateTablesResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2419,15 +2370,11 @@ const listMembersOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListMembersInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier"]),
-      ),
-      query: Schemas_ListMembersInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
-      ),
+      params: ListMembersInput.mapFields(pick(["collaborationIdentifier"])),
+      query: ListMembersInput.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas_ListMembersInput,
-    output: Schemas_ListMembersResponseContent,
+    input: ListMembersInput,
+    output: ListMembersResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2450,12 +2397,12 @@ const listMembershipsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListMembershipsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "status"]),
+      query: ListMembershipsInput.mapFields(
+        pick(["nextToken", "maxResults", "status"]),
       ),
     },
-    input: Schemas_ListMembershipsInput,
-    output: Schemas_ListMembershipsResponseContent,
+    input: ListMembershipsInput,
+    output: ListMembershipsResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2477,15 +2424,15 @@ const listPrivacyBudgetTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListPrivacyBudgetTemplatesInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: ListPrivacyBudgetTemplatesInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      query: Schemas_ListPrivacyBudgetTemplatesInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListPrivacyBudgetTemplatesInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListPrivacyBudgetTemplatesInput,
-    output: Schemas_ListPrivacyBudgetTemplatesResponseContent,
+    input: ListPrivacyBudgetTemplatesInput,
+    output: ListPrivacyBudgetTemplatesResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2508,11 +2455,9 @@ const listPrivacyBudgetsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListPrivacyBudgetsInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
-      ),
-      query: Schemas_ListPrivacyBudgetsInput.mapFields(
-        FxStruct_pick([
+      params: ListPrivacyBudgetsInput.mapFields(pick(["membershipIdentifier"])),
+      query: ListPrivacyBudgetsInput.mapFields(
+        pick([
           "privacyBudgetType",
           "nextToken",
           "maxResults",
@@ -2520,8 +2465,8 @@ const listPrivacyBudgetsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListPrivacyBudgetsInput,
-    output: Schemas_ListPrivacyBudgetsResponseContent,
+    input: ListPrivacyBudgetsInput,
+    output: ListPrivacyBudgetsResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2544,15 +2489,13 @@ const listProtectedJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListProtectedJobsInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
-      ),
-      query: Schemas_ListProtectedJobsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "status"]),
+      params: ListProtectedJobsInput.mapFields(pick(["membershipIdentifier"])),
+      query: ListProtectedJobsInput.mapFields(
+        pick(["nextToken", "maxResults", "status"]),
       ),
     },
-    input: Schemas_ListProtectedJobsInput,
-    output: Schemas_ListProtectedJobsResponseContent,
+    input: ListProtectedJobsInput,
+    output: ListProtectedJobsResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2575,15 +2518,15 @@ const listProtectedQueriesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListProtectedQueriesInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: ListProtectedQueriesInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      query: Schemas_ListProtectedQueriesInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "status"]),
+      query: ListProtectedQueriesInput.mapFields(
+        pick(["nextToken", "maxResults", "status"]),
       ),
     },
-    input: Schemas_ListProtectedQueriesInput,
-    output: Schemas_ListProtectedQueriesResponseContent,
+    input: ListProtectedQueriesInput,
+    output: ListProtectedQueriesResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2606,15 +2549,13 @@ const listSchemasOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListSchemasInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier"]),
-      ),
-      query: Schemas_ListSchemasInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "schemaType"]),
+      params: ListSchemasInput.mapFields(pick(["collaborationIdentifier"])),
+      query: ListSchemasInput.mapFields(
+        pick(["nextToken", "maxResults", "schemaType"]),
       ),
     },
-    input: Schemas_ListSchemasInput,
-    output: Schemas_ListSchemasResponseContent,
+    input: ListSchemasInput,
+    output: ListSchemasResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2633,12 +2574,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceInput.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceInput,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceResponseContent,
     errors: [
       cleanRoomsErrorResourceNotFoundException,
       cleanRoomsErrorValidationException,
@@ -2654,15 +2593,13 @@ const populateIdMappingTableOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PopulateIdMappingTableInput.mapFields(
-        FxStruct_pick(["idMappingTableIdentifier", "membershipIdentifier"]),
+      params: PopulateIdMappingTableInput.mapFields(
+        pick(["idMappingTableIdentifier", "membershipIdentifier"]),
       ),
-      payload: Schemas_PopulateIdMappingTableInput.mapFields(
-        FxStruct_pick(["jobType"]),
-      ),
+      payload: PopulateIdMappingTableInput.mapFields(pick(["jobType"])),
     },
-    input: Schemas_PopulateIdMappingTableInput,
-    output: Schemas_PopulateIdMappingTableResponseContent,
+    input: PopulateIdMappingTableInput,
+    output: PopulateIdMappingTableResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -2683,19 +2620,15 @@ const populateIntermediateTableOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PopulateIntermediateTableInput.mapFields(
-        FxStruct_pick(["intermediateTableIdentifier", "membershipIdentifier"]),
+      params: PopulateIntermediateTableInput.mapFields(
+        pick(["intermediateTableIdentifier", "membershipIdentifier"]),
       ),
-      payload: Schemas_PopulateIntermediateTableInput.mapFields(
-        FxStruct_pick([
-          "computeConfiguration",
-          "analysisPayerAccountId",
-          "parameters",
-        ]),
+      payload: PopulateIntermediateTableInput.mapFields(
+        pick(["computeConfiguration", "analysisPayerAccountId", "parameters"]),
       ),
     },
-    input: Schemas_PopulateIntermediateTableInput,
-    output: Schemas_PopulateIntermediateTableResponseContent,
+    input: PopulateIntermediateTableInput,
+    output: PopulateIntermediateTableResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -2716,15 +2649,13 @@ const previewPrivacyImpactOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PreviewPrivacyImpactInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: PreviewPrivacyImpactInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      payload: Schemas_PreviewPrivacyImpactInput.mapFields(
-        FxStruct_pick(["parameters"]),
-      ),
+      payload: PreviewPrivacyImpactInput.mapFields(pick(["parameters"])),
     },
-    input: Schemas_PreviewPrivacyImpactInput,
-    output: Schemas_PreviewPrivacyImpactResponseContent,
+    input: PreviewPrivacyImpactInput,
+    output: PreviewPrivacyImpactResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2743,15 +2674,15 @@ const startAnalysisLogExportOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartAnalysisLogExportInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: StartAnalysisLogExportInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      payload: Schemas_StartAnalysisLogExportInput.mapFields(
-        FxStruct_pick(["resultConfiguration", "analysisId", "analysisType"]),
+      payload: StartAnalysisLogExportInput.mapFields(
+        pick(["resultConfiguration", "analysisId", "analysisType"]),
       ),
     },
-    input: Schemas_StartAnalysisLogExportInput,
-    output: Schemas_StartAnalysisLogExportResponseContent,
+    input: StartAnalysisLogExportInput,
+    output: StartAnalysisLogExportResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2771,11 +2702,9 @@ const startProtectedJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartProtectedJobInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
-      ),
-      payload: Schemas_StartProtectedJobInput.mapFields(
-        FxStruct_pick([
+      params: StartProtectedJobInput.mapFields(pick(["membershipIdentifier"])),
+      payload: StartProtectedJobInput.mapFields(
+        pick([
           "resultConfiguration",
           "jobComputePayerAccountId",
           "computeConfiguration",
@@ -2784,8 +2713,8 @@ const startProtectedJobOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartProtectedJobInput,
-    output: Schemas_StartProtectedJobResponseContent,
+    input: StartProtectedJobInput,
+    output: StartProtectedJobResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2805,11 +2734,11 @@ const startProtectedQueryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartProtectedQueryInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
+      params: StartProtectedQueryInput.mapFields(
+        pick(["membershipIdentifier"]),
       ),
-      payload: Schemas_StartProtectedQueryInput.mapFields(
-        FxStruct_pick([
+      payload: StartProtectedQueryInput.mapFields(
+        pick([
           "resultConfiguration",
           "computeConfiguration",
           "sqlParameters",
@@ -2818,8 +2747,8 @@ const startProtectedQueryOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartProtectedQueryInput,
-    output: Schemas_StartProtectedQueryResponseContent,
+    input: StartProtectedQueryInput,
+    output: StartProtectedQueryResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2839,13 +2768,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceInput.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceInput.mapFields(pick(["resourceArn"])),
+      payload: TagResourceInput.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceInput,
+    output: Empty(200),
     errors: [
       cleanRoomsErrorResourceNotFoundException,
       cleanRoomsErrorValidationException,
@@ -2861,13 +2788,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceInput.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceInput.mapFields(pick(["resourceArn"])),
+      query: UntagResourceInput.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceInput,
+    output: Empty(200),
     errors: [
       cleanRoomsErrorResourceNotFoundException,
       cleanRoomsErrorValidationException,
@@ -2883,15 +2808,13 @@ const updateAnalysisTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAnalysisTemplateInput.mapFields(
-        FxStruct_pick(["analysisTemplateIdentifier", "membershipIdentifier"]),
+      params: UpdateAnalysisTemplateInput.mapFields(
+        pick(["analysisTemplateIdentifier", "membershipIdentifier"]),
       ),
-      payload: Schemas_UpdateAnalysisTemplateInput.mapFields(
-        FxStruct_pick(["description"]),
-      ),
+      payload: UpdateAnalysisTemplateInput.mapFields(pick(["description"])),
     },
-    input: Schemas_UpdateAnalysisTemplateInput,
-    output: Schemas_UpdateAnalysisTemplateResponseContent,
+    input: UpdateAnalysisTemplateInput,
+    output: UpdateAnalysisTemplateResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2910,15 +2833,15 @@ const updateCollaborationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCollaborationInput.mapFields(
-        FxStruct_pick(["collaborationIdentifier"]),
+      params: UpdateCollaborationInput.mapFields(
+        pick(["collaborationIdentifier"]),
       ),
-      payload: Schemas_UpdateCollaborationInput.mapFields(
-        FxStruct_pick(["name", "description", "analyticsEngine"]),
+      payload: UpdateCollaborationInput.mapFields(
+        pick(["name", "description", "analyticsEngine"]),
       ),
     },
-    input: Schemas_UpdateCollaborationInput,
-    output: Schemas_UpdateCollaborationResponseContent,
+    input: UpdateCollaborationInput,
+    output: UpdateCollaborationResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2936,15 +2859,15 @@ const updateCollaborationChangeRequestOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCollaborationChangeRequestInput.mapFields(
-        FxStruct_pick(["changeRequestIdentifier", "collaborationIdentifier"]),
+      params: UpdateCollaborationChangeRequestInput.mapFields(
+        pick(["changeRequestIdentifier", "collaborationIdentifier"]),
       ),
-      payload: Schemas_UpdateCollaborationChangeRequestInput.mapFields(
-        FxStruct_pick(["action"]),
+      payload: UpdateCollaborationChangeRequestInput.mapFields(
+        pick(["action"]),
       ),
     },
-    input: Schemas_UpdateCollaborationChangeRequestInput,
-    output: Schemas_UpdateCollaborationChangeRequestResponseContent,
+    input: UpdateCollaborationChangeRequestInput,
+    output: UpdateCollaborationChangeRequestResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -2964,18 +2887,18 @@ const updateConfiguredAudienceModelAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateConfiguredAudienceModelAssociationInput.mapFields(
-        FxStruct_pick([
+      params: UpdateConfiguredAudienceModelAssociationInput.mapFields(
+        pick([
           "membershipIdentifier",
           "configuredAudienceModelAssociationIdentifier",
         ]),
       ),
-      payload: Schemas_UpdateConfiguredAudienceModelAssociationInput.mapFields(
-        FxStruct_pick(["name", "description"]),
+      payload: UpdateConfiguredAudienceModelAssociationInput.mapFields(
+        pick(["name", "description"]),
       ),
     },
-    input: Schemas_UpdateConfiguredAudienceModelAssociationInput,
-    output: Schemas_UpdateConfiguredAudienceModelAssociationResponseContent,
+    input: UpdateConfiguredAudienceModelAssociationInput,
+    output: UpdateConfiguredAudienceModelAssociationResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -2994,11 +2917,11 @@ const updateConfiguredTableOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateConfiguredTableInput.mapFields(
-        FxStruct_pick(["configuredTableIdentifier"]),
+      params: UpdateConfiguredTableInput.mapFields(
+        pick(["configuredTableIdentifier"]),
       ),
-      payload: Schemas_UpdateConfiguredTableInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateConfiguredTableInput.mapFields(
+        pick([
           "tableReference",
           "analysisMethod",
           "selectedAnalysisMethods",
@@ -3008,8 +2931,8 @@ const updateConfiguredTableOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateConfiguredTableInput,
-    output: Schemas_UpdateConfiguredTableResponseContent,
+    input: UpdateConfiguredTableInput,
+    output: UpdateConfiguredTableResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -3030,15 +2953,15 @@ const updateConfiguredTableAnalysisRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateConfiguredTableAnalysisRuleInput.mapFields(
-        FxStruct_pick(["configuredTableIdentifier", "analysisRuleType"]),
+      params: UpdateConfiguredTableAnalysisRuleInput.mapFields(
+        pick(["configuredTableIdentifier", "analysisRuleType"]),
       ),
-      payload: Schemas_UpdateConfiguredTableAnalysisRuleInput.mapFields(
-        FxStruct_pick(["analysisRulePolicy"]),
+      payload: UpdateConfiguredTableAnalysisRuleInput.mapFields(
+        pick(["analysisRulePolicy"]),
       ),
     },
-    input: Schemas_UpdateConfiguredTableAnalysisRuleInput,
-    output: Schemas_UpdateConfiguredTableAnalysisRuleResponseContent,
+    input: UpdateConfiguredTableAnalysisRuleInput,
+    output: UpdateConfiguredTableAnalysisRuleResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -3059,18 +2982,15 @@ const updateConfiguredTableAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateConfiguredTableAssociationInput.mapFields(
-        FxStruct_pick([
-          "membershipIdentifier",
-          "configuredTableAssociationIdentifier",
-        ]),
+      params: UpdateConfiguredTableAssociationInput.mapFields(
+        pick(["membershipIdentifier", "configuredTableAssociationIdentifier"]),
       ),
-      payload: Schemas_UpdateConfiguredTableAssociationInput.mapFields(
-        FxStruct_pick(["roleArn", "description"]),
+      payload: UpdateConfiguredTableAssociationInput.mapFields(
+        pick(["roleArn", "description"]),
       ),
     },
-    input: Schemas_UpdateConfiguredTableAssociationInput,
-    output: Schemas_UpdateConfiguredTableAssociationResponseContent,
+    input: UpdateConfiguredTableAssociationInput,
+    output: UpdateConfiguredTableAssociationResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -3090,21 +3010,19 @@ const updateConfiguredTableAssociationAnalysisRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params:
-        Schemas_UpdateConfiguredTableAssociationAnalysisRuleInput.mapFields(
-          FxStruct_pick([
-            "membershipIdentifier",
-            "configuredTableAssociationIdentifier",
-            "analysisRuleType",
-          ]),
-        ),
-      payload:
-        Schemas_UpdateConfiguredTableAssociationAnalysisRuleInput.mapFields(
-          FxStruct_pick(["analysisRulePolicy"]),
-        ),
+      params: UpdateConfiguredTableAssociationAnalysisRuleInput.mapFields(
+        pick([
+          "membershipIdentifier",
+          "configuredTableAssociationIdentifier",
+          "analysisRuleType",
+        ]),
+      ),
+      payload: UpdateConfiguredTableAssociationAnalysisRuleInput.mapFields(
+        pick(["analysisRulePolicy"]),
+      ),
     },
-    input: Schemas_UpdateConfiguredTableAssociationAnalysisRuleInput,
-    output: Schemas_UpdateConfiguredTableAssociationAnalysisRuleResponseContent,
+    input: UpdateConfiguredTableAssociationAnalysisRuleInput,
+    output: UpdateConfiguredTableAssociationAnalysisRuleResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -3124,15 +3042,15 @@ const updateIdMappingTableOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateIdMappingTableInput.mapFields(
-        FxStruct_pick(["idMappingTableIdentifier", "membershipIdentifier"]),
+      params: UpdateIdMappingTableInput.mapFields(
+        pick(["idMappingTableIdentifier", "membershipIdentifier"]),
       ),
-      payload: Schemas_UpdateIdMappingTableInput.mapFields(
-        FxStruct_pick(["kmsKeyArn", "description"]),
+      payload: UpdateIdMappingTableInput.mapFields(
+        pick(["kmsKeyArn", "description"]),
       ),
     },
-    input: Schemas_UpdateIdMappingTableInput,
-    output: Schemas_UpdateIdMappingTableResponseContent,
+    input: UpdateIdMappingTableInput,
+    output: UpdateIdMappingTableResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -3151,18 +3069,15 @@ const updateIdNamespaceAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateIdNamespaceAssociationInput.mapFields(
-        FxStruct_pick([
-          "idNamespaceAssociationIdentifier",
-          "membershipIdentifier",
-        ]),
+      params: UpdateIdNamespaceAssociationInput.mapFields(
+        pick(["idNamespaceAssociationIdentifier", "membershipIdentifier"]),
       ),
-      payload: Schemas_UpdateIdNamespaceAssociationInput.mapFields(
-        FxStruct_pick(["idMappingConfig", "name", "description"]),
+      payload: UpdateIdNamespaceAssociationInput.mapFields(
+        pick(["idMappingConfig", "name", "description"]),
       ),
     },
-    input: Schemas_UpdateIdNamespaceAssociationInput,
-    output: Schemas_UpdateIdNamespaceAssociationResponseContent,
+    input: UpdateIdNamespaceAssociationInput,
+    output: UpdateIdNamespaceAssociationResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -3181,15 +3096,15 @@ const updateIntermediateTableOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateIntermediateTableInput.mapFields(
-        FxStruct_pick(["intermediateTableIdentifier", "membershipIdentifier"]),
+      params: UpdateIntermediateTableInput.mapFields(
+        pick(["intermediateTableIdentifier", "membershipIdentifier"]),
       ),
-      payload: Schemas_UpdateIntermediateTableInput.mapFields(
-        FxStruct_pick(["kmsKeyArn", "columns", "description"]),
+      payload: UpdateIntermediateTableInput.mapFields(
+        pick(["kmsKeyArn", "columns", "description"]),
       ),
     },
-    input: Schemas_UpdateIntermediateTableInput,
-    output: Schemas_UpdateIntermediateTableResponseContent,
+    input: UpdateIntermediateTableInput,
+    output: UpdateIntermediateTableResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorInternalServerException,
@@ -3208,19 +3123,19 @@ const updateIntermediateTableAnalysisRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateIntermediateTableAnalysisRuleInput.mapFields(
-        FxStruct_pick([
+      params: UpdateIntermediateTableAnalysisRuleInput.mapFields(
+        pick([
           "intermediateTableIdentifier",
           "membershipIdentifier",
           "analysisRuleType",
         ]),
       ),
-      payload: Schemas_UpdateIntermediateTableAnalysisRuleInput.mapFields(
-        FxStruct_pick(["analysisRulePolicy"]),
+      payload: UpdateIntermediateTableAnalysisRuleInput.mapFields(
+        pick(["analysisRulePolicy"]),
       ),
     },
-    input: Schemas_UpdateIntermediateTableAnalysisRuleInput,
-    output: Schemas_UpdateIntermediateTableAnalysisRuleResponseContent,
+    input: UpdateIntermediateTableAnalysisRuleInput,
+    output: UpdateIntermediateTableAnalysisRuleResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -3240,11 +3155,9 @@ const updateMembershipOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateMembershipInput.mapFields(
-        FxStruct_pick(["membershipIdentifier"]),
-      ),
-      payload: Schemas_UpdateMembershipInput.mapFields(
-        FxStruct_pick([
+      params: UpdateMembershipInput.mapFields(pick(["membershipIdentifier"])),
+      payload: UpdateMembershipInput.mapFields(
+        pick([
           "jobLogStatus",
           "membershipPaymentConfiguration",
           "queryLogStatus",
@@ -3253,8 +3166,8 @@ const updateMembershipOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateMembershipInput,
-    output: Schemas_UpdateMembershipResponseContent,
+    input: UpdateMembershipInput,
+    output: UpdateMembershipResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -3274,18 +3187,15 @@ const updatePrivacyBudgetTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdatePrivacyBudgetTemplateInput.mapFields(
-        FxStruct_pick([
-          "membershipIdentifier",
-          "privacyBudgetTemplateIdentifier",
-        ]),
+      params: UpdatePrivacyBudgetTemplateInput.mapFields(
+        pick(["membershipIdentifier", "privacyBudgetTemplateIdentifier"]),
       ),
-      payload: Schemas_UpdatePrivacyBudgetTemplateInput.mapFields(
-        FxStruct_pick(["privacyBudgetType", "parameters"]),
+      payload: UpdatePrivacyBudgetTemplateInput.mapFields(
+        pick(["privacyBudgetType", "parameters"]),
       ),
     },
-    input: Schemas_UpdatePrivacyBudgetTemplateInput,
-    output: Schemas_UpdatePrivacyBudgetTemplateResponseContent,
+    input: UpdatePrivacyBudgetTemplateInput,
+    output: UpdatePrivacyBudgetTemplateResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -3305,15 +3215,13 @@ const updateProtectedJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateProtectedJobInput.mapFields(
-        FxStruct_pick(["protectedJobIdentifier", "membershipIdentifier"]),
+      params: UpdateProtectedJobInput.mapFields(
+        pick(["protectedJobIdentifier", "membershipIdentifier"]),
       ),
-      payload: Schemas_UpdateProtectedJobInput.mapFields(
-        FxStruct_pick(["targetStatus"]),
-      ),
+      payload: UpdateProtectedJobInput.mapFields(pick(["targetStatus"])),
     },
-    input: Schemas_UpdateProtectedJobInput,
-    output: Schemas_UpdateProtectedJobResponseContent,
+    input: UpdateProtectedJobInput,
+    output: UpdateProtectedJobResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -3333,15 +3241,13 @@ const updateProtectedQueryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateProtectedQueryInput.mapFields(
-        FxStruct_pick(["protectedQueryIdentifier", "membershipIdentifier"]),
+      params: UpdateProtectedQueryInput.mapFields(
+        pick(["protectedQueryIdentifier", "membershipIdentifier"]),
       ),
-      payload: Schemas_UpdateProtectedQueryInput.mapFields(
-        FxStruct_pick(["targetStatus"]),
-      ),
+      payload: UpdateProtectedQueryInput.mapFields(pick(["targetStatus"])),
     },
-    input: Schemas_UpdateProtectedQueryInput,
-    output: Schemas_UpdateProtectedQueryResponseContent,
+    input: UpdateProtectedQueryInput,
+    output: UpdateProtectedQueryResponseContent,
     errors: [
       cleanRoomsErrorAccessDeniedException,
       cleanRoomsErrorConflictException,
@@ -3354,7 +3260,7 @@ const updateProtectedQueryOperation = () =>
 
 /** Retrieves multiple analysis templates within a collaboration by their Amazon Resource Names (ARNs). */
 export const makeBatchGetCollaborationAnalysisTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       batchGetCollaborationAnalysisTemplateOperation(),
     ),
@@ -3362,31 +3268,31 @@ export const makeBatchGetCollaborationAnalysisTemplate = () =>
 
 /** Retrieves multiple schemas by their identifiers. */
 export const makeBatchGetSchema = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(batchGetSchemaOperation()),
   );
 
 /** Retrieves multiple analysis rule schemas. */
 export const makeBatchGetSchemaAnalysisRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(batchGetSchemaAnalysisRuleOperation()),
   );
 
 /** Creates a new analysis template. */
 export const makeCreateAnalysisTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(createAnalysisTemplateOperation()),
   );
 
 /** Creates a new collaboration. */
 export const makeCreateCollaboration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(createCollaborationOperation()),
   );
 
 /** Creates a new change request to modify an existing collaboration. This enables post-creation modifications to collaborations through a structured API-driven approach. */
 export const makeCreateCollaborationChangeRequest = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       createCollaborationChangeRequestOperation(),
     ),
@@ -3394,7 +3300,7 @@ export const makeCreateCollaborationChangeRequest = () =>
 
 /** Provides the details necessary to create a configured audience model association. */
 export const makeCreateConfiguredAudienceModelAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       createConfiguredAudienceModelAssociationOperation(),
     ),
@@ -3402,13 +3308,13 @@ export const makeCreateConfiguredAudienceModelAssociation = () =>
 
 /** Creates a new configured table resource. */
 export const makeCreateConfiguredTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(createConfiguredTableOperation()),
   );
 
 /** Creates a new analysis rule for a configured table. Currently, only one analysis rule can be created for a given configured table. */
 export const makeCreateConfiguredTableAnalysisRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       createConfiguredTableAnalysisRuleOperation(),
     ),
@@ -3416,7 +3322,7 @@ export const makeCreateConfiguredTableAnalysisRule = () =>
 
 /** Creates a configured table association. A configured table association links a configured table with a collaboration. */
 export const makeCreateConfiguredTableAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       createConfiguredTableAssociationOperation(),
     ),
@@ -3424,7 +3330,7 @@ export const makeCreateConfiguredTableAssociation = () =>
 
 /** Creates a new analysis rule for an associated configured table. */
 export const makeCreateConfiguredTableAssociationAnalysisRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       createConfiguredTableAssociationAnalysisRuleOperation(),
     ),
@@ -3432,13 +3338,13 @@ export const makeCreateConfiguredTableAssociationAnalysisRule = () =>
 
 /** Creates an ID mapping table. */
 export const makeCreateIdMappingTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(createIdMappingTableOperation()),
   );
 
 /** Creates an ID namespace association. */
 export const makeCreateIdNamespaceAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       createIdNamespaceAssociationOperation(),
     ),
@@ -3446,13 +3352,13 @@ export const makeCreateIdNamespaceAssociation = () =>
 
 /** Creates an intermediate table in a membership. The intermediate table is owned by the member with the CAN_QUERY ability. To populate the table with results, use PopulateIntermediateTable. */
 export const makeCreateIntermediateTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(createIntermediateTableOperation()),
   );
 
 /** Creates an analysis rule for an intermediate table. Only the CUSTOM analysis rule type is supported. Only the intermediate table owner can call this operation. */
 export const makeCreateIntermediateTableAnalysisRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       createIntermediateTableAnalysisRuleOperation(),
     ),
@@ -3460,13 +3366,13 @@ export const makeCreateIntermediateTableAnalysisRule = () =>
 
 /** Creates a membership for a specific collaboration identifier and joins the collaboration. */
 export const makeCreateMembership = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(createMembershipOperation()),
   );
 
 /** Creates a privacy budget template for a specified collaboration. Each collaboration can have only one privacy budget template. If you need to change the privacy budget template, use the UpdatePrivacyBudgetTemplate operation. */
 export const makeCreatePrivacyBudgetTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       createPrivacyBudgetTemplateOperation(),
     ),
@@ -3474,19 +3380,19 @@ export const makeCreatePrivacyBudgetTemplate = () =>
 
 /** Deletes an analysis template. Success means AWS accepted the request. */
 export const makeDeleteAnalysisTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(deleteAnalysisTemplateOperation()),
   );
 
 /** Deletes a collaboration. It can only be called by the collaboration owner. Success means AWS accepted the request. */
 export const makeDeleteCollaboration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(deleteCollaborationOperation()),
   );
 
 /** Provides the information necessary to delete a configured audience model association. Success means AWS accepted the request. */
 export const makeDeleteConfiguredAudienceModelAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       deleteConfiguredAudienceModelAssociationOperation(),
     ),
@@ -3494,13 +3400,13 @@ export const makeDeleteConfiguredAudienceModelAssociation = () =>
 
 /** Deletes a configured table. Success means AWS accepted the request. */
 export const makeDeleteConfiguredTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(deleteConfiguredTableOperation()),
   );
 
 /** Deletes a configured table analysis rule. Success means AWS accepted the request. */
 export const makeDeleteConfiguredTableAnalysisRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       deleteConfiguredTableAnalysisRuleOperation(),
     ),
@@ -3508,7 +3414,7 @@ export const makeDeleteConfiguredTableAnalysisRule = () =>
 
 /** Deletes a configured table association. Success means AWS accepted the request. */
 export const makeDeleteConfiguredTableAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       deleteConfiguredTableAssociationOperation(),
     ),
@@ -3516,7 +3422,7 @@ export const makeDeleteConfiguredTableAssociation = () =>
 
 /** Deletes an analysis rule for a configured table association. Success means AWS accepted the request. */
 export const makeDeleteConfiguredTableAssociationAnalysisRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       deleteConfiguredTableAssociationAnalysisRuleOperation(),
     ),
@@ -3524,13 +3430,13 @@ export const makeDeleteConfiguredTableAssociationAnalysisRule = () =>
 
 /** Deletes an ID mapping table. Success means AWS accepted the request. */
 export const makeDeleteIdMappingTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(deleteIdMappingTableOperation()),
   );
 
 /** Deletes an ID namespace association. Success means AWS accepted the request. */
 export const makeDeleteIdNamespaceAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       deleteIdNamespaceAssociationOperation(),
     ),
@@ -3538,13 +3444,13 @@ export const makeDeleteIdNamespaceAssociation = () =>
 
 /** Deletes an intermediate table. The delete is idempotent. Only the intermediate table owner can call this operation. Success means AWS accepted the request. */
 export const makeDeleteIntermediateTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(deleteIntermediateTableOperation()),
   );
 
 /** Deletes an analysis rule from an intermediate table. After the analysis rule is deleted, the intermediate table becomes unqueryable until a new analysis rule is attached. Only the intermediate table owner can call this operation. Success means AWS accepted the request. */
 export const makeDeleteIntermediateTableAnalysisRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       deleteIntermediateTableAnalysisRuleOperation(),
     ),
@@ -3552,19 +3458,19 @@ export const makeDeleteIntermediateTableAnalysisRule = () =>
 
 /** Removes the specified member from a collaboration. The removed member is placed in the Removed status and can't interact with the collaboration. The removed member's data is inaccessible to active members of the collaboration. Success means AWS accepted the request. */
 export const makeDeleteMember = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(deleteMemberOperation()),
   );
 
 /** Deletes a specified membership. All resources under a membership must be deleted. Success means AWS accepted the request. */
 export const makeDeleteMembership = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(deleteMembershipOperation()),
   );
 
 /** Deletes a privacy budget template for a specified collaboration. Success means AWS accepted the request. */
 export const makeDeletePrivacyBudgetTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       deletePrivacyBudgetTemplateOperation(),
     ),
@@ -3572,31 +3478,31 @@ export const makeDeletePrivacyBudgetTemplate = () =>
 
 /** Marks an intermediate table as invalid when it references the caller's base table. The data provider (base table owner) calls this operation, not the intermediate table owner. By default, the operation also marks all descendant intermediate tables as invalid. Success means AWS accepted the request. */
 export const makeDisallowIntermediateTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(disallowIntermediateTableOperation()),
   );
 
 /** Returns information about an analysis log export, including its current status and, if the export failed, the reason for the failure. */
 export const makeGetAnalysisLogExport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(getAnalysisLogExportOperation()),
   );
 
 /** Retrieves an analysis template. */
 export const makeGetAnalysisTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(getAnalysisTemplateOperation()),
   );
 
 /** Returns metadata about a collaboration. */
 export const makeGetCollaboration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(getCollaborationOperation()),
   );
 
 /** Retrieves an analysis template within a collaboration. */
 export const makeGetCollaborationAnalysisTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       getCollaborationAnalysisTemplateOperation(),
     ),
@@ -3604,7 +3510,7 @@ export const makeGetCollaborationAnalysisTemplate = () =>
 
 /** Retrieves detailed information about a specific collaboration change request. */
 export const makeGetCollaborationChangeRequest = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       getCollaborationChangeRequestOperation(),
     ),
@@ -3612,7 +3518,7 @@ export const makeGetCollaborationChangeRequest = () =>
 
 /** Retrieves a configured audience model association within a collaboration. */
 export const makeGetCollaborationConfiguredAudienceModelAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       getCollaborationConfiguredAudienceModelAssociationOperation(),
     ),
@@ -3620,7 +3526,7 @@ export const makeGetCollaborationConfiguredAudienceModelAssociation = () =>
 
 /** Retrieves an ID namespace association from a specific collaboration. */
 export const makeGetCollaborationIdNamespaceAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       getCollaborationIdNamespaceAssociationOperation(),
     ),
@@ -3628,7 +3534,7 @@ export const makeGetCollaborationIdNamespaceAssociation = () =>
 
 /** Returns details about a specified privacy budget template. */
 export const makeGetCollaborationPrivacyBudgetTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       getCollaborationPrivacyBudgetTemplateOperation(),
     ),
@@ -3636,7 +3542,7 @@ export const makeGetCollaborationPrivacyBudgetTemplate = () =>
 
 /** Returns information about a configured audience model association. */
 export const makeGetConfiguredAudienceModelAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       getConfiguredAudienceModelAssociationOperation(),
     ),
@@ -3644,13 +3550,13 @@ export const makeGetConfiguredAudienceModelAssociation = () =>
 
 /** Retrieves a configured table. */
 export const makeGetConfiguredTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(getConfiguredTableOperation()),
   );
 
 /** Retrieves a configured table analysis rule. */
 export const makeGetConfiguredTableAnalysisRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       getConfiguredTableAnalysisRuleOperation(),
     ),
@@ -3658,7 +3564,7 @@ export const makeGetConfiguredTableAnalysisRule = () =>
 
 /** Retrieves a configured table association. */
 export const makeGetConfiguredTableAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       getConfiguredTableAssociationOperation(),
     ),
@@ -3666,7 +3572,7 @@ export const makeGetConfiguredTableAssociation = () =>
 
 /** Retrieves the analysis rule for a configured table association. */
 export const makeGetConfiguredTableAssociationAnalysisRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       getConfiguredTableAssociationAnalysisRuleOperation(),
     ),
@@ -3674,25 +3580,25 @@ export const makeGetConfiguredTableAssociationAnalysisRule = () =>
 
 /** Retrieves an ID mapping table. */
 export const makeGetIdMappingTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(getIdMappingTableOperation()),
   );
 
 /** Retrieves an ID namespace association. */
 export const makeGetIdNamespaceAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(getIdNamespaceAssociationOperation()),
   );
 
 /** Retrieves an intermediate table. Returns the full details of the intermediate table, including schema, table dependencies, inherited constraints, child resources, and status. Only the intermediate table owner can call this operation. */
 export const makeGetIntermediateTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(getIntermediateTableOperation()),
   );
 
 /** Retrieves the analysis rule for an intermediate table. */
 export const makeGetIntermediateTableAnalysisRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       getIntermediateTableAnalysisRuleOperation(),
     ),
@@ -3700,55 +3606,55 @@ export const makeGetIntermediateTableAnalysisRule = () =>
 
 /** Retrieves a specified membership for an identifier. */
 export const makeGetMembership = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(getMembershipOperation()),
   );
 
 /** Returns details for a specified privacy budget template. */
 export const makeGetPrivacyBudgetTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(getPrivacyBudgetTemplateOperation()),
   );
 
 /** Returns job processing metadata. */
 export const makeGetProtectedJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(getProtectedJobOperation()),
   );
 
 /** Returns query processing metadata. */
 export const makeGetProtectedQuery = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(getProtectedQueryOperation()),
   );
 
 /** Retrieves the schema for a relation within a collaboration. */
 export const makeGetSchema = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(getSchemaOperation()),
   );
 
 /** Retrieves a schema analysis rule. */
 export const makeGetSchemaAnalysisRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(getSchemaAnalysisRuleOperation()),
   );
 
 /** Lists analysis log exports, sorted by the most recent export. Results are paginated. Use the nextToken parameter to retrieve additional results. This call returns one page. Use listAnalysisLogExportsPages to read subsequent pages. */
 export const makeListAnalysisLogExports = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(listAnalysisLogExportsOperation()),
   );
 
 /** Lists analysis templates that the caller owns. This call returns one page. Use listAnalysisTemplatesPages to read subsequent pages. */
 export const makeListAnalysisTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(listAnalysisTemplatesOperation()),
   );
 
 /** Lists analysis templates within a collaboration. This call returns one page. Use listCollaborationAnalysisTemplatesPages to read subsequent pages. */
 export const makeListCollaborationAnalysisTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       listCollaborationAnalysisTemplatesOperation(),
     ),
@@ -3756,7 +3662,7 @@ export const makeListCollaborationAnalysisTemplates = () =>
 
 /** Lists all change requests for a collaboration with pagination support. Returns change requests sorted by creation time. This call returns one page. Use listCollaborationChangeRequestsPages to read subsequent pages. */
 export const makeListCollaborationChangeRequests = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       listCollaborationChangeRequestsOperation(),
     ),
@@ -3764,7 +3670,7 @@ export const makeListCollaborationChangeRequests = () =>
 
 /** Lists configured audience model associations within a collaboration. This call returns one page. Use listCollaborationConfiguredAudienceModelAssociationsPages to read subsequent pages. */
 export const makeListCollaborationConfiguredAudienceModelAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       listCollaborationConfiguredAudienceModelAssociationsOperation(),
     ),
@@ -3772,7 +3678,7 @@ export const makeListCollaborationConfiguredAudienceModelAssociations = () =>
 
 /** Returns a list of the ID namespace associations in a collaboration. This call returns one page. Use listCollaborationIdNamespaceAssociationsPages to read subsequent pages. */
 export const makeListCollaborationIdNamespaceAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       listCollaborationIdNamespaceAssociationsOperation(),
     ),
@@ -3780,7 +3686,7 @@ export const makeListCollaborationIdNamespaceAssociations = () =>
 
 /** Returns an array that summarizes each privacy budget template in a specified collaboration. This call returns one page. Use listCollaborationPrivacyBudgetTemplatesPages to read subsequent pages. */
 export const makeListCollaborationPrivacyBudgetTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       listCollaborationPrivacyBudgetTemplatesOperation(),
     ),
@@ -3788,7 +3694,7 @@ export const makeListCollaborationPrivacyBudgetTemplates = () =>
 
 /** Returns an array that summarizes each privacy budget in a specified collaboration. The summary includes the collaboration ARN, creation time, creating account, and privacy budget details. This call returns one page. Use listCollaborationPrivacyBudgetsPages to read subsequent pages. */
 export const makeListCollaborationPrivacyBudgets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       listCollaborationPrivacyBudgetsOperation(),
     ),
@@ -3796,13 +3702,13 @@ export const makeListCollaborationPrivacyBudgets = () =>
 
 /** Lists collaborations the caller owns, is active in, or has been invited to. This call returns one page. Use listCollaborationsPages to read subsequent pages. */
 export const makeListCollaborations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(listCollaborationsOperation()),
   );
 
 /** Lists information about requested configured audience model associations. This call returns one page. Use listConfiguredAudienceModelAssociationsPages to read subsequent pages. */
 export const makeListConfiguredAudienceModelAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       listConfiguredAudienceModelAssociationsOperation(),
     ),
@@ -3810,7 +3716,7 @@ export const makeListConfiguredAudienceModelAssociations = () =>
 
 /** Lists configured table associations for a membership. This call returns one page. Use listConfiguredTableAssociationsPages to read subsequent pages. */
 export const makeListConfiguredTableAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       listConfiguredTableAssociationsOperation(),
     ),
@@ -3818,19 +3724,19 @@ export const makeListConfiguredTableAssociations = () =>
 
 /** Lists configured tables. This call returns one page. Use listConfiguredTablesPages to read subsequent pages. */
 export const makeListConfiguredTables = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(listConfiguredTablesOperation()),
   );
 
 /** Returns a list of ID mapping tables. This call returns one page. Use listIdMappingTablesPages to read subsequent pages. */
 export const makeListIdMappingTables = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(listIdMappingTablesOperation()),
   );
 
 /** Returns a list of ID namespace associations. This call returns one page. Use listIdNamespaceAssociationsPages to read subsequent pages. */
 export const makeListIdNamespaceAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       listIdNamespaceAssociationsOperation(),
     ),
@@ -3838,7 +3744,7 @@ export const makeListIdNamespaceAssociations = () =>
 
 /** Lists the version history of an intermediate table. Each call to PopulateIntermediateTable creates a new version. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listIntermediateTableVersionsPages to read subsequent pages. */
 export const makeListIntermediateTableVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       listIntermediateTableVersionsOperation(),
     ),
@@ -3846,121 +3752,121 @@ export const makeListIntermediateTableVersions = () =>
 
 /** Lists intermediate tables owned by the caller in a membership. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listIntermediateTablesPages to read subsequent pages. */
 export const makeListIntermediateTables = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(listIntermediateTablesOperation()),
   );
 
 /** Lists all members within a collaboration. This call returns one page. Use listMembersPages to read subsequent pages. */
 export const makeListMembers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(listMembersOperation()),
   );
 
 /** Lists all memberships resources within the caller's account. This call returns one page. Use listMembershipsPages to read subsequent pages. */
 export const makeListMemberships = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(listMembershipsOperation()),
   );
 
 /** Returns detailed information about the privacy budget templates in a specified membership. This call returns one page. Use listPrivacyBudgetTemplatesPages to read subsequent pages. */
 export const makeListPrivacyBudgetTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(listPrivacyBudgetTemplatesOperation()),
   );
 
 /** Returns detailed information about the privacy budgets in a specified membership. This call returns one page. Use listPrivacyBudgetsPages to read subsequent pages. */
 export const makeListPrivacyBudgets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(listPrivacyBudgetsOperation()),
   );
 
 /** Lists protected jobs, sorted by most recent job. This call returns one page. Use listProtectedJobsPages to read subsequent pages. */
 export const makeListProtectedJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(listProtectedJobsOperation()),
   );
 
 /** Lists protected queries, sorted by the most recent query. This call returns one page. Use listProtectedQueriesPages to read subsequent pages. */
 export const makeListProtectedQueries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(listProtectedQueriesOperation()),
   );
 
 /** Lists the schemas for relations within a collaboration. This call returns one page. Use listSchemasPages to read subsequent pages. */
 export const makeListSchemas = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(listSchemasOperation()),
   );
 
 /** Lists all of the tags that have been added to a resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(listTagsForResourceOperation()),
   );
 
 /** Defines the information that's necessary to populate an ID mapping table. */
 export const makePopulateIdMappingTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(populateIdMappingTableOperation()),
   );
 
 /** Runs the stored query of an intermediate table and makes the results available for querying. Each call creates a new version. Use GetProtectedQuery with the returned analysis ID to track progress. Only the intermediate table owner can call this operation. */
 export const makePopulateIntermediateTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(populateIntermediateTableOperation()),
   );
 
 /** An estimate of the number of aggregation functions that the member who can query can run given epsilon and noise parameters. */
 export const makePreviewPrivacyImpact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(previewPrivacyImpactOperation()),
   );
 
 /** Starts an export of the Apache Spark logs for a protected query to an Amazon S3 bucket that you own. Use the exported logs to diagnose a query that failed or that ran more slowly than you expected. */
 export const makeStartAnalysisLogExport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(startAnalysisLogExportOperation()),
   );
 
 /** Creates a protected job that is started by Clean Rooms. */
 export const makeStartProtectedJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(startProtectedJobOperation()),
   );
 
 /** Creates a protected query that is started by Clean Rooms. */
 export const makeStartProtectedQuery = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(startProtectedQueryOperation()),
   );
 
 /** Tags a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(tagResourceOperation()),
   );
 
 /** Removes a tag or list of tags from a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(untagResourceOperation()),
   );
 
 /** Updates the analysis template metadata. */
 export const makeUpdateAnalysisTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(updateAnalysisTemplateOperation()),
   );
 
 /** Updates collaboration metadata and can only be called by the collaboration owner. */
 export const makeUpdateCollaboration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(updateCollaborationOperation()),
   );
 
 /** Updates an existing collaboration change request. This operation allows approval actions for pending change requests in collaborations (APPROVE, DENY, CANCEL, COMMIT). */
 export const makeUpdateCollaborationChangeRequest = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       updateCollaborationChangeRequestOperation(),
     ),
@@ -3968,7 +3874,7 @@ export const makeUpdateCollaborationChangeRequest = () =>
 
 /** Provides the details necessary to update a configured audience model association. */
 export const makeUpdateConfiguredAudienceModelAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       updateConfiguredAudienceModelAssociationOperation(),
     ),
@@ -3976,13 +3882,13 @@ export const makeUpdateConfiguredAudienceModelAssociation = () =>
 
 /** Updates a configured table. */
 export const makeUpdateConfiguredTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(updateConfiguredTableOperation()),
   );
 
 /** Updates a configured table analysis rule. */
 export const makeUpdateConfiguredTableAnalysisRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       updateConfiguredTableAnalysisRuleOperation(),
     ),
@@ -3990,7 +3896,7 @@ export const makeUpdateConfiguredTableAnalysisRule = () =>
 
 /** Updates a configured table association. */
 export const makeUpdateConfiguredTableAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       updateConfiguredTableAssociationOperation(),
     ),
@@ -3998,7 +3904,7 @@ export const makeUpdateConfiguredTableAssociation = () =>
 
 /** Updates the analysis rule for a configured table association. */
 export const makeUpdateConfiguredTableAssociationAnalysisRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       updateConfiguredTableAssociationAnalysisRuleOperation(),
     ),
@@ -4006,13 +3912,13 @@ export const makeUpdateConfiguredTableAssociationAnalysisRule = () =>
 
 /** Provides the details that are necessary to update an ID mapping table. */
 export const makeUpdateIdMappingTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(updateIdMappingTableOperation()),
   );
 
 /** Provides the details that are necessary to update an ID namespace association. */
 export const makeUpdateIdNamespaceAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       updateIdNamespaceAssociationOperation(),
     ),
@@ -4020,13 +3926,13 @@ export const makeUpdateIdNamespaceAssociation = () =>
 
 /** Updates an intermediate table. You can update the description, KMS key ARN, and column types of existing columns. Only the intermediate table owner can call this operation. */
 export const makeUpdateIntermediateTable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(updateIntermediateTableOperation()),
   );
 
 /** Updates the analysis rule policy for an intermediate table. Only the intermediate table owner can call this operation. */
 export const makeUpdateIntermediateTableAnalysisRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       updateIntermediateTableAnalysisRuleOperation(),
     ),
@@ -4034,13 +3940,13 @@ export const makeUpdateIntermediateTableAnalysisRule = () =>
 
 /** Updates a membership. */
 export const makeUpdateMembership = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(updateMembershipOperation()),
   );
 
 /** Updates the privacy budget template for the specified collaboration. */
 export const makeUpdatePrivacyBudgetTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(
       updatePrivacyBudgetTemplateOperation(),
     ),
@@ -4048,476 +3954,464 @@ export const makeUpdatePrivacyBudgetTemplate = () =>
 
 /** Updates the processing of a currently running job. */
 export const makeUpdateProtectedJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(updateProtectedJobOperation()),
   );
 
 /** Updates the processing of a currently running query. */
 export const makeUpdateProtectedQuery = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cleanRoomsService)(updateProtectedQueryOperation()),
   );
 
 /** The makeCleanRoomsClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeCleanRoomsClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(cleanRoomsService);
-    const bindOperationPages = aws.bindOperationPages(cleanRoomsService);
-    const listAnalysisLogExportsOperationDefinition =
-      listAnalysisLogExportsOperation();
-    const listAnalysisTemplatesOperationDefinition =
-      listAnalysisTemplatesOperation();
-    const listCollaborationAnalysisTemplatesOperationDefinition =
-      listCollaborationAnalysisTemplatesOperation();
-    const listCollaborationChangeRequestsOperationDefinition =
-      listCollaborationChangeRequestsOperation();
-    const listCollaborationConfiguredAudienceModelAssociationsOperationDefinition =
-      listCollaborationConfiguredAudienceModelAssociationsOperation();
-    const listCollaborationIdNamespaceAssociationsOperationDefinition =
-      listCollaborationIdNamespaceAssociationsOperation();
-    const listCollaborationPrivacyBudgetTemplatesOperationDefinition =
-      listCollaborationPrivacyBudgetTemplatesOperation();
-    const listCollaborationPrivacyBudgetsOperationDefinition =
-      listCollaborationPrivacyBudgetsOperation();
-    const listCollaborationsOperationDefinition = listCollaborationsOperation();
-    const listConfiguredAudienceModelAssociationsOperationDefinition =
-      listConfiguredAudienceModelAssociationsOperation();
-    const listConfiguredTableAssociationsOperationDefinition =
-      listConfiguredTableAssociationsOperation();
-    const listConfiguredTablesOperationDefinition =
-      listConfiguredTablesOperation();
-    const listIdMappingTablesOperationDefinition =
-      listIdMappingTablesOperation();
-    const listIdNamespaceAssociationsOperationDefinition =
-      listIdNamespaceAssociationsOperation();
-    const listIntermediateTableVersionsOperationDefinition =
-      listIntermediateTableVersionsOperation();
-    const listIntermediateTablesOperationDefinition =
-      listIntermediateTablesOperation();
-    const listMembersOperationDefinition = listMembersOperation();
-    const listMembershipsOperationDefinition = listMembershipsOperation();
-    const listPrivacyBudgetTemplatesOperationDefinition =
-      listPrivacyBudgetTemplatesOperation();
-    const listPrivacyBudgetsOperationDefinition = listPrivacyBudgetsOperation();
-    const listProtectedJobsOperationDefinition = listProtectedJobsOperation();
-    const listProtectedQueriesOperationDefinition =
-      listProtectedQueriesOperation();
-    const listSchemasOperationDefinition = listSchemasOperation();
-    return {
-      /** Retrieves multiple analysis templates within a collaboration by their Amazon Resource Names (ARNs). */
-      batchGetCollaborationAnalysisTemplate: bindOperation(
-        batchGetCollaborationAnalysisTemplateOperation(),
-      ),
-      /** Retrieves multiple schemas by their identifiers. */
-      batchGetSchema: bindOperation(batchGetSchemaOperation()),
-      /** Retrieves multiple analysis rule schemas. */
-      batchGetSchemaAnalysisRule: bindOperation(
-        batchGetSchemaAnalysisRuleOperation(),
-      ),
-      /** Creates a new analysis template. */
-      createAnalysisTemplate: bindOperation(createAnalysisTemplateOperation()),
-      /** Creates a new collaboration. */
-      createCollaboration: bindOperation(createCollaborationOperation()),
-      /** Creates a new change request to modify an existing collaboration. This enables post-creation modifications to collaborations through a structured API-driven approach. */
-      createCollaborationChangeRequest: bindOperation(
-        createCollaborationChangeRequestOperation(),
-      ),
-      /** Provides the details necessary to create a configured audience model association. */
-      createConfiguredAudienceModelAssociation: bindOperation(
-        createConfiguredAudienceModelAssociationOperation(),
-      ),
-      /** Creates a new configured table resource. */
-      createConfiguredTable: bindOperation(createConfiguredTableOperation()),
-      /** Creates a new analysis rule for a configured table. Currently, only one analysis rule can be created for a given configured table. */
-      createConfiguredTableAnalysisRule: bindOperation(
-        createConfiguredTableAnalysisRuleOperation(),
-      ),
-      /** Creates a configured table association. A configured table association links a configured table with a collaboration. */
-      createConfiguredTableAssociation: bindOperation(
-        createConfiguredTableAssociationOperation(),
-      ),
-      /** Creates a new analysis rule for an associated configured table. */
-      createConfiguredTableAssociationAnalysisRule: bindOperation(
-        createConfiguredTableAssociationAnalysisRuleOperation(),
-      ),
-      /** Creates an ID mapping table. */
-      createIdMappingTable: bindOperation(createIdMappingTableOperation()),
-      /** Creates an ID namespace association. */
-      createIdNamespaceAssociation: bindOperation(
-        createIdNamespaceAssociationOperation(),
-      ),
-      /** Creates an intermediate table in a membership. The intermediate table is owned by the member with the CAN_QUERY ability. To populate the table with results, use PopulateIntermediateTable. */
-      createIntermediateTable: bindOperation(
-        createIntermediateTableOperation(),
-      ),
-      /** Creates an analysis rule for an intermediate table. Only the CUSTOM analysis rule type is supported. Only the intermediate table owner can call this operation. */
-      createIntermediateTableAnalysisRule: bindOperation(
-        createIntermediateTableAnalysisRuleOperation(),
-      ),
-      /** Creates a membership for a specific collaboration identifier and joins the collaboration. */
-      createMembership: bindOperation(createMembershipOperation()),
-      /** Creates a privacy budget template for a specified collaboration. Each collaboration can have only one privacy budget template. If you need to change the privacy budget template, use the UpdatePrivacyBudgetTemplate operation. */
-      createPrivacyBudgetTemplate: bindOperation(
-        createPrivacyBudgetTemplateOperation(),
-      ),
-      /** Deletes an analysis template. Success means AWS accepted the request. */
-      deleteAnalysisTemplate: bindOperation(deleteAnalysisTemplateOperation()),
-      /** Deletes a collaboration. It can only be called by the collaboration owner. Success means AWS accepted the request. */
-      deleteCollaboration: bindOperation(deleteCollaborationOperation()),
-      /** Provides the information necessary to delete a configured audience model association. Success means AWS accepted the request. */
-      deleteConfiguredAudienceModelAssociation: bindOperation(
-        deleteConfiguredAudienceModelAssociationOperation(),
-      ),
-      /** Deletes a configured table. Success means AWS accepted the request. */
-      deleteConfiguredTable: bindOperation(deleteConfiguredTableOperation()),
-      /** Deletes a configured table analysis rule. Success means AWS accepted the request. */
-      deleteConfiguredTableAnalysisRule: bindOperation(
-        deleteConfiguredTableAnalysisRuleOperation(),
-      ),
-      /** Deletes a configured table association. Success means AWS accepted the request. */
-      deleteConfiguredTableAssociation: bindOperation(
-        deleteConfiguredTableAssociationOperation(),
-      ),
-      /** Deletes an analysis rule for a configured table association. Success means AWS accepted the request. */
-      deleteConfiguredTableAssociationAnalysisRule: bindOperation(
-        deleteConfiguredTableAssociationAnalysisRuleOperation(),
-      ),
-      /** Deletes an ID mapping table. Success means AWS accepted the request. */
-      deleteIdMappingTable: bindOperation(deleteIdMappingTableOperation()),
-      /** Deletes an ID namespace association. Success means AWS accepted the request. */
-      deleteIdNamespaceAssociation: bindOperation(
-        deleteIdNamespaceAssociationOperation(),
-      ),
-      /** Deletes an intermediate table. The delete is idempotent. Only the intermediate table owner can call this operation. Success means AWS accepted the request. */
-      deleteIntermediateTable: bindOperation(
-        deleteIntermediateTableOperation(),
-      ),
-      /** Deletes an analysis rule from an intermediate table. After the analysis rule is deleted, the intermediate table becomes unqueryable until a new analysis rule is attached. Only the intermediate table owner can call this operation. Success means AWS accepted the request. */
-      deleteIntermediateTableAnalysisRule: bindOperation(
-        deleteIntermediateTableAnalysisRuleOperation(),
-      ),
-      /** Removes the specified member from a collaboration. The removed member is placed in the Removed status and can't interact with the collaboration. The removed member's data is inaccessible to active members of the collaboration. Success means AWS accepted the request. */
-      deleteMember: bindOperation(deleteMemberOperation()),
-      /** Deletes a specified membership. All resources under a membership must be deleted. Success means AWS accepted the request. */
-      deleteMembership: bindOperation(deleteMembershipOperation()),
-      /** Deletes a privacy budget template for a specified collaboration. Success means AWS accepted the request. */
-      deletePrivacyBudgetTemplate: bindOperation(
-        deletePrivacyBudgetTemplateOperation(),
-      ),
-      /** Marks an intermediate table as invalid when it references the caller's base table. The data provider (base table owner) calls this operation, not the intermediate table owner. By default, the operation also marks all descendant intermediate tables as invalid. Success means AWS accepted the request. */
-      disallowIntermediateTable: bindOperation(
-        disallowIntermediateTableOperation(),
-      ),
-      /** Returns information about an analysis log export, including its current status and, if the export failed, the reason for the failure. */
-      getAnalysisLogExport: bindOperation(getAnalysisLogExportOperation()),
-      /** Retrieves an analysis template. */
-      getAnalysisTemplate: bindOperation(getAnalysisTemplateOperation()),
-      /** Returns metadata about a collaboration. */
-      getCollaboration: bindOperation(getCollaborationOperation()),
-      /** Retrieves an analysis template within a collaboration. */
-      getCollaborationAnalysisTemplate: bindOperation(
-        getCollaborationAnalysisTemplateOperation(),
-      ),
-      /** Retrieves detailed information about a specific collaboration change request. */
-      getCollaborationChangeRequest: bindOperation(
-        getCollaborationChangeRequestOperation(),
-      ),
-      /** Retrieves a configured audience model association within a collaboration. */
-      getCollaborationConfiguredAudienceModelAssociation: bindOperation(
-        getCollaborationConfiguredAudienceModelAssociationOperation(),
-      ),
-      /** Retrieves an ID namespace association from a specific collaboration. */
-      getCollaborationIdNamespaceAssociation: bindOperation(
-        getCollaborationIdNamespaceAssociationOperation(),
-      ),
-      /** Returns details about a specified privacy budget template. */
-      getCollaborationPrivacyBudgetTemplate: bindOperation(
-        getCollaborationPrivacyBudgetTemplateOperation(),
-      ),
-      /** Returns information about a configured audience model association. */
-      getConfiguredAudienceModelAssociation: bindOperation(
-        getConfiguredAudienceModelAssociationOperation(),
-      ),
-      /** Retrieves a configured table. */
-      getConfiguredTable: bindOperation(getConfiguredTableOperation()),
-      /** Retrieves a configured table analysis rule. */
-      getConfiguredTableAnalysisRule: bindOperation(
-        getConfiguredTableAnalysisRuleOperation(),
-      ),
-      /** Retrieves a configured table association. */
-      getConfiguredTableAssociation: bindOperation(
-        getConfiguredTableAssociationOperation(),
-      ),
-      /** Retrieves the analysis rule for a configured table association. */
-      getConfiguredTableAssociationAnalysisRule: bindOperation(
-        getConfiguredTableAssociationAnalysisRuleOperation(),
-      ),
-      /** Retrieves an ID mapping table. */
-      getIdMappingTable: bindOperation(getIdMappingTableOperation()),
-      /** Retrieves an ID namespace association. */
-      getIdNamespaceAssociation: bindOperation(
-        getIdNamespaceAssociationOperation(),
-      ),
-      /** Retrieves an intermediate table. Returns the full details of the intermediate table, including schema, table dependencies, inherited constraints, child resources, and status. Only the intermediate table owner can call this operation. */
-      getIntermediateTable: bindOperation(getIntermediateTableOperation()),
-      /** Retrieves the analysis rule for an intermediate table. */
-      getIntermediateTableAnalysisRule: bindOperation(
-        getIntermediateTableAnalysisRuleOperation(),
-      ),
-      /** Retrieves a specified membership for an identifier. */
-      getMembership: bindOperation(getMembershipOperation()),
-      /** Returns details for a specified privacy budget template. */
-      getPrivacyBudgetTemplate: bindOperation(
-        getPrivacyBudgetTemplateOperation(),
-      ),
-      /** Returns job processing metadata. */
-      getProtectedJob: bindOperation(getProtectedJobOperation()),
-      /** Returns query processing metadata. */
-      getProtectedQuery: bindOperation(getProtectedQueryOperation()),
-      /** Retrieves the schema for a relation within a collaboration. */
-      getSchema: bindOperation(getSchemaOperation()),
-      /** Retrieves a schema analysis rule. */
-      getSchemaAnalysisRule: bindOperation(getSchemaAnalysisRuleOperation()),
-      /** Lists analysis log exports, sorted by the most recent export. Results are paginated. Use the nextToken parameter to retrieve additional results. This call returns one page. Use listAnalysisLogExportsPages to read subsequent pages. */
-      listAnalysisLogExports: bindOperation(
-        listAnalysisLogExportsOperationDefinition,
-      ),
-      /** Lists analysis templates that the caller owns. This call returns one page. Use listAnalysisTemplatesPages to read subsequent pages. */
-      listAnalysisTemplates: bindOperation(
-        listAnalysisTemplatesOperationDefinition,
-      ),
-      /** Lists analysis templates within a collaboration. This call returns one page. Use listCollaborationAnalysisTemplatesPages to read subsequent pages. */
-      listCollaborationAnalysisTemplates: bindOperation(
-        listCollaborationAnalysisTemplatesOperationDefinition,
-      ),
-      /** Lists all change requests for a collaboration with pagination support. Returns change requests sorted by creation time. This call returns one page. Use listCollaborationChangeRequestsPages to read subsequent pages. */
-      listCollaborationChangeRequests: bindOperation(
-        listCollaborationChangeRequestsOperationDefinition,
-      ),
-      /** Lists configured audience model associations within a collaboration. This call returns one page. Use listCollaborationConfiguredAudienceModelAssociationsPages to read subsequent pages. */
-      listCollaborationConfiguredAudienceModelAssociations: bindOperation(
+export const makeCleanRoomsClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(cleanRoomsService);
+  const bindOperationPages = aws.bindOperationPages(cleanRoomsService);
+  const listAnalysisLogExportsOperationDefinition =
+    listAnalysisLogExportsOperation();
+  const listAnalysisTemplatesOperationDefinition =
+    listAnalysisTemplatesOperation();
+  const listCollaborationAnalysisTemplatesOperationDefinition =
+    listCollaborationAnalysisTemplatesOperation();
+  const listCollaborationChangeRequestsOperationDefinition =
+    listCollaborationChangeRequestsOperation();
+  const listCollaborationConfiguredAudienceModelAssociationsOperationDefinition =
+    listCollaborationConfiguredAudienceModelAssociationsOperation();
+  const listCollaborationIdNamespaceAssociationsOperationDefinition =
+    listCollaborationIdNamespaceAssociationsOperation();
+  const listCollaborationPrivacyBudgetTemplatesOperationDefinition =
+    listCollaborationPrivacyBudgetTemplatesOperation();
+  const listCollaborationPrivacyBudgetsOperationDefinition =
+    listCollaborationPrivacyBudgetsOperation();
+  const listCollaborationsOperationDefinition = listCollaborationsOperation();
+  const listConfiguredAudienceModelAssociationsOperationDefinition =
+    listConfiguredAudienceModelAssociationsOperation();
+  const listConfiguredTableAssociationsOperationDefinition =
+    listConfiguredTableAssociationsOperation();
+  const listConfiguredTablesOperationDefinition =
+    listConfiguredTablesOperation();
+  const listIdMappingTablesOperationDefinition = listIdMappingTablesOperation();
+  const listIdNamespaceAssociationsOperationDefinition =
+    listIdNamespaceAssociationsOperation();
+  const listIntermediateTableVersionsOperationDefinition =
+    listIntermediateTableVersionsOperation();
+  const listIntermediateTablesOperationDefinition =
+    listIntermediateTablesOperation();
+  const listMembersOperationDefinition = listMembersOperation();
+  const listMembershipsOperationDefinition = listMembershipsOperation();
+  const listPrivacyBudgetTemplatesOperationDefinition =
+    listPrivacyBudgetTemplatesOperation();
+  const listPrivacyBudgetsOperationDefinition = listPrivacyBudgetsOperation();
+  const listProtectedJobsOperationDefinition = listProtectedJobsOperation();
+  const listProtectedQueriesOperationDefinition =
+    listProtectedQueriesOperation();
+  const listSchemasOperationDefinition = listSchemasOperation();
+  return {
+    /** Retrieves multiple analysis templates within a collaboration by their Amazon Resource Names (ARNs). */
+    batchGetCollaborationAnalysisTemplate: bindOperation(
+      batchGetCollaborationAnalysisTemplateOperation(),
+    ),
+    /** Retrieves multiple schemas by their identifiers. */
+    batchGetSchema: bindOperation(batchGetSchemaOperation()),
+    /** Retrieves multiple analysis rule schemas. */
+    batchGetSchemaAnalysisRule: bindOperation(
+      batchGetSchemaAnalysisRuleOperation(),
+    ),
+    /** Creates a new analysis template. */
+    createAnalysisTemplate: bindOperation(createAnalysisTemplateOperation()),
+    /** Creates a new collaboration. */
+    createCollaboration: bindOperation(createCollaborationOperation()),
+    /** Creates a new change request to modify an existing collaboration. This enables post-creation modifications to collaborations through a structured API-driven approach. */
+    createCollaborationChangeRequest: bindOperation(
+      createCollaborationChangeRequestOperation(),
+    ),
+    /** Provides the details necessary to create a configured audience model association. */
+    createConfiguredAudienceModelAssociation: bindOperation(
+      createConfiguredAudienceModelAssociationOperation(),
+    ),
+    /** Creates a new configured table resource. */
+    createConfiguredTable: bindOperation(createConfiguredTableOperation()),
+    /** Creates a new analysis rule for a configured table. Currently, only one analysis rule can be created for a given configured table. */
+    createConfiguredTableAnalysisRule: bindOperation(
+      createConfiguredTableAnalysisRuleOperation(),
+    ),
+    /** Creates a configured table association. A configured table association links a configured table with a collaboration. */
+    createConfiguredTableAssociation: bindOperation(
+      createConfiguredTableAssociationOperation(),
+    ),
+    /** Creates a new analysis rule for an associated configured table. */
+    createConfiguredTableAssociationAnalysisRule: bindOperation(
+      createConfiguredTableAssociationAnalysisRuleOperation(),
+    ),
+    /** Creates an ID mapping table. */
+    createIdMappingTable: bindOperation(createIdMappingTableOperation()),
+    /** Creates an ID namespace association. */
+    createIdNamespaceAssociation: bindOperation(
+      createIdNamespaceAssociationOperation(),
+    ),
+    /** Creates an intermediate table in a membership. The intermediate table is owned by the member with the CAN_QUERY ability. To populate the table with results, use PopulateIntermediateTable. */
+    createIntermediateTable: bindOperation(createIntermediateTableOperation()),
+    /** Creates an analysis rule for an intermediate table. Only the CUSTOM analysis rule type is supported. Only the intermediate table owner can call this operation. */
+    createIntermediateTableAnalysisRule: bindOperation(
+      createIntermediateTableAnalysisRuleOperation(),
+    ),
+    /** Creates a membership for a specific collaboration identifier and joins the collaboration. */
+    createMembership: bindOperation(createMembershipOperation()),
+    /** Creates a privacy budget template for a specified collaboration. Each collaboration can have only one privacy budget template. If you need to change the privacy budget template, use the UpdatePrivacyBudgetTemplate operation. */
+    createPrivacyBudgetTemplate: bindOperation(
+      createPrivacyBudgetTemplateOperation(),
+    ),
+    /** Deletes an analysis template. Success means AWS accepted the request. */
+    deleteAnalysisTemplate: bindOperation(deleteAnalysisTemplateOperation()),
+    /** Deletes a collaboration. It can only be called by the collaboration owner. Success means AWS accepted the request. */
+    deleteCollaboration: bindOperation(deleteCollaborationOperation()),
+    /** Provides the information necessary to delete a configured audience model association. Success means AWS accepted the request. */
+    deleteConfiguredAudienceModelAssociation: bindOperation(
+      deleteConfiguredAudienceModelAssociationOperation(),
+    ),
+    /** Deletes a configured table. Success means AWS accepted the request. */
+    deleteConfiguredTable: bindOperation(deleteConfiguredTableOperation()),
+    /** Deletes a configured table analysis rule. Success means AWS accepted the request. */
+    deleteConfiguredTableAnalysisRule: bindOperation(
+      deleteConfiguredTableAnalysisRuleOperation(),
+    ),
+    /** Deletes a configured table association. Success means AWS accepted the request. */
+    deleteConfiguredTableAssociation: bindOperation(
+      deleteConfiguredTableAssociationOperation(),
+    ),
+    /** Deletes an analysis rule for a configured table association. Success means AWS accepted the request. */
+    deleteConfiguredTableAssociationAnalysisRule: bindOperation(
+      deleteConfiguredTableAssociationAnalysisRuleOperation(),
+    ),
+    /** Deletes an ID mapping table. Success means AWS accepted the request. */
+    deleteIdMappingTable: bindOperation(deleteIdMappingTableOperation()),
+    /** Deletes an ID namespace association. Success means AWS accepted the request. */
+    deleteIdNamespaceAssociation: bindOperation(
+      deleteIdNamespaceAssociationOperation(),
+    ),
+    /** Deletes an intermediate table. The delete is idempotent. Only the intermediate table owner can call this operation. Success means AWS accepted the request. */
+    deleteIntermediateTable: bindOperation(deleteIntermediateTableOperation()),
+    /** Deletes an analysis rule from an intermediate table. After the analysis rule is deleted, the intermediate table becomes unqueryable until a new analysis rule is attached. Only the intermediate table owner can call this operation. Success means AWS accepted the request. */
+    deleteIntermediateTableAnalysisRule: bindOperation(
+      deleteIntermediateTableAnalysisRuleOperation(),
+    ),
+    /** Removes the specified member from a collaboration. The removed member is placed in the Removed status and can't interact with the collaboration. The removed member's data is inaccessible to active members of the collaboration. Success means AWS accepted the request. */
+    deleteMember: bindOperation(deleteMemberOperation()),
+    /** Deletes a specified membership. All resources under a membership must be deleted. Success means AWS accepted the request. */
+    deleteMembership: bindOperation(deleteMembershipOperation()),
+    /** Deletes a privacy budget template for a specified collaboration. Success means AWS accepted the request. */
+    deletePrivacyBudgetTemplate: bindOperation(
+      deletePrivacyBudgetTemplateOperation(),
+    ),
+    /** Marks an intermediate table as invalid when it references the caller's base table. The data provider (base table owner) calls this operation, not the intermediate table owner. By default, the operation also marks all descendant intermediate tables as invalid. Success means AWS accepted the request. */
+    disallowIntermediateTable: bindOperation(
+      disallowIntermediateTableOperation(),
+    ),
+    /** Returns information about an analysis log export, including its current status and, if the export failed, the reason for the failure. */
+    getAnalysisLogExport: bindOperation(getAnalysisLogExportOperation()),
+    /** Retrieves an analysis template. */
+    getAnalysisTemplate: bindOperation(getAnalysisTemplateOperation()),
+    /** Returns metadata about a collaboration. */
+    getCollaboration: bindOperation(getCollaborationOperation()),
+    /** Retrieves an analysis template within a collaboration. */
+    getCollaborationAnalysisTemplate: bindOperation(
+      getCollaborationAnalysisTemplateOperation(),
+    ),
+    /** Retrieves detailed information about a specific collaboration change request. */
+    getCollaborationChangeRequest: bindOperation(
+      getCollaborationChangeRequestOperation(),
+    ),
+    /** Retrieves a configured audience model association within a collaboration. */
+    getCollaborationConfiguredAudienceModelAssociation: bindOperation(
+      getCollaborationConfiguredAudienceModelAssociationOperation(),
+    ),
+    /** Retrieves an ID namespace association from a specific collaboration. */
+    getCollaborationIdNamespaceAssociation: bindOperation(
+      getCollaborationIdNamespaceAssociationOperation(),
+    ),
+    /** Returns details about a specified privacy budget template. */
+    getCollaborationPrivacyBudgetTemplate: bindOperation(
+      getCollaborationPrivacyBudgetTemplateOperation(),
+    ),
+    /** Returns information about a configured audience model association. */
+    getConfiguredAudienceModelAssociation: bindOperation(
+      getConfiguredAudienceModelAssociationOperation(),
+    ),
+    /** Retrieves a configured table. */
+    getConfiguredTable: bindOperation(getConfiguredTableOperation()),
+    /** Retrieves a configured table analysis rule. */
+    getConfiguredTableAnalysisRule: bindOperation(
+      getConfiguredTableAnalysisRuleOperation(),
+    ),
+    /** Retrieves a configured table association. */
+    getConfiguredTableAssociation: bindOperation(
+      getConfiguredTableAssociationOperation(),
+    ),
+    /** Retrieves the analysis rule for a configured table association. */
+    getConfiguredTableAssociationAnalysisRule: bindOperation(
+      getConfiguredTableAssociationAnalysisRuleOperation(),
+    ),
+    /** Retrieves an ID mapping table. */
+    getIdMappingTable: bindOperation(getIdMappingTableOperation()),
+    /** Retrieves an ID namespace association. */
+    getIdNamespaceAssociation: bindOperation(
+      getIdNamespaceAssociationOperation(),
+    ),
+    /** Retrieves an intermediate table. Returns the full details of the intermediate table, including schema, table dependencies, inherited constraints, child resources, and status. Only the intermediate table owner can call this operation. */
+    getIntermediateTable: bindOperation(getIntermediateTableOperation()),
+    /** Retrieves the analysis rule for an intermediate table. */
+    getIntermediateTableAnalysisRule: bindOperation(
+      getIntermediateTableAnalysisRuleOperation(),
+    ),
+    /** Retrieves a specified membership for an identifier. */
+    getMembership: bindOperation(getMembershipOperation()),
+    /** Returns details for a specified privacy budget template. */
+    getPrivacyBudgetTemplate: bindOperation(
+      getPrivacyBudgetTemplateOperation(),
+    ),
+    /** Returns job processing metadata. */
+    getProtectedJob: bindOperation(getProtectedJobOperation()),
+    /** Returns query processing metadata. */
+    getProtectedQuery: bindOperation(getProtectedQueryOperation()),
+    /** Retrieves the schema for a relation within a collaboration. */
+    getSchema: bindOperation(getSchemaOperation()),
+    /** Retrieves a schema analysis rule. */
+    getSchemaAnalysisRule: bindOperation(getSchemaAnalysisRuleOperation()),
+    /** Lists analysis log exports, sorted by the most recent export. Results are paginated. Use the nextToken parameter to retrieve additional results. This call returns one page. Use listAnalysisLogExportsPages to read subsequent pages. */
+    listAnalysisLogExports: bindOperation(
+      listAnalysisLogExportsOperationDefinition,
+    ),
+    /** Lists analysis templates that the caller owns. This call returns one page. Use listAnalysisTemplatesPages to read subsequent pages. */
+    listAnalysisTemplates: bindOperation(
+      listAnalysisTemplatesOperationDefinition,
+    ),
+    /** Lists analysis templates within a collaboration. This call returns one page. Use listCollaborationAnalysisTemplatesPages to read subsequent pages. */
+    listCollaborationAnalysisTemplates: bindOperation(
+      listCollaborationAnalysisTemplatesOperationDefinition,
+    ),
+    /** Lists all change requests for a collaboration with pagination support. Returns change requests sorted by creation time. This call returns one page. Use listCollaborationChangeRequestsPages to read subsequent pages. */
+    listCollaborationChangeRequests: bindOperation(
+      listCollaborationChangeRequestsOperationDefinition,
+    ),
+    /** Lists configured audience model associations within a collaboration. This call returns one page. Use listCollaborationConfiguredAudienceModelAssociationsPages to read subsequent pages. */
+    listCollaborationConfiguredAudienceModelAssociations: bindOperation(
+      listCollaborationConfiguredAudienceModelAssociationsOperationDefinition,
+    ),
+    /** Returns a list of the ID namespace associations in a collaboration. This call returns one page. Use listCollaborationIdNamespaceAssociationsPages to read subsequent pages. */
+    listCollaborationIdNamespaceAssociations: bindOperation(
+      listCollaborationIdNamespaceAssociationsOperationDefinition,
+    ),
+    /** Returns an array that summarizes each privacy budget template in a specified collaboration. This call returns one page. Use listCollaborationPrivacyBudgetTemplatesPages to read subsequent pages. */
+    listCollaborationPrivacyBudgetTemplates: bindOperation(
+      listCollaborationPrivacyBudgetTemplatesOperationDefinition,
+    ),
+    /** Returns an array that summarizes each privacy budget in a specified collaboration. The summary includes the collaboration ARN, creation time, creating account, and privacy budget details. This call returns one page. Use listCollaborationPrivacyBudgetsPages to read subsequent pages. */
+    listCollaborationPrivacyBudgets: bindOperation(
+      listCollaborationPrivacyBudgetsOperationDefinition,
+    ),
+    /** Lists collaborations the caller owns, is active in, or has been invited to. This call returns one page. Use listCollaborationsPages to read subsequent pages. */
+    listCollaborations: bindOperation(listCollaborationsOperationDefinition),
+    /** Lists information about requested configured audience model associations. This call returns one page. Use listConfiguredAudienceModelAssociationsPages to read subsequent pages. */
+    listConfiguredAudienceModelAssociations: bindOperation(
+      listConfiguredAudienceModelAssociationsOperationDefinition,
+    ),
+    /** Lists configured table associations for a membership. This call returns one page. Use listConfiguredTableAssociationsPages to read subsequent pages. */
+    listConfiguredTableAssociations: bindOperation(
+      listConfiguredTableAssociationsOperationDefinition,
+    ),
+    /** Lists configured tables. This call returns one page. Use listConfiguredTablesPages to read subsequent pages. */
+    listConfiguredTables: bindOperation(
+      listConfiguredTablesOperationDefinition,
+    ),
+    /** Returns a list of ID mapping tables. This call returns one page. Use listIdMappingTablesPages to read subsequent pages. */
+    listIdMappingTables: bindOperation(listIdMappingTablesOperationDefinition),
+    /** Returns a list of ID namespace associations. This call returns one page. Use listIdNamespaceAssociationsPages to read subsequent pages. */
+    listIdNamespaceAssociations: bindOperation(
+      listIdNamespaceAssociationsOperationDefinition,
+    ),
+    /** Lists the version history of an intermediate table. Each call to PopulateIntermediateTable creates a new version. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listIntermediateTableVersionsPages to read subsequent pages. */
+    listIntermediateTableVersions: bindOperation(
+      listIntermediateTableVersionsOperationDefinition,
+    ),
+    /** Lists intermediate tables owned by the caller in a membership. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listIntermediateTablesPages to read subsequent pages. */
+    listIntermediateTables: bindOperation(
+      listIntermediateTablesOperationDefinition,
+    ),
+    /** Lists all members within a collaboration. This call returns one page. Use listMembersPages to read subsequent pages. */
+    listMembers: bindOperation(listMembersOperationDefinition),
+    /** Lists all memberships resources within the caller's account. This call returns one page. Use listMembershipsPages to read subsequent pages. */
+    listMemberships: bindOperation(listMembershipsOperationDefinition),
+    /** Returns detailed information about the privacy budget templates in a specified membership. This call returns one page. Use listPrivacyBudgetTemplatesPages to read subsequent pages. */
+    listPrivacyBudgetTemplates: bindOperation(
+      listPrivacyBudgetTemplatesOperationDefinition,
+    ),
+    /** Returns detailed information about the privacy budgets in a specified membership. This call returns one page. Use listPrivacyBudgetsPages to read subsequent pages. */
+    listPrivacyBudgets: bindOperation(listPrivacyBudgetsOperationDefinition),
+    /** Lists protected jobs, sorted by most recent job. This call returns one page. Use listProtectedJobsPages to read subsequent pages. */
+    listProtectedJobs: bindOperation(listProtectedJobsOperationDefinition),
+    /** Lists protected queries, sorted by the most recent query. This call returns one page. Use listProtectedQueriesPages to read subsequent pages. */
+    listProtectedQueries: bindOperation(
+      listProtectedQueriesOperationDefinition,
+    ),
+    /** Lists the schemas for relations within a collaboration. This call returns one page. Use listSchemasPages to read subsequent pages. */
+    listSchemas: bindOperation(listSchemasOperationDefinition),
+    /** Lists all of the tags that have been added to a resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Defines the information that's necessary to populate an ID mapping table. */
+    populateIdMappingTable: bindOperation(populateIdMappingTableOperation()),
+    /** Runs the stored query of an intermediate table and makes the results available for querying. Each call creates a new version. Use GetProtectedQuery with the returned analysis ID to track progress. Only the intermediate table owner can call this operation. */
+    populateIntermediateTable: bindOperation(
+      populateIntermediateTableOperation(),
+    ),
+    /** An estimate of the number of aggregation functions that the member who can query can run given epsilon and noise parameters. */
+    previewPrivacyImpact: bindOperation(previewPrivacyImpactOperation()),
+    /** Starts an export of the Apache Spark logs for a protected query to an Amazon S3 bucket that you own. Use the exported logs to diagnose a query that failed or that ran more slowly than you expected. */
+    startAnalysisLogExport: bindOperation(startAnalysisLogExportOperation()),
+    /** Creates a protected job that is started by Clean Rooms. */
+    startProtectedJob: bindOperation(startProtectedJobOperation()),
+    /** Creates a protected query that is started by Clean Rooms. */
+    startProtectedQuery: bindOperation(startProtectedQueryOperation()),
+    /** Tags a resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes a tag or list of tags from a resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the analysis template metadata. */
+    updateAnalysisTemplate: bindOperation(updateAnalysisTemplateOperation()),
+    /** Updates collaboration metadata and can only be called by the collaboration owner. */
+    updateCollaboration: bindOperation(updateCollaborationOperation()),
+    /** Updates an existing collaboration change request. This operation allows approval actions for pending change requests in collaborations (APPROVE, DENY, CANCEL, COMMIT). */
+    updateCollaborationChangeRequest: bindOperation(
+      updateCollaborationChangeRequestOperation(),
+    ),
+    /** Provides the details necessary to update a configured audience model association. */
+    updateConfiguredAudienceModelAssociation: bindOperation(
+      updateConfiguredAudienceModelAssociationOperation(),
+    ),
+    /** Updates a configured table. */
+    updateConfiguredTable: bindOperation(updateConfiguredTableOperation()),
+    /** Updates a configured table analysis rule. */
+    updateConfiguredTableAnalysisRule: bindOperation(
+      updateConfiguredTableAnalysisRuleOperation(),
+    ),
+    /** Updates a configured table association. */
+    updateConfiguredTableAssociation: bindOperation(
+      updateConfiguredTableAssociationOperation(),
+    ),
+    /** Updates the analysis rule for a configured table association. */
+    updateConfiguredTableAssociationAnalysisRule: bindOperation(
+      updateConfiguredTableAssociationAnalysisRuleOperation(),
+    ),
+    /** Provides the details that are necessary to update an ID mapping table. */
+    updateIdMappingTable: bindOperation(updateIdMappingTableOperation()),
+    /** Provides the details that are necessary to update an ID namespace association. */
+    updateIdNamespaceAssociation: bindOperation(
+      updateIdNamespaceAssociationOperation(),
+    ),
+    /** Updates an intermediate table. You can update the description, KMS key ARN, and column types of existing columns. Only the intermediate table owner can call this operation. */
+    updateIntermediateTable: bindOperation(updateIntermediateTableOperation()),
+    /** Updates the analysis rule policy for an intermediate table. Only the intermediate table owner can call this operation. */
+    updateIntermediateTableAnalysisRule: bindOperation(
+      updateIntermediateTableAnalysisRuleOperation(),
+    ),
+    /** Updates a membership. */
+    updateMembership: bindOperation(updateMembershipOperation()),
+    /** Updates the privacy budget template for the specified collaboration. */
+    updatePrivacyBudgetTemplate: bindOperation(
+      updatePrivacyBudgetTemplateOperation(),
+    ),
+    /** Updates the processing of a currently running job. */
+    updateProtectedJob: bindOperation(updateProtectedJobOperation()),
+    /** Updates the processing of a currently running query. */
+    updateProtectedQuery: bindOperation(updateProtectedQueryOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAnalysisLogExportsPages: bindOperationPages(
+      listAnalysisLogExportsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAnalysisTemplatesPages: bindOperationPages(
+      listAnalysisTemplatesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCollaborationAnalysisTemplatesPages: bindOperationPages(
+      listCollaborationAnalysisTemplatesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCollaborationChangeRequestsPages: bindOperationPages(
+      listCollaborationChangeRequestsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCollaborationConfiguredAudienceModelAssociationsPages:
+      bindOperationPages(
         listCollaborationConfiguredAudienceModelAssociationsOperationDefinition,
       ),
-      /** Returns a list of the ID namespace associations in a collaboration. This call returns one page. Use listCollaborationIdNamespaceAssociationsPages to read subsequent pages. */
-      listCollaborationIdNamespaceAssociations: bindOperation(
-        listCollaborationIdNamespaceAssociationsOperationDefinition,
-      ),
-      /** Returns an array that summarizes each privacy budget template in a specified collaboration. This call returns one page. Use listCollaborationPrivacyBudgetTemplatesPages to read subsequent pages. */
-      listCollaborationPrivacyBudgetTemplates: bindOperation(
-        listCollaborationPrivacyBudgetTemplatesOperationDefinition,
-      ),
-      /** Returns an array that summarizes each privacy budget in a specified collaboration. The summary includes the collaboration ARN, creation time, creating account, and privacy budget details. This call returns one page. Use listCollaborationPrivacyBudgetsPages to read subsequent pages. */
-      listCollaborationPrivacyBudgets: bindOperation(
-        listCollaborationPrivacyBudgetsOperationDefinition,
-      ),
-      /** Lists collaborations the caller owns, is active in, or has been invited to. This call returns one page. Use listCollaborationsPages to read subsequent pages. */
-      listCollaborations: bindOperation(listCollaborationsOperationDefinition),
-      /** Lists information about requested configured audience model associations. This call returns one page. Use listConfiguredAudienceModelAssociationsPages to read subsequent pages. */
-      listConfiguredAudienceModelAssociations: bindOperation(
-        listConfiguredAudienceModelAssociationsOperationDefinition,
-      ),
-      /** Lists configured table associations for a membership. This call returns one page. Use listConfiguredTableAssociationsPages to read subsequent pages. */
-      listConfiguredTableAssociations: bindOperation(
-        listConfiguredTableAssociationsOperationDefinition,
-      ),
-      /** Lists configured tables. This call returns one page. Use listConfiguredTablesPages to read subsequent pages. */
-      listConfiguredTables: bindOperation(
-        listConfiguredTablesOperationDefinition,
-      ),
-      /** Returns a list of ID mapping tables. This call returns one page. Use listIdMappingTablesPages to read subsequent pages. */
-      listIdMappingTables: bindOperation(
-        listIdMappingTablesOperationDefinition,
-      ),
-      /** Returns a list of ID namespace associations. This call returns one page. Use listIdNamespaceAssociationsPages to read subsequent pages. */
-      listIdNamespaceAssociations: bindOperation(
-        listIdNamespaceAssociationsOperationDefinition,
-      ),
-      /** Lists the version history of an intermediate table. Each call to PopulateIntermediateTable creates a new version. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listIntermediateTableVersionsPages to read subsequent pages. */
-      listIntermediateTableVersions: bindOperation(
-        listIntermediateTableVersionsOperationDefinition,
-      ),
-      /** Lists intermediate tables owned by the caller in a membership. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listIntermediateTablesPages to read subsequent pages. */
-      listIntermediateTables: bindOperation(
-        listIntermediateTablesOperationDefinition,
-      ),
-      /** Lists all members within a collaboration. This call returns one page. Use listMembersPages to read subsequent pages. */
-      listMembers: bindOperation(listMembersOperationDefinition),
-      /** Lists all memberships resources within the caller's account. This call returns one page. Use listMembershipsPages to read subsequent pages. */
-      listMemberships: bindOperation(listMembershipsOperationDefinition),
-      /** Returns detailed information about the privacy budget templates in a specified membership. This call returns one page. Use listPrivacyBudgetTemplatesPages to read subsequent pages. */
-      listPrivacyBudgetTemplates: bindOperation(
-        listPrivacyBudgetTemplatesOperationDefinition,
-      ),
-      /** Returns detailed information about the privacy budgets in a specified membership. This call returns one page. Use listPrivacyBudgetsPages to read subsequent pages. */
-      listPrivacyBudgets: bindOperation(listPrivacyBudgetsOperationDefinition),
-      /** Lists protected jobs, sorted by most recent job. This call returns one page. Use listProtectedJobsPages to read subsequent pages. */
-      listProtectedJobs: bindOperation(listProtectedJobsOperationDefinition),
-      /** Lists protected queries, sorted by the most recent query. This call returns one page. Use listProtectedQueriesPages to read subsequent pages. */
-      listProtectedQueries: bindOperation(
-        listProtectedQueriesOperationDefinition,
-      ),
-      /** Lists the schemas for relations within a collaboration. This call returns one page. Use listSchemasPages to read subsequent pages. */
-      listSchemas: bindOperation(listSchemasOperationDefinition),
-      /** Lists all of the tags that have been added to a resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Defines the information that's necessary to populate an ID mapping table. */
-      populateIdMappingTable: bindOperation(populateIdMappingTableOperation()),
-      /** Runs the stored query of an intermediate table and makes the results available for querying. Each call creates a new version. Use GetProtectedQuery with the returned analysis ID to track progress. Only the intermediate table owner can call this operation. */
-      populateIntermediateTable: bindOperation(
-        populateIntermediateTableOperation(),
-      ),
-      /** An estimate of the number of aggregation functions that the member who can query can run given epsilon and noise parameters. */
-      previewPrivacyImpact: bindOperation(previewPrivacyImpactOperation()),
-      /** Starts an export of the Apache Spark logs for a protected query to an Amazon S3 bucket that you own. Use the exported logs to diagnose a query that failed or that ran more slowly than you expected. */
-      startAnalysisLogExport: bindOperation(startAnalysisLogExportOperation()),
-      /** Creates a protected job that is started by Clean Rooms. */
-      startProtectedJob: bindOperation(startProtectedJobOperation()),
-      /** Creates a protected query that is started by Clean Rooms. */
-      startProtectedQuery: bindOperation(startProtectedQueryOperation()),
-      /** Tags a resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes a tag or list of tags from a resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the analysis template metadata. */
-      updateAnalysisTemplate: bindOperation(updateAnalysisTemplateOperation()),
-      /** Updates collaboration metadata and can only be called by the collaboration owner. */
-      updateCollaboration: bindOperation(updateCollaborationOperation()),
-      /** Updates an existing collaboration change request. This operation allows approval actions for pending change requests in collaborations (APPROVE, DENY, CANCEL, COMMIT). */
-      updateCollaborationChangeRequest: bindOperation(
-        updateCollaborationChangeRequestOperation(),
-      ),
-      /** Provides the details necessary to update a configured audience model association. */
-      updateConfiguredAudienceModelAssociation: bindOperation(
-        updateConfiguredAudienceModelAssociationOperation(),
-      ),
-      /** Updates a configured table. */
-      updateConfiguredTable: bindOperation(updateConfiguredTableOperation()),
-      /** Updates a configured table analysis rule. */
-      updateConfiguredTableAnalysisRule: bindOperation(
-        updateConfiguredTableAnalysisRuleOperation(),
-      ),
-      /** Updates a configured table association. */
-      updateConfiguredTableAssociation: bindOperation(
-        updateConfiguredTableAssociationOperation(),
-      ),
-      /** Updates the analysis rule for a configured table association. */
-      updateConfiguredTableAssociationAnalysisRule: bindOperation(
-        updateConfiguredTableAssociationAnalysisRuleOperation(),
-      ),
-      /** Provides the details that are necessary to update an ID mapping table. */
-      updateIdMappingTable: bindOperation(updateIdMappingTableOperation()),
-      /** Provides the details that are necessary to update an ID namespace association. */
-      updateIdNamespaceAssociation: bindOperation(
-        updateIdNamespaceAssociationOperation(),
-      ),
-      /** Updates an intermediate table. You can update the description, KMS key ARN, and column types of existing columns. Only the intermediate table owner can call this operation. */
-      updateIntermediateTable: bindOperation(
-        updateIntermediateTableOperation(),
-      ),
-      /** Updates the analysis rule policy for an intermediate table. Only the intermediate table owner can call this operation. */
-      updateIntermediateTableAnalysisRule: bindOperation(
-        updateIntermediateTableAnalysisRuleOperation(),
-      ),
-      /** Updates a membership. */
-      updateMembership: bindOperation(updateMembershipOperation()),
-      /** Updates the privacy budget template for the specified collaboration. */
-      updatePrivacyBudgetTemplate: bindOperation(
-        updatePrivacyBudgetTemplateOperation(),
-      ),
-      /** Updates the processing of a currently running job. */
-      updateProtectedJob: bindOperation(updateProtectedJobOperation()),
-      /** Updates the processing of a currently running query. */
-      updateProtectedQuery: bindOperation(updateProtectedQueryOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAnalysisLogExportsPages: bindOperationPages(
-        listAnalysisLogExportsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAnalysisTemplatesPages: bindOperationPages(
-        listAnalysisTemplatesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCollaborationAnalysisTemplatesPages: bindOperationPages(
-        listCollaborationAnalysisTemplatesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCollaborationChangeRequestsPages: bindOperationPages(
-        listCollaborationChangeRequestsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCollaborationConfiguredAudienceModelAssociationsPages:
-        bindOperationPages(
-          listCollaborationConfiguredAudienceModelAssociationsOperationDefinition,
-        ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCollaborationIdNamespaceAssociationsPages: bindOperationPages(
-        listCollaborationIdNamespaceAssociationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCollaborationPrivacyBudgetTemplatesPages: bindOperationPages(
-        listCollaborationPrivacyBudgetTemplatesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCollaborationPrivacyBudgetsPages: bindOperationPages(
-        listCollaborationPrivacyBudgetsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCollaborationsPages: bindOperationPages(
-        listCollaborationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConfiguredAudienceModelAssociationsPages: bindOperationPages(
-        listConfiguredAudienceModelAssociationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConfiguredTableAssociationsPages: bindOperationPages(
-        listConfiguredTableAssociationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConfiguredTablesPages: bindOperationPages(
-        listConfiguredTablesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listIdMappingTablesPages: bindOperationPages(
-        listIdMappingTablesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listIdNamespaceAssociationsPages: bindOperationPages(
-        listIdNamespaceAssociationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listIntermediateTableVersionsPages: bindOperationPages(
-        listIntermediateTableVersionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listIntermediateTablesPages: bindOperationPages(
-        listIntermediateTablesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMembersPages: bindOperationPages(listMembersOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMembershipsPages: bindOperationPages(
-        listMembershipsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listPrivacyBudgetTemplatesPages: bindOperationPages(
-        listPrivacyBudgetTemplatesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listPrivacyBudgetsPages: bindOperationPages(
-        listPrivacyBudgetsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listProtectedJobsPages: bindOperationPages(
-        listProtectedJobsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listProtectedQueriesPages: bindOperationPages(
-        listProtectedQueriesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSchemasPages: bindOperationPages(listSchemasOperationDefinition),
-    };
-  },
-);
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCollaborationIdNamespaceAssociationsPages: bindOperationPages(
+      listCollaborationIdNamespaceAssociationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCollaborationPrivacyBudgetTemplatesPages: bindOperationPages(
+      listCollaborationPrivacyBudgetTemplatesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCollaborationPrivacyBudgetsPages: bindOperationPages(
+      listCollaborationPrivacyBudgetsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCollaborationsPages: bindOperationPages(
+      listCollaborationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConfiguredAudienceModelAssociationsPages: bindOperationPages(
+      listConfiguredAudienceModelAssociationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConfiguredTableAssociationsPages: bindOperationPages(
+      listConfiguredTableAssociationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConfiguredTablesPages: bindOperationPages(
+      listConfiguredTablesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listIdMappingTablesPages: bindOperationPages(
+      listIdMappingTablesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listIdNamespaceAssociationsPages: bindOperationPages(
+      listIdNamespaceAssociationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listIntermediateTableVersionsPages: bindOperationPages(
+      listIntermediateTableVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listIntermediateTablesPages: bindOperationPages(
+      listIntermediateTablesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMembersPages: bindOperationPages(listMembersOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMembershipsPages: bindOperationPages(
+      listMembershipsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPrivacyBudgetTemplatesPages: bindOperationPages(
+      listPrivacyBudgetTemplatesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPrivacyBudgetsPages: bindOperationPages(
+      listPrivacyBudgetsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listProtectedJobsPages: bindOperationPages(
+      listProtectedJobsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listProtectedQueriesPages: bindOperationPages(
+      listProtectedQueriesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSchemasPages: bindOperationPages(listSchemasOperationDefinition),
+  };
+});

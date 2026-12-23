@@ -1,0 +1,9 @@
+{
+  "serviceName": "CODAAccess",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/coda-access/service/2026-10-07/coda-access-2026-10-07.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "7fef71fd43bf1daf507a1a85e7dcbc516fc3d448fe57abf4fb3c56d35ab75653",
+    "serviceId": "com.amazonaws.codaaccess#CODAAccess_20261007"
+  }
+}

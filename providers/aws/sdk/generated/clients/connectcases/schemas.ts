@@ -4,43 +4,59 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  isUnique,
+  Json,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  isUnique as Schema_isUnique,
-  Json as Schema_Json,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^.*[\\S]$", "u")),
+  isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(?!aws:)[a-zA-Z+-=._:/]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\-\\s]+$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9/_\\-:.]+$", "u")),
+);
+
+const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^.*[\\S]$", "u")),
+);
+
+const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9\\-._/:#=+-]*$", "u")),
+);
+
+const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(?!aws:)[a-zA-Z+-=._:/]+$", "u")),
+);
+
+const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^[a-zA-Z0-9_\\-\\.@:/ ]*[a-zA-Z0-9_\\-\\.@:/]$",
       "u",
@@ -48,26 +64,26 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^([a-zA-Z0-9 _.:/=+\\-@]*)$", "u")),
+const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^([a-zA-Z0-9 _.:/=+\\-@]*)$", "u")),
 );
 
-const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp("^(?![aA][wW][sS]:)[a-zA-Z0-9 _.:/=+\\-@]+$", "u"),
   ),
 );
 
-const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^$|^.*[\\S]$", "u")),
+const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^$|^.*[\\S]$", "u")),
 );
 
-const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9 _.:/=+\\-@]+$", "u")),
+const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9 _.:/=+\\-@]+$", "u")),
 );
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
   }),
 );
@@ -76,10 +92,16 @@ export type AccessDeniedException = {
   readonly message: typeof Schema_String.Type;
 };
 
+export const ConflictException = AccessDeniedException;
+
+export type ConflictException = {
+  readonly message: typeof Schema_String.Type;
+};
+
 export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    retryAfterSeconds: Schema_optionalKey(
+    retryAfterSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -91,7 +113,7 @@ export type InternalServerException = {
 };
 
 export const ResourceNotFoundException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
     resourceId: Schema_String,
     resourceType: Schema_String,
@@ -102,6 +124,12 @@ export type ResourceNotFoundException = {
   readonly message: typeof Schema_String.Type;
   readonly resourceId: typeof Schema_String.Type;
   readonly resourceType: typeof Schema_String.Type;
+};
+
+export const ServiceQuotaExceededException = AccessDeniedException;
+
+export type ServiceQuotaExceededException = {
+  readonly message: typeof Schema_String.Type;
 };
 
 export const ThrottlingException = AccessDeniedException;
@@ -116,22 +144,14 @@ export type ValidationException = {
   readonly message: typeof Schema_String.Type;
 };
 
-export const ServiceQuotaExceededException = AccessDeniedException;
-
-export type ServiceQuotaExceededException = {
-  readonly message: typeof Schema_String.Type;
-};
-
 export const CreateCaseResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     caseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
     ),
-    caseArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+    caseArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
   }),
 );
 
@@ -140,23 +160,11 @@ export type CreateCaseResponseContent = {
   readonly caseArn: typeof Schema_String.Type;
 };
 
-export const ConflictException = AccessDeniedException;
-
-export type ConflictException = {
-  readonly message: typeof Schema_String.Type;
-};
-
 export const CreateCaseRuleResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      caseRuleId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
-      caseRuleArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
+    Struct({
+      caseRuleId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      caseRuleArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     }),
 );
 
@@ -166,11 +174,11 @@ export type CreateCaseRuleResponseContent = {
 };
 
 export const CreateDomainRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
   }),
 );
@@ -180,15 +188,9 @@ export type CreateDomainRequest = {
 };
 
 export const CreateFieldResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fieldId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    fieldArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    fieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    fieldArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
   }),
 );
 
@@ -199,15 +201,9 @@ export type CreateFieldResponseContent = {
 
 export const CreateLayoutResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      layoutId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
-      layoutArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
+    Struct({
+      layoutId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      layoutArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     }),
 );
 
@@ -218,15 +214,9 @@ export type CreateLayoutResponseContent = {
 
 export const CreateRelatedItemResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      relatedItemId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
-      relatedItemArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
+    Struct({
+      relatedItemId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      relatedItemArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     }),
   );
 
@@ -237,15 +227,9 @@ export type CreateRelatedItemResponseContent = {
 
 export const CreateTemplateResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      templateId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
-      templateArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
+    Struct({
+      templateId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      templateArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     }),
 );
 
@@ -254,48 +238,9 @@ export type CreateTemplateResponseContent = {
   readonly templateArn: typeof Schema_String.Type;
 };
 
-export const DeleteCaseRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    caseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-  }),
-);
-
-export type DeleteCaseRequest = {
-  readonly domainId: typeof Schema_String.Type;
-  readonly caseId: typeof Schema_String.Type;
-};
-
-export const DeleteCaseRuleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    caseRuleId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-  }),
-);
-
-export type DeleteCaseRuleRequest = {
-  readonly domainId: typeof Schema_String.Type;
-  readonly caseRuleId: typeof Schema_String.Type;
-};
-
 export const DeleteDomainRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
   }),
 );
 
@@ -303,112 +248,30 @@ export type DeleteDomainRequest = {
   readonly domainId: typeof Schema_String.Type;
 };
 
-export const DeleteFieldRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    fieldId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-  }),
-);
-
-export type DeleteFieldRequest = {
-  readonly domainId: typeof Schema_String.Type;
-  readonly fieldId: typeof Schema_String.Type;
-};
-
-export const DeleteLayoutRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    layoutId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-  }),
-);
-
-export type DeleteLayoutRequest = {
-  readonly domainId: typeof Schema_String.Type;
-  readonly layoutId: typeof Schema_String.Type;
-};
-
-export const DeleteRelatedItemRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    caseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    relatedItemId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-  }),
-);
-
-export type DeleteRelatedItemRequest = {
-  readonly domainId: typeof Schema_String.Type;
-  readonly caseId: typeof Schema_String.Type;
-  readonly relatedItemId: typeof Schema_String.Type;
-};
-
-export const DeleteTemplateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    templateId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-  }),
-);
-
-export type DeleteTemplateRequest = {
-  readonly domainId: typeof Schema_String.Type;
-  readonly templateId: typeof Schema_String.Type;
-};
-
 export const GetCaseAuditEventsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     caseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
     ),
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    maxResults: Schema_optionalKey(
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(25).annotate({
+          isLessThanOrEqualTo(25).annotate({
             expected: "a value less than or equal to 25",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(9000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
       ),
     ),
   }),
@@ -433,45 +296,41 @@ export type GetDomainRequest = {
   readonly domainId: typeof Schema_String.Type;
 };
 
-export const GetLayoutRequest = DeleteLayoutRequest;
+export const GetMergeCasesStatusRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    caseId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
+    ),
+  }),
+);
 
-export type GetLayoutRequest = {
+export type GetMergeCasesStatusRequest = {
   readonly domainId: typeof Schema_String.Type;
-  readonly layoutId: typeof Schema_String.Type;
-};
-
-export const GetTemplateRequest = DeleteTemplateRequest;
-
-export type GetTemplateRequest = {
-  readonly domainId: typeof Schema_String.Type;
-  readonly templateId: typeof Schema_String.Type;
+  readonly caseId: typeof Schema_String.Type;
 };
 
 export const ListCaseRulesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    maxResults: Schema_optionalKey(
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(9000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
       ),
     ),
   }),
@@ -484,34 +343,25 @@ export type ListCaseRulesRequest = {
 };
 
 export const ListCasesForContactRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    contactArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    maxResults: Schema_optionalKey(
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    contactArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(10).annotate({
+          isLessThanOrEqualTo(10).annotate({
             expected: "a value less than or equal to 10",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(9000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
       ),
     ),
   }),
@@ -525,26 +375,23 @@ export type ListCasesForContactRequest = {
 };
 
 export const ListDomainsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxResults: Schema_optionalKey(
+  Struct({
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(10).annotate({
+          isLessThanOrEqualTo(10).annotate({
             expected: "a value less than or equal to 10",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(9000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
       ),
     ),
   }),
@@ -556,40 +403,31 @@ export type ListDomainsRequest = {
 };
 
 export const ListFieldOptionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    fieldId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    maxResults: Schema_optionalKey(
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    fieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(9000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
       ),
     ),
-    values: Schema_optionalKey(
+    values: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(Schema_String.check(Schema_isMaxCodePoints(100))).check(
-          Schema_isMaxLength(1),
+        Schema_Array(Schema_String.check(isMaxCodePoints(100))).check(
+          isMaxLength(1),
         ),
       ),
     ),
@@ -621,11 +459,8 @@ export type ListLayoutsRequest = {
 };
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    arn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
   }),
 );
 
@@ -634,18 +469,15 @@ export type ListTagsForResourceRequest = {
 };
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    arn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     tagKeys: Schema_Array(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
-        schemaPattern_2,
+        isMinLength(1),
+        isMaxCodePoints(128),
+        schemaPattern_6,
       ),
-    ).check(Schema_isMinLength(0), Schema_isMaxLength(50)),
+    ).check(isMinLength(0), isMaxLength(50)),
   }),
 );
 
@@ -654,108 +486,17 @@ export type UntagResourceRequest = {
   readonly tagKeys: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const CaseRuleIdentifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(500)),
-  }).annotate({ identifier: "CaseRuleIdentifier" }),
-);
-
-export type CaseRuleIdentifier = {
-  readonly id: typeof Schema_String.Type;
-};
-
-export const CaseRuleError = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(500)),
-    errorCode: Schema_String,
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-  }).annotate({ identifier: "CaseRuleError" }),
-);
-
-export type CaseRuleError = {
-  readonly id: typeof Schema_String.Type;
-  readonly errorCode: typeof Schema_String.Type;
-  readonly message?: typeof Schema_String.Type;
-};
-
-export const FieldIdentifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(500)),
-  }).annotate({ identifier: "FieldIdentifier" }),
-);
-
-export type FieldIdentifier = {
-  readonly id: typeof Schema_String.Type;
-};
-
-export const FieldError = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(500)),
-    errorCode: Schema_String,
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-  }).annotate({ identifier: "FieldError" }),
-);
-
-export type FieldError = {
-  readonly id: typeof Schema_String.Type;
-  readonly errorCode: typeof Schema_String.Type;
-  readonly message?: typeof Schema_String.Type;
-};
-
-export const FieldOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
-    ),
-    value: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
-    ),
-    active: Schema_Boolean,
-  }).annotate({ identifier: "FieldOption" }),
-);
-
-export type FieldOption = {
-  readonly name: typeof Schema_String.Type;
-  readonly value: typeof Schema_String.Type;
-  readonly active: typeof Schema_Boolean.Type;
-};
-
-export const FieldOptionError = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_String,
-    errorCode: Schema_String,
-    value: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
-    ),
-  }).annotate({ identifier: "FieldOptionError" }),
-);
-
-export type FieldOptionError = {
-  readonly message: typeof Schema_String.Type;
-  readonly errorCode: typeof Schema_String.Type;
-  readonly value: typeof Schema_String.Type;
-};
-
 export const UserUnion = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
-        userArn: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(500),
-        ),
+      Struct({
+        userArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
       }).annotate({ title: "userArn" }),
-      Schema_Struct({
+      Struct({
         customEntity: Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(500),
-          schemaPattern_3,
+          isMinLength(1),
+          isMaxCodePoints(500),
+          schemaPattern_7,
         ),
       }).annotate({ title: "customEntity" }),
     ],
@@ -773,22 +514,144 @@ export type UserUnion =
       readonly customEntity: typeof Schema_String.Type;
     };
 
+export const CaseRuleIdentifier = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    id: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.annotate({ default: "NULL" }).check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+        ),
+      ),
+    ),
+    name: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_4,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "CaseRuleIdentifier" }),
+);
+
+export type CaseRuleIdentifier = {
+  readonly id?: typeof Schema_String.Type;
+  readonly name?: typeof Schema_String.Type;
+};
+
+export const CaseRuleError = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    id: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    errorCode: Schema_String,
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+  }).annotate({ identifier: "CaseRuleError" }),
+);
+
+export type CaseRuleError = {
+  readonly id: typeof Schema_String.Type;
+  readonly errorCode: typeof Schema_String.Type;
+  readonly message?: typeof Schema_String.Type;
+};
+
+export const FieldIdentifier = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    id: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.annotate({ default: "NULL" }).check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+        ),
+      ),
+    ),
+    name: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_4,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "FieldIdentifier" }),
+);
+
+export type FieldIdentifier = {
+  readonly id?: typeof Schema_String.Type;
+  readonly name?: typeof Schema_String.Type;
+};
+
+export const FieldError = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    id: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    errorCode: Schema_String,
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+  }).annotate({ identifier: "FieldError" }),
+);
+
+export type FieldError = {
+  readonly id: typeof Schema_String.Type;
+  readonly errorCode: typeof Schema_String.Type;
+  readonly message?: typeof Schema_String.Type;
+};
+
+export const FieldOption = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
+    ),
+    value: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
+    ),
+    active: Schema_Boolean,
+  }).annotate({ identifier: "FieldOption" }),
+);
+
+export type FieldOption = {
+  readonly name: typeof Schema_String.Type;
+  readonly value: typeof Schema_String.Type;
+  readonly active: typeof Schema_Boolean.Type;
+};
+
+export const FieldOptionError = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    message: Schema_String,
+    errorCode: Schema_String,
+    value: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
+    ),
+  }).annotate({ identifier: "FieldOptionError" }),
+);
+
+export type FieldOptionError = {
+  readonly message: typeof Schema_String.Type;
+  readonly errorCode: typeof Schema_String.Type;
+  readonly value: typeof Schema_String.Type;
+};
+
 export const MutableTags = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMaxCodePoints(256), schemaPattern_4),
+    Schema_String.check(isMaxCodePoints(256), schemaPattern_8),
   ).check(
-    Schema_isMinProperties(0).annotate({
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema_isMaxProperties(50).annotate({
+    isMaxProperties(50).annotate({
       expected: "a value with at most 50 entries",
     }),
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
-        schemaPattern_5,
+        isMinLength(1),
+        isMaxCodePoints(128),
+        schemaPattern_9,
       ),
     ).annotate({
       identifier: "MutableTags",
@@ -819,11 +682,26 @@ export const RelatedItemType = /* @__PURE__ */ initializeSchema(() =>
 
 export type RelatedItemType = typeof Schema_String.Type;
 
+export const IdentifierType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "IdentifierType" }),
+);
+
+export type IdentifierType = typeof Schema_String.Type;
+
 export const LayoutConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    defaultLayout: Schema_optionalKey(
+  Struct({
+    defaultLayout: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(500)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      ),
+    ),
+    defaultLayoutName: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_4,
+        ),
       ),
     ),
   }).annotate({ identifier: "LayoutConfiguration" }),
@@ -831,19 +709,34 @@ export const LayoutConfiguration = /* @__PURE__ */ initializeSchema(() =>
 
 export type LayoutConfiguration = {
   readonly defaultLayout?: typeof Schema_String.Type;
+  readonly defaultLayoutName?: typeof Schema_String.Type;
 };
 
 export const RequiredField = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fieldId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+  Struct({
+    fieldId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.annotate({ default: "NULL" }).check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+        ),
+      ),
+    ),
+    name: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_4,
+        ),
+      ),
     ),
   }).annotate({ identifier: "RequiredField" }),
 );
 
 export type RequiredField = {
-  readonly fieldId: typeof Schema_String.Type;
+  readonly fieldId?: typeof Schema_String.Type;
+  readonly name?: typeof Schema_String.Type;
 };
 
 export const TemplateStatus = /* @__PURE__ */ initializeSchema(() =>
@@ -853,16 +746,13 @@ export const TemplateStatus = /* @__PURE__ */ initializeSchema(() =>
 export type TemplateStatus = typeof Schema_String.Type;
 
 export const TemplateRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    caseRuleId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    fieldId: Schema_optionalKey(
+  Struct({
+    caseRuleId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    fieldId: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ default: "NULL" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(500),
+          isMinLength(1),
+          isMaxCodePoints(500),
         ),
       ),
     ),
@@ -876,7 +766,7 @@ export type TemplateRule = {
 
 export const Tags = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "Tags",
       expected: "an object with property names matching the schema",
     }),
@@ -887,16 +777,20 @@ export type Tags = Readonly<
   Record<typeof Schema_String.Type, typeof Schema_String.Type>
 >;
 
+export const MergeStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "MergeStatus" }),
+);
+
+export type MergeStatus = typeof Schema_String.Type;
+
 export const CaseSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     caseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
     ),
-    templateId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+    templateId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
   }).annotate({ identifier: "CaseSummary" }),
 );
 
@@ -906,19 +800,13 @@ export type CaseSummary = {
 };
 
 export const DomainSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    domainArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    domainArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
   }).annotate({ identifier: "DomainSummary" }),
 );
@@ -930,19 +818,13 @@ export type DomainSummary = {
 };
 
 export const LayoutSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    layoutId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    layoutArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    layoutId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    layoutArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
   }).annotate({ identifier: "LayoutSummary" }),
 );
@@ -953,28 +835,25 @@ export type LayoutSummary = {
   readonly name: typeof Schema_String.Type;
 };
 
-export const FieldNamespace = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.annotate({ identifier: "FieldNamespace" }),
+export const RelatedItemsConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    comment: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    connectCase: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    contact: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    custom: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  }).annotate({ identifier: "RelatedItemsConfiguration" }),
 );
 
-export type FieldNamespace = typeof Schema_String.Type;
-
-export const TextAttributes = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    isMultiline: Schema_Boolean,
-  }).annotate({ identifier: "TextAttributes" }),
-);
-
-export type TextAttributes = {
-  readonly isMultiline: typeof Schema_Boolean.Type;
+export type RelatedItemsConfiguration = {
+  readonly comment?: typeof Schema_Boolean.Type;
+  readonly connectCase?: typeof Schema_Boolean.Type;
+  readonly contact?: typeof Schema_Boolean.Type;
+  readonly custom?: typeof Schema_Boolean.Type;
 };
 
 export const Contact = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    contactArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    contactArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
   }).annotate({ identifier: "Contact" }),
 );
 
@@ -983,11 +862,8 @@ export type Contact = {
 };
 
 export const FileContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fileArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    fileArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
   }).annotate({ identifier: "FileContent" }),
 );
 
@@ -996,16 +872,131 @@ export type FileContent = {
 };
 
 export const ConnectCaseInputContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     caseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
     ),
   }).annotate({ identifier: "ConnectCaseInputContent" }),
 );
 
 export type ConnectCaseInputContent = {
   readonly caseId: typeof Schema_String.Type;
+};
+
+export const CaseIdentifierUnion = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        caseId: Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+          schemaPattern_5,
+        ),
+      }).annotate({ title: "caseId" }),
+      Struct({
+        referenceId: Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(50),
+          schemaPattern_5,
+        ),
+      }).annotate({ title: "referenceId" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "CaseIdentifierUnion" }),
+);
+
+export type CaseIdentifierUnion =
+  | {
+      readonly caseId: typeof Schema_String.Type;
+    }
+  | {
+      readonly referenceId: typeof Schema_String.Type;
+    };
+
+export const CaseIdentifier = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    caseId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+          schemaPattern_5,
+        ),
+      ),
+    ),
+    referenceNumber: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(50),
+          schemaPattern_5,
+        ),
+      ),
+    ),
+    referenceId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(50),
+          schemaPattern_5,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "CaseIdentifier" }),
+);
+
+export type CaseIdentifier = {
+  readonly caseId?: typeof Schema_String.Type;
+  readonly referenceNumber?: typeof Schema_String.Type;
+  readonly referenceId?: typeof Schema_String.Type;
+};
+
+export const FieldNamespace = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "FieldNamespace" }),
+);
+
+export type FieldNamespace = typeof Schema_String.Type;
+
+export const FieldIdentifierUnion = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        id: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      }).annotate({ title: "id" }),
+      Struct({
+        name: Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_4,
+        ),
+      }).annotate({ title: "name" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "FieldIdentifierUnion" }),
+);
+
+export type FieldIdentifierUnion =
+  | {
+      readonly id: typeof Schema_String.Type;
+    }
+  | {
+      readonly name: typeof Schema_String.Type;
+    };
+
+export const TextAttributes = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    isMultiline: Schema_Boolean,
+  }).annotate({ identifier: "TextAttributes" }),
+);
+
+export type TextAttributes = {
+  readonly isMultiline: typeof Schema_Boolean.Type;
 };
 
 export const TagPropagationResourceType = /* @__PURE__ */ initializeSchema(() =>
@@ -1020,6 +1011,28 @@ export const AuditEventType = /* @__PURE__ */ initializeSchema(() =>
 
 export type AuditEventType = typeof Schema_String.Type;
 
+export const AuditMergeMetadata = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    mergeEventId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    primaryCaseId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
+    ),
+    secondaryCaseId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
+    ),
+  }).annotate({ identifier: "AuditMergeMetadata" }),
+);
+
+export type AuditMergeMetadata = {
+  readonly mergeEventId: typeof Schema_String.Type;
+  readonly primaryCaseId: typeof Schema_String.Type;
+  readonly secondaryCaseId: typeof Schema_String.Type;
+};
+
 export const RuleType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "RuleType" }),
 );
@@ -1027,20 +1040,17 @@ export const RuleType = /* @__PURE__ */ initializeSchema(() =>
 export type RuleType = typeof Schema_String.Type;
 
 export const ContactFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    channel: Schema_optionalKey(
+  Struct({
+    channel: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(100),
-          ),
-        ).check(Schema_isMaxLength(3)),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(100)),
+        ).check(isMaxLength(3)),
       ),
     ),
-    contactArn: Schema_optionalKey(
+    contactArn: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(500)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
       ),
     ),
   }).annotate({ identifier: "ContactFilter" }),
@@ -1054,19 +1064,19 @@ export type ContactFilter = {
 export const CommentFilter = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "CommentFilter" }),
 );
 
 export type CommentFilter = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Json.Type>
+  Record<typeof Schema_String.Type, typeof Json.Type>
 >;
 
 export const FileFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fileArn: Schema_optionalKey(
+  Struct({
+    fileArn: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(500)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
       ),
     ),
   }).annotate({ identifier: "FileFilter" }),
@@ -1077,10 +1087,14 @@ export type FileFilter = {
 };
 
 export const ConnectCaseFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    caseId: Schema_optionalKey(
+  Struct({
+    caseId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(500)),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+          schemaPattern_5,
+        ),
       ),
     ),
   }).annotate({ identifier: "ConnectCaseFilter" }),
@@ -1104,15 +1118,9 @@ export const Order = /* @__PURE__ */ initializeSchema(() =>
 export type Order = typeof Schema_String.Type;
 
 export const ContactContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    contactArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    channel: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-    ),
+  Struct({
+    contactArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    channel: Schema_String.check(isMinLength(1), isMaxCodePoints(100)),
     connectedToSystemTime: Schema_String.annotate({ format: "date-time" }),
   }).annotate({ identifier: "ContactContent" }),
 );
@@ -1124,10 +1132,11 @@ export type ContactContent = {
 };
 
 export const ConnectCaseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     caseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
     ),
   }).annotate({ identifier: "ConnectCaseContent" }),
 );
@@ -1136,32 +1145,38 @@ export type ConnectCaseContent = {
   readonly caseId: typeof Schema_String.Type;
 };
 
+export const CommentBodyTextType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "CommentBodyTextType" }),
+);
+
+export type CommentBodyTextType = typeof Schema_String.Type;
+
 export const EmptyFieldValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "EmptyFieldValue" }),
 );
 
 export type EmptyFieldValue = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Json.Type>
+  Record<typeof Schema_String.Type, typeof Json.Type>
 >;
 
 export const ParentChildFieldOptionsMapping = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       parentFieldOptionValue: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(100),
-        schemaPattern_6,
+        isMinCodePoints(0),
+        isMaxCodePoints(100),
+        schemaPattern_10,
       ),
       childFieldOptionValues: Schema_Array(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(100),
-          schemaPattern_6,
+          isMinCodePoints(0),
+          isMaxCodePoints(100),
+          schemaPattern_10,
         ),
-      ).check(Schema_isMaxLength(1500)),
+      ).check(isMaxLength(1500)),
     }).annotate({ identifier: "ParentChildFieldOptionsMapping" }),
 );
 
@@ -1170,15 +1185,9 @@ export type ParentChildFieldOptionsMapping = {
   readonly childFieldOptionValues: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const CommentBodyTextType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.annotate({ identifier: "CommentBodyTextType" }),
-);
-
-export type CommentBodyTextType = typeof Schema_String.Type;
-
 export const RelatedItemEventIncludedData = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       includeContent: Schema_Boolean,
     }).annotate({ identifier: "RelatedItemEventIncludedData" }),
 );
@@ -1194,19 +1203,19 @@ export const SlaStatus = /* @__PURE__ */ initializeSchema(() =>
 export type SlaStatus = typeof Schema_String.Type;
 
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    key: Schema_optionalKey(
+  Struct({
+    key: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(128),
-          schemaPattern_7,
+          isMinLength(1),
+          isMaxCodePoints(128),
+          schemaPattern_11,
         ),
       ),
     ),
-    value: Schema_optionalKey(
+    value: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMaxCodePoints(256), schemaPattern_4),
+        Schema_String.check(isMaxCodePoints(256), schemaPattern_8),
       ),
     ),
   }).annotate({ identifier: "TagValue" }),
@@ -1217,16 +1226,22 @@ export type TagValue = {
   readonly value?: typeof Schema_String.Type;
 };
 
-export const CompoundCondition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    conditions: Schema_Array(
-      Schema_suspend((): Schema_Codec<BooleanCondition> => BooleanCondition),
-    ).check(Schema_isMaxLength(100)),
-  }).annotate({ identifier: "CompoundCondition" }),
+export const SlaUpdateConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    targetSlaMinutes: Schema_Number.check(
+      Schema_isFinite(),
+      isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+      isLessThanOrEqualTo(1051200).annotate({
+        expected: "a value less than or equal to 1051200",
+      }),
+    ),
+  }).annotate({ identifier: "SlaUpdateConfiguration" }),
 );
 
-export type CompoundCondition = {
-  readonly conditions: ReadonlyArray<BooleanCondition>;
+export type SlaUpdateConfiguration = {
+  readonly targetSlaMinutes: typeof Schema_Number.Type;
 };
 
 export const SlaType = /* @__PURE__ */ initializeSchema(() =>
@@ -1235,14 +1250,29 @@ export const SlaType = /* @__PURE__ */ initializeSchema(() =>
 
 export type SlaType = typeof Schema_String.Type;
 
+export const CompoundCondition = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    conditions: Schema_Array(
+      suspend((): Codec<BooleanCondition> => BooleanCondition),
+    ).check(isMaxLength(100)),
+  }).annotate({ identifier: "CompoundCondition" }),
+);
+
+export type CompoundCondition = {
+  readonly conditions: ReadonlyArray<BooleanCondition>;
+};
+
+export const AutoIncludeFields = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "AutoIncludeFields" }),
+);
+
+export type AutoIncludeFields = typeof Schema_String.Type;
+
 export const OperandOne = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
-        fieldId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(500),
-        ),
+      Struct({
+        fieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
       }).annotate({ title: "fieldId" }),
     ],
     {
@@ -1258,33 +1288,59 @@ export type OperandOne = {
 export const EmptyOperandValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "EmptyOperandValue" }),
 );
 
 export type EmptyOperandValue = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Json.Type>
+  Record<typeof Schema_String.Type, typeof Json.Type>
 >;
 
 export const FieldItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(500)),
+  Struct({
+    id: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.annotate({ default: "NULL" }).check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+        ),
+      ),
+    ),
+    name: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_4,
+        ),
+      ),
+    ),
   }).annotate({ identifier: "FieldItem" }),
 );
 
 export type FieldItem = {
-  readonly id: typeof Schema_String.Type;
+  readonly id?: typeof Schema_String.Type;
+  readonly name?: typeof Schema_String.Type;
+};
+
+export const AuditEventPerformedBy = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    user: optionalKey(optionalRestJsonMember(UserUnion)),
+    iamPrincipalArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+  }).annotate({ identifier: "AuditEventPerformedBy" }),
+);
+
+export type AuditEventPerformedBy = {
+  readonly user?: UserUnion;
+  readonly iamPrincipalArn: typeof Schema_String.Type;
 };
 
 export const BatchGetCaseRuleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     caseRules: Schema_Array(CaseRuleIdentifier).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(50),
+      isMinLength(1),
+      isMaxLength(50),
     ),
   }),
 );
@@ -1295,14 +1351,11 @@ export type BatchGetCaseRuleRequest = {
 };
 
 export const BatchGetFieldRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     fields: Schema_Array(FieldIdentifier).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(50),
+      isMinLength(1),
+      isMaxLength(50),
     ),
   }),
 );
@@ -1312,60 +1365,28 @@ export type BatchGetFieldRequest = {
   readonly fields: ReadonlyArray<FieldIdentifier>;
 };
 
-export const GetCaseRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    caseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+export const FieldsConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    fieldIds: Schema_Array(FieldIdentifier),
+    sourceCaseId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
     ),
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    fields: Schema_Array(FieldIdentifier).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(220),
-    ),
-    nextToken: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(9000),
-        ),
-      ),
-    ),
-  }),
+  }).annotate({ identifier: "FieldsConfiguration" }),
 );
 
-export type GetCaseRequest = {
-  readonly caseId: typeof Schema_String.Type;
-  readonly domainId: typeof Schema_String.Type;
-  readonly fields: ReadonlyArray<FieldIdentifier>;
-  readonly nextToken?: typeof Schema_String.Type;
-};
-
-export const CaseEventIncludedData = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fields: Schema_Array(FieldIdentifier).check(Schema_isMaxLength(400)),
-  }).annotate({ identifier: "CaseEventIncludedData" }),
-);
-
-export type CaseEventIncludedData = {
-  readonly fields: ReadonlyArray<FieldIdentifier>;
+export type FieldsConfiguration = {
+  readonly fieldIds: ReadonlyArray<FieldIdentifier>;
+  readonly sourceCaseId: typeof Schema_String.Type;
 };
 
 export const BatchPutFieldOptionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      domainId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
-      fieldId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
-      options: Schema_Array(FieldOption).check(Schema_isMaxLength(50)),
+    Struct({
+      domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      fieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      options: Schema_Array(FieldOption).check(isMaxLength(50)),
     }),
 );
 
@@ -1377,14 +1398,11 @@ export type BatchPutFieldOptionsRequest = {
 
 export const ListFieldOptionsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       options: Schema_Array(FieldOption),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(9000),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
         ),
       ),
     }),
@@ -1397,10 +1415,10 @@ export type ListFieldOptionsResponseContent = {
 
 export const BatchPutFieldOptionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      errors: Schema_optionalKey(
+    Struct({
+      errors: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(FieldOptionError).check(Schema_isMaxLength(50)),
+          Schema_Array(FieldOptionError).check(isMaxLength(50)),
         ),
       ),
     }),
@@ -1410,32 +1428,11 @@ export type BatchPutFieldOptionsResponseContent = {
   readonly errors?: ReadonlyArray<FieldOptionError>;
 };
 
-export const AuditEventPerformedBy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    user: Schema_optionalKey(optionalRestJsonMember(UserUnion)),
-    iamPrincipalArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-  }).annotate({ identifier: "AuditEventPerformedBy" }),
-);
-
-export type AuditEventPerformedBy = {
-  readonly user?: UserUnion;
-  readonly iamPrincipalArn: typeof Schema_String.Type;
-};
-
 export const CreateDomainResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      domainId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
-      domainArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
+    Struct({
+      domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      domainArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
       domainStatus: DomainStatus,
     }),
 );
@@ -1446,41 +1443,175 @@ export type CreateDomainResponseContent = {
   readonly domainStatus: DomainStatus;
 };
 
-export const ListTemplatesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+export const DeleteCaseRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    caseId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
     ),
-    maxResults: Schema_optionalKey(
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
+  }),
+);
+
+export type DeleteCaseRequest = {
+  readonly domainId: typeof Schema_String.Type;
+  readonly caseId: typeof Schema_String.Type;
+  readonly identifierType?: IdentifierType;
+};
+
+export const DeleteCaseRuleRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    caseRuleId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
+  }),
+);
+
+export type DeleteCaseRuleRequest = {
+  readonly domainId: typeof Schema_String.Type;
+  readonly caseRuleId: typeof Schema_String.Type;
+  readonly identifierType?: IdentifierType;
+};
+
+export const DeleteFieldRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    fieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
+  }),
+);
+
+export type DeleteFieldRequest = {
+  readonly domainId: typeof Schema_String.Type;
+  readonly fieldId: typeof Schema_String.Type;
+  readonly identifierType?: IdentifierType;
+};
+
+export const DeleteLayoutRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    layoutId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
+  }),
+);
+
+export type DeleteLayoutRequest = {
+  readonly domainId: typeof Schema_String.Type;
+  readonly layoutId: typeof Schema_String.Type;
+  readonly identifierType?: IdentifierType;
+};
+
+export const DeleteRelatedItemRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    caseId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
+    ),
+    relatedItemId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
+  }),
+);
+
+export type DeleteRelatedItemRequest = {
+  readonly domainId: typeof Schema_String.Type;
+  readonly caseId: typeof Schema_String.Type;
+  readonly relatedItemId: typeof Schema_String.Type;
+  readonly identifierType?: IdentifierType;
+};
+
+export const DeleteTemplateRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    templateId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
+  }),
+);
+
+export type DeleteTemplateRequest = {
+  readonly domainId: typeof Schema_String.Type;
+  readonly templateId: typeof Schema_String.Type;
+  readonly identifierType?: IdentifierType;
+};
+
+export const GetCaseRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    caseId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
+    ),
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    fields: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(FieldIdentifier)
+          .annotate({ default: [] })
+          .check(isMinLength(0), isMaxLength(220)),
+      ),
+    ),
+    nextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
+      ),
+    ),
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
+  }),
+);
+
+export type GetCaseRequest = {
+  readonly caseId: typeof Schema_String.Type;
+  readonly domainId: typeof Schema_String.Type;
+  readonly fields?: ReadonlyArray<FieldIdentifier>;
+  readonly nextToken?: typeof Schema_String.Type;
+  readonly identifierType?: IdentifierType;
+};
+
+export const GetLayoutRequest = DeleteLayoutRequest;
+
+export type GetLayoutRequest = {
+  readonly domainId: typeof Schema_String.Type;
+  readonly layoutId: typeof Schema_String.Type;
+  readonly identifierType?: IdentifierType;
+};
+
+export const GetTemplateRequest = DeleteTemplateRequest;
+
+export type GetTemplateRequest = {
+  readonly domainId: typeof Schema_String.Type;
+  readonly templateId: typeof Schema_String.Type;
+  readonly identifierType?: IdentifierType;
+};
+
+export const ListTemplatesRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(9000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
       ),
     ),
-    status: Schema_optionalKey(
+    status: optionalKey(
       optionalRestJsonMember(
         Schema_Array(TemplateStatus).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(2),
-          Schema_isUnique().annotate({
-            expected: "an array with unique items",
-          }),
+          isMinLength(1),
+          isMaxLength(2),
+          isUnique().annotate({ expected: "an array with unique items" }),
         ),
       ),
     ),
@@ -1495,23 +1626,17 @@ export type ListTemplatesRequest = {
 };
 
 export const GetDomainResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    domainArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    domainArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
     createdTime: Schema_String.annotate({ format: "date-time" }),
     domainStatus: DomainStatus,
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
@@ -1526,8 +1651,8 @@ export type GetDomainResponseContent = {
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    Struct({
+      tags: optionalKey(optionalRestJsonMember(Tags)),
     }),
   );
 
@@ -1536,11 +1661,8 @@ export type ListTagsForResourceResponseContent = {
 };
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    arn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     tags: Tags,
   }),
 );
@@ -1550,16 +1672,46 @@ export type TagResourceRequest = {
   readonly tags: Tags;
 };
 
-export const ListCasesForContactResponseContent =
+export const GetMergeCasesStatusResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      cases: Schema_Array(CaseSummary).check(Schema_isMaxLength(10)),
-      nextToken: Schema_optionalKey(
+    Struct({
+      status: MergeStatus,
+      primaryCaseId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(9000),
+            isMinLength(1),
+            isMaxCodePoints(500),
+            schemaPattern_5,
           ),
+        ),
+      ),
+      secondaryCaseIds: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
+            Schema_String.check(
+              isMinLength(1),
+              isMaxCodePoints(500),
+              schemaPattern_5,
+            ),
+          ),
+        ),
+      ),
+    }),
+  );
+
+export type GetMergeCasesStatusResponseContent = {
+  readonly status: MergeStatus;
+  readonly primaryCaseId?: typeof Schema_String.Type;
+  readonly secondaryCaseIds?: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const ListCasesForContactResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      cases: Schema_Array(CaseSummary).check(isMaxLength(10)),
+      nextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
         ),
       ),
     }),
@@ -1571,14 +1723,11 @@ export type ListCasesForContactResponseContent = {
 };
 
 export const ListDomainsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     domains: Schema_Array(DomainSummary),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(9000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
       ),
     ),
   }),
@@ -1590,14 +1739,11 @@ export type ListDomainsResponseContent = {
 };
 
 export const ListLayoutsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     layouts: Schema_Array(LayoutSummary),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(9000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
       ),
     ),
   }),
@@ -1608,10 +1754,86 @@ export type ListLayoutsResponseContent = {
   readonly nextToken?: typeof Schema_String.Type;
 };
 
+export const BatchCreateRelatedItemIdentifier =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      caseIdentifier: CaseIdentifierUnion,
+    }).annotate({ identifier: "BatchCreateRelatedItemIdentifier" }),
+  );
+
+export type BatchCreateRelatedItemIdentifier = {
+  readonly caseIdentifier: CaseIdentifierUnion;
+};
+
+export const BatchUpdateCaseIdentifier = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    caseIdentifier: CaseIdentifierUnion,
+  }).annotate({ identifier: "BatchUpdateCaseIdentifier" }),
+);
+
+export type BatchUpdateCaseIdentifier = {
+  readonly caseIdentifier: CaseIdentifierUnion;
+};
+
+export const BatchCreateRelatedItemSuccessEntry =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      caseIdentifier: CaseIdentifier,
+      relatedItemId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      relatedItemArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    }).annotate({ identifier: "BatchCreateRelatedItemSuccessEntry" }),
+  );
+
+export type BatchCreateRelatedItemSuccessEntry = {
+  readonly caseIdentifier: CaseIdentifier;
+  readonly relatedItemId: typeof Schema_String.Type;
+  readonly relatedItemArn: typeof Schema_String.Type;
+};
+
+export const BatchCreateRelatedItemErrorEntry =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      caseIdentifier: CaseIdentifier,
+      errorCode: Schema_String,
+      errorMessage: Schema_String,
+    }).annotate({ identifier: "BatchCreateRelatedItemErrorEntry" }),
+  );
+
+export type BatchCreateRelatedItemErrorEntry = {
+  readonly caseIdentifier: CaseIdentifier;
+  readonly errorCode: typeof Schema_String.Type;
+  readonly errorMessage: typeof Schema_String.Type;
+};
+
+export const BatchUpdateCaseSuccessEntry = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      caseIdentifier: CaseIdentifier,
+    }).annotate({ identifier: "BatchUpdateCaseSuccessEntry" }),
+);
+
+export type BatchUpdateCaseSuccessEntry = {
+  readonly caseIdentifier: CaseIdentifier;
+};
+
+export const BatchUpdateCaseErrorEntry = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    caseIdentifier: CaseIdentifier,
+    errorCode: Schema_String,
+    errorMessage: Schema_String,
+  }).annotate({ identifier: "BatchUpdateCaseErrorEntry" }),
+);
+
+export type BatchUpdateCaseErrorEntry = {
+  readonly caseIdentifier: CaseIdentifier;
+  readonly errorCode: typeof Schema_String.Type;
+  readonly errorMessage: typeof Schema_String.Type;
+};
+
 export const FieldAttributes = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         text: TextAttributes,
       }).annotate({ title: "text" }),
     ],
@@ -1627,7 +1849,7 @@ export type FieldAttributes = {
 
 export const TagPropagationConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       resourceType: TagPropagationResourceType,
       tagMap: MutableTags,
     }).annotate({ identifier: "TagPropagationConfiguration" }),
@@ -1639,23 +1861,17 @@ export type TagPropagationConfiguration = {
 };
 
 export const CaseRuleSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    caseRuleId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    caseRuleId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
-    caseRuleArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+    caseRuleArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     ruleType: RuleType,
-    description: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    description: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
   }).annotate({ identifier: "CaseRuleSummary" }),
 );
@@ -1669,7 +1885,7 @@ export type CaseRuleSummary = {
 };
 
 export const SearchAllRelatedItemsSort = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     sortProperty: SearchAllRelatedItemsSortProperty,
     sortOrder: Order,
   }).annotate({ identifier: "SearchAllRelatedItemsSort" }),
@@ -1681,11 +1897,8 @@ export type SearchAllRelatedItemsSort = {
 };
 
 export const Sort = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fieldId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    fieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     sortOrder: Order,
   }).annotate({ identifier: "Sort" }),
 );
@@ -1695,24 +1908,48 @@ export type Sort = {
   readonly sortOrder: Order;
 };
 
+export const CommentContent = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    body: Schema_String.check(isMinLength(1), isMaxCodePoints(15000)),
+    contentType: CommentBodyTextType,
+  }).annotate({ identifier: "CommentContent" }),
+);
+
+export type CommentContent = {
+  readonly body: typeof Schema_String.Type;
+  readonly contentType: CommentBodyTextType;
+};
+
+export const CommentUpdateContent = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    body: Schema_String.check(isMinLength(1), isMaxCodePoints(15000)),
+    contentType: CommentBodyTextType,
+  }).annotate({ identifier: "CommentUpdateContent" }),
+);
+
+export type CommentUpdateContent = {
+  readonly body: typeof Schema_String.Type;
+  readonly contentType: CommentBodyTextType;
+};
+
 export const FieldValueUnion = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
-        stringValue: Schema_String.check(Schema_isMaxCodePoints(4100)),
+      Struct({
+        stringValue: Schema_String.check(isMaxCodePoints(4100)),
       }).annotate({ title: "stringValue" }),
-      Schema_Struct({
+      Struct({
         doubleValue: Schema_Number.annotate({ format: "double" }).check(
           Schema_isFinite(),
         ),
       }).annotate({ title: "doubleValue" }),
-      Schema_Struct({
+      Struct({
         booleanValue: Schema_Boolean,
       }).annotate({ title: "booleanValue" }),
-      Schema_Struct({
+      Struct({
         emptyValue: EmptyFieldValue,
       }).annotate({ title: "emptyValue" }),
-      Schema_Struct({
+      Struct({
         userArnValue: Schema_String,
       }).annotate({ title: "userArnValue" }),
     ],
@@ -1740,23 +1977,23 @@ export type FieldValueUnion =
     };
 
 export const AuditEventFieldValueUnion = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
-        stringValue: Schema_String.check(Schema_isMaxCodePoints(4100)),
+      Struct({
+        stringValue: Schema_String.check(isMaxCodePoints(4100)),
       }).annotate({ title: "stringValue" }),
-      Schema_Struct({
+      Struct({
         doubleValue: Schema_Number.annotate({ format: "double" }).check(
           Schema_isFinite(),
         ),
       }).annotate({ title: "doubleValue" }),
-      Schema_Struct({
+      Struct({
         booleanValue: Schema_Boolean,
       }).annotate({ title: "booleanValue" }),
-      Schema_Struct({
+      Struct({
         emptyValue: EmptyFieldValue,
       }).annotate({ title: "emptyValue" }),
-      Schema_Struct({
+      Struct({
         userArnValue: Schema_String,
       }).annotate({ title: "userArnValue" }),
     ],
@@ -1784,20 +2021,20 @@ export type AuditEventFieldValueUnion =
     };
 
 export const FieldOptionsCaseRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    parentFieldId: Schema_optionalKey(
+  Struct({
+    parentFieldId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(500)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
       ),
     ),
-    childFieldId: Schema_optionalKey(
+    childFieldId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(500)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
       ),
     ),
     parentChildFieldOptionsMappings: Schema_Array(
       ParentChildFieldOptionsMapping,
-    ).check(Schema_isMinLength(1), Schema_isMaxLength(200)),
+    ).check(isMinLength(1), isMaxLength(200)),
   }).annotate({ identifier: "FieldOptionsCaseRule" }),
 );
 
@@ -1807,48 +2044,18 @@ export type FieldOptionsCaseRule = {
   readonly parentChildFieldOptionsMappings: ReadonlyArray<ParentChildFieldOptionsMapping>;
 };
 
-export const CommentContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    body: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(15000),
-    ),
-    contentType: CommentBodyTextType,
-  }).annotate({ identifier: "CommentContent" }),
-);
-
-export type CommentContent = {
-  readonly body: typeof Schema_String.Type;
-  readonly contentType: CommentBodyTextType;
-};
-
-export const CommentUpdateContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    body: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(15000),
-    ),
-    contentType: CommentBodyTextType,
-  }).annotate({ identifier: "CommentUpdateContent" }),
-);
-
-export type CommentUpdateContent = {
-  readonly body: typeof Schema_String.Type;
-  readonly contentType: CommentBodyTextType;
-};
-
 export const SlaFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(
+  Struct({
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(500),
-          schemaPattern,
+          isMinLength(1),
+          isMaxCodePoints(500),
+          schemaPattern_4,
         ),
       ),
     ),
-    status: Schema_optionalKey(optionalRestJsonMember(SlaStatus)),
+    status: optionalKey(optionalRestJsonMember(SlaStatus)),
   }).annotate({ identifier: "SlaFilter" }),
 );
 
@@ -1858,9 +2065,9 @@ export type SlaFilter = {
 };
 
 export const TagFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         equalTo: TagValue,
       }).annotate({ title: "equalTo" }),
     ],
@@ -1874,24 +2081,50 @@ export type TagFilter = {
   readonly equalTo: TagValue;
 };
 
-export const OperandTwo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+export const SlaUpdateContent = /* @__PURE__ */ initializeSchema(() =>
+  Union(
     [
-      Schema_Struct({
-        stringValue: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1500),
-        ),
+      Struct({
+        slaUpdateConfiguration: SlaUpdateConfiguration,
+      }).annotate({ title: "slaUpdateConfiguration" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "SlaUpdateContent" }),
+);
+
+export type SlaUpdateContent = {
+  readonly slaUpdateConfiguration: SlaUpdateConfiguration;
+};
+
+export const CaseEventIncludedData = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    fields: Schema_Array(FieldIdentifier).check(isMaxLength(400)),
+    autoIncludeFields: optionalKey(optionalRestJsonMember(AutoIncludeFields)),
+  }).annotate({ identifier: "CaseEventIncludedData" }),
+);
+
+export type CaseEventIncludedData = {
+  readonly fields: ReadonlyArray<FieldIdentifier>;
+  readonly autoIncludeFields?: AutoIncludeFields;
+};
+
+export const OperandTwo = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        stringValue: Schema_String.check(isMinLength(1), isMaxCodePoints(1500)),
       }).annotate({ title: "stringValue" }),
-      Schema_Struct({
+      Struct({
         booleanValue: Schema_Boolean,
       }).annotate({ title: "booleanValue" }),
-      Schema_Struct({
+      Struct({
         doubleValue: Schema_Number.annotate({ format: "double" }).check(
           Schema_isFinite(),
         ),
       }).annotate({ title: "doubleValue" }),
-      Schema_Struct({
+      Struct({
         emptyValue: EmptyOperandValue,
       }).annotate({ title: "emptyValue" }),
     ],
@@ -1916,11 +2149,11 @@ export type OperandTwo =
     };
 
 export const FieldGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(100))),
+  Struct({
+    name: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(100))),
     ),
-    fields: Schema_Array(FieldItem).check(Schema_isMaxLength(220)),
+    fields: Schema_Array(FieldItem).check(isMaxLength(220)),
   }).annotate({ identifier: "FieldGroup" }),
 );
 
@@ -1929,36 +2162,79 @@ export type FieldGroup = {
   readonly fields: ReadonlyArray<FieldItem>;
 };
 
-export const EventIncludedData = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    caseData: Schema_optionalKey(optionalRestJsonMember(CaseEventIncludedData)),
-    relatedItemData: Schema_optionalKey(
-      optionalRestJsonMember(RelatedItemEventIncludedData),
+export const StartMergeCasesRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    caseId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
     ),
-  }).annotate({ identifier: "EventIncludedData" }),
+    secondaryCaseIds: Schema_Array(
+      Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(500),
+        schemaPattern_5,
+      ),
+    ).check(isMinLength(1), isMaxLength(1)),
+    fieldsConfiguration: optionalKey(
+      optionalRestJsonMember(Schema_Array(FieldsConfiguration)),
+    ),
+    relatedItemsConfiguration: optionalKey(
+      optionalRestJsonMember(RelatedItemsConfiguration),
+    ),
+    performedBy: optionalKey(optionalRestJsonMember(UserUnion)),
+  }),
 );
 
-export type EventIncludedData = {
-  readonly caseData?: CaseEventIncludedData;
-  readonly relatedItemData?: RelatedItemEventIncludedData;
+export type StartMergeCasesRequest = {
+  readonly domainId: typeof Schema_String.Type;
+  readonly caseId: typeof Schema_String.Type;
+  readonly secondaryCaseIds: ReadonlyArray<typeof Schema_String.Type>;
+  readonly fieldsConfiguration?: ReadonlyArray<FieldsConfiguration>;
+  readonly relatedItemsConfiguration?: RelatedItemsConfiguration;
+  readonly performedBy?: UserUnion;
+};
+
+export const BatchCreateRelatedItemResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      successfulItems: Schema_Array(BatchCreateRelatedItemSuccessEntry),
+      failedItems: Schema_Array(BatchCreateRelatedItemErrorEntry),
+    }),
+  );
+
+export type BatchCreateRelatedItemResponseContent = {
+  readonly successfulItems: ReadonlyArray<BatchCreateRelatedItemSuccessEntry>;
+  readonly failedItems: ReadonlyArray<BatchCreateRelatedItemErrorEntry>;
+};
+
+export const BatchUpdateCaseResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      successfulCases: Schema_Array(BatchUpdateCaseSuccessEntry),
+      failedCases: Schema_Array(BatchUpdateCaseErrorEntry),
+    }),
+);
+
+export type BatchUpdateCaseResponseContent = {
+  readonly successfulCases: ReadonlyArray<BatchUpdateCaseSuccessEntry>;
+  readonly failedCases: ReadonlyArray<BatchUpdateCaseErrorEntry>;
 };
 
 export const CreateFieldRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
     type: FieldType,
-    description: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    description: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
-    attributes: Schema_optionalKey(optionalRestJsonMember(FieldAttributes)),
+    attributes: optionalKey(optionalRestJsonMember(FieldAttributes)),
   }),
 );
 
@@ -1971,28 +2247,23 @@ export type CreateFieldRequest = {
 };
 
 export const UpdateFieldRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    fieldId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    name: Schema_optionalKey(
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    fieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(100),
-          schemaPattern,
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_4,
         ),
       ),
     ),
-    description: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    description: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
-    attributes: Schema_optionalKey(optionalRestJsonMember(FieldAttributes)),
+    attributes: optionalKey(optionalRestJsonMember(FieldAttributes)),
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
   }),
 );
 
@@ -2002,39 +2273,34 @@ export type UpdateFieldRequest = {
   readonly name?: typeof Schema_String.Type;
   readonly description?: typeof Schema_String.Type;
   readonly attributes?: FieldAttributes;
+  readonly identifierType?: IdentifierType;
 };
 
 export const GetFieldResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fieldId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    fieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
-    fieldArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    description: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    fieldArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    description: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
     type: FieldType,
     namespace: FieldNamespace,
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    deleted: Schema_optionalKey(
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    deleted: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    createdTime: Schema_optionalKey(
+    createdTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    lastModifiedTime: Schema_optionalKey(
+    lastModifiedTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    attributes: Schema_optionalKey(optionalRestJsonMember(FieldAttributes)),
+    attributes: optionalKey(optionalRestJsonMember(FieldAttributes)),
   }).annotate({ identifier: "GetFieldResponse" }),
 );
 
@@ -2053,23 +2319,17 @@ export type GetFieldResponse = {
 };
 
 export const FieldSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fieldId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    fieldArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    fieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    fieldArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
     type: FieldType,
     namespace: FieldNamespace,
-    attributes: Schema_optionalKey(optionalRestJsonMember(FieldAttributes)),
+    attributes: optionalKey(optionalRestJsonMember(FieldAttributes)),
   }).annotate({ identifier: "FieldSummary" }),
 );
 
@@ -2083,36 +2343,31 @@ export type FieldSummary = {
 };
 
 export const CreateTemplateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
-    description: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    description: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
-    layoutConfiguration: Schema_optionalKey(
+    layoutConfiguration: optionalKey(
       optionalRestJsonMember(LayoutConfiguration),
     ),
-    requiredFields: Schema_optionalKey(
+    requiredFields: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(RequiredField).check(Schema_isMaxLength(100)),
+        Schema_Array(RequiredField).check(isMaxLength(100)),
       ),
     ),
-    status: Schema_optionalKey(optionalRestJsonMember(TemplateStatus)),
-    rules: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(TemplateRule).check(Schema_isMaxLength(50)),
-      ),
+    status: optionalKey(optionalRestJsonMember(TemplateStatus)),
+    rules: optionalKey(
+      optionalRestJsonMember(Schema_Array(TemplateRule).check(isMaxLength(50))),
     ),
-    tagPropagationConfigurations: Schema_optionalKey(
+    tagPropagationConfigurations: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(TagPropagationConfiguration).check(Schema_isMaxLength(1)),
+        Schema_Array(TagPropagationConfiguration).check(isMaxLength(1)),
       ),
     ),
   }),
@@ -2130,50 +2385,42 @@ export type CreateTemplateRequest = {
 };
 
 export const GetTemplateResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    templateId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    templateArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    templateId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    templateArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
-    description: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    description: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
-    layoutConfiguration: Schema_optionalKey(
+    layoutConfiguration: optionalKey(
       optionalRestJsonMember(LayoutConfiguration),
     ),
-    requiredFields: Schema_optionalKey(
+    requiredFields: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(RequiredField).check(Schema_isMaxLength(100)),
+        Schema_Array(RequiredField).check(isMaxLength(100)),
       ),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
     status: TemplateStatus,
-    deleted: Schema_optionalKey(
+    deleted: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    createdTime: Schema_optionalKey(
+    createdTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    lastModifiedTime: Schema_optionalKey(
+    lastModifiedTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    rules: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(TemplateRule).check(Schema_isMaxLength(50)),
-      ),
+    rules: optionalKey(
+      optionalRestJsonMember(Schema_Array(TemplateRule).check(isMaxLength(50))),
     ),
-    tagPropagationConfigurations: Schema_optionalKey(
+    tagPropagationConfigurations: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(TagPropagationConfiguration).check(Schema_isMaxLength(1)),
+        Schema_Array(TagPropagationConfiguration).check(isMaxLength(1)),
       ),
     ),
   }),
@@ -2196,46 +2443,39 @@ export type GetTemplateResponseContent = {
 };
 
 export const UpdateTemplateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    templateId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    name: Schema_optionalKey(
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    templateId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(100),
-          schemaPattern,
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_4,
         ),
       ),
     ),
-    description: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    description: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
-    layoutConfiguration: Schema_optionalKey(
+    layoutConfiguration: optionalKey(
       optionalRestJsonMember(LayoutConfiguration),
     ),
-    requiredFields: Schema_optionalKey(
+    requiredFields: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(RequiredField).check(Schema_isMaxLength(100)),
+        Schema_Array(RequiredField).check(isMaxLength(100)),
       ),
     ),
-    status: Schema_optionalKey(optionalRestJsonMember(TemplateStatus)),
-    rules: Schema_optionalKey(
+    status: optionalKey(optionalRestJsonMember(TemplateStatus)),
+    rules: optionalKey(
+      optionalRestJsonMember(Schema_Array(TemplateRule).check(isMaxLength(50))),
+    ),
+    tagPropagationConfigurations: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(TemplateRule).check(Schema_isMaxLength(50)),
+        Schema_Array(TagPropagationConfiguration).check(isMaxLength(1)),
       ),
     ),
-    tagPropagationConfigurations: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(TagPropagationConfiguration).check(Schema_isMaxLength(1)),
-      ),
-    ),
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
   }),
 );
 
@@ -2249,27 +2489,22 @@ export type UpdateTemplateRequest = {
   readonly status?: TemplateStatus;
   readonly rules?: ReadonlyArray<TemplateRule>;
   readonly tagPropagationConfigurations?: ReadonlyArray<TagPropagationConfiguration>;
+  readonly identifierType?: IdentifierType;
 };
 
 export const TemplateSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    templateId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    templateArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    templateId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    templateArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
     status: TemplateStatus,
-    tagPropagationConfigurations: Schema_optionalKey(
+    tagPropagationConfigurations: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(TagPropagationConfiguration).check(Schema_isMaxLength(1)),
+        Schema_Array(TagPropagationConfiguration).check(isMaxLength(1)),
       ),
     ),
   }).annotate({ identifier: "TemplateSummary" }),
@@ -2285,14 +2520,11 @@ export type TemplateSummary = {
 
 export const ListCaseRulesResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      caseRules: Schema_Array(CaseRuleSummary).check(Schema_isMaxLength(100)),
-      nextToken: Schema_optionalKey(
+    Struct({
+      caseRules: Schema_Array(CaseRuleSummary).check(isMaxLength(100)),
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(9000),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
         ),
       ),
     }),
@@ -2303,45 +2535,80 @@ export type ListCaseRulesResponseContent = {
   readonly nextToken?: typeof Schema_String.Type;
 };
 
-export const FieldValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(500)),
+export const FieldValueInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    fieldIdentifier: FieldIdentifierUnion,
     value: FieldValueUnion,
+  }).annotate({ identifier: "FieldValueInput" }),
+);
+
+export type FieldValueInput = {
+  readonly fieldIdentifier: FieldIdentifierUnion;
+  readonly value: FieldValueUnion;
+};
+
+export const FieldValue = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    id: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.annotate({ default: "NULL" }).check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+        ),
+      ),
+    ),
+    value: FieldValueUnion,
+    name: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_4,
+        ),
+      ),
+    ),
   }).annotate({ identifier: "FieldValue" }),
 );
 
 export type FieldValue = {
-  readonly id: typeof Schema_String.Type;
+  readonly id?: typeof Schema_String.Type;
   readonly value: FieldValueUnion;
+  readonly name?: typeof Schema_String.Type;
 };
 
 export const SlaInputConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_4,
     ),
     type: SlaType,
-    fieldId: Schema_optionalKey(
+    fieldId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(500)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
       ),
     ),
-    targetFieldValues: Schema_optionalKey(
+    fieldName: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(FieldValueUnion).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_4,
         ),
+      ),
+    ),
+    targetFieldValues: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(FieldValueUnion).check(isMinLength(1), isMaxLength(50)),
       ),
     ),
     targetSlaMinutes: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(1051200).annotate({
+      isLessThanOrEqualTo(1051200).annotate({
         expected: "a value less than or equal to 1051200",
       }),
     ),
@@ -2352,34 +2619,32 @@ export type SlaInputConfiguration = {
   readonly name: typeof Schema_String.Type;
   readonly type: SlaType;
   readonly fieldId?: typeof Schema_String.Type;
+  readonly fieldName?: typeof Schema_String.Type;
   readonly targetFieldValues?: ReadonlyArray<FieldValueUnion>;
   readonly targetSlaMinutes: typeof Schema_Number.Type;
 };
 
 export const SlaConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_4,
     ),
     type: SlaType,
     status: SlaStatus,
-    fieldId: Schema_optionalKey(
+    fieldId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(500)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
       ),
     ),
-    targetFieldValues: Schema_optionalKey(
+    targetFieldValues: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(FieldValueUnion).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
-        ),
+        Schema_Array(FieldValueUnion).check(isMinLength(1), isMaxLength(50)),
       ),
     ),
     targetTime: Schema_String.annotate({ format: "date-time" }),
-    completionTime: Schema_optionalKey(
+    completionTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }).annotate({ identifier: "SlaConfiguration" }),
@@ -2396,14 +2661,9 @@ export type SlaConfiguration = {
 };
 
 export const AuditEventField = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    eventFieldId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    oldValue: Schema_optionalKey(
-      optionalRestJsonMember(AuditEventFieldValueUnion),
-    ),
+  Struct({
+    eventFieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    oldValue: optionalKey(optionalRestJsonMember(AuditEventFieldValueUnion)),
     newValue: AuditEventFieldValueUnion,
   }).annotate({ identifier: "AuditEventField" }),
 );
@@ -2414,8 +2674,22 @@ export type AuditEventField = {
   readonly newValue: AuditEventFieldValueUnion;
 };
 
+export const EventIncludedData = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    caseData: optionalKey(optionalRestJsonMember(CaseEventIncludedData)),
+    relatedItemData: optionalKey(
+      optionalRestJsonMember(RelatedItemEventIncludedData),
+    ),
+  }).annotate({ identifier: "EventIncludedData" }),
+);
+
+export type EventIncludedData = {
+  readonly caseData?: CaseEventIncludedData;
+  readonly relatedItemData?: RelatedItemEventIncludedData;
+};
+
 export const BooleanOperands = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     operandOne: OperandOne,
     operandTwo: OperandTwo,
     result: Schema_Boolean,
@@ -2429,9 +2703,9 @@ export type BooleanOperands = {
 };
 
 export const Section = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         fieldGroup: FieldGroup,
       }).annotate({ title: "fieldGroup" }),
     ],
@@ -2445,23 +2719,11 @@ export type Section = {
   readonly fieldGroup: FieldGroup;
 };
 
-export const EventBridgeConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    enabled: Schema_Boolean,
-    includedData: Schema_optionalKey(optionalRestJsonMember(EventIncludedData)),
-  }).annotate({ identifier: "EventBridgeConfiguration" }),
-);
-
-export type EventBridgeConfiguration = {
-  readonly enabled: typeof Schema_Boolean.Type;
-  readonly includedData?: EventIncludedData;
-};
-
 export const BatchGetFieldResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      fields: Schema_Array(GetFieldResponse).check(Schema_isMaxLength(50)),
-      errors: Schema_Array(FieldError).check(Schema_isMaxLength(50)),
+    Struct({
+      fields: Schema_Array(GetFieldResponse).check(isMaxLength(50)),
+      errors: Schema_Array(FieldError).check(isMaxLength(50)),
     }),
 );
 
@@ -2471,14 +2733,11 @@ export type BatchGetFieldResponseContent = {
 };
 
 export const ListFieldsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fields: Schema_Array(FieldSummary).check(Schema_isMaxLength(100)),
-    nextToken: Schema_optionalKey(
+  Struct({
+    fields: Schema_Array(FieldSummary).check(isMaxLength(100)),
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(9000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
       ),
     ),
   }),
@@ -2491,14 +2750,11 @@ export type ListFieldsResponseContent = {
 
 export const ListTemplatesResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      templates: Schema_Array(TemplateSummary).check(Schema_isMaxLength(100)),
-      nextToken: Schema_optionalKey(
+    Struct({
+      templates: Schema_Array(TemplateSummary).check(isMaxLength(100)),
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(9000),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
         ),
       ),
     }),
@@ -2509,50 +2765,144 @@ export type ListTemplatesResponseContent = {
   readonly nextToken?: typeof Schema_String.Type;
 };
 
+export const BatchUpdateCaseRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    cases: Schema_Array(BatchUpdateCaseIdentifier).check(
+      isMinLength(1),
+      isMaxLength(100),
+    ),
+    fields: Schema_Array(FieldValueInput).check(isMaxLength(220)),
+    performedBy: optionalKey(optionalRestJsonMember(UserUnion)),
+    title: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+          schemaPattern,
+        ),
+      ),
+    ),
+    status: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_2,
+        ),
+      ),
+    ),
+    customerId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+          schemaPattern_3,
+        ),
+      ),
+    ),
+    clientToken: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(64))),
+    ),
+  }),
+);
+
+export type BatchUpdateCaseRequest = {
+  readonly domainId: typeof Schema_String.Type;
+  readonly cases: ReadonlyArray<BatchUpdateCaseIdentifier>;
+  readonly fields: ReadonlyArray<FieldValueInput>;
+  readonly performedBy?: UserUnion;
+  readonly title?: typeof Schema_String.Type;
+  readonly status?: typeof Schema_String.Type;
+  readonly customerId?: typeof Schema_String.Type;
+  readonly clientToken?: typeof Schema_String.Type;
+};
+
 export const CreateCaseRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    templateId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.annotate({ default: "NULL" }).check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+        ),
+      ),
     ),
-    templateId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+    fields: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(FieldValue)
+          .annotate({ default: [] })
+          .check(isMaxLength(220)),
+      ),
     ),
-    fields: Schema_Array(FieldValue).check(Schema_isMaxLength(220)),
-    clientToken: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(64))),
+    clientToken: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(64))),
     ),
-    performedBy: Schema_optionalKey(optionalRestJsonMember(UserUnion)),
-    tags: Schema_optionalKey(optionalRestJsonMember(MutableTags)),
+    performedBy: optionalKey(optionalRestJsonMember(UserUnion)),
+    tags: optionalKey(optionalRestJsonMember(MutableTags)),
+    customerId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+          schemaPattern_3,
+        ),
+      ),
+    ),
+    title: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+          schemaPattern,
+        ),
+      ),
+    ),
+    status: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_2,
+        ),
+      ),
+    ),
+    templateName: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_4,
+        ),
+      ),
+    ),
   }),
 );
 
 export type CreateCaseRequest = {
   readonly domainId: typeof Schema_String.Type;
-  readonly templateId: typeof Schema_String.Type;
-  readonly fields: ReadonlyArray<FieldValue>;
+  readonly templateId?: typeof Schema_String.Type;
+  readonly fields?: ReadonlyArray<FieldValue>;
   readonly clientToken?: typeof Schema_String.Type;
   readonly performedBy?: UserUnion;
   readonly tags?: MutableTags;
+  readonly customerId?: typeof Schema_String.Type;
+  readonly title?: typeof Schema_String.Type;
+  readonly status?: typeof Schema_String.Type;
+  readonly templateName?: typeof Schema_String.Type;
 };
 
 export const GetCaseResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fields: Schema_Array(FieldValue).check(Schema_isMaxLength(220)),
-    templateId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    nextToken: Schema_optionalKey(
+  Struct({
+    fields: Schema_Array(FieldValue),
+    templateId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(9000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
       ),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
@@ -2564,39 +2914,73 @@ export type GetCaseResponseContent = {
 };
 
 export const UpdateCaseRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     caseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
     ),
-    fields: Schema_Array(FieldValue).check(Schema_isMaxLength(220)),
-    performedBy: Schema_optionalKey(optionalRestJsonMember(UserUnion)),
+    fields: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(FieldValue)
+          .annotate({ default: [] })
+          .check(isMaxLength(220)),
+      ),
+    ),
+    performedBy: optionalKey(optionalRestJsonMember(UserUnion)),
+    customerId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+          schemaPattern_3,
+        ),
+      ),
+    ),
+    title: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(500),
+          schemaPattern,
+        ),
+      ),
+    ),
+    status: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_2,
+        ),
+      ),
+    ),
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
   }),
 );
 
 export type UpdateCaseRequest = {
   readonly domainId: typeof Schema_String.Type;
   readonly caseId: typeof Schema_String.Type;
-  readonly fields: ReadonlyArray<FieldValue>;
+  readonly fields?: ReadonlyArray<FieldValue>;
   readonly performedBy?: UserUnion;
+  readonly customerId?: typeof Schema_String.Type;
+  readonly title?: typeof Schema_String.Type;
+  readonly status?: typeof Schema_String.Type;
+  readonly identifierType?: IdentifierType;
 };
 
 export const SearchCasesResponseItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     caseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
     ),
-    templateId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    fields: Schema_Array(FieldValue).check(Schema_isMaxLength(25)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    templateId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    fields: Schema_Array(FieldValue).check(isMaxLength(25)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }).annotate({ identifier: "SearchCasesResponseItem" }),
 );
 
@@ -2608,11 +2992,8 @@ export type SearchCasesResponseItem = {
 };
 
 export const CustomInputContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fields: Schema_Array(FieldValue).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(50),
-    ),
+  Struct({
+    fields: Schema_Array(FieldValue).check(isMinLength(1), isMaxLength(50)),
   }).annotate({ identifier: "CustomInputContent" }),
 );
 
@@ -2621,24 +3002,24 @@ export type CustomInputContent = {
 };
 
 export const FieldFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         equalTo: FieldValue,
       }).annotate({ title: "equalTo" }),
-      Schema_Struct({
+      Struct({
         contains: FieldValue,
       }).annotate({ title: "contains" }),
-      Schema_Struct({
+      Struct({
         greaterThan: FieldValue,
       }).annotate({ title: "greaterThan" }),
-      Schema_Struct({
+      Struct({
         greaterThanOrEqualTo: FieldValue,
       }).annotate({ title: "greaterThanOrEqualTo" }),
-      Schema_Struct({
+      Struct({
         lessThan: FieldValue,
       }).annotate({ title: "lessThan" }),
-      Schema_Struct({
+      Struct({
         lessThanOrEqualTo: FieldValue,
       }).annotate({ title: "lessThanOrEqualTo" }),
     ],
@@ -2669,11 +3050,8 @@ export type FieldFilter =
     };
 
 export const CustomUpdateContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fields: Schema_Array(FieldValue).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(50),
-    ),
+  Struct({
+    fields: Schema_Array(FieldValue).check(isMinLength(1), isMaxLength(50)),
   }).annotate({ identifier: "CustomUpdateContent" }),
 );
 
@@ -2682,7 +3060,7 @@ export type CustomUpdateContent = {
 };
 
 export const CustomContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     fields: Schema_Array(FieldValue),
   }).annotate({ identifier: "CustomContent" }),
 );
@@ -2692,9 +3070,9 @@ export type CustomContent = {
 };
 
 export const SlaInputContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         slaInputConfiguration: SlaInputConfiguration,
       }).annotate({ title: "slaInputConfiguration" }),
     ],
@@ -2709,7 +3087,7 @@ export type SlaInputContent = {
 };
 
 export const SlaContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     slaConfiguration: SlaConfiguration,
   }).annotate({ identifier: "SlaContent" }),
 );
@@ -2719,20 +3097,14 @@ export type SlaContent = {
 };
 
 export const AuditEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    eventId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    eventId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     type: AuditEventType,
-    relatedItemType: Schema_optionalKey(
-      optionalRestJsonMember(RelatedItemType),
-    ),
+    relatedItemType: optionalKey(optionalRestJsonMember(RelatedItemType)),
     performedTime: Schema_String.annotate({ format: "date-time" }),
     fields: Schema_Array(AuditEventField),
-    performedBy: Schema_optionalKey(
-      optionalRestJsonMember(AuditEventPerformedBy),
-    ),
+    performedBy: optionalKey(optionalRestJsonMember(AuditEventPerformedBy)),
+    mergeMetadata: optionalKey(optionalRestJsonMember(AuditMergeMetadata)),
   }).annotate({ identifier: "AuditEvent" }),
 );
 
@@ -2743,22 +3115,35 @@ export type AuditEvent = {
   readonly performedTime: typeof Schema_String.Type;
   readonly fields: ReadonlyArray<AuditEventField>;
   readonly performedBy?: AuditEventPerformedBy;
+  readonly mergeMetadata?: AuditMergeMetadata;
 };
 
-export const BooleanCondition: Schema_Codec<BooleanCondition> =
+export const EventBridgeConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    enabled: Schema_Boolean,
+    includedData: optionalKey(optionalRestJsonMember(EventIncludedData)),
+  }).annotate({ identifier: "EventBridgeConfiguration" }),
+);
+
+export type EventBridgeConfiguration = {
+  readonly enabled: typeof Schema_Boolean.Type;
+  readonly includedData?: EventIncludedData;
+};
+
+export const BooleanCondition: Codec<BooleanCondition> =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           equalTo: BooleanOperands,
         }).annotate({ title: "equalTo" }),
-        Schema_Struct({
+        Struct({
           notEqualTo: BooleanOperands,
         }).annotate({ title: "notEqualTo" }),
-        Schema_Struct({
+        Struct({
           andAll: CompoundCondition,
         }).annotate({ title: "andAll" }),
-        Schema_Struct({
+        Struct({
           orAll: CompoundCondition,
         }).annotate({ title: "orAll" }),
       ],
@@ -2783,11 +3168,9 @@ export type BooleanCondition =
     };
 
 export const LayoutSections = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sections: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(Section).check(Schema_isMaxLength(1)),
-      ),
+  Struct({
+    sections: optionalKey(
+      optionalRestJsonMember(Schema_Array(Section).check(isMaxLength(1))),
     ),
   }).annotate({ identifier: "LayoutSections" }),
 );
@@ -2796,49 +3179,19 @@ export type LayoutSections = {
   readonly sections?: ReadonlyArray<Section>;
 };
 
-export const GetCaseEventConfigurationResponseContent =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      eventBridge: EventBridgeConfiguration,
-    }),
-  );
-
-export type GetCaseEventConfigurationResponseContent = {
-  readonly eventBridge: EventBridgeConfiguration;
-};
-
-export const PutCaseEventConfigurationRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      domainId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
-      eventBridge: EventBridgeConfiguration,
-    }),
-  );
-
-export type PutCaseEventConfigurationRequest = {
-  readonly domainId: typeof Schema_String.Type;
-  readonly eventBridge: EventBridgeConfiguration;
-};
-
 export const SearchCasesResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nextToken: Schema_optionalKey(
+  Struct({
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(9000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
       ),
     ),
-    cases: Schema_Array(SearchCasesResponseItem).check(Schema_isMaxLength(100)),
-    totalCount: Schema_optionalKey(
+    cases: Schema_Array(SearchCasesResponseItem).check(isMaxLength(100)),
+    totalCount: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
@@ -2853,35 +3206,35 @@ export type SearchCasesResponseContent = {
   readonly totalCount?: typeof Schema_Number.Type;
 };
 
-export const CaseFilter: Schema_Codec<CaseFilter> =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+export const CaseFilter: Codec<CaseFilter> = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union(
       [
-        Schema_Struct({
+        Struct({
           field: FieldFilter,
         }).annotate({ title: "field" }),
-        Schema_Struct({
-          not: Schema_suspend((): Schema_Codec<CaseFilter> => CaseFilter),
+        Struct({
+          not: suspend((): Codec<CaseFilter> => CaseFilter),
         }).annotate({ title: "not" }),
-        Schema_Struct({
+        Struct({
           tag: TagFilter,
         }).annotate({ title: "tag" }),
-        Schema_Struct({
+        Struct({
           andAll: Schema_Array(
-            Schema_suspend((): Schema_Codec<CaseFilter> => CaseFilter),
-          ).check(Schema_isMaxLength(10)),
+            suspend((): Codec<CaseFilter> => CaseFilter),
+          ).check(isMaxLength(10)),
         }).annotate({ title: "andAll" }),
-        Schema_Struct({
+        Struct({
           orAll: Schema_Array(
-            Schema_suspend((): Schema_Codec<CaseFilter> => CaseFilter),
-          ).check(Schema_isMaxLength(10)),
+            suspend((): Codec<CaseFilter> => CaseFilter),
+          ).check(isMaxLength(10)),
         }).annotate({ title: "orAll" }),
       ],
       {
         mode: "oneOf",
       },
     ).annotate({ identifier: "CaseFilter" }),
-  );
+);
 
 export type CaseFilter =
   | {
@@ -2900,31 +3253,25 @@ export type CaseFilter =
       readonly orAll: ReadonlyArray<CaseFilter>;
     };
 
-export const CustomFieldsFilter: Schema_Codec<CustomFieldsFilter> =
+export const CustomFieldsFilter: Codec<CustomFieldsFilter> =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           field: FieldFilter,
         }).annotate({ title: "field" }),
-        Schema_Struct({
-          not: Schema_suspend(
-            (): Schema_Codec<CustomFieldsFilter> => CustomFieldsFilter,
-          ),
+        Struct({
+          not: suspend((): Codec<CustomFieldsFilter> => CustomFieldsFilter),
         }).annotate({ title: "not" }),
-        Schema_Struct({
+        Struct({
           andAll: Schema_Array(
-            Schema_suspend(
-              (): Schema_Codec<CustomFieldsFilter> => CustomFieldsFilter,
-            ),
-          ).check(Schema_isMaxLength(10)),
+            suspend((): Codec<CustomFieldsFilter> => CustomFieldsFilter),
+          ).check(isMaxLength(10)),
         }).annotate({ title: "andAll" }),
-        Schema_Struct({
+        Struct({
           orAll: Schema_Array(
-            Schema_suspend(
-              (): Schema_Codec<CustomFieldsFilter> => CustomFieldsFilter,
-            ),
-          ).check(Schema_isMaxLength(10)),
+            suspend((): Codec<CustomFieldsFilter> => CustomFieldsFilter),
+          ).check(isMaxLength(10)),
         }).annotate({ title: "orAll" }),
       ],
       {
@@ -2948,14 +3295,17 @@ export type CustomFieldsFilter =
     };
 
 export const RelatedItemUpdateContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         comment: CommentUpdateContent,
       }).annotate({ title: "comment" }),
-      Schema_Struct({
+      Struct({
         custom: CustomUpdateContent,
       }).annotate({ title: "custom" }),
+      Struct({
+        sla: SlaUpdateContent,
+      }).annotate({ title: "sla" }),
     ],
     {
       mode: "oneOf",
@@ -2969,27 +3319,30 @@ export type RelatedItemUpdateContent =
     }
   | {
       readonly custom: CustomUpdateContent;
+    }
+  | {
+      readonly sla: SlaUpdateContent;
     };
 
 export const RelatedItemInputContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         contact: Contact,
       }).annotate({ title: "contact" }),
-      Schema_Struct({
+      Struct({
         comment: CommentContent,
       }).annotate({ title: "comment" }),
-      Schema_Struct({
+      Struct({
         file: FileContent,
       }).annotate({ title: "file" }),
-      Schema_Struct({
+      Struct({
         sla: SlaInputContent,
       }).annotate({ title: "sla" }),
-      Schema_Struct({
+      Struct({
         connectCase: ConnectCaseInputContent,
       }).annotate({ title: "connectCase" }),
-      Schema_Struct({
+      Struct({
         custom: CustomInputContent,
       }).annotate({ title: "custom" }),
     ],
@@ -3020,24 +3373,24 @@ export type RelatedItemInputContent =
     };
 
 export const RelatedItemContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         contact: ContactContent,
       }).annotate({ title: "contact" }),
-      Schema_Struct({
+      Struct({
         comment: CommentContent,
       }).annotate({ title: "comment" }),
-      Schema_Struct({
+      Struct({
         file: FileContent,
       }).annotate({ title: "file" }),
-      Schema_Struct({
+      Struct({
         sla: SlaContent,
       }).annotate({ title: "sla" }),
-      Schema_Struct({
+      Struct({
         connectCase: ConnectCaseContent,
       }).annotate({ title: "connectCase" }),
-      Schema_Struct({
+      Struct({
         custom: CustomContent,
       }).annotate({ title: "custom" }),
     ],
@@ -3069,16 +3422,13 @@ export type RelatedItemContent =
 
 export const GetCaseAuditEventsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(9000),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
         ),
       ),
-      auditEvents: Schema_Array(AuditEvent).check(Schema_isMaxLength(25)),
+      auditEvents: Schema_Array(AuditEvent).check(isMaxLength(25)),
     }),
   );
 
@@ -3087,10 +3437,34 @@ export type GetCaseAuditEventsResponseContent = {
   readonly auditEvents: ReadonlyArray<AuditEvent>;
 };
 
+export const GetCaseEventConfigurationResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      eventBridge: EventBridgeConfiguration,
+    }),
+  );
+
+export type GetCaseEventConfigurationResponseContent = {
+  readonly eventBridge: EventBridgeConfiguration;
+};
+
+export const PutCaseEventConfigurationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      eventBridge: EventBridgeConfiguration,
+    }),
+  );
+
+export type PutCaseEventConfigurationRequest = {
+  readonly domainId: typeof Schema_String.Type;
+  readonly eventBridge: EventBridgeConfiguration;
+};
+
 export const RequiredCaseRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     defaultValue: Schema_Boolean,
-    conditions: Schema_Array(BooleanCondition).check(Schema_isMaxLength(100)),
+    conditions: Schema_Array(BooleanCondition).check(isMaxLength(100)),
   }).annotate({ identifier: "RequiredCaseRule" }),
 );
 
@@ -3100,9 +3474,9 @@ export type RequiredCaseRule = {
 };
 
 export const HiddenCaseRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     defaultValue: Schema_Boolean,
-    conditions: Schema_Array(BooleanCondition).check(Schema_isMaxLength(100)),
+    conditions: Schema_Array(BooleanCondition).check(isMaxLength(100)),
   }).annotate({ identifier: "HiddenCaseRule" }),
 );
 
@@ -3112,9 +3486,9 @@ export type HiddenCaseRule = {
 };
 
 export const BasicLayout = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    topPanel: Schema_optionalKey(optionalRestJsonMember(LayoutSections)),
-    moreInfo: Schema_optionalKey(optionalRestJsonMember(LayoutSections)),
+  Struct({
+    topPanel: optionalKey(optionalRestJsonMember(LayoutSections)),
+    moreInfo: optionalKey(optionalRestJsonMember(LayoutSections)),
   }).annotate({ identifier: "BasicLayout" }),
 );
 
@@ -3124,52 +3498,40 @@ export type BasicLayout = {
 };
 
 export const SearchCasesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    maxResults: Schema_optionalKey(
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(9000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
       ),
     ),
-    searchTerm: Schema_optionalKey(
+    searchTerm: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(255),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(255)),
       ),
     ),
-    filter: Schema_optionalKey(optionalRestJsonMember(CaseFilter)),
-    sorts: Schema_optionalKey(
+    filter: optionalKey(optionalRestJsonMember(CaseFilter)),
+    sorts: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(Sort).check(Schema_isMinLength(0), Schema_isMaxLength(2)),
+        Schema_Array(Sort).check(isMinLength(0), isMaxLength(2)),
       ),
     ),
-    fields: Schema_optionalKey(
+    fields: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(FieldIdentifier).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(25),
-        ),
+        Schema_Array(FieldIdentifier).check(isMinLength(0), isMaxLength(25)),
       ),
     ),
   }),
@@ -3186,8 +3548,8 @@ export type SearchCasesRequest = {
 };
 
 export const CustomFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fields: Schema_optionalKey(optionalRestJsonMember(CustomFieldsFilter)),
+  Struct({
+    fields: optionalKey(optionalRestJsonMember(CustomFieldsFilter)),
   }).annotate({ identifier: "CustomFilter" }),
 );
 
@@ -3196,21 +3558,17 @@ export type CustomFilter = {
 };
 
 export const UpdateRelatedItemRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     caseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
     ),
-    relatedItemId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+    relatedItemId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     content: RelatedItemUpdateContent,
-    performedBy: Schema_optionalKey(optionalRestJsonMember(UserUnion)),
+    performedBy: optionalKey(optionalRestJsonMember(UserUnion)),
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
   }),
 );
 
@@ -3220,21 +3578,45 @@ export type UpdateRelatedItemRequest = {
   readonly relatedItemId: typeof Schema_String.Type;
   readonly content: RelatedItemUpdateContent;
   readonly performedBy?: UserUnion;
+  readonly identifierType?: IdentifierType;
+};
+
+export const BatchCreateRelatedItemRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      content: RelatedItemInputContent,
+      cases: Schema_Array(BatchCreateRelatedItemIdentifier).check(
+        isMinLength(1),
+        isMaxLength(100),
+      ),
+      performedBy: optionalKey(optionalRestJsonMember(UserUnion)),
+      clientToken: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(64))),
+      ),
+    }),
+);
+
+export type BatchCreateRelatedItemRequest = {
+  readonly domainId: typeof Schema_String.Type;
+  readonly content: RelatedItemInputContent;
+  readonly cases: ReadonlyArray<BatchCreateRelatedItemIdentifier>;
+  readonly performedBy?: UserUnion;
+  readonly clientToken?: typeof Schema_String.Type;
 };
 
 export const CreateRelatedItemRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     caseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
     ),
     type: RelatedItemType,
     content: RelatedItemInputContent,
-    performedBy: Schema_optionalKey(optionalRestJsonMember(UserUnion)),
+    performedBy: optionalKey(optionalRestJsonMember(UserUnion)),
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
   }),
 );
 
@@ -3244,25 +3626,20 @@ export type CreateRelatedItemRequest = {
   readonly type: RelatedItemType;
   readonly content: RelatedItemInputContent;
   readonly performedBy?: UserUnion;
+  readonly identifierType?: IdentifierType;
 };
 
 export const UpdateRelatedItemResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      relatedItemId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
-      relatedItemArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
+    Struct({
+      relatedItemId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      relatedItemArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
       type: RelatedItemType,
       content: RelatedItemContent,
       associationTime: Schema_String.annotate({ format: "date-time" }),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-      lastUpdatedUser: Schema_optionalKey(optionalRestJsonMember(UserUnion)),
-      createdBy: Schema_optionalKey(optionalRestJsonMember(UserUnion)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
+      lastUpdatedUser: optionalKey(optionalRestJsonMember(UserUnion)),
+      createdBy: optionalKey(optionalRestJsonMember(UserUnion)),
     }),
   );
 
@@ -3279,20 +3656,18 @@ export type UpdateRelatedItemResponseContent = {
 
 export const SearchAllRelatedItemsResponseItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      relatedItemId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
+    Struct({
+      relatedItemId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
       caseId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
+        isMinLength(1),
+        isMaxCodePoints(500),
+        schemaPattern_5,
       ),
       type: RelatedItemType,
       associationTime: Schema_String.annotate({ format: "date-time" }),
       content: RelatedItemContent,
-      performedBy: Schema_optionalKey(optionalRestJsonMember(UserUnion)),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+      performedBy: optionalKey(optionalRestJsonMember(UserUnion)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
     }).annotate({ identifier: "SearchAllRelatedItemsResponseItem" }),
   );
 
@@ -3308,16 +3683,13 @@ export type SearchAllRelatedItemsResponseItem = {
 
 export const SearchRelatedItemsResponseItem = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      relatedItemId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
+    Struct({
+      relatedItemId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
       type: RelatedItemType,
       associationTime: Schema_String.annotate({ format: "date-time" }),
       content: RelatedItemContent,
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-      performedBy: Schema_optionalKey(optionalRestJsonMember(UserUnion)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
+      performedBy: optionalKey(optionalRestJsonMember(UserUnion)),
     }).annotate({ identifier: "SearchRelatedItemsResponseItem" }),
 );
 
@@ -3331,15 +3703,15 @@ export type SearchRelatedItemsResponseItem = {
 };
 
 export const CaseRuleDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         required: RequiredCaseRule,
       }).annotate({ title: "required" }),
-      Schema_Struct({
+      Struct({
         fieldOptions: FieldOptionsCaseRule,
       }).annotate({ title: "fieldOptions" }),
-      Schema_Struct({
+      Struct({
         hidden: HiddenCaseRule,
       }).annotate({ title: "hidden" }),
     ],
@@ -3361,9 +3733,9 @@ export type CaseRuleDetails =
     };
 
 export const LayoutContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         basic: BasicLayout,
       }).annotate({ title: "basic" }),
     ],
@@ -3378,24 +3750,24 @@ export type LayoutContent = {
 };
 
 export const RelatedItemTypeFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         contact: ContactFilter,
       }).annotate({ title: "contact" }),
-      Schema_Struct({
+      Struct({
         comment: CommentFilter,
       }).annotate({ title: "comment" }),
-      Schema_Struct({
+      Struct({
         file: FileFilter,
       }).annotate({ title: "file" }),
-      Schema_Struct({
+      Struct({
         sla: SlaFilter,
       }).annotate({ title: "sla" }),
-      Schema_Struct({
+      Struct({
         connectCase: ConnectCaseFilter,
       }).annotate({ title: "connectCase" }),
-      Schema_Struct({
+      Struct({
         custom: CustomFilter,
       }).annotate({ title: "custom" }),
     ],
@@ -3427,17 +3799,14 @@ export type RelatedItemTypeFilter =
 
 export const SearchAllRelatedItemsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(9000),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
         ),
       ),
       relatedItems: Schema_Array(SearchAllRelatedItemsResponseItem).check(
-        Schema_isMaxLength(25),
+        isMaxLength(25),
       ),
     }),
   );
@@ -3449,17 +3818,14 @@ export type SearchAllRelatedItemsResponseContent = {
 
 export const SearchRelatedItemsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(9000),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
         ),
       ),
       relatedItems: Schema_Array(SearchRelatedItemsResponseItem).check(
-        Schema_isMaxLength(25),
+        isMaxLength(25),
       ),
     }),
   );
@@ -3470,18 +3836,15 @@ export type SearchRelatedItemsResponseContent = {
 };
 
 export const CreateCaseRuleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
-    description: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    description: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
     rule: CaseRuleDetails,
   }),
@@ -3495,28 +3858,23 @@ export type CreateCaseRuleRequest = {
 };
 
 export const UpdateCaseRuleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    caseRuleId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    name: Schema_optionalKey(
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    caseRuleId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(100),
-          schemaPattern,
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_4,
         ),
       ),
     ),
-    description: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    description: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
-    rule: Schema_optionalKey(optionalRestJsonMember(CaseRuleDetails)),
+    rule: optionalKey(optionalRestJsonMember(CaseRuleDetails)),
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
   }),
 );
 
@@ -3526,37 +3884,32 @@ export type UpdateCaseRuleRequest = {
   readonly name?: typeof Schema_String.Type;
   readonly description?: typeof Schema_String.Type;
   readonly rule?: CaseRuleDetails;
+  readonly identifierType?: IdentifierType;
 };
 
 export const GetCaseRuleResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    caseRuleId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    caseRuleId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
-    caseRuleArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+    caseRuleArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     rule: CaseRuleDetails,
-    description: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    description: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
-    deleted: Schema_optionalKey(
+    deleted: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    createdTime: Schema_optionalKey(
+    createdTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    lastModifiedTime: Schema_optionalKey(
+    lastModifiedTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }).annotate({ identifier: "GetCaseRuleResponse" }),
 );
 
@@ -3573,15 +3926,12 @@ export type GetCaseRuleResponse = {
 };
 
 export const CreateLayoutRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
     content: LayoutContent,
   }),
@@ -3594,29 +3944,23 @@ export type CreateLayoutRequest = {
 };
 
 export const GetLayoutResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    layoutId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    layoutArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    layoutId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    layoutArn: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-      schemaPattern,
+      isMinLength(1),
+      isMaxCodePoints(100),
+      schemaPattern_4,
     ),
     content: LayoutContent,
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    deleted: Schema_optionalKey(
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    deleted: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    createdTime: Schema_optionalKey(
+    createdTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    lastModifiedTime: Schema_optionalKey(
+    lastModifiedTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }),
@@ -3634,25 +3978,20 @@ export type GetLayoutResponseContent = {
 };
 
 export const UpdateLayoutRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    layoutId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
-    name: Schema_optionalKey(
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    layoutId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(100),
-          schemaPattern,
+          isMinLength(1),
+          isMaxCodePoints(100),
+          schemaPattern_4,
         ),
       ),
     ),
-    content: Schema_optionalKey(optionalRestJsonMember(LayoutContent)),
+    content: optionalKey(optionalRestJsonMember(LayoutContent)),
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
   }),
 );
 
@@ -3661,49 +4000,44 @@ export type UpdateLayoutRequest = {
   readonly layoutId: typeof Schema_String.Type;
   readonly name?: typeof Schema_String.Type;
   readonly content?: LayoutContent;
+  readonly identifierType?: IdentifierType;
 };
 
 export const SearchAllRelatedItemsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      domainId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(500),
-      ),
-      maxResults: Schema_optionalKey(
+    Struct({
+      domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+      maxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(25).annotate({
+            isLessThanOrEqualTo(25).annotate({
               expected: "a value less than or equal to 25",
             }),
           ),
         ),
       ),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(9000),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
         ),
       ),
-      filters: Schema_optionalKey(
+      filters: optionalKey(
         optionalRestJsonMember(
           Schema_Array(RelatedItemTypeFilter).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(10),
+            isMinLength(0),
+            isMaxLength(10),
           ),
         ),
       ),
-      sorts: Schema_optionalKey(
+      sorts: optionalKey(
         optionalRestJsonMember(
           Schema_Array(SearchAllRelatedItemsSort).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(2),
+            isMinLength(0),
+            isMaxLength(2),
           ),
         ),
       ),
@@ -3719,44 +4053,40 @@ export type SearchAllRelatedItemsRequest = {
 };
 
 export const SearchRelatedItemsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
-    ),
+  Struct({
+    domainId: Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
     caseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(500),
+      isMinLength(1),
+      isMaxCodePoints(500),
+      schemaPattern_5,
     ),
-    maxResults: Schema_optionalKey(
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(25).annotate({
+          isLessThanOrEqualTo(25).annotate({
             expected: "a value less than or equal to 25",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(9000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(9000)),
       ),
     ),
-    filters: Schema_optionalKey(
+    filters: optionalKey(
       optionalRestJsonMember(
         Schema_Array(RelatedItemTypeFilter).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(10),
+          isMinLength(0),
+          isMaxLength(10),
         ),
       ),
     ),
+    identifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
   }),
 );
 
@@ -3766,23 +4096,19 @@ export type SearchRelatedItemsRequest = {
   readonly maxResults?: typeof Schema_Number.Type;
   readonly nextToken?: typeof Schema_String.Type;
   readonly filters?: ReadonlyArray<RelatedItemTypeFilter>;
+  readonly identifierType?: IdentifierType;
 };
 
 export const BatchGetCaseRuleResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      caseRules: Schema_Array(GetCaseRuleResponse).check(
-        Schema_isMaxLength(50),
-      ),
-      errors: Schema_Array(CaseRuleError).check(Schema_isMaxLength(50)),
-      unprocessedCaseRules: Schema_optionalKey(
+    Struct({
+      caseRules: Schema_Array(GetCaseRuleResponse).check(isMaxLength(50)),
+      errors: Schema_Array(CaseRuleError).check(isMaxLength(50)),
+      unprocessedCaseRules: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(500),
-            ),
-          ).check(Schema_isMaxLength(50)),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(500)),
+          ).check(isMaxLength(50)),
         ),
       ),
     }),

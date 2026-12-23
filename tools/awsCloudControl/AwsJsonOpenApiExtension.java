@@ -2,6 +2,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -13,6 +14,7 @@ import java.util.TreeMap;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import software.amazon.smithy.aws.traits.HttpChecksumTrait;
 import software.amazon.smithy.aws.traits.auth.SigV4Trait;
 import software.amazon.smithy.aws.traits.auth.UnsignedPayloadTrait;
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_0Trait;
@@ -48,6 +50,7 @@ import software.amazon.smithy.model.shapes.ShapeId;
 import software.amazon.smithy.model.shapes.StructureShape;
 import software.amazon.smithy.model.traits.ErrorTrait;
 import software.amazon.smithy.model.traits.HttpBearerAuthTrait;
+import software.amazon.smithy.model.traits.HttpChecksumRequiredTrait;
 import software.amazon.smithy.model.traits.IdempotencyTokenTrait;
 import software.amazon.smithy.model.traits.InputTrait;
 import software.amazon.smithy.model.traits.LengthTrait;
@@ -136,6 +139,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
         case "com.amazonaws.s3" -> "Bucket";
         case "com.amazonaws.s3control" -> "AccountId";
         case "com.amazonaws.sesv2" -> "EndpointId";
+        case "com.amazonaws.s3tables" -> "TableResourceArn";
         default -> "";
       };
       var member = members.entrySet().stream()
@@ -169,6 +173,13 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
             .withMember("routes", compileModes(ruleSet, signingName, partitions,
                 new RouteContext(arguments, false, "AccountId", ACCOUNT_PROBE, false)))
             .build();
+        // The data-plane rule takes the account from TableResourceArn. Its
+        // custom URL rule adds that account only to a hostname starting with putrows.
+        // See refs/aws-api-models/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json (endpointRuleSet and endpointTests).
+        case "TableResourceArn" -> compileArnAccount(
+            ruleSet, signingName, partitions, arguments, binding.member(),
+            binding.parameter(), new ArnProbe("s3tables", List.of("bucket", "example-bucket", "table", "example-table")),
+            "putrows.");
         // The OptionalHost route lets SES use the regional rules for an
         // ordinary send and select SigV4a when the caller supplies a global ID.
         // See refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (contextParam).
@@ -228,6 +239,35 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       }
     }
     return routes.build();
+  }
+
+  /**
+   * The selected ARN supplies the account label while the client's region
+   * controls the data-plane address. The custom hostname prefix selects a
+   * separate set of rule results because an ordinary override keeps its host.
+   *
+   * @see RuleEvaluator#evaluate(EndpointRuleSet, Map)
+   * @see refs/aws-api-models/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json (endpointTests)
+   */
+  private static ObjectNode compileArnAccount(EndpointRuleSet rules, String signingName,
+      List<Partition> partitions, Map<Identifier, Value> arguments, String member,
+      String parameter, ArnProbe arn, String customPrefix) {
+    var regional = new RouteContext(arguments, parameter, arn, PROBE_URL);
+    var prefixed = new RouteContext(arguments, parameter, arn, "https://" + customPrefix + PROBE_HOST);
+    var custom = ObjectNode.builder();
+    for (var mode : RouteMode.values()) {
+      if (mode.usesCustomUrl()) {
+        custom.withMember(mode.key, routesForMode(rules, signingName, mode, partitions, prefixed));
+      }
+    }
+    return Node.objectNodeBuilder()
+        .withMember("_tag", "ArnAccount")
+        .withMember("member", member)
+        .withMember("service", arn.service())
+        .withMember("routes", compileModes(rules, signingName, partitions, regional))
+        .withMember("customPrefix", customPrefix)
+        .withMember("prefixedCustom", custom.build())
+        .build();
   }
 
   /**
@@ -317,7 +357,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
      * The builtIns method supplies standard defaults and a probe that
      * identifies rules that accept a custom URL unchanged.
      */
-    Map<String, Value> builtIns(String region) {
+    Map<String, Value> builtIns(String region, String customUrl) {
       var defaults = Map.of(
           REGION, Value.stringValue(region),
           FIPS, Value.booleanValue(enabled.contains(FIPS)),
@@ -328,7 +368,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       }
 
       var custom = new HashMap<>(defaults);
-      custom.put(CUSTOM_URL, Value.stringValue(PROBE_URL));
+      custom.put(CUSTOM_URL, Value.stringValue(customUrl));
       return custom;
     }
 
@@ -380,14 +420,19 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   }
 
   private record RouteContext(Map<Identifier, Value> staticArguments, boolean usesInput,
-      String parameter, String probe, boolean pathStyle, Optional<ArnProbe> arn, ArnRegion arnRegion) {
+      String parameter, String probe, boolean pathStyle, Optional<ArnProbe> arn, ArnRegion arnRegion,
+      String customUrl) {
     RouteContext(Map<Identifier, Value> arguments, boolean usesInput,
         String parameter, String probe, boolean pathStyle) {
-      this(arguments, usesInput, parameter, probe, pathStyle, Optional.empty(), ArnRegion.REGIONAL);
+      this(arguments, usesInput, parameter, probe, pathStyle, Optional.empty(), ArnRegion.REGIONAL, PROBE_URL);
     }
 
     RouteContext(Map<Identifier, Value> arguments, ArnProbe arn, ArnRegion region) {
-      this(arguments, false, "Bucket", "", false, Optional.of(arn), region);
+      this(arguments, false, "Bucket", "", false, Optional.of(arn), region, PROBE_URL);
+    }
+
+    RouteContext(Map<Identifier, Value> arguments, String parameter, ArnProbe arn, String customUrl) {
+      this(arguments, false, parameter, "", false, Optional.of(arn), ArnRegion.REGIONAL, customUrl);
     }
 
     String template(String text) {
@@ -494,7 +539,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       return Optional.empty();
     }
 
-    var builtIns = new HashMap<>(mode.builtIns(clientRegion.orElseThrow()));
+    var builtIns = new HashMap<>(mode.builtIns(clientRegion.orElseThrow(), context.customUrl()));
     if (context.arnRegion() == ArnRegion.CROSS_REGION_DISABLED) {
       builtIns.put(ARN_REGION, Value.booleanValue(false));
     }
@@ -554,12 +599,12 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       return Optional.of(new RouteAddress(template));
     }
 
-    if (url.equals(PROBE_URL) || url.startsWith(PROBE_URL + "/")) {
-      var template = context.addressTemplate(url.replace(PROBE_URL, "{url}"));
+    if (url.equals(context.customUrl()) || url.startsWith(context.customUrl() + "/")) {
+      var template = context.addressTemplate(url.replace(context.customUrl(), "{url}"));
       return Optional.of(new RouteAddress(template));
     }
 
-    return customHostPrefix(url).flatMap(prefix -> {
+    return customHostPrefix(url, context.customUrl()).flatMap(prefix -> {
       if (context.probe().equals(ACCOUNT_PROBE) && prefix.equals(ACCOUNT_PROBE + ".")) {
         return Optional.of(new RouteAddress("{url}", Optional.empty(), Optional.of(true)));
       }
@@ -577,11 +622,12 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
    * See refs/smithy/docs/source-2.0/additional-specs/rules-engine/standard-library.rst (URL structure).
    * @see URI#getHost()
    */
-  private static Optional<String> customHostPrefix(String url) {
+  private static Optional<String> customHostPrefix(String url, String probeUrl) {
     try {
+      var probeHost = new URI(probeUrl).getHost();
       return Optional.ofNullable(new URI(url).getHost())
-          .filter(host -> host.endsWith("." + PROBE_HOST) && url.equals("https://" + host))
-          .map(host -> host.substring(0, host.length() - PROBE_HOST.length()));
+          .filter(host -> host.endsWith("." + probeHost) && url.equals("https://" + host))
+          .map(host -> host.substring(0, host.length() - probeHost.length()));
     } catch (URISyntaxException invalidUrl) {
       return Optional.empty();
     }
@@ -992,6 +1038,41 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   }
 
   /**
+   * The HTTP transport needs the wire header name to select the checksum
+   * algorithm. A required checksum without an algorithm member uses Content-MD5.
+   * An optional checksum is computed when the caller selects an algorithm.
+   *
+   * @see ../../refs/smithy/docs/source-2.0/aws/aws-core.rst (HTTP request checksums)
+   * @see HttpChecksumTrait#getRequestAlgorithmMember
+   * @see HttpBindingIndex#getRequestBindings
+   */
+  static Optional<ObjectNode> requestChecksum(
+      OperationShape operation, Collection<HttpBinding> bindings) {
+    var trait = operation.getTrait(HttpChecksumTrait.class);
+    var required = trait.map(HttpChecksumTrait::isRequestChecksumRequired)
+        .orElseGet(() -> operation.hasTrait(HttpChecksumRequiredTrait.class));
+    var algorithm = trait.flatMap(HttpChecksumTrait::getRequestAlgorithmMember)
+        .map(member -> bindings.stream()
+            .filter(binding -> binding.getLocation() == HttpBinding.Location.HEADER
+                && binding.getMemberName().equals(member))
+            .findFirst()
+            .orElseThrow()
+            .getLocationName());
+
+    if (!required && algorithm.isEmpty()) {
+      return Optional.empty();
+    }
+
+    var checksum = ObjectNode.objectNodeBuilder()
+        .withOptionalMember("algorithmHeader", algorithm.map(Node::from));
+    if (!required) {
+      checksum.withMember("whenSpecified", true);
+    }
+
+    return Optional.of(checksum.build());
+  }
+
+  /**
    * The AwsServiceMetadata mapper lets the TypeScript generator keep
    * transport traits beside the operation schemas. In REST JSON, it
    * retains the relationship between modeled members and their wire names.
@@ -1144,7 +1225,8 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
           model.expectShape(binding.getMember().getTarget()).isStringShape();
       var isBinaryPayload = isPayload.and(isStructured.or(isText).negate());
 
-      var bindings = index.getRequestBindings(shape).values().stream()
+      var requestBindings = index.getRequestBindings(shape).values();
+      var bindings = requestBindings.stream()
           .collect(Collectors.partitioningBy(isBinaryPayload));
 
       var fields = bindings.get(false).stream()
@@ -1173,6 +1255,9 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
           eventStreamMetadata(context, info)));
 
       payload.ifPresent(metadata -> result.putExtension("x-aws-binary-request", metadata));
+      shape.getTrait(HttpChecksumTrait.class).ifPresent(trait ->
+          requestChecksum(shape, requestBindings)
+              .ifPresent(checksum -> result.putExtension("x-aws-request-checksum", checksum)));
       restJsonResponse(context, index, shape, events.isPresent())
           .ifPresent(metadata -> result.putExtension("x-aws-rest-response", metadata));
     }

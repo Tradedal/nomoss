@@ -4,63 +4,75 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  CertificateMismatchException as Schemas_CertificateMismatchException,
-  ConcurrentModificationException as Schemas_ConcurrentModificationException,
-  CreateCertificateAuthorityAuditReportRequest as Schemas_CreateCertificateAuthorityAuditReportRequest,
-  CreateCertificateAuthorityAuditReportResponse as Schemas_CreateCertificateAuthorityAuditReportResponse,
-  CreateCertificateAuthorityRequest as Schemas_CreateCertificateAuthorityRequest,
-  CreateCertificateAuthorityResponse as Schemas_CreateCertificateAuthorityResponse,
-  CreatePermissionRequest as Schemas_CreatePermissionRequest,
-  DeleteCertificateAuthorityRequest as Schemas_DeleteCertificateAuthorityRequest,
-  DeletePermissionRequest as Schemas_DeletePermissionRequest,
-  DeletePolicyRequest as Schemas_DeletePolicyRequest,
-  DescribeCertificateAuthorityAuditReportRequest as Schemas_DescribeCertificateAuthorityAuditReportRequest,
-  DescribeCertificateAuthorityAuditReportResponse as Schemas_DescribeCertificateAuthorityAuditReportResponse,
-  DescribeCertificateAuthorityRequest as Schemas_DescribeCertificateAuthorityRequest,
-  DescribeCertificateAuthorityResponse as Schemas_DescribeCertificateAuthorityResponse,
-  GetCertificateAuthorityCertificateRequest as Schemas_GetCertificateAuthorityCertificateRequest,
-  GetCertificateAuthorityCertificateResponse as Schemas_GetCertificateAuthorityCertificateResponse,
-  GetCertificateAuthorityCsrRequest as Schemas_GetCertificateAuthorityCsrRequest,
-  GetCertificateAuthorityCsrResponse as Schemas_GetCertificateAuthorityCsrResponse,
-  GetCertificateRequest as Schemas_GetCertificateRequest,
-  GetCertificateResponse as Schemas_GetCertificateResponse,
-  GetPolicyRequest as Schemas_GetPolicyRequest,
-  GetPolicyResponse as Schemas_GetPolicyResponse,
-  ImportCertificateAuthorityCertificateRequest as Schemas_ImportCertificateAuthorityCertificateRequest,
-  InvalidArgsException as Schemas_InvalidArgsException,
-  InvalidArnException as Schemas_InvalidArnException,
-  InvalidNextTokenException as Schemas_InvalidNextTokenException,
-  InvalidPolicyException as Schemas_InvalidPolicyException,
-  InvalidRequestException as Schemas_InvalidRequestException,
-  InvalidStateException as Schemas_InvalidStateException,
-  InvalidTagException as Schemas_InvalidTagException,
-  IssueCertificateRequest as Schemas_IssueCertificateRequest,
-  IssueCertificateResponse as Schemas_IssueCertificateResponse,
-  LimitExceededException as Schemas_LimitExceededException,
-  ListCertificateAuthoritiesRequest as Schemas_ListCertificateAuthoritiesRequest,
-  ListCertificateAuthoritiesResponse as Schemas_ListCertificateAuthoritiesResponse,
-  ListPermissionsRequest as Schemas_ListPermissionsRequest,
-  ListPermissionsResponse as Schemas_ListPermissionsResponse,
-  ListTagsRequest as Schemas_ListTagsRequest,
-  ListTagsResponse as Schemas_ListTagsResponse,
-  LockoutPreventedException as Schemas_LockoutPreventedException,
-  MalformedCertificateException as Schemas_MalformedCertificateException,
-  MalformedCSRException as Schemas_MalformedCSRException,
-  PermissionAlreadyExistsException as Schemas_PermissionAlreadyExistsException,
-  PutPolicyRequest as Schemas_PutPolicyRequest,
-  RequestAlreadyProcessedException as Schemas_RequestAlreadyProcessedException,
-  RequestFailedException as Schemas_RequestFailedException,
-  RequestInProgressException as Schemas_RequestInProgressException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  RestoreCertificateAuthorityRequest as Schemas_RestoreCertificateAuthorityRequest,
-  RevokeCertificateRequest as Schemas_RevokeCertificateRequest,
-  TagCertificateAuthorityRequest as Schemas_TagCertificateAuthorityRequest,
-  TooManyTagsException as Schemas_TooManyTagsException,
-  UntagCertificateAuthorityRequest as Schemas_UntagCertificateAuthorityRequest,
-  UpdateCertificateAuthorityRequest as Schemas_UpdateCertificateAuthorityRequest,
+  BatchCreateCertificateAuthorityReplicaRequest,
+  BatchCreateCertificateAuthorityReplicaResponse,
+  CertificateMismatchException,
+  ConcurrentModificationException,
+  ConflictException,
+  CreateCertificateAuthorityAssociationRequest,
+  CreateCertificateAuthorityAuditReportRequest,
+  CreateCertificateAuthorityAuditReportResponse,
+  CreateCertificateAuthorityReplicaRequest,
+  CreateCertificateAuthorityReplicaResponse,
+  CreateCertificateAuthorityRequest,
+  CreateCertificateAuthorityResponse,
+  CreatePermissionRequest,
+  DeleteCertificateAuthorityAssociationRequest,
+  DeleteCertificateAuthorityRequest,
+  DeletePermissionRequest,
+  DeletePolicyRequest,
+  DescribeCertificateAuthorityAuditReportRequest,
+  DescribeCertificateAuthorityAuditReportResponse,
+  DescribeCertificateAuthorityRequest,
+  DescribeCertificateAuthorityResponse,
+  GetCertificateAuthorityCertificateRequest,
+  GetCertificateAuthorityCertificateResponse,
+  GetCertificateAuthorityCsrRequest,
+  GetCertificateAuthorityCsrResponse,
+  GetCertificateRequest,
+  GetCertificateResponse,
+  GetPolicyRequest,
+  GetPolicyResponse,
+  ImportCertificateAuthorityCertificateRequest,
+  InvalidArgsException,
+  InvalidArnException,
+  InvalidNextTokenException,
+  InvalidPolicyException,
+  InvalidRequestException,
+  InvalidStateException,
+  InvalidTagException,
+  IssueCertificateRequest,
+  IssueCertificateResponse,
+  LimitExceededException,
+  ListCertificateAuthoritiesRequest,
+  ListCertificateAuthoritiesResponse,
+  ListCertificateAuthorityAssociationsRequest,
+  ListCertificateAuthorityAssociationsResponse,
+  ListCertificateAuthorityReplicasRequest,
+  ListCertificateAuthorityReplicasResponse,
+  ListPermissionsRequest,
+  ListPermissionsResponse,
+  ListTagsRequest,
+  ListTagsResponse,
+  LockoutPreventedException,
+  MalformedCertificateException,
+  MalformedCSRException,
+  PermissionAlreadyExistsException,
+  PutPolicyRequest,
+  RequestAlreadyProcessedException,
+  RequestFailedException,
+  RequestInProgressException,
+  ResourceInUseException,
+  ResourceNotFoundException,
+  RestoreCertificateAuthorityRequest,
+  RevokeCertificateRequest,
+  TagCertificateAuthorityRequest,
+  TooManyTagsException,
+  UntagCertificateAuthorityRequest,
+  UpdateCertificateAuthorityRequest,
 } from "./schemas.js";
 
 export const acmpcaService: AwsServiceDefinition = {
@@ -197,116 +209,154 @@ export const acmpcaService: AwsServiceDefinition = {
 const acmpcaErrorInvalidArgsException = {
   name: "InvalidArgsException",
   retryable: null,
-  schema: Schemas_InvalidArgsException,
-};
-
-const acmpcaErrorInvalidPolicyException = {
-  name: "InvalidPolicyException",
-  retryable: null,
-  schema: Schemas_InvalidPolicyException,
-};
-
-const acmpcaErrorInvalidTagException = {
-  name: "InvalidTagException",
-  retryable: null,
-  schema: Schemas_InvalidTagException,
-};
-
-const acmpcaErrorLimitExceededException = {
-  name: "LimitExceededException",
-  retryable: null,
-  schema: Schemas_LimitExceededException,
+  schema: InvalidArgsException,
 };
 
 const acmpcaErrorInvalidArnException = {
   name: "InvalidArnException",
   retryable: null,
-  schema: Schemas_InvalidArnException,
+  schema: InvalidArnException,
 };
 
 const acmpcaErrorInvalidStateException = {
   name: "InvalidStateException",
   retryable: null,
-  schema: Schemas_InvalidStateException,
-};
-
-const acmpcaErrorRequestFailedException = {
-  name: "RequestFailedException",
-  retryable: null,
-  schema: Schemas_RequestFailedException,
-};
-
-const acmpcaErrorRequestInProgressException = {
-  name: "RequestInProgressException",
-  retryable: null,
-  schema: Schemas_RequestInProgressException,
+  schema: InvalidStateException,
 };
 
 const acmpcaErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
-const acmpcaErrorPermissionAlreadyExistsException = {
-  name: "PermissionAlreadyExistsException",
+const acmpcaErrorInvalidPolicyException = {
+  name: "InvalidPolicyException",
   retryable: null,
-  schema: Schemas_PermissionAlreadyExistsException,
+  schema: InvalidPolicyException,
 };
 
-const acmpcaErrorConcurrentModificationException = {
-  name: "ConcurrentModificationException",
+const acmpcaErrorInvalidTagException = {
+  name: "InvalidTagException",
   retryable: null,
-  schema: Schemas_ConcurrentModificationException,
+  schema: InvalidTagException,
 };
 
-const acmpcaErrorLockoutPreventedException = {
-  name: "LockoutPreventedException",
+const acmpcaErrorLimitExceededException = {
+  name: "LimitExceededException",
   retryable: null,
-  schema: Schemas_LockoutPreventedException,
+  schema: LimitExceededException,
 };
 
-const acmpcaErrorCertificateMismatchException = {
-  name: "CertificateMismatchException",
+const acmpcaErrorConflictException = {
+  name: "ConflictException",
   retryable: null,
-  schema: Schemas_CertificateMismatchException,
+  schema: ConflictException,
 };
 
 const acmpcaErrorInvalidRequestException = {
   name: "InvalidRequestException",
   retryable: null,
-  schema: Schemas_InvalidRequestException,
+  schema: InvalidRequestException,
+};
+
+const acmpcaErrorRequestFailedException = {
+  name: "RequestFailedException",
+  retryable: null,
+  schema: RequestFailedException,
+};
+
+const acmpcaErrorRequestInProgressException = {
+  name: "RequestInProgressException",
+  retryable: null,
+  schema: RequestInProgressException,
+};
+
+const acmpcaErrorPermissionAlreadyExistsException = {
+  name: "PermissionAlreadyExistsException",
+  retryable: null,
+  schema: PermissionAlreadyExistsException,
+};
+
+const acmpcaErrorConcurrentModificationException = {
+  name: "ConcurrentModificationException",
+  retryable: null,
+  schema: ConcurrentModificationException,
+};
+
+const acmpcaErrorResourceInUseException = {
+  name: "ResourceInUseException",
+  retryable: null,
+  schema: ResourceInUseException,
+};
+
+const acmpcaErrorLockoutPreventedException = {
+  name: "LockoutPreventedException",
+  retryable: null,
+  schema: LockoutPreventedException,
+};
+
+const acmpcaErrorCertificateMismatchException = {
+  name: "CertificateMismatchException",
+  retryable: null,
+  schema: CertificateMismatchException,
 };
 
 const acmpcaErrorMalformedCertificateException = {
   name: "MalformedCertificateException",
   retryable: null,
-  schema: Schemas_MalformedCertificateException,
+  schema: MalformedCertificateException,
 };
 
 const acmpcaErrorMalformedCSRException = {
   name: "MalformedCSRException",
   retryable: null,
-  schema: Schemas_MalformedCSRException,
+  schema: MalformedCSRException,
 };
 
 const acmpcaErrorInvalidNextTokenException = {
   name: "InvalidNextTokenException",
   retryable: null,
-  schema: Schemas_InvalidNextTokenException,
+  schema: InvalidNextTokenException,
 };
 
 const acmpcaErrorRequestAlreadyProcessedException = {
   name: "RequestAlreadyProcessedException",
   retryable: null,
-  schema: Schemas_RequestAlreadyProcessedException,
+  schema: RequestAlreadyProcessedException,
 };
 
 const acmpcaErrorTooManyTagsException = {
   name: "TooManyTagsException",
   retryable: null,
-  schema: Schemas_TooManyTagsException,
+  schema: TooManyTagsException,
 };
+
+const batchCreateCertificateAuthorityReplicaOperation = () =>
+  ({
+    name: "BatchCreateCertificateAuthorityReplica",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "ACMPrivateCA.BatchCreateCertificateAuthorityReplica",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: BatchCreateCertificateAuthorityReplicaRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: BatchCreateCertificateAuthorityReplicaRequest,
+    output: BatchCreateCertificateAuthorityReplicaResponse,
+    errors: [
+      acmpcaErrorInvalidArgsException,
+      acmpcaErrorInvalidArnException,
+      acmpcaErrorInvalidStateException,
+      acmpcaErrorResourceNotFoundException,
+    ],
+  }) as const;
 
 const createCertificateAuthorityOperation = () =>
   ({
@@ -318,19 +368,46 @@ const createCertificateAuthorityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateCertificateAuthorityRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateCertificateAuthorityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateCertificateAuthorityRequest,
-    output: Schemas_CreateCertificateAuthorityResponse,
+    input: CreateCertificateAuthorityRequest,
+    output: CreateCertificateAuthorityResponse,
     errors: [
       acmpcaErrorInvalidArgsException,
       acmpcaErrorInvalidPolicyException,
       acmpcaErrorInvalidTagException,
       acmpcaErrorLimitExceededException,
+    ],
+  }) as const;
+
+const createCertificateAuthorityAssociationOperation = () =>
+  ({
+    name: "CreateCertificateAuthorityAssociation",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "ACMPrivateCA.CreateCertificateAuthorityAssociation",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: CreateCertificateAuthorityAssociationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CreateCertificateAuthorityAssociationRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      acmpcaErrorConflictException,
+      acmpcaErrorInvalidArgsException,
+      acmpcaErrorInvalidArnException,
+      acmpcaErrorInvalidStateException,
+      acmpcaErrorResourceNotFoundException,
     ],
   }) as const;
 
@@ -344,19 +421,51 @@ const createCertificateAuthorityAuditReportOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateCertificateAuthorityAuditReportRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateCertificateAuthorityAuditReportRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateCertificateAuthorityAuditReportRequest,
-    output: Schemas_CreateCertificateAuthorityAuditReportResponse,
+    input: CreateCertificateAuthorityAuditReportRequest,
+    output: CreateCertificateAuthorityAuditReportResponse,
     errors: [
       acmpcaErrorInvalidArgsException,
       acmpcaErrorInvalidArnException,
+      acmpcaErrorInvalidRequestException,
       acmpcaErrorInvalidStateException,
       acmpcaErrorRequestFailedException,
+      acmpcaErrorRequestInProgressException,
+      acmpcaErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const createCertificateAuthorityReplicaOperation = () =>
+  ({
+    name: "CreateCertificateAuthorityReplica",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "ACMPrivateCA.CreateCertificateAuthorityReplica",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["IdempotencyToken"],
+    requestFields: {
+      payload: CreateCertificateAuthorityReplicaRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CreateCertificateAuthorityReplicaRequest,
+    output: CreateCertificateAuthorityReplicaResponse,
+    errors: [
+      acmpcaErrorConflictException,
+      acmpcaErrorInvalidArgsException,
+      acmpcaErrorInvalidArnException,
+      acmpcaErrorInvalidStateException,
+      acmpcaErrorInvalidTagException,
+      acmpcaErrorLimitExceededException,
       acmpcaErrorRequestInProgressException,
       acmpcaErrorResourceNotFoundException,
     ],
@@ -372,16 +481,17 @@ const createPermissionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreatePermissionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreatePermissionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreatePermissionRequest,
+    input: CreatePermissionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       acmpcaErrorInvalidArnException,
+      acmpcaErrorInvalidRequestException,
       acmpcaErrorInvalidStateException,
       acmpcaErrorLimitExceededException,
       acmpcaErrorPermissionAlreadyExistsException,
@@ -400,16 +510,42 @@ const deleteCertificateAuthorityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteCertificateAuthorityRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteCertificateAuthorityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteCertificateAuthorityRequest,
+    input: DeleteCertificateAuthorityRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       acmpcaErrorConcurrentModificationException,
+      acmpcaErrorInvalidArnException,
+      acmpcaErrorInvalidStateException,
+      acmpcaErrorResourceInUseException,
+      acmpcaErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const deleteCertificateAuthorityAssociationOperation = () =>
+  ({
+    name: "DeleteCertificateAuthorityAssociation",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "ACMPrivateCA.DeleteCertificateAuthorityAssociation",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DeleteCertificateAuthorityAssociationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DeleteCertificateAuthorityAssociationRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
       acmpcaErrorInvalidArnException,
       acmpcaErrorInvalidStateException,
       acmpcaErrorResourceNotFoundException,
@@ -426,13 +562,13 @@ const deletePermissionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeletePermissionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeletePermissionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeletePermissionRequest,
+    input: DeletePermissionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       acmpcaErrorInvalidArnException,
@@ -452,17 +588,18 @@ const deletePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeletePolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeletePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeletePolicyRequest,
+    input: DeletePolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       acmpcaErrorConcurrentModificationException,
       acmpcaErrorInvalidArnException,
+      acmpcaErrorInvalidRequestException,
       acmpcaErrorInvalidStateException,
       acmpcaErrorLockoutPreventedException,
       acmpcaErrorRequestFailedException,
@@ -480,14 +617,14 @@ const describeCertificateAuthorityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeCertificateAuthorityRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeCertificateAuthorityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeCertificateAuthorityRequest,
-    output: Schemas_DescribeCertificateAuthorityResponse,
+    input: DescribeCertificateAuthorityRequest,
+    output: DescribeCertificateAuthorityResponse,
     errors: [
       acmpcaErrorInvalidArnException,
       acmpcaErrorResourceNotFoundException,
@@ -504,14 +641,14 @@ const describeCertificateAuthorityAuditReportOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeCertificateAuthorityAuditReportRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeCertificateAuthorityAuditReportRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeCertificateAuthorityAuditReportRequest,
-    output: Schemas_DescribeCertificateAuthorityAuditReportResponse,
+    input: DescribeCertificateAuthorityAuditReportRequest,
+    output: DescribeCertificateAuthorityAuditReportResponse,
     errors: [
       acmpcaErrorInvalidArgsException,
       acmpcaErrorInvalidArnException,
@@ -529,14 +666,14 @@ const getCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetCertificateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCertificateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCertificateRequest,
-    output: Schemas_GetCertificateResponse,
+    input: GetCertificateRequest,
+    output: GetCertificateResponse,
     errors: [
       acmpcaErrorInvalidArnException,
       acmpcaErrorInvalidStateException,
@@ -556,14 +693,14 @@ const getCertificateAuthorityCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetCertificateAuthorityCertificateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCertificateAuthorityCertificateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCertificateAuthorityCertificateRequest,
-    output: Schemas_GetCertificateAuthorityCertificateResponse,
+    input: GetCertificateAuthorityCertificateRequest,
+    output: GetCertificateAuthorityCertificateResponse,
     errors: [
       acmpcaErrorInvalidArnException,
       acmpcaErrorInvalidStateException,
@@ -581,14 +718,14 @@ const getCertificateAuthorityCsrOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetCertificateAuthorityCsrRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCertificateAuthorityCsrRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCertificateAuthorityCsrRequest,
-    output: Schemas_GetCertificateAuthorityCsrResponse,
+    input: GetCertificateAuthorityCsrRequest,
+    output: GetCertificateAuthorityCsrResponse,
     errors: [
       acmpcaErrorInvalidArnException,
       acmpcaErrorInvalidStateException,
@@ -608,14 +745,14 @@ const getPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetPolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetPolicyRequest,
-    output: Schemas_GetPolicyResponse,
+    input: GetPolicyRequest,
+    output: GetPolicyResponse,
     errors: [
       acmpcaErrorInvalidArnException,
       acmpcaErrorInvalidStateException,
@@ -634,13 +771,13 @@ const importCertificateAuthorityCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ImportCertificateAuthorityCertificateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ImportCertificateAuthorityCertificateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ImportCertificateAuthorityCertificateRequest,
+    input: ImportCertificateAuthorityCertificateRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       acmpcaErrorCertificateMismatchException,
@@ -665,20 +802,23 @@ const issueCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_IssueCertificateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: IssueCertificateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_IssueCertificateRequest,
-    output: Schemas_IssueCertificateResponse,
+    input: IssueCertificateRequest,
+    output: IssueCertificateResponse,
     errors: [
+      acmpcaErrorConflictException,
       acmpcaErrorInvalidArgsException,
       acmpcaErrorInvalidArnException,
       acmpcaErrorInvalidStateException,
       acmpcaErrorLimitExceededException,
       acmpcaErrorMalformedCSRException,
+      acmpcaErrorRequestFailedException,
+      acmpcaErrorRequestInProgressException,
       acmpcaErrorResourceNotFoundException,
     ],
   }) as const;
@@ -697,15 +837,74 @@ const listCertificateAuthoritiesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListCertificateAuthoritiesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCertificateAuthoritiesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCertificateAuthoritiesRequest,
-    output: Schemas_ListCertificateAuthoritiesResponse,
+    input: ListCertificateAuthoritiesRequest,
+    output: ListCertificateAuthoritiesResponse,
     errors: [acmpcaErrorInvalidNextTokenException],
+  }) as const;
+
+const listCertificateAuthorityAssociationsOperation = () =>
+  ({
+    name: "ListCertificateAuthorityAssociations",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "ACMPrivateCA.ListCertificateAuthorityAssociations",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListCertificateAuthorityAssociationsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListCertificateAuthorityAssociationsRequest,
+    output: ListCertificateAuthorityAssociationsResponse,
+    errors: [
+      acmpcaErrorInvalidArnException,
+      acmpcaErrorInvalidNextTokenException,
+      acmpcaErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const listCertificateAuthorityReplicasOperation = () =>
+  ({
+    name: "ListCertificateAuthorityReplicas",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "ACMPrivateCA.ListCertificateAuthorityReplicas",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListCertificateAuthorityReplicasRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListCertificateAuthorityReplicasRequest,
+    output: ListCertificateAuthorityReplicasResponse,
+    errors: [
+      acmpcaErrorInvalidArgsException,
+      acmpcaErrorInvalidArnException,
+      acmpcaErrorInvalidNextTokenException,
+      acmpcaErrorResourceNotFoundException,
+    ],
   }) as const;
 
 const listPermissionsOperation = () =>
@@ -722,14 +921,14 @@ const listPermissionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListPermissionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListPermissionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListPermissionsRequest,
-    output: Schemas_ListPermissionsResponse,
+    input: ListPermissionsRequest,
+    output: ListPermissionsResponse,
     errors: [
       acmpcaErrorInvalidArnException,
       acmpcaErrorInvalidNextTokenException,
@@ -753,14 +952,14 @@ const listTagsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListTagsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTagsRequest,
-    output: Schemas_ListTagsResponse,
+    input: ListTagsRequest,
+    output: ListTagsResponse,
     errors: [
       acmpcaErrorInvalidArnException,
       acmpcaErrorInvalidStateException,
@@ -779,18 +978,19 @@ const putPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_PutPolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: PutPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_PutPolicyRequest,
+    input: PutPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       acmpcaErrorConcurrentModificationException,
       acmpcaErrorInvalidArnException,
       acmpcaErrorInvalidPolicyException,
+      acmpcaErrorInvalidRequestException,
       acmpcaErrorInvalidStateException,
       acmpcaErrorLockoutPreventedException,
       acmpcaErrorRequestFailedException,
@@ -808,13 +1008,13 @@ const restoreCertificateAuthorityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RestoreCertificateAuthorityRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RestoreCertificateAuthorityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RestoreCertificateAuthorityRequest,
+    input: RestoreCertificateAuthorityRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       acmpcaErrorInvalidArnException,
@@ -833,13 +1033,13 @@ const revokeCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RevokeCertificateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RevokeCertificateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RevokeCertificateRequest,
+    input: RevokeCertificateRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       acmpcaErrorConcurrentModificationException,
@@ -864,13 +1064,13 @@ const tagCertificateAuthorityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TagCertificateAuthorityRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagCertificateAuthorityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TagCertificateAuthorityRequest,
+    input: TagCertificateAuthorityRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       acmpcaErrorInvalidArnException,
@@ -891,13 +1091,13 @@ const untagCertificateAuthorityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UntagCertificateAuthorityRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagCertificateAuthorityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UntagCertificateAuthorityRequest,
+    input: UntagCertificateAuthorityRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       acmpcaErrorInvalidArnException,
@@ -917,13 +1117,13 @@ const updateCertificateAuthorityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateCertificateAuthorityRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateCertificateAuthorityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateCertificateAuthorityRequest,
+    input: UpdateCertificateAuthorityRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       acmpcaErrorConcurrentModificationException,
@@ -935,53 +1135,85 @@ const updateCertificateAuthorityOperation = () =>
     ],
   }) as const;
 
+/** Creates replicas of an ACTIVE multi-Region private certificate authority (CA) in up to 20 Amazon Web Services Regions. Call this operation in the Region of the primary CA. Each replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region. */
+export const makeBatchCreateCertificateAuthorityReplica = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(acmpcaService)(
+      batchCreateCertificateAuthorityReplicaOperation(),
+    ),
+  );
+
 /** Creates a root or subordinate private certificate authority (CA). You must specify the CA configuration, an optional configuration for Online Certificate Status Protocol (OCSP) and/or a certificate revocation list (CRL), the CA type, and an optional idempotency token to avoid accidental creation of multiple CAs. The CA configuration specifies the name of the algorithm and key size to be used to create the CA private key, the type of signing algorithm that the CA uses, and X.500 subject information. The OCSP configuration can optionally specify a custom URL for the OCSP responder. The CRL configuration specifies the CRL expiration period in days (the validity period of the CRL), the Amazon S3 bucket that will contain the CRL, and a CNAME alias for the S3 bucket that is included in certificates issued by the CA. If successful, this action returns the Amazon Resource Name (ARN) of the CA. */
 export const makeCreateCertificateAuthority = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(createCertificateAuthorityOperation()),
+  );
+
+/** Associates an Amazon Web Services resource with a service-affiliated private certificate authority (CA), authorizing the affiliated Amazon Web Services service to use the CA to issue certificates for that resource. The association is identified by the private CA and the Amazon Resource Name (ARN) of the associated resource. This operation is idempotent; associating a resource that is already associated with the private CA succeeds. Success means AWS accepted the request. */
+export const makeCreateCertificateAuthorityAssociation = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(acmpcaService)(
+      createCertificateAuthorityAssociationOperation(),
+    ),
   );
 
 /** Creates an audit report that lists every time that your CA private key is used to issue a certificate. The IssueCertificate and RevokeCertificate actions use the private key. */
 export const makeCreateCertificateAuthorityAuditReport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(
       createCertificateAuthorityAuditReportOperation(),
     ),
   );
 
+/** Creates a replica of an ACTIVE multi-Region private certificate authority (CA) in the Amazon Web Services Region that you specify. Call this operation in the Region of the primary CA. The replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region. If the Region already has a replica, the operation returns a ConflictException. */
+export const makeCreateCertificateAuthorityReplica = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(acmpcaService)(
+      createCertificateAuthorityReplicaOperation(),
+    ),
+  );
+
 /** Grants one or more permissions on a private CA to the Certificate Manager (ACM) service principal (acm.amazonaws.com). These permissions allow ACM to issue and renew ACM certificates that reside in the same Amazon Web Services account as the CA. Success means AWS accepted the request. */
 export const makeCreatePermission = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(createPermissionOperation()),
   );
 
 /** Deletes a private certificate authority (CA). You must provide the Amazon Resource Name (ARN) of the private CA that you want to delete. You can find the ARN by calling the ListCertificateAuthorities action. Success means AWS accepted the request. */
 export const makeDeleteCertificateAuthority = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(deleteCertificateAuthorityOperation()),
+  );
+
+/** Removes the association between an Amazon Web Services resource and a service-affiliated private certificate authority (CA). After the association is removed, the affiliated Amazon Web Services service can no longer use the CA to issue certificates for that resource. This operation is idempotent; removing an association that does not exist succeeds. Success means AWS accepted the request. */
+export const makeDeleteCertificateAuthorityAssociation = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(acmpcaService)(
+      deleteCertificateAuthorityAssociationOperation(),
+    ),
   );
 
 /** Revokes permissions on a private CA granted to the Certificate Manager (ACM) service principal (acm.amazonaws.com). Success means AWS accepted the request. */
 export const makeDeletePermission = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(deletePermissionOperation()),
   );
 
 /** Deletes the resource-based policy attached to a private CA. Deletion will remove any access that the policy has granted. If there is no policy attached to the private CA, this action will return successful. Success means AWS accepted the request. */
 export const makeDeletePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(deletePolicyOperation()),
   );
 
 /** Lists information about your private certificate authority (CA) or one that has been shared with you. You specify the private CA on input by its ARN (Amazon Resource Name). The output contains the status of your CA. This can be any of the following: */
 export const makeDescribeCertificateAuthority = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(describeCertificateAuthorityOperation()),
   );
 
 /** Lists information about a specific audit report created by calling the CreateCertificateAuthorityAuditReport action. Audit information is created every time the certificate authority (CA) private key is used. The private key is used when you call the IssueCertificate action or the RevokeCertificate action. */
 export const makeDescribeCertificateAuthorityAuditReport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(
       describeCertificateAuthorityAuditReportOperation(),
     ),
@@ -989,13 +1221,13 @@ export const makeDescribeCertificateAuthorityAuditReport = () =>
 
 /** Retrieves a certificate from your private CA or one that has been shared with you. The ARN of the certificate is returned when you call the IssueCertificate action. You must specify both the ARN of your private CA and the ARN of the issued certificate when calling the GetCertificate action. You can retrieve the certificate if it is in the ISSUED, EXPIRED, or REVOKED state. You can call the CreateCertificateAuthorityAuditReport action to create a report that contains information about all of the certificates issued and revoked by your private CA. */
 export const makeGetCertificate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(getCertificateOperation()),
   );
 
 /** Retrieves the certificate and certificate chain for your private certificate authority (CA) or one that has been shared with you. Both the certificate and the chain are base64 PEM-encoded. The chain does not include the CA certificate. Each certificate in the chain signs the one before it. */
 export const makeGetCertificateAuthorityCertificate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(
       getCertificateAuthorityCertificateOperation(),
     ),
@@ -1003,19 +1235,19 @@ export const makeGetCertificateAuthorityCertificate = () =>
 
 /** Retrieves the certificate signing request (CSR) for your private certificate authority (CA). The CSR is created when you call the CreateCertificateAuthority action. Sign the CSR with your Amazon Web Services Private CA-hosted or on-premises root or subordinate CA. Then import the signed certificate back into Amazon Web Services Private CA by calling the ImportCertificateAuthorityCertificate action. The CSR is returned as a base64 PEM-encoded string. */
 export const makeGetCertificateAuthorityCsr = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(getCertificateAuthorityCsrOperation()),
   );
 
 /** Retrieves the resource-based policy attached to a private CA. If either the private CA resource or the policy cannot be found, this action returns a ResourceNotFoundException. */
 export const makeGetPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(getPolicyOperation()),
   );
 
 /** Imports a signed private CA certificate into Amazon Web Services Private CA. This action is used when you are using a chain of trust whose root is located outside Amazon Web Services Private CA. Before you can call this action, the following preparations must in place: Success means AWS accepted the request. */
 export const makeImportCertificateAuthorityCertificate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(
       importCertificateAuthorityCertificateOperation(),
     ),
@@ -1023,157 +1255,204 @@ export const makeImportCertificateAuthorityCertificate = () =>
 
 /** Uses your private certificate authority (CA), or one that has been shared with you, to issue a client certificate. This action returns the Amazon Resource Name (ARN) of the certificate. You can retrieve the certificate by calling the GetCertificate action and specifying the ARN. */
 export const makeIssueCertificate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(issueCertificateOperation()),
   );
 
 /** Lists the private certificate authorities that you created by using the CreateCertificateAuthority action. This call returns one page. Use listCertificateAuthoritiesPages to read subsequent pages. */
 export const makeListCertificateAuthorities = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(listCertificateAuthoritiesOperation()),
+  );
+
+/** Lists the resource associations for a service-affiliated private certificate authority (CA). Each entry pairs the private CA with an associated Amazon Web Services resource. The results can be paginated. This call returns one page. Use listCertificateAuthorityAssociationsPages to read subsequent pages. */
+export const makeListCertificateAuthorityAssociations = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(acmpcaService)(
+      listCertificateAuthorityAssociationsOperation(),
+    ),
+  );
+
+/** Lists the replicas of a multi-Region private certificate authority (CA). Call this operation in the Region of the primary CA, and specify the ARN of the primary CA. The response does not include deleted replicas. We recommend using pagination to ensure that the operation returns quickly and successfully. To retrieve additional replicas, use the NextToken value from the response in a subsequent request. This call returns one page. Use listCertificateAuthorityReplicasPages to read subsequent pages. */
+export const makeListCertificateAuthorityReplicas = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(acmpcaService)(
+      listCertificateAuthorityReplicasOperation(),
+    ),
   );
 
 /** List all permissions on a private CA, if any, granted to the Certificate Manager (ACM) service principal (acm.amazonaws.com). This call returns one page. Use listPermissionsPages to read subsequent pages. */
 export const makeListPermissions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(listPermissionsOperation()),
   );
 
 /** Lists the tags, if any, that are associated with your private CA or one that has been shared with you. Tags are labels that you can use to identify and organize your CAs. Each tag consists of a key and an optional value. Call the TagCertificateAuthority action to add one or more tags to your CA. Call the UntagCertificateAuthority action to remove tags. This call returns one page. Use listTagsPages to read subsequent pages. */
 export const makeListTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(listTagsOperation()),
   );
 
 /** Attaches a resource-based policy to a private CA. Success means AWS accepted the request. */
 export const makePutPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(putPolicyOperation()),
   );
 
 /** Restores a certificate authority (CA) that is in the DELETED state. You can restore a CA during the period that you defined in the PermanentDeletionTimeInDays parameter of the DeleteCertificateAuthority action. Currently, you can specify 7 to 30 days. If you did not specify a PermanentDeletionTimeInDays value, by default you can restore the CA at any time in a 30 day period. You can check the time remaining in the restoration period of a private CA in the DELETED state by calling the DescribeCertificateAuthority or ListCertificateAuthorities actions. The status of a restored CA is set to its pre-deletion status when the RestoreCertificateAuthority action returns. To change its status to ACTIVE, call the UpdateCertificateAuthority action. If the private CA was in the PENDING_CERTIFICATE state at deletion, you must use the ImportCertificateAuthorityCertificate action to import a certificate authority into the private CA before it can be activated. You cannot restore a CA after the restoration period has ended. Success means AWS accepted the request. */
 export const makeRestoreCertificateAuthority = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(restoreCertificateAuthorityOperation()),
   );
 
 /** Revokes a certificate that was issued inside Amazon Web Services Private CA. If you enable a certificate revocation list (CRL) when you create or update your private CA, information about the revoked certificates will be included in the CRL. Amazon Web Services Private CA writes the CRL to an S3 bucket that you specify. A CRL is typically updated approximately 30 minutes after a certificate is revoked. If for any reason the CRL update fails, Amazon Web Services Private CA attempts makes further attempts every 15 minutes. With Amazon CloudWatch, you can create alarms for the metrics CRLGenerated and MisconfiguredCRLBucket. For more information, see Supported CloudWatch Metrics. Success means AWS accepted the request. */
 export const makeRevokeCertificate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(revokeCertificateOperation()),
   );
 
 /** Adds one or more tags to your private CA. Tags are labels that you can use to identify and organize your Amazon Web Services resources. Each tag consists of a key and an optional value. You specify the private CA on input by its Amazon Resource Name (ARN). You specify the tag by using a key-value pair. You can apply a tag to just one private CA if you want to identify a specific characteristic of that CA, or you can apply the same tag to multiple private CAs if you want to filter for a common relationship among those CAs. To remove one or more tags, use the UntagCertificateAuthority action. Call the ListTags action to see what tags are associated with your CA. Success means AWS accepted the request. */
 export const makeTagCertificateAuthority = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(tagCertificateAuthorityOperation()),
   );
 
 /** Remove one or more tags from your private CA. A tag consists of a key-value pair. If you do not specify the value portion of the tag when calling this action, the tag will be removed regardless of value. If you specify a value, the tag is removed only if it is associated with the specified value. To add tags to a private CA, use the TagCertificateAuthority. Call the ListTags action to see what tags are associated with your CA. Success means AWS accepted the request. */
 export const makeUntagCertificateAuthority = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(untagCertificateAuthorityOperation()),
   );
 
 /** Updates the status or configuration of a private certificate authority (CA). Your private CA must be in the ACTIVE or DISABLED state before you can update it. You can disable a private CA that is in the ACTIVE state or make a CA that is in the DISABLED state active again. Success means AWS accepted the request. */
 export const makeUpdateCertificateAuthority = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(acmpcaService)(updateCertificateAuthorityOperation()),
   );
 
 /** The makeACMPCAClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeACMPCAClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(acmpcaService);
-    const bindOperationPages = aws.bindOperationPages(acmpcaService);
-    const listCertificateAuthoritiesOperationDefinition =
-      listCertificateAuthoritiesOperation();
-    const listPermissionsOperationDefinition = listPermissionsOperation();
-    const listTagsOperationDefinition = listTagsOperation();
-    return {
-      /** Creates a root or subordinate private certificate authority (CA). You must specify the CA configuration, an optional configuration for Online Certificate Status Protocol (OCSP) and/or a certificate revocation list (CRL), the CA type, and an optional idempotency token to avoid accidental creation of multiple CAs. The CA configuration specifies the name of the algorithm and key size to be used to create the CA private key, the type of signing algorithm that the CA uses, and X.500 subject information. The OCSP configuration can optionally specify a custom URL for the OCSP responder. The CRL configuration specifies the CRL expiration period in days (the validity period of the CRL), the Amazon S3 bucket that will contain the CRL, and a CNAME alias for the S3 bucket that is included in certificates issued by the CA. If successful, this action returns the Amazon Resource Name (ARN) of the CA. */
-      createCertificateAuthority: bindOperation(
-        createCertificateAuthorityOperation(),
-      ),
-      /** Creates an audit report that lists every time that your CA private key is used to issue a certificate. The IssueCertificate and RevokeCertificate actions use the private key. */
-      createCertificateAuthorityAuditReport: bindOperation(
-        createCertificateAuthorityAuditReportOperation(),
-      ),
-      /** Grants one or more permissions on a private CA to the Certificate Manager (ACM) service principal (acm.amazonaws.com). These permissions allow ACM to issue and renew ACM certificates that reside in the same Amazon Web Services account as the CA. Success means AWS accepted the request. */
-      createPermission: bindOperation(createPermissionOperation()),
-      /** Deletes a private certificate authority (CA). You must provide the Amazon Resource Name (ARN) of the private CA that you want to delete. You can find the ARN by calling the ListCertificateAuthorities action. Success means AWS accepted the request. */
-      deleteCertificateAuthority: bindOperation(
-        deleteCertificateAuthorityOperation(),
-      ),
-      /** Revokes permissions on a private CA granted to the Certificate Manager (ACM) service principal (acm.amazonaws.com). Success means AWS accepted the request. */
-      deletePermission: bindOperation(deletePermissionOperation()),
-      /** Deletes the resource-based policy attached to a private CA. Deletion will remove any access that the policy has granted. If there is no policy attached to the private CA, this action will return successful. Success means AWS accepted the request. */
-      deletePolicy: bindOperation(deletePolicyOperation()),
-      /** Lists information about your private certificate authority (CA) or one that has been shared with you. You specify the private CA on input by its ARN (Amazon Resource Name). The output contains the status of your CA. This can be any of the following: */
-      describeCertificateAuthority: bindOperation(
-        describeCertificateAuthorityOperation(),
-      ),
-      /** Lists information about a specific audit report created by calling the CreateCertificateAuthorityAuditReport action. Audit information is created every time the certificate authority (CA) private key is used. The private key is used when you call the IssueCertificate action or the RevokeCertificate action. */
-      describeCertificateAuthorityAuditReport: bindOperation(
-        describeCertificateAuthorityAuditReportOperation(),
-      ),
-      /** Retrieves a certificate from your private CA or one that has been shared with you. The ARN of the certificate is returned when you call the IssueCertificate action. You must specify both the ARN of your private CA and the ARN of the issued certificate when calling the GetCertificate action. You can retrieve the certificate if it is in the ISSUED, EXPIRED, or REVOKED state. You can call the CreateCertificateAuthorityAuditReport action to create a report that contains information about all of the certificates issued and revoked by your private CA. */
-      getCertificate: bindOperation(getCertificateOperation()),
-      /** Retrieves the certificate and certificate chain for your private certificate authority (CA) or one that has been shared with you. Both the certificate and the chain are base64 PEM-encoded. The chain does not include the CA certificate. Each certificate in the chain signs the one before it. */
-      getCertificateAuthorityCertificate: bindOperation(
-        getCertificateAuthorityCertificateOperation(),
-      ),
-      /** Retrieves the certificate signing request (CSR) for your private certificate authority (CA). The CSR is created when you call the CreateCertificateAuthority action. Sign the CSR with your Amazon Web Services Private CA-hosted or on-premises root or subordinate CA. Then import the signed certificate back into Amazon Web Services Private CA by calling the ImportCertificateAuthorityCertificate action. The CSR is returned as a base64 PEM-encoded string. */
-      getCertificateAuthorityCsr: bindOperation(
-        getCertificateAuthorityCsrOperation(),
-      ),
-      /** Retrieves the resource-based policy attached to a private CA. If either the private CA resource or the policy cannot be found, this action returns a ResourceNotFoundException. */
-      getPolicy: bindOperation(getPolicyOperation()),
-      /** Imports a signed private CA certificate into Amazon Web Services Private CA. This action is used when you are using a chain of trust whose root is located outside Amazon Web Services Private CA. Before you can call this action, the following preparations must in place: Success means AWS accepted the request. */
-      importCertificateAuthorityCertificate: bindOperation(
-        importCertificateAuthorityCertificateOperation(),
-      ),
-      /** Uses your private certificate authority (CA), or one that has been shared with you, to issue a client certificate. This action returns the Amazon Resource Name (ARN) of the certificate. You can retrieve the certificate by calling the GetCertificate action and specifying the ARN. */
-      issueCertificate: bindOperation(issueCertificateOperation()),
-      /** Lists the private certificate authorities that you created by using the CreateCertificateAuthority action. This call returns one page. Use listCertificateAuthoritiesPages to read subsequent pages. */
-      listCertificateAuthorities: bindOperation(
-        listCertificateAuthoritiesOperationDefinition,
-      ),
-      /** List all permissions on a private CA, if any, granted to the Certificate Manager (ACM) service principal (acm.amazonaws.com). This call returns one page. Use listPermissionsPages to read subsequent pages. */
-      listPermissions: bindOperation(listPermissionsOperationDefinition),
-      /** Lists the tags, if any, that are associated with your private CA or one that has been shared with you. Tags are labels that you can use to identify and organize your CAs. Each tag consists of a key and an optional value. Call the TagCertificateAuthority action to add one or more tags to your CA. Call the UntagCertificateAuthority action to remove tags. This call returns one page. Use listTagsPages to read subsequent pages. */
-      listTags: bindOperation(listTagsOperationDefinition),
-      /** Attaches a resource-based policy to a private CA. Success means AWS accepted the request. */
-      putPolicy: bindOperation(putPolicyOperation()),
-      /** Restores a certificate authority (CA) that is in the DELETED state. You can restore a CA during the period that you defined in the PermanentDeletionTimeInDays parameter of the DeleteCertificateAuthority action. Currently, you can specify 7 to 30 days. If you did not specify a PermanentDeletionTimeInDays value, by default you can restore the CA at any time in a 30 day period. You can check the time remaining in the restoration period of a private CA in the DELETED state by calling the DescribeCertificateAuthority or ListCertificateAuthorities actions. The status of a restored CA is set to its pre-deletion status when the RestoreCertificateAuthority action returns. To change its status to ACTIVE, call the UpdateCertificateAuthority action. If the private CA was in the PENDING_CERTIFICATE state at deletion, you must use the ImportCertificateAuthorityCertificate action to import a certificate authority into the private CA before it can be activated. You cannot restore a CA after the restoration period has ended. Success means AWS accepted the request. */
-      restoreCertificateAuthority: bindOperation(
-        restoreCertificateAuthorityOperation(),
-      ),
-      /** Revokes a certificate that was issued inside Amazon Web Services Private CA. If you enable a certificate revocation list (CRL) when you create or update your private CA, information about the revoked certificates will be included in the CRL. Amazon Web Services Private CA writes the CRL to an S3 bucket that you specify. A CRL is typically updated approximately 30 minutes after a certificate is revoked. If for any reason the CRL update fails, Amazon Web Services Private CA attempts makes further attempts every 15 minutes. With Amazon CloudWatch, you can create alarms for the metrics CRLGenerated and MisconfiguredCRLBucket. For more information, see Supported CloudWatch Metrics. Success means AWS accepted the request. */
-      revokeCertificate: bindOperation(revokeCertificateOperation()),
-      /** Adds one or more tags to your private CA. Tags are labels that you can use to identify and organize your Amazon Web Services resources. Each tag consists of a key and an optional value. You specify the private CA on input by its Amazon Resource Name (ARN). You specify the tag by using a key-value pair. You can apply a tag to just one private CA if you want to identify a specific characteristic of that CA, or you can apply the same tag to multiple private CAs if you want to filter for a common relationship among those CAs. To remove one or more tags, use the UntagCertificateAuthority action. Call the ListTags action to see what tags are associated with your CA. Success means AWS accepted the request. */
-      tagCertificateAuthority: bindOperation(
-        tagCertificateAuthorityOperation(),
-      ),
-      /** Remove one or more tags from your private CA. A tag consists of a key-value pair. If you do not specify the value portion of the tag when calling this action, the tag will be removed regardless of value. If you specify a value, the tag is removed only if it is associated with the specified value. To add tags to a private CA, use the TagCertificateAuthority. Call the ListTags action to see what tags are associated with your CA. Success means AWS accepted the request. */
-      untagCertificateAuthority: bindOperation(
-        untagCertificateAuthorityOperation(),
-      ),
-      /** Updates the status or configuration of a private certificate authority (CA). Your private CA must be in the ACTIVE or DISABLED state before you can update it. You can disable a private CA that is in the ACTIVE state or make a CA that is in the DISABLED state active again. Success means AWS accepted the request. */
-      updateCertificateAuthority: bindOperation(
-        updateCertificateAuthorityOperation(),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCertificateAuthoritiesPages: bindOperationPages(
-        listCertificateAuthoritiesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listPermissionsPages: bindOperationPages(
-        listPermissionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTagsPages: bindOperationPages(listTagsOperationDefinition),
-    };
-  },
-);
+export const makeACMPCAClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(acmpcaService);
+  const bindOperationPages = aws.bindOperationPages(acmpcaService);
+  const listCertificateAuthoritiesOperationDefinition =
+    listCertificateAuthoritiesOperation();
+  const listCertificateAuthorityAssociationsOperationDefinition =
+    listCertificateAuthorityAssociationsOperation();
+  const listCertificateAuthorityReplicasOperationDefinition =
+    listCertificateAuthorityReplicasOperation();
+  const listPermissionsOperationDefinition = listPermissionsOperation();
+  const listTagsOperationDefinition = listTagsOperation();
+  return {
+    /** Creates replicas of an ACTIVE multi-Region private certificate authority (CA) in up to 20 Amazon Web Services Regions. Call this operation in the Region of the primary CA. Each replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region. */
+    batchCreateCertificateAuthorityReplica: bindOperation(
+      batchCreateCertificateAuthorityReplicaOperation(),
+    ),
+    /** Creates a root or subordinate private certificate authority (CA). You must specify the CA configuration, an optional configuration for Online Certificate Status Protocol (OCSP) and/or a certificate revocation list (CRL), the CA type, and an optional idempotency token to avoid accidental creation of multiple CAs. The CA configuration specifies the name of the algorithm and key size to be used to create the CA private key, the type of signing algorithm that the CA uses, and X.500 subject information. The OCSP configuration can optionally specify a custom URL for the OCSP responder. The CRL configuration specifies the CRL expiration period in days (the validity period of the CRL), the Amazon S3 bucket that will contain the CRL, and a CNAME alias for the S3 bucket that is included in certificates issued by the CA. If successful, this action returns the Amazon Resource Name (ARN) of the CA. */
+    createCertificateAuthority: bindOperation(
+      createCertificateAuthorityOperation(),
+    ),
+    /** Associates an Amazon Web Services resource with a service-affiliated private certificate authority (CA), authorizing the affiliated Amazon Web Services service to use the CA to issue certificates for that resource. The association is identified by the private CA and the Amazon Resource Name (ARN) of the associated resource. This operation is idempotent; associating a resource that is already associated with the private CA succeeds. Success means AWS accepted the request. */
+    createCertificateAuthorityAssociation: bindOperation(
+      createCertificateAuthorityAssociationOperation(),
+    ),
+    /** Creates an audit report that lists every time that your CA private key is used to issue a certificate. The IssueCertificate and RevokeCertificate actions use the private key. */
+    createCertificateAuthorityAuditReport: bindOperation(
+      createCertificateAuthorityAuditReportOperation(),
+    ),
+    /** Creates a replica of an ACTIVE multi-Region private certificate authority (CA) in the Amazon Web Services Region that you specify. Call this operation in the Region of the primary CA. The replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region. If the Region already has a replica, the operation returns a ConflictException. */
+    createCertificateAuthorityReplica: bindOperation(
+      createCertificateAuthorityReplicaOperation(),
+    ),
+    /** Grants one or more permissions on a private CA to the Certificate Manager (ACM) service principal (acm.amazonaws.com). These permissions allow ACM to issue and renew ACM certificates that reside in the same Amazon Web Services account as the CA. Success means AWS accepted the request. */
+    createPermission: bindOperation(createPermissionOperation()),
+    /** Deletes a private certificate authority (CA). You must provide the Amazon Resource Name (ARN) of the private CA that you want to delete. You can find the ARN by calling the ListCertificateAuthorities action. Success means AWS accepted the request. */
+    deleteCertificateAuthority: bindOperation(
+      deleteCertificateAuthorityOperation(),
+    ),
+    /** Removes the association between an Amazon Web Services resource and a service-affiliated private certificate authority (CA). After the association is removed, the affiliated Amazon Web Services service can no longer use the CA to issue certificates for that resource. This operation is idempotent; removing an association that does not exist succeeds. Success means AWS accepted the request. */
+    deleteCertificateAuthorityAssociation: bindOperation(
+      deleteCertificateAuthorityAssociationOperation(),
+    ),
+    /** Revokes permissions on a private CA granted to the Certificate Manager (ACM) service principal (acm.amazonaws.com). Success means AWS accepted the request. */
+    deletePermission: bindOperation(deletePermissionOperation()),
+    /** Deletes the resource-based policy attached to a private CA. Deletion will remove any access that the policy has granted. If there is no policy attached to the private CA, this action will return successful. Success means AWS accepted the request. */
+    deletePolicy: bindOperation(deletePolicyOperation()),
+    /** Lists information about your private certificate authority (CA) or one that has been shared with you. You specify the private CA on input by its ARN (Amazon Resource Name). The output contains the status of your CA. This can be any of the following: */
+    describeCertificateAuthority: bindOperation(
+      describeCertificateAuthorityOperation(),
+    ),
+    /** Lists information about a specific audit report created by calling the CreateCertificateAuthorityAuditReport action. Audit information is created every time the certificate authority (CA) private key is used. The private key is used when you call the IssueCertificate action or the RevokeCertificate action. */
+    describeCertificateAuthorityAuditReport: bindOperation(
+      describeCertificateAuthorityAuditReportOperation(),
+    ),
+    /** Retrieves a certificate from your private CA or one that has been shared with you. The ARN of the certificate is returned when you call the IssueCertificate action. You must specify both the ARN of your private CA and the ARN of the issued certificate when calling the GetCertificate action. You can retrieve the certificate if it is in the ISSUED, EXPIRED, or REVOKED state. You can call the CreateCertificateAuthorityAuditReport action to create a report that contains information about all of the certificates issued and revoked by your private CA. */
+    getCertificate: bindOperation(getCertificateOperation()),
+    /** Retrieves the certificate and certificate chain for your private certificate authority (CA) or one that has been shared with you. Both the certificate and the chain are base64 PEM-encoded. The chain does not include the CA certificate. Each certificate in the chain signs the one before it. */
+    getCertificateAuthorityCertificate: bindOperation(
+      getCertificateAuthorityCertificateOperation(),
+    ),
+    /** Retrieves the certificate signing request (CSR) for your private certificate authority (CA). The CSR is created when you call the CreateCertificateAuthority action. Sign the CSR with your Amazon Web Services Private CA-hosted or on-premises root or subordinate CA. Then import the signed certificate back into Amazon Web Services Private CA by calling the ImportCertificateAuthorityCertificate action. The CSR is returned as a base64 PEM-encoded string. */
+    getCertificateAuthorityCsr: bindOperation(
+      getCertificateAuthorityCsrOperation(),
+    ),
+    /** Retrieves the resource-based policy attached to a private CA. If either the private CA resource or the policy cannot be found, this action returns a ResourceNotFoundException. */
+    getPolicy: bindOperation(getPolicyOperation()),
+    /** Imports a signed private CA certificate into Amazon Web Services Private CA. This action is used when you are using a chain of trust whose root is located outside Amazon Web Services Private CA. Before you can call this action, the following preparations must in place: Success means AWS accepted the request. */
+    importCertificateAuthorityCertificate: bindOperation(
+      importCertificateAuthorityCertificateOperation(),
+    ),
+    /** Uses your private certificate authority (CA), or one that has been shared with you, to issue a client certificate. This action returns the Amazon Resource Name (ARN) of the certificate. You can retrieve the certificate by calling the GetCertificate action and specifying the ARN. */
+    issueCertificate: bindOperation(issueCertificateOperation()),
+    /** Lists the private certificate authorities that you created by using the CreateCertificateAuthority action. This call returns one page. Use listCertificateAuthoritiesPages to read subsequent pages. */
+    listCertificateAuthorities: bindOperation(
+      listCertificateAuthoritiesOperationDefinition,
+    ),
+    /** Lists the resource associations for a service-affiliated private certificate authority (CA). Each entry pairs the private CA with an associated Amazon Web Services resource. The results can be paginated. This call returns one page. Use listCertificateAuthorityAssociationsPages to read subsequent pages. */
+    listCertificateAuthorityAssociations: bindOperation(
+      listCertificateAuthorityAssociationsOperationDefinition,
+    ),
+    /** Lists the replicas of a multi-Region private certificate authority (CA). Call this operation in the Region of the primary CA, and specify the ARN of the primary CA. The response does not include deleted replicas. We recommend using pagination to ensure that the operation returns quickly and successfully. To retrieve additional replicas, use the NextToken value from the response in a subsequent request. This call returns one page. Use listCertificateAuthorityReplicasPages to read subsequent pages. */
+    listCertificateAuthorityReplicas: bindOperation(
+      listCertificateAuthorityReplicasOperationDefinition,
+    ),
+    /** List all permissions on a private CA, if any, granted to the Certificate Manager (ACM) service principal (acm.amazonaws.com). This call returns one page. Use listPermissionsPages to read subsequent pages. */
+    listPermissions: bindOperation(listPermissionsOperationDefinition),
+    /** Lists the tags, if any, that are associated with your private CA or one that has been shared with you. Tags are labels that you can use to identify and organize your CAs. Each tag consists of a key and an optional value. Call the TagCertificateAuthority action to add one or more tags to your CA. Call the UntagCertificateAuthority action to remove tags. This call returns one page. Use listTagsPages to read subsequent pages. */
+    listTags: bindOperation(listTagsOperationDefinition),
+    /** Attaches a resource-based policy to a private CA. Success means AWS accepted the request. */
+    putPolicy: bindOperation(putPolicyOperation()),
+    /** Restores a certificate authority (CA) that is in the DELETED state. You can restore a CA during the period that you defined in the PermanentDeletionTimeInDays parameter of the DeleteCertificateAuthority action. Currently, you can specify 7 to 30 days. If you did not specify a PermanentDeletionTimeInDays value, by default you can restore the CA at any time in a 30 day period. You can check the time remaining in the restoration period of a private CA in the DELETED state by calling the DescribeCertificateAuthority or ListCertificateAuthorities actions. The status of a restored CA is set to its pre-deletion status when the RestoreCertificateAuthority action returns. To change its status to ACTIVE, call the UpdateCertificateAuthority action. If the private CA was in the PENDING_CERTIFICATE state at deletion, you must use the ImportCertificateAuthorityCertificate action to import a certificate authority into the private CA before it can be activated. You cannot restore a CA after the restoration period has ended. Success means AWS accepted the request. */
+    restoreCertificateAuthority: bindOperation(
+      restoreCertificateAuthorityOperation(),
+    ),
+    /** Revokes a certificate that was issued inside Amazon Web Services Private CA. If you enable a certificate revocation list (CRL) when you create or update your private CA, information about the revoked certificates will be included in the CRL. Amazon Web Services Private CA writes the CRL to an S3 bucket that you specify. A CRL is typically updated approximately 30 minutes after a certificate is revoked. If for any reason the CRL update fails, Amazon Web Services Private CA attempts makes further attempts every 15 minutes. With Amazon CloudWatch, you can create alarms for the metrics CRLGenerated and MisconfiguredCRLBucket. For more information, see Supported CloudWatch Metrics. Success means AWS accepted the request. */
+    revokeCertificate: bindOperation(revokeCertificateOperation()),
+    /** Adds one or more tags to your private CA. Tags are labels that you can use to identify and organize your Amazon Web Services resources. Each tag consists of a key and an optional value. You specify the private CA on input by its Amazon Resource Name (ARN). You specify the tag by using a key-value pair. You can apply a tag to just one private CA if you want to identify a specific characteristic of that CA, or you can apply the same tag to multiple private CAs if you want to filter for a common relationship among those CAs. To remove one or more tags, use the UntagCertificateAuthority action. Call the ListTags action to see what tags are associated with your CA. Success means AWS accepted the request. */
+    tagCertificateAuthority: bindOperation(tagCertificateAuthorityOperation()),
+    /** Remove one or more tags from your private CA. A tag consists of a key-value pair. If you do not specify the value portion of the tag when calling this action, the tag will be removed regardless of value. If you specify a value, the tag is removed only if it is associated with the specified value. To add tags to a private CA, use the TagCertificateAuthority. Call the ListTags action to see what tags are associated with your CA. Success means AWS accepted the request. */
+    untagCertificateAuthority: bindOperation(
+      untagCertificateAuthorityOperation(),
+    ),
+    /** Updates the status or configuration of a private certificate authority (CA). Your private CA must be in the ACTIVE or DISABLED state before you can update it. You can disable a private CA that is in the ACTIVE state or make a CA that is in the DISABLED state active again. Success means AWS accepted the request. */
+    updateCertificateAuthority: bindOperation(
+      updateCertificateAuthorityOperation(),
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCertificateAuthoritiesPages: bindOperationPages(
+      listCertificateAuthoritiesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCertificateAuthorityAssociationsPages: bindOperationPages(
+      listCertificateAuthorityAssociationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCertificateAuthorityReplicasPages: bindOperationPages(
+      listCertificateAuthorityReplicasOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPermissionsPages: bindOperationPages(
+      listPermissionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTagsPages: bindOperationPages(listTagsOperationDefinition),
+  };
+});

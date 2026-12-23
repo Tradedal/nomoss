@@ -1,11 +1,549 @@
-import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import {
   awsQueryClient as AwsClient,
+  awsQueryOperationClient as AwsOperationClient,
   awsQueryOperation,
 } from "@nomoss/aws-sdk/rest-xml-codecs";
-import * as FxEffect from "effect/Effect";
-import * as FxSchema from "effect/Schema";
-import * as Schemas from "./schemas.js";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
+import { map } from "effect/Effect";
+import { Void } from "effect/Schema";
+import {
+  AccountAttributesMessage,
+  AddDBClusterToDBClusterGroupMessage,
+  AddRoleToDBClusterMessage,
+  AddRoleToDBInstanceMessage,
+  AddSourceIdentifierToSubscriptionMessage,
+  AddSourceIdentifierToSubscriptionResult,
+  AddTagsToResourceMessage,
+  ApplyPendingMaintenanceActionMessage,
+  ApplyPendingMaintenanceActionResult,
+  AuthorizationAlreadyExistsFault,
+  AuthorizationNotFoundFault,
+  AuthorizationQuotaExceededFault,
+  AuthorizeDBSecurityGroupIngressMessage,
+  AuthorizeDBSecurityGroupIngressResult,
+  BacktrackDBClusterMessage,
+  BackupPolicyNotFoundFault,
+  BlueGreenDeploymentAlreadyExistsFault,
+  BlueGreenDeploymentNotFoundFault,
+  BranchAlreadyExistsFault,
+  BranchNotFoundFault,
+  BranchQuotaExceededFault,
+  CancelDBCapacityReservationRequest,
+  CancelDBCapacityReservationResponse,
+  CancelExportTaskMessage,
+  CertificateMessage,
+  CertificateNotFoundFault,
+  CopyDBClusterParameterGroupMessage,
+  CopyDBClusterParameterGroupResult,
+  CopyDBClusterSnapshotMessage,
+  CopyDBClusterSnapshotResult,
+  CopyDBParameterGroupMessage,
+  CopyDBParameterGroupResult,
+  CopyDBSnapshotMessage,
+  CopyDBSnapshotResult,
+  CopyOptionGroupMessage,
+  CopyOptionGroupResult,
+  CreateBlueGreenDeploymentRequest,
+  CreateBlueGreenDeploymentResponse,
+  CreateBranchMessage,
+  CreateBranchResult,
+  CreateCustomDBEngineVersionFault,
+  CreateCustomDBEngineVersionMessage,
+  CreateDataGroupMessage,
+  CreateDataGroupResult,
+  CreateDBCapacityReservationRequest,
+  CreateDBCapacityReservationResponse,
+  CreateDBClusterEndpointMessage,
+  CreateDBClusterGroupMessage,
+  CreateDBClusterGroupResult,
+  CreateDBClusterGroupSnapshotMessage,
+  CreateDBClusterGroupSnapshotResult,
+  CreateDBClusterMessage,
+  CreateDBClusterParameterGroupMessage,
+  CreateDBClusterParameterGroupResult,
+  CreateDBClusterResult,
+  CreateDBClusterSnapshotMessage,
+  CreateDBClusterSnapshotResult,
+  CreateDBInstanceMessage,
+  CreateDBInstanceReadReplicaMessage,
+  CreateDBInstanceReadReplicaResult,
+  CreateDBInstanceResult,
+  CreateDBParameterGroupMessage,
+  CreateDBParameterGroupResult,
+  CreateDBProxyEndpointRequest,
+  CreateDBProxyEndpointResponse,
+  CreateDBProxyRequest,
+  CreateDBProxyResponse,
+  CreateDBSecurityGroupMessage,
+  CreateDBSecurityGroupResult,
+  CreateDBShardGroupMessage,
+  CreateDBSnapshotMessage,
+  CreateDBSnapshotResult,
+  CreateDBSubnetGroupMessage,
+  CreateDBSubnetGroupResult,
+  CreateEventSubscriptionMessage,
+  CreateEventSubscriptionResult,
+  CreateGlobalClusterMessage,
+  CreateGlobalClusterResult,
+  CreateIntegrationMessage,
+  CreateOptionGroupMessage,
+  CreateOptionGroupResult,
+  CreateTenantDatabaseMessage,
+  CreateTenantDatabaseResult,
+  CustomAvailabilityZoneNotFoundFault,
+  CustomDBEngineVersionAlreadyExistsFault,
+  CustomDBEngineVersionNotFoundFault,
+  CustomDBEngineVersionQuotaExceededFault,
+  DataGroupEndpointAlreadyExistsFault,
+  DataGroupEndpointNameRequiredFault,
+  DataGroupEndpointQuotaExceededFault,
+  DataGroupNameInUseFault,
+  DataGroupNotFoundFault,
+  DataGroupQuotaExceededFault,
+  DataGroupRestoreWindowNotFoundFault,
+  DBCapacityReservationAlreadyExistsFault,
+  DBCapacityReservationNotFoundFault,
+  DBCapacityReservationUnsupportedFault,
+  DBClusterAlreadyExistsFault,
+  DBClusterAutomatedBackupMessage,
+  DBClusterAutomatedBackupNotFoundFault,
+  DBClusterAutomatedBackupQuotaExceededFault,
+  DBClusterBacktrack1,
+  DBClusterBacktrackMessage,
+  DBClusterBacktrackNotFoundFault,
+  DBClusterCapacityInfo,
+  DBClusterEndpoint1,
+  DBClusterEndpointAlreadyExistsFault,
+  DBClusterEndpointMessage,
+  DBClusterEndpointNotFoundFault,
+  DBClusterEndpointQuotaExceededFault,
+  DBClusterGroupAlreadyExistsFault,
+  DBClusterGroupAutomatedBackupNotFoundFault,
+  DBClusterGroupMemberQuotaExceededFault,
+  DBClusterGroupNotFoundFault,
+  DBClusterGroupQuotaExceededFault,
+  DBClusterGroupSnapshotAlreadyExistsFault,
+  DBClusterGroupSnapshotNotFoundFault,
+  DBClusterGroupSnapshotQuotaExceededFault,
+  DBClusterMessage,
+  DBClusterNotFoundFault,
+  DBClusterParameterGroupDetails,
+  DBClusterParameterGroupNameMessage,
+  DBClusterParameterGroupNotFoundFault,
+  DBClusterParameterGroupsMessage,
+  DBClusterQuotaExceededFault,
+  DBClusterRoleAlreadyExistsFault,
+  DBClusterRoleNotFoundFault,
+  DBClusterRoleQuotaExceededFault,
+  DBClusterSnapshotAlreadyExistsFault,
+  DBClusterSnapshotDataGroupNotFoundFault,
+  DBClusterSnapshotMessage,
+  DBClusterSnapshotNotFoundFault,
+  DBEngineVersion1,
+  DBEngineVersionMessage,
+  DBInstanceAlreadyExistsFault,
+  DBInstanceAutomatedBackupMessage,
+  DBInstanceAutomatedBackupNotFoundFault,
+  DBInstanceAutomatedBackupQuotaExceededFault,
+  DBInstanceMessage,
+  DBInstanceNotFoundFault,
+  DBInstanceNotReadyFault,
+  DBInstanceRoleAlreadyExistsFault,
+  DBInstanceRoleNotFoundFault,
+  DBInstanceRoleQuotaExceededFault,
+  DBLogFileNotFoundFault,
+  DBParameterGroupAlreadyExistsFault,
+  DBParameterGroupDetails,
+  DBParameterGroupNameMessage,
+  DBParameterGroupNotFoundFault,
+  DBParameterGroupQuotaExceededFault,
+  DBParameterGroupsMessage,
+  DBProxyAlreadyExistsFault,
+  DBProxyEndpointAlreadyExistsFault,
+  DBProxyEndpointNotFoundFault,
+  DBProxyEndpointQuotaExceededFault,
+  DBProxyNotFoundFault,
+  DBProxyQuotaExceededFault,
+  DBProxyTargetAlreadyRegisteredFault,
+  DBProxyTargetGroupNotFoundFault,
+  DBProxyTargetNotFoundFault,
+  DBRecommendationMessage,
+  DBRecommendationsMessage,
+  DBSecurityGroupAlreadyExistsFault,
+  DBSecurityGroupMessage,
+  DBSecurityGroupNotFoundFault,
+  DBSecurityGroupNotSupportedFault,
+  DBSecurityGroupQuotaExceededFault,
+  DBShardGroup1,
+  DBShardGroupAlreadyExistsFault,
+  DBShardGroupNotFoundFault,
+  DBSnapshotAlreadyExistsFault,
+  DBSnapshotMessage,
+  DBSnapshotNotFoundFault,
+  DBSnapshotTenantDatabaseNotFoundFault,
+  DBSnapshotTenantDatabasesMessage,
+  DBSubnetGroupAlreadyExistsFault,
+  DBSubnetGroupDoesNotCoverEnoughAZs,
+  DBSubnetGroupMessage,
+  DBSubnetGroupNotAllowedFault,
+  DBSubnetGroupNotFoundFault,
+  DBSubnetGroupQuotaExceededFault,
+  DBSubnetQuotaExceededFault,
+  DBUpgradeDependencyFailureFault,
+  DeleteBlueGreenDeploymentRequest,
+  DeleteBlueGreenDeploymentResponse,
+  DeleteBranchMessage,
+  DeleteBranchResult,
+  DeleteCustomDBEngineVersionMessage,
+  DeleteDataGroupMessage,
+  DeleteDataGroupResult,
+  DeleteDBClusterAutomatedBackupMessage,
+  DeleteDBClusterAutomatedBackupResult,
+  DeleteDBClusterEndpointMessage,
+  DeleteDBClusterGroupAutomatedBackupMessage,
+  DeleteDBClusterGroupAutomatedBackupResult,
+  DeleteDBClusterGroupMessage,
+  DeleteDBClusterGroupResult,
+  DeleteDBClusterGroupSnapshotMessage,
+  DeleteDBClusterGroupSnapshotResult,
+  DeleteDBClusterMessage,
+  DeleteDBClusterParameterGroupMessage,
+  DeleteDBClusterResult,
+  DeleteDBClusterSnapshotMessage,
+  DeleteDBClusterSnapshotResult,
+  DeleteDBInstanceAutomatedBackupMessage,
+  DeleteDBInstanceAutomatedBackupResult,
+  DeleteDBInstanceMessage,
+  DeleteDBInstanceResult,
+  DeleteDBParameterGroupMessage,
+  DeleteDBProxyEndpointRequest,
+  DeleteDBProxyEndpointResponse,
+  DeleteDBProxyRequest,
+  DeleteDBProxyResponse,
+  DeleteDBSecurityGroupMessage,
+  DeleteDBShardGroupMessage,
+  DeleteDBSnapshotMessage,
+  DeleteDBSnapshotResult,
+  DeleteDBSubnetGroupMessage,
+  DeleteEventSubscriptionMessage,
+  DeleteEventSubscriptionResult,
+  DeleteGlobalClusterMessage,
+  DeleteGlobalClusterResult,
+  DeleteIntegrationMessage,
+  DeleteOptionGroupMessage,
+  DeleteTenantDatabaseMessage,
+  DeleteTenantDatabaseResult,
+  DeregisterDBProxyTargetsRequest,
+  DeregisterDBProxyTargetsResponse,
+  DescribeAccountAttributesMessage,
+  DescribeBlueGreenDeploymentsRequest,
+  DescribeBlueGreenDeploymentsResponse,
+  DescribeBranchesMessage,
+  DescribeBranchesResponse,
+  DescribeCertificatesMessage,
+  DescribeDataGroupRestoreWindowsMessage,
+  DescribeDataGroupRestoreWindowsResponse,
+  DescribeDataGroupsMessage,
+  DescribeDataGroupsResponse,
+  DescribeDBCapacityReservationsRequest,
+  DescribeDBCapacityReservationsResponse,
+  DescribeDBClusterAutomatedBackupsMessage,
+  DescribeDBClusterBacktracksMessage,
+  DescribeDBClusterEndpointsMessage,
+  DescribeDBClusterGroupAutomatedBackupMembersMessage,
+  DescribeDBClusterGroupAutomatedBackupMembersResponse,
+  DescribeDBClusterGroupAutomatedBackupsMessage,
+  DescribeDBClusterGroupAutomatedBackupsResponse,
+  DescribeDBClusterGroupSnapshotsMessage,
+  DescribeDBClusterGroupSnapshotsResponse,
+  DescribeDBClusterGroupsMessage,
+  DescribeDBClusterGroupsResponse,
+  DescribeDBClusterParameterGroupsMessage,
+  DescribeDBClusterParametersMessage,
+  DescribeDBClusterSnapshotAttributesMessage,
+  DescribeDBClusterSnapshotAttributesResult,
+  DescribeDBClusterSnapshotDataGroupsMessage,
+  DescribeDBClusterSnapshotDataGroupsResponse,
+  DescribeDBClusterSnapshotsMessage,
+  DescribeDBClustersMessage,
+  DescribeDBEngineVersionsMessage,
+  DescribeDBInstanceAutomatedBackupsMessage,
+  DescribeDBInstancesMessage,
+  DescribeDBLogFilesMessage,
+  DescribeDBLogFilesResponse,
+  DescribeDBMajorEngineVersionsRequest,
+  DescribeDBMajorEngineVersionsResponse,
+  DescribeDBParameterGroupsMessage,
+  DescribeDBParametersMessage,
+  DescribeDBProxiesRequest,
+  DescribeDBProxiesResponse,
+  DescribeDBProxyEndpointsRequest,
+  DescribeDBProxyEndpointsResponse,
+  DescribeDBProxyTargetGroupsRequest,
+  DescribeDBProxyTargetGroupsResponse,
+  DescribeDBProxyTargetsRequest,
+  DescribeDBProxyTargetsResponse,
+  DescribeDBRecommendationsMessage,
+  DescribeDBSecurityGroupsMessage,
+  DescribeDBShardGroupsMessage,
+  DescribeDBShardGroupsResponse,
+  DescribeDBSnapshotAttributesMessage,
+  DescribeDBSnapshotAttributesResult,
+  DescribeDBSnapshotsMessage,
+  DescribeDBSnapshotTenantDatabasesMessage,
+  DescribeDBSubnetGroupsMessage,
+  DescribeEngineDefaultClusterParametersMessage,
+  DescribeEngineDefaultClusterParametersResult,
+  DescribeEngineDefaultParametersMessage,
+  DescribeEngineDefaultParametersResult,
+  DescribeEventCategoriesMessage,
+  DescribeEventSubscriptionsMessage,
+  DescribeEventsMessage,
+  DescribeExportTasksMessage,
+  DescribeGlobalClustersMessage,
+  DescribeIntegrationsMessage,
+  DescribeIntegrationsResponse,
+  DescribeOptionGroupOptionsMessage,
+  DescribeOptionGroupsMessage,
+  DescribeOrderableDBInstanceOptionsMessage,
+  DescribePendingMaintenanceActionsMessage,
+  DescribeReservedDBInstancesMessage,
+  DescribeReservedDBInstancesOfferingsMessage,
+  DescribeServerlessV2PlatformVersionsMessage,
+  DescribeSourceRegionsMessage,
+  DescribeTenantDatabasesMessage,
+  DescribeValidDBInstanceModificationsMessage,
+  DescribeValidDBInstanceModificationsResult,
+  DisableHttpEndpointRequest,
+  DisableHttpEndpointResponse,
+  DomainNotFoundFault,
+  DownloadDBLogFilePortionDetails,
+  DownloadDBLogFilePortionMessage,
+  Ec2ImagePropertiesNotSupportedFault,
+  EnableHttpEndpointRequest,
+  EnableHttpEndpointResponse,
+  EventCategoriesMessage,
+  EventSubscriptionQuotaExceededFault,
+  EventSubscriptionsMessage,
+  EventsMessage,
+  ExportTask1,
+  ExportTaskAlreadyExistsFault,
+  ExportTaskNotFoundFault,
+  ExportTasksMessage,
+  FailoverDBClusterMessage,
+  FailoverDBClusterResult,
+  FailoverGlobalClusterMessage,
+  FailoverGlobalClusterResult,
+  GlobalClusterAlreadyExistsFault,
+  GlobalClusterNotFoundFault,
+  GlobalClusterQuotaExceededFault,
+  GlobalClustersMessage,
+  IamRoleMissingPermissionsFault,
+  IamRoleNotFoundFault,
+  InstanceQuotaExceededFault,
+  InsufficientAvailableIPsInSubnetFault,
+  InsufficientCapacityFault,
+  InsufficientDBClusterCapacityFault,
+  InsufficientDBInstanceCapacityFault,
+  InsufficientStorageClusterCapacityFault,
+  Integration1,
+  IntegrationAlreadyExistsFault,
+  IntegrationConflictOperationFault,
+  IntegrationNotFoundFault,
+  IntegrationQuotaExceededFault,
+  InvalidBlueGreenDeploymentStateFault,
+  InvalidBranchSourceFault,
+  InvalidBranchStateFault,
+  InvalidCustomDBEngineVersionStateFault,
+  InvalidDataGroupStateFault,
+  InvalidDBCapacityReservationStateFault,
+  InvalidDBClusterAutomatedBackupStateFault,
+  InvalidDBClusterCapacityFault,
+  InvalidDBClusterEndpointStateFault,
+  InvalidDBClusterGroupAutomatedBackupStateFault,
+  InvalidDBClusterGroupSnapshotStateFault,
+  InvalidDBClusterGroupStateFault,
+  InvalidDBClusterSnapshotStateFault,
+  InvalidDBClusterStateFault,
+  InvalidDBInstanceAutomatedBackupStateFault,
+  InvalidDBInstanceStateFault,
+  InvalidDBParameterGroupStateFault,
+  InvalidDBProxyEndpointStateFault,
+  InvalidDBProxyStateFault,
+  InvalidDBSecurityGroupStateFault,
+  InvalidDBShardGroupStateFault,
+  InvalidDBSnapshotStateFault,
+  InvalidDBSubnetGroupFault,
+  InvalidDBSubnetGroupStateFault,
+  InvalidDBSubnetStateFault,
+  InvalidEventSubscriptionStateFault,
+  InvalidExportOnlyFault,
+  InvalidExportSourceStateFault,
+  InvalidExportTaskStateFault,
+  InvalidGlobalClusterStateFault,
+  InvalidIntegrationStateFault,
+  InvalidOptionGroupStateFault,
+  InvalidResourceStateFault,
+  InvalidRestoreFault,
+  InvalidS3BucketFault,
+  InvalidSubnet,
+  InvalidVPCNetworkStateFault,
+  KMSKeyNotAccessibleFault,
+  ListTagsForResourceMessage,
+  MaxDBShardGroupLimitReached,
+  ModifyActivityStreamRequest,
+  ModifyActivityStreamResponse,
+  ModifyCertificatesMessage,
+  ModifyCertificatesResult,
+  ModifyCurrentDBClusterCapacityMessage,
+  ModifyCustomDBEngineVersionMessage,
+  ModifyDataGroupMessage,
+  ModifyDataGroupResult,
+  ModifyDBCapacityReservationRequest,
+  ModifyDBCapacityReservationResponse,
+  ModifyDBClusterEndpointMessage,
+  ModifyDBClusterGroupMessage,
+  ModifyDBClusterGroupResult,
+  ModifyDBClusterMessage,
+  ModifyDBClusterParameterGroupMessage,
+  ModifyDBClusterResult,
+  ModifyDBClusterSnapshotAttributeMessage,
+  ModifyDBClusterSnapshotAttributeResult,
+  ModifyDBInstanceMessage,
+  ModifyDBInstanceResult,
+  ModifyDBParameterGroupMessage,
+  ModifyDBProxyEndpointRequest,
+  ModifyDBProxyEndpointResponse,
+  ModifyDBProxyRequest,
+  ModifyDBProxyResponse,
+  ModifyDBProxyTargetGroupRequest,
+  ModifyDBProxyTargetGroupResponse,
+  ModifyDBRecommendationMessage,
+  ModifyDBShardGroupMessage,
+  ModifyDBSnapshotAttributeMessage,
+  ModifyDBSnapshotAttributeResult,
+  ModifyDBSnapshotMessage,
+  ModifyDBSnapshotResult,
+  ModifyDBSubnetGroupMessage,
+  ModifyDBSubnetGroupResult,
+  ModifyEventSubscriptionMessage,
+  ModifyEventSubscriptionResult,
+  ModifyGlobalClusterMessage,
+  ModifyGlobalClusterResult,
+  ModifyIntegrationMessage,
+  ModifyOptionGroupMessage,
+  ModifyOptionGroupResult,
+  ModifyTenantDatabaseMessage,
+  ModifyTenantDatabaseResult,
+  MoveDataGroupMessage,
+  MoveDataGroupResult,
+  NetworkTypeNotSupported,
+  OptionGroupAlreadyExistsFault,
+  OptionGroupNotFoundFault,
+  OptionGroupOptionsMessage,
+  OptionGroupQuotaExceededFault,
+  OptionGroups,
+  OrderableDBInstanceOptionsMessage,
+  PendingMaintenanceActionsMessage,
+  PointInTimeRestoreNotEnabledFault,
+  PromoteReadReplicaDBClusterMessage,
+  PromoteReadReplicaDBClusterResult,
+  PromoteReadReplicaMessage,
+  PromoteReadReplicaResult,
+  ProvisionedIopsNotAvailableInAZFault,
+  PurchaseReservedDBInstancesOfferingMessage,
+  PurchaseReservedDBInstancesOfferingResult,
+  RebootDBClusterMessage,
+  RebootDBClusterResult,
+  RebootDBInstanceMessage,
+  RebootDBInstanceResult,
+  RebootDBShardGroupMessage,
+  RegisterDBProxyTargetsRequest,
+  RegisterDBProxyTargetsResponse,
+  RemoveDBClusterFromDBClusterGroupMessage,
+  RemoveFromGlobalClusterMessage,
+  RemoveFromGlobalClusterResult,
+  RemoveRoleFromDBClusterMessage,
+  RemoveRoleFromDBInstanceMessage,
+  RemoveSourceIdentifierFromSubscriptionMessage,
+  RemoveSourceIdentifierFromSubscriptionResult,
+  RemoveTagsFromResourceMessage,
+  ReservedDBInstanceAlreadyExistsFault,
+  ReservedDBInstanceMessage,
+  ReservedDBInstanceNotFoundFault,
+  ReservedDBInstanceQuotaExceededFault,
+  ReservedDBInstancesOfferingMessage,
+  ReservedDBInstancesOfferingNotFoundFault,
+  ResetDBClusterParameterGroupMessage,
+  ResetDBParameterGroupMessage,
+  ResourceNotFoundFault,
+  RestoreDBClusterFromS3Message,
+  RestoreDBClusterFromS3Result,
+  RestoreDBClusterFromSnapshotMessage,
+  RestoreDBClusterFromSnapshotResult,
+  RestoreDBClusterGroupFromSnapshotMessage,
+  RestoreDBClusterGroupFromSnapshotResult,
+  RestoreDBClusterGroupToPointInTimeMessage,
+  RestoreDBClusterGroupToPointInTimeResult,
+  RestoreDBClusterToPointInTimeMessage,
+  RestoreDBClusterToPointInTimeResult,
+  RestoreDBInstanceFromDBSnapshotMessage,
+  RestoreDBInstanceFromDBSnapshotResult,
+  RestoreDBInstanceFromS3Message,
+  RestoreDBInstanceFromS3Result,
+  RestoreDBInstanceToPointInTimeMessage,
+  RestoreDBInstanceToPointInTimeResult,
+  ResyncIntegrationMessage,
+  RevokeDBSecurityGroupIngressMessage,
+  RevokeDBSecurityGroupIngressResult,
+  ServerlessV2PlatformVersionsMessage,
+  SharedSnapshotQuotaExceededFault,
+  SNSInvalidTopicFault,
+  SNSNoAuthorizationFault,
+  SNSTopicArnNotFoundFault,
+  SnapshotQuotaExceededFault,
+  SourceClusterNotSupportedFault,
+  SourceDatabaseNotSupportedFault,
+  SourceNotFoundFault,
+  SourceRegionMessage,
+  StartActivityStreamRequest,
+  StartActivityStreamResponse,
+  StartDBClusterMessage,
+  StartDBClusterResult,
+  StartDBInstanceAutomatedBackupsReplicationMessage,
+  StartDBInstanceAutomatedBackupsReplicationResult,
+  StartDBInstanceMessage,
+  StartDBInstanceResult,
+  StartExportTaskMessage,
+  StopActivityStreamRequest,
+  StopActivityStreamResponse,
+  StopDBClusterMessage,
+  StopDBClusterResult,
+  StopDBInstanceAutomatedBackupsReplicationMessage,
+  StopDBInstanceAutomatedBackupsReplicationResult,
+  StopDBInstanceMessage,
+  StopDBInstanceResult,
+  StorageQuotaExceededFault,
+  StorageTypeNotAvailableFault,
+  StorageTypeNotSupportedFault,
+  SubnetAlreadyInUse,
+  SubscriptionAlreadyExistFault,
+  SubscriptionCategoryNotFoundFault,
+  SubscriptionNotFoundFault,
+  SwitchoverBlueGreenDeploymentRequest,
+  SwitchoverBlueGreenDeploymentResponse,
+  SwitchoverGlobalClusterMessage,
+  SwitchoverGlobalClusterResult,
+  SwitchoverReadReplicaMessage,
+  SwitchoverReadReplicaResult,
+  TagListMessage,
+  TenantDatabaseAlreadyExistsFault,
+  TenantDatabaseNotFoundFault,
+  TenantDatabaseQuotaExceededFault,
+  TenantDatabasesMessage,
+  UnsupportedDBEngineVersionFault,
+  VpcEncryptionControlViolationException,
+} from "./schemas.js";
 
 export const rdsService: AwsServiceDefinition = {
   service: "com.amazonaws.rds#AmazonRDSv19",
@@ -139,1061 +677,1257 @@ export const rdsService: AwsServiceDefinition = {
   xmlNamespace: "http://rds.amazonaws.com/doc/2014-10-31/",
 };
 
+const rdsErrorDBClusterGroupMemberQuotaExceededFault = {
+  name: "DBClusterGroupMemberQuotaExceededFault",
+  code: "DBClusterGroupMemberQuotaExceeded",
+  retryable: null,
+  schema: DBClusterGroupMemberQuotaExceededFault,
+};
+
+const rdsErrorDBClusterGroupNotFoundFault = {
+  name: "DBClusterGroupNotFoundFault",
+  code: "DBClusterGroupNotFound",
+  retryable: null,
+  schema: DBClusterGroupNotFoundFault,
+};
+
 const rdsErrorDBClusterNotFoundFault = {
   name: "DBClusterNotFoundFault",
   code: "DBClusterNotFoundFault",
   retryable: null,
-  schema: Schemas.DBClusterNotFoundFault,
+  schema: DBClusterNotFoundFault,
 };
 
-const rdsErrorDBClusterRoleAlreadyExistsFault = {
-  name: "DBClusterRoleAlreadyExistsFault",
-  code: "DBClusterRoleAlreadyExists",
+const rdsErrorInvalidDBClusterGroupStateFault = {
+  name: "InvalidDBClusterGroupStateFault",
+  code: "InvalidDBClusterGroupState",
   retryable: null,
-  schema: Schemas.DBClusterRoleAlreadyExistsFault,
-};
-
-const rdsErrorDBClusterRoleQuotaExceededFault = {
-  name: "DBClusterRoleQuotaExceededFault",
-  code: "DBClusterRoleQuotaExceeded",
-  retryable: null,
-  schema: Schemas.DBClusterRoleQuotaExceededFault,
+  schema: InvalidDBClusterGroupStateFault,
 };
 
 const rdsErrorInvalidDBClusterStateFault = {
   name: "InvalidDBClusterStateFault",
   code: "InvalidDBClusterStateFault",
   retryable: null,
-  schema: Schemas.InvalidDBClusterStateFault,
+  schema: InvalidDBClusterStateFault,
+};
+
+const rdsErrorDBClusterRoleAlreadyExistsFault = {
+  name: "DBClusterRoleAlreadyExistsFault",
+  code: "DBClusterRoleAlreadyExists",
+  retryable: null,
+  schema: DBClusterRoleAlreadyExistsFault,
+};
+
+const rdsErrorDBClusterRoleQuotaExceededFault = {
+  name: "DBClusterRoleQuotaExceededFault",
+  code: "DBClusterRoleQuotaExceeded",
+  retryable: null,
+  schema: DBClusterRoleQuotaExceededFault,
 };
 
 const rdsErrorDBInstanceNotFoundFault = {
   name: "DBInstanceNotFoundFault",
   code: "DBInstanceNotFound",
   retryable: null,
-  schema: Schemas.DBInstanceNotFoundFault,
+  schema: DBInstanceNotFoundFault,
 };
 
 const rdsErrorDBInstanceRoleAlreadyExistsFault = {
   name: "DBInstanceRoleAlreadyExistsFault",
   code: "DBInstanceRoleAlreadyExists",
   retryable: null,
-  schema: Schemas.DBInstanceRoleAlreadyExistsFault,
+  schema: DBInstanceRoleAlreadyExistsFault,
 };
 
 const rdsErrorDBInstanceRoleQuotaExceededFault = {
   name: "DBInstanceRoleQuotaExceededFault",
   code: "DBInstanceRoleQuotaExceeded",
   retryable: null,
-  schema: Schemas.DBInstanceRoleQuotaExceededFault,
+  schema: DBInstanceRoleQuotaExceededFault,
 };
 
 const rdsErrorInvalidDBInstanceStateFault = {
   name: "InvalidDBInstanceStateFault",
   code: "InvalidDBInstanceState",
   retryable: null,
-  schema: Schemas.InvalidDBInstanceStateFault,
+  schema: InvalidDBInstanceStateFault,
 };
 
 const rdsErrorSourceNotFoundFault = {
   name: "SourceNotFoundFault",
   code: "SourceNotFound",
   retryable: null,
-  schema: Schemas.SourceNotFoundFault,
+  schema: SourceNotFoundFault,
 };
 
 const rdsErrorSubscriptionNotFoundFault = {
   name: "SubscriptionNotFoundFault",
   code: "SubscriptionNotFound",
   retryable: null,
-  schema: Schemas.SubscriptionNotFoundFault,
+  schema: SubscriptionNotFoundFault,
 };
 
 const rdsErrorBlueGreenDeploymentNotFoundFault = {
   name: "BlueGreenDeploymentNotFoundFault",
   code: "BlueGreenDeploymentNotFoundFault",
   retryable: null,
-  schema: Schemas.BlueGreenDeploymentNotFoundFault,
+  schema: BlueGreenDeploymentNotFoundFault,
+};
+
+const rdsErrorBranchNotFoundFault = {
+  name: "BranchNotFoundFault",
+  code: "BranchNotFound",
+  retryable: null,
+  schema: BranchNotFoundFault,
+};
+
+const rdsErrorDataGroupNotFoundFault = {
+  name: "DataGroupNotFoundFault",
+  code: "DataGroupNotFoundFault",
+  retryable: null,
+  schema: DataGroupNotFoundFault,
 };
 
 const rdsErrorDBCapacityReservationNotFoundFault = {
   name: "DBCapacityReservationNotFoundFault",
   code: "DBCapacityReservationNotFound",
   retryable: null,
-  schema: Schemas.DBCapacityReservationNotFoundFault,
+  schema: DBCapacityReservationNotFoundFault,
+};
+
+const rdsErrorDBClusterGroupAutomatedBackupNotFoundFault = {
+  name: "DBClusterGroupAutomatedBackupNotFoundFault",
+  code: "DBClusterGroupAutomatedBackupNotFound",
+  retryable: null,
+  schema: DBClusterGroupAutomatedBackupNotFoundFault,
+};
+
+const rdsErrorDBClusterGroupSnapshotNotFoundFault = {
+  name: "DBClusterGroupSnapshotNotFoundFault",
+  code: "DBClusterGroupSnapshotNotFound",
+  retryable: null,
+  schema: DBClusterGroupSnapshotNotFoundFault,
 };
 
 const rdsErrorDBProxyEndpointNotFoundFault = {
   name: "DBProxyEndpointNotFoundFault",
   code: "DBProxyEndpointNotFoundFault",
   retryable: null,
-  schema: Schemas.DBProxyEndpointNotFoundFault,
+  schema: DBProxyEndpointNotFoundFault,
 };
 
 const rdsErrorDBProxyNotFoundFault = {
   name: "DBProxyNotFoundFault",
   code: "DBProxyNotFoundFault",
   retryable: null,
-  schema: Schemas.DBProxyNotFoundFault,
+  schema: DBProxyNotFoundFault,
 };
 
 const rdsErrorDBProxyTargetGroupNotFoundFault = {
   name: "DBProxyTargetGroupNotFoundFault",
   code: "DBProxyTargetGroupNotFoundFault",
   retryable: null,
-  schema: Schemas.DBProxyTargetGroupNotFoundFault,
+  schema: DBProxyTargetGroupNotFoundFault,
 };
 
 const rdsErrorDBShardGroupNotFoundFault = {
   name: "DBShardGroupNotFoundFault",
   code: "DBShardGroupNotFound",
   retryable: null,
-  schema: Schemas.DBShardGroupNotFoundFault,
+  schema: DBShardGroupNotFoundFault,
 };
 
 const rdsErrorDBSnapshotNotFoundFault = {
   name: "DBSnapshotNotFoundFault",
   code: "DBSnapshotNotFound",
   retryable: null,
-  schema: Schemas.DBSnapshotNotFoundFault,
+  schema: DBSnapshotNotFoundFault,
 };
 
 const rdsErrorDBSnapshotTenantDatabaseNotFoundFault = {
   name: "DBSnapshotTenantDatabaseNotFoundFault",
   code: "DBSnapshotTenantDatabaseNotFoundFault",
   retryable: null,
-  schema: Schemas.DBSnapshotTenantDatabaseNotFoundFault,
+  schema: DBSnapshotTenantDatabaseNotFoundFault,
 };
 
 const rdsErrorIntegrationNotFoundFault = {
   name: "IntegrationNotFoundFault",
   code: "IntegrationNotFoundFault",
   retryable: null,
-  schema: Schemas.IntegrationNotFoundFault,
+  schema: IntegrationNotFoundFault,
 };
 
 const rdsErrorInvalidDBClusterEndpointStateFault = {
   name: "InvalidDBClusterEndpointStateFault",
   code: "InvalidDBClusterEndpointStateFault",
   retryable: null,
-  schema: Schemas.InvalidDBClusterEndpointStateFault,
+  schema: InvalidDBClusterEndpointStateFault,
 };
 
 const rdsErrorTenantDatabaseNotFoundFault = {
   name: "TenantDatabaseNotFoundFault",
   code: "TenantDatabaseNotFound",
   retryable: null,
-  schema: Schemas.TenantDatabaseNotFoundFault,
+  schema: TenantDatabaseNotFoundFault,
 };
 
 const rdsErrorResourceNotFoundFault = {
   name: "ResourceNotFoundFault",
   code: "ResourceNotFoundFault",
   retryable: null,
-  schema: Schemas.ResourceNotFoundFault,
+  schema: ResourceNotFoundFault,
 };
 
 const rdsErrorAuthorizationAlreadyExistsFault = {
   name: "AuthorizationAlreadyExistsFault",
   code: "AuthorizationAlreadyExists",
   retryable: null,
-  schema: Schemas.AuthorizationAlreadyExistsFault,
+  schema: AuthorizationAlreadyExistsFault,
 };
 
 const rdsErrorAuthorizationQuotaExceededFault = {
   name: "AuthorizationQuotaExceededFault",
   code: "AuthorizationQuotaExceeded",
   retryable: null,
-  schema: Schemas.AuthorizationQuotaExceededFault,
+  schema: AuthorizationQuotaExceededFault,
 };
 
 const rdsErrorDBSecurityGroupNotFoundFault = {
   name: "DBSecurityGroupNotFoundFault",
   code: "DBSecurityGroupNotFound",
   retryable: null,
-  schema: Schemas.DBSecurityGroupNotFoundFault,
+  schema: DBSecurityGroupNotFoundFault,
 };
 
 const rdsErrorInvalidDBSecurityGroupStateFault = {
   name: "InvalidDBSecurityGroupStateFault",
   code: "InvalidDBSecurityGroupState",
   retryable: null,
-  schema: Schemas.InvalidDBSecurityGroupStateFault,
+  schema: InvalidDBSecurityGroupStateFault,
 };
 
 const rdsErrorInvalidDBCapacityReservationStateFault = {
   name: "InvalidDBCapacityReservationStateFault",
   code: "InvalidDBCapacityReservationState",
   retryable: null,
-  schema: Schemas.InvalidDBCapacityReservationStateFault,
+  schema: InvalidDBCapacityReservationStateFault,
 };
 
 const rdsErrorExportTaskNotFoundFault = {
   name: "ExportTaskNotFoundFault",
   code: "ExportTaskNotFound",
   retryable: null,
-  schema: Schemas.ExportTaskNotFoundFault,
+  schema: ExportTaskNotFoundFault,
 };
 
 const rdsErrorInvalidExportTaskStateFault = {
   name: "InvalidExportTaskStateFault",
   code: "InvalidExportTaskStateFault",
   retryable: null,
-  schema: Schemas.InvalidExportTaskStateFault,
+  schema: InvalidExportTaskStateFault,
 };
 
 const rdsErrorDBParameterGroupAlreadyExistsFault = {
   name: "DBParameterGroupAlreadyExistsFault",
   code: "DBParameterGroupAlreadyExists",
   retryable: null,
-  schema: Schemas.DBParameterGroupAlreadyExistsFault,
+  schema: DBParameterGroupAlreadyExistsFault,
 };
 
 const rdsErrorDBParameterGroupNotFoundFault = {
   name: "DBParameterGroupNotFoundFault",
   code: "DBParameterGroupNotFound",
   retryable: null,
-  schema: Schemas.DBParameterGroupNotFoundFault,
+  schema: DBParameterGroupNotFoundFault,
 };
 
 const rdsErrorDBParameterGroupQuotaExceededFault = {
   name: "DBParameterGroupQuotaExceededFault",
   code: "DBParameterGroupQuotaExceeded",
   retryable: null,
-  schema: Schemas.DBParameterGroupQuotaExceededFault,
+  schema: DBParameterGroupQuotaExceededFault,
 };
 
 const rdsErrorDBClusterSnapshotAlreadyExistsFault = {
   name: "DBClusterSnapshotAlreadyExistsFault",
   code: "DBClusterSnapshotAlreadyExistsFault",
   retryable: null,
-  schema: Schemas.DBClusterSnapshotAlreadyExistsFault,
+  schema: DBClusterSnapshotAlreadyExistsFault,
 };
 
 const rdsErrorDBClusterSnapshotNotFoundFault = {
   name: "DBClusterSnapshotNotFoundFault",
   code: "DBClusterSnapshotNotFoundFault",
   retryable: null,
-  schema: Schemas.DBClusterSnapshotNotFoundFault,
+  schema: DBClusterSnapshotNotFoundFault,
 };
 
 const rdsErrorInvalidDBClusterSnapshotStateFault = {
   name: "InvalidDBClusterSnapshotStateFault",
   code: "InvalidDBClusterSnapshotStateFault",
   retryable: null,
-  schema: Schemas.InvalidDBClusterSnapshotStateFault,
+  schema: InvalidDBClusterSnapshotStateFault,
 };
 
 const rdsErrorKMSKeyNotAccessibleFault = {
   name: "KMSKeyNotAccessibleFault",
   code: "KMSKeyNotAccessibleFault",
   retryable: null,
-  schema: Schemas.KMSKeyNotAccessibleFault,
+  schema: KMSKeyNotAccessibleFault,
 };
 
 const rdsErrorSnapshotQuotaExceededFault = {
   name: "SnapshotQuotaExceededFault",
   code: "SnapshotQuotaExceeded",
   retryable: null,
-  schema: Schemas.SnapshotQuotaExceededFault,
+  schema: SnapshotQuotaExceededFault,
 };
 
 const rdsErrorCustomAvailabilityZoneNotFoundFault = {
   name: "CustomAvailabilityZoneNotFoundFault",
   code: "CustomAvailabilityZoneNotFound",
   retryable: null,
-  schema: Schemas.CustomAvailabilityZoneNotFoundFault,
+  schema: CustomAvailabilityZoneNotFoundFault,
 };
 
 const rdsErrorDBSnapshotAlreadyExistsFault = {
   name: "DBSnapshotAlreadyExistsFault",
   code: "DBSnapshotAlreadyExists",
   retryable: null,
-  schema: Schemas.DBSnapshotAlreadyExistsFault,
+  schema: DBSnapshotAlreadyExistsFault,
 };
 
 const rdsErrorInvalidDBSnapshotStateFault = {
   name: "InvalidDBSnapshotStateFault",
   code: "InvalidDBSnapshotState",
   retryable: null,
-  schema: Schemas.InvalidDBSnapshotStateFault,
+  schema: InvalidDBSnapshotStateFault,
 };
 
 const rdsErrorOptionGroupAlreadyExistsFault = {
   name: "OptionGroupAlreadyExistsFault",
   code: "OptionGroupAlreadyExistsFault",
   retryable: null,
-  schema: Schemas.OptionGroupAlreadyExistsFault,
+  schema: OptionGroupAlreadyExistsFault,
 };
 
 const rdsErrorOptionGroupNotFoundFault = {
   name: "OptionGroupNotFoundFault",
   code: "OptionGroupNotFoundFault",
   retryable: null,
-  schema: Schemas.OptionGroupNotFoundFault,
+  schema: OptionGroupNotFoundFault,
 };
 
 const rdsErrorOptionGroupQuotaExceededFault = {
   name: "OptionGroupQuotaExceededFault",
   code: "OptionGroupQuotaExceededFault",
   retryable: null,
-  schema: Schemas.OptionGroupQuotaExceededFault,
+  schema: OptionGroupQuotaExceededFault,
 };
 
 const rdsErrorBlueGreenDeploymentAlreadyExistsFault = {
   name: "BlueGreenDeploymentAlreadyExistsFault",
   code: "BlueGreenDeploymentAlreadyExistsFault",
   retryable: null,
-  schema: Schemas.BlueGreenDeploymentAlreadyExistsFault,
+  schema: BlueGreenDeploymentAlreadyExistsFault,
 };
 
 const rdsErrorDBClusterParameterGroupNotFoundFault = {
   name: "DBClusterParameterGroupNotFoundFault",
   code: "DBClusterParameterGroupNotFound",
   retryable: null,
-  schema: Schemas.DBClusterParameterGroupNotFoundFault,
+  schema: DBClusterParameterGroupNotFoundFault,
 };
 
 const rdsErrorDBClusterQuotaExceededFault = {
   name: "DBClusterQuotaExceededFault",
   code: "DBClusterQuotaExceededFault",
   retryable: null,
-  schema: Schemas.DBClusterQuotaExceededFault,
+  schema: DBClusterQuotaExceededFault,
 };
 
 const rdsErrorInstanceQuotaExceededFault = {
   name: "InstanceQuotaExceededFault",
   code: "InstanceQuotaExceeded",
   retryable: null,
-  schema: Schemas.InstanceQuotaExceededFault,
+  schema: InstanceQuotaExceededFault,
 };
 
 const rdsErrorSourceClusterNotSupportedFault = {
   name: "SourceClusterNotSupportedFault",
   code: "SourceClusterNotSupportedFault",
   retryable: null,
-  schema: Schemas.SourceClusterNotSupportedFault,
+  schema: SourceClusterNotSupportedFault,
 };
 
 const rdsErrorSourceDatabaseNotSupportedFault = {
   name: "SourceDatabaseNotSupportedFault",
   code: "SourceDatabaseNotSupportedFault",
   retryable: null,
-  schema: Schemas.SourceDatabaseNotSupportedFault,
+  schema: SourceDatabaseNotSupportedFault,
 };
 
 const rdsErrorStorageQuotaExceededFault = {
   name: "StorageQuotaExceededFault",
   code: "StorageQuotaExceeded",
   retryable: null,
-  schema: Schemas.StorageQuotaExceededFault,
+  schema: StorageQuotaExceededFault,
 };
 
-const rdsErrorCreateCustomDBEngineVersionFault = {
-  name: "CreateCustomDBEngineVersionFault",
-  code: "CreateCustomDBEngineVersionFault",
+const rdsErrorBranchAlreadyExistsFault = {
+  name: "BranchAlreadyExistsFault",
+  code: "BranchAlreadyExists",
   retryable: null,
-  schema: Schemas.CreateCustomDBEngineVersionFault,
+  schema: BranchAlreadyExistsFault,
 };
 
-const rdsErrorCustomDBEngineVersionAlreadyExistsFault = {
-  name: "CustomDBEngineVersionAlreadyExistsFault",
-  code: "CustomDBEngineVersionAlreadyExistsFault",
+const rdsErrorBranchQuotaExceededFault = {
+  name: "BranchQuotaExceededFault",
+  code: "BranchQuotaExceeded",
   retryable: null,
-  schema: Schemas.CustomDBEngineVersionAlreadyExistsFault,
+  schema: BranchQuotaExceededFault,
 };
 
-const rdsErrorCustomDBEngineVersionNotFoundFault = {
-  name: "CustomDBEngineVersionNotFoundFault",
-  code: "CustomDBEngineVersionNotFoundFault",
+const rdsErrorInsufficientCapacityFault = {
+  name: "InsufficientCapacityFault",
+  code: "InsufficientCapacity",
   retryable: null,
-  schema: Schemas.CustomDBEngineVersionNotFoundFault,
+  schema: InsufficientCapacityFault,
 };
 
-const rdsErrorCustomDBEngineVersionQuotaExceededFault = {
-  name: "CustomDBEngineVersionQuotaExceededFault",
-  code: "CustomDBEngineVersionQuotaExceededFault",
+const rdsErrorInvalidBranchSourceFault = {
+  name: "InvalidBranchSourceFault",
+  code: "InvalidBranchSource",
   retryable: null,
-  schema: Schemas.CustomDBEngineVersionQuotaExceededFault,
+  schema: InvalidBranchSourceFault,
 };
 
-const rdsErrorEc2ImagePropertiesNotSupportedFault = {
-  name: "Ec2ImagePropertiesNotSupportedFault",
-  code: "Ec2ImagePropertiesNotSupportedFault",
+const rdsErrorInvalidBranchStateFault = {
+  name: "InvalidBranchStateFault",
+  code: "InvalidBranchState",
   retryable: null,
-  schema: Schemas.Ec2ImagePropertiesNotSupportedFault,
-};
-
-const rdsErrorInvalidCustomDBEngineVersionStateFault = {
-  name: "InvalidCustomDBEngineVersionStateFault",
-  code: "InvalidCustomDBEngineVersionStateFault",
-  retryable: null,
-  schema: Schemas.InvalidCustomDBEngineVersionStateFault,
-};
-
-const rdsErrorDBCapacityReservationAlreadyExistsFault = {
-  name: "DBCapacityReservationAlreadyExistsFault",
-  code: "DBCapacityReservationAlreadyExists",
-  retryable: null,
-  schema: Schemas.DBCapacityReservationAlreadyExistsFault,
-};
-
-const rdsErrorDBCapacityReservationUnsupportedFault = {
-  name: "DBCapacityReservationUnsupportedFault",
-  code: "DBCapacityReservationUnsupported",
-  retryable: null,
-  schema: Schemas.DBCapacityReservationUnsupportedFault,
-};
-
-const rdsErrorInsufficientDBInstanceCapacityFault = {
-  name: "InsufficientDBInstanceCapacityFault",
-  code: "InsufficientDBInstanceCapacity",
-  retryable: null,
-  schema: Schemas.InsufficientDBInstanceCapacityFault,
-};
-
-const rdsErrorDBClusterAlreadyExistsFault = {
-  name: "DBClusterAlreadyExistsFault",
-  code: "DBClusterAlreadyExistsFault",
-  retryable: null,
-  schema: Schemas.DBClusterAlreadyExistsFault,
-};
-
-const rdsErrorDBSubnetGroupDoesNotCoverEnoughAZs = {
-  name: "DBSubnetGroupDoesNotCoverEnoughAZs",
-  code: "DBSubnetGroupDoesNotCoverEnoughAZs",
-  retryable: null,
-  schema: Schemas.DBSubnetGroupDoesNotCoverEnoughAZs,
-};
-
-const rdsErrorDBSubnetGroupNotFoundFault = {
-  name: "DBSubnetGroupNotFoundFault",
-  code: "DBSubnetGroupNotFoundFault",
-  retryable: null,
-  schema: Schemas.DBSubnetGroupNotFoundFault,
-};
-
-const rdsErrorDomainNotFoundFault = {
-  name: "DomainNotFoundFault",
-  code: "DomainNotFoundFault",
-  retryable: null,
-  schema: Schemas.DomainNotFoundFault,
-};
-
-const rdsErrorGlobalClusterNotFoundFault = {
-  name: "GlobalClusterNotFoundFault",
-  code: "GlobalClusterNotFoundFault",
-  retryable: null,
-  schema: Schemas.GlobalClusterNotFoundFault,
-};
-
-const rdsErrorInsufficientStorageClusterCapacityFault = {
-  name: "InsufficientStorageClusterCapacityFault",
-  code: "InsufficientStorageClusterCapacity",
-  retryable: null,
-  schema: Schemas.InsufficientStorageClusterCapacityFault,
-};
-
-const rdsErrorInvalidDBSubnetGroupFault = {
-  name: "InvalidDBSubnetGroupFault",
-  code: "InvalidDBSubnetGroupFault",
-  retryable: null,
-  schema: Schemas.InvalidDBSubnetGroupFault,
-};
-
-const rdsErrorInvalidDBSubnetGroupStateFault = {
-  name: "InvalidDBSubnetGroupStateFault",
-  code: "InvalidDBSubnetGroupStateFault",
-  retryable: null,
-  schema: Schemas.InvalidDBSubnetGroupStateFault,
-};
-
-const rdsErrorInvalidGlobalClusterStateFault = {
-  name: "InvalidGlobalClusterStateFault",
-  code: "InvalidGlobalClusterStateFault",
-  retryable: null,
-  schema: Schemas.InvalidGlobalClusterStateFault,
-};
-
-const rdsErrorInvalidSubnet = {
-  name: "InvalidSubnet",
-  code: "InvalidSubnet",
-  retryable: null,
-  schema: Schemas.InvalidSubnet,
+  schema: InvalidBranchStateFault,
 };
 
 const rdsErrorInvalidVPCNetworkStateFault = {
   name: "InvalidVPCNetworkStateFault",
   code: "InvalidVPCNetworkStateFault",
   retryable: null,
-  schema: Schemas.InvalidVPCNetworkStateFault,
+  schema: InvalidVPCNetworkStateFault,
+};
+
+const rdsErrorCreateCustomDBEngineVersionFault = {
+  name: "CreateCustomDBEngineVersionFault",
+  code: "CreateCustomDBEngineVersionFault",
+  retryable: null,
+  schema: CreateCustomDBEngineVersionFault,
+};
+
+const rdsErrorCustomDBEngineVersionAlreadyExistsFault = {
+  name: "CustomDBEngineVersionAlreadyExistsFault",
+  code: "CustomDBEngineVersionAlreadyExistsFault",
+  retryable: null,
+  schema: CustomDBEngineVersionAlreadyExistsFault,
+};
+
+const rdsErrorCustomDBEngineVersionNotFoundFault = {
+  name: "CustomDBEngineVersionNotFoundFault",
+  code: "CustomDBEngineVersionNotFoundFault",
+  retryable: null,
+  schema: CustomDBEngineVersionNotFoundFault,
+};
+
+const rdsErrorCustomDBEngineVersionQuotaExceededFault = {
+  name: "CustomDBEngineVersionQuotaExceededFault",
+  code: "CustomDBEngineVersionQuotaExceededFault",
+  retryable: null,
+  schema: CustomDBEngineVersionQuotaExceededFault,
+};
+
+const rdsErrorEc2ImagePropertiesNotSupportedFault = {
+  name: "Ec2ImagePropertiesNotSupportedFault",
+  code: "Ec2ImagePropertiesNotSupportedFault",
+  retryable: null,
+  schema: Ec2ImagePropertiesNotSupportedFault,
+};
+
+const rdsErrorInvalidCustomDBEngineVersionStateFault = {
+  name: "InvalidCustomDBEngineVersionStateFault",
+  code: "InvalidCustomDBEngineVersionStateFault",
+  retryable: null,
+  schema: InvalidCustomDBEngineVersionStateFault,
+};
+
+const rdsErrorDBCapacityReservationAlreadyExistsFault = {
+  name: "DBCapacityReservationAlreadyExistsFault",
+  code: "DBCapacityReservationAlreadyExists",
+  retryable: null,
+  schema: DBCapacityReservationAlreadyExistsFault,
+};
+
+const rdsErrorDBCapacityReservationUnsupportedFault = {
+  name: "DBCapacityReservationUnsupportedFault",
+  code: "DBCapacityReservationUnsupported",
+  retryable: null,
+  schema: DBCapacityReservationUnsupportedFault,
+};
+
+const rdsErrorInsufficientDBInstanceCapacityFault = {
+  name: "InsufficientDBInstanceCapacityFault",
+  code: "InsufficientDBInstanceCapacity",
+  retryable: null,
+  schema: InsufficientDBInstanceCapacityFault,
+};
+
+const rdsErrorDBClusterAlreadyExistsFault = {
+  name: "DBClusterAlreadyExistsFault",
+  code: "DBClusterAlreadyExistsFault",
+  retryable: null,
+  schema: DBClusterAlreadyExistsFault,
+};
+
+const rdsErrorDBSubnetGroupDoesNotCoverEnoughAZs = {
+  name: "DBSubnetGroupDoesNotCoverEnoughAZs",
+  code: "DBSubnetGroupDoesNotCoverEnoughAZs",
+  retryable: null,
+  schema: DBSubnetGroupDoesNotCoverEnoughAZs,
+};
+
+const rdsErrorDBSubnetGroupNotFoundFault = {
+  name: "DBSubnetGroupNotFoundFault",
+  code: "DBSubnetGroupNotFoundFault",
+  retryable: null,
+  schema: DBSubnetGroupNotFoundFault,
+};
+
+const rdsErrorDomainNotFoundFault = {
+  name: "DomainNotFoundFault",
+  code: "DomainNotFoundFault",
+  retryable: null,
+  schema: DomainNotFoundFault,
+};
+
+const rdsErrorGlobalClusterNotFoundFault = {
+  name: "GlobalClusterNotFoundFault",
+  code: "GlobalClusterNotFoundFault",
+  retryable: null,
+  schema: GlobalClusterNotFoundFault,
+};
+
+const rdsErrorInsufficientStorageClusterCapacityFault = {
+  name: "InsufficientStorageClusterCapacityFault",
+  code: "InsufficientStorageClusterCapacity",
+  retryable: null,
+  schema: InsufficientStorageClusterCapacityFault,
+};
+
+const rdsErrorInvalidDBSubnetGroupFault = {
+  name: "InvalidDBSubnetGroupFault",
+  code: "InvalidDBSubnetGroupFault",
+  retryable: null,
+  schema: InvalidDBSubnetGroupFault,
+};
+
+const rdsErrorInvalidDBSubnetGroupStateFault = {
+  name: "InvalidDBSubnetGroupStateFault",
+  code: "InvalidDBSubnetGroupStateFault",
+  retryable: null,
+  schema: InvalidDBSubnetGroupStateFault,
+};
+
+const rdsErrorInvalidGlobalClusterStateFault = {
+  name: "InvalidGlobalClusterStateFault",
+  code: "InvalidGlobalClusterStateFault",
+  retryable: null,
+  schema: InvalidGlobalClusterStateFault,
+};
+
+const rdsErrorInvalidSubnet = {
+  name: "InvalidSubnet",
+  code: "InvalidSubnet",
+  retryable: null,
+  schema: InvalidSubnet,
 };
 
 const rdsErrorNetworkTypeNotSupported = {
   name: "NetworkTypeNotSupported",
   code: "NetworkTypeNotSupported",
   retryable: null,
-  schema: Schemas.NetworkTypeNotSupported,
+  schema: NetworkTypeNotSupported,
 };
 
 const rdsErrorStorageTypeNotSupportedFault = {
   name: "StorageTypeNotSupportedFault",
   code: "StorageTypeNotSupported",
   retryable: null,
-  schema: Schemas.StorageTypeNotSupportedFault,
+  schema: StorageTypeNotSupportedFault,
 };
 
 const rdsErrorVpcEncryptionControlViolationException = {
   name: "VpcEncryptionControlViolationException",
   code: "VpcEncryptionControlViolationException",
   retryable: null,
-  schema: Schemas.VpcEncryptionControlViolationException,
+  schema: VpcEncryptionControlViolationException,
 };
 
 const rdsErrorDBClusterEndpointAlreadyExistsFault = {
   name: "DBClusterEndpointAlreadyExistsFault",
   code: "DBClusterEndpointAlreadyExistsFault",
   retryable: null,
-  schema: Schemas.DBClusterEndpointAlreadyExistsFault,
+  schema: DBClusterEndpointAlreadyExistsFault,
 };
 
 const rdsErrorDBClusterEndpointQuotaExceededFault = {
   name: "DBClusterEndpointQuotaExceededFault",
   code: "DBClusterEndpointQuotaExceededFault",
   retryable: null,
-  schema: Schemas.DBClusterEndpointQuotaExceededFault,
+  schema: DBClusterEndpointQuotaExceededFault,
 };
 
-const rdsErrorAuthorizationNotFoundFault = {
-  name: "AuthorizationNotFoundFault",
-  code: "AuthorizationNotFound",
+const rdsErrorDBClusterGroupAlreadyExistsFault = {
+  name: "DBClusterGroupAlreadyExistsFault",
+  code: "DBClusterGroupAlreadyExists",
   retryable: null,
-  schema: Schemas.AuthorizationNotFoundFault,
+  schema: DBClusterGroupAlreadyExistsFault,
 };
 
-const rdsErrorBackupPolicyNotFoundFault = {
-  name: "BackupPolicyNotFoundFault",
-  code: "BackupPolicyNotFoundFault",
+const rdsErrorDBClusterGroupQuotaExceededFault = {
+  name: "DBClusterGroupQuotaExceededFault",
+  code: "DBClusterGroupQuotaExceeded",
   retryable: null,
-  schema: Schemas.BackupPolicyNotFoundFault,
-};
-
-const rdsErrorCertificateNotFoundFault = {
-  name: "CertificateNotFoundFault",
-  code: "CertificateNotFound",
-  retryable: null,
-  schema: Schemas.CertificateNotFoundFault,
-};
-
-const rdsErrorDBInstanceAlreadyExistsFault = {
-  name: "DBInstanceAlreadyExistsFault",
-  code: "DBInstanceAlreadyExists",
-  retryable: null,
-  schema: Schemas.DBInstanceAlreadyExistsFault,
-};
-
-const rdsErrorProvisionedIopsNotAvailableInAZFault = {
-  name: "ProvisionedIopsNotAvailableInAZFault",
-  code: "ProvisionedIopsNotAvailableInAZFault",
-  retryable: null,
-  schema: Schemas.ProvisionedIopsNotAvailableInAZFault,
-};
-
-const rdsErrorTenantDatabaseQuotaExceededFault = {
-  name: "TenantDatabaseQuotaExceededFault",
-  code: "TenantDatabaseQuotaExceeded",
-  retryable: null,
-  schema: Schemas.TenantDatabaseQuotaExceededFault,
-};
-
-const rdsErrorDBSubnetGroupNotAllowedFault = {
-  name: "DBSubnetGroupNotAllowedFault",
-  code: "DBSubnetGroupNotAllowedFault",
-  retryable: null,
-  schema: Schemas.DBSubnetGroupNotAllowedFault,
-};
-
-const rdsErrorDBProxyAlreadyExistsFault = {
-  name: "DBProxyAlreadyExistsFault",
-  code: "DBProxyAlreadyExistsFault",
-  retryable: null,
-  schema: Schemas.DBProxyAlreadyExistsFault,
-};
-
-const rdsErrorDBProxyQuotaExceededFault = {
-  name: "DBProxyQuotaExceededFault",
-  code: "DBProxyQuotaExceededFault",
-  retryable: null,
-  schema: Schemas.DBProxyQuotaExceededFault,
-};
-
-const rdsErrorDBProxyEndpointAlreadyExistsFault = {
-  name: "DBProxyEndpointAlreadyExistsFault",
-  code: "DBProxyEndpointAlreadyExistsFault",
-  retryable: null,
-  schema: Schemas.DBProxyEndpointAlreadyExistsFault,
-};
-
-const rdsErrorDBProxyEndpointQuotaExceededFault = {
-  name: "DBProxyEndpointQuotaExceededFault",
-  code: "DBProxyEndpointQuotaExceededFault",
-  retryable: null,
-  schema: Schemas.DBProxyEndpointQuotaExceededFault,
-};
-
-const rdsErrorInvalidDBProxyStateFault = {
-  name: "InvalidDBProxyStateFault",
-  code: "InvalidDBProxyStateFault",
-  retryable: null,
-  schema: Schemas.InvalidDBProxyStateFault,
-};
-
-const rdsErrorDBSecurityGroupAlreadyExistsFault = {
-  name: "DBSecurityGroupAlreadyExistsFault",
-  code: "DBSecurityGroupAlreadyExists",
-  retryable: null,
-  schema: Schemas.DBSecurityGroupAlreadyExistsFault,
-};
-
-const rdsErrorDBSecurityGroupNotSupportedFault = {
-  name: "DBSecurityGroupNotSupportedFault",
-  code: "DBSecurityGroupNotSupported",
-  retryable: null,
-  schema: Schemas.DBSecurityGroupNotSupportedFault,
-};
-
-const rdsErrorDBSecurityGroupQuotaExceededFault = {
-  name: "DBSecurityGroupQuotaExceededFault",
-  code: "QuotaExceeded.DBSecurityGroup",
-  retryable: null,
-  schema: Schemas.DBSecurityGroupQuotaExceededFault,
-};
-
-const rdsErrorDBShardGroupAlreadyExistsFault = {
-  name: "DBShardGroupAlreadyExistsFault",
-  code: "DBShardGroupAlreadyExists",
-  retryable: null,
-  schema: Schemas.DBShardGroupAlreadyExistsFault,
-};
-
-const rdsErrorMaxDBShardGroupLimitReached = {
-  name: "MaxDBShardGroupLimitReached",
-  code: "MaxDBShardGroupLimitReached",
-  retryable: null,
-  schema: Schemas.MaxDBShardGroupLimitReached,
-};
-
-const rdsErrorUnsupportedDBEngineVersionFault = {
-  name: "UnsupportedDBEngineVersionFault",
-  code: "UnsupportedDBEngineVersion",
-  retryable: null,
-  schema: Schemas.UnsupportedDBEngineVersionFault,
-};
-
-const rdsErrorDBSubnetGroupAlreadyExistsFault = {
-  name: "DBSubnetGroupAlreadyExistsFault",
-  code: "DBSubnetGroupAlreadyExists",
-  retryable: null,
-  schema: Schemas.DBSubnetGroupAlreadyExistsFault,
-};
-
-const rdsErrorDBSubnetGroupQuotaExceededFault = {
-  name: "DBSubnetGroupQuotaExceededFault",
-  code: "DBSubnetGroupQuotaExceeded",
-  retryable: null,
-  schema: Schemas.DBSubnetGroupQuotaExceededFault,
-};
-
-const rdsErrorDBSubnetQuotaExceededFault = {
-  name: "DBSubnetQuotaExceededFault",
-  code: "DBSubnetQuotaExceededFault",
-  retryable: null,
-  schema: Schemas.DBSubnetQuotaExceededFault,
-};
-
-const rdsErrorEventSubscriptionQuotaExceededFault = {
-  name: "EventSubscriptionQuotaExceededFault",
-  code: "EventSubscriptionQuotaExceeded",
-  retryable: null,
-  schema: Schemas.EventSubscriptionQuotaExceededFault,
-};
-
-const rdsErrorSNSInvalidTopicFault = {
-  name: "SNSInvalidTopicFault",
-  code: "SNSInvalidTopic",
-  retryable: null,
-  schema: Schemas.SNSInvalidTopicFault,
-};
-
-const rdsErrorSNSNoAuthorizationFault = {
-  name: "SNSNoAuthorizationFault",
-  code: "SNSNoAuthorization",
-  retryable: null,
-  schema: Schemas.SNSNoAuthorizationFault,
-};
-
-const rdsErrorSNSTopicArnNotFoundFault = {
-  name: "SNSTopicArnNotFoundFault",
-  code: "SNSTopicArnNotFound",
-  retryable: null,
-  schema: Schemas.SNSTopicArnNotFoundFault,
-};
-
-const rdsErrorSubscriptionAlreadyExistFault = {
-  name: "SubscriptionAlreadyExistFault",
-  code: "SubscriptionAlreadyExist",
-  retryable: null,
-  schema: Schemas.SubscriptionAlreadyExistFault,
-};
-
-const rdsErrorSubscriptionCategoryNotFoundFault = {
-  name: "SubscriptionCategoryNotFoundFault",
-  code: "SubscriptionCategoryNotFound",
-  retryable: null,
-  schema: Schemas.SubscriptionCategoryNotFoundFault,
-};
-
-const rdsErrorGlobalClusterAlreadyExistsFault = {
-  name: "GlobalClusterAlreadyExistsFault",
-  code: "GlobalClusterAlreadyExistsFault",
-  retryable: null,
-  schema: Schemas.GlobalClusterAlreadyExistsFault,
-};
-
-const rdsErrorGlobalClusterQuotaExceededFault = {
-  name: "GlobalClusterQuotaExceededFault",
-  code: "GlobalClusterQuotaExceededFault",
-  retryable: null,
-  schema: Schemas.GlobalClusterQuotaExceededFault,
-};
-
-const rdsErrorInvalidDBShardGroupStateFault = {
-  name: "InvalidDBShardGroupStateFault",
-  code: "InvalidDBShardGroupState",
-  retryable: null,
-  schema: Schemas.InvalidDBShardGroupStateFault,
-};
-
-const rdsErrorIntegrationAlreadyExistsFault = {
-  name: "IntegrationAlreadyExistsFault",
-  code: "IntegrationAlreadyExistsFault",
-  retryable: null,
-  schema: Schemas.IntegrationAlreadyExistsFault,
-};
-
-const rdsErrorIntegrationConflictOperationFault = {
-  name: "IntegrationConflictOperationFault",
-  code: "IntegrationConflictOperationFault",
-  retryable: null,
-  schema: Schemas.IntegrationConflictOperationFault,
-};
-
-const rdsErrorIntegrationQuotaExceededFault = {
-  name: "IntegrationQuotaExceededFault",
-  code: "IntegrationQuotaExceededFault",
-  retryable: null,
-  schema: Schemas.IntegrationQuotaExceededFault,
-};
-
-const rdsErrorTenantDatabaseAlreadyExistsFault = {
-  name: "TenantDatabaseAlreadyExistsFault",
-  code: "TenantDatabaseAlreadyExists",
-  retryable: null,
-  schema: Schemas.TenantDatabaseAlreadyExistsFault,
-};
-
-const rdsErrorInvalidBlueGreenDeploymentStateFault = {
-  name: "InvalidBlueGreenDeploymentStateFault",
-  code: "InvalidBlueGreenDeploymentStateFault",
-  retryable: null,
-  schema: Schemas.InvalidBlueGreenDeploymentStateFault,
-};
-
-const rdsErrorDBClusterAutomatedBackupQuotaExceededFault = {
-  name: "DBClusterAutomatedBackupQuotaExceededFault",
-  code: "DBClusterAutomatedBackupQuotaExceededFault",
-  retryable: null,
-  schema: Schemas.DBClusterAutomatedBackupQuotaExceededFault,
-};
-
-const rdsErrorDBClusterAutomatedBackupNotFoundFault = {
-  name: "DBClusterAutomatedBackupNotFoundFault",
-  code: "DBClusterAutomatedBackupNotFoundFault",
-  retryable: null,
-  schema: Schemas.DBClusterAutomatedBackupNotFoundFault,
-};
-
-const rdsErrorInvalidDBClusterAutomatedBackupStateFault = {
-  name: "InvalidDBClusterAutomatedBackupStateFault",
-  code: "InvalidDBClusterAutomatedBackupStateFault",
-  retryable: null,
-  schema: Schemas.InvalidDBClusterAutomatedBackupStateFault,
-};
-
-const rdsErrorDBClusterEndpointNotFoundFault = {
-  name: "DBClusterEndpointNotFoundFault",
-  code: "DBClusterEndpointNotFoundFault",
-  retryable: null,
-  schema: Schemas.DBClusterEndpointNotFoundFault,
-};
-
-const rdsErrorInvalidDBParameterGroupStateFault = {
-  name: "InvalidDBParameterGroupStateFault",
-  code: "InvalidDBParameterGroupState",
-  retryable: null,
-  schema: Schemas.InvalidDBParameterGroupStateFault,
-};
-
-const rdsErrorDBInstanceAutomatedBackupQuotaExceededFault = {
-  name: "DBInstanceAutomatedBackupQuotaExceededFault",
-  code: "DBInstanceAutomatedBackupQuotaExceeded",
-  retryable: null,
-  schema: Schemas.DBInstanceAutomatedBackupQuotaExceededFault,
-};
-
-const rdsErrorDBInstanceAutomatedBackupNotFoundFault = {
-  name: "DBInstanceAutomatedBackupNotFoundFault",
-  code: "DBInstanceAutomatedBackupNotFound",
-  retryable: null,
-  schema: Schemas.DBInstanceAutomatedBackupNotFoundFault,
-};
-
-const rdsErrorInvalidDBInstanceAutomatedBackupStateFault = {
-  name: "InvalidDBInstanceAutomatedBackupStateFault",
-  code: "InvalidDBInstanceAutomatedBackupState",
-  retryable: null,
-  schema: Schemas.InvalidDBInstanceAutomatedBackupStateFault,
-};
-
-const rdsErrorInvalidDBProxyEndpointStateFault = {
-  name: "InvalidDBProxyEndpointStateFault",
-  code: "InvalidDBProxyEndpointStateFault",
-  retryable: null,
-  schema: Schemas.InvalidDBProxyEndpointStateFault,
-};
-
-const rdsErrorInvalidDBSubnetStateFault = {
-  name: "InvalidDBSubnetStateFault",
-  code: "InvalidDBSubnetStateFault",
-  retryable: null,
-  schema: Schemas.InvalidDBSubnetStateFault,
-};
-
-const rdsErrorInvalidEventSubscriptionStateFault = {
-  name: "InvalidEventSubscriptionStateFault",
-  code: "InvalidEventSubscriptionState",
-  retryable: null,
-  schema: Schemas.InvalidEventSubscriptionStateFault,
-};
-
-const rdsErrorInvalidIntegrationStateFault = {
-  name: "InvalidIntegrationStateFault",
-  code: "InvalidIntegrationStateFault",
-  retryable: null,
-  schema: Schemas.InvalidIntegrationStateFault,
-};
-
-const rdsErrorInvalidOptionGroupStateFault = {
-  name: "InvalidOptionGroupStateFault",
-  code: "InvalidOptionGroupStateFault",
-  retryable: null,
-  schema: Schemas.InvalidOptionGroupStateFault,
-};
-
-const rdsErrorDBProxyTargetNotFoundFault = {
-  name: "DBProxyTargetNotFoundFault",
-  code: "DBProxyTargetNotFoundFault",
-  retryable: null,
-  schema: Schemas.DBProxyTargetNotFoundFault,
-};
-
-const rdsErrorDBClusterBacktrackNotFoundFault = {
-  name: "DBClusterBacktrackNotFoundFault",
-  code: "DBClusterBacktrackNotFoundFault",
-  retryable: null,
-  schema: Schemas.DBClusterBacktrackNotFoundFault,
-};
-
-const rdsErrorDBInstanceNotReadyFault = {
-  name: "DBInstanceNotReadyFault",
-  code: "DBInstanceNotReady",
-  retryable: null,
-  schema: Schemas.DBInstanceNotReadyFault,
-};
-
-const rdsErrorReservedDBInstanceNotFoundFault = {
-  name: "ReservedDBInstanceNotFoundFault",
-  code: "ReservedDBInstanceNotFound",
-  retryable: null,
-  schema: Schemas.ReservedDBInstanceNotFoundFault,
-};
-
-const rdsErrorReservedDBInstancesOfferingNotFoundFault = {
-  name: "ReservedDBInstancesOfferingNotFoundFault",
-  code: "ReservedDBInstancesOfferingNotFound",
-  retryable: null,
-  schema: Schemas.ReservedDBInstancesOfferingNotFoundFault,
-};
-
-const rdsErrorInvalidResourceStateFault = {
-  name: "InvalidResourceStateFault",
-  code: "InvalidResourceStateFault",
-  retryable: null,
-  schema: Schemas.InvalidResourceStateFault,
-};
-
-const rdsErrorDBLogFileNotFoundFault = {
-  name: "DBLogFileNotFoundFault",
-  code: "DBLogFileNotFoundFault",
-  retryable: null,
-  schema: Schemas.DBLogFileNotFoundFault,
-};
-
-const rdsErrorInvalidDBClusterCapacityFault = {
-  name: "InvalidDBClusterCapacityFault",
-  code: "InvalidDBClusterCapacityFault",
-  retryable: null,
-  schema: Schemas.InvalidDBClusterCapacityFault,
-};
-
-const rdsErrorStorageTypeNotAvailableFault = {
-  name: "StorageTypeNotAvailableFault",
-  code: "StorageTypeNotAvailableFault",
-  retryable: null,
-  schema: Schemas.StorageTypeNotAvailableFault,
-};
-
-const rdsErrorSharedSnapshotQuotaExceededFault = {
-  name: "SharedSnapshotQuotaExceededFault",
-  code: "SharedSnapshotQuotaExceeded",
-  retryable: null,
-  schema: Schemas.SharedSnapshotQuotaExceededFault,
-};
-
-const rdsErrorDBUpgradeDependencyFailureFault = {
-  name: "DBUpgradeDependencyFailureFault",
-  code: "DBUpgradeDependencyFailure",
-  retryable: null,
-  schema: Schemas.DBUpgradeDependencyFailureFault,
-};
-
-const rdsErrorSubnetAlreadyInUse = {
-  name: "SubnetAlreadyInUse",
-  code: "SubnetAlreadyInUse",
-  retryable: null,
-  schema: Schemas.SubnetAlreadyInUse,
-};
-
-const rdsErrorReservedDBInstanceAlreadyExistsFault = {
-  name: "ReservedDBInstanceAlreadyExistsFault",
-  code: "ReservedDBInstanceAlreadyExists",
-  retryable: null,
-  schema: Schemas.ReservedDBInstanceAlreadyExistsFault,
-};
-
-const rdsErrorReservedDBInstanceQuotaExceededFault = {
-  name: "ReservedDBInstanceQuotaExceededFault",
-  code: "ReservedDBInstanceQuotaExceeded",
-  retryable: null,
-  schema: Schemas.ReservedDBInstanceQuotaExceededFault,
-};
-
-const rdsErrorDBProxyTargetAlreadyRegisteredFault = {
-  name: "DBProxyTargetAlreadyRegisteredFault",
-  code: "DBProxyTargetAlreadyRegisteredFault",
-  retryable: null,
-  schema: Schemas.DBProxyTargetAlreadyRegisteredFault,
+  schema: DBClusterGroupQuotaExceededFault,
 };
 
 const rdsErrorInsufficientAvailableIPsInSubnetFault = {
   name: "InsufficientAvailableIPsInSubnetFault",
   code: "InsufficientAvailableIPsInSubnetFault",
   retryable: null,
-  schema: Schemas.InsufficientAvailableIPsInSubnetFault,
+  schema: InsufficientAvailableIPsInSubnetFault,
+};
+
+const rdsErrorDBClusterGroupSnapshotAlreadyExistsFault = {
+  name: "DBClusterGroupSnapshotAlreadyExistsFault",
+  code: "DBClusterGroupSnapshotAlreadyExists",
+  retryable: null,
+  schema: DBClusterGroupSnapshotAlreadyExistsFault,
+};
+
+const rdsErrorDBClusterGroupSnapshotQuotaExceededFault = {
+  name: "DBClusterGroupSnapshotQuotaExceededFault",
+  code: "DBClusterGroupSnapshotQuotaExceeded",
+  retryable: null,
+  schema: DBClusterGroupSnapshotQuotaExceededFault,
+};
+
+const rdsErrorAuthorizationNotFoundFault = {
+  name: "AuthorizationNotFoundFault",
+  code: "AuthorizationNotFound",
+  retryable: null,
+  schema: AuthorizationNotFoundFault,
+};
+
+const rdsErrorBackupPolicyNotFoundFault = {
+  name: "BackupPolicyNotFoundFault",
+  code: "BackupPolicyNotFoundFault",
+  retryable: null,
+  schema: BackupPolicyNotFoundFault,
+};
+
+const rdsErrorCertificateNotFoundFault = {
+  name: "CertificateNotFoundFault",
+  code: "CertificateNotFound",
+  retryable: null,
+  schema: CertificateNotFoundFault,
+};
+
+const rdsErrorDBInstanceAlreadyExistsFault = {
+  name: "DBInstanceAlreadyExistsFault",
+  code: "DBInstanceAlreadyExists",
+  retryable: null,
+  schema: DBInstanceAlreadyExistsFault,
+};
+
+const rdsErrorProvisionedIopsNotAvailableInAZFault = {
+  name: "ProvisionedIopsNotAvailableInAZFault",
+  code: "ProvisionedIopsNotAvailableInAZFault",
+  retryable: null,
+  schema: ProvisionedIopsNotAvailableInAZFault,
+};
+
+const rdsErrorTenantDatabaseQuotaExceededFault = {
+  name: "TenantDatabaseQuotaExceededFault",
+  code: "TenantDatabaseQuotaExceeded",
+  retryable: null,
+  schema: TenantDatabaseQuotaExceededFault,
+};
+
+const rdsErrorDBSubnetGroupNotAllowedFault = {
+  name: "DBSubnetGroupNotAllowedFault",
+  code: "DBSubnetGroupNotAllowedFault",
+  retryable: null,
+  schema: DBSubnetGroupNotAllowedFault,
+};
+
+const rdsErrorDBProxyAlreadyExistsFault = {
+  name: "DBProxyAlreadyExistsFault",
+  code: "DBProxyAlreadyExistsFault",
+  retryable: null,
+  schema: DBProxyAlreadyExistsFault,
+};
+
+const rdsErrorDBProxyQuotaExceededFault = {
+  name: "DBProxyQuotaExceededFault",
+  code: "DBProxyQuotaExceededFault",
+  retryable: null,
+  schema: DBProxyQuotaExceededFault,
+};
+
+const rdsErrorDBProxyEndpointAlreadyExistsFault = {
+  name: "DBProxyEndpointAlreadyExistsFault",
+  code: "DBProxyEndpointAlreadyExistsFault",
+  retryable: null,
+  schema: DBProxyEndpointAlreadyExistsFault,
+};
+
+const rdsErrorDBProxyEndpointQuotaExceededFault = {
+  name: "DBProxyEndpointQuotaExceededFault",
+  code: "DBProxyEndpointQuotaExceededFault",
+  retryable: null,
+  schema: DBProxyEndpointQuotaExceededFault,
+};
+
+const rdsErrorInvalidDBProxyStateFault = {
+  name: "InvalidDBProxyStateFault",
+  code: "InvalidDBProxyStateFault",
+  retryable: null,
+  schema: InvalidDBProxyStateFault,
+};
+
+const rdsErrorDBSecurityGroupAlreadyExistsFault = {
+  name: "DBSecurityGroupAlreadyExistsFault",
+  code: "DBSecurityGroupAlreadyExists",
+  retryable: null,
+  schema: DBSecurityGroupAlreadyExistsFault,
+};
+
+const rdsErrorDBSecurityGroupNotSupportedFault = {
+  name: "DBSecurityGroupNotSupportedFault",
+  code: "DBSecurityGroupNotSupported",
+  retryable: null,
+  schema: DBSecurityGroupNotSupportedFault,
+};
+
+const rdsErrorDBSecurityGroupQuotaExceededFault = {
+  name: "DBSecurityGroupQuotaExceededFault",
+  code: "QuotaExceeded.DBSecurityGroup",
+  retryable: null,
+  schema: DBSecurityGroupQuotaExceededFault,
+};
+
+const rdsErrorDBShardGroupAlreadyExistsFault = {
+  name: "DBShardGroupAlreadyExistsFault",
+  code: "DBShardGroupAlreadyExists",
+  retryable: null,
+  schema: DBShardGroupAlreadyExistsFault,
+};
+
+const rdsErrorMaxDBShardGroupLimitReached = {
+  name: "MaxDBShardGroupLimitReached",
+  code: "MaxDBShardGroupLimitReached",
+  retryable: null,
+  schema: MaxDBShardGroupLimitReached,
+};
+
+const rdsErrorUnsupportedDBEngineVersionFault = {
+  name: "UnsupportedDBEngineVersionFault",
+  code: "UnsupportedDBEngineVersion",
+  retryable: null,
+  schema: UnsupportedDBEngineVersionFault,
+};
+
+const rdsErrorDBSubnetGroupAlreadyExistsFault = {
+  name: "DBSubnetGroupAlreadyExistsFault",
+  code: "DBSubnetGroupAlreadyExists",
+  retryable: null,
+  schema: DBSubnetGroupAlreadyExistsFault,
+};
+
+const rdsErrorDBSubnetGroupQuotaExceededFault = {
+  name: "DBSubnetGroupQuotaExceededFault",
+  code: "DBSubnetGroupQuotaExceeded",
+  retryable: null,
+  schema: DBSubnetGroupQuotaExceededFault,
+};
+
+const rdsErrorDBSubnetQuotaExceededFault = {
+  name: "DBSubnetQuotaExceededFault",
+  code: "DBSubnetQuotaExceededFault",
+  retryable: null,
+  schema: DBSubnetQuotaExceededFault,
+};
+
+const rdsErrorDataGroupEndpointAlreadyExistsFault = {
+  name: "DataGroupEndpointAlreadyExistsFault",
+  code: "DataGroupEndpointAlreadyExistsFault",
+  retryable: null,
+  schema: DataGroupEndpointAlreadyExistsFault,
+};
+
+const rdsErrorDataGroupEndpointNameRequiredFault = {
+  name: "DataGroupEndpointNameRequiredFault",
+  code: "DataGroupEndpointNameRequiredFault",
+  retryable: null,
+  schema: DataGroupEndpointNameRequiredFault,
+};
+
+const rdsErrorDataGroupEndpointQuotaExceededFault = {
+  name: "DataGroupEndpointQuotaExceededFault",
+  code: "DataGroupEndpointQuotaExceededFault",
+  retryable: null,
+  schema: DataGroupEndpointQuotaExceededFault,
+};
+
+const rdsErrorDataGroupNameInUseFault = {
+  name: "DataGroupNameInUseFault",
+  code: "DataGroupNameInUseFault",
+  retryable: null,
+  schema: DataGroupNameInUseFault,
+};
+
+const rdsErrorDataGroupQuotaExceededFault = {
+  name: "DataGroupQuotaExceededFault",
+  code: "DataGroupQuotaExceededFault",
+  retryable: null,
+  schema: DataGroupQuotaExceededFault,
+};
+
+const rdsErrorEventSubscriptionQuotaExceededFault = {
+  name: "EventSubscriptionQuotaExceededFault",
+  code: "EventSubscriptionQuotaExceeded",
+  retryable: null,
+  schema: EventSubscriptionQuotaExceededFault,
+};
+
+const rdsErrorSNSInvalidTopicFault = {
+  name: "SNSInvalidTopicFault",
+  code: "SNSInvalidTopic",
+  retryable: null,
+  schema: SNSInvalidTopicFault,
+};
+
+const rdsErrorSNSNoAuthorizationFault = {
+  name: "SNSNoAuthorizationFault",
+  code: "SNSNoAuthorization",
+  retryable: null,
+  schema: SNSNoAuthorizationFault,
+};
+
+const rdsErrorSNSTopicArnNotFoundFault = {
+  name: "SNSTopicArnNotFoundFault",
+  code: "SNSTopicArnNotFound",
+  retryable: null,
+  schema: SNSTopicArnNotFoundFault,
+};
+
+const rdsErrorSubscriptionAlreadyExistFault = {
+  name: "SubscriptionAlreadyExistFault",
+  code: "SubscriptionAlreadyExist",
+  retryable: null,
+  schema: SubscriptionAlreadyExistFault,
+};
+
+const rdsErrorSubscriptionCategoryNotFoundFault = {
+  name: "SubscriptionCategoryNotFoundFault",
+  code: "SubscriptionCategoryNotFound",
+  retryable: null,
+  schema: SubscriptionCategoryNotFoundFault,
+};
+
+const rdsErrorGlobalClusterAlreadyExistsFault = {
+  name: "GlobalClusterAlreadyExistsFault",
+  code: "GlobalClusterAlreadyExistsFault",
+  retryable: null,
+  schema: GlobalClusterAlreadyExistsFault,
+};
+
+const rdsErrorGlobalClusterQuotaExceededFault = {
+  name: "GlobalClusterQuotaExceededFault",
+  code: "GlobalClusterQuotaExceededFault",
+  retryable: null,
+  schema: GlobalClusterQuotaExceededFault,
+};
+
+const rdsErrorInvalidDBShardGroupStateFault = {
+  name: "InvalidDBShardGroupStateFault",
+  code: "InvalidDBShardGroupState",
+  retryable: null,
+  schema: InvalidDBShardGroupStateFault,
+};
+
+const rdsErrorIntegrationAlreadyExistsFault = {
+  name: "IntegrationAlreadyExistsFault",
+  code: "IntegrationAlreadyExistsFault",
+  retryable: null,
+  schema: IntegrationAlreadyExistsFault,
+};
+
+const rdsErrorIntegrationConflictOperationFault = {
+  name: "IntegrationConflictOperationFault",
+  code: "IntegrationConflictOperationFault",
+  retryable: null,
+  schema: IntegrationConflictOperationFault,
+};
+
+const rdsErrorIntegrationQuotaExceededFault = {
+  name: "IntegrationQuotaExceededFault",
+  code: "IntegrationQuotaExceededFault",
+  retryable: null,
+  schema: IntegrationQuotaExceededFault,
+};
+
+const rdsErrorTenantDatabaseAlreadyExistsFault = {
+  name: "TenantDatabaseAlreadyExistsFault",
+  code: "TenantDatabaseAlreadyExists",
+  retryable: null,
+  schema: TenantDatabaseAlreadyExistsFault,
+};
+
+const rdsErrorInvalidBlueGreenDeploymentStateFault = {
+  name: "InvalidBlueGreenDeploymentStateFault",
+  code: "InvalidBlueGreenDeploymentStateFault",
+  retryable: null,
+  schema: InvalidBlueGreenDeploymentStateFault,
+};
+
+const rdsErrorDBClusterAutomatedBackupQuotaExceededFault = {
+  name: "DBClusterAutomatedBackupQuotaExceededFault",
+  code: "DBClusterAutomatedBackupQuotaExceededFault",
+  retryable: null,
+  schema: DBClusterAutomatedBackupQuotaExceededFault,
+};
+
+const rdsErrorDBClusterAutomatedBackupNotFoundFault = {
+  name: "DBClusterAutomatedBackupNotFoundFault",
+  code: "DBClusterAutomatedBackupNotFoundFault",
+  retryable: null,
+  schema: DBClusterAutomatedBackupNotFoundFault,
+};
+
+const rdsErrorInvalidDBClusterAutomatedBackupStateFault = {
+  name: "InvalidDBClusterAutomatedBackupStateFault",
+  code: "InvalidDBClusterAutomatedBackupStateFault",
+  retryable: null,
+  schema: InvalidDBClusterAutomatedBackupStateFault,
+};
+
+const rdsErrorDBClusterEndpointNotFoundFault = {
+  name: "DBClusterEndpointNotFoundFault",
+  code: "DBClusterEndpointNotFoundFault",
+  retryable: null,
+  schema: DBClusterEndpointNotFoundFault,
+};
+
+const rdsErrorInvalidDBClusterGroupAutomatedBackupStateFault = {
+  name: "InvalidDBClusterGroupAutomatedBackupStateFault",
+  code: "InvalidDBClusterGroupAutomatedBackupState",
+  retryable: null,
+  schema: InvalidDBClusterGroupAutomatedBackupStateFault,
+};
+
+const rdsErrorInvalidDBClusterGroupSnapshotStateFault = {
+  name: "InvalidDBClusterGroupSnapshotStateFault",
+  code: "InvalidDBClusterGroupSnapshotState",
+  retryable: null,
+  schema: InvalidDBClusterGroupSnapshotStateFault,
+};
+
+const rdsErrorInvalidDBParameterGroupStateFault = {
+  name: "InvalidDBParameterGroupStateFault",
+  code: "InvalidDBParameterGroupState",
+  retryable: null,
+  schema: InvalidDBParameterGroupStateFault,
+};
+
+const rdsErrorDBInstanceAutomatedBackupQuotaExceededFault = {
+  name: "DBInstanceAutomatedBackupQuotaExceededFault",
+  code: "DBInstanceAutomatedBackupQuotaExceeded",
+  retryable: null,
+  schema: DBInstanceAutomatedBackupQuotaExceededFault,
+};
+
+const rdsErrorDBInstanceAutomatedBackupNotFoundFault = {
+  name: "DBInstanceAutomatedBackupNotFoundFault",
+  code: "DBInstanceAutomatedBackupNotFound",
+  retryable: null,
+  schema: DBInstanceAutomatedBackupNotFoundFault,
+};
+
+const rdsErrorInvalidDBInstanceAutomatedBackupStateFault = {
+  name: "InvalidDBInstanceAutomatedBackupStateFault",
+  code: "InvalidDBInstanceAutomatedBackupState",
+  retryable: null,
+  schema: InvalidDBInstanceAutomatedBackupStateFault,
+};
+
+const rdsErrorInvalidDBProxyEndpointStateFault = {
+  name: "InvalidDBProxyEndpointStateFault",
+  code: "InvalidDBProxyEndpointStateFault",
+  retryable: null,
+  schema: InvalidDBProxyEndpointStateFault,
+};
+
+const rdsErrorInvalidDBSubnetStateFault = {
+  name: "InvalidDBSubnetStateFault",
+  code: "InvalidDBSubnetStateFault",
+  retryable: null,
+  schema: InvalidDBSubnetStateFault,
+};
+
+const rdsErrorInvalidDataGroupStateFault = {
+  name: "InvalidDataGroupStateFault",
+  code: "InvalidDataGroupStateFault",
+  retryable: null,
+  schema: InvalidDataGroupStateFault,
+};
+
+const rdsErrorInvalidEventSubscriptionStateFault = {
+  name: "InvalidEventSubscriptionStateFault",
+  code: "InvalidEventSubscriptionState",
+  retryable: null,
+  schema: InvalidEventSubscriptionStateFault,
+};
+
+const rdsErrorInvalidIntegrationStateFault = {
+  name: "InvalidIntegrationStateFault",
+  code: "InvalidIntegrationStateFault",
+  retryable: null,
+  schema: InvalidIntegrationStateFault,
+};
+
+const rdsErrorInvalidOptionGroupStateFault = {
+  name: "InvalidOptionGroupStateFault",
+  code: "InvalidOptionGroupStateFault",
+  retryable: null,
+  schema: InvalidOptionGroupStateFault,
+};
+
+const rdsErrorDBProxyTargetNotFoundFault = {
+  name: "DBProxyTargetNotFoundFault",
+  code: "DBProxyTargetNotFoundFault",
+  retryable: null,
+  schema: DBProxyTargetNotFoundFault,
+};
+
+const rdsErrorDBClusterBacktrackNotFoundFault = {
+  name: "DBClusterBacktrackNotFoundFault",
+  code: "DBClusterBacktrackNotFoundFault",
+  retryable: null,
+  schema: DBClusterBacktrackNotFoundFault,
+};
+
+const rdsErrorDBClusterSnapshotDataGroupNotFoundFault = {
+  name: "DBClusterSnapshotDataGroupNotFoundFault",
+  code: "DBClusterSnapshotDataGroupNotFoundFault",
+  retryable: null,
+  schema: DBClusterSnapshotDataGroupNotFoundFault,
+};
+
+const rdsErrorDBInstanceNotReadyFault = {
+  name: "DBInstanceNotReadyFault",
+  code: "DBInstanceNotReady",
+  retryable: null,
+  schema: DBInstanceNotReadyFault,
+};
+
+const rdsErrorDataGroupRestoreWindowNotFoundFault = {
+  name: "DataGroupRestoreWindowNotFoundFault",
+  code: "DataGroupRestoreWindowNotFoundFault",
+  retryable: null,
+  schema: DataGroupRestoreWindowNotFoundFault,
+};
+
+const rdsErrorReservedDBInstanceNotFoundFault = {
+  name: "ReservedDBInstanceNotFoundFault",
+  code: "ReservedDBInstanceNotFound",
+  retryable: null,
+  schema: ReservedDBInstanceNotFoundFault,
+};
+
+const rdsErrorReservedDBInstancesOfferingNotFoundFault = {
+  name: "ReservedDBInstancesOfferingNotFoundFault",
+  code: "ReservedDBInstancesOfferingNotFound",
+  retryable: null,
+  schema: ReservedDBInstancesOfferingNotFoundFault,
+};
+
+const rdsErrorInvalidResourceStateFault = {
+  name: "InvalidResourceStateFault",
+  code: "InvalidResourceStateFault",
+  retryable: null,
+  schema: InvalidResourceStateFault,
+};
+
+const rdsErrorDBLogFileNotFoundFault = {
+  name: "DBLogFileNotFoundFault",
+  code: "DBLogFileNotFoundFault",
+  retryable: null,
+  schema: DBLogFileNotFoundFault,
+};
+
+const rdsErrorInvalidDBClusterCapacityFault = {
+  name: "InvalidDBClusterCapacityFault",
+  code: "InvalidDBClusterCapacityFault",
+  retryable: null,
+  schema: InvalidDBClusterCapacityFault,
+};
+
+const rdsErrorStorageTypeNotAvailableFault = {
+  name: "StorageTypeNotAvailableFault",
+  code: "StorageTypeNotAvailableFault",
+  retryable: null,
+  schema: StorageTypeNotAvailableFault,
+};
+
+const rdsErrorSharedSnapshotQuotaExceededFault = {
+  name: "SharedSnapshotQuotaExceededFault",
+  code: "SharedSnapshotQuotaExceeded",
+  retryable: null,
+  schema: SharedSnapshotQuotaExceededFault,
+};
+
+const rdsErrorDBUpgradeDependencyFailureFault = {
+  name: "DBUpgradeDependencyFailureFault",
+  code: "DBUpgradeDependencyFailure",
+  retryable: null,
+  schema: DBUpgradeDependencyFailureFault,
+};
+
+const rdsErrorSubnetAlreadyInUse = {
+  name: "SubnetAlreadyInUse",
+  code: "SubnetAlreadyInUse",
+  retryable: null,
+  schema: SubnetAlreadyInUse,
+};
+
+const rdsErrorReservedDBInstanceAlreadyExistsFault = {
+  name: "ReservedDBInstanceAlreadyExistsFault",
+  code: "ReservedDBInstanceAlreadyExists",
+  retryable: null,
+  schema: ReservedDBInstanceAlreadyExistsFault,
+};
+
+const rdsErrorReservedDBInstanceQuotaExceededFault = {
+  name: "ReservedDBInstanceQuotaExceededFault",
+  code: "ReservedDBInstanceQuotaExceeded",
+  retryable: null,
+  schema: ReservedDBInstanceQuotaExceededFault,
+};
+
+const rdsErrorDBProxyTargetAlreadyRegisteredFault = {
+  name: "DBProxyTargetAlreadyRegisteredFault",
+  code: "DBProxyTargetAlreadyRegisteredFault",
+  retryable: null,
+  schema: DBProxyTargetAlreadyRegisteredFault,
 };
 
 const rdsErrorDBClusterRoleNotFoundFault = {
   name: "DBClusterRoleNotFoundFault",
   code: "DBClusterRoleNotFound",
   retryable: null,
-  schema: Schemas.DBClusterRoleNotFoundFault,
+  schema: DBClusterRoleNotFoundFault,
 };
 
 const rdsErrorDBInstanceRoleNotFoundFault = {
   name: "DBInstanceRoleNotFoundFault",
   code: "DBInstanceRoleNotFound",
   retryable: null,
-  schema: Schemas.DBInstanceRoleNotFoundFault,
+  schema: DBInstanceRoleNotFoundFault,
 };
 
 const rdsErrorInvalidS3BucketFault = {
   name: "InvalidS3BucketFault",
   code: "InvalidS3BucketFault",
   retryable: null,
-  schema: Schemas.InvalidS3BucketFault,
+  schema: InvalidS3BucketFault,
 };
 
 const rdsErrorInsufficientDBClusterCapacityFault = {
   name: "InsufficientDBClusterCapacityFault",
   code: "InsufficientDBClusterCapacityFault",
   retryable: null,
-  schema: Schemas.InsufficientDBClusterCapacityFault,
+  schema: InsufficientDBClusterCapacityFault,
 };
 
 const rdsErrorInvalidRestoreFault = {
   name: "InvalidRestoreFault",
   code: "InvalidRestoreFault",
   retryable: null,
-  schema: Schemas.InvalidRestoreFault,
+  schema: InvalidRestoreFault,
 };
 
 const rdsErrorPointInTimeRestoreNotEnabledFault = {
   name: "PointInTimeRestoreNotEnabledFault",
   code: "PointInTimeRestoreNotEnabled",
   retryable: null,
-  schema: Schemas.PointInTimeRestoreNotEnabledFault,
+  schema: PointInTimeRestoreNotEnabledFault,
 };
 
 const rdsErrorExportTaskAlreadyExistsFault = {
   name: "ExportTaskAlreadyExistsFault",
   code: "ExportTaskAlreadyExists",
   retryable: null,
-  schema: Schemas.ExportTaskAlreadyExistsFault,
+  schema: ExportTaskAlreadyExistsFault,
 };
 
 const rdsErrorIamRoleMissingPermissionsFault = {
   name: "IamRoleMissingPermissionsFault",
   code: "IamRoleMissingPermissions",
   retryable: null,
-  schema: Schemas.IamRoleMissingPermissionsFault,
+  schema: IamRoleMissingPermissionsFault,
 };
 
 const rdsErrorIamRoleNotFoundFault = {
   name: "IamRoleNotFoundFault",
   code: "IamRoleNotFound",
   retryable: null,
-  schema: Schemas.IamRoleNotFoundFault,
+  schema: IamRoleNotFoundFault,
 };
 
 const rdsErrorInvalidExportOnlyFault = {
   name: "InvalidExportOnlyFault",
   code: "InvalidExportOnly",
   retryable: null,
-  schema: Schemas.InvalidExportOnlyFault,
+  schema: InvalidExportOnlyFault,
 };
 
 const rdsErrorInvalidExportSourceStateFault = {
   name: "InvalidExportSourceStateFault",
   code: "InvalidExportSourceState",
   retryable: null,
-  schema: Schemas.InvalidExportSourceStateFault,
+  schema: InvalidExportSourceStateFault,
 };
+
+const addDBClusterToDBClusterGroupOperation = () =>
+  queryOperation({
+    name: "AddDBClusterToDBClusterGroup",
+    input: AddDBClusterToDBClusterGroupMessage,
+    output: Void,
+    errors: [
+      rdsErrorDBClusterGroupMemberQuotaExceededFault,
+      rdsErrorDBClusterGroupNotFoundFault,
+      rdsErrorDBClusterNotFoundFault,
+      rdsErrorInvalidDBClusterGroupStateFault,
+      rdsErrorInvalidDBClusterStateFault,
+    ],
+  } as const);
 
 const addRoleToDBClusterOperation = () =>
   queryOperation({
     name: "AddRoleToDBCluster",
-    input: Schemas.AddRoleToDBClusterMessage,
-    output: FxSchema.Void,
+    input: AddRoleToDBClusterMessage,
+    output: Void,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorDBClusterRoleAlreadyExistsFault,
@@ -1205,8 +1939,8 @@ const addRoleToDBClusterOperation = () =>
 const addRoleToDBInstanceOperation = () =>
   queryOperation({
     name: "AddRoleToDBInstance",
-    input: Schemas.AddRoleToDBInstanceMessage,
-    output: FxSchema.Void,
+    input: AddRoleToDBInstanceMessage,
+    output: Void,
     errors: [
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorDBInstanceRoleAlreadyExistsFault,
@@ -1218,19 +1952,24 @@ const addRoleToDBInstanceOperation = () =>
 const addSourceIdentifierToSubscriptionOperation = () =>
   queryOperation({
     name: "AddSourceIdentifierToSubscription",
-    input: Schemas.AddSourceIdentifierToSubscriptionMessage,
-    output: Schemas.AddSourceIdentifierToSubscriptionResult,
+    input: AddSourceIdentifierToSubscriptionMessage,
+    output: AddSourceIdentifierToSubscriptionResult,
     errors: [rdsErrorSourceNotFoundFault, rdsErrorSubscriptionNotFoundFault],
   } as const);
 
 const addTagsToResourceOperation = () =>
   queryOperation({
     name: "AddTagsToResource",
-    input: Schemas.AddTagsToResourceMessage,
-    output: FxSchema.Void,
+    input: AddTagsToResourceMessage,
+    output: Void,
     errors: [
       rdsErrorBlueGreenDeploymentNotFoundFault,
+      rdsErrorBranchNotFoundFault,
+      rdsErrorDataGroupNotFoundFault,
       rdsErrorDBCapacityReservationNotFoundFault,
+      rdsErrorDBClusterGroupAutomatedBackupNotFoundFault,
+      rdsErrorDBClusterGroupNotFoundFault,
+      rdsErrorDBClusterGroupSnapshotNotFoundFault,
       rdsErrorDBClusterNotFoundFault,
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorDBProxyEndpointNotFoundFault,
@@ -1250,9 +1989,10 @@ const addTagsToResourceOperation = () =>
 const applyPendingMaintenanceActionOperation = () =>
   queryOperation({
     name: "ApplyPendingMaintenanceAction",
-    input: Schemas.ApplyPendingMaintenanceActionMessage,
-    output: Schemas.ApplyPendingMaintenanceActionResult,
+    input: ApplyPendingMaintenanceActionMessage,
+    output: ApplyPendingMaintenanceActionResult,
     errors: [
+      rdsErrorInvalidDBClusterGroupStateFault,
       rdsErrorInvalidDBClusterStateFault,
       rdsErrorInvalidDBInstanceStateFault,
       rdsErrorResourceNotFoundFault,
@@ -1262,8 +2002,8 @@ const applyPendingMaintenanceActionOperation = () =>
 const authorizeDBSecurityGroupIngressOperation = () =>
   queryOperation({
     name: "AuthorizeDBSecurityGroupIngress",
-    input: Schemas.AuthorizeDBSecurityGroupIngressMessage,
-    output: Schemas.AuthorizeDBSecurityGroupIngressResult,
+    input: AuthorizeDBSecurityGroupIngressMessage,
+    output: AuthorizeDBSecurityGroupIngressResult,
     errors: [
       rdsErrorAuthorizationAlreadyExistsFault,
       rdsErrorAuthorizationQuotaExceededFault,
@@ -1275,8 +2015,8 @@ const authorizeDBSecurityGroupIngressOperation = () =>
 const backtrackDBClusterOperation = () =>
   queryOperation({
     name: "BacktrackDBCluster",
-    input: Schemas.BacktrackDBClusterMessage,
-    output: Schemas.DBClusterBacktrack1,
+    input: BacktrackDBClusterMessage,
+    output: DBClusterBacktrack1,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorInvalidDBClusterStateFault,
@@ -1286,8 +2026,8 @@ const backtrackDBClusterOperation = () =>
 const cancelDBCapacityReservationOperation = () =>
   queryOperation({
     name: "CancelDBCapacityReservation",
-    input: Schemas.CancelDBCapacityReservationRequest,
-    output: Schemas.CancelDBCapacityReservationResponse,
+    input: CancelDBCapacityReservationRequest,
+    output: CancelDBCapacityReservationResponse,
     errors: [
       rdsErrorDBCapacityReservationNotFoundFault,
       rdsErrorInvalidDBCapacityReservationStateFault,
@@ -1297,8 +2037,8 @@ const cancelDBCapacityReservationOperation = () =>
 const cancelExportTaskOperation = () =>
   queryOperation({
     name: "CancelExportTask",
-    input: Schemas.CancelExportTaskMessage,
-    output: Schemas.ExportTask1,
+    input: CancelExportTaskMessage,
+    output: ExportTask1,
     errors: [
       rdsErrorExportTaskNotFoundFault,
       rdsErrorInvalidExportTaskStateFault,
@@ -1308,8 +2048,8 @@ const cancelExportTaskOperation = () =>
 const copyDBClusterParameterGroupOperation = () =>
   queryOperation({
     name: "CopyDBClusterParameterGroup",
-    input: Schemas.CopyDBClusterParameterGroupMessage,
-    output: Schemas.CopyDBClusterParameterGroupResult,
+    input: CopyDBClusterParameterGroupMessage,
+    output: CopyDBClusterParameterGroupResult,
     errors: [
       rdsErrorDBParameterGroupAlreadyExistsFault,
       rdsErrorDBParameterGroupNotFoundFault,
@@ -1320,8 +2060,8 @@ const copyDBClusterParameterGroupOperation = () =>
 const copyDBClusterSnapshotOperation = () =>
   queryOperation({
     name: "CopyDBClusterSnapshot",
-    input: Schemas.CopyDBClusterSnapshotMessage,
-    output: Schemas.CopyDBClusterSnapshotResult,
+    input: CopyDBClusterSnapshotMessage,
+    output: CopyDBClusterSnapshotResult,
     errors: [
       rdsErrorDBClusterSnapshotAlreadyExistsFault,
       rdsErrorDBClusterSnapshotNotFoundFault,
@@ -1335,8 +2075,8 @@ const copyDBClusterSnapshotOperation = () =>
 const copyDBParameterGroupOperation = () =>
   queryOperation({
     name: "CopyDBParameterGroup",
-    input: Schemas.CopyDBParameterGroupMessage,
-    output: Schemas.CopyDBParameterGroupResult,
+    input: CopyDBParameterGroupMessage,
+    output: CopyDBParameterGroupResult,
     errors: [
       rdsErrorDBParameterGroupAlreadyExistsFault,
       rdsErrorDBParameterGroupNotFoundFault,
@@ -1347,8 +2087,8 @@ const copyDBParameterGroupOperation = () =>
 const copyDBSnapshotOperation = () =>
   queryOperation({
     name: "CopyDBSnapshot",
-    input: Schemas.CopyDBSnapshotMessage,
-    output: Schemas.CopyDBSnapshotResult,
+    input: CopyDBSnapshotMessage,
+    output: CopyDBSnapshotResult,
     errors: [
       rdsErrorCustomAvailabilityZoneNotFoundFault,
       rdsErrorDBSnapshotAlreadyExistsFault,
@@ -1362,8 +2102,8 @@ const copyDBSnapshotOperation = () =>
 const copyOptionGroupOperation = () =>
   queryOperation({
     name: "CopyOptionGroup",
-    input: Schemas.CopyOptionGroupMessage,
-    output: Schemas.CopyOptionGroupResult,
+    input: CopyOptionGroupMessage,
+    output: CopyOptionGroupResult,
     errors: [
       rdsErrorOptionGroupAlreadyExistsFault,
       rdsErrorOptionGroupNotFoundFault,
@@ -1374,8 +2114,8 @@ const copyOptionGroupOperation = () =>
 const createBlueGreenDeploymentOperation = () =>
   queryOperation({
     name: "CreateBlueGreenDeployment",
-    input: Schemas.CreateBlueGreenDeploymentRequest,
-    output: Schemas.CreateBlueGreenDeploymentResponse,
+    input: CreateBlueGreenDeploymentRequest,
+    output: CreateBlueGreenDeploymentResponse,
     errors: [
       rdsErrorBlueGreenDeploymentAlreadyExistsFault,
       rdsErrorDBClusterNotFoundFault,
@@ -1392,11 +2132,29 @@ const createBlueGreenDeploymentOperation = () =>
     ],
   } as const);
 
+const createBranchOperation = () =>
+  queryOperation({
+    name: "CreateBranch",
+    input: CreateBranchMessage,
+    output: CreateBranchResult,
+    errors: [
+      rdsErrorBranchAlreadyExistsFault,
+      rdsErrorBranchNotFoundFault,
+      rdsErrorBranchQuotaExceededFault,
+      rdsErrorDBClusterNotFoundFault,
+      rdsErrorInsufficientCapacityFault,
+      rdsErrorInvalidBranchSourceFault,
+      rdsErrorInvalidBranchStateFault,
+      rdsErrorInvalidDBClusterStateFault,
+      rdsErrorInvalidVPCNetworkStateFault,
+    ],
+  } as const);
+
 const createCustomDBEngineVersionOperation = () =>
   queryOperation({
     name: "CreateCustomDBEngineVersion",
-    input: Schemas.CreateCustomDBEngineVersionMessage,
-    output: Schemas.DBEngineVersion1,
+    input: CreateCustomDBEngineVersionMessage,
+    output: DBEngineVersion1,
     errors: [
       rdsErrorCreateCustomDBEngineVersionFault,
       rdsErrorCustomDBEngineVersionAlreadyExistsFault,
@@ -1411,8 +2169,8 @@ const createCustomDBEngineVersionOperation = () =>
 const createDBCapacityReservationOperation = () =>
   queryOperation({
     name: "CreateDBCapacityReservation",
-    input: Schemas.CreateDBCapacityReservationRequest,
-    output: Schemas.CreateDBCapacityReservationResponse,
+    input: CreateDBCapacityReservationRequest,
+    output: CreateDBCapacityReservationResponse,
     errors: [
       rdsErrorDBCapacityReservationAlreadyExistsFault,
       rdsErrorDBCapacityReservationUnsupportedFault,
@@ -1424,8 +2182,8 @@ const createDBCapacityReservationOperation = () =>
 const createDBClusterOperation = () =>
   queryOperation({
     name: "CreateDBCluster",
-    input: Schemas.CreateDBClusterMessage,
-    output: Schemas.CreateDBClusterResult,
+    input: CreateDBClusterMessage,
+    output: CreateDBClusterResult,
     errors: [
       rdsErrorDBClusterAlreadyExistsFault,
       rdsErrorDBClusterNotFoundFault,
@@ -1458,8 +2216,8 @@ const createDBClusterOperation = () =>
 const createDBClusterEndpointOperation = () =>
   queryOperation({
     name: "CreateDBClusterEndpoint",
-    input: Schemas.CreateDBClusterEndpointMessage,
-    output: Schemas.DBClusterEndpoint1,
+    input: CreateDBClusterEndpointMessage,
+    output: DBClusterEndpoint1,
     errors: [
       rdsErrorDBClusterEndpointAlreadyExistsFault,
       rdsErrorDBClusterEndpointQuotaExceededFault,
@@ -1470,11 +2228,37 @@ const createDBClusterEndpointOperation = () =>
     ],
   } as const);
 
+const createDBClusterGroupOperation = () =>
+  queryOperation({
+    name: "CreateDBClusterGroup",
+    input: CreateDBClusterGroupMessage,
+    output: CreateDBClusterGroupResult,
+    errors: [
+      rdsErrorDBClusterGroupAlreadyExistsFault,
+      rdsErrorDBClusterGroupQuotaExceededFault,
+      rdsErrorInsufficientAvailableIPsInSubnetFault,
+      rdsErrorInvalidSubnet,
+    ],
+  } as const);
+
+const createDBClusterGroupSnapshotOperation = () =>
+  queryOperation({
+    name: "CreateDBClusterGroupSnapshot",
+    input: CreateDBClusterGroupSnapshotMessage,
+    output: CreateDBClusterGroupSnapshotResult,
+    errors: [
+      rdsErrorDBClusterGroupNotFoundFault,
+      rdsErrorDBClusterGroupSnapshotAlreadyExistsFault,
+      rdsErrorDBClusterGroupSnapshotQuotaExceededFault,
+      rdsErrorInvalidDBClusterGroupStateFault,
+    ],
+  } as const);
+
 const createDBClusterParameterGroupOperation = () =>
   queryOperation({
     name: "CreateDBClusterParameterGroup",
-    input: Schemas.CreateDBClusterParameterGroupMessage,
-    output: Schemas.CreateDBClusterParameterGroupResult,
+    input: CreateDBClusterParameterGroupMessage,
+    output: CreateDBClusterParameterGroupResult,
     errors: [
       rdsErrorDBParameterGroupAlreadyExistsFault,
       rdsErrorDBParameterGroupQuotaExceededFault,
@@ -1484,8 +2268,8 @@ const createDBClusterParameterGroupOperation = () =>
 const createDBClusterSnapshotOperation = () =>
   queryOperation({
     name: "CreateDBClusterSnapshot",
-    input: Schemas.CreateDBClusterSnapshotMessage,
-    output: Schemas.CreateDBClusterSnapshotResult,
+    input: CreateDBClusterSnapshotMessage,
+    output: CreateDBClusterSnapshotResult,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorDBClusterSnapshotAlreadyExistsFault,
@@ -1498,8 +2282,8 @@ const createDBClusterSnapshotOperation = () =>
 const createDBInstanceOperation = () =>
   queryOperation({
     name: "CreateDBInstance",
-    input: Schemas.CreateDBInstanceMessage,
-    output: Schemas.CreateDBInstanceResult,
+    input: CreateDBInstanceMessage,
+    output: CreateDBInstanceResult,
     errors: [
       rdsErrorAuthorizationNotFoundFault,
       rdsErrorBackupPolicyNotFoundFault,
@@ -1532,8 +2316,8 @@ const createDBInstanceOperation = () =>
 const createDBInstanceReadReplicaOperation = () =>
   queryOperation({
     name: "CreateDBInstanceReadReplica",
-    input: Schemas.CreateDBInstanceReadReplicaMessage,
-    output: Schemas.CreateDBInstanceReadReplicaResult,
+    input: CreateDBInstanceReadReplicaMessage,
+    output: CreateDBInstanceReadReplicaResult,
     errors: [
       rdsErrorCertificateNotFoundFault,
       rdsErrorDBCapacityReservationNotFoundFault,
@@ -1568,8 +2352,8 @@ const createDBInstanceReadReplicaOperation = () =>
 const createDBParameterGroupOperation = () =>
   queryOperation({
     name: "CreateDBParameterGroup",
-    input: Schemas.CreateDBParameterGroupMessage,
-    output: Schemas.CreateDBParameterGroupResult,
+    input: CreateDBParameterGroupMessage,
+    output: CreateDBParameterGroupResult,
     errors: [
       rdsErrorDBParameterGroupAlreadyExistsFault,
       rdsErrorDBParameterGroupQuotaExceededFault,
@@ -1579,8 +2363,8 @@ const createDBParameterGroupOperation = () =>
 const createDBProxyOperation = () =>
   queryOperation({
     name: "CreateDBProxy",
-    input: Schemas.CreateDBProxyRequest,
-    output: Schemas.CreateDBProxyResponse,
+    input: CreateDBProxyRequest,
+    output: CreateDBProxyResponse,
     errors: [
       rdsErrorDBProxyAlreadyExistsFault,
       rdsErrorDBProxyQuotaExceededFault,
@@ -1591,8 +2375,8 @@ const createDBProxyOperation = () =>
 const createDBProxyEndpointOperation = () =>
   queryOperation({
     name: "CreateDBProxyEndpoint",
-    input: Schemas.CreateDBProxyEndpointRequest,
-    output: Schemas.CreateDBProxyEndpointResponse,
+    input: CreateDBProxyEndpointRequest,
+    output: CreateDBProxyEndpointResponse,
     errors: [
       rdsErrorDBProxyEndpointAlreadyExistsFault,
       rdsErrorDBProxyEndpointQuotaExceededFault,
@@ -1605,8 +2389,8 @@ const createDBProxyEndpointOperation = () =>
 const createDBSecurityGroupOperation = () =>
   queryOperation({
     name: "CreateDBSecurityGroup",
-    input: Schemas.CreateDBSecurityGroupMessage,
-    output: Schemas.CreateDBSecurityGroupResult,
+    input: CreateDBSecurityGroupMessage,
+    output: CreateDBSecurityGroupResult,
     errors: [
       rdsErrorDBSecurityGroupAlreadyExistsFault,
       rdsErrorDBSecurityGroupNotSupportedFault,
@@ -1617,8 +2401,8 @@ const createDBSecurityGroupOperation = () =>
 const createDBShardGroupOperation = () =>
   queryOperation({
     name: "CreateDBShardGroup",
-    input: Schemas.CreateDBShardGroupMessage,
-    output: Schemas.DBShardGroup1,
+    input: CreateDBShardGroupMessage,
+    output: DBShardGroup1,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorDBShardGroupAlreadyExistsFault,
@@ -1633,8 +2417,8 @@ const createDBShardGroupOperation = () =>
 const createDBSnapshotOperation = () =>
   queryOperation({
     name: "CreateDBSnapshot",
-    input: Schemas.CreateDBSnapshotMessage,
-    output: Schemas.CreateDBSnapshotResult,
+    input: CreateDBSnapshotMessage,
+    output: CreateDBSnapshotResult,
     errors: [
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorDBSnapshotAlreadyExistsFault,
@@ -1646,8 +2430,8 @@ const createDBSnapshotOperation = () =>
 const createDBSubnetGroupOperation = () =>
   queryOperation({
     name: "CreateDBSubnetGroup",
-    input: Schemas.CreateDBSubnetGroupMessage,
-    output: Schemas.CreateDBSubnetGroupResult,
+    input: CreateDBSubnetGroupMessage,
+    output: CreateDBSubnetGroupResult,
     errors: [
       rdsErrorDBSubnetGroupAlreadyExistsFault,
       rdsErrorDBSubnetGroupDoesNotCoverEnoughAZs,
@@ -1657,11 +2441,28 @@ const createDBSubnetGroupOperation = () =>
     ],
   } as const);
 
+const createDataGroupOperation = () =>
+  queryOperation({
+    name: "CreateDataGroup",
+    input: CreateDataGroupMessage,
+    output: CreateDataGroupResult,
+    errors: [
+      rdsErrorDataGroupEndpointAlreadyExistsFault,
+      rdsErrorDataGroupEndpointNameRequiredFault,
+      rdsErrorDataGroupEndpointQuotaExceededFault,
+      rdsErrorDataGroupNameInUseFault,
+      rdsErrorDataGroupQuotaExceededFault,
+      rdsErrorDBClusterNotFoundFault,
+      rdsErrorInvalidDBClusterStateFault,
+      rdsErrorKMSKeyNotAccessibleFault,
+    ],
+  } as const);
+
 const createEventSubscriptionOperation = () =>
   queryOperation({
     name: "CreateEventSubscription",
-    input: Schemas.CreateEventSubscriptionMessage,
-    output: Schemas.CreateEventSubscriptionResult,
+    input: CreateEventSubscriptionMessage,
+    output: CreateEventSubscriptionResult,
     errors: [
       rdsErrorEventSubscriptionQuotaExceededFault,
       rdsErrorSNSInvalidTopicFault,
@@ -1676,8 +2477,8 @@ const createEventSubscriptionOperation = () =>
 const createGlobalClusterOperation = () =>
   queryOperation({
     name: "CreateGlobalCluster",
-    input: Schemas.CreateGlobalClusterMessage,
-    output: Schemas.CreateGlobalClusterResult,
+    input: CreateGlobalClusterMessage,
+    output: CreateGlobalClusterResult,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorGlobalClusterAlreadyExistsFault,
@@ -1691,8 +2492,8 @@ const createGlobalClusterOperation = () =>
 const createIntegrationOperation = () =>
   queryOperation({
     name: "CreateIntegration",
-    input: Schemas.CreateIntegrationMessage,
-    output: Schemas.Integration1,
+    input: CreateIntegrationMessage,
+    output: Integration1,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorDBInstanceNotFoundFault,
@@ -1706,8 +2507,8 @@ const createIntegrationOperation = () =>
 const createOptionGroupOperation = () =>
   queryOperation({
     name: "CreateOptionGroup",
-    input: Schemas.CreateOptionGroupMessage,
-    output: Schemas.CreateOptionGroupResult,
+    input: CreateOptionGroupMessage,
+    output: CreateOptionGroupResult,
     errors: [
       rdsErrorOptionGroupAlreadyExistsFault,
       rdsErrorOptionGroupQuotaExceededFault,
@@ -1717,8 +2518,8 @@ const createOptionGroupOperation = () =>
 const createTenantDatabaseOperation = () =>
   queryOperation({
     name: "CreateTenantDatabase",
-    input: Schemas.CreateTenantDatabaseMessage,
-    output: Schemas.CreateTenantDatabaseResult,
+    input: CreateTenantDatabaseMessage,
+    output: CreateTenantDatabaseResult,
     errors: [
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorInvalidDBInstanceStateFault,
@@ -1731,19 +2532,31 @@ const createTenantDatabaseOperation = () =>
 const deleteBlueGreenDeploymentOperation = () =>
   queryOperation({
     name: "DeleteBlueGreenDeployment",
-    input: Schemas.DeleteBlueGreenDeploymentRequest,
-    output: Schemas.DeleteBlueGreenDeploymentResponse,
+    input: DeleteBlueGreenDeploymentRequest,
+    output: DeleteBlueGreenDeploymentResponse,
     errors: [
       rdsErrorBlueGreenDeploymentNotFoundFault,
       rdsErrorInvalidBlueGreenDeploymentStateFault,
     ],
   } as const);
 
+const deleteBranchOperation = () =>
+  queryOperation({
+    name: "DeleteBranch",
+    input: DeleteBranchMessage,
+    output: DeleteBranchResult,
+    errors: [
+      rdsErrorBranchNotFoundFault,
+      rdsErrorDBClusterNotFoundFault,
+      rdsErrorInvalidBranchStateFault,
+    ],
+  } as const);
+
 const deleteCustomDBEngineVersionOperation = () =>
   queryOperation({
     name: "DeleteCustomDBEngineVersion",
-    input: Schemas.DeleteCustomDBEngineVersionMessage,
-    output: Schemas.DBEngineVersion1,
+    input: DeleteCustomDBEngineVersionMessage,
+    output: DBEngineVersion1,
     errors: [
       rdsErrorCustomDBEngineVersionNotFoundFault,
       rdsErrorInvalidCustomDBEngineVersionStateFault,
@@ -1753,8 +2566,8 @@ const deleteCustomDBEngineVersionOperation = () =>
 const deleteDBClusterOperation = () =>
   queryOperation({
     name: "DeleteDBCluster",
-    input: Schemas.DeleteDBClusterMessage,
-    output: Schemas.DeleteDBClusterResult,
+    input: DeleteDBClusterMessage,
+    output: DeleteDBClusterResult,
     errors: [
       rdsErrorDBClusterAutomatedBackupQuotaExceededFault,
       rdsErrorDBClusterNotFoundFault,
@@ -1770,8 +2583,8 @@ const deleteDBClusterOperation = () =>
 const deleteDBClusterAutomatedBackupOperation = () =>
   queryOperation({
     name: "DeleteDBClusterAutomatedBackup",
-    input: Schemas.DeleteDBClusterAutomatedBackupMessage,
-    output: Schemas.DeleteDBClusterAutomatedBackupResult,
+    input: DeleteDBClusterAutomatedBackupMessage,
+    output: DeleteDBClusterAutomatedBackupResult,
     errors: [
       rdsErrorDBClusterAutomatedBackupNotFoundFault,
       rdsErrorInvalidDBClusterAutomatedBackupStateFault,
@@ -1781,8 +2594,8 @@ const deleteDBClusterAutomatedBackupOperation = () =>
 const deleteDBClusterEndpointOperation = () =>
   queryOperation({
     name: "DeleteDBClusterEndpoint",
-    input: Schemas.DeleteDBClusterEndpointMessage,
-    output: Schemas.DBClusterEndpoint1,
+    input: DeleteDBClusterEndpointMessage,
+    output: DBClusterEndpoint1,
     errors: [
       rdsErrorDBClusterEndpointNotFoundFault,
       rdsErrorInvalidDBClusterEndpointStateFault,
@@ -1790,11 +2603,44 @@ const deleteDBClusterEndpointOperation = () =>
     ],
   } as const);
 
+const deleteDBClusterGroupOperation = () =>
+  queryOperation({
+    name: "DeleteDBClusterGroup",
+    input: DeleteDBClusterGroupMessage,
+    output: DeleteDBClusterGroupResult,
+    errors: [
+      rdsErrorDBClusterGroupNotFoundFault,
+      rdsErrorInvalidDBClusterGroupStateFault,
+    ],
+  } as const);
+
+const deleteDBClusterGroupAutomatedBackupOperation = () =>
+  queryOperation({
+    name: "DeleteDBClusterGroupAutomatedBackup",
+    input: DeleteDBClusterGroupAutomatedBackupMessage,
+    output: DeleteDBClusterGroupAutomatedBackupResult,
+    errors: [
+      rdsErrorDBClusterGroupAutomatedBackupNotFoundFault,
+      rdsErrorInvalidDBClusterGroupAutomatedBackupStateFault,
+    ],
+  } as const);
+
+const deleteDBClusterGroupSnapshotOperation = () =>
+  queryOperation({
+    name: "DeleteDBClusterGroupSnapshot",
+    input: DeleteDBClusterGroupSnapshotMessage,
+    output: DeleteDBClusterGroupSnapshotResult,
+    errors: [
+      rdsErrorDBClusterGroupSnapshotNotFoundFault,
+      rdsErrorInvalidDBClusterGroupSnapshotStateFault,
+    ],
+  } as const);
+
 const deleteDBClusterParameterGroupOperation = () =>
   queryOperation({
     name: "DeleteDBClusterParameterGroup",
-    input: Schemas.DeleteDBClusterParameterGroupMessage,
-    output: FxSchema.Void,
+    input: DeleteDBClusterParameterGroupMessage,
+    output: Void,
     errors: [
       rdsErrorDBParameterGroupNotFoundFault,
       rdsErrorInvalidDBParameterGroupStateFault,
@@ -1804,8 +2650,8 @@ const deleteDBClusterParameterGroupOperation = () =>
 const deleteDBClusterSnapshotOperation = () =>
   queryOperation({
     name: "DeleteDBClusterSnapshot",
-    input: Schemas.DeleteDBClusterSnapshotMessage,
-    output: Schemas.DeleteDBClusterSnapshotResult,
+    input: DeleteDBClusterSnapshotMessage,
+    output: DeleteDBClusterSnapshotResult,
     errors: [
       rdsErrorDBClusterSnapshotNotFoundFault,
       rdsErrorInvalidDBClusterSnapshotStateFault,
@@ -1815,8 +2661,8 @@ const deleteDBClusterSnapshotOperation = () =>
 const deleteDBInstanceOperation = () =>
   queryOperation({
     name: "DeleteDBInstance",
-    input: Schemas.DeleteDBInstanceMessage,
-    output: Schemas.DeleteDBInstanceResult,
+    input: DeleteDBInstanceMessage,
+    output: DeleteDBInstanceResult,
     errors: [
       rdsErrorDBInstanceAutomatedBackupQuotaExceededFault,
       rdsErrorDBInstanceNotFoundFault,
@@ -1831,8 +2677,8 @@ const deleteDBInstanceOperation = () =>
 const deleteDBInstanceAutomatedBackupOperation = () =>
   queryOperation({
     name: "DeleteDBInstanceAutomatedBackup",
-    input: Schemas.DeleteDBInstanceAutomatedBackupMessage,
-    output: Schemas.DeleteDBInstanceAutomatedBackupResult,
+    input: DeleteDBInstanceAutomatedBackupMessage,
+    output: DeleteDBInstanceAutomatedBackupResult,
     errors: [
       rdsErrorDBInstanceAutomatedBackupNotFoundFault,
       rdsErrorInvalidDBInstanceAutomatedBackupStateFault,
@@ -1842,8 +2688,8 @@ const deleteDBInstanceAutomatedBackupOperation = () =>
 const deleteDBParameterGroupOperation = () =>
   queryOperation({
     name: "DeleteDBParameterGroup",
-    input: Schemas.DeleteDBParameterGroupMessage,
-    output: FxSchema.Void,
+    input: DeleteDBParameterGroupMessage,
+    output: Void,
     errors: [
       rdsErrorDBParameterGroupNotFoundFault,
       rdsErrorInvalidDBParameterGroupStateFault,
@@ -1853,16 +2699,16 @@ const deleteDBParameterGroupOperation = () =>
 const deleteDBProxyOperation = () =>
   queryOperation({
     name: "DeleteDBProxy",
-    input: Schemas.DeleteDBProxyRequest,
-    output: Schemas.DeleteDBProxyResponse,
+    input: DeleteDBProxyRequest,
+    output: DeleteDBProxyResponse,
     errors: [rdsErrorDBProxyNotFoundFault, rdsErrorInvalidDBProxyStateFault],
   } as const);
 
 const deleteDBProxyEndpointOperation = () =>
   queryOperation({
     name: "DeleteDBProxyEndpoint",
-    input: Schemas.DeleteDBProxyEndpointRequest,
-    output: Schemas.DeleteDBProxyEndpointResponse,
+    input: DeleteDBProxyEndpointRequest,
+    output: DeleteDBProxyEndpointResponse,
     errors: [
       rdsErrorDBProxyEndpointNotFoundFault,
       rdsErrorInvalidDBProxyEndpointStateFault,
@@ -1872,8 +2718,8 @@ const deleteDBProxyEndpointOperation = () =>
 const deleteDBSecurityGroupOperation = () =>
   queryOperation({
     name: "DeleteDBSecurityGroup",
-    input: Schemas.DeleteDBSecurityGroupMessage,
-    output: FxSchema.Void,
+    input: DeleteDBSecurityGroupMessage,
+    output: Void,
     errors: [
       rdsErrorDBSecurityGroupNotFoundFault,
       rdsErrorInvalidDBSecurityGroupStateFault,
@@ -1883,8 +2729,8 @@ const deleteDBSecurityGroupOperation = () =>
 const deleteDBShardGroupOperation = () =>
   queryOperation({
     name: "DeleteDBShardGroup",
-    input: Schemas.DeleteDBShardGroupMessage,
-    output: Schemas.DBShardGroup1,
+    input: DeleteDBShardGroupMessage,
+    output: DBShardGroup1,
     errors: [
       rdsErrorDBShardGroupNotFoundFault,
       rdsErrorInvalidDBClusterStateFault,
@@ -1895,8 +2741,8 @@ const deleteDBShardGroupOperation = () =>
 const deleteDBSnapshotOperation = () =>
   queryOperation({
     name: "DeleteDBSnapshot",
-    input: Schemas.DeleteDBSnapshotMessage,
-    output: Schemas.DeleteDBSnapshotResult,
+    input: DeleteDBSnapshotMessage,
+    output: DeleteDBSnapshotResult,
     errors: [
       rdsErrorDBSnapshotNotFoundFault,
       rdsErrorInvalidDBSnapshotStateFault,
@@ -1906,8 +2752,8 @@ const deleteDBSnapshotOperation = () =>
 const deleteDBSubnetGroupOperation = () =>
   queryOperation({
     name: "DeleteDBSubnetGroup",
-    input: Schemas.DeleteDBSubnetGroupMessage,
-    output: FxSchema.Void,
+    input: DeleteDBSubnetGroupMessage,
+    output: Void,
     errors: [
       rdsErrorDBSubnetGroupNotFoundFault,
       rdsErrorInvalidDBSubnetGroupStateFault,
@@ -1915,11 +2761,23 @@ const deleteDBSubnetGroupOperation = () =>
     ],
   } as const);
 
+const deleteDataGroupOperation = () =>
+  queryOperation({
+    name: "DeleteDataGroup",
+    input: DeleteDataGroupMessage,
+    output: DeleteDataGroupResult,
+    errors: [
+      rdsErrorDataGroupNotFoundFault,
+      rdsErrorInvalidDataGroupStateFault,
+      rdsErrorInvalidDBClusterStateFault,
+    ],
+  } as const);
+
 const deleteEventSubscriptionOperation = () =>
   queryOperation({
     name: "DeleteEventSubscription",
-    input: Schemas.DeleteEventSubscriptionMessage,
-    output: Schemas.DeleteEventSubscriptionResult,
+    input: DeleteEventSubscriptionMessage,
+    output: DeleteEventSubscriptionResult,
     errors: [
       rdsErrorInvalidEventSubscriptionStateFault,
       rdsErrorSubscriptionNotFoundFault,
@@ -1929,8 +2787,8 @@ const deleteEventSubscriptionOperation = () =>
 const deleteGlobalClusterOperation = () =>
   queryOperation({
     name: "DeleteGlobalCluster",
-    input: Schemas.DeleteGlobalClusterMessage,
-    output: Schemas.DeleteGlobalClusterResult,
+    input: DeleteGlobalClusterMessage,
+    output: DeleteGlobalClusterResult,
     errors: [
       rdsErrorGlobalClusterNotFoundFault,
       rdsErrorInvalidGlobalClusterStateFault,
@@ -1940,8 +2798,8 @@ const deleteGlobalClusterOperation = () =>
 const deleteIntegrationOperation = () =>
   queryOperation({
     name: "DeleteIntegration",
-    input: Schemas.DeleteIntegrationMessage,
-    output: Schemas.Integration1,
+    input: DeleteIntegrationMessage,
+    output: Integration1,
     errors: [
       rdsErrorIntegrationConflictOperationFault,
       rdsErrorIntegrationNotFoundFault,
@@ -1952,8 +2810,8 @@ const deleteIntegrationOperation = () =>
 const deleteOptionGroupOperation = () =>
   queryOperation({
     name: "DeleteOptionGroup",
-    input: Schemas.DeleteOptionGroupMessage,
-    output: FxSchema.Void,
+    input: DeleteOptionGroupMessage,
+    output: Void,
     errors: [
       rdsErrorInvalidOptionGroupStateFault,
       rdsErrorOptionGroupNotFoundFault,
@@ -1963,8 +2821,8 @@ const deleteOptionGroupOperation = () =>
 const deleteTenantDatabaseOperation = () =>
   queryOperation({
     name: "DeleteTenantDatabase",
-    input: Schemas.DeleteTenantDatabaseMessage,
-    output: Schemas.DeleteTenantDatabaseResult,
+    input: DeleteTenantDatabaseMessage,
+    output: DeleteTenantDatabaseResult,
     errors: [
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorDBSnapshotAlreadyExistsFault,
@@ -1976,8 +2834,8 @@ const deleteTenantDatabaseOperation = () =>
 const deregisterDBProxyTargetsOperation = () =>
   queryOperation({
     name: "DeregisterDBProxyTargets",
-    input: Schemas.DeregisterDBProxyTargetsRequest,
-    output: Schemas.DeregisterDBProxyTargetsResponse,
+    input: DeregisterDBProxyTargetsRequest,
+    output: DeregisterDBProxyTargetsResponse,
     errors: [
       rdsErrorDBProxyNotFoundFault,
       rdsErrorDBProxyTargetGroupNotFoundFault,
@@ -1989,8 +2847,8 @@ const deregisterDBProxyTargetsOperation = () =>
 const describeAccountAttributesOperation = () =>
   queryOperation({
     name: "DescribeAccountAttributes",
-    input: Schemas.DescribeAccountAttributesMessage,
-    output: Schemas.AccountAttributesMessage,
+    input: DescribeAccountAttributesMessage,
+    output: AccountAttributesMessage,
     errors: [],
   } as const);
 
@@ -2001,9 +2859,21 @@ const describeBlueGreenDeploymentsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeBlueGreenDeploymentsRequest,
-    output: Schemas.DescribeBlueGreenDeploymentsResponse,
+    input: DescribeBlueGreenDeploymentsRequest,
+    output: DescribeBlueGreenDeploymentsResponse,
     errors: [rdsErrorBlueGreenDeploymentNotFoundFault],
+  } as const);
+
+const describeBranchesOperation = () =>
+  queryOperation({
+    name: "DescribeBranches",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: DescribeBranchesMessage,
+    output: DescribeBranchesResponse,
+    errors: [rdsErrorBranchNotFoundFault, rdsErrorDBClusterNotFoundFault],
   } as const);
 
 const describeCertificatesOperation = () =>
@@ -2013,8 +2883,8 @@ const describeCertificatesOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeCertificatesMessage,
-    output: Schemas.CertificateMessage,
+    input: DescribeCertificatesMessage,
+    output: CertificateMessage,
     errors: [rdsErrorCertificateNotFoundFault],
   } as const);
 
@@ -2025,8 +2895,8 @@ const describeDBCapacityReservationsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBCapacityReservationsRequest,
-    output: Schemas.DescribeDBCapacityReservationsResponse,
+    input: DescribeDBCapacityReservationsRequest,
+    output: DescribeDBCapacityReservationsResponse,
     errors: [rdsErrorDBCapacityReservationNotFoundFault],
   } as const);
 
@@ -2037,8 +2907,8 @@ const describeDBClusterAutomatedBackupsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBClusterAutomatedBackupsMessage,
-    output: Schemas.DBClusterAutomatedBackupMessage,
+    input: DescribeDBClusterAutomatedBackupsMessage,
+    output: DBClusterAutomatedBackupMessage,
     errors: [rdsErrorDBClusterAutomatedBackupNotFoundFault],
   } as const);
 
@@ -2049,8 +2919,8 @@ const describeDBClusterBacktracksOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBClusterBacktracksMessage,
-    output: Schemas.DBClusterBacktrackMessage,
+    input: DescribeDBClusterBacktracksMessage,
+    output: DBClusterBacktrackMessage,
     errors: [
       rdsErrorDBClusterBacktrackNotFoundFault,
       rdsErrorDBClusterNotFoundFault,
@@ -2064,9 +2934,57 @@ const describeDBClusterEndpointsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBClusterEndpointsMessage,
-    output: Schemas.DBClusterEndpointMessage,
+    input: DescribeDBClusterEndpointsMessage,
+    output: DBClusterEndpointMessage,
     errors: [rdsErrorDBClusterNotFoundFault],
+  } as const);
+
+const describeDBClusterGroupAutomatedBackupMembersOperation = () =>
+  queryOperation({
+    name: "DescribeDBClusterGroupAutomatedBackupMembers",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: DescribeDBClusterGroupAutomatedBackupMembersMessage,
+    output: DescribeDBClusterGroupAutomatedBackupMembersResponse,
+    errors: [rdsErrorDBClusterGroupAutomatedBackupNotFoundFault],
+  } as const);
+
+const describeDBClusterGroupAutomatedBackupsOperation = () =>
+  queryOperation({
+    name: "DescribeDBClusterGroupAutomatedBackups",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: DescribeDBClusterGroupAutomatedBackupsMessage,
+    output: DescribeDBClusterGroupAutomatedBackupsResponse,
+    errors: [rdsErrorDBClusterGroupAutomatedBackupNotFoundFault],
+  } as const);
+
+const describeDBClusterGroupSnapshotsOperation = () =>
+  queryOperation({
+    name: "DescribeDBClusterGroupSnapshots",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: DescribeDBClusterGroupSnapshotsMessage,
+    output: DescribeDBClusterGroupSnapshotsResponse,
+    errors: [rdsErrorDBClusterGroupSnapshotNotFoundFault],
+  } as const);
+
+const describeDBClusterGroupsOperation = () =>
+  queryOperation({
+    name: "DescribeDBClusterGroups",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: DescribeDBClusterGroupsMessage,
+    output: DescribeDBClusterGroupsResponse,
+    errors: [rdsErrorDBClusterGroupNotFoundFault],
   } as const);
 
 const describeDBClusterParameterGroupsOperation = () =>
@@ -2076,8 +2994,8 @@ const describeDBClusterParameterGroupsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBClusterParameterGroupsMessage,
-    output: Schemas.DBClusterParameterGroupsMessage,
+    input: DescribeDBClusterParameterGroupsMessage,
+    output: DBClusterParameterGroupsMessage,
     errors: [rdsErrorDBParameterGroupNotFoundFault],
   } as const);
 
@@ -2088,17 +3006,32 @@ const describeDBClusterParametersOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBClusterParametersMessage,
-    output: Schemas.DBClusterParameterGroupDetails,
+    input: DescribeDBClusterParametersMessage,
+    output: DBClusterParameterGroupDetails,
     errors: [rdsErrorDBParameterGroupNotFoundFault],
   } as const);
 
 const describeDBClusterSnapshotAttributesOperation = () =>
   queryOperation({
     name: "DescribeDBClusterSnapshotAttributes",
-    input: Schemas.DescribeDBClusterSnapshotAttributesMessage,
-    output: Schemas.DescribeDBClusterSnapshotAttributesResult,
+    input: DescribeDBClusterSnapshotAttributesMessage,
+    output: DescribeDBClusterSnapshotAttributesResult,
     errors: [rdsErrorDBClusterSnapshotNotFoundFault],
+  } as const);
+
+const describeDBClusterSnapshotDataGroupsOperation = () =>
+  queryOperation({
+    name: "DescribeDBClusterSnapshotDataGroups",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: DescribeDBClusterSnapshotDataGroupsMessage,
+    output: DescribeDBClusterSnapshotDataGroupsResponse,
+    errors: [
+      rdsErrorDBClusterSnapshotDataGroupNotFoundFault,
+      rdsErrorDBClusterSnapshotNotFoundFault,
+    ],
   } as const);
 
 const describeDBClusterSnapshotsOperation = () =>
@@ -2108,8 +3041,8 @@ const describeDBClusterSnapshotsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBClusterSnapshotsMessage,
-    output: Schemas.DBClusterSnapshotMessage,
+    input: DescribeDBClusterSnapshotsMessage,
+    output: DBClusterSnapshotMessage,
     errors: [rdsErrorDBClusterSnapshotNotFoundFault],
   } as const);
 
@@ -2120,8 +3053,8 @@ const describeDBClustersOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBClustersMessage,
-    output: Schemas.DBClusterMessage,
+    input: DescribeDBClustersMessage,
+    output: DBClusterMessage,
     errors: [rdsErrorDBClusterNotFoundFault],
   } as const);
 
@@ -2132,8 +3065,8 @@ const describeDBEngineVersionsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBEngineVersionsMessage,
-    output: Schemas.DBEngineVersionMessage,
+    input: DescribeDBEngineVersionsMessage,
+    output: DBEngineVersionMessage,
     errors: [],
   } as const);
 
@@ -2144,8 +3077,8 @@ const describeDBInstanceAutomatedBackupsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBInstanceAutomatedBackupsMessage,
-    output: Schemas.DBInstanceAutomatedBackupMessage,
+    input: DescribeDBInstanceAutomatedBackupsMessage,
+    output: DBInstanceAutomatedBackupMessage,
     errors: [rdsErrorDBInstanceAutomatedBackupNotFoundFault],
   } as const);
 
@@ -2156,8 +3089,8 @@ const describeDBInstancesOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBInstancesMessage,
-    output: Schemas.DBInstanceMessage,
+    input: DescribeDBInstancesMessage,
+    output: DBInstanceMessage,
     errors: [rdsErrorDBInstanceNotFoundFault],
   } as const);
 
@@ -2168,8 +3101,8 @@ const describeDBLogFilesOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBLogFilesMessage,
-    output: Schemas.DescribeDBLogFilesResponse,
+    input: DescribeDBLogFilesMessage,
+    output: DescribeDBLogFilesResponse,
     errors: [rdsErrorDBInstanceNotFoundFault, rdsErrorDBInstanceNotReadyFault],
   } as const);
 
@@ -2180,8 +3113,8 @@ const describeDBMajorEngineVersionsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBMajorEngineVersionsRequest,
-    output: Schemas.DescribeDBMajorEngineVersionsResponse,
+    input: DescribeDBMajorEngineVersionsRequest,
+    output: DescribeDBMajorEngineVersionsResponse,
     errors: [],
   } as const);
 
@@ -2192,8 +3125,8 @@ const describeDBParameterGroupsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBParameterGroupsMessage,
-    output: Schemas.DBParameterGroupsMessage,
+    input: DescribeDBParameterGroupsMessage,
+    output: DBParameterGroupsMessage,
     errors: [rdsErrorDBParameterGroupNotFoundFault],
   } as const);
 
@@ -2204,8 +3137,8 @@ const describeDBParametersOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBParametersMessage,
-    output: Schemas.DBParameterGroupDetails,
+    input: DescribeDBParametersMessage,
+    output: DBParameterGroupDetails,
     errors: [rdsErrorDBParameterGroupNotFoundFault],
   } as const);
 
@@ -2216,8 +3149,8 @@ const describeDBProxiesOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBProxiesRequest,
-    output: Schemas.DescribeDBProxiesResponse,
+    input: DescribeDBProxiesRequest,
+    output: DescribeDBProxiesResponse,
     errors: [rdsErrorDBProxyNotFoundFault],
   } as const);
 
@@ -2228,8 +3161,8 @@ const describeDBProxyEndpointsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBProxyEndpointsRequest,
-    output: Schemas.DescribeDBProxyEndpointsResponse,
+    input: DescribeDBProxyEndpointsRequest,
+    output: DescribeDBProxyEndpointsResponse,
     errors: [
       rdsErrorDBProxyEndpointNotFoundFault,
       rdsErrorDBProxyNotFoundFault,
@@ -2243,8 +3176,8 @@ const describeDBProxyTargetGroupsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBProxyTargetGroupsRequest,
-    output: Schemas.DescribeDBProxyTargetGroupsResponse,
+    input: DescribeDBProxyTargetGroupsRequest,
+    output: DescribeDBProxyTargetGroupsResponse,
     errors: [
       rdsErrorDBProxyNotFoundFault,
       rdsErrorDBProxyTargetGroupNotFoundFault,
@@ -2259,8 +3192,8 @@ const describeDBProxyTargetsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBProxyTargetsRequest,
-    output: Schemas.DescribeDBProxyTargetsResponse,
+    input: DescribeDBProxyTargetsRequest,
+    output: DescribeDBProxyTargetsResponse,
     errors: [
       rdsErrorDBProxyNotFoundFault,
       rdsErrorDBProxyTargetGroupNotFoundFault,
@@ -2276,8 +3209,8 @@ const describeDBRecommendationsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBRecommendationsMessage,
-    output: Schemas.DBRecommendationsMessage,
+    input: DescribeDBRecommendationsMessage,
+    output: DBRecommendationsMessage,
     errors: [],
   } as const);
 
@@ -2288,24 +3221,24 @@ const describeDBSecurityGroupsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBSecurityGroupsMessage,
-    output: Schemas.DBSecurityGroupMessage,
+    input: DescribeDBSecurityGroupsMessage,
+    output: DBSecurityGroupMessage,
     errors: [rdsErrorDBSecurityGroupNotFoundFault],
   } as const);
 
 const describeDBShardGroupsOperation = () =>
   queryOperation({
     name: "DescribeDBShardGroups",
-    input: Schemas.DescribeDBShardGroupsMessage,
-    output: Schemas.DescribeDBShardGroupsResponse,
+    input: DescribeDBShardGroupsMessage,
+    output: DescribeDBShardGroupsResponse,
     errors: [rdsErrorDBClusterNotFoundFault, rdsErrorDBShardGroupNotFoundFault],
   } as const);
 
 const describeDBSnapshotAttributesOperation = () =>
   queryOperation({
     name: "DescribeDBSnapshotAttributes",
-    input: Schemas.DescribeDBSnapshotAttributesMessage,
-    output: Schemas.DescribeDBSnapshotAttributesResult,
+    input: DescribeDBSnapshotAttributesMessage,
+    output: DescribeDBSnapshotAttributesResult,
     errors: [rdsErrorDBSnapshotNotFoundFault],
   } as const);
 
@@ -2316,8 +3249,8 @@ const describeDBSnapshotTenantDatabasesOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBSnapshotTenantDatabasesMessage,
-    output: Schemas.DBSnapshotTenantDatabasesMessage,
+    input: DescribeDBSnapshotTenantDatabasesMessage,
+    output: DBSnapshotTenantDatabasesMessage,
     errors: [rdsErrorDBSnapshotNotFoundFault],
   } as const);
 
@@ -2328,8 +3261,8 @@ const describeDBSnapshotsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBSnapshotsMessage,
-    output: Schemas.DBSnapshotMessage,
+    input: DescribeDBSnapshotsMessage,
+    output: DBSnapshotMessage,
     errors: [rdsErrorDBSnapshotNotFoundFault],
   } as const);
 
@@ -2340,9 +3273,36 @@ const describeDBSubnetGroupsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeDBSubnetGroupsMessage,
-    output: Schemas.DBSubnetGroupMessage,
+    input: DescribeDBSubnetGroupsMessage,
+    output: DBSubnetGroupMessage,
     errors: [rdsErrorDBSubnetGroupNotFoundFault],
+  } as const);
+
+const describeDataGroupRestoreWindowsOperation = () =>
+  queryOperation({
+    name: "DescribeDataGroupRestoreWindows",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: DescribeDataGroupRestoreWindowsMessage,
+    output: DescribeDataGroupRestoreWindowsResponse,
+    errors: [
+      rdsErrorDataGroupRestoreWindowNotFoundFault,
+      rdsErrorDBClusterAutomatedBackupNotFoundFault,
+    ],
+  } as const);
+
+const describeDataGroupsOperation = () =>
+  queryOperation({
+    name: "DescribeDataGroups",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: DescribeDataGroupsMessage,
+    output: DescribeDataGroupsResponse,
+    errors: [rdsErrorDataGroupNotFoundFault, rdsErrorDBClusterNotFoundFault],
   } as const);
 
 const describeEngineDefaultClusterParametersOperation = () =>
@@ -2352,8 +3312,8 @@ const describeEngineDefaultClusterParametersOperation = () =>
       inputToken: "Marker",
       outputToken: "EngineDefaults.Marker",
     },
-    input: Schemas.DescribeEngineDefaultClusterParametersMessage,
-    output: Schemas.DescribeEngineDefaultClusterParametersResult,
+    input: DescribeEngineDefaultClusterParametersMessage,
+    output: DescribeEngineDefaultClusterParametersResult,
     errors: [],
   } as const);
 
@@ -2364,16 +3324,16 @@ const describeEngineDefaultParametersOperation = () =>
       inputToken: "Marker",
       outputToken: "EngineDefaults.Marker",
     },
-    input: Schemas.DescribeEngineDefaultParametersMessage,
-    output: Schemas.DescribeEngineDefaultParametersResult,
+    input: DescribeEngineDefaultParametersMessage,
+    output: DescribeEngineDefaultParametersResult,
     errors: [],
   } as const);
 
 const describeEventCategoriesOperation = () =>
   queryOperation({
     name: "DescribeEventCategories",
-    input: Schemas.DescribeEventCategoriesMessage,
-    output: Schemas.EventCategoriesMessage,
+    input: DescribeEventCategoriesMessage,
+    output: EventCategoriesMessage,
     errors: [],
   } as const);
 
@@ -2384,8 +3344,8 @@ const describeEventSubscriptionsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeEventSubscriptionsMessage,
-    output: Schemas.EventSubscriptionsMessage,
+    input: DescribeEventSubscriptionsMessage,
+    output: EventSubscriptionsMessage,
     errors: [rdsErrorSubscriptionNotFoundFault],
   } as const);
 
@@ -2396,8 +3356,8 @@ const describeEventsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeEventsMessage,
-    output: Schemas.EventsMessage,
+    input: DescribeEventsMessage,
+    output: EventsMessage,
     errors: [],
   } as const);
 
@@ -2408,8 +3368,8 @@ const describeExportTasksOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeExportTasksMessage,
-    output: Schemas.ExportTasksMessage,
+    input: DescribeExportTasksMessage,
+    output: ExportTasksMessage,
     errors: [rdsErrorExportTaskNotFoundFault],
   } as const);
 
@@ -2420,8 +3380,8 @@ const describeGlobalClustersOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeGlobalClustersMessage,
-    output: Schemas.GlobalClustersMessage,
+    input: DescribeGlobalClustersMessage,
+    output: GlobalClustersMessage,
     errors: [rdsErrorGlobalClusterNotFoundFault],
   } as const);
 
@@ -2432,8 +3392,8 @@ const describeIntegrationsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeIntegrationsMessage,
-    output: Schemas.DescribeIntegrationsResponse,
+    input: DescribeIntegrationsMessage,
+    output: DescribeIntegrationsResponse,
     errors: [rdsErrorIntegrationNotFoundFault],
   } as const);
 
@@ -2444,8 +3404,8 @@ const describeOptionGroupOptionsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeOptionGroupOptionsMessage,
-    output: Schemas.OptionGroupOptionsMessage,
+    input: DescribeOptionGroupOptionsMessage,
+    output: OptionGroupOptionsMessage,
     errors: [],
   } as const);
 
@@ -2456,8 +3416,8 @@ const describeOptionGroupsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeOptionGroupsMessage,
-    output: Schemas.OptionGroups,
+    input: DescribeOptionGroupsMessage,
+    output: OptionGroups,
     errors: [rdsErrorOptionGroupNotFoundFault],
   } as const);
 
@@ -2468,8 +3428,8 @@ const describeOrderableDBInstanceOptionsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeOrderableDBInstanceOptionsMessage,
-    output: Schemas.OrderableDBInstanceOptionsMessage,
+    input: DescribeOrderableDBInstanceOptionsMessage,
+    output: OrderableDBInstanceOptionsMessage,
     errors: [],
   } as const);
 
@@ -2480,8 +3440,8 @@ const describePendingMaintenanceActionsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribePendingMaintenanceActionsMessage,
-    output: Schemas.PendingMaintenanceActionsMessage,
+    input: DescribePendingMaintenanceActionsMessage,
+    output: PendingMaintenanceActionsMessage,
     errors: [rdsErrorResourceNotFoundFault],
   } as const);
 
@@ -2492,8 +3452,8 @@ const describeReservedDBInstancesOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeReservedDBInstancesMessage,
-    output: Schemas.ReservedDBInstanceMessage,
+    input: DescribeReservedDBInstancesMessage,
+    output: ReservedDBInstanceMessage,
     errors: [rdsErrorReservedDBInstanceNotFoundFault],
   } as const);
 
@@ -2504,8 +3464,8 @@ const describeReservedDBInstancesOfferingsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeReservedDBInstancesOfferingsMessage,
-    output: Schemas.ReservedDBInstancesOfferingMessage,
+    input: DescribeReservedDBInstancesOfferingsMessage,
+    output: ReservedDBInstancesOfferingMessage,
     errors: [rdsErrorReservedDBInstancesOfferingNotFoundFault],
   } as const);
 
@@ -2516,8 +3476,8 @@ const describeServerlessV2PlatformVersionsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeServerlessV2PlatformVersionsMessage,
-    output: Schemas.ServerlessV2PlatformVersionsMessage,
+    input: DescribeServerlessV2PlatformVersionsMessage,
+    output: ServerlessV2PlatformVersionsMessage,
     errors: [],
   } as const);
 
@@ -2528,8 +3488,8 @@ const describeSourceRegionsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeSourceRegionsMessage,
-    output: Schemas.SourceRegionMessage,
+    input: DescribeSourceRegionsMessage,
+    output: SourceRegionMessage,
     errors: [],
   } as const);
 
@@ -2540,16 +3500,16 @@ const describeTenantDatabasesOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DescribeTenantDatabasesMessage,
-    output: Schemas.TenantDatabasesMessage,
+    input: DescribeTenantDatabasesMessage,
+    output: TenantDatabasesMessage,
     errors: [rdsErrorDBInstanceNotFoundFault],
   } as const);
 
 const describeValidDBInstanceModificationsOperation = () =>
   queryOperation({
     name: "DescribeValidDBInstanceModifications",
-    input: Schemas.DescribeValidDBInstanceModificationsMessage,
-    output: Schemas.DescribeValidDBInstanceModificationsResult,
+    input: DescribeValidDBInstanceModificationsMessage,
+    output: DescribeValidDBInstanceModificationsResult,
     errors: [
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorInvalidDBInstanceStateFault,
@@ -2559,8 +3519,8 @@ const describeValidDBInstanceModificationsOperation = () =>
 const disableHttpEndpointOperation = () =>
   queryOperation({
     name: "DisableHttpEndpoint",
-    input: Schemas.DisableHttpEndpointRequest,
-    output: Schemas.DisableHttpEndpointResponse,
+    input: DisableHttpEndpointRequest,
+    output: DisableHttpEndpointResponse,
     errors: [rdsErrorInvalidResourceStateFault, rdsErrorResourceNotFoundFault],
   } as const);
 
@@ -2571,8 +3531,8 @@ const downloadDBLogFilePortionOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas.DownloadDBLogFilePortionMessage,
-    output: Schemas.DownloadDBLogFilePortionDetails,
+    input: DownloadDBLogFilePortionMessage,
+    output: DownloadDBLogFilePortionDetails,
     errors: [
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorDBInstanceNotReadyFault,
@@ -2583,16 +3543,16 @@ const downloadDBLogFilePortionOperation = () =>
 const enableHttpEndpointOperation = () =>
   queryOperation({
     name: "EnableHttpEndpoint",
-    input: Schemas.EnableHttpEndpointRequest,
-    output: Schemas.EnableHttpEndpointResponse,
+    input: EnableHttpEndpointRequest,
+    output: EnableHttpEndpointResponse,
     errors: [rdsErrorInvalidResourceStateFault, rdsErrorResourceNotFoundFault],
   } as const);
 
 const failoverDBClusterOperation = () =>
   queryOperation({
     name: "FailoverDBCluster",
-    input: Schemas.FailoverDBClusterMessage,
-    output: Schemas.FailoverDBClusterResult,
+    input: FailoverDBClusterMessage,
+    output: FailoverDBClusterResult,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorInvalidDBClusterStateFault,
@@ -2603,8 +3563,8 @@ const failoverDBClusterOperation = () =>
 const failoverGlobalClusterOperation = () =>
   queryOperation({
     name: "FailoverGlobalCluster",
-    input: Schemas.FailoverGlobalClusterMessage,
-    output: Schemas.FailoverGlobalClusterResult,
+    input: FailoverGlobalClusterMessage,
+    output: FailoverGlobalClusterResult,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorGlobalClusterNotFoundFault,
@@ -2616,11 +3576,16 @@ const failoverGlobalClusterOperation = () =>
 const listTagsForResourceOperation = () =>
   queryOperation({
     name: "ListTagsForResource",
-    input: Schemas.ListTagsForResourceMessage,
-    output: Schemas.TagListMessage,
+    input: ListTagsForResourceMessage,
+    output: TagListMessage,
     errors: [
       rdsErrorBlueGreenDeploymentNotFoundFault,
+      rdsErrorBranchNotFoundFault,
+      rdsErrorDataGroupNotFoundFault,
       rdsErrorDBCapacityReservationNotFoundFault,
+      rdsErrorDBClusterGroupAutomatedBackupNotFoundFault,
+      rdsErrorDBClusterGroupNotFoundFault,
+      rdsErrorDBClusterGroupSnapshotNotFoundFault,
       rdsErrorDBClusterNotFoundFault,
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorDBProxyEndpointNotFoundFault,
@@ -2637,8 +3602,8 @@ const listTagsForResourceOperation = () =>
 const modifyActivityStreamOperation = () =>
   queryOperation({
     name: "ModifyActivityStream",
-    input: Schemas.ModifyActivityStreamRequest,
-    output: Schemas.ModifyActivityStreamResponse,
+    input: ModifyActivityStreamRequest,
+    output: ModifyActivityStreamResponse,
     errors: [
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorInvalidDBInstanceStateFault,
@@ -2649,16 +3614,16 @@ const modifyActivityStreamOperation = () =>
 const modifyCertificatesOperation = () =>
   queryOperation({
     name: "ModifyCertificates",
-    input: Schemas.ModifyCertificatesMessage,
-    output: Schemas.ModifyCertificatesResult,
+    input: ModifyCertificatesMessage,
+    output: ModifyCertificatesResult,
     errors: [rdsErrorCertificateNotFoundFault],
   } as const);
 
 const modifyCurrentDBClusterCapacityOperation = () =>
   queryOperation({
     name: "ModifyCurrentDBClusterCapacity",
-    input: Schemas.ModifyCurrentDBClusterCapacityMessage,
-    output: Schemas.DBClusterCapacityInfo,
+    input: ModifyCurrentDBClusterCapacityMessage,
+    output: DBClusterCapacityInfo,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorInvalidDBClusterCapacityFault,
@@ -2669,8 +3634,8 @@ const modifyCurrentDBClusterCapacityOperation = () =>
 const modifyCustomDBEngineVersionOperation = () =>
   queryOperation({
     name: "ModifyCustomDBEngineVersion",
-    input: Schemas.ModifyCustomDBEngineVersionMessage,
-    output: Schemas.DBEngineVersion1,
+    input: ModifyCustomDBEngineVersionMessage,
+    output: DBEngineVersion1,
     errors: [
       rdsErrorCustomDBEngineVersionNotFoundFault,
       rdsErrorInvalidCustomDBEngineVersionStateFault,
@@ -2680,8 +3645,8 @@ const modifyCustomDBEngineVersionOperation = () =>
 const modifyDBCapacityReservationOperation = () =>
   queryOperation({
     name: "ModifyDBCapacityReservation",
-    input: Schemas.ModifyDBCapacityReservationRequest,
-    output: Schemas.ModifyDBCapacityReservationResponse,
+    input: ModifyDBCapacityReservationRequest,
+    output: ModifyDBCapacityReservationResponse,
     errors: [
       rdsErrorDBCapacityReservationNotFoundFault,
       rdsErrorInstanceQuotaExceededFault,
@@ -2693,8 +3658,8 @@ const modifyDBCapacityReservationOperation = () =>
 const modifyDBClusterOperation = () =>
   queryOperation({
     name: "ModifyDBCluster",
-    input: Schemas.ModifyDBClusterMessage,
-    output: Schemas.ModifyDBClusterResult,
+    input: ModifyDBClusterMessage,
+    output: ModifyDBClusterResult,
     errors: [
       rdsErrorDBClusterAlreadyExistsFault,
       rdsErrorDBClusterNotFoundFault,
@@ -2723,8 +3688,8 @@ const modifyDBClusterOperation = () =>
 const modifyDBClusterEndpointOperation = () =>
   queryOperation({
     name: "ModifyDBClusterEndpoint",
-    input: Schemas.ModifyDBClusterEndpointMessage,
-    output: Schemas.DBClusterEndpoint1,
+    input: ModifyDBClusterEndpointMessage,
+    output: DBClusterEndpoint1,
     errors: [
       rdsErrorDBClusterEndpointNotFoundFault,
       rdsErrorDBInstanceNotFoundFault,
@@ -2734,11 +3699,25 @@ const modifyDBClusterEndpointOperation = () =>
     ],
   } as const);
 
+const modifyDBClusterGroupOperation = () =>
+  queryOperation({
+    name: "ModifyDBClusterGroup",
+    input: ModifyDBClusterGroupMessage,
+    output: ModifyDBClusterGroupResult,
+    errors: [
+      rdsErrorDBClusterGroupAlreadyExistsFault,
+      rdsErrorDBClusterGroupNotFoundFault,
+      rdsErrorInsufficientAvailableIPsInSubnetFault,
+      rdsErrorInvalidDBClusterGroupStateFault,
+      rdsErrorInvalidSubnet,
+    ],
+  } as const);
+
 const modifyDBClusterParameterGroupOperation = () =>
   queryOperation({
     name: "ModifyDBClusterParameterGroup",
-    input: Schemas.ModifyDBClusterParameterGroupMessage,
-    output: Schemas.DBClusterParameterGroupNameMessage,
+    input: ModifyDBClusterParameterGroupMessage,
+    output: DBClusterParameterGroupNameMessage,
     errors: [
       rdsErrorDBParameterGroupNotFoundFault,
       rdsErrorInvalidDBParameterGroupStateFault,
@@ -2748,8 +3727,8 @@ const modifyDBClusterParameterGroupOperation = () =>
 const modifyDBClusterSnapshotAttributeOperation = () =>
   queryOperation({
     name: "ModifyDBClusterSnapshotAttribute",
-    input: Schemas.ModifyDBClusterSnapshotAttributeMessage,
-    output: Schemas.ModifyDBClusterSnapshotAttributeResult,
+    input: ModifyDBClusterSnapshotAttributeMessage,
+    output: ModifyDBClusterSnapshotAttributeResult,
     errors: [
       rdsErrorDBClusterSnapshotNotFoundFault,
       rdsErrorInvalidDBClusterSnapshotStateFault,
@@ -2760,8 +3739,8 @@ const modifyDBClusterSnapshotAttributeOperation = () =>
 const modifyDBInstanceOperation = () =>
   queryOperation({
     name: "ModifyDBInstance",
-    input: Schemas.ModifyDBInstanceMessage,
-    output: Schemas.ModifyDBInstanceResult,
+    input: ModifyDBInstanceMessage,
+    output: ModifyDBInstanceResult,
     errors: [
       rdsErrorAuthorizationNotFoundFault,
       rdsErrorBackupPolicyNotFoundFault,
@@ -2793,8 +3772,8 @@ const modifyDBInstanceOperation = () =>
 const modifyDBParameterGroupOperation = () =>
   queryOperation({
     name: "ModifyDBParameterGroup",
-    input: Schemas.ModifyDBParameterGroupMessage,
-    output: Schemas.DBParameterGroupNameMessage,
+    input: ModifyDBParameterGroupMessage,
+    output: DBParameterGroupNameMessage,
     errors: [
       rdsErrorDBParameterGroupNotFoundFault,
       rdsErrorInvalidDBParameterGroupStateFault,
@@ -2804,8 +3783,8 @@ const modifyDBParameterGroupOperation = () =>
 const modifyDBProxyOperation = () =>
   queryOperation({
     name: "ModifyDBProxy",
-    input: Schemas.ModifyDBProxyRequest,
-    output: Schemas.ModifyDBProxyResponse,
+    input: ModifyDBProxyRequest,
+    output: ModifyDBProxyResponse,
     errors: [
       rdsErrorDBProxyAlreadyExistsFault,
       rdsErrorDBProxyNotFoundFault,
@@ -2816,8 +3795,8 @@ const modifyDBProxyOperation = () =>
 const modifyDBProxyEndpointOperation = () =>
   queryOperation({
     name: "ModifyDBProxyEndpoint",
-    input: Schemas.ModifyDBProxyEndpointRequest,
-    output: Schemas.ModifyDBProxyEndpointResponse,
+    input: ModifyDBProxyEndpointRequest,
+    output: ModifyDBProxyEndpointResponse,
     errors: [
       rdsErrorDBProxyEndpointAlreadyExistsFault,
       rdsErrorDBProxyEndpointNotFoundFault,
@@ -2829,8 +3808,8 @@ const modifyDBProxyEndpointOperation = () =>
 const modifyDBProxyTargetGroupOperation = () =>
   queryOperation({
     name: "ModifyDBProxyTargetGroup",
-    input: Schemas.ModifyDBProxyTargetGroupRequest,
-    output: Schemas.ModifyDBProxyTargetGroupResponse,
+    input: ModifyDBProxyTargetGroupRequest,
+    output: ModifyDBProxyTargetGroupResponse,
     errors: [
       rdsErrorDBProxyNotFoundFault,
       rdsErrorDBProxyTargetGroupNotFoundFault,
@@ -2841,16 +3820,16 @@ const modifyDBProxyTargetGroupOperation = () =>
 const modifyDBRecommendationOperation = () =>
   queryOperation({
     name: "ModifyDBRecommendation",
-    input: Schemas.ModifyDBRecommendationMessage,
-    output: Schemas.DBRecommendationMessage,
+    input: ModifyDBRecommendationMessage,
+    output: DBRecommendationMessage,
     errors: [],
   } as const);
 
 const modifyDBShardGroupOperation = () =>
   queryOperation({
     name: "ModifyDBShardGroup",
-    input: Schemas.ModifyDBShardGroupMessage,
-    output: Schemas.DBShardGroup1,
+    input: ModifyDBShardGroupMessage,
+    output: DBShardGroup1,
     errors: [
       rdsErrorDBShardGroupAlreadyExistsFault,
       rdsErrorDBShardGroupNotFoundFault,
@@ -2861,8 +3840,8 @@ const modifyDBShardGroupOperation = () =>
 const modifyDBSnapshotOperation = () =>
   queryOperation({
     name: "ModifyDBSnapshot",
-    input: Schemas.ModifyDBSnapshotMessage,
-    output: Schemas.ModifyDBSnapshotResult,
+    input: ModifyDBSnapshotMessage,
+    output: ModifyDBSnapshotResult,
     errors: [
       rdsErrorDBSnapshotNotFoundFault,
       rdsErrorInvalidDBSnapshotStateFault,
@@ -2873,8 +3852,8 @@ const modifyDBSnapshotOperation = () =>
 const modifyDBSnapshotAttributeOperation = () =>
   queryOperation({
     name: "ModifyDBSnapshotAttribute",
-    input: Schemas.ModifyDBSnapshotAttributeMessage,
-    output: Schemas.ModifyDBSnapshotAttributeResult,
+    input: ModifyDBSnapshotAttributeMessage,
+    output: ModifyDBSnapshotAttributeResult,
     errors: [
       rdsErrorDBSnapshotNotFoundFault,
       rdsErrorInvalidDBSnapshotStateFault,
@@ -2885,8 +3864,8 @@ const modifyDBSnapshotAttributeOperation = () =>
 const modifyDBSubnetGroupOperation = () =>
   queryOperation({
     name: "ModifyDBSubnetGroup",
-    input: Schemas.ModifyDBSubnetGroupMessage,
-    output: Schemas.ModifyDBSubnetGroupResult,
+    input: ModifyDBSubnetGroupMessage,
+    output: ModifyDBSubnetGroupResult,
     errors: [
       rdsErrorDBSubnetGroupDoesNotCoverEnoughAZs,
       rdsErrorDBSubnetGroupNotFoundFault,
@@ -2897,11 +3876,27 @@ const modifyDBSubnetGroupOperation = () =>
     ],
   } as const);
 
+const modifyDataGroupOperation = () =>
+  queryOperation({
+    name: "ModifyDataGroup",
+    input: ModifyDataGroupMessage,
+    output: ModifyDataGroupResult,
+    errors: [
+      rdsErrorDataGroupEndpointAlreadyExistsFault,
+      rdsErrorDataGroupEndpointNameRequiredFault,
+      rdsErrorDataGroupEndpointQuotaExceededFault,
+      rdsErrorDataGroupNotFoundFault,
+      rdsErrorDBClusterNotFoundFault,
+      rdsErrorInvalidDataGroupStateFault,
+      rdsErrorInvalidDBClusterStateFault,
+    ],
+  } as const);
+
 const modifyEventSubscriptionOperation = () =>
   queryOperation({
     name: "ModifyEventSubscription",
-    input: Schemas.ModifyEventSubscriptionMessage,
-    output: Schemas.ModifyEventSubscriptionResult,
+    input: ModifyEventSubscriptionMessage,
+    output: ModifyEventSubscriptionResult,
     errors: [
       rdsErrorEventSubscriptionQuotaExceededFault,
       rdsErrorSNSInvalidTopicFault,
@@ -2915,8 +3910,8 @@ const modifyEventSubscriptionOperation = () =>
 const modifyGlobalClusterOperation = () =>
   queryOperation({
     name: "ModifyGlobalCluster",
-    input: Schemas.ModifyGlobalClusterMessage,
-    output: Schemas.ModifyGlobalClusterResult,
+    input: ModifyGlobalClusterMessage,
+    output: ModifyGlobalClusterResult,
     errors: [
       rdsErrorGlobalClusterAlreadyExistsFault,
       rdsErrorGlobalClusterNotFoundFault,
@@ -2929,8 +3924,8 @@ const modifyGlobalClusterOperation = () =>
 const modifyIntegrationOperation = () =>
   queryOperation({
     name: "ModifyIntegration",
-    input: Schemas.ModifyIntegrationMessage,
-    output: Schemas.Integration1,
+    input: ModifyIntegrationMessage,
+    output: Integration1,
     errors: [
       rdsErrorIntegrationConflictOperationFault,
       rdsErrorIntegrationNotFoundFault,
@@ -2941,8 +3936,8 @@ const modifyIntegrationOperation = () =>
 const modifyOptionGroupOperation = () =>
   queryOperation({
     name: "ModifyOptionGroup",
-    input: Schemas.ModifyOptionGroupMessage,
-    output: Schemas.ModifyOptionGroupResult,
+    input: ModifyOptionGroupMessage,
+    output: ModifyOptionGroupResult,
     errors: [
       rdsErrorInvalidOptionGroupStateFault,
       rdsErrorOptionGroupNotFoundFault,
@@ -2952,8 +3947,8 @@ const modifyOptionGroupOperation = () =>
 const modifyTenantDatabaseOperation = () =>
   queryOperation({
     name: "ModifyTenantDatabase",
-    input: Schemas.ModifyTenantDatabaseMessage,
-    output: Schemas.ModifyTenantDatabaseResult,
+    input: ModifyTenantDatabaseMessage,
+    output: ModifyTenantDatabaseResult,
     errors: [
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorInvalidDBInstanceStateFault,
@@ -2963,11 +3958,28 @@ const modifyTenantDatabaseOperation = () =>
     ],
   } as const);
 
+const moveDataGroupOperation = () =>
+  queryOperation({
+    name: "MoveDataGroup",
+    input: MoveDataGroupMessage,
+    output: MoveDataGroupResult,
+    errors: [
+      rdsErrorDataGroupEndpointQuotaExceededFault,
+      rdsErrorDataGroupNameInUseFault,
+      rdsErrorDataGroupNotFoundFault,
+      rdsErrorDataGroupQuotaExceededFault,
+      rdsErrorDBClusterNotFoundFault,
+      rdsErrorInvalidDataGroupStateFault,
+      rdsErrorInvalidDBClusterStateFault,
+      rdsErrorKMSKeyNotAccessibleFault,
+    ],
+  } as const);
+
 const promoteReadReplicaOperation = () =>
   queryOperation({
     name: "PromoteReadReplica",
-    input: Schemas.PromoteReadReplicaMessage,
-    output: Schemas.PromoteReadReplicaResult,
+    input: PromoteReadReplicaMessage,
+    output: PromoteReadReplicaResult,
     errors: [
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorInvalidDBInstanceStateFault,
@@ -2977,8 +3989,8 @@ const promoteReadReplicaOperation = () =>
 const promoteReadReplicaDBClusterOperation = () =>
   queryOperation({
     name: "PromoteReadReplicaDBCluster",
-    input: Schemas.PromoteReadReplicaDBClusterMessage,
-    output: Schemas.PromoteReadReplicaDBClusterResult,
+    input: PromoteReadReplicaDBClusterMessage,
+    output: PromoteReadReplicaDBClusterResult,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorInvalidDBClusterStateFault,
@@ -2988,8 +4000,8 @@ const promoteReadReplicaDBClusterOperation = () =>
 const purchaseReservedDBInstancesOfferingOperation = () =>
   queryOperation({
     name: "PurchaseReservedDBInstancesOffering",
-    input: Schemas.PurchaseReservedDBInstancesOfferingMessage,
-    output: Schemas.PurchaseReservedDBInstancesOfferingResult,
+    input: PurchaseReservedDBInstancesOfferingMessage,
+    output: PurchaseReservedDBInstancesOfferingResult,
     errors: [
       rdsErrorReservedDBInstanceAlreadyExistsFault,
       rdsErrorReservedDBInstanceQuotaExceededFault,
@@ -3000,8 +4012,8 @@ const purchaseReservedDBInstancesOfferingOperation = () =>
 const rebootDBClusterOperation = () =>
   queryOperation({
     name: "RebootDBCluster",
-    input: Schemas.RebootDBClusterMessage,
-    output: Schemas.RebootDBClusterResult,
+    input: RebootDBClusterMessage,
+    output: RebootDBClusterResult,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorInvalidDBClusterStateFault,
@@ -3012,8 +4024,8 @@ const rebootDBClusterOperation = () =>
 const rebootDBInstanceOperation = () =>
   queryOperation({
     name: "RebootDBInstance",
-    input: Schemas.RebootDBInstanceMessage,
-    output: Schemas.RebootDBInstanceResult,
+    input: RebootDBInstanceMessage,
+    output: RebootDBInstanceResult,
     errors: [
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorInvalidDBInstanceStateFault,
@@ -3024,8 +4036,8 @@ const rebootDBInstanceOperation = () =>
 const rebootDBShardGroupOperation = () =>
   queryOperation({
     name: "RebootDBShardGroup",
-    input: Schemas.RebootDBShardGroupMessage,
-    output: Schemas.DBShardGroup1,
+    input: RebootDBShardGroupMessage,
+    output: DBShardGroup1,
     errors: [
       rdsErrorDBShardGroupNotFoundFault,
       rdsErrorInvalidDBShardGroupStateFault,
@@ -3035,8 +4047,8 @@ const rebootDBShardGroupOperation = () =>
 const registerDBProxyTargetsOperation = () =>
   queryOperation({
     name: "RegisterDBProxyTargets",
-    input: Schemas.RegisterDBProxyTargetsRequest,
-    output: Schemas.RegisterDBProxyTargetsResponse,
+    input: RegisterDBProxyTargetsRequest,
+    output: RegisterDBProxyTargetsResponse,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorDBInstanceNotFoundFault,
@@ -3050,11 +4062,24 @@ const registerDBProxyTargetsOperation = () =>
     ],
   } as const);
 
+const removeDBClusterFromDBClusterGroupOperation = () =>
+  queryOperation({
+    name: "RemoveDBClusterFromDBClusterGroup",
+    input: RemoveDBClusterFromDBClusterGroupMessage,
+    output: Void,
+    errors: [
+      rdsErrorDBClusterGroupNotFoundFault,
+      rdsErrorDBClusterNotFoundFault,
+      rdsErrorInvalidDBClusterGroupStateFault,
+      rdsErrorInvalidDBClusterStateFault,
+    ],
+  } as const);
+
 const removeFromGlobalClusterOperation = () =>
   queryOperation({
     name: "RemoveFromGlobalCluster",
-    input: Schemas.RemoveFromGlobalClusterMessage,
-    output: Schemas.RemoveFromGlobalClusterResult,
+    input: RemoveFromGlobalClusterMessage,
+    output: RemoveFromGlobalClusterResult,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorGlobalClusterNotFoundFault,
@@ -3066,8 +4091,8 @@ const removeFromGlobalClusterOperation = () =>
 const removeRoleFromDBClusterOperation = () =>
   queryOperation({
     name: "RemoveRoleFromDBCluster",
-    input: Schemas.RemoveRoleFromDBClusterMessage,
-    output: FxSchema.Void,
+    input: RemoveRoleFromDBClusterMessage,
+    output: Void,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorDBClusterRoleNotFoundFault,
@@ -3078,8 +4103,8 @@ const removeRoleFromDBClusterOperation = () =>
 const removeRoleFromDBInstanceOperation = () =>
   queryOperation({
     name: "RemoveRoleFromDBInstance",
-    input: Schemas.RemoveRoleFromDBInstanceMessage,
-    output: FxSchema.Void,
+    input: RemoveRoleFromDBInstanceMessage,
+    output: Void,
     errors: [
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorDBInstanceRoleNotFoundFault,
@@ -3090,19 +4115,24 @@ const removeRoleFromDBInstanceOperation = () =>
 const removeSourceIdentifierFromSubscriptionOperation = () =>
   queryOperation({
     name: "RemoveSourceIdentifierFromSubscription",
-    input: Schemas.RemoveSourceIdentifierFromSubscriptionMessage,
-    output: Schemas.RemoveSourceIdentifierFromSubscriptionResult,
+    input: RemoveSourceIdentifierFromSubscriptionMessage,
+    output: RemoveSourceIdentifierFromSubscriptionResult,
     errors: [rdsErrorSourceNotFoundFault, rdsErrorSubscriptionNotFoundFault],
   } as const);
 
 const removeTagsFromResourceOperation = () =>
   queryOperation({
     name: "RemoveTagsFromResource",
-    input: Schemas.RemoveTagsFromResourceMessage,
-    output: FxSchema.Void,
+    input: RemoveTagsFromResourceMessage,
+    output: Void,
     errors: [
       rdsErrorBlueGreenDeploymentNotFoundFault,
+      rdsErrorBranchNotFoundFault,
+      rdsErrorDataGroupNotFoundFault,
       rdsErrorDBCapacityReservationNotFoundFault,
+      rdsErrorDBClusterGroupAutomatedBackupNotFoundFault,
+      rdsErrorDBClusterGroupNotFoundFault,
+      rdsErrorDBClusterGroupSnapshotNotFoundFault,
       rdsErrorDBClusterNotFoundFault,
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorDBProxyEndpointNotFoundFault,
@@ -3122,8 +4152,8 @@ const removeTagsFromResourceOperation = () =>
 const resetDBClusterParameterGroupOperation = () =>
   queryOperation({
     name: "ResetDBClusterParameterGroup",
-    input: Schemas.ResetDBClusterParameterGroupMessage,
-    output: Schemas.DBClusterParameterGroupNameMessage,
+    input: ResetDBClusterParameterGroupMessage,
+    output: DBClusterParameterGroupNameMessage,
     errors: [
       rdsErrorDBParameterGroupNotFoundFault,
       rdsErrorInvalidDBParameterGroupStateFault,
@@ -3133,8 +4163,8 @@ const resetDBClusterParameterGroupOperation = () =>
 const resetDBParameterGroupOperation = () =>
   queryOperation({
     name: "ResetDBParameterGroup",
-    input: Schemas.ResetDBParameterGroupMessage,
-    output: Schemas.DBParameterGroupNameMessage,
+    input: ResetDBParameterGroupMessage,
+    output: DBParameterGroupNameMessage,
     errors: [
       rdsErrorDBParameterGroupNotFoundFault,
       rdsErrorInvalidDBParameterGroupStateFault,
@@ -3144,8 +4174,8 @@ const resetDBParameterGroupOperation = () =>
 const restoreDBClusterFromS3Operation = () =>
   queryOperation({
     name: "RestoreDBClusterFromS3",
-    input: Schemas.RestoreDBClusterFromS3Message,
-    output: Schemas.RestoreDBClusterFromS3Result,
+    input: RestoreDBClusterFromS3Message,
+    output: RestoreDBClusterFromS3Result,
     errors: [
       rdsErrorDBClusterAlreadyExistsFault,
       rdsErrorDBClusterNotFoundFault,
@@ -3170,8 +4200,8 @@ const restoreDBClusterFromS3Operation = () =>
 const restoreDBClusterFromSnapshotOperation = () =>
   queryOperation({
     name: "RestoreDBClusterFromSnapshot",
-    input: Schemas.RestoreDBClusterFromSnapshotMessage,
-    output: Schemas.RestoreDBClusterFromSnapshotResult,
+    input: RestoreDBClusterFromSnapshotMessage,
+    output: RestoreDBClusterFromSnapshotResult,
     errors: [
       rdsErrorDBClusterAlreadyExistsFault,
       rdsErrorDBClusterParameterGroupNotFoundFault,
@@ -3200,11 +4230,52 @@ const restoreDBClusterFromSnapshotOperation = () =>
     ],
   } as const);
 
+const restoreDBClusterGroupFromSnapshotOperation = () =>
+  queryOperation({
+    name: "RestoreDBClusterGroupFromSnapshot",
+    input: RestoreDBClusterGroupFromSnapshotMessage,
+    output: RestoreDBClusterGroupFromSnapshotResult,
+    errors: [
+      rdsErrorDBClusterAlreadyExistsFault,
+      rdsErrorDBClusterGroupAlreadyExistsFault,
+      rdsErrorDBClusterGroupQuotaExceededFault,
+      rdsErrorDBClusterGroupSnapshotNotFoundFault,
+      rdsErrorDBClusterQuotaExceededFault,
+      rdsErrorDBSubnetGroupNotFoundFault,
+      rdsErrorInsufficientAvailableIPsInSubnetFault,
+      rdsErrorInvalidDBClusterGroupSnapshotStateFault,
+      rdsErrorInvalidSubnet,
+      rdsErrorInvalidVPCNetworkStateFault,
+      rdsErrorKMSKeyNotAccessibleFault,
+    ],
+  } as const);
+
+const restoreDBClusterGroupToPointInTimeOperation = () =>
+  queryOperation({
+    name: "RestoreDBClusterGroupToPointInTime",
+    input: RestoreDBClusterGroupToPointInTimeMessage,
+    output: RestoreDBClusterGroupToPointInTimeResult,
+    errors: [
+      rdsErrorDBClusterAlreadyExistsFault,
+      rdsErrorDBClusterGroupAlreadyExistsFault,
+      rdsErrorDBClusterGroupAutomatedBackupNotFoundFault,
+      rdsErrorDBClusterGroupNotFoundFault,
+      rdsErrorDBClusterGroupQuotaExceededFault,
+      rdsErrorDBClusterQuotaExceededFault,
+      rdsErrorDBSubnetGroupNotFoundFault,
+      rdsErrorInsufficientAvailableIPsInSubnetFault,
+      rdsErrorInvalidDBClusterGroupStateFault,
+      rdsErrorInvalidSubnet,
+      rdsErrorInvalidVPCNetworkStateFault,
+      rdsErrorKMSKeyNotAccessibleFault,
+    ],
+  } as const);
+
 const restoreDBClusterToPointInTimeOperation = () =>
   queryOperation({
     name: "RestoreDBClusterToPointInTime",
-    input: Schemas.RestoreDBClusterToPointInTimeMessage,
-    output: Schemas.RestoreDBClusterToPointInTimeResult,
+    input: RestoreDBClusterToPointInTimeMessage,
+    output: RestoreDBClusterToPointInTimeResult,
     errors: [
       rdsErrorDBClusterAlreadyExistsFault,
       rdsErrorDBClusterAutomatedBackupNotFoundFault,
@@ -3236,8 +4307,8 @@ const restoreDBClusterToPointInTimeOperation = () =>
 const restoreDBInstanceFromDBSnapshotOperation = () =>
   queryOperation({
     name: "RestoreDBInstanceFromDBSnapshot",
-    input: Schemas.RestoreDBInstanceFromDBSnapshotMessage,
-    output: Schemas.RestoreDBInstanceFromDBSnapshotResult,
+    input: RestoreDBInstanceFromDBSnapshotMessage,
+    output: RestoreDBInstanceFromDBSnapshotResult,
     errors: [
       rdsErrorAuthorizationNotFoundFault,
       rdsErrorBackupPolicyNotFoundFault,
@@ -3272,8 +4343,8 @@ const restoreDBInstanceFromDBSnapshotOperation = () =>
 const restoreDBInstanceFromS3Operation = () =>
   queryOperation({
     name: "RestoreDBInstanceFromS3",
-    input: Schemas.RestoreDBInstanceFromS3Message,
-    output: Schemas.RestoreDBInstanceFromS3Result,
+    input: RestoreDBInstanceFromS3Message,
+    output: RestoreDBInstanceFromS3Result,
     errors: [
       rdsErrorAuthorizationNotFoundFault,
       rdsErrorBackupPolicyNotFoundFault,
@@ -3303,8 +4374,8 @@ const restoreDBInstanceFromS3Operation = () =>
 const restoreDBInstanceToPointInTimeOperation = () =>
   queryOperation({
     name: "RestoreDBInstanceToPointInTime",
-    input: Schemas.RestoreDBInstanceToPointInTimeMessage,
-    output: Schemas.RestoreDBInstanceToPointInTimeResult,
+    input: RestoreDBInstanceToPointInTimeMessage,
+    output: RestoreDBInstanceToPointInTimeResult,
     errors: [
       rdsErrorAuthorizationNotFoundFault,
       rdsErrorBackupPolicyNotFoundFault,
@@ -3337,11 +4408,23 @@ const restoreDBInstanceToPointInTimeOperation = () =>
     ],
   } as const);
 
+const resyncIntegrationOperation = () =>
+  queryOperation({
+    name: "ResyncIntegration",
+    input: ResyncIntegrationMessage,
+    output: Integration1,
+    errors: [
+      rdsErrorIntegrationConflictOperationFault,
+      rdsErrorIntegrationNotFoundFault,
+      rdsErrorInvalidIntegrationStateFault,
+    ],
+  } as const);
+
 const revokeDBSecurityGroupIngressOperation = () =>
   queryOperation({
     name: "RevokeDBSecurityGroupIngress",
-    input: Schemas.RevokeDBSecurityGroupIngressMessage,
-    output: Schemas.RevokeDBSecurityGroupIngressResult,
+    input: RevokeDBSecurityGroupIngressMessage,
+    output: RevokeDBSecurityGroupIngressResult,
     errors: [
       rdsErrorAuthorizationNotFoundFault,
       rdsErrorDBSecurityGroupNotFoundFault,
@@ -3352,8 +4435,8 @@ const revokeDBSecurityGroupIngressOperation = () =>
 const startActivityStreamOperation = () =>
   queryOperation({
     name: "StartActivityStream",
-    input: Schemas.StartActivityStreamRequest,
-    output: Schemas.StartActivityStreamResponse,
+    input: StartActivityStreamRequest,
+    output: StartActivityStreamResponse,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorDBInstanceNotFoundFault,
@@ -3367,8 +4450,8 @@ const startActivityStreamOperation = () =>
 const startDBClusterOperation = () =>
   queryOperation({
     name: "StartDBCluster",
-    input: Schemas.StartDBClusterMessage,
-    output: Schemas.StartDBClusterResult,
+    input: StartDBClusterMessage,
+    output: StartDBClusterResult,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorInvalidDBClusterStateFault,
@@ -3382,8 +4465,8 @@ const startDBClusterOperation = () =>
 const startDBInstanceOperation = () =>
   queryOperation({
     name: "StartDBInstance",
-    input: Schemas.StartDBInstanceMessage,
-    output: Schemas.StartDBInstanceResult,
+    input: StartDBInstanceMessage,
+    output: StartDBInstanceResult,
     errors: [
       rdsErrorAuthorizationNotFoundFault,
       rdsErrorDBCapacityReservationNotFoundFault,
@@ -3405,8 +4488,8 @@ const startDBInstanceOperation = () =>
 const startDBInstanceAutomatedBackupsReplicationOperation = () =>
   queryOperation({
     name: "StartDBInstanceAutomatedBackupsReplication",
-    input: Schemas.StartDBInstanceAutomatedBackupsReplicationMessage,
-    output: Schemas.StartDBInstanceAutomatedBackupsReplicationResult,
+    input: StartDBInstanceAutomatedBackupsReplicationMessage,
+    output: StartDBInstanceAutomatedBackupsReplicationResult,
     errors: [
       rdsErrorDBInstanceAutomatedBackupQuotaExceededFault,
       rdsErrorDBInstanceNotFoundFault,
@@ -3420,8 +4503,8 @@ const startDBInstanceAutomatedBackupsReplicationOperation = () =>
 const startExportTaskOperation = () =>
   queryOperation({
     name: "StartExportTask",
-    input: Schemas.StartExportTaskMessage,
-    output: Schemas.ExportTask1,
+    input: StartExportTaskMessage,
+    output: ExportTask1,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorDBClusterSnapshotNotFoundFault,
@@ -3439,8 +4522,8 @@ const startExportTaskOperation = () =>
 const stopActivityStreamOperation = () =>
   queryOperation({
     name: "StopActivityStream",
-    input: Schemas.StopActivityStreamRequest,
-    output: Schemas.StopActivityStreamResponse,
+    input: StopActivityStreamRequest,
+    output: StopActivityStreamResponse,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorDBInstanceNotFoundFault,
@@ -3453,8 +4536,8 @@ const stopActivityStreamOperation = () =>
 const stopDBClusterOperation = () =>
   queryOperation({
     name: "StopDBCluster",
-    input: Schemas.StopDBClusterMessage,
-    output: Schemas.StopDBClusterResult,
+    input: StopDBClusterMessage,
+    output: StopDBClusterResult,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorInvalidDBClusterStateFault,
@@ -3466,8 +4549,8 @@ const stopDBClusterOperation = () =>
 const stopDBInstanceOperation = () =>
   queryOperation({
     name: "StopDBInstance",
-    input: Schemas.StopDBInstanceMessage,
-    output: Schemas.StopDBInstanceResult,
+    input: StopDBInstanceMessage,
+    output: StopDBInstanceResult,
     errors: [
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorDBSnapshotAlreadyExistsFault,
@@ -3481,8 +4564,8 @@ const stopDBInstanceOperation = () =>
 const stopDBInstanceAutomatedBackupsReplicationOperation = () =>
   queryOperation({
     name: "StopDBInstanceAutomatedBackupsReplication",
-    input: Schemas.StopDBInstanceAutomatedBackupsReplicationMessage,
-    output: Schemas.StopDBInstanceAutomatedBackupsReplicationResult,
+    input: StopDBInstanceAutomatedBackupsReplicationMessage,
+    output: StopDBInstanceAutomatedBackupsReplicationResult,
     errors: [
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorInvalidDBInstanceStateFault,
@@ -3492,8 +4575,8 @@ const stopDBInstanceAutomatedBackupsReplicationOperation = () =>
 const switchoverBlueGreenDeploymentOperation = () =>
   queryOperation({
     name: "SwitchoverBlueGreenDeployment",
-    input: Schemas.SwitchoverBlueGreenDeploymentRequest,
-    output: Schemas.SwitchoverBlueGreenDeploymentResponse,
+    input: SwitchoverBlueGreenDeploymentRequest,
+    output: SwitchoverBlueGreenDeploymentResponse,
     errors: [
       rdsErrorBlueGreenDeploymentNotFoundFault,
       rdsErrorInvalidBlueGreenDeploymentStateFault,
@@ -3503,8 +4586,8 @@ const switchoverBlueGreenDeploymentOperation = () =>
 const switchoverGlobalClusterOperation = () =>
   queryOperation({
     name: "SwitchoverGlobalCluster",
-    input: Schemas.SwitchoverGlobalClusterMessage,
-    output: Schemas.SwitchoverGlobalClusterResult,
+    input: SwitchoverGlobalClusterMessage,
+    output: SwitchoverGlobalClusterResult,
     errors: [
       rdsErrorDBClusterNotFoundFault,
       rdsErrorGlobalClusterNotFoundFault,
@@ -3516,8 +4599,8 @@ const switchoverGlobalClusterOperation = () =>
 const switchoverReadReplicaOperation = () =>
   queryOperation({
     name: "SwitchoverReadReplica",
-    input: Schemas.SwitchoverReadReplicaMessage,
-    output: Schemas.SwitchoverReadReplicaResult,
+    input: SwitchoverReadReplicaMessage,
+    output: SwitchoverReadReplicaResult,
     errors: [
       rdsErrorDBInstanceNotFoundFault,
       rdsErrorInvalidDBInstanceStateFault,
@@ -3526,431 +4609,535 @@ const switchoverReadReplicaOperation = () =>
 
 const queryOperation = /* @__PURE__ */ awsQueryOperation(rdsService.version);
 
+/** Adds an Aurora DB cluster to a DB cluster group. Success means AWS accepted the request. */
+export const makeAddDBClusterToDBClusterGroup = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(addDBClusterToDBClusterGroupOperation()),
+  );
+
 /** Associates an Identity and Access Management (IAM) role with a DB cluster. Success means AWS accepted the request. */
 export const makeAddRoleToDBCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(addRoleToDBClusterOperation()),
   );
 
 /** Associates an Amazon Web Services Identity and Access Management (IAM) role with a DB instance. Success means AWS accepted the request. */
 export const makeAddRoleToDBInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(addRoleToDBInstanceOperation()),
   );
 
 /** Adds a source identifier to an existing RDS event notification subscription. */
 export const makeAddSourceIdentifierToSubscription = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(addSourceIdentifierToSubscriptionOperation()),
   );
 
 /** Adds metadata tags to an Amazon RDS resource. These tags can also be used with cost allocation reporting to track cost associated with Amazon RDS resources, or used in a Condition statement in an IAM policy for Amazon RDS. Success means AWS accepted the request. */
 export const makeAddTagsToResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(addTagsToResourceOperation()),
   );
 
 /** Applies a pending maintenance action to a resource (for example, to a DB instance). */
 export const makeApplyPendingMaintenanceAction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(applyPendingMaintenanceActionOperation()),
   );
 
 /** Enables ingress to a DBSecurityGroup using one of two forms of authorization. First, EC2 or VPC security groups can be added to the DBSecurityGroup if the application using the database is running on EC2 or VPC instances. Second, IP ranges are available if the application accessing your database is running on the internet. Required parameters for this API are one of CIDR range, EC2SecurityGroupId for VPC, or (EC2SecurityGroupOwnerId and either EC2SecurityGroupName or EC2SecurityGroupId for non-VPC). */
 export const makeAuthorizeDBSecurityGroupIngress = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(authorizeDBSecurityGroupIngressOperation()),
   );
 
 /** Backtracks a DB cluster to a specific time, without creating a new DB cluster. */
 export const makeBacktrackDBCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(backtrackDBClusterOperation()),
   );
 
 /** Cancels a DB capacity reservation. Amazon RDS changes the state of the reservation to cancelled and stops reporting available capacity for it. Amazon RDS then releases the reserved capacity. */
 export const makeCancelDBCapacityReservation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(cancelDBCapacityReservationOperation()),
   );
 
 /** Cancels an export task in progress that is exporting a snapshot or cluster to Amazon S3. Any data that has already been written to the S3 bucket isn't removed. */
 export const makeCancelExportTask = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(cancelExportTaskOperation()),
   );
 
 /** Copies the specified DB cluster parameter group. */
 export const makeCopyDBClusterParameterGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(copyDBClusterParameterGroupOperation()),
   );
 
 /** Copies a snapshot of a DB cluster. */
 export const makeCopyDBClusterSnapshot = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(copyDBClusterSnapshotOperation()),
   );
 
 /** Copies the specified DB parameter group. */
 export const makeCopyDBParameterGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(copyDBParameterGroupOperation()),
   );
 
 /** Copies the specified DB snapshot. The source DB snapshot must be in the available state. */
 export const makeCopyDBSnapshot = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(copyDBSnapshotOperation()),
   );
 
 /** Copies the specified option group. */
 export const makeCopyOptionGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(copyOptionGroupOperation()),
   );
 
 /** Creates a blue/green deployment. */
 export const makeCreateBlueGreenDeployment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createBlueGreenDeploymentOperation()),
+  );
+
+/** Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root DB cluster of the branch. Amazon Relational Database Service (Amazon RDS) creates the branch as an isolated, writable copy of the DB cluster with its own endpoint, for development and testing. */
+export const makeCreateBranch = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(createBranchOperation()),
   );
 
 /** Creates a custom DB engine version (CEV). */
 export const makeCreateCustomDBEngineVersion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createCustomDBEngineVersionOperation()),
   );
 
 /** Creates a DB capacity reservation. A DB capacity reservation reserves compute and memory capacity for DB instances of one DB instance class and one database engine. Amazon RDS reserves that capacity in each Availability Zone that you specify. */
 export const makeCreateDBCapacityReservation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createDBCapacityReservationOperation()),
   );
 
 /** Creates a new Amazon Aurora DB cluster or Multi-AZ DB cluster. */
 export const makeCreateDBCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createDBClusterOperation()),
   );
 
 /** Creates a new custom endpoint and associates it with an Amazon Aurora DB cluster. */
 export const makeCreateDBClusterEndpoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createDBClusterEndpointOperation()),
+  );
+
+/** Creates a DB cluster group. A DB cluster group is a set of Aurora DB clusters that Amazon RDS backs up, restores, and upgrades together. After you create a DB cluster group, use AddDBClusterToDBClusterGroup to add DB clusters to it. */
+export const makeCreateDBClusterGroup = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(createDBClusterGroupOperation()),
+  );
+
+/** Creates a snapshot of a DB cluster group. The snapshot contains a consistent snapshot of each member DB cluster. */
+export const makeCreateDBClusterGroupSnapshot = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(createDBClusterGroupSnapshotOperation()),
   );
 
 /** Creates a new DB cluster parameter group. */
 export const makeCreateDBClusterParameterGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createDBClusterParameterGroupOperation()),
   );
 
 /** Creates a snapshot of a DB cluster. */
 export const makeCreateDBClusterSnapshot = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createDBClusterSnapshotOperation()),
   );
 
 /** Creates a new DB instance. */
 export const makeCreateDBInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createDBInstanceOperation()),
   );
 
 /** Creates a new DB instance that acts as a read replica for an existing source DB instance or Multi-AZ DB cluster. You can create a read replica for a DB instance running Db2, MariaDB, MySQL, Oracle, PostgreSQL, or SQL Server. You can create a read replica for a Multi-AZ DB cluster running MySQL or PostgreSQL. For more information, see Working with read replicas and Migrating from a Multi-AZ DB cluster to a DB instance using a read replica in the Amazon RDS User Guide. */
 export const makeCreateDBInstanceReadReplica = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createDBInstanceReadReplicaOperation()),
   );
 
 /** Creates a new DB parameter group. */
 export const makeCreateDBParameterGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createDBParameterGroupOperation()),
   );
 
 /** Creates a new DB proxy. */
 export const makeCreateDBProxy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createDBProxyOperation()),
   );
 
 /** Creates a DBProxyEndpoint. Only applies to proxies that are associated with Aurora DB clusters. You can use DB proxy endpoints to specify read/write or read-only access to the DB cluster. You can also use DB proxy endpoints to access a DB proxy through a different VPC than the proxy's default VPC. */
 export const makeCreateDBProxyEndpoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createDBProxyEndpointOperation()),
   );
 
 /** Creates a new DB security group. DB security groups control access to a DB instance. */
 export const makeCreateDBSecurityGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createDBSecurityGroupOperation()),
   );
 
 /** Creates a new DB shard group for Aurora Limitless Database. You must enable Aurora Limitless Database to create a DB shard group. */
 export const makeCreateDBShardGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createDBShardGroupOperation()),
   );
 
 /** Creates a snapshot of a DB instance. The source DB instance must be in the available or storage-optimization state. */
 export const makeCreateDBSnapshot = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createDBSnapshotOperation()),
   );
 
 /** Creates a new DB subnet group. DB subnet groups must contain at least one subnet in at least two AZs in the Amazon Web Services Region. */
 export const makeCreateDBSubnetGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createDBSubnetGroupOperation()),
+  );
+
+/** Creates a data group in an Aurora DB cluster. A data group is a container for one or more databases in an Aurora DB cluster that you manage as a single unit. */
+export const makeCreateDataGroup = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(createDataGroupOperation()),
   );
 
 /** Creates an RDS event notification subscription. This operation requires a topic Amazon Resource Name (ARN) created by either the RDS console, the SNS console, or the SNS API. To obtain an ARN with SNS, you must create a topic in Amazon SNS and subscribe to the topic. The ARN is displayed in the SNS console. */
 export const makeCreateEventSubscription = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createEventSubscriptionOperation()),
   );
 
 /** Creates an Aurora global database spread across multiple Amazon Web Services Regions. The global database contains a single primary cluster with read-write capability, and a read-only secondary cluster that receives data from the primary cluster through high-speed replication performed by the Aurora storage subsystem. */
 export const makeCreateGlobalCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createGlobalClusterOperation()),
   );
 
 /** Creates a zero-ETL integration with Amazon Redshift. */
 export const makeCreateIntegration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createIntegrationOperation()),
   );
 
 /** Creates a new option group. You can create up to 20 option groups. */
 export const makeCreateOptionGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createOptionGroupOperation()),
   );
 
 /** Creates a tenant database in a DB instance that uses the multi-tenant configuration. Only RDS for Oracle container database (CDB) instances are supported. */
 export const makeCreateTenantDatabase = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(createTenantDatabaseOperation()),
   );
 
 /** Deletes a blue/green deployment. */
 export const makeDeleteBlueGreenDeployment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteBlueGreenDeploymentOperation()),
+  );
+
+/** Deletes a branch. Amazon RDS sets the status of the branch to deleting and deletes it asynchronously. */
+export const makeDeleteBranch = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(deleteBranchOperation()),
   );
 
 /** Deletes a custom engine version. To run this command, make sure you meet the following prerequisites: */
 export const makeDeleteCustomDBEngineVersion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteCustomDBEngineVersionOperation()),
   );
 
 /** The DeleteDBCluster action deletes a previously provisioned DB cluster. When you delete a DB cluster, all automated backups for that DB cluster are deleted and can't be recovered. Manual DB cluster snapshots of the specified DB cluster are not deleted. */
 export const makeDeleteDBCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteDBClusterOperation()),
   );
 
 /** Deletes automated backups using the DbClusterResourceId value of the source DB cluster or the Amazon Resource Name (ARN) of the automated backups. */
 export const makeDeleteDBClusterAutomatedBackup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteDBClusterAutomatedBackupOperation()),
   );
 
 /** Deletes a custom endpoint and removes it from an Amazon Aurora DB cluster. */
 export const makeDeleteDBClusterEndpoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteDBClusterEndpointOperation()),
+  );
+
+/** Deletes a DB cluster group. You can't delete a DB cluster group that has deletion protection enabled. */
+export const makeDeleteDBClusterGroup = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(deleteDBClusterGroupOperation()),
+  );
+
+/** Deletes the automated backups of a DB cluster group. */
+export const makeDeleteDBClusterGroupAutomatedBackup = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(
+      deleteDBClusterGroupAutomatedBackupOperation(),
+    ),
+  );
+
+/** Deletes a DB cluster group snapshot. */
+export const makeDeleteDBClusterGroupSnapshot = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(deleteDBClusterGroupSnapshotOperation()),
   );
 
 /** Deletes a specified DB cluster parameter group. The DB cluster parameter group to be deleted can't be associated with any DB clusters. Success means AWS accepted the request. */
 export const makeDeleteDBClusterParameterGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteDBClusterParameterGroupOperation()),
   );
 
 /** Deletes a DB cluster snapshot. If the snapshot is being copied, the copy operation is terminated. */
 export const makeDeleteDBClusterSnapshot = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteDBClusterSnapshotOperation()),
   );
 
 /** Deletes a previously provisioned DB instance. When you delete a DB instance, all automated backups for that instance are deleted and can't be recovered. However, manual DB snapshots of the DB instance aren't deleted. */
 export const makeDeleteDBInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteDBInstanceOperation()),
   );
 
 /** Deletes automated backups using the DbiResourceId value of the source DB instance or the Amazon Resource Name (ARN) of the automated backups. */
 export const makeDeleteDBInstanceAutomatedBackup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteDBInstanceAutomatedBackupOperation()),
   );
 
 /** Deletes a specified DB parameter group. The DB parameter group to be deleted can't be associated with any DB instances. Success means AWS accepted the request. */
 export const makeDeleteDBParameterGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteDBParameterGroupOperation()),
   );
 
 /** Deletes an existing DB proxy. */
 export const makeDeleteDBProxy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteDBProxyOperation()),
   );
 
 /** Deletes a DBProxyEndpoint. Doing so removes the ability to access the DB proxy using the endpoint that you defined. The endpoint that you delete might have provided capabilities such as read/write or read-only operations, or using a different VPC than the DB proxy's default VPC. */
 export const makeDeleteDBProxyEndpoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteDBProxyEndpointOperation()),
   );
 
 /** Deletes a DB security group. Success means AWS accepted the request. */
 export const makeDeleteDBSecurityGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteDBSecurityGroupOperation()),
   );
 
 /** Deletes an Aurora Limitless Database DB shard group. */
 export const makeDeleteDBShardGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteDBShardGroupOperation()),
   );
 
 /** Deletes a DB snapshot. If the snapshot is being copied, the copy operation is terminated. */
 export const makeDeleteDBSnapshot = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteDBSnapshotOperation()),
   );
 
 /** Deletes a DB subnet group. Success means AWS accepted the request. */
 export const makeDeleteDBSubnetGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteDBSubnetGroupOperation()),
+  );
+
+/** Deletes a data group. Before you delete a data group, drop the databases in it. */
+export const makeDeleteDataGroup = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(deleteDataGroupOperation()),
   );
 
 /** Deletes an RDS event notification subscription. */
 export const makeDeleteEventSubscription = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteEventSubscriptionOperation()),
   );
 
 /** Deletes a global database cluster. The primary and secondary clusters must already be detached or destroyed first. */
 export const makeDeleteGlobalCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteGlobalClusterOperation()),
   );
 
 /** Deletes a zero-ETL integration with Amazon Redshift. */
 export const makeDeleteIntegration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteIntegrationOperation()),
   );
 
 /** Deletes an existing option group. Success means AWS accepted the request. */
 export const makeDeleteOptionGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteOptionGroupOperation()),
   );
 
 /** Deletes a tenant database from your DB instance. This command only applies to RDS for Oracle container database (CDB) instances. */
 export const makeDeleteTenantDatabase = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deleteTenantDatabaseOperation()),
   );
 
 /** Remove the association between one or more DBProxyTarget data structures and a DBProxyTargetGroup. */
 export const makeDeregisterDBProxyTargets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(deregisterDBProxyTargetsOperation()),
   );
 
 /** Lists all of the attributes for a customer account. The attributes include Amazon RDS quotas for the account, such as the number of DB instances allowed. The description for a quota includes the quota name, current usage toward that quota, and the quota's maximum value. */
 export const makeDescribeAccountAttributes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeAccountAttributesOperation()),
   );
 
 /** Describes one or more blue/green deployments. This call returns one page. Use describeBlueGreenDeploymentsPages to read subsequent pages. */
 export const makeDescribeBlueGreenDeployments = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeBlueGreenDeploymentsOperation()),
+  );
+
+/** Describes branches. You can describe one branch, the branches of a DB cluster, or all of your branches in the Amazon Web Services Region. This call returns one page. Use describeBranchesPages to read subsequent pages. */
+export const makeDescribeBranches = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(describeBranchesOperation()),
   );
 
 /** Lists the set of certificate authority (CA) certificates provided by Amazon RDS for this Amazon Web Services account. This call returns one page. Use describeCertificatesPages to read subsequent pages. */
 export const makeDescribeCertificates = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeCertificatesOperation()),
   );
 
 /** Describes one or more DB capacity reservations. A DB capacity reservation reserves capacity for Amazon RDS DB instances in one or more Availability Zones. This call returns one page. Use describeDBCapacityReservationsPages to read subsequent pages. */
 export const makeDescribeDBCapacityReservations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBCapacityReservationsOperation()),
   );
 
 /** Displays backups for both current and deleted DB clusters. For example, use this operation to find details about automated backups for previously deleted clusters. Current clusters are returned for both the DescribeDBClusterAutomatedBackups and DescribeDBClusters operations. This call returns one page. Use describeDBClusterAutomatedBackupsPages to read subsequent pages. */
 export const makeDescribeDBClusterAutomatedBackups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBClusterAutomatedBackupsOperation()),
   );
 
 /** Returns information about backtracks for a DB cluster. This call returns one page. Use describeDBClusterBacktracksPages to read subsequent pages. */
 export const makeDescribeDBClusterBacktracks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBClusterBacktracksOperation()),
   );
 
 /** Returns information about endpoints for an Amazon Aurora DB cluster. This call returns one page. Use describeDBClusterEndpointsPages to read subsequent pages. */
 export const makeDescribeDBClusterEndpoints = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBClusterEndpointsOperation()),
+  );
+
+/** Returns the DB clusters that were members of a DB cluster group at a specified point in time, from the automated backups of the DB cluster group, and the time interval during which each DB cluster was a member. Use this operation to find the DB clusters that you can restore to that point in time. This call returns one page. Use describeDBClusterGroupAutomatedBackupMembersPages to read subsequent pages. */
+export const makeDescribeDBClusterGroupAutomatedBackupMembers = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(
+      describeDBClusterGroupAutomatedBackupMembersOperation(),
+    ),
+  );
+
+/** Returns the automated backups of DB cluster groups, including retained automated backups of deleted DB cluster groups. This call returns one page. Use describeDBClusterGroupAutomatedBackupsPages to read subsequent pages. */
+export const makeDescribeDBClusterGroupAutomatedBackups = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(
+      describeDBClusterGroupAutomatedBackupsOperation(),
+    ),
+  );
+
+/** Returns information about DB cluster group snapshots. This call returns one page. Use describeDBClusterGroupSnapshotsPages to read subsequent pages. */
+export const makeDescribeDBClusterGroupSnapshots = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(describeDBClusterGroupSnapshotsOperation()),
+  );
+
+/** Returns information about DB cluster groups. This call returns one page. Use describeDBClusterGroupsPages to read subsequent pages. */
+export const makeDescribeDBClusterGroups = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(describeDBClusterGroupsOperation()),
   );
 
 /** Returns a list of DBClusterParameterGroup descriptions. If a DBClusterParameterGroupName parameter is specified, the list will contain only the description of the specified DB cluster parameter group. This call returns one page. Use describeDBClusterParameterGroupsPages to read subsequent pages. */
 export const makeDescribeDBClusterParameterGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBClusterParameterGroupsOperation()),
   );
 
 /** Returns the detailed parameter list for a particular DB cluster parameter group. This call returns one page. Use describeDBClusterParametersPages to read subsequent pages. */
 export const makeDescribeDBClusterParameters = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBClusterParametersOperation()),
   );
 
 /** Returns a list of DB cluster snapshot attribute names and values for a manual DB cluster snapshot. */
 export const makeDescribeDBClusterSnapshotAttributes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(
       describeDBClusterSnapshotAttributesOperation(),
     ),
   );
 
+/** Returns information about the data groups in DB cluster snapshots. This call returns one page. Use describeDBClusterSnapshotDataGroupsPages to read subsequent pages. */
+export const makeDescribeDBClusterSnapshotDataGroups = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(
+      describeDBClusterSnapshotDataGroupsOperation(),
+    ),
+  );
+
 /** Returns information about DB cluster snapshots. This API action supports pagination. This call returns one page. Use describeDBClusterSnapshotsPages to read subsequent pages. */
 export const makeDescribeDBClusterSnapshots = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBClusterSnapshotsOperation()),
   );
 
 /** Describes existing Amazon Aurora DB clusters and Multi-AZ DB clusters. This API supports pagination. This call returns one page. Use describeDBClustersPages to read subsequent pages. */
 export const makeDescribeDBClusters = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBClustersOperation()),
   );
 
 /** Describes the properties of specific versions of DB engines. This call returns one page. Use describeDBEngineVersionsPages to read subsequent pages. */
 export const makeDescribeDBEngineVersions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBEngineVersionsOperation()),
   );
 
 /** Displays backups for both current and deleted instances. For example, use this operation to find details about automated backups for previously deleted instances. Current instances with retention periods greater than zero (0) are returned for both the DescribeDBInstanceAutomatedBackups and DescribeDBInstances operations. This call returns one page. Use describeDBInstanceAutomatedBackupsPages to read subsequent pages. */
 export const makeDescribeDBInstanceAutomatedBackups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(
       describeDBInstanceAutomatedBackupsOperation(),
     ),
@@ -3958,103 +5145,115 @@ export const makeDescribeDBInstanceAutomatedBackups = () =>
 
 /** Describes provisioned RDS instances. This API supports pagination. This call returns one page. Use describeDBInstancesPages to read subsequent pages. */
 export const makeDescribeDBInstances = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBInstancesOperation()),
   );
 
 /** Returns a list of DB log files for the DB instance. This call returns one page. Use describeDBLogFilesPages to read subsequent pages. */
 export const makeDescribeDBLogFiles = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBLogFilesOperation()),
   );
 
 /** Describes the properties of specific major versions of DB engines. This call returns one page. Use describeDBMajorEngineVersionsPages to read subsequent pages. */
 export const makeDescribeDBMajorEngineVersions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBMajorEngineVersionsOperation()),
   );
 
 /** Returns a list of DBParameterGroup descriptions. If a DBParameterGroupName is specified, the list will contain only the description of the specified DB parameter group. This call returns one page. Use describeDBParameterGroupsPages to read subsequent pages. */
 export const makeDescribeDBParameterGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBParameterGroupsOperation()),
   );
 
 /** Returns the detailed parameter list for a particular DB parameter group. This call returns one page. Use describeDBParametersPages to read subsequent pages. */
 export const makeDescribeDBParameters = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBParametersOperation()),
   );
 
 /** Returns information about DB proxies. This call returns one page. Use describeDBProxiesPages to read subsequent pages. */
 export const makeDescribeDBProxies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBProxiesOperation()),
   );
 
 /** Returns information about DB proxy endpoints. This call returns one page. Use describeDBProxyEndpointsPages to read subsequent pages. */
 export const makeDescribeDBProxyEndpoints = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBProxyEndpointsOperation()),
   );
 
 /** Returns information about DB proxy target groups, represented by DBProxyTargetGroup data structures. This call returns one page. Use describeDBProxyTargetGroupsPages to read subsequent pages. */
 export const makeDescribeDBProxyTargetGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBProxyTargetGroupsOperation()),
   );
 
 /** Returns information about DBProxyTarget objects. This API supports pagination. This call returns one page. Use describeDBProxyTargetsPages to read subsequent pages. */
 export const makeDescribeDBProxyTargets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBProxyTargetsOperation()),
   );
 
 /** Describes the recommendations to resolve the issues for your DB instances, DB clusters, and DB parameter groups. This call returns one page. Use describeDBRecommendationsPages to read subsequent pages. */
 export const makeDescribeDBRecommendations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBRecommendationsOperation()),
   );
 
 /** Returns a list of DBSecurityGroup descriptions. If a DBSecurityGroupName is specified, the list will contain only the descriptions of the specified DB security group. This call returns one page. Use describeDBSecurityGroupsPages to read subsequent pages. */
 export const makeDescribeDBSecurityGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBSecurityGroupsOperation()),
   );
 
 /** Describes existing Aurora Limitless Database DB shard groups. */
 export const makeDescribeDBShardGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBShardGroupsOperation()),
   );
 
 /** Returns a list of DB snapshot attribute names and values for a manual DB snapshot. */
 export const makeDescribeDBSnapshotAttributes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBSnapshotAttributesOperation()),
   );
 
 /** Describes the tenant databases that exist in a DB snapshot. This command only applies to RDS for Oracle DB instances in the multi-tenant configuration. This call returns one page. Use describeDBSnapshotTenantDatabasesPages to read subsequent pages. */
 export const makeDescribeDBSnapshotTenantDatabases = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBSnapshotTenantDatabasesOperation()),
   );
 
 /** Returns information about DB snapshots. This API action supports pagination. This call returns one page. Use describeDBSnapshotsPages to read subsequent pages. */
 export const makeDescribeDBSnapshots = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBSnapshotsOperation()),
   );
 
 /** Returns a list of DBSubnetGroup descriptions. If a DBSubnetGroupName is specified, the list will contain only the descriptions of the specified DBSubnetGroup. This call returns one page. Use describeDBSubnetGroupsPages to read subsequent pages. */
 export const makeDescribeDBSubnetGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeDBSubnetGroupsOperation()),
+  );
+
+/** Returns the times to which you can restore a data group. This call returns one page. Use describeDataGroupRestoreWindowsPages to read subsequent pages. */
+export const makeDescribeDataGroupRestoreWindows = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(describeDataGroupRestoreWindowsOperation()),
+  );
+
+/** Returns information about data groups. This call returns one page. Use describeDataGroupsPages to read subsequent pages. */
+export const makeDescribeDataGroups = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(describeDataGroupsOperation()),
   );
 
 /** Returns the default engine and system parameter information for the cluster database engine. This call returns one page. Use describeEngineDefaultClusterParametersPages to read subsequent pages. */
 export const makeDescribeEngineDefaultClusterParameters = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(
       describeEngineDefaultClusterParametersOperation(),
     ),
@@ -4062,61 +5261,61 @@ export const makeDescribeEngineDefaultClusterParameters = () =>
 
 /** Returns the default engine and system parameter information for the specified database engine. This call returns one page. Use describeEngineDefaultParametersPages to read subsequent pages. */
 export const makeDescribeEngineDefaultParameters = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeEngineDefaultParametersOperation()),
   );
 
 /** Displays a list of categories for all event source types, or, if specified, for a specified source type. You can also see this list in the "Amazon RDS event categories and event messages" section of the Amazon RDS User Guide or the Amazon Aurora User Guide . */
 export const makeDescribeEventCategories = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeEventCategoriesOperation()),
   );
 
 /** Lists all the subscription descriptions for a customer account. The description for a subscription includes SubscriptionName, SNSTopicARN, CustomerID, SourceType, SourceID, CreationTime, and Status. This call returns one page. Use describeEventSubscriptionsPages to read subsequent pages. */
 export const makeDescribeEventSubscriptions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeEventSubscriptionsOperation()),
   );
 
 /** Returns events related to DB instances, DB clusters, DB parameter groups, DB security groups, DB snapshots, DB cluster snapshots, and RDS Proxies for the past 14 days. Events specific to a particular DB instance, DB cluster, DB parameter group, DB security group, DB snapshot, DB cluster snapshot group, or RDS Proxy can be obtained by providing the name as a parameter. This call returns one page. Use describeEventsPages to read subsequent pages. */
 export const makeDescribeEvents = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeEventsOperation()),
   );
 
 /** Returns information about a snapshot or cluster export to Amazon S3. This API operation supports pagination. This call returns one page. Use describeExportTasksPages to read subsequent pages. */
 export const makeDescribeExportTasks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeExportTasksOperation()),
   );
 
 /** Returns information about Aurora global database clusters. This API supports pagination. This call returns one page. Use describeGlobalClustersPages to read subsequent pages. */
 export const makeDescribeGlobalClusters = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeGlobalClustersOperation()),
   );
 
 /** Describe one or more zero-ETL integrations with Amazon Redshift. This call returns one page. Use describeIntegrationsPages to read subsequent pages. */
 export const makeDescribeIntegrations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeIntegrationsOperation()),
   );
 
 /** Describes all available options for the specified engine. This call returns one page. Use describeOptionGroupOptionsPages to read subsequent pages. */
 export const makeDescribeOptionGroupOptions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeOptionGroupOptionsOperation()),
   );
 
 /** Describes the available option groups. This call returns one page. Use describeOptionGroupsPages to read subsequent pages. */
 export const makeDescribeOptionGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeOptionGroupsOperation()),
   );
 
 /** Describes the orderable DB instance options for a specified DB engine. This call returns one page. Use describeOrderableDBInstanceOptionsPages to read subsequent pages. */
 export const makeDescribeOrderableDBInstanceOptions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(
       describeOrderableDBInstanceOptionsOperation(),
     ),
@@ -4124,19 +5323,19 @@ export const makeDescribeOrderableDBInstanceOptions = () =>
 
 /** Returns a list of resources (for example, DB instances) that have at least one pending maintenance action. This call returns one page. Use describePendingMaintenanceActionsPages to read subsequent pages. */
 export const makeDescribePendingMaintenanceActions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describePendingMaintenanceActionsOperation()),
   );
 
 /** Returns information about reserved DB instances for this account, or about a specified reserved DB instance. This call returns one page. Use describeReservedDBInstancesPages to read subsequent pages. */
 export const makeDescribeReservedDBInstances = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeReservedDBInstancesOperation()),
   );
 
 /** Lists available reserved DB instance offerings. This call returns one page. Use describeReservedDBInstancesOfferingsPages to read subsequent pages. */
 export const makeDescribeReservedDBInstancesOfferings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(
       describeReservedDBInstancesOfferingsOperation(),
     ),
@@ -4144,7 +5343,7 @@ export const makeDescribeReservedDBInstancesOfferings = () =>
 
 /** Describes the properties of specific platform versions for Aurora Serverless v2. This call returns one page. Use describeServerlessV2PlatformVersionsPages to read subsequent pages. */
 export const makeDescribeServerlessV2PlatformVersions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(
       describeServerlessV2PlatformVersionsOperation(),
     ),
@@ -4152,19 +5351,19 @@ export const makeDescribeServerlessV2PlatformVersions = () =>
 
 /** Returns a list of the source Amazon Web Services Regions where the current Amazon Web Services Region can create a read replica, copy a DB snapshot from, or replicate automated backups from. This call returns one page. Use describeSourceRegionsPages to read subsequent pages. */
 export const makeDescribeSourceRegions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeSourceRegionsOperation()),
   );
 
 /** Describes the tenant databases in a DB instance that uses the multi-tenant configuration. Only RDS for Oracle CDB instances are supported. This call returns one page. Use describeTenantDatabasesPages to read subsequent pages. */
 export const makeDescribeTenantDatabases = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(describeTenantDatabasesOperation()),
   );
 
 /** You can call DescribeValidDBInstanceModifications to learn what modifications you can make to your DB instance. You can use this information when you call ModifyDBInstance. */
 export const makeDescribeValidDBInstanceModifications = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(
       describeValidDBInstanceModificationsOperation(),
     ),
@@ -4172,199 +5371,217 @@ export const makeDescribeValidDBInstanceModifications = () =>
 
 /** Disables the HTTP endpoint for the specified DB cluster. Disabling this endpoint disables RDS Data API. */
 export const makeDisableHttpEndpoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(disableHttpEndpointOperation()),
   );
 
 /** Downloads all or a portion of the specified log file, up to 1 MB in size. This call returns one page. Use downloadDBLogFilePortionPages to read subsequent pages. */
 export const makeDownloadDBLogFilePortion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(downloadDBLogFilePortionOperation()),
   );
 
 /** Enables the HTTP endpoint for the DB cluster. By default, the HTTP endpoint isn't enabled. */
 export const makeEnableHttpEndpoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(enableHttpEndpointOperation()),
   );
 
 /** Forces a failover for a DB cluster. */
 export const makeFailoverDBCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(failoverDBClusterOperation()),
   );
 
 /** Promotes the specified secondary DB cluster to be the primary DB cluster in the global database cluster to fail over or switch over a global database. Switchover operations were previously called "managed planned failovers." */
 export const makeFailoverGlobalCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(failoverGlobalClusterOperation()),
   );
 
 /** Lists all tags on an Amazon RDS resource. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(listTagsForResourceOperation()),
   );
 
 /** Changes the audit policy state of a database activity stream to either locked (default) or unlocked. A locked policy is read-only, whereas an unlocked policy is read/write. If your activity stream is started and locked, you can unlock it, customize your audit policy, and then lock your activity stream. Restarting the activity stream isn't required. For more information, see Modifying a database activity stream in the Amazon RDS User Guide. */
 export const makeModifyActivityStream = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyActivityStreamOperation()),
   );
 
 /** Override the system-default Secure Sockets Layer/Transport Layer Security (SSL/TLS) certificate for Amazon RDS for new DB instances, or remove the override. */
 export const makeModifyCertificates = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyCertificatesOperation()),
   );
 
 /** Set the capacity of an Aurora Serverless v1 DB cluster to a specific value. */
 export const makeModifyCurrentDBClusterCapacity = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyCurrentDBClusterCapacityOperation()),
   );
 
 /** Modifies the status of a custom engine version (CEV). You can find CEVs to modify by calling DescribeDBEngineVersions. */
 export const makeModifyCustomDBEngineVersion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyCustomDBEngineVersionOperation()),
   );
 
 /** Modifies a DB capacity reservation. You can change the reserved capacity in each Availability Zone of the reservation, and you can change the end date of the reservation. You can't change the Availability Zones of an existing reservation. */
 export const makeModifyDBCapacityReservation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBCapacityReservationOperation()),
   );
 
 /** Modifies the settings of an Amazon Aurora DB cluster or a Multi-AZ DB cluster. You can change one or more settings by specifying these parameters and the new values in the request. */
 export const makeModifyDBCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBClusterOperation()),
   );
 
 /** Modifies the properties of an endpoint in an Amazon Aurora DB cluster. */
 export const makeModifyDBClusterEndpoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBClusterEndpointOperation()),
+  );
+
+/** Modifies the settings of a DB cluster group. */
+export const makeModifyDBClusterGroup = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(modifyDBClusterGroupOperation()),
   );
 
 /** Modifies the parameters of a DB cluster parameter group. To modify more than one parameter, submit a list of the following: ParameterName, ParameterValue, and ApplyMethod. A maximum of 20 parameters can be modified in a single request. */
 export const makeModifyDBClusterParameterGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBClusterParameterGroupOperation()),
   );
 
 /** Adds an attribute and values to, or removes an attribute and values from, a manual DB cluster snapshot. */
 export const makeModifyDBClusterSnapshotAttribute = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBClusterSnapshotAttributeOperation()),
   );
 
 /** Modifies settings for a DB instance. You can change one or more database configuration parameters by specifying these parameters and the new values in the request. To learn what modifications you can make to your DB instance, call DescribeValidDBInstanceModifications before you call ModifyDBInstance. */
 export const makeModifyDBInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBInstanceOperation()),
   );
 
 /** Modifies the parameters of a DB parameter group. To modify more than one parameter, submit a list of the following: ParameterName, ParameterValue, and ApplyMethod. A maximum of 20 parameters can be modified in a single request. */
 export const makeModifyDBParameterGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBParameterGroupOperation()),
   );
 
 /** Changes the settings for an existing DB proxy. */
 export const makeModifyDBProxy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBProxyOperation()),
   );
 
 /** Changes the settings for an existing DB proxy endpoint. */
 export const makeModifyDBProxyEndpoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBProxyEndpointOperation()),
   );
 
 /** Modifies the properties of a DBProxyTargetGroup. */
 export const makeModifyDBProxyTargetGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBProxyTargetGroupOperation()),
   );
 
 /** Updates the recommendation status and recommended action status for the specified recommendation. */
 export const makeModifyDBRecommendation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBRecommendationOperation()),
   );
 
 /** Modifies the settings of an Aurora Limitless Database DB shard group. You can change one or more settings by specifying these parameters and the new values in the request. */
 export const makeModifyDBShardGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBShardGroupOperation()),
   );
 
 /** Updates a manual DB snapshot with a new engine version. The snapshot can be encrypted or unencrypted, but not shared or public. */
 export const makeModifyDBSnapshot = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBSnapshotOperation()),
   );
 
 /** Adds an attribute and values to, or removes an attribute and values from, a manual DB snapshot. */
 export const makeModifyDBSnapshotAttribute = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBSnapshotAttributeOperation()),
   );
 
 /** Modifies an existing DB subnet group. DB subnet groups must contain at least one subnet in at least two AZs in the Amazon Web Services Region. */
 export const makeModifyDBSubnetGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyDBSubnetGroupOperation()),
+  );
+
+/** Modifies the settings of a data group. You can enable the data group endpoint, rename it, or disable it. */
+export const makeModifyDataGroup = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(modifyDataGroupOperation()),
   );
 
 /** Modifies an existing RDS event notification subscription. You can't modify the source identifiers using this call. To change source identifiers for a subscription, use the AddSourceIdentifierToSubscription and RemoveSourceIdentifierFromSubscription calls. */
 export const makeModifyEventSubscription = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyEventSubscriptionOperation()),
   );
 
 /** Modifies a setting for an Amazon Aurora global database cluster. You can change one or more database configuration parameters by specifying these parameters and the new values in the request. For more information on Amazon Aurora, see What is Amazon Aurora? in the Amazon Aurora User Guide. */
 export const makeModifyGlobalCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyGlobalClusterOperation()),
   );
 
 /** Modifies a zero-ETL integration with Amazon Redshift. */
 export const makeModifyIntegration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyIntegrationOperation()),
   );
 
 /** Modifies an existing option group. */
 export const makeModifyOptionGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyOptionGroupOperation()),
   );
 
 /** Modifies an existing tenant database in a DB instance. You can change the tenant database name or the master user password. This operation is supported only for RDS for Oracle CDB instances using the multi-tenant configuration. */
 export const makeModifyTenantDatabase = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(modifyTenantDatabaseOperation()),
+  );
+
+/** Runs one step of moving a data group from its DB cluster to another Aurora DB cluster in the same Amazon Web Services account and Amazon Web Services Region. */
+export const makeMoveDataGroup = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(moveDataGroupOperation()),
   );
 
 /** Promotes a read replica DB instance to a standalone DB instance. */
 export const makePromoteReadReplica = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(promoteReadReplicaOperation()),
   );
 
 /** Promotes a read replica DB cluster to a standalone DB cluster. */
 export const makePromoteReadReplicaDBCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(promoteReadReplicaDBClusterOperation()),
   );
 
 /** Purchases a reserved DB instance offering. */
 export const makePurchaseReservedDBInstancesOffering = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(
       purchaseReservedDBInstancesOfferingOperation(),
     ),
@@ -4372,49 +5589,55 @@ export const makePurchaseReservedDBInstancesOffering = () =>
 
 /** You might need to reboot your DB cluster, usually for maintenance reasons. For example, if you make certain modifications, or if you change the DB cluster parameter group associated with the DB cluster, reboot the DB cluster for the changes to take effect. */
 export const makeRebootDBCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(rebootDBClusterOperation()),
   );
 
 /** You might need to reboot your DB instance, usually for maintenance reasons. For example, if you make certain modifications, or if you change the DB parameter group associated with the DB instance, you must reboot the instance for the changes to take effect. */
 export const makeRebootDBInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(rebootDBInstanceOperation()),
   );
 
 /** You might need to reboot your DB shard group, usually for maintenance reasons. For example, if you make certain modifications, reboot the DB shard group for the changes to take effect. */
 export const makeRebootDBShardGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(rebootDBShardGroupOperation()),
   );
 
 /** Associate one or more DBProxyTarget data structures with a DBProxyTargetGroup. */
 export const makeRegisterDBProxyTargets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(registerDBProxyTargetsOperation()),
+  );
+
+/** Removes a DB cluster from a DB cluster group. The DB cluster continues to run as a standalone DB cluster. Success means AWS accepted the request. */
+export const makeRemoveDBClusterFromDBClusterGroup = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(removeDBClusterFromDBClusterGroupOperation()),
   );
 
 /** Detaches an Aurora secondary cluster from an Aurora global database cluster. The cluster becomes a standalone cluster with read-write capability instead of being read-only and receiving data from a primary cluster in a different Region. */
 export const makeRemoveFromGlobalCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(removeFromGlobalClusterOperation()),
   );
 
 /** Removes the asssociation of an Amazon Web Services Identity and Access Management (IAM) role from a DB cluster. Success means AWS accepted the request. */
 export const makeRemoveRoleFromDBCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(removeRoleFromDBClusterOperation()),
   );
 
 /** Disassociates an Amazon Web Services Identity and Access Management (IAM) role from a DB instance. Success means AWS accepted the request. */
 export const makeRemoveRoleFromDBInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(removeRoleFromDBInstanceOperation()),
   );
 
 /** Removes a source identifier from an existing RDS event notification subscription. */
 export const makeRemoveSourceIdentifierFromSubscription = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(
       removeSourceIdentifierFromSubscriptionOperation(),
     ),
@@ -4422,85 +5645,105 @@ export const makeRemoveSourceIdentifierFromSubscription = () =>
 
 /** Removes metadata tags from an Amazon RDS resource. Success means AWS accepted the request. */
 export const makeRemoveTagsFromResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(removeTagsFromResourceOperation()),
   );
 
 /** Modifies the parameters of a DB cluster parameter group to the default value. To reset specific parameters submit a list of the following: ParameterName and ApplyMethod. To reset the entire DB cluster parameter group, specify the DBClusterParameterGroupName and ResetAllParameters parameters. */
 export const makeResetDBClusterParameterGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(resetDBClusterParameterGroupOperation()),
   );
 
 /** Modifies the parameters of a DB parameter group to the engine/system default value. To reset specific parameters, provide a list of the following: ParameterName and ApplyMethod. To reset the entire DB parameter group, specify the DBParameterGroup name and ResetAllParameters parameters. When resetting the entire group, dynamic parameters are updated immediately and static parameters are set to pending-reboot to take effect on the next DB instance restart or RebootDBInstance request. */
 export const makeResetDBParameterGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(resetDBParameterGroupOperation()),
   );
 
 /** Creates an Amazon Aurora DB cluster from MySQL data stored in an Amazon S3 bucket. Amazon RDS must be authorized to access the Amazon S3 bucket and the data must be created using the Percona XtraBackup utility as described in Migrating Data from MySQL by Using an Amazon S3 Bucket in the Amazon Aurora User Guide. */
 export const makeRestoreDBClusterFromS3 = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(restoreDBClusterFromS3Operation()),
   );
 
 /** Creates a new DB cluster from a DB snapshot or DB cluster snapshot. */
 export const makeRestoreDBClusterFromSnapshot = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(restoreDBClusterFromSnapshotOperation()),
+  );
+
+/** Creates a new DB cluster group from a DB cluster group snapshot. Amazon RDS creates a DB cluster for each member DB cluster in the snapshot. The restored DB clusters have no DB instances. Add DB instances to them with CreateDBInstance. */
+export const makeRestoreDBClusterGroupFromSnapshot = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(restoreDBClusterGroupFromSnapshotOperation()),
+  );
+
+/** Restores a DB cluster group to a specified point in time. Amazon RDS creates a new DB cluster group and a new DB cluster for each DB cluster that was a member of the source DB cluster group at that time. The source DB cluster group is not affected. The restored DB clusters have no DB instances. Add DB instances to them with CreateDBInstance. */
+export const makeRestoreDBClusterGroupToPointInTime = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(
+      restoreDBClusterGroupToPointInTimeOperation(),
+    ),
   );
 
 /** Restores a DB cluster to an arbitrary point in time. Users can restore to any point in time before LatestRestorableTime for up to BackupRetentionPeriod days. The target DB cluster is created from the source DB cluster with the same configuration as the original DB cluster, except that the new DB cluster is created with the default DB security group. Unless the RestoreType is set to copy-on-write, the restore may occur in a different Availability Zone (AZ) from the original DB cluster. The AZ where RDS restores the DB cluster depends on the AZs in the specified subnet group. */
 export const makeRestoreDBClusterToPointInTime = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(restoreDBClusterToPointInTimeOperation()),
   );
 
 /** Creates a new DB instance from a DB snapshot. The target database is created from the source database restore point with most of the source's original configuration, including the default security group and DB parameter group. By default, the new DB instance is created as a Single-AZ deployment, except when the instance is a SQL Server instance that has an option group associated with mirroring. In this case, the instance becomes a Multi-AZ deployment, not a Single-AZ deployment. */
 export const makeRestoreDBInstanceFromDBSnapshot = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(restoreDBInstanceFromDBSnapshotOperation()),
   );
 
 /** Amazon Relational Database Service (Amazon RDS) supports importing MySQL databases by using backup files. You can create a backup of your on-premises database, store it on Amazon Simple Storage Service (Amazon S3), and then restore the backup file onto a new Amazon RDS DB instance running MySQL. For more information, see Restoring a backup into an Amazon RDS for MySQL DB instance in the Amazon RDS User Guide. */
 export const makeRestoreDBInstanceFromS3 = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(restoreDBInstanceFromS3Operation()),
   );
 
 /** Restores a DB instance to an arbitrary point in time. You can restore to any point in time before the time identified by the LatestRestorableTime property. You can restore to a point up to the number of days specified by the BackupRetentionPeriod property. */
 export const makeRestoreDBInstanceToPointInTime = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(restoreDBInstanceToPointInTimeOperation()),
+  );
+
+/** Resynchronizes the data in an integration with an Amazon S3 Tables target. You can resynchronize all tables in the integration, or specify individual tables to resynchronize. */
+export const makeResyncIntegration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(rdsService)(resyncIntegrationOperation()),
   );
 
 /** Revokes ingress from a DBSecurityGroup for previously authorized IP ranges or EC2 or VPC security groups. Required parameters for this API are one of CIDRIP, EC2SecurityGroupId for VPC, or (EC2SecurityGroupOwnerId and either EC2SecurityGroupName or EC2SecurityGroupId). */
 export const makeRevokeDBSecurityGroupIngress = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(revokeDBSecurityGroupIngressOperation()),
   );
 
 /** Starts a database activity stream to monitor activity on the database. For more information, see Monitoring Amazon Aurora with Database Activity Streams in the Amazon Aurora User Guide or Monitoring Amazon RDS with Database Activity Streams in the Amazon RDS User Guide. */
 export const makeStartActivityStream = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(startActivityStreamOperation()),
   );
 
 /** Starts an Amazon Aurora DB cluster that was stopped using the Amazon Web Services console, the stop-db-cluster CLI command, or the StopDBCluster operation. */
 export const makeStartDBCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(startDBClusterOperation()),
   );
 
 /** Starts an Amazon RDS DB instance that was stopped using the Amazon Web Services console, the stop-db-instance CLI command, or the StopDBInstance operation. */
 export const makeStartDBInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(startDBInstanceOperation()),
   );
 
 /** Enables replication of automated backups to a different Amazon Web Services Region. */
 export const makeStartDBInstanceAutomatedBackupsReplication = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(
       startDBInstanceAutomatedBackupsReplicationOperation(),
     ),
@@ -4508,31 +5751,31 @@ export const makeStartDBInstanceAutomatedBackupsReplication = () =>
 
 /** Starts an export of DB snapshot or DB cluster data to Amazon S3. The provided IAM role must have access to the S3 bucket. */
 export const makeStartExportTask = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(startExportTaskOperation()),
   );
 
 /** Stops a database activity stream that was started using the Amazon Web Services console, the start-activity-stream CLI command, or the StartActivityStream operation. */
 export const makeStopActivityStream = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(stopActivityStreamOperation()),
   );
 
 /** Stops an Amazon Aurora DB cluster. When you stop a DB cluster, Aurora retains the DB cluster's metadata, including its endpoints and DB parameter groups. Aurora also retains the transaction logs so you can do a point-in-time restore if necessary. */
 export const makeStopDBCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(stopDBClusterOperation()),
   );
 
 /** Stops an Amazon RDS DB instance temporarily. When you stop a DB instance, Amazon RDS retains the DB instance's metadata, including its endpoint, DB parameter group, and option group membership. Amazon RDS also retains the transaction logs so you can do a point-in-time restore if necessary. The instance restarts automatically after 7 days. */
 export const makeStopDBInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(stopDBInstanceOperation()),
   );
 
 /** Stops automated backup replication for a DB instance. */
 export const makeStopDBInstanceAutomatedBackupsReplication = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(
       stopDBInstanceAutomatedBackupsReplicationOperation(),
     ),
@@ -4540,28 +5783,29 @@ export const makeStopDBInstanceAutomatedBackupsReplication = () =>
 
 /** Switches over a blue/green deployment. */
 export const makeSwitchoverBlueGreenDeployment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(switchoverBlueGreenDeploymentOperation()),
   );
 
 /** Switches over the specified secondary DB cluster to be the new primary DB cluster in the global database cluster. Switchover operations were previously called "managed planned failovers." */
 export const makeSwitchoverGlobalCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(switchoverGlobalClusterOperation()),
   );
 
 /** Switches over an Oracle standby database in an Oracle Data Guard environment, making it the new primary database. Issue this command in the Region that hosts the current standby database. */
 export const makeSwitchoverReadReplica = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(rdsService)(switchoverReadReplicaOperation()),
   );
 
 /** The makeRDSClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
+export const makeRDSClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(rdsService);
   const bindOperationPages = aws.bindOperationPages(rdsService);
   const describeBlueGreenDeploymentsOperationDefinition =
     describeBlueGreenDeploymentsOperation();
+  const describeBranchesOperationDefinition = describeBranchesOperation();
   const describeCertificatesOperationDefinition =
     describeCertificatesOperation();
   const describeDBCapacityReservationsOperationDefinition =
@@ -4572,10 +5816,20 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     describeDBClusterBacktracksOperation();
   const describeDBClusterEndpointsOperationDefinition =
     describeDBClusterEndpointsOperation();
+  const describeDBClusterGroupAutomatedBackupMembersOperationDefinition =
+    describeDBClusterGroupAutomatedBackupMembersOperation();
+  const describeDBClusterGroupAutomatedBackupsOperationDefinition =
+    describeDBClusterGroupAutomatedBackupsOperation();
+  const describeDBClusterGroupSnapshotsOperationDefinition =
+    describeDBClusterGroupSnapshotsOperation();
+  const describeDBClusterGroupsOperationDefinition =
+    describeDBClusterGroupsOperation();
   const describeDBClusterParameterGroupsOperationDefinition =
     describeDBClusterParameterGroupsOperation();
   const describeDBClusterParametersOperationDefinition =
     describeDBClusterParametersOperation();
+  const describeDBClusterSnapshotDataGroupsOperationDefinition =
+    describeDBClusterSnapshotDataGroupsOperation();
   const describeDBClusterSnapshotsOperationDefinition =
     describeDBClusterSnapshotsOperation();
   const describeDBClustersOperationDefinition = describeDBClustersOperation();
@@ -4607,6 +5861,9 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
   const describeDBSnapshotsOperationDefinition = describeDBSnapshotsOperation();
   const describeDBSubnetGroupsOperationDefinition =
     describeDBSubnetGroupsOperation();
+  const describeDataGroupRestoreWindowsOperationDefinition =
+    describeDataGroupRestoreWindowsOperation();
+  const describeDataGroupsOperationDefinition = describeDataGroupsOperation();
   const describeEngineDefaultClusterParametersOperationDefinition =
     describeEngineDefaultClusterParametersOperation();
   const describeEngineDefaultParametersOperationDefinition =
@@ -4640,6 +5897,10 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
   const downloadDBLogFilePortionOperationDefinition =
     downloadDBLogFilePortionOperation();
   return {
+    /** Adds an Aurora DB cluster to a DB cluster group. Success means AWS accepted the request. */
+    addDBClusterToDBClusterGroup: bindOperation(
+      addDBClusterToDBClusterGroupOperation(),
+    ),
     /** Associates an Identity and Access Management (IAM) role with a DB cluster. Success means AWS accepted the request. */
     addRoleToDBCluster: bindOperation(addRoleToDBClusterOperation()),
     /** Associates an Amazon Web Services Identity and Access Management (IAM) role with a DB instance. Success means AWS accepted the request. */
@@ -4682,6 +5943,8 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     createBlueGreenDeployment: bindOperation(
       createBlueGreenDeploymentOperation(),
     ),
+    /** Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root DB cluster of the branch. Amazon Relational Database Service (Amazon RDS) creates the branch as an isolated, writable copy of the DB cluster with its own endpoint, for development and testing. */
+    createBranch: bindOperation(createBranchOperation()),
     /** Creates a custom DB engine version (CEV). */
     createCustomDBEngineVersion: bindOperation(
       createCustomDBEngineVersionOperation(),
@@ -4694,6 +5957,12 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     createDBCluster: bindOperation(createDBClusterOperation()),
     /** Creates a new custom endpoint and associates it with an Amazon Aurora DB cluster. */
     createDBClusterEndpoint: bindOperation(createDBClusterEndpointOperation()),
+    /** Creates a DB cluster group. A DB cluster group is a set of Aurora DB clusters that Amazon RDS backs up, restores, and upgrades together. After you create a DB cluster group, use AddDBClusterToDBClusterGroup to add DB clusters to it. */
+    createDBClusterGroup: bindOperation(createDBClusterGroupOperation()),
+    /** Creates a snapshot of a DB cluster group. The snapshot contains a consistent snapshot of each member DB cluster. */
+    createDBClusterGroupSnapshot: bindOperation(
+      createDBClusterGroupSnapshotOperation(),
+    ),
     /** Creates a new DB cluster parameter group. */
     createDBClusterParameterGroup: bindOperation(
       createDBClusterParameterGroupOperation(),
@@ -4720,6 +5989,8 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     createDBSnapshot: bindOperation(createDBSnapshotOperation()),
     /** Creates a new DB subnet group. DB subnet groups must contain at least one subnet in at least two AZs in the Amazon Web Services Region. */
     createDBSubnetGroup: bindOperation(createDBSubnetGroupOperation()),
+    /** Creates a data group in an Aurora DB cluster. A data group is a container for one or more databases in an Aurora DB cluster that you manage as a single unit. */
+    createDataGroup: bindOperation(createDataGroupOperation()),
     /** Creates an RDS event notification subscription. This operation requires a topic Amazon Resource Name (ARN) created by either the RDS console, the SNS console, or the SNS API. To obtain an ARN with SNS, you must create a topic in Amazon SNS and subscribe to the topic. The ARN is displayed in the SNS console. */
     createEventSubscription: bindOperation(createEventSubscriptionOperation()),
     /** Creates an Aurora global database spread across multiple Amazon Web Services Regions. The global database contains a single primary cluster with read-write capability, and a read-only secondary cluster that receives data from the primary cluster through high-speed replication performed by the Aurora storage subsystem. */
@@ -4734,6 +6005,8 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     deleteBlueGreenDeployment: bindOperation(
       deleteBlueGreenDeploymentOperation(),
     ),
+    /** Deletes a branch. Amazon RDS sets the status of the branch to deleting and deletes it asynchronously. */
+    deleteBranch: bindOperation(deleteBranchOperation()),
     /** Deletes a custom engine version. To run this command, make sure you meet the following prerequisites: */
     deleteCustomDBEngineVersion: bindOperation(
       deleteCustomDBEngineVersionOperation(),
@@ -4746,6 +6019,16 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     ),
     /** Deletes a custom endpoint and removes it from an Amazon Aurora DB cluster. */
     deleteDBClusterEndpoint: bindOperation(deleteDBClusterEndpointOperation()),
+    /** Deletes a DB cluster group. You can't delete a DB cluster group that has deletion protection enabled. */
+    deleteDBClusterGroup: bindOperation(deleteDBClusterGroupOperation()),
+    /** Deletes the automated backups of a DB cluster group. */
+    deleteDBClusterGroupAutomatedBackup: bindOperation(
+      deleteDBClusterGroupAutomatedBackupOperation(),
+    ),
+    /** Deletes a DB cluster group snapshot. */
+    deleteDBClusterGroupSnapshot: bindOperation(
+      deleteDBClusterGroupSnapshotOperation(),
+    ),
     /** Deletes a specified DB cluster parameter group. The DB cluster parameter group to be deleted can't be associated with any DB clusters. Success means AWS accepted the request. */
     deleteDBClusterParameterGroup: bindOperation(
       deleteDBClusterParameterGroupOperation(),
@@ -4772,6 +6055,8 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     deleteDBSnapshot: bindOperation(deleteDBSnapshotOperation()),
     /** Deletes a DB subnet group. Success means AWS accepted the request. */
     deleteDBSubnetGroup: bindOperation(deleteDBSubnetGroupOperation()),
+    /** Deletes a data group. Before you delete a data group, drop the databases in it. */
+    deleteDataGroup: bindOperation(deleteDataGroupOperation()),
     /** Deletes an RDS event notification subscription. */
     deleteEventSubscription: bindOperation(deleteEventSubscriptionOperation()),
     /** Deletes a global database cluster. The primary and secondary clusters must already be detached or destroyed first. */
@@ -4794,6 +6079,8 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     describeBlueGreenDeployments: bindOperation(
       describeBlueGreenDeploymentsOperationDefinition,
     ),
+    /** Describes branches. You can describe one branch, the branches of a DB cluster, or all of your branches in the Amazon Web Services Region. This call returns one page. Use describeBranchesPages to read subsequent pages. */
+    describeBranches: bindOperation(describeBranchesOperationDefinition),
     /** Lists the set of certificate authority (CA) certificates provided by Amazon RDS for this Amazon Web Services account. This call returns one page. Use describeCertificatesPages to read subsequent pages. */
     describeCertificates: bindOperation(
       describeCertificatesOperationDefinition,
@@ -4814,6 +6101,22 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     describeDBClusterEndpoints: bindOperation(
       describeDBClusterEndpointsOperationDefinition,
     ),
+    /** Returns the DB clusters that were members of a DB cluster group at a specified point in time, from the automated backups of the DB cluster group, and the time interval during which each DB cluster was a member. Use this operation to find the DB clusters that you can restore to that point in time. This call returns one page. Use describeDBClusterGroupAutomatedBackupMembersPages to read subsequent pages. */
+    describeDBClusterGroupAutomatedBackupMembers: bindOperation(
+      describeDBClusterGroupAutomatedBackupMembersOperationDefinition,
+    ),
+    /** Returns the automated backups of DB cluster groups, including retained automated backups of deleted DB cluster groups. This call returns one page. Use describeDBClusterGroupAutomatedBackupsPages to read subsequent pages. */
+    describeDBClusterGroupAutomatedBackups: bindOperation(
+      describeDBClusterGroupAutomatedBackupsOperationDefinition,
+    ),
+    /** Returns information about DB cluster group snapshots. This call returns one page. Use describeDBClusterGroupSnapshotsPages to read subsequent pages. */
+    describeDBClusterGroupSnapshots: bindOperation(
+      describeDBClusterGroupSnapshotsOperationDefinition,
+    ),
+    /** Returns information about DB cluster groups. This call returns one page. Use describeDBClusterGroupsPages to read subsequent pages. */
+    describeDBClusterGroups: bindOperation(
+      describeDBClusterGroupsOperationDefinition,
+    ),
     /** Returns a list of DBClusterParameterGroup descriptions. If a DBClusterParameterGroupName parameter is specified, the list will contain only the description of the specified DB cluster parameter group. This call returns one page. Use describeDBClusterParameterGroupsPages to read subsequent pages. */
     describeDBClusterParameterGroups: bindOperation(
       describeDBClusterParameterGroupsOperationDefinition,
@@ -4825,6 +6128,10 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     /** Returns a list of DB cluster snapshot attribute names and values for a manual DB cluster snapshot. */
     describeDBClusterSnapshotAttributes: bindOperation(
       describeDBClusterSnapshotAttributesOperation(),
+    ),
+    /** Returns information about the data groups in DB cluster snapshots. This call returns one page. Use describeDBClusterSnapshotDataGroupsPages to read subsequent pages. */
+    describeDBClusterSnapshotDataGroups: bindOperation(
+      describeDBClusterSnapshotDataGroupsOperationDefinition,
     ),
     /** Returns information about DB cluster snapshots. This API action supports pagination. This call returns one page. Use describeDBClusterSnapshotsPages to read subsequent pages. */
     describeDBClusterSnapshots: bindOperation(
@@ -4894,6 +6201,12 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     describeDBSubnetGroups: bindOperation(
       describeDBSubnetGroupsOperationDefinition,
     ),
+    /** Returns the times to which you can restore a data group. This call returns one page. Use describeDataGroupRestoreWindowsPages to read subsequent pages. */
+    describeDataGroupRestoreWindows: bindOperation(
+      describeDataGroupRestoreWindowsOperationDefinition,
+    ),
+    /** Returns information about data groups. This call returns one page. Use describeDataGroupsPages to read subsequent pages. */
+    describeDataGroups: bindOperation(describeDataGroupsOperationDefinition),
     /** Returns the default engine and system parameter information for the cluster database engine. This call returns one page. Use describeEngineDefaultClusterParametersPages to read subsequent pages. */
     describeEngineDefaultClusterParameters: bindOperation(
       describeEngineDefaultClusterParametersOperationDefinition,
@@ -4994,6 +6307,8 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     modifyDBCluster: bindOperation(modifyDBClusterOperation()),
     /** Modifies the properties of an endpoint in an Amazon Aurora DB cluster. */
     modifyDBClusterEndpoint: bindOperation(modifyDBClusterEndpointOperation()),
+    /** Modifies the settings of a DB cluster group. */
+    modifyDBClusterGroup: bindOperation(modifyDBClusterGroupOperation()),
     /** Modifies the parameters of a DB cluster parameter group. To modify more than one parameter, submit a list of the following: ParameterName, ParameterValue, and ApplyMethod. A maximum of 20 parameters can be modified in a single request. */
     modifyDBClusterParameterGroup: bindOperation(
       modifyDBClusterParameterGroupOperation(),
@@ -5026,6 +6341,8 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     ),
     /** Modifies an existing DB subnet group. DB subnet groups must contain at least one subnet in at least two AZs in the Amazon Web Services Region. */
     modifyDBSubnetGroup: bindOperation(modifyDBSubnetGroupOperation()),
+    /** Modifies the settings of a data group. You can enable the data group endpoint, rename it, or disable it. */
+    modifyDataGroup: bindOperation(modifyDataGroupOperation()),
     /** Modifies an existing RDS event notification subscription. You can't modify the source identifiers using this call. To change source identifiers for a subscription, use the AddSourceIdentifierToSubscription and RemoveSourceIdentifierFromSubscription calls. */
     modifyEventSubscription: bindOperation(modifyEventSubscriptionOperation()),
     /** Modifies a setting for an Amazon Aurora global database cluster. You can change one or more database configuration parameters by specifying these parameters and the new values in the request. For more information on Amazon Aurora, see What is Amazon Aurora? in the Amazon Aurora User Guide. */
@@ -5036,6 +6353,8 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     modifyOptionGroup: bindOperation(modifyOptionGroupOperation()),
     /** Modifies an existing tenant database in a DB instance. You can change the tenant database name or the master user password. This operation is supported only for RDS for Oracle CDB instances using the multi-tenant configuration. */
     modifyTenantDatabase: bindOperation(modifyTenantDatabaseOperation()),
+    /** Runs one step of moving a data group from its DB cluster to another Aurora DB cluster in the same Amazon Web Services account and Amazon Web Services Region. */
+    moveDataGroup: bindOperation(moveDataGroupOperation()),
     /** Promotes a read replica DB instance to a standalone DB instance. */
     promoteReadReplica: bindOperation(promoteReadReplicaOperation()),
     /** Promotes a read replica DB cluster to a standalone DB cluster. */
@@ -5054,6 +6373,10 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     rebootDBShardGroup: bindOperation(rebootDBShardGroupOperation()),
     /** Associate one or more DBProxyTarget data structures with a DBProxyTargetGroup. */
     registerDBProxyTargets: bindOperation(registerDBProxyTargetsOperation()),
+    /** Removes a DB cluster from a DB cluster group. The DB cluster continues to run as a standalone DB cluster. Success means AWS accepted the request. */
+    removeDBClusterFromDBClusterGroup: bindOperation(
+      removeDBClusterFromDBClusterGroupOperation(),
+    ),
     /** Detaches an Aurora secondary cluster from an Aurora global database cluster. The cluster becomes a standalone cluster with read-write capability instead of being read-only and receiving data from a primary cluster in a different Region. */
     removeFromGlobalCluster: bindOperation(removeFromGlobalClusterOperation()),
     /** Removes the asssociation of an Amazon Web Services Identity and Access Management (IAM) role from a DB cluster. Success means AWS accepted the request. */
@@ -5080,6 +6403,14 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     restoreDBClusterFromSnapshot: bindOperation(
       restoreDBClusterFromSnapshotOperation(),
     ),
+    /** Creates a new DB cluster group from a DB cluster group snapshot. Amazon RDS creates a DB cluster for each member DB cluster in the snapshot. The restored DB clusters have no DB instances. Add DB instances to them with CreateDBInstance. */
+    restoreDBClusterGroupFromSnapshot: bindOperation(
+      restoreDBClusterGroupFromSnapshotOperation(),
+    ),
+    /** Restores a DB cluster group to a specified point in time. Amazon RDS creates a new DB cluster group and a new DB cluster for each DB cluster that was a member of the source DB cluster group at that time. The source DB cluster group is not affected. The restored DB clusters have no DB instances. Add DB instances to them with CreateDBInstance. */
+    restoreDBClusterGroupToPointInTime: bindOperation(
+      restoreDBClusterGroupToPointInTimeOperation(),
+    ),
     /** Restores a DB cluster to an arbitrary point in time. Users can restore to any point in time before LatestRestorableTime for up to BackupRetentionPeriod days. The target DB cluster is created from the source DB cluster with the same configuration as the original DB cluster, except that the new DB cluster is created with the default DB security group. Unless the RestoreType is set to copy-on-write, the restore may occur in a different Availability Zone (AZ) from the original DB cluster. The AZ where RDS restores the DB cluster depends on the AZs in the specified subnet group. */
     restoreDBClusterToPointInTime: bindOperation(
       restoreDBClusterToPointInTimeOperation(),
@@ -5094,6 +6425,8 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     restoreDBInstanceToPointInTime: bindOperation(
       restoreDBInstanceToPointInTimeOperation(),
     ),
+    /** Resynchronizes the data in an integration with an Amazon S3 Tables target. You can resynchronize all tables in the integration, or specify individual tables to resynchronize. */
+    resyncIntegration: bindOperation(resyncIntegrationOperation()),
     /** Revokes ingress from a DBSecurityGroup for previously authorized IP ranges or EC2 or VPC security groups. Required parameters for this API are one of CIDRIP, EC2SecurityGroupId for VPC, or (EC2SecurityGroupOwnerId and either EC2SecurityGroupName or EC2SecurityGroupId). */
     revokeDBSecurityGroupIngress: bindOperation(
       revokeDBSecurityGroupIngressOperation(),
@@ -5133,6 +6466,10 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
       describeBlueGreenDeploymentsOperationDefinition,
     ),
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeBranchesPages: bindOperationPages(
+      describeBranchesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     describeCertificatesPages: bindOperationPages(
       describeCertificatesOperationDefinition,
     ),
@@ -5153,12 +6490,32 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
       describeDBClusterEndpointsOperationDefinition,
     ),
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeDBClusterGroupAutomatedBackupMembersPages: bindOperationPages(
+      describeDBClusterGroupAutomatedBackupMembersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeDBClusterGroupAutomatedBackupsPages: bindOperationPages(
+      describeDBClusterGroupAutomatedBackupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeDBClusterGroupSnapshotsPages: bindOperationPages(
+      describeDBClusterGroupSnapshotsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeDBClusterGroupsPages: bindOperationPages(
+      describeDBClusterGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     describeDBClusterParameterGroupsPages: bindOperationPages(
       describeDBClusterParameterGroupsOperationDefinition,
     ),
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     describeDBClusterParametersPages: bindOperationPages(
       describeDBClusterParametersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeDBClusterSnapshotDataGroupsPages: bindOperationPages(
+      describeDBClusterSnapshotDataGroupsOperationDefinition,
     ),
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     describeDBClusterSnapshotsPages: bindOperationPages(
@@ -5231,6 +6588,14 @@ export const makeRDSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     describeDBSubnetGroupsPages: bindOperationPages(
       describeDBSubnetGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeDataGroupRestoreWindowsPages: bindOperationPages(
+      describeDataGroupRestoreWindowsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeDataGroupsPages: bindOperationPages(
+      describeDataGroupsOperationDefinition,
     ),
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     describeEngineDefaultClusterParametersPages: bindOperationPages(

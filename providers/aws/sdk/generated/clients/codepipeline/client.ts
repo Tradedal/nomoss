@@ -1,9 +1,127 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AcknowledgeJobInput,
+  AcknowledgeJobOutput,
+  AcknowledgeThirdPartyJobInput,
+  AcknowledgeThirdPartyJobOutput,
+  ActionExecutionNotFoundException,
+  ActionNotFoundException,
+  ActionTypeNotFoundException,
+  ApprovalAlreadyCompletedException,
+  ConcurrentModificationException,
+  ConcurrentPipelineExecutionsLimitExceededException,
+  ConditionNotOverridableException,
+  ConflictException,
+  CreateCustomActionTypeInput,
+  CreateCustomActionTypeOutput,
+  CreatePipelineInput,
+  CreatePipelineOutput,
+  DeleteCustomActionTypeInput,
+  DeletePipelineInput,
+  DeleteWebhookInput,
+  DeregisterWebhookWithThirdPartyInput,
+  DisableStageTransitionInput,
+  DuplicatedStopRequestException,
+  EnableStageTransitionInput,
+  GetActionTypeInput,
+  GetActionTypeOutput,
+  GetJobDetailsInput,
+  GetJobDetailsOutput,
+  GetPipelineExecutionInput,
+  GetPipelineExecutionOutput,
+  GetPipelineInput,
+  GetPipelineOutput,
+  GetPipelineStateInput,
+  GetPipelineStateOutput,
+  GetThirdPartyJobDetailsInput,
+  GetThirdPartyJobDetailsOutput,
+  InvalidActionDeclarationException,
+  InvalidApprovalTokenException,
+  InvalidArnException,
+  InvalidBlockerDeclarationException,
+  InvalidClientTokenException,
+  InvalidJobException,
+  InvalidJobStateException,
+  InvalidNextTokenException,
+  InvalidNonceException,
+  InvalidStageDeclarationException,
+  InvalidStructureException,
+  InvalidTagsException,
+  InvalidWebhookAuthenticationParametersException,
+  InvalidWebhookFilterPatternException,
+  JobNotFoundException,
+  LimitExceededException,
+  ListActionExecutionsInput,
+  ListActionExecutionsOutput,
+  ListActionTypesInput,
+  ListActionTypesOutput,
+  ListDeployActionExecutionTargetsInput,
+  ListDeployActionExecutionTargetsOutput,
+  ListPipelineExecutionsInput,
+  ListPipelineExecutionsOutput,
+  ListPipelinesInput,
+  ListPipelinesOutput,
+  ListRuleExecutionsInput,
+  ListRuleExecutionsOutput,
+  ListRuleTypesInput,
+  ListRuleTypesOutput,
+  ListTagsForResourceInput,
+  ListTagsForResourceOutput,
+  ListWebhooksInput,
+  ListWebhooksOutput,
+  NotLatestPipelineExecutionException,
+  OutputVariablesSizeExceededException,
+  OverrideStageConditionInput,
+  PipelineExecutionNotFoundException,
+  PipelineExecutionNotStoppableException,
+  PipelineExecutionOutdatedException,
+  PipelineNameInUseException,
+  PipelineNotFoundException,
+  PipelineVersionNotFoundException,
+  PollForJobsInput,
+  PollForJobsOutput,
+  PollForThirdPartyJobsInput,
+  PollForThirdPartyJobsOutput,
+  PutActionRevisionInput,
+  PutActionRevisionOutput,
+  PutApprovalResultInput,
+  PutApprovalResultOutput,
+  PutJobFailureResultInput,
+  PutJobSuccessResultInput,
+  PutThirdPartyJobFailureResultInput,
+  PutThirdPartyJobSuccessResultInput,
+  PutWebhookInput,
+  PutWebhookOutput,
+  RegisterWebhookWithThirdPartyInput,
+  RequestFailedException,
+  ResourceNotFoundException,
+  RetryStageExecutionInput,
+  RetryStageExecutionOutput,
+  RollbackStageInput,
+  RollbackStageOutput,
+  StageNotFoundException,
+  StageNotRetryableException,
+  StartPipelineExecutionInput,
+  StartPipelineExecutionOutput,
+  StopPipelineExecutionInput,
+  StopPipelineExecutionOutput,
+  TagResourceInput,
+  TooManyTagsException,
+  UnableToRollbackStageException,
+  UntagResourceInput,
+  UpdateActionTypeInput,
+  UpdatePipelineInput,
+  UpdatePipelineOutput,
+  ValidationException,
+  WebhookNotFoundException,
+} from "./schemas.js";
 
 export const codePipelineService: AwsServiceDefinition = {
   service: "com.amazonaws.codepipeline#CodePipeline_20150709",
@@ -135,247 +253,247 @@ export const codePipelineService: AwsServiceDefinition = {
 const codePipelineErrorInvalidNonceException = {
   name: "InvalidNonceException",
   retryable: null,
-  schema: Schemas.InvalidNonceException,
+  schema: InvalidNonceException,
 };
 
 const codePipelineErrorJobNotFoundException = {
   name: "JobNotFoundException",
   retryable: null,
-  schema: Schemas.JobNotFoundException,
+  schema: JobNotFoundException,
 };
 
 const codePipelineErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas.ValidationException,
+  schema: ValidationException,
 };
 
 const codePipelineErrorInvalidClientTokenException = {
   name: "InvalidClientTokenException",
   retryable: null,
-  schema: Schemas.InvalidClientTokenException,
+  schema: InvalidClientTokenException,
 };
 
 const codePipelineErrorConcurrentModificationException = {
   name: "ConcurrentModificationException",
   retryable: null,
-  schema: Schemas.ConcurrentModificationException,
+  schema: ConcurrentModificationException,
 };
 
 const codePipelineErrorInvalidTagsException = {
   name: "InvalidTagsException",
   retryable: null,
-  schema: Schemas.InvalidTagsException,
+  schema: InvalidTagsException,
 };
 
 const codePipelineErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas.LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const codePipelineErrorTooManyTagsException = {
   name: "TooManyTagsException",
   retryable: null,
-  schema: Schemas.TooManyTagsException,
+  schema: TooManyTagsException,
 };
 
 const codePipelineErrorInvalidActionDeclarationException = {
   name: "InvalidActionDeclarationException",
   retryable: null,
-  schema: Schemas.InvalidActionDeclarationException,
+  schema: InvalidActionDeclarationException,
 };
 
 const codePipelineErrorInvalidBlockerDeclarationException = {
   name: "InvalidBlockerDeclarationException",
   retryable: null,
-  schema: Schemas.InvalidBlockerDeclarationException,
+  schema: InvalidBlockerDeclarationException,
 };
 
 const codePipelineErrorInvalidStageDeclarationException = {
   name: "InvalidStageDeclarationException",
   retryable: null,
-  schema: Schemas.InvalidStageDeclarationException,
+  schema: InvalidStageDeclarationException,
 };
 
 const codePipelineErrorInvalidStructureException = {
   name: "InvalidStructureException",
   retryable: null,
-  schema: Schemas.InvalidStructureException,
+  schema: InvalidStructureException,
 };
 
 const codePipelineErrorPipelineNameInUseException = {
   name: "PipelineNameInUseException",
   retryable: null,
-  schema: Schemas.PipelineNameInUseException,
+  schema: PipelineNameInUseException,
 };
 
 const codePipelineErrorWebhookNotFoundException = {
   name: "WebhookNotFoundException",
   retryable: null,
-  schema: Schemas.WebhookNotFoundException,
+  schema: WebhookNotFoundException,
 };
 
 const codePipelineErrorPipelineNotFoundException = {
   name: "PipelineNotFoundException",
   retryable: null,
-  schema: Schemas.PipelineNotFoundException,
+  schema: PipelineNotFoundException,
 };
 
 const codePipelineErrorStageNotFoundException = {
   name: "StageNotFoundException",
   retryable: null,
-  schema: Schemas.StageNotFoundException,
+  schema: StageNotFoundException,
 };
 
 const codePipelineErrorActionTypeNotFoundException = {
   name: "ActionTypeNotFoundException",
   retryable: null,
-  schema: Schemas.ActionTypeNotFoundException,
+  schema: ActionTypeNotFoundException,
 };
 
 const codePipelineErrorPipelineVersionNotFoundException = {
   name: "PipelineVersionNotFoundException",
   retryable: null,
-  schema: Schemas.PipelineVersionNotFoundException,
+  schema: PipelineVersionNotFoundException,
 };
 
 const codePipelineErrorPipelineExecutionNotFoundException = {
   name: "PipelineExecutionNotFoundException",
   retryable: null,
-  schema: Schemas.PipelineExecutionNotFoundException,
+  schema: PipelineExecutionNotFoundException,
 };
 
 const codePipelineErrorInvalidJobException = {
   name: "InvalidJobException",
   retryable: null,
-  schema: Schemas.InvalidJobException,
+  schema: InvalidJobException,
 };
 
 const codePipelineErrorInvalidNextTokenException = {
   name: "InvalidNextTokenException",
   retryable: null,
-  schema: Schemas.InvalidNextTokenException,
+  schema: InvalidNextTokenException,
 };
 
 const codePipelineErrorActionExecutionNotFoundException = {
   name: "ActionExecutionNotFoundException",
   retryable: null,
-  schema: Schemas.ActionExecutionNotFoundException,
+  schema: ActionExecutionNotFoundException,
 };
 
 const codePipelineErrorInvalidArnException = {
   name: "InvalidArnException",
   retryable: null,
-  schema: Schemas.InvalidArnException,
+  schema: InvalidArnException,
 };
 
 const codePipelineErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const codePipelineErrorConcurrentPipelineExecutionsLimitExceededException = {
   name: "ConcurrentPipelineExecutionsLimitExceededException",
   retryable: null,
-  schema: Schemas.ConcurrentPipelineExecutionsLimitExceededException,
+  schema: ConcurrentPipelineExecutionsLimitExceededException,
 };
 
 const codePipelineErrorConditionNotOverridableException = {
   name: "ConditionNotOverridableException",
   retryable: null,
-  schema: Schemas.ConditionNotOverridableException,
+  schema: ConditionNotOverridableException,
 };
 
 const codePipelineErrorNotLatestPipelineExecutionException = {
   name: "NotLatestPipelineExecutionException",
   retryable: null,
-  schema: Schemas.NotLatestPipelineExecutionException,
+  schema: NotLatestPipelineExecutionException,
 };
 
 const codePipelineErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const codePipelineErrorActionNotFoundException = {
   name: "ActionNotFoundException",
   retryable: null,
-  schema: Schemas.ActionNotFoundException,
+  schema: ActionNotFoundException,
 };
 
 const codePipelineErrorApprovalAlreadyCompletedException = {
   name: "ApprovalAlreadyCompletedException",
   retryable: null,
-  schema: Schemas.ApprovalAlreadyCompletedException,
+  schema: ApprovalAlreadyCompletedException,
 };
 
 const codePipelineErrorInvalidApprovalTokenException = {
   name: "InvalidApprovalTokenException",
   retryable: null,
-  schema: Schemas.InvalidApprovalTokenException,
+  schema: InvalidApprovalTokenException,
 };
 
 const codePipelineErrorInvalidJobStateException = {
   name: "InvalidJobStateException",
   retryable: null,
-  schema: Schemas.InvalidJobStateException,
+  schema: InvalidJobStateException,
 };
 
 const codePipelineErrorOutputVariablesSizeExceededException = {
   name: "OutputVariablesSizeExceededException",
   retryable: null,
-  schema: Schemas.OutputVariablesSizeExceededException,
+  schema: OutputVariablesSizeExceededException,
 };
 
 const codePipelineErrorInvalidWebhookAuthenticationParametersException = {
   name: "InvalidWebhookAuthenticationParametersException",
   retryable: null,
-  schema: Schemas.InvalidWebhookAuthenticationParametersException,
+  schema: InvalidWebhookAuthenticationParametersException,
 };
 
 const codePipelineErrorInvalidWebhookFilterPatternException = {
   name: "InvalidWebhookFilterPatternException",
   retryable: null,
-  schema: Schemas.InvalidWebhookFilterPatternException,
+  schema: InvalidWebhookFilterPatternException,
 };
 
 const codePipelineErrorStageNotRetryableException = {
   name: "StageNotRetryableException",
   retryable: null,
-  schema: Schemas.StageNotRetryableException,
+  schema: StageNotRetryableException,
 };
 
 const codePipelineErrorPipelineExecutionOutdatedException = {
   name: "PipelineExecutionOutdatedException",
   retryable: null,
-  schema: Schemas.PipelineExecutionOutdatedException,
+  schema: PipelineExecutionOutdatedException,
 };
 
 const codePipelineErrorUnableToRollbackStageException = {
   name: "UnableToRollbackStageException",
   retryable: null,
-  schema: Schemas.UnableToRollbackStageException,
+  schema: UnableToRollbackStageException,
 };
 
 const codePipelineErrorDuplicatedStopRequestException = {
   name: "DuplicatedStopRequestException",
   retryable: null,
-  schema: Schemas.DuplicatedStopRequestException,
+  schema: DuplicatedStopRequestException,
 };
 
 const codePipelineErrorPipelineExecutionNotStoppableException = {
   name: "PipelineExecutionNotStoppableException",
   retryable: null,
-  schema: Schemas.PipelineExecutionNotStoppableException,
+  schema: PipelineExecutionNotStoppableException,
 };
 
 const codePipelineErrorRequestFailedException = {
   name: "RequestFailedException",
   retryable: null,
-  schema: Schemas.RequestFailedException,
+  schema: RequestFailedException,
 };
 
 const acknowledgeJobOperation = () =>
@@ -388,14 +506,14 @@ const acknowledgeJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AcknowledgeJobInput.pipe(
-        HttpApiSchema.asJson({
+      payload: AcknowledgeJobInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AcknowledgeJobInput,
-    output: Schemas.AcknowledgeJobOutput,
+    input: AcknowledgeJobInput,
+    output: AcknowledgeJobOutput,
     errors: [
       codePipelineErrorInvalidNonceException,
       codePipelineErrorJobNotFoundException,
@@ -413,14 +531,14 @@ const acknowledgeThirdPartyJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AcknowledgeThirdPartyJobInput.pipe(
-        HttpApiSchema.asJson({
+      payload: AcknowledgeThirdPartyJobInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AcknowledgeThirdPartyJobInput,
-    output: Schemas.AcknowledgeThirdPartyJobOutput,
+    input: AcknowledgeThirdPartyJobInput,
+    output: AcknowledgeThirdPartyJobOutput,
     errors: [
       codePipelineErrorInvalidClientTokenException,
       codePipelineErrorInvalidNonceException,
@@ -439,14 +557,14 @@ const createCustomActionTypeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateCustomActionTypeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateCustomActionTypeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateCustomActionTypeInput,
-    output: Schemas.CreateCustomActionTypeOutput,
+    input: CreateCustomActionTypeInput,
+    output: CreateCustomActionTypeOutput,
     errors: [
       codePipelineErrorConcurrentModificationException,
       codePipelineErrorInvalidTagsException,
@@ -466,14 +584,14 @@ const createPipelineOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreatePipelineInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreatePipelineInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreatePipelineInput,
-    output: Schemas.CreatePipelineOutput,
+    input: CreatePipelineInput,
+    output: CreatePipelineOutput,
     errors: [
       codePipelineErrorConcurrentModificationException,
       codePipelineErrorInvalidActionDeclarationException,
@@ -498,13 +616,13 @@ const deleteCustomActionTypeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteCustomActionTypeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteCustomActionTypeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteCustomActionTypeInput,
+    input: DeleteCustomActionTypeInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorConcurrentModificationException,
@@ -522,13 +640,13 @@ const deletePipelineOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeletePipelineInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeletePipelineInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeletePipelineInput,
+    input: DeletePipelineInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorConcurrentModificationException,
@@ -546,13 +664,13 @@ const deleteWebhookOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteWebhookInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteWebhookInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteWebhookInput,
+    input: DeleteWebhookInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorConcurrentModificationException,
@@ -570,13 +688,13 @@ const deregisterWebhookWithThirdPartyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeregisterWebhookWithThirdPartyInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeregisterWebhookWithThirdPartyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeregisterWebhookWithThirdPartyInput,
+    input: DeregisterWebhookWithThirdPartyInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorValidationException,
@@ -594,13 +712,13 @@ const disableStageTransitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisableStageTransitionInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DisableStageTransitionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisableStageTransitionInput,
+    input: DisableStageTransitionInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorPipelineNotFoundException,
@@ -619,13 +737,13 @@ const enableStageTransitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.EnableStageTransitionInput.pipe(
-        HttpApiSchema.asJson({
+      payload: EnableStageTransitionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.EnableStageTransitionInput,
+    input: EnableStageTransitionInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorPipelineNotFoundException,
@@ -644,14 +762,14 @@ const getActionTypeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetActionTypeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetActionTypeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetActionTypeInput,
-    output: Schemas.GetActionTypeOutput,
+    input: GetActionTypeInput,
+    output: GetActionTypeOutput,
     errors: [
       codePipelineErrorActionTypeNotFoundException,
       codePipelineErrorValidationException,
@@ -668,14 +786,14 @@ const getJobDetailsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetJobDetailsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetJobDetailsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetJobDetailsInput,
-    output: Schemas.GetJobDetailsOutput,
+    input: GetJobDetailsInput,
+    output: GetJobDetailsOutput,
     errors: [
       codePipelineErrorJobNotFoundException,
       codePipelineErrorValidationException,
@@ -692,14 +810,14 @@ const getPipelineOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetPipelineInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetPipelineInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetPipelineInput,
-    output: Schemas.GetPipelineOutput,
+    input: GetPipelineInput,
+    output: GetPipelineOutput,
     errors: [
       codePipelineErrorPipelineNotFoundException,
       codePipelineErrorPipelineVersionNotFoundException,
@@ -717,14 +835,14 @@ const getPipelineExecutionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetPipelineExecutionInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetPipelineExecutionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetPipelineExecutionInput,
-    output: Schemas.GetPipelineExecutionOutput,
+    input: GetPipelineExecutionInput,
+    output: GetPipelineExecutionOutput,
     errors: [
       codePipelineErrorPipelineExecutionNotFoundException,
       codePipelineErrorPipelineNotFoundException,
@@ -742,14 +860,14 @@ const getPipelineStateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetPipelineStateInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetPipelineStateInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetPipelineStateInput,
-    output: Schemas.GetPipelineStateOutput,
+    input: GetPipelineStateInput,
+    output: GetPipelineStateOutput,
     errors: [
       codePipelineErrorPipelineNotFoundException,
       codePipelineErrorValidationException,
@@ -766,14 +884,14 @@ const getThirdPartyJobDetailsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetThirdPartyJobDetailsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetThirdPartyJobDetailsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetThirdPartyJobDetailsInput,
-    output: Schemas.GetThirdPartyJobDetailsOutput,
+    input: GetThirdPartyJobDetailsInput,
+    output: GetThirdPartyJobDetailsOutput,
     errors: [
       codePipelineErrorInvalidClientTokenException,
       codePipelineErrorInvalidJobException,
@@ -796,14 +914,14 @@ const listActionExecutionsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListActionExecutionsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListActionExecutionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListActionExecutionsInput,
-    output: Schemas.ListActionExecutionsOutput,
+    input: ListActionExecutionsInput,
+    output: ListActionExecutionsOutput,
     errors: [
       codePipelineErrorInvalidNextTokenException,
       codePipelineErrorPipelineExecutionNotFoundException,
@@ -826,14 +944,14 @@ const listActionTypesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListActionTypesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListActionTypesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListActionTypesInput,
-    output: Schemas.ListActionTypesOutput,
+    input: ListActionTypesInput,
+    output: ListActionTypesOutput,
     errors: [
       codePipelineErrorInvalidNextTokenException,
       codePipelineErrorValidationException,
@@ -854,14 +972,14 @@ const listDeployActionExecutionTargetsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListDeployActionExecutionTargetsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDeployActionExecutionTargetsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListDeployActionExecutionTargetsInput,
-    output: Schemas.ListDeployActionExecutionTargetsOutput,
+    input: ListDeployActionExecutionTargetsInput,
+    output: ListDeployActionExecutionTargetsOutput,
     errors: [
       codePipelineErrorActionExecutionNotFoundException,
       codePipelineErrorInvalidNextTokenException,
@@ -884,14 +1002,14 @@ const listPipelineExecutionsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListPipelineExecutionsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListPipelineExecutionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListPipelineExecutionsInput,
-    output: Schemas.ListPipelineExecutionsOutput,
+    input: ListPipelineExecutionsInput,
+    output: ListPipelineExecutionsOutput,
     errors: [
       codePipelineErrorInvalidNextTokenException,
       codePipelineErrorPipelineNotFoundException,
@@ -913,14 +1031,14 @@ const listPipelinesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListPipelinesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListPipelinesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListPipelinesInput,
-    output: Schemas.ListPipelinesOutput,
+    input: ListPipelinesInput,
+    output: ListPipelinesOutput,
     errors: [
       codePipelineErrorInvalidNextTokenException,
       codePipelineErrorValidationException,
@@ -941,14 +1059,14 @@ const listRuleExecutionsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListRuleExecutionsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListRuleExecutionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListRuleExecutionsInput,
-    output: Schemas.ListRuleExecutionsOutput,
+    input: ListRuleExecutionsInput,
+    output: ListRuleExecutionsOutput,
     errors: [
       codePipelineErrorInvalidNextTokenException,
       codePipelineErrorPipelineExecutionNotFoundException,
@@ -967,14 +1085,14 @@ const listRuleTypesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListRuleTypesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListRuleTypesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListRuleTypesInput,
-    output: Schemas.ListRuleTypesOutput,
+    input: ListRuleTypesInput,
+    output: ListRuleTypesOutput,
     errors: [
       codePipelineErrorInvalidNextTokenException,
       codePipelineErrorValidationException,
@@ -995,14 +1113,14 @@ const listTagsForResourceOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListTagsForResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsForResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTagsForResourceInput,
-    output: Schemas.ListTagsForResourceOutput,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceOutput,
     errors: [
       codePipelineErrorInvalidArnException,
       codePipelineErrorInvalidNextTokenException,
@@ -1025,14 +1143,14 @@ const listWebhooksOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListWebhooksInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListWebhooksInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListWebhooksInput,
-    output: Schemas.ListWebhooksOutput,
+    input: ListWebhooksInput,
+    output: ListWebhooksOutput,
     errors: [
       codePipelineErrorInvalidNextTokenException,
       codePipelineErrorValidationException,
@@ -1049,13 +1167,13 @@ const overrideStageConditionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.OverrideStageConditionInput.pipe(
-        HttpApiSchema.asJson({
+      payload: OverrideStageConditionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.OverrideStageConditionInput,
+    input: OverrideStageConditionInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorConcurrentPipelineExecutionsLimitExceededException,
@@ -1078,14 +1196,14 @@ const pollForJobsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PollForJobsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PollForJobsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PollForJobsInput,
-    output: Schemas.PollForJobsOutput,
+    input: PollForJobsInput,
+    output: PollForJobsOutput,
     errors: [
       codePipelineErrorActionTypeNotFoundException,
       codePipelineErrorValidationException,
@@ -1102,14 +1220,14 @@ const pollForThirdPartyJobsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PollForThirdPartyJobsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PollForThirdPartyJobsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PollForThirdPartyJobsInput,
-    output: Schemas.PollForThirdPartyJobsOutput,
+    input: PollForThirdPartyJobsInput,
+    output: PollForThirdPartyJobsOutput,
     errors: [
       codePipelineErrorActionTypeNotFoundException,
       codePipelineErrorValidationException,
@@ -1126,14 +1244,14 @@ const putActionRevisionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutActionRevisionInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutActionRevisionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutActionRevisionInput,
-    output: Schemas.PutActionRevisionOutput,
+    input: PutActionRevisionInput,
+    output: PutActionRevisionOutput,
     errors: [
       codePipelineErrorActionNotFoundException,
       codePipelineErrorConcurrentPipelineExecutionsLimitExceededException,
@@ -1153,14 +1271,14 @@ const putApprovalResultOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutApprovalResultInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutApprovalResultInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutApprovalResultInput,
-    output: Schemas.PutApprovalResultOutput,
+    input: PutApprovalResultInput,
+    output: PutApprovalResultOutput,
     errors: [
       codePipelineErrorActionNotFoundException,
       codePipelineErrorApprovalAlreadyCompletedException,
@@ -1181,13 +1299,13 @@ const putJobFailureResultOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutJobFailureResultInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutJobFailureResultInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutJobFailureResultInput,
+    input: PutJobFailureResultInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorInvalidJobStateException,
@@ -1206,13 +1324,13 @@ const putJobSuccessResultOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutJobSuccessResultInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutJobSuccessResultInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutJobSuccessResultInput,
+    input: PutJobSuccessResultInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorInvalidJobStateException,
@@ -1232,13 +1350,13 @@ const putThirdPartyJobFailureResultOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutThirdPartyJobFailureResultInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutThirdPartyJobFailureResultInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutThirdPartyJobFailureResultInput,
+    input: PutThirdPartyJobFailureResultInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorInvalidClientTokenException,
@@ -1258,13 +1376,13 @@ const putThirdPartyJobSuccessResultOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutThirdPartyJobSuccessResultInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutThirdPartyJobSuccessResultInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutThirdPartyJobSuccessResultInput,
+    input: PutThirdPartyJobSuccessResultInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorInvalidClientTokenException,
@@ -1284,14 +1402,14 @@ const putWebhookOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutWebhookInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutWebhookInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutWebhookInput,
-    output: Schemas.PutWebhookOutput,
+    input: PutWebhookInput,
+    output: PutWebhookOutput,
     errors: [
       codePipelineErrorConcurrentModificationException,
       codePipelineErrorInvalidTagsException,
@@ -1314,13 +1432,13 @@ const registerWebhookWithThirdPartyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RegisterWebhookWithThirdPartyInput.pipe(
-        HttpApiSchema.asJson({
+      payload: RegisterWebhookWithThirdPartyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RegisterWebhookWithThirdPartyInput,
+    input: RegisterWebhookWithThirdPartyInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorValidationException,
@@ -1338,14 +1456,14 @@ const retryStageExecutionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RetryStageExecutionInput.pipe(
-        HttpApiSchema.asJson({
+      payload: RetryStageExecutionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RetryStageExecutionInput,
-    output: Schemas.RetryStageExecutionOutput,
+    input: RetryStageExecutionInput,
+    output: RetryStageExecutionOutput,
     errors: [
       codePipelineErrorConcurrentPipelineExecutionsLimitExceededException,
       codePipelineErrorNotLatestPipelineExecutionException,
@@ -1367,14 +1485,14 @@ const rollbackStageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RollbackStageInput.pipe(
-        HttpApiSchema.asJson({
+      payload: RollbackStageInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RollbackStageInput,
-    output: Schemas.RollbackStageOutput,
+    input: RollbackStageInput,
+    output: RollbackStageOutput,
     errors: [
       codePipelineErrorPipelineExecutionNotFoundException,
       codePipelineErrorPipelineExecutionOutdatedException,
@@ -1397,14 +1515,14 @@ const startPipelineExecutionOperation = () =>
     },
     idempotencyTokens: ["clientRequestToken"],
     requestFields: {
-      payload: Schemas.StartPipelineExecutionInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StartPipelineExecutionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartPipelineExecutionInput,
-    output: Schemas.StartPipelineExecutionOutput,
+    input: StartPipelineExecutionInput,
+    output: StartPipelineExecutionOutput,
     errors: [
       codePipelineErrorConcurrentPipelineExecutionsLimitExceededException,
       codePipelineErrorPipelineNotFoundException,
@@ -1423,14 +1541,14 @@ const stopPipelineExecutionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StopPipelineExecutionInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StopPipelineExecutionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StopPipelineExecutionInput,
-    output: Schemas.StopPipelineExecutionOutput,
+    input: StopPipelineExecutionInput,
+    output: StopPipelineExecutionOutput,
     errors: [
       codePipelineErrorDuplicatedStopRequestException,
       codePipelineErrorPipelineExecutionNotStoppableException,
@@ -1450,13 +1568,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TagResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: TagResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TagResourceInput,
+    input: TagResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorConcurrentModificationException,
@@ -1478,13 +1596,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UntagResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UntagResourceInput,
+    input: UntagResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorConcurrentModificationException,
@@ -1505,13 +1623,13 @@ const updateActionTypeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateActionTypeInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateActionTypeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateActionTypeInput,
+    input: UpdateActionTypeInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codePipelineErrorActionTypeNotFoundException,
@@ -1530,14 +1648,14 @@ const updatePipelineOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdatePipelineInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdatePipelineInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdatePipelineInput,
-    output: Schemas.UpdatePipelineOutput,
+    input: UpdatePipelineInput,
+    output: UpdatePipelineOutput,
     errors: [
       codePipelineErrorInvalidActionDeclarationException,
       codePipelineErrorInvalidBlockerDeclarationException,
@@ -1550,49 +1668,49 @@ const updatePipelineOperation = () =>
 
 /** Returns information about a specified job and whether that job has been received by the job worker. Used for custom actions only. */
 export const makeAcknowledgeJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(acknowledgeJobOperation()),
   );
 
 /** Confirms a job worker has received the specified job. Used for partner actions only. */
 export const makeAcknowledgeThirdPartyJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(acknowledgeThirdPartyJobOperation()),
   );
 
 /** Creates a new custom action that can be used in all pipelines associated with the Amazon Web Services account. Only used for custom actions. */
 export const makeCreateCustomActionType = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(createCustomActionTypeOperation()),
   );
 
 /** Creates a pipeline. */
 export const makeCreatePipeline = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(createPipelineOperation()),
   );
 
 /** Marks a custom action as deleted. PollForJobs for the custom action fails after the action is marked for deletion. Used for custom actions only. Success means AWS accepted the request. */
 export const makeDeleteCustomActionType = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(deleteCustomActionTypeOperation()),
   );
 
 /** Deletes the specified pipeline. Success means AWS accepted the request. */
 export const makeDeletePipeline = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(deletePipelineOperation()),
   );
 
 /** Deletes a previously created webhook by name. Deleting the webhook stops CodePipeline from starting a pipeline every time an external event occurs. The API returns successfully when trying to delete a webhook that is already deleted. If a deleted webhook is re-created by calling PutWebhook with the same name, it will have a different URL. Success means AWS accepted the request. */
 export const makeDeleteWebhook = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(deleteWebhookOperation()),
   );
 
 /** Removes the connection between the webhook that was created by CodePipeline and the external tool with events to be detected. Currently supported only for webhooks that target an action type of GitHub. Success means AWS accepted the request. */
 export const makeDeregisterWebhookWithThirdParty = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(
       deregisterWebhookWithThirdPartyOperation(),
     ),
@@ -1600,67 +1718,67 @@ export const makeDeregisterWebhookWithThirdParty = () =>
 
 /** Prevents artifacts in a pipeline from transitioning to the next stage in the pipeline. Success means AWS accepted the request. */
 export const makeDisableStageTransition = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(disableStageTransitionOperation()),
   );
 
 /** Enables artifacts in a pipeline to transition to a stage in a pipeline. Success means AWS accepted the request. */
 export const makeEnableStageTransition = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(enableStageTransitionOperation()),
   );
 
 /** Returns information about an action type created for an external provider, where the action is to be used by customers of the external provider. The action can be created with any supported integration model. */
 export const makeGetActionType = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(getActionTypeOperation()),
   );
 
 /** Returns information about a job. Used for custom actions only. */
 export const makeGetJobDetails = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(getJobDetailsOperation()),
   );
 
 /** Returns the metadata, structure, stages, and actions of a pipeline. Can be used to return the entire structure of a pipeline in JSON format, which can then be modified and used to update the pipeline structure with UpdatePipeline. */
 export const makeGetPipeline = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(getPipelineOperation()),
   );
 
 /** Returns information about an execution of a pipeline, including details about artifacts, the pipeline execution ID, and the name, version, and status of the pipeline. */
 export const makeGetPipelineExecution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(getPipelineExecutionOperation()),
   );
 
 /** Returns information about the state of a pipeline, including the stages and actions. */
 export const makeGetPipelineState = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(getPipelineStateOperation()),
   );
 
 /** Requests the details of a job for a third party action. Used for partner actions only. */
 export const makeGetThirdPartyJobDetails = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(getThirdPartyJobDetailsOperation()),
   );
 
 /** Lists the action executions that have occurred in a pipeline. This call returns one page. Use listActionExecutionsPages to read subsequent pages. */
 export const makeListActionExecutions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(listActionExecutionsOperation()),
   );
 
 /** Gets a summary of all CodePipeline action types associated with your account. This call returns one page. Use listActionTypesPages to read subsequent pages. */
 export const makeListActionTypes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(listActionTypesOperation()),
   );
 
 /** Lists the targets for the deploy action. This call returns one page. Use listDeployActionExecutionTargetsPages to read subsequent pages. */
 export const makeListDeployActionExecutionTargets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(
       listDeployActionExecutionTargetsOperation(),
     ),
@@ -1668,85 +1786,85 @@ export const makeListDeployActionExecutionTargets = () =>
 
 /** Gets a summary of the most recent executions for a pipeline. This call returns one page. Use listPipelineExecutionsPages to read subsequent pages. */
 export const makeListPipelineExecutions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(listPipelineExecutionsOperation()),
   );
 
 /** Gets a summary of all of the pipelines associated with your account. This call returns one page. Use listPipelinesPages to read subsequent pages. */
 export const makeListPipelines = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(listPipelinesOperation()),
   );
 
 /** Lists the rule executions that have occurred in a pipeline configured for conditions with rules. This call returns one page. Use listRuleExecutionsPages to read subsequent pages. */
 export const makeListRuleExecutions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(listRuleExecutionsOperation()),
   );
 
 /** Lists the rules for the condition. For more information about conditions, see Stage conditions and How do stage conditions work?.For more information about rules, see the CodePipeline rule reference. */
 export const makeListRuleTypes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(listRuleTypesOperation()),
   );
 
 /** Gets the set of key-value pairs (metadata) that are used to manage the resource. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(listTagsForResourceOperation()),
   );
 
 /** Gets a listing of all the webhooks in this Amazon Web Services Region for this account. The output lists all webhooks and includes the webhook URL and ARN and the configuration for each webhook. This call returns one page. Use listWebhooksPages to read subsequent pages. */
 export const makeListWebhooks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(listWebhooksOperation()),
   );
 
 /** Used to override a stage condition. For more information about conditions, see Stage conditions and How do stage conditions work?. Success means AWS accepted the request. */
 export const makeOverrideStageCondition = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(overrideStageConditionOperation()),
   );
 
 /** Returns information about any jobs for CodePipeline to act on. PollForJobs is valid only for action types with "Custom" in the owner field. If the action type contains AWS or ThirdParty in the owner field, the PollForJobs action returns an error. */
 export const makePollForJobs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(pollForJobsOperation()),
   );
 
 /** Determines whether there are any third party jobs for a job worker to act on. Used for partner actions only. */
 export const makePollForThirdPartyJobs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(pollForThirdPartyJobsOperation()),
   );
 
 /** Provides information to CodePipeline about new revisions to a source. */
 export const makePutActionRevision = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(putActionRevisionOperation()),
   );
 
 /** Provides the response to a manual approval request to CodePipeline. Valid responses include Approved and Rejected. */
 export const makePutApprovalResult = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(putApprovalResultOperation()),
   );
 
 /** Represents the failure of a job as returned to the pipeline by a job worker. Used for custom actions only. Success means AWS accepted the request. */
 export const makePutJobFailureResult = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(putJobFailureResultOperation()),
   );
 
 /** Represents the success of a job as returned to the pipeline by a job worker. Used for custom actions only. Success means AWS accepted the request. */
 export const makePutJobSuccessResult = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(putJobSuccessResultOperation()),
   );
 
 /** Represents the failure of a third party job as returned to the pipeline by a job worker. Used for partner actions only. Success means AWS accepted the request. */
 export const makePutThirdPartyJobFailureResult = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(
       putThirdPartyJobFailureResultOperation(),
     ),
@@ -1754,7 +1872,7 @@ export const makePutThirdPartyJobFailureResult = () =>
 
 /** Represents the success of a third party job as returned to the pipeline by a job worker. Used for partner actions only. Success means AWS accepted the request. */
 export const makePutThirdPartyJobSuccessResult = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(
       putThirdPartyJobSuccessResultOperation(),
     ),
@@ -1762,13 +1880,13 @@ export const makePutThirdPartyJobSuccessResult = () =>
 
 /** Defines a webhook and returns a unique webhook URL generated by CodePipeline. This URL can be supplied to third party source hosting providers to call every time there's a code change. When CodePipeline receives a POST request on this URL, the pipeline defined in the webhook is started as long as the POST request satisfied the authentication and filtering requirements supplied when defining the webhook. RegisterWebhookWithThirdParty and DeregisterWebhookWithThirdParty APIs can be used to automatically configure supported third parties to call the generated webhook URL. */
 export const makePutWebhook = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(putWebhookOperation()),
   );
 
 /** Configures a connection between the webhook that was created and the external tool with events to be detected. Success means AWS accepted the request. */
 export const makeRegisterWebhookWithThirdParty = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(
       registerWebhookWithThirdPartyOperation(),
     ),
@@ -1776,207 +1894,199 @@ export const makeRegisterWebhookWithThirdParty = () =>
 
 /** You can retry a stage that has failed without having to run a pipeline again from the beginning. You do this by either retrying the failed actions in a stage or by retrying all actions in the stage starting from the first action in the stage. When you retry the failed actions in a stage, all actions that are still in progress continue working, and failed actions are triggered again. When you retry a failed stage from the first action in the stage, the stage cannot have any actions in progress. Before a stage can be retried, it must either have all actions failed or some actions failed and some succeeded. */
 export const makeRetryStageExecution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(retryStageExecutionOperation()),
   );
 
 /** Rolls back a stage execution. */
 export const makeRollbackStage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(rollbackStageOperation()),
   );
 
 /** Starts the specified pipeline. Specifically, it begins processing the latest commit to the source location specified as part of the pipeline. */
 export const makeStartPipelineExecution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(startPipelineExecutionOperation()),
   );
 
 /** Stops the specified pipeline execution. You choose to either stop the pipeline execution by completing in-progress actions without starting subsequent actions, or by abandoning in-progress actions. While completing or abandoning in-progress actions, the pipeline execution is in a Stopping state. After all in-progress actions are completed or abandoned, the pipeline execution is in a Stopped state. */
 export const makeStopPipelineExecution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(stopPipelineExecutionOperation()),
   );
 
 /** Adds to or modifies the tags of the given resource. Tags are metadata that can be used to manage a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(tagResourceOperation()),
   );
 
 /** Removes tags from an Amazon Web Services resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(untagResourceOperation()),
   );
 
 /** Updates an action type that was created with any supported integration model, where the action type is to be used by customers of the action type provider. Use a JSON file with the action definition and UpdateActionType to provide the full structure. Success means AWS accepted the request. */
 export const makeUpdateActionType = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(updateActionTypeOperation()),
   );
 
 /** Updates a specified pipeline with edits or changes to its structure. Use a JSON file with the pipeline structure and UpdatePipeline to provide the full structure of the pipeline. Updating the pipeline increases the version number of the pipeline by 1. */
 export const makeUpdatePipeline = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codePipelineService)(updatePipelineOperation()),
   );
 
 /** The makeCodePipelineClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeCodePipelineClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(codePipelineService);
-    const bindOperationPages = aws.bindOperationPages(codePipelineService);
-    const listActionExecutionsOperationDefinition =
-      listActionExecutionsOperation();
-    const listActionTypesOperationDefinition = listActionTypesOperation();
-    const listDeployActionExecutionTargetsOperationDefinition =
-      listDeployActionExecutionTargetsOperation();
-    const listPipelineExecutionsOperationDefinition =
-      listPipelineExecutionsOperation();
-    const listPipelinesOperationDefinition = listPipelinesOperation();
-    const listRuleExecutionsOperationDefinition = listRuleExecutionsOperation();
-    const listTagsForResourceOperationDefinition =
-      listTagsForResourceOperation();
-    const listWebhooksOperationDefinition = listWebhooksOperation();
-    return {
-      /** Returns information about a specified job and whether that job has been received by the job worker. Used for custom actions only. */
-      acknowledgeJob: bindOperation(acknowledgeJobOperation()),
-      /** Confirms a job worker has received the specified job. Used for partner actions only. */
-      acknowledgeThirdPartyJob: bindOperation(
-        acknowledgeThirdPartyJobOperation(),
-      ),
-      /** Creates a new custom action that can be used in all pipelines associated with the Amazon Web Services account. Only used for custom actions. */
-      createCustomActionType: bindOperation(createCustomActionTypeOperation()),
-      /** Creates a pipeline. */
-      createPipeline: bindOperation(createPipelineOperation()),
-      /** Marks a custom action as deleted. PollForJobs for the custom action fails after the action is marked for deletion. Used for custom actions only. Success means AWS accepted the request. */
-      deleteCustomActionType: bindOperation(deleteCustomActionTypeOperation()),
-      /** Deletes the specified pipeline. Success means AWS accepted the request. */
-      deletePipeline: bindOperation(deletePipelineOperation()),
-      /** Deletes a previously created webhook by name. Deleting the webhook stops CodePipeline from starting a pipeline every time an external event occurs. The API returns successfully when trying to delete a webhook that is already deleted. If a deleted webhook is re-created by calling PutWebhook with the same name, it will have a different URL. Success means AWS accepted the request. */
-      deleteWebhook: bindOperation(deleteWebhookOperation()),
-      /** Removes the connection between the webhook that was created by CodePipeline and the external tool with events to be detected. Currently supported only for webhooks that target an action type of GitHub. Success means AWS accepted the request. */
-      deregisterWebhookWithThirdParty: bindOperation(
-        deregisterWebhookWithThirdPartyOperation(),
-      ),
-      /** Prevents artifacts in a pipeline from transitioning to the next stage in the pipeline. Success means AWS accepted the request. */
-      disableStageTransition: bindOperation(disableStageTransitionOperation()),
-      /** Enables artifacts in a pipeline to transition to a stage in a pipeline. Success means AWS accepted the request. */
-      enableStageTransition: bindOperation(enableStageTransitionOperation()),
-      /** Returns information about an action type created for an external provider, where the action is to be used by customers of the external provider. The action can be created with any supported integration model. */
-      getActionType: bindOperation(getActionTypeOperation()),
-      /** Returns information about a job. Used for custom actions only. */
-      getJobDetails: bindOperation(getJobDetailsOperation()),
-      /** Returns the metadata, structure, stages, and actions of a pipeline. Can be used to return the entire structure of a pipeline in JSON format, which can then be modified and used to update the pipeline structure with UpdatePipeline. */
-      getPipeline: bindOperation(getPipelineOperation()),
-      /** Returns information about an execution of a pipeline, including details about artifacts, the pipeline execution ID, and the name, version, and status of the pipeline. */
-      getPipelineExecution: bindOperation(getPipelineExecutionOperation()),
-      /** Returns information about the state of a pipeline, including the stages and actions. */
-      getPipelineState: bindOperation(getPipelineStateOperation()),
-      /** Requests the details of a job for a third party action. Used for partner actions only. */
-      getThirdPartyJobDetails: bindOperation(
-        getThirdPartyJobDetailsOperation(),
-      ),
-      /** Lists the action executions that have occurred in a pipeline. This call returns one page. Use listActionExecutionsPages to read subsequent pages. */
-      listActionExecutions: bindOperation(
-        listActionExecutionsOperationDefinition,
-      ),
-      /** Gets a summary of all CodePipeline action types associated with your account. This call returns one page. Use listActionTypesPages to read subsequent pages. */
-      listActionTypes: bindOperation(listActionTypesOperationDefinition),
-      /** Lists the targets for the deploy action. This call returns one page. Use listDeployActionExecutionTargetsPages to read subsequent pages. */
-      listDeployActionExecutionTargets: bindOperation(
-        listDeployActionExecutionTargetsOperationDefinition,
-      ),
-      /** Gets a summary of the most recent executions for a pipeline. This call returns one page. Use listPipelineExecutionsPages to read subsequent pages. */
-      listPipelineExecutions: bindOperation(
-        listPipelineExecutionsOperationDefinition,
-      ),
-      /** Gets a summary of all of the pipelines associated with your account. This call returns one page. Use listPipelinesPages to read subsequent pages. */
-      listPipelines: bindOperation(listPipelinesOperationDefinition),
-      /** Lists the rule executions that have occurred in a pipeline configured for conditions with rules. This call returns one page. Use listRuleExecutionsPages to read subsequent pages. */
-      listRuleExecutions: bindOperation(listRuleExecutionsOperationDefinition),
-      /** Lists the rules for the condition. For more information about conditions, see Stage conditions and How do stage conditions work?.For more information about rules, see the CodePipeline rule reference. */
-      listRuleTypes: bindOperation(listRuleTypesOperation()),
-      /** Gets the set of key-value pairs (metadata) that are used to manage the resource. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
-      listTagsForResource: bindOperation(
-        listTagsForResourceOperationDefinition,
-      ),
-      /** Gets a listing of all the webhooks in this Amazon Web Services Region for this account. The output lists all webhooks and includes the webhook URL and ARN and the configuration for each webhook. This call returns one page. Use listWebhooksPages to read subsequent pages. */
-      listWebhooks: bindOperation(listWebhooksOperationDefinition),
-      /** Used to override a stage condition. For more information about conditions, see Stage conditions and How do stage conditions work?. Success means AWS accepted the request. */
-      overrideStageCondition: bindOperation(overrideStageConditionOperation()),
-      /** Returns information about any jobs for CodePipeline to act on. PollForJobs is valid only for action types with "Custom" in the owner field. If the action type contains AWS or ThirdParty in the owner field, the PollForJobs action returns an error. */
-      pollForJobs: bindOperation(pollForJobsOperation()),
-      /** Determines whether there are any third party jobs for a job worker to act on. Used for partner actions only. */
-      pollForThirdPartyJobs: bindOperation(pollForThirdPartyJobsOperation()),
-      /** Provides information to CodePipeline about new revisions to a source. */
-      putActionRevision: bindOperation(putActionRevisionOperation()),
-      /** Provides the response to a manual approval request to CodePipeline. Valid responses include Approved and Rejected. */
-      putApprovalResult: bindOperation(putApprovalResultOperation()),
-      /** Represents the failure of a job as returned to the pipeline by a job worker. Used for custom actions only. Success means AWS accepted the request. */
-      putJobFailureResult: bindOperation(putJobFailureResultOperation()),
-      /** Represents the success of a job as returned to the pipeline by a job worker. Used for custom actions only. Success means AWS accepted the request. */
-      putJobSuccessResult: bindOperation(putJobSuccessResultOperation()),
-      /** Represents the failure of a third party job as returned to the pipeline by a job worker. Used for partner actions only. Success means AWS accepted the request. */
-      putThirdPartyJobFailureResult: bindOperation(
-        putThirdPartyJobFailureResultOperation(),
-      ),
-      /** Represents the success of a third party job as returned to the pipeline by a job worker. Used for partner actions only. Success means AWS accepted the request. */
-      putThirdPartyJobSuccessResult: bindOperation(
-        putThirdPartyJobSuccessResultOperation(),
-      ),
-      /** Defines a webhook and returns a unique webhook URL generated by CodePipeline. This URL can be supplied to third party source hosting providers to call every time there's a code change. When CodePipeline receives a POST request on this URL, the pipeline defined in the webhook is started as long as the POST request satisfied the authentication and filtering requirements supplied when defining the webhook. RegisterWebhookWithThirdParty and DeregisterWebhookWithThirdParty APIs can be used to automatically configure supported third parties to call the generated webhook URL. */
-      putWebhook: bindOperation(putWebhookOperation()),
-      /** Configures a connection between the webhook that was created and the external tool with events to be detected. Success means AWS accepted the request. */
-      registerWebhookWithThirdParty: bindOperation(
-        registerWebhookWithThirdPartyOperation(),
-      ),
-      /** You can retry a stage that has failed without having to run a pipeline again from the beginning. You do this by either retrying the failed actions in a stage or by retrying all actions in the stage starting from the first action in the stage. When you retry the failed actions in a stage, all actions that are still in progress continue working, and failed actions are triggered again. When you retry a failed stage from the first action in the stage, the stage cannot have any actions in progress. Before a stage can be retried, it must either have all actions failed or some actions failed and some succeeded. */
-      retryStageExecution: bindOperation(retryStageExecutionOperation()),
-      /** Rolls back a stage execution. */
-      rollbackStage: bindOperation(rollbackStageOperation()),
-      /** Starts the specified pipeline. Specifically, it begins processing the latest commit to the source location specified as part of the pipeline. */
-      startPipelineExecution: bindOperation(startPipelineExecutionOperation()),
-      /** Stops the specified pipeline execution. You choose to either stop the pipeline execution by completing in-progress actions without starting subsequent actions, or by abandoning in-progress actions. While completing or abandoning in-progress actions, the pipeline execution is in a Stopping state. After all in-progress actions are completed or abandoned, the pipeline execution is in a Stopped state. */
-      stopPipelineExecution: bindOperation(stopPipelineExecutionOperation()),
-      /** Adds to or modifies the tags of the given resource. Tags are metadata that can be used to manage a resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes tags from an Amazon Web Services resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates an action type that was created with any supported integration model, where the action type is to be used by customers of the action type provider. Use a JSON file with the action definition and UpdateActionType to provide the full structure. Success means AWS accepted the request. */
-      updateActionType: bindOperation(updateActionTypeOperation()),
-      /** Updates a specified pipeline with edits or changes to its structure. Use a JSON file with the pipeline structure and UpdatePipeline to provide the full structure of the pipeline. Updating the pipeline increases the version number of the pipeline by 1. */
-      updatePipeline: bindOperation(updatePipelineOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listActionExecutionsPages: bindOperationPages(
-        listActionExecutionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listActionTypesPages: bindOperationPages(
-        listActionTypesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDeployActionExecutionTargetsPages: bindOperationPages(
-        listDeployActionExecutionTargetsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listPipelineExecutionsPages: bindOperationPages(
-        listPipelineExecutionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listPipelinesPages: bindOperationPages(listPipelinesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRuleExecutionsPages: bindOperationPages(
-        listRuleExecutionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTagsForResourcePages: bindOperationPages(
-        listTagsForResourceOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listWebhooksPages: bindOperationPages(listWebhooksOperationDefinition),
-    };
-  },
-);
+export const makeCodePipelineClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(codePipelineService);
+  const bindOperationPages = aws.bindOperationPages(codePipelineService);
+  const listActionExecutionsOperationDefinition =
+    listActionExecutionsOperation();
+  const listActionTypesOperationDefinition = listActionTypesOperation();
+  const listDeployActionExecutionTargetsOperationDefinition =
+    listDeployActionExecutionTargetsOperation();
+  const listPipelineExecutionsOperationDefinition =
+    listPipelineExecutionsOperation();
+  const listPipelinesOperationDefinition = listPipelinesOperation();
+  const listRuleExecutionsOperationDefinition = listRuleExecutionsOperation();
+  const listTagsForResourceOperationDefinition = listTagsForResourceOperation();
+  const listWebhooksOperationDefinition = listWebhooksOperation();
+  return {
+    /** Returns information about a specified job and whether that job has been received by the job worker. Used for custom actions only. */
+    acknowledgeJob: bindOperation(acknowledgeJobOperation()),
+    /** Confirms a job worker has received the specified job. Used for partner actions only. */
+    acknowledgeThirdPartyJob: bindOperation(
+      acknowledgeThirdPartyJobOperation(),
+    ),
+    /** Creates a new custom action that can be used in all pipelines associated with the Amazon Web Services account. Only used for custom actions. */
+    createCustomActionType: bindOperation(createCustomActionTypeOperation()),
+    /** Creates a pipeline. */
+    createPipeline: bindOperation(createPipelineOperation()),
+    /** Marks a custom action as deleted. PollForJobs for the custom action fails after the action is marked for deletion. Used for custom actions only. Success means AWS accepted the request. */
+    deleteCustomActionType: bindOperation(deleteCustomActionTypeOperation()),
+    /** Deletes the specified pipeline. Success means AWS accepted the request. */
+    deletePipeline: bindOperation(deletePipelineOperation()),
+    /** Deletes a previously created webhook by name. Deleting the webhook stops CodePipeline from starting a pipeline every time an external event occurs. The API returns successfully when trying to delete a webhook that is already deleted. If a deleted webhook is re-created by calling PutWebhook with the same name, it will have a different URL. Success means AWS accepted the request. */
+    deleteWebhook: bindOperation(deleteWebhookOperation()),
+    /** Removes the connection between the webhook that was created by CodePipeline and the external tool with events to be detected. Currently supported only for webhooks that target an action type of GitHub. Success means AWS accepted the request. */
+    deregisterWebhookWithThirdParty: bindOperation(
+      deregisterWebhookWithThirdPartyOperation(),
+    ),
+    /** Prevents artifacts in a pipeline from transitioning to the next stage in the pipeline. Success means AWS accepted the request. */
+    disableStageTransition: bindOperation(disableStageTransitionOperation()),
+    /** Enables artifacts in a pipeline to transition to a stage in a pipeline. Success means AWS accepted the request. */
+    enableStageTransition: bindOperation(enableStageTransitionOperation()),
+    /** Returns information about an action type created for an external provider, where the action is to be used by customers of the external provider. The action can be created with any supported integration model. */
+    getActionType: bindOperation(getActionTypeOperation()),
+    /** Returns information about a job. Used for custom actions only. */
+    getJobDetails: bindOperation(getJobDetailsOperation()),
+    /** Returns the metadata, structure, stages, and actions of a pipeline. Can be used to return the entire structure of a pipeline in JSON format, which can then be modified and used to update the pipeline structure with UpdatePipeline. */
+    getPipeline: bindOperation(getPipelineOperation()),
+    /** Returns information about an execution of a pipeline, including details about artifacts, the pipeline execution ID, and the name, version, and status of the pipeline. */
+    getPipelineExecution: bindOperation(getPipelineExecutionOperation()),
+    /** Returns information about the state of a pipeline, including the stages and actions. */
+    getPipelineState: bindOperation(getPipelineStateOperation()),
+    /** Requests the details of a job for a third party action. Used for partner actions only. */
+    getThirdPartyJobDetails: bindOperation(getThirdPartyJobDetailsOperation()),
+    /** Lists the action executions that have occurred in a pipeline. This call returns one page. Use listActionExecutionsPages to read subsequent pages. */
+    listActionExecutions: bindOperation(
+      listActionExecutionsOperationDefinition,
+    ),
+    /** Gets a summary of all CodePipeline action types associated with your account. This call returns one page. Use listActionTypesPages to read subsequent pages. */
+    listActionTypes: bindOperation(listActionTypesOperationDefinition),
+    /** Lists the targets for the deploy action. This call returns one page. Use listDeployActionExecutionTargetsPages to read subsequent pages. */
+    listDeployActionExecutionTargets: bindOperation(
+      listDeployActionExecutionTargetsOperationDefinition,
+    ),
+    /** Gets a summary of the most recent executions for a pipeline. This call returns one page. Use listPipelineExecutionsPages to read subsequent pages. */
+    listPipelineExecutions: bindOperation(
+      listPipelineExecutionsOperationDefinition,
+    ),
+    /** Gets a summary of all of the pipelines associated with your account. This call returns one page. Use listPipelinesPages to read subsequent pages. */
+    listPipelines: bindOperation(listPipelinesOperationDefinition),
+    /** Lists the rule executions that have occurred in a pipeline configured for conditions with rules. This call returns one page. Use listRuleExecutionsPages to read subsequent pages. */
+    listRuleExecutions: bindOperation(listRuleExecutionsOperationDefinition),
+    /** Lists the rules for the condition. For more information about conditions, see Stage conditions and How do stage conditions work?.For more information about rules, see the CodePipeline rule reference. */
+    listRuleTypes: bindOperation(listRuleTypesOperation()),
+    /** Gets the set of key-value pairs (metadata) that are used to manage the resource. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
+    listTagsForResource: bindOperation(listTagsForResourceOperationDefinition),
+    /** Gets a listing of all the webhooks in this Amazon Web Services Region for this account. The output lists all webhooks and includes the webhook URL and ARN and the configuration for each webhook. This call returns one page. Use listWebhooksPages to read subsequent pages. */
+    listWebhooks: bindOperation(listWebhooksOperationDefinition),
+    /** Used to override a stage condition. For more information about conditions, see Stage conditions and How do stage conditions work?. Success means AWS accepted the request. */
+    overrideStageCondition: bindOperation(overrideStageConditionOperation()),
+    /** Returns information about any jobs for CodePipeline to act on. PollForJobs is valid only for action types with "Custom" in the owner field. If the action type contains AWS or ThirdParty in the owner field, the PollForJobs action returns an error. */
+    pollForJobs: bindOperation(pollForJobsOperation()),
+    /** Determines whether there are any third party jobs for a job worker to act on. Used for partner actions only. */
+    pollForThirdPartyJobs: bindOperation(pollForThirdPartyJobsOperation()),
+    /** Provides information to CodePipeline about new revisions to a source. */
+    putActionRevision: bindOperation(putActionRevisionOperation()),
+    /** Provides the response to a manual approval request to CodePipeline. Valid responses include Approved and Rejected. */
+    putApprovalResult: bindOperation(putApprovalResultOperation()),
+    /** Represents the failure of a job as returned to the pipeline by a job worker. Used for custom actions only. Success means AWS accepted the request. */
+    putJobFailureResult: bindOperation(putJobFailureResultOperation()),
+    /** Represents the success of a job as returned to the pipeline by a job worker. Used for custom actions only. Success means AWS accepted the request. */
+    putJobSuccessResult: bindOperation(putJobSuccessResultOperation()),
+    /** Represents the failure of a third party job as returned to the pipeline by a job worker. Used for partner actions only. Success means AWS accepted the request. */
+    putThirdPartyJobFailureResult: bindOperation(
+      putThirdPartyJobFailureResultOperation(),
+    ),
+    /** Represents the success of a third party job as returned to the pipeline by a job worker. Used for partner actions only. Success means AWS accepted the request. */
+    putThirdPartyJobSuccessResult: bindOperation(
+      putThirdPartyJobSuccessResultOperation(),
+    ),
+    /** Defines a webhook and returns a unique webhook URL generated by CodePipeline. This URL can be supplied to third party source hosting providers to call every time there's a code change. When CodePipeline receives a POST request on this URL, the pipeline defined in the webhook is started as long as the POST request satisfied the authentication and filtering requirements supplied when defining the webhook. RegisterWebhookWithThirdParty and DeregisterWebhookWithThirdParty APIs can be used to automatically configure supported third parties to call the generated webhook URL. */
+    putWebhook: bindOperation(putWebhookOperation()),
+    /** Configures a connection between the webhook that was created and the external tool with events to be detected. Success means AWS accepted the request. */
+    registerWebhookWithThirdParty: bindOperation(
+      registerWebhookWithThirdPartyOperation(),
+    ),
+    /** You can retry a stage that has failed without having to run a pipeline again from the beginning. You do this by either retrying the failed actions in a stage or by retrying all actions in the stage starting from the first action in the stage. When you retry the failed actions in a stage, all actions that are still in progress continue working, and failed actions are triggered again. When you retry a failed stage from the first action in the stage, the stage cannot have any actions in progress. Before a stage can be retried, it must either have all actions failed or some actions failed and some succeeded. */
+    retryStageExecution: bindOperation(retryStageExecutionOperation()),
+    /** Rolls back a stage execution. */
+    rollbackStage: bindOperation(rollbackStageOperation()),
+    /** Starts the specified pipeline. Specifically, it begins processing the latest commit to the source location specified as part of the pipeline. */
+    startPipelineExecution: bindOperation(startPipelineExecutionOperation()),
+    /** Stops the specified pipeline execution. You choose to either stop the pipeline execution by completing in-progress actions without starting subsequent actions, or by abandoning in-progress actions. While completing or abandoning in-progress actions, the pipeline execution is in a Stopping state. After all in-progress actions are completed or abandoned, the pipeline execution is in a Stopped state. */
+    stopPipelineExecution: bindOperation(stopPipelineExecutionOperation()),
+    /** Adds to or modifies the tags of the given resource. Tags are metadata that can be used to manage a resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes tags from an Amazon Web Services resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates an action type that was created with any supported integration model, where the action type is to be used by customers of the action type provider. Use a JSON file with the action definition and UpdateActionType to provide the full structure. Success means AWS accepted the request. */
+    updateActionType: bindOperation(updateActionTypeOperation()),
+    /** Updates a specified pipeline with edits or changes to its structure. Use a JSON file with the pipeline structure and UpdatePipeline to provide the full structure of the pipeline. Updating the pipeline increases the version number of the pipeline by 1. */
+    updatePipeline: bindOperation(updatePipelineOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listActionExecutionsPages: bindOperationPages(
+      listActionExecutionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listActionTypesPages: bindOperationPages(
+      listActionTypesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDeployActionExecutionTargetsPages: bindOperationPages(
+      listDeployActionExecutionTargetsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPipelineExecutionsPages: bindOperationPages(
+      listPipelineExecutionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPipelinesPages: bindOperationPages(listPipelinesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRuleExecutionsPages: bindOperationPages(
+      listRuleExecutionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTagsForResourcePages: bindOperationPages(
+      listTagsForResourceOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listWebhooksPages: bindOperationPages(listWebhooksOperationDefinition),
+  };
+});

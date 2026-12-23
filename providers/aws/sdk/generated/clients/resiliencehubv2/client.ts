@@ -3,159 +3,177 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  CreateAssertionRequest as Schemas_CreateAssertionRequest,
-  CreateAssertionResponseContent as Schemas_CreateAssertionResponseContent,
-  CreateInputSourceRequest as Schemas_CreateInputSourceRequest,
-  CreateInputSourceResponseContent as Schemas_CreateInputSourceResponseContent,
-  CreatePolicyRequest as Schemas_CreatePolicyRequest,
-  CreatePolicyResponseContent as Schemas_CreatePolicyResponseContent,
-  CreateReportRequest as Schemas_CreateReportRequest,
-  CreateReportResponseContent as Schemas_CreateReportResponseContent,
-  CreateServiceFunctionRequest as Schemas_CreateServiceFunctionRequest,
-  CreateServiceFunctionResourcesRequest as Schemas_CreateServiceFunctionResourcesRequest,
-  CreateServiceFunctionResourcesResponseContent as Schemas_CreateServiceFunctionResourcesResponseContent,
-  CreateServiceFunctionResponseContent as Schemas_CreateServiceFunctionResponseContent,
-  CreateServiceRequest as Schemas_CreateServiceRequest,
-  CreateServiceResponseContent as Schemas_CreateServiceResponseContent,
-  CreateSystemRequest as Schemas_CreateSystemRequest,
-  CreateSystemResponseContent as Schemas_CreateSystemResponseContent,
-  CreateTestRequest as Schemas_CreateTestRequest,
-  CreateTestResponseContent as Schemas_CreateTestResponseContent,
-  CreateUserJourneyRequest as Schemas_CreateUserJourneyRequest,
-  CreateUserJourneyResponseContent as Schemas_CreateUserJourneyResponseContent,
-  DeleteAssertionRequest as Schemas_DeleteAssertionRequest,
-  DeleteAssertionResponseContent as Schemas_DeleteAssertionResponseContent,
-  DeleteInputSourceRequest as Schemas_DeleteInputSourceRequest,
-  DeleteInputSourceResponseContent as Schemas_DeleteInputSourceResponseContent,
-  DeletePolicyRequest as Schemas_DeletePolicyRequest,
-  DeletePolicyResponseContent as Schemas_DeletePolicyResponseContent,
-  DeleteServiceFunctionRequest as Schemas_DeleteServiceFunctionRequest,
-  DeleteServiceFunctionResourcesRequest as Schemas_DeleteServiceFunctionResourcesRequest,
-  DeleteServiceFunctionResourcesResponseContent as Schemas_DeleteServiceFunctionResourcesResponseContent,
-  DeleteServiceFunctionResponseContent as Schemas_DeleteServiceFunctionResponseContent,
-  DeleteServiceRequest as Schemas_DeleteServiceRequest,
-  DeleteServiceResponseContent as Schemas_DeleteServiceResponseContent,
-  DeleteSystemRequest as Schemas_DeleteSystemRequest,
-  DeleteSystemResponseContent as Schemas_DeleteSystemResponseContent,
-  DeleteTestRequest as Schemas_DeleteTestRequest,
-  DeleteTestResponseContent as Schemas_DeleteTestResponseContent,
-  DeleteTestSourcesRequest as Schemas_DeleteTestSourcesRequest,
-  DeleteUserJourneyRequest as Schemas_DeleteUserJourneyRequest,
-  DeleteUserJourneyResponseContent as Schemas_DeleteUserJourneyResponseContent,
-  GetDependencyInsightsRequest as Schemas_GetDependencyInsightsRequest,
-  GetDependencyInsightsResponseContent as Schemas_GetDependencyInsightsResponseContent,
-  GetFailureModeFindingRequest as Schemas_GetFailureModeFindingRequest,
-  GetFailureModeFindingResponseContent as Schemas_GetFailureModeFindingResponseContent,
-  GetPolicyRequest as Schemas_GetPolicyRequest,
-  GetPolicyResponseContent as Schemas_GetPolicyResponseContent,
-  GetServiceRequest as Schemas_GetServiceRequest,
-  GetServiceResponseContent as Schemas_GetServiceResponseContent,
-  GetSystemRequest as Schemas_GetSystemRequest,
-  GetSystemResponseContent as Schemas_GetSystemResponseContent,
-  GetTestRequest as Schemas_GetTestRequest,
-  GetTestResponseContent as Schemas_GetTestResponseContent,
-  GetTestRunRequest as Schemas_GetTestRunRequest,
-  GetTestRunResponseContent as Schemas_GetTestRunResponseContent,
-  GetTestTemplateRequest as Schemas_GetTestTemplateRequest,
-  GetTestTemplateResponseContent as Schemas_GetTestTemplateResponseContent,
-  GetUserJourneyRequest as Schemas_GetUserJourneyRequest,
-  GetUserJourneyResponseContent as Schemas_GetUserJourneyResponseContent,
-  ImportAppRequest as Schemas_ImportAppRequest,
-  ImportAppResponseContent as Schemas_ImportAppResponseContent,
-  ImportPolicyRequest as Schemas_ImportPolicyRequest,
-  ImportPolicyResponseContent as Schemas_ImportPolicyResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListAssertionsRequest as Schemas_ListAssertionsRequest,
-  ListAssertionsResponseContent as Schemas_ListAssertionsResponseContent,
-  ListDependenciesRequest as Schemas_ListDependenciesRequest,
-  ListDependenciesResponseContent as Schemas_ListDependenciesResponseContent,
-  ListFailureModeAssessmentsRequest as Schemas_ListFailureModeAssessmentsRequest,
-  ListFailureModeAssessmentsResponseContent as Schemas_ListFailureModeAssessmentsResponseContent,
-  ListFailureModeFindingsRequest as Schemas_ListFailureModeFindingsRequest,
-  ListFailureModeFindingsResponseContent as Schemas_ListFailureModeFindingsResponseContent,
-  ListInputSourcesRequest as Schemas_ListInputSourcesRequest,
-  ListInputSourcesResponseContent as Schemas_ListInputSourcesResponseContent,
-  ListPoliciesRequest as Schemas_ListPoliciesRequest,
-  ListPoliciesResponseContent as Schemas_ListPoliciesResponseContent,
-  ListPolicyEventsRequest as Schemas_ListPolicyEventsRequest,
-  ListPolicyEventsResponseContent as Schemas_ListPolicyEventsResponseContent,
-  ListReportsRequest as Schemas_ListReportsRequest,
-  ListReportsResponseContent as Schemas_ListReportsResponseContent,
-  ListResolvedTestRunTargetResourcesRequest as Schemas_ListResolvedTestRunTargetResourcesRequest,
-  ListResolvedTestRunTargetResourcesResponseContent as Schemas_ListResolvedTestRunTargetResourcesResponseContent,
-  ListResourcesRequest as Schemas_ListResourcesRequest,
-  ListResourcesResponseContent as Schemas_ListResourcesResponseContent,
-  ListServiceEventsRequest as Schemas_ListServiceEventsRequest,
-  ListServiceEventsResponseContent as Schemas_ListServiceEventsResponseContent,
-  ListServiceFunctionsRequest as Schemas_ListServiceFunctionsRequest,
-  ListServiceFunctionsResponseContent as Schemas_ListServiceFunctionsResponseContent,
-  ListServicesRequest as Schemas_ListServicesRequest,
-  ListServicesResponseContent as Schemas_ListServicesResponseContent,
-  ListServiceTopologyEdgesRequest as Schemas_ListServiceTopologyEdgesRequest,
-  ListServiceTopologyEdgesResponseContent as Schemas_ListServiceTopologyEdgesResponseContent,
-  ListSystemEventsRequest as Schemas_ListSystemEventsRequest,
-  ListSystemEventsResponseContent as Schemas_ListSystemEventsResponseContent,
-  ListSystemsRequest as Schemas_ListSystemsRequest,
-  ListSystemsResponseContent as Schemas_ListSystemsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListTestRunDependenciesRequest as Schemas_ListTestRunDependenciesRequest,
-  ListTestRunDependenciesResponseContent as Schemas_ListTestRunDependenciesResponseContent,
-  ListTestRunEventsRequest as Schemas_ListTestRunEventsRequest,
-  ListTestRunEventsResponseContent as Schemas_ListTestRunEventsResponseContent,
-  ListTestRunSourceEventsRequest as Schemas_ListTestRunSourceEventsRequest,
-  ListTestRunSourceEventsResponseContent as Schemas_ListTestRunSourceEventsResponseContent,
-  ListTestRunSourcesRequest as Schemas_ListTestRunSourcesRequest,
-  ListTestRunSourcesResponseContent as Schemas_ListTestRunSourcesResponseContent,
-  ListTestRunsRequest as Schemas_ListTestRunsRequest,
-  ListTestRunsResponseContent as Schemas_ListTestRunsResponseContent,
-  ListTestSourcesRequest as Schemas_ListTestSourcesRequest,
-  ListTestSourcesResponseContent as Schemas_ListTestSourcesResponseContent,
-  ListTestsRequest as Schemas_ListTestsRequest,
-  ListTestsResponseContent as Schemas_ListTestsResponseContent,
-  ListTestTemplatesRequest as Schemas_ListTestTemplatesRequest,
-  ListTestTemplatesResponseContent as Schemas_ListTestTemplatesResponseContent,
-  ListUserJourneysRequest as Schemas_ListUserJourneysRequest,
-  ListUserJourneysResponseContent as Schemas_ListUserJourneysResponseContent,
-  PutTestSourcesRequest as Schemas_PutTestSourcesRequest,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartDependencyInsightsRequest as Schemas_StartDependencyInsightsRequest,
-  StartDependencyInsightsResponseContent as Schemas_StartDependencyInsightsResponseContent,
-  StartFailureModeAssessmentRequest as Schemas_StartFailureModeAssessmentRequest,
-  StartFailureModeAssessmentResponseContent as Schemas_StartFailureModeAssessmentResponseContent,
-  StartTestRunRequest as Schemas_StartTestRunRequest,
-  StartTestRunResponseContent as Schemas_StartTestRunResponseContent,
-  StopTestRunRequest as Schemas_StopTestRunRequest,
-  StopTestRunResponseContent as Schemas_StopTestRunResponseContent,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateAssertionRequest as Schemas_UpdateAssertionRequest,
-  UpdateAssertionResponseContent as Schemas_UpdateAssertionResponseContent,
-  UpdateDependencyRequest as Schemas_UpdateDependencyRequest,
-  UpdateDependencyResponseContent as Schemas_UpdateDependencyResponseContent,
-  UpdateFailureModeFindingRequest as Schemas_UpdateFailureModeFindingRequest,
-  UpdateFailureModeFindingResponseContent as Schemas_UpdateFailureModeFindingResponseContent,
-  UpdatePolicyRequest as Schemas_UpdatePolicyRequest,
-  UpdatePolicyResponseContent as Schemas_UpdatePolicyResponseContent,
-  UpdateServiceFunctionRequest as Schemas_UpdateServiceFunctionRequest,
-  UpdateServiceFunctionResponseContent as Schemas_UpdateServiceFunctionResponseContent,
-  UpdateServiceRequest as Schemas_UpdateServiceRequest,
-  UpdateServiceResponseContent as Schemas_UpdateServiceResponseContent,
-  UpdateSystemRequest as Schemas_UpdateSystemRequest,
-  UpdateSystemResponseContent as Schemas_UpdateSystemResponseContent,
-  UpdateTestRequest as Schemas_UpdateTestRequest,
-  UpdateTestResponseContent as Schemas_UpdateTestResponseContent,
-  UpdateUserJourneyRequest as Schemas_UpdateUserJourneyRequest,
-  UpdateUserJourneyResponseContent as Schemas_UpdateUserJourneyResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  CreateAssertionRequest,
+  CreateAssertionResponseContent,
+  CreateInputSourceRequest,
+  CreateInputSourceResponseContent,
+  CreatePolicyRequest,
+  CreatePolicyResponseContent,
+  CreateReportRequest,
+  CreateReportResponseContent,
+  CreateServiceFunctionRequest,
+  CreateServiceFunctionResourcesRequest,
+  CreateServiceFunctionResourcesResponseContent,
+  CreateServiceFunctionResponseContent,
+  CreateServiceRequest,
+  CreateServiceResponseContent,
+  CreateSystemRequest,
+  CreateSystemResponseContent,
+  CreateTestRequest,
+  CreateTestResponseContent,
+  CreateTestTemplateRequest,
+  CreateTestTemplateResponseContent,
+  CreateTestTemplateVersionRequest,
+  CreateTestTemplateVersionResponseContent,
+  CreateUserJourneyRequest,
+  CreateUserJourneyResponseContent,
+  DeleteAssertionRequest,
+  DeleteAssertionResponseContent,
+  DeleteInputSourceRequest,
+  DeleteInputSourceResponseContent,
+  DeletePolicyRequest,
+  DeletePolicyResponseContent,
+  DeleteServiceFunctionRequest,
+  DeleteServiceFunctionResourcesRequest,
+  DeleteServiceFunctionResourcesResponseContent,
+  DeleteServiceFunctionResponseContent,
+  DeleteServiceRequest,
+  DeleteServiceResponseContent,
+  DeleteSystemRequest,
+  DeleteSystemResponseContent,
+  DeleteTestRequest,
+  DeleteTestResponseContent,
+  DeleteTestSourcesRequest,
+  DeleteTestTemplateRequest,
+  DeleteTestTemplateResponseContent,
+  DeleteUserJourneyRequest,
+  DeleteUserJourneyResponseContent,
+  GetDependencyInsightsRequest,
+  GetDependencyInsightsResponseContent,
+  GetFailureModeFindingRequest,
+  GetFailureModeFindingResponseContent,
+  GetPolicyRequest,
+  GetPolicyResponseContent,
+  GetResilienceScoreRequest,
+  GetResilienceScoreResponseContent,
+  GetScoringConfigurationRequest,
+  GetScoringConfigurationResponseContent,
+  GetServiceRequest,
+  GetServiceResponseContent,
+  GetSystemRequest,
+  GetSystemResponseContent,
+  GetTestRequest,
+  GetTestResponseContent,
+  GetTestRunRequest,
+  GetTestRunResponseContent,
+  GetTestTemplateRequest,
+  GetTestTemplateResponseContent,
+  GetUserJourneyRequest,
+  GetUserJourneyResponseContent,
+  ImportAppRequest,
+  ImportAppResponseContent,
+  ImportPolicyRequest,
+  ImportPolicyResponseContent,
+  InternalServerException,
+  ListAssertionsRequest,
+  ListAssertionsResponseContent,
+  ListDependenciesRequest,
+  ListDependenciesResponseContent,
+  ListFailureModeAssessmentsRequest,
+  ListFailureModeAssessmentsResponseContent,
+  ListFailureModeFindingsRequest,
+  ListFailureModeFindingsResponseContent,
+  ListInputSourcesRequest,
+  ListInputSourcesResponseContent,
+  ListPoliciesRequest,
+  ListPoliciesResponseContent,
+  ListPolicyEventsRequest,
+  ListPolicyEventsResponseContent,
+  ListReportsRequest,
+  ListReportsResponseContent,
+  ListResolvedTestRunTargetResourcesRequest,
+  ListResolvedTestRunTargetResourcesResponseContent,
+  ListResourcesRequest,
+  ListResourcesResponseContent,
+  ListServiceEventsRequest,
+  ListServiceEventsResponseContent,
+  ListServiceFunctionsRequest,
+  ListServiceFunctionsResponseContent,
+  ListServiceScoreEventsRequest,
+  ListServiceScoreEventsResponseContent,
+  ListServicesRequest,
+  ListServicesResponseContent,
+  ListServiceTopologyEdgesRequest,
+  ListServiceTopologyEdgesResponseContent,
+  ListSystemEventsRequest,
+  ListSystemEventsResponseContent,
+  ListSystemsRequest,
+  ListSystemsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListTestRunDependenciesRequest,
+  ListTestRunDependenciesResponseContent,
+  ListTestRunEventsRequest,
+  ListTestRunEventsResponseContent,
+  ListTestRunSourceEventsRequest,
+  ListTestRunSourceEventsResponseContent,
+  ListTestRunSourcesRequest,
+  ListTestRunSourcesResponseContent,
+  ListTestRunsRequest,
+  ListTestRunsResponseContent,
+  ListTestSourcesRequest,
+  ListTestSourcesResponseContent,
+  ListTestsRequest,
+  ListTestsResponseContent,
+  ListTestTemplatesRequest,
+  ListTestTemplatesResponseContent,
+  ListTestTemplateVersionsRequest,
+  ListTestTemplateVersionsResponseContent,
+  ListUserJourneysRequest,
+  ListUserJourneysResponseContent,
+  PutScoringConfigurationRequest,
+  PutScoringConfigurationResponseContent,
+  PutTestSourcesRequest,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  StartDependencyInsightsRequest,
+  StartDependencyInsightsResponseContent,
+  StartFailureModeAssessmentRequest,
+  StartFailureModeAssessmentResponseContent,
+  StartTestRunRequest,
+  StartTestRunResponseContent,
+  StopTestRunRequest,
+  StopTestRunResponseContent,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateAssertionRequest,
+  UpdateAssertionResponseContent,
+  UpdateDependencyRequest,
+  UpdateDependencyResponseContent,
+  UpdateFailureModeFindingRequest,
+  UpdateFailureModeFindingResponseContent,
+  UpdatePolicyRequest,
+  UpdatePolicyResponseContent,
+  UpdateServiceFunctionRequest,
+  UpdateServiceFunctionResponseContent,
+  UpdateServiceRequest,
+  UpdateServiceResponseContent,
+  UpdateSystemRequest,
+  UpdateSystemResponseContent,
+  UpdateTestRequest,
+  UpdateTestResponseContent,
+  UpdateTestTemplateRequest,
+  UpdateTestTemplateResponseContent,
+  UpdateUserJourneyRequest,
+  UpdateUserJourneyResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const resilienceHubV2Service: AwsServiceDefinition = {
@@ -288,43 +306,43 @@ export const resilienceHubV2Service: AwsServiceDefinition = {
 const resilienceHubV2ErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const resilienceHubV2ErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const resilienceHubV2ErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const resilienceHubV2ErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const resilienceHubV2ErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const resilienceHubV2ErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const resilienceHubV2ErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const createAssertionOperation = () =>
@@ -337,12 +355,12 @@ const createAssertionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateAssertionRequest.mapFields(
-        FxStruct_pick(["clientToken", "serviceArn", "text"]),
+      payload: CreateAssertionRequest.mapFields(
+        pick(["clientToken", "serviceArn", "text"]),
       ),
     },
-    input: Schemas_CreateAssertionRequest,
-    output: Schemas_CreateAssertionResponseContent,
+    input: CreateAssertionRequest,
+    output: CreateAssertionResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -363,12 +381,12 @@ const createInputSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateInputSourceRequest.mapFields(
-        FxStruct_pick(["clientToken", "serviceArn", "resourceConfiguration"]),
+      payload: CreateInputSourceRequest.mapFields(
+        pick(["clientToken", "serviceArn", "resourceConfiguration"]),
       ),
     },
-    input: Schemas_CreateInputSourceRequest,
-    output: Schemas_CreateInputSourceResponseContent,
+    input: CreateInputSourceRequest,
+    output: CreateInputSourceResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -389,8 +407,8 @@ const createPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreatePolicyRequest.mapFields(
-        FxStruct_pick([
+      payload: CreatePolicyRequest.mapFields(
+        pick([
           "multiAz",
           "dataRecovery",
           "clientToken",
@@ -404,8 +422,8 @@ const createPolicyOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreatePolicyRequest,
-    output: Schemas_CreatePolicyResponseContent,
+    input: CreatePolicyRequest,
+    output: CreatePolicyResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -426,12 +444,12 @@ const createReportOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateReportRequest.mapFields(
-        FxStruct_pick(["reportType", "clientToken", "serviceArn"]),
+      payload: CreateReportRequest.mapFields(
+        pick(["reportType", "testRunId", "clientToken", "serviceArn"]),
       ),
     },
-    input: Schemas_CreateReportRequest,
-    output: Schemas_CreateReportResponseContent,
+    input: CreateReportRequest,
+    output: CreateReportResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -452,8 +470,8 @@ const createServiceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateServiceRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateServiceRequest.mapFields(
+        pick([
           "policyArn",
           "regions",
           "permissionModel",
@@ -469,8 +487,8 @@ const createServiceOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateServiceRequest,
-    output: Schemas_CreateServiceResponseContent,
+    input: CreateServiceRequest,
+    output: CreateServiceResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -491,8 +509,8 @@ const createServiceFunctionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateServiceFunctionRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateServiceFunctionRequest.mapFields(
+        pick([
           "clientToken",
           "name",
           "criticality",
@@ -501,8 +519,8 @@ const createServiceFunctionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateServiceFunctionRequest,
-    output: Schemas_CreateServiceFunctionResponseContent,
+    input: CreateServiceFunctionRequest,
+    output: CreateServiceFunctionResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -522,12 +540,12 @@ const createServiceFunctionResourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateServiceFunctionResourcesRequest.mapFields(
-        FxStruct_pick(["serviceFunctionId", "serviceArn", "resources"]),
+      payload: CreateServiceFunctionResourcesRequest.mapFields(
+        pick(["serviceFunctionId", "serviceArn", "resources"]),
       ),
     },
-    input: Schemas_CreateServiceFunctionResourcesRequest,
-    output: Schemas_CreateServiceFunctionResourcesResponseContent,
+    input: CreateServiceFunctionResourcesRequest,
+    output: CreateServiceFunctionResourcesResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -547,8 +565,8 @@ const createSystemOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateSystemRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateSystemRequest.mapFields(
+        pick([
           "clientToken",
           "name",
           "description",
@@ -558,8 +576,8 @@ const createSystemOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateSystemRequest,
-    output: Schemas_CreateSystemResponseContent,
+    input: CreateSystemRequest,
+    output: CreateSystemResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -579,24 +597,92 @@ const createTestOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateTestRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateTestRequest.mapFields(
+        pick([
           "stopConditions",
           "roleName",
           "serviceArn",
           "testTemplateArn",
           "loggingConfiguration",
           "parameters",
+          "testTemplateVersion",
         ]),
       ),
     },
-    input: Schemas_CreateTestRequest,
-    output: Schemas_CreateTestResponseContent,
+    input: CreateTestRequest,
+    output: CreateTestResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
       resilienceHubV2ErrorInternalServerException,
       resilienceHubV2ErrorResourceNotFoundException,
+      resilienceHubV2ErrorValidationException,
+    ],
+  }) as const;
+
+const createTestTemplateOperation = () =>
+  ({
+    name: "CreateTestTemplate",
+    method: "POST",
+    path: "/v2/create-test-template",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: CreateTestTemplateRequest.mapFields(
+        pick([
+          "testBoundary",
+          "clientToken",
+          "name",
+          "evaluationCriteria",
+          "description",
+          "actions",
+          "sharingEnabled",
+          "tags",
+        ]),
+      ),
+    },
+    input: CreateTestTemplateRequest,
+    output: CreateTestTemplateResponseContent,
+    errors: [
+      resilienceHubV2ErrorAccessDeniedException,
+      resilienceHubV2ErrorConflictException,
+      resilienceHubV2ErrorInternalServerException,
+      resilienceHubV2ErrorServiceQuotaExceededException,
+      resilienceHubV2ErrorThrottlingException,
+      resilienceHubV2ErrorValidationException,
+    ],
+  }) as const;
+
+const createTestTemplateVersionOperation = () =>
+  ({
+    name: "CreateTestTemplateVersion",
+    method: "POST",
+    path: "/v2/create-test-template-version",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: CreateTestTemplateVersionRequest.mapFields(
+        pick([
+          "versionDescription",
+          "clientToken",
+          "evaluationCriteria",
+          "testTemplateArn",
+          "actions",
+        ]),
+      ),
+    },
+    input: CreateTestTemplateVersionRequest,
+    output: CreateTestTemplateVersionResponseContent,
+    errors: [
+      resilienceHubV2ErrorAccessDeniedException,
+      resilienceHubV2ErrorConflictException,
+      resilienceHubV2ErrorInternalServerException,
+      resilienceHubV2ErrorResourceNotFoundException,
+      resilienceHubV2ErrorThrottlingException,
       resilienceHubV2ErrorValidationException,
     ],
   }) as const;
@@ -611,18 +697,12 @@ const createUserJourneyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateUserJourneyRequest.mapFields(
-        FxStruct_pick([
-          "policyArn",
-          "systemArn",
-          "clientToken",
-          "name",
-          "description",
-        ]),
+      payload: CreateUserJourneyRequest.mapFields(
+        pick(["policyArn", "systemArn", "clientToken", "name", "description"]),
       ),
     },
-    input: Schemas_CreateUserJourneyRequest,
-    output: Schemas_CreateUserJourneyResponseContent,
+    input: CreateUserJourneyRequest,
+    output: CreateUserJourneyResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -642,12 +722,12 @@ const deleteAssertionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteAssertionRequest.mapFields(
-        FxStruct_pick(["assertionId", "serviceArn"]),
+      payload: DeleteAssertionRequest.mapFields(
+        pick(["assertionId", "serviceArn"]),
       ),
     },
-    input: Schemas_DeleteAssertionRequest,
-    output: Schemas_DeleteAssertionResponseContent,
+    input: DeleteAssertionRequest,
+    output: DeleteAssertionResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -665,12 +745,12 @@ const deleteInputSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteInputSourceRequest.mapFields(
-        FxStruct_pick(["inputSourceId", "serviceArn"]),
+      payload: DeleteInputSourceRequest.mapFields(
+        pick(["inputSourceId", "serviceArn"]),
       ),
     },
-    input: Schemas_DeleteInputSourceRequest,
-    output: Schemas_DeleteInputSourceResponseContent,
+    input: DeleteInputSourceRequest,
+    output: DeleteInputSourceResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -688,12 +768,10 @@ const deletePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeletePolicyRequest.mapFields(
-        FxStruct_pick(["policyArn"]),
-      ),
+      payload: DeletePolicyRequest.mapFields(pick(["policyArn"])),
     },
-    input: Schemas_DeletePolicyRequest,
-    output: Schemas_DeletePolicyResponseContent,
+    input: DeletePolicyRequest,
+    output: DeletePolicyResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -712,12 +790,10 @@ const deleteServiceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteServiceRequest.mapFields(
-        FxStruct_pick(["serviceArn"]),
-      ),
+      payload: DeleteServiceRequest.mapFields(pick(["serviceArn"])),
     },
-    input: Schemas_DeleteServiceRequest,
-    output: Schemas_DeleteServiceResponseContent,
+    input: DeleteServiceRequest,
+    output: DeleteServiceResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -736,12 +812,12 @@ const deleteServiceFunctionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteServiceFunctionRequest.mapFields(
-        FxStruct_pick(["serviceFunctionId", "serviceArn"]),
+      payload: DeleteServiceFunctionRequest.mapFields(
+        pick(["serviceFunctionId", "serviceArn"]),
       ),
     },
-    input: Schemas_DeleteServiceFunctionRequest,
-    output: Schemas_DeleteServiceFunctionResponseContent,
+    input: DeleteServiceFunctionRequest,
+    output: DeleteServiceFunctionResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -760,12 +836,12 @@ const deleteServiceFunctionResourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteServiceFunctionResourcesRequest.mapFields(
-        FxStruct_pick(["serviceFunctionId", "serviceArn", "resources"]),
+      payload: DeleteServiceFunctionResourcesRequest.mapFields(
+        pick(["serviceFunctionId", "serviceArn", "resources"]),
       ),
     },
-    input: Schemas_DeleteServiceFunctionResourcesRequest,
-    output: Schemas_DeleteServiceFunctionResourcesResponseContent,
+    input: DeleteServiceFunctionResourcesRequest,
+    output: DeleteServiceFunctionResourcesResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -784,12 +860,10 @@ const deleteSystemOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteSystemRequest.mapFields(
-        FxStruct_pick(["systemArn"]),
-      ),
+      payload: DeleteSystemRequest.mapFields(pick(["systemArn"])),
     },
-    input: Schemas_DeleteSystemRequest,
-    output: Schemas_DeleteSystemResponseContent,
+    input: DeleteSystemRequest,
+    output: DeleteSystemResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -808,12 +882,10 @@ const deleteTestOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteTestRequest.mapFields(
-        FxStruct_pick(["serviceArn", "testId"]),
-      ),
+      payload: DeleteTestRequest.mapFields(pick(["serviceArn", "testId"])),
     },
-    input: Schemas_DeleteTestRequest,
-    output: Schemas_DeleteTestResponseContent,
+    input: DeleteTestRequest,
+    output: DeleteTestResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -832,17 +904,40 @@ const deleteTestSourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteTestSourcesRequest.mapFields(
-        FxStruct_pick(["testSources", "serviceArn", "testId"]),
+      payload: DeleteTestSourcesRequest.mapFields(
+        pick(["testSources", "serviceArn", "testId"]),
       ),
     },
-    input: Schemas_DeleteTestSourcesRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteTestSourcesRequest,
+    output: Empty(200),
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
       resilienceHubV2ErrorInternalServerException,
       resilienceHubV2ErrorResourceNotFoundException,
+      resilienceHubV2ErrorValidationException,
+    ],
+  }) as const;
+
+const deleteTestTemplateOperation = () =>
+  ({
+    name: "DeleteTestTemplate",
+    method: "POST",
+    path: "/v2/delete-test-template",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: DeleteTestTemplateRequest.mapFields(pick(["testTemplateArn"])),
+    },
+    input: DeleteTestTemplateRequest,
+    output: DeleteTestTemplateResponseContent,
+    errors: [
+      resilienceHubV2ErrorAccessDeniedException,
+      resilienceHubV2ErrorConflictException,
+      resilienceHubV2ErrorInternalServerException,
+      resilienceHubV2ErrorResourceNotFoundException,
+      resilienceHubV2ErrorThrottlingException,
       resilienceHubV2ErrorValidationException,
     ],
   }) as const;
@@ -856,12 +951,12 @@ const deleteUserJourneyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteUserJourneyRequest.mapFields(
-        FxStruct_pick(["systemArn", "userJourneyId"]),
+      payload: DeleteUserJourneyRequest.mapFields(
+        pick(["systemArn", "userJourneyId"]),
       ),
     },
-    input: Schemas_DeleteUserJourneyRequest,
-    output: Schemas_DeleteUserJourneyResponseContent,
+    input: DeleteUserJourneyRequest,
+    output: DeleteUserJourneyResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -880,12 +975,10 @@ const getDependencyInsightsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetDependencyInsightsRequest.mapFields(
-        FxStruct_pick(["serviceArn"]),
-      ),
+      query: GetDependencyInsightsRequest.mapFields(pick(["serviceArn"])),
     },
-    input: Schemas_GetDependencyInsightsRequest,
-    output: Schemas_GetDependencyInsightsResponseContent,
+    input: GetDependencyInsightsRequest,
+    output: GetDependencyInsightsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -904,12 +997,12 @@ const getFailureModeFindingOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetFailureModeFindingRequest.mapFields(
-        FxStruct_pick(["findingId", "serviceArn"]),
+      query: GetFailureModeFindingRequest.mapFields(
+        pick(["findingId", "serviceArn"]),
       ),
     },
-    input: Schemas_GetFailureModeFindingRequest,
-    output: Schemas_GetFailureModeFindingResponseContent,
+    input: GetFailureModeFindingRequest,
+    output: GetFailureModeFindingResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -927,14 +1020,56 @@ const getPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetPolicyRequest.mapFields(FxStruct_pick(["policyArn"])),
+      query: GetPolicyRequest.mapFields(pick(["policyArn"])),
     },
-    input: Schemas_GetPolicyRequest,
-    output: Schemas_GetPolicyResponseContent,
+    input: GetPolicyRequest,
+    output: GetPolicyResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
       resilienceHubV2ErrorResourceNotFoundException,
+      resilienceHubV2ErrorValidationException,
+    ],
+  }) as const;
+
+const getResilienceScoreOperation = () =>
+  ({
+    name: "GetResilienceScore",
+    method: "POST",
+    path: "/v2/get-resilience-score",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: GetResilienceScoreRequest.mapFields(
+        pick(["scoreThresholds", "signals", "serviceArn"]),
+      ),
+    },
+    input: GetResilienceScoreRequest,
+    output: GetResilienceScoreResponseContent,
+    errors: [
+      resilienceHubV2ErrorAccessDeniedException,
+      resilienceHubV2ErrorInternalServerException,
+      resilienceHubV2ErrorResourceNotFoundException,
+      resilienceHubV2ErrorThrottlingException,
+      resilienceHubV2ErrorValidationException,
+    ],
+  }) as const;
+
+const getScoringConfigurationOperation = () =>
+  ({
+    name: "GetScoringConfiguration",
+    method: "GET",
+    path: "/v2/get-scoring-configuration",
+    rest: {
+      status: 200,
+    },
+    requestFields: {},
+    input: GetScoringConfigurationRequest,
+    output: GetScoringConfigurationResponseContent,
+    errors: [
+      resilienceHubV2ErrorAccessDeniedException,
+      resilienceHubV2ErrorInternalServerException,
       resilienceHubV2ErrorValidationException,
     ],
   }) as const;
@@ -948,10 +1083,10 @@ const getServiceOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetServiceRequest.mapFields(FxStruct_pick(["serviceArn"])),
+      query: GetServiceRequest.mapFields(pick(["serviceArn"])),
     },
-    input: Schemas_GetServiceRequest,
-    output: Schemas_GetServiceResponseContent,
+    input: GetServiceRequest,
+    output: GetServiceResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -969,10 +1104,10 @@ const getSystemOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetSystemRequest.mapFields(FxStruct_pick(["systemArn"])),
+      query: GetSystemRequest.mapFields(pick(["systemArn"])),
     },
-    input: Schemas_GetSystemRequest,
-    output: Schemas_GetSystemResponseContent,
+    input: GetSystemRequest,
+    output: GetSystemResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -990,12 +1125,10 @@ const getTestOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetTestRequest.mapFields(
-        FxStruct_pick(["serviceArn", "testId"]),
-      ),
+      query: GetTestRequest.mapFields(pick(["serviceArn", "testId"])),
     },
-    input: Schemas_GetTestRequest,
-    output: Schemas_GetTestResponseContent,
+    input: GetTestRequest,
+    output: GetTestResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1013,12 +1146,10 @@ const getTestRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetTestRunRequest.mapFields(
-        FxStruct_pick(["testRunId", "serviceArn"]),
-      ),
+      query: GetTestRunRequest.mapFields(pick(["testRunId", "serviceArn"])),
     },
-    input: Schemas_GetTestRunRequest,
-    output: Schemas_GetTestRunResponseContent,
+    input: GetTestRunRequest,
+    output: GetTestRunResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1036,16 +1167,17 @@ const getTestTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetTestTemplateRequest.mapFields(
-        FxStruct_pick(["testTemplateArn"]),
+      query: GetTestTemplateRequest.mapFields(
+        pick(["testTemplateArn", "testTemplateVersion"]),
       ),
     },
-    input: Schemas_GetTestTemplateRequest,
-    output: Schemas_GetTestTemplateResponseContent,
+    input: GetTestTemplateRequest,
+    output: GetTestTemplateResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
       resilienceHubV2ErrorResourceNotFoundException,
+      resilienceHubV2ErrorThrottlingException,
       resilienceHubV2ErrorValidationException,
     ],
   }) as const;
@@ -1059,12 +1191,12 @@ const getUserJourneyOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetUserJourneyRequest.mapFields(
-        FxStruct_pick(["systemArn", "userJourneyId"]),
+      query: GetUserJourneyRequest.mapFields(
+        pick(["systemArn", "userJourneyId"]),
       ),
     },
-    input: Schemas_GetUserJourneyRequest,
-    output: Schemas_GetUserJourneyResponseContent,
+    input: GetUserJourneyRequest,
+    output: GetUserJourneyResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1083,8 +1215,8 @@ const importAppOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ImportAppRequest.mapFields(
-        FxStruct_pick([
+      payload: ImportAppRequest.mapFields(
+        pick([
           "policyArn",
           "v1AppArn",
           "clientToken",
@@ -1095,8 +1227,8 @@ const importAppOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ImportAppRequest,
-    output: Schemas_ImportAppResponseContent,
+    input: ImportAppRequest,
+    output: ImportAppResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -1117,8 +1249,8 @@ const importPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ImportPolicyRequest.mapFields(
-        FxStruct_pick([
+      payload: ImportPolicyRequest.mapFields(
+        pick([
           "multiAzDisasterRecoveryApproach",
           "multiRegionDisasterRecoveryApproach",
           "clientToken",
@@ -1129,8 +1261,8 @@ const importPolicyOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ImportPolicyRequest,
-    output: Schemas_ImportPolicyResponseContent,
+    input: ImportPolicyRequest,
+    output: ImportPolicyResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -1154,12 +1286,12 @@ const listAssertionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListAssertionsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "serviceArn", "source"]),
+      query: ListAssertionsRequest.mapFields(
+        pick(["maxResults", "nextToken", "serviceArn", "source"]),
       ),
     },
-    input: Schemas_ListAssertionsRequest,
-    output: Schemas_ListAssertionsResponseContent,
+    input: ListAssertionsRequest,
+    output: ListAssertionsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1181,8 +1313,8 @@ const listDependenciesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListDependenciesRequest.mapFields(
-        FxStruct_pick([
+      query: ListDependenciesRequest.mapFields(
+        pick([
           "queryRangeStartTime",
           "queryRangeEndTime",
           "queryRangeGranularity",
@@ -1192,8 +1324,8 @@ const listDependenciesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListDependenciesRequest,
-    output: Schemas_ListDependenciesResponseContent,
+    input: ListDependenciesRequest,
+    output: ListDependenciesResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1215,8 +1347,8 @@ const listFailureModeAssessmentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListFailureModeAssessmentsRequest.mapFields(
-        FxStruct_pick([
+      query: ListFailureModeAssessmentsRequest.mapFields(
+        pick([
           "endedBefore",
           "maxResults",
           "nextToken",
@@ -1228,8 +1360,8 @@ const listFailureModeAssessmentsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListFailureModeAssessmentsRequest,
-    output: Schemas_ListFailureModeAssessmentsResponseContent,
+    input: ListFailureModeAssessmentsRequest,
+    output: ListFailureModeAssessmentsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1251,8 +1383,8 @@ const listFailureModeFindingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListFailureModeFindingsRequest.mapFields(
-        FxStruct_pick([
+      query: ListFailureModeFindingsRequest.mapFields(
+        pick([
           "severity",
           "failureCategory",
           "maxResults",
@@ -1262,8 +1394,8 @@ const listFailureModeFindingsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListFailureModeFindingsRequest,
-    output: Schemas_ListFailureModeFindingsResponseContent,
+    input: ListFailureModeFindingsRequest,
+    output: ListFailureModeFindingsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1285,12 +1417,12 @@ const listInputSourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListInputSourcesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "serviceArn", "type"]),
+      query: ListInputSourcesRequest.mapFields(
+        pick(["maxResults", "nextToken", "serviceArn", "type"]),
       ),
     },
-    input: Schemas_ListInputSourcesRequest,
-    output: Schemas_ListInputSourcesResponseContent,
+    input: ListInputSourcesRequest,
+    output: ListInputSourcesResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1312,12 +1444,12 @@ const listPoliciesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListPoliciesRequest.mapFields(
-        FxStruct_pick(["accountId", "maxResults", "nextToken"]),
+      query: ListPoliciesRequest.mapFields(
+        pick(["accountId", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListPoliciesRequest,
-    output: Schemas_ListPoliciesResponseContent,
+    input: ListPoliciesRequest,
+    output: ListPoliciesResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1338,8 +1470,8 @@ const listPolicyEventsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListPolicyEventsRequest.mapFields(
-        FxStruct_pick([
+      query: ListPolicyEventsRequest.mapFields(
+        pick([
           "policyArn",
           "maxResults",
           "nextToken",
@@ -1349,8 +1481,8 @@ const listPolicyEventsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListPolicyEventsRequest,
-    output: Schemas_ListPolicyEventsResponseContent,
+    input: ListPolicyEventsRequest,
+    output: ListPolicyEventsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1372,8 +1504,8 @@ const listReportsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListReportsRequest.mapFields(
-        FxStruct_pick([
+      query: ListReportsRequest.mapFields(
+        pick([
           "reportType",
           "testRunId",
           "maxResults",
@@ -1382,8 +1514,8 @@ const listReportsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListReportsRequest,
-    output: Schemas_ListReportsResponseContent,
+    input: ListReportsRequest,
+    output: ListReportsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1406,15 +1538,15 @@ const listResolvedTestRunTargetResourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListResolvedTestRunTargetResourcesRequest.mapFields(
-        FxStruct_pick(["testRunId"]),
+      params: ListResolvedTestRunTargetResourcesRequest.mapFields(
+        pick(["testRunId"]),
       ),
-      query: Schemas_ListResolvedTestRunTargetResourcesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "serviceArn"]),
+      query: ListResolvedTestRunTargetResourcesRequest.mapFields(
+        pick(["maxResults", "nextToken", "serviceArn"]),
       ),
     },
-    input: Schemas_ListResolvedTestRunTargetResourcesRequest,
-    output: Schemas_ListResolvedTestRunTargetResourcesResponseContent,
+    input: ListResolvedTestRunTargetResourcesRequest,
+    output: ListResolvedTestRunTargetResourcesResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1436,8 +1568,8 @@ const listResourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListResourcesRequest.mapFields(
-        FxStruct_pick([
+      query: ListResourcesRequest.mapFields(
+        pick([
           "resourceTypes",
           "serviceFunctionId",
           "awsRegion",
@@ -1448,8 +1580,8 @@ const listResourcesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListResourcesRequest,
-    output: Schemas_ListResourcesResponseContent,
+    input: ListResourcesRequest,
+    output: ListResourcesResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1471,8 +1603,8 @@ const listServiceEventsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListServiceEventsRequest.mapFields(
-        FxStruct_pick([
+      query: ListServiceEventsRequest.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "serviceArn",
@@ -1482,8 +1614,8 @@ const listServiceEventsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListServiceEventsRequest,
-    output: Schemas_ListServiceEventsResponseContent,
+    input: ListServiceEventsRequest,
+    output: ListServiceEventsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1505,12 +1637,39 @@ const listServiceFunctionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListServiceFunctionsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "serviceArn"]),
+      query: ListServiceFunctionsRequest.mapFields(
+        pick(["maxResults", "nextToken", "serviceArn"]),
       ),
     },
-    input: Schemas_ListServiceFunctionsRequest,
-    output: Schemas_ListServiceFunctionsResponseContent,
+    input: ListServiceFunctionsRequest,
+    output: ListServiceFunctionsResponseContent,
+    errors: [
+      resilienceHubV2ErrorAccessDeniedException,
+      resilienceHubV2ErrorInternalServerException,
+      resilienceHubV2ErrorResourceNotFoundException,
+      resilienceHubV2ErrorValidationException,
+    ],
+  }) as const;
+
+const listServiceScoreEventsOperation = () =>
+  ({
+    name: "ListServiceScoreEvents",
+    method: "GET",
+    path: "/v2/list-service-score-events",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListServiceScoreEventsRequest.mapFields(
+        pick(["maxResults", "nextToken", "serviceArn", "startTime", "endTime"]),
+      ),
+    },
+    input: ListServiceScoreEventsRequest,
+    output: ListServiceScoreEventsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1532,12 +1691,12 @@ const listServiceTopologyEdgesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListServiceTopologyEdgesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "serviceArn"]),
+      query: ListServiceTopologyEdgesRequest.mapFields(
+        pick(["maxResults", "nextToken", "serviceArn"]),
       ),
     },
-    input: Schemas_ListServiceTopologyEdgesRequest,
-    output: Schemas_ListServiceTopologyEdgesResponseContent,
+    input: ListServiceTopologyEdgesRequest,
+    output: ListServiceTopologyEdgesResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1558,8 +1717,8 @@ const listServicesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListServicesRequest.mapFields(
-        FxStruct_pick([
+      query: ListServicesRequest.mapFields(
+        pick([
           "policyArn",
           "accountId",
           "systemArn",
@@ -1571,8 +1730,8 @@ const listServicesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListServicesRequest,
-    output: Schemas_ListServicesResponseContent,
+    input: ListServicesRequest,
+    output: ListServicesResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1593,8 +1752,8 @@ const listSystemEventsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListSystemEventsRequest.mapFields(
-        FxStruct_pick([
+      query: ListSystemEventsRequest.mapFields(
+        pick([
           "systemArn",
           "maxResults",
           "nextToken",
@@ -1604,8 +1763,8 @@ const listSystemEventsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListSystemEventsRequest,
-    output: Schemas_ListSystemEventsResponseContent,
+    input: ListSystemEventsRequest,
+    output: ListSystemEventsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1627,12 +1786,12 @@ const listSystemsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListSystemsRequest.mapFields(
-        FxStruct_pick(["ouId", "maxResults", "nextToken"]),
+      query: ListSystemsRequest.mapFields(
+        pick(["ouId", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListSystemsRequest,
-    output: Schemas_ListSystemsResponseContent,
+    input: ListSystemsRequest,
+    output: ListSystemsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1649,12 +1808,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1677,15 +1834,13 @@ const listTestRunDependenciesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTestRunDependenciesRequest.mapFields(
-        FxStruct_pick(["testRunId"]),
-      ),
-      query: Schemas_ListTestRunDependenciesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "serviceArn"]),
+      params: ListTestRunDependenciesRequest.mapFields(pick(["testRunId"])),
+      query: ListTestRunDependenciesRequest.mapFields(
+        pick(["maxResults", "nextToken", "serviceArn"]),
       ),
     },
-    input: Schemas_ListTestRunDependenciesRequest,
-    output: Schemas_ListTestRunDependenciesResponseContent,
+    input: ListTestRunDependenciesRequest,
+    output: ListTestRunDependenciesResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1707,21 +1862,13 @@ const listTestRunEventsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTestRunEventsRequest.mapFields(
-        FxStruct_pick(["testRunId"]),
-      ),
-      query: Schemas_ListTestRunEventsRequest.mapFields(
-        FxStruct_pick([
-          "endedAt",
-          "maxResults",
-          "nextToken",
-          "serviceArn",
-          "startedAt",
-        ]),
+      params: ListTestRunEventsRequest.mapFields(pick(["testRunId"])),
+      query: ListTestRunEventsRequest.mapFields(
+        pick(["endedAt", "maxResults", "nextToken", "serviceArn", "startedAt"]),
       ),
     },
-    input: Schemas_ListTestRunEventsRequest,
-    output: Schemas_ListTestRunEventsResponseContent,
+    input: ListTestRunEventsRequest,
+    output: ListTestRunEventsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1743,15 +1890,13 @@ const listTestRunSourceEventsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTestRunSourceEventsRequest.mapFields(
-        FxStruct_pick(["testRunId"]),
-      ),
-      query: Schemas_ListTestRunSourceEventsRequest.mapFields(
-        FxStruct_pick(["sourceArn", "maxResults", "nextToken", "serviceArn"]),
+      params: ListTestRunSourceEventsRequest.mapFields(pick(["testRunId"])),
+      query: ListTestRunSourceEventsRequest.mapFields(
+        pick(["sourceArn", "maxResults", "nextToken", "serviceArn"]),
       ),
     },
-    input: Schemas_ListTestRunSourceEventsRequest,
-    output: Schemas_ListTestRunSourceEventsResponseContent,
+    input: ListTestRunSourceEventsRequest,
+    output: ListTestRunSourceEventsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1773,15 +1918,13 @@ const listTestRunSourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTestRunSourcesRequest.mapFields(
-        FxStruct_pick(["testRunId"]),
-      ),
-      query: Schemas_ListTestRunSourcesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "serviceArn", "type"]),
+      params: ListTestRunSourcesRequest.mapFields(pick(["testRunId"])),
+      query: ListTestRunSourcesRequest.mapFields(
+        pick(["maxResults", "nextToken", "serviceArn", "type"]),
       ),
     },
-    input: Schemas_ListTestRunSourcesRequest,
-    output: Schemas_ListTestRunSourcesResponseContent,
+    input: ListTestRunSourcesRequest,
+    output: ListTestRunSourcesResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1803,12 +1946,12 @@ const listTestRunsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListTestRunsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "serviceArn", "testId"]),
+      query: ListTestRunsRequest.mapFields(
+        pick(["maxResults", "nextToken", "serviceArn", "testId"]),
       ),
     },
-    input: Schemas_ListTestRunsRequest,
-    output: Schemas_ListTestRunsResponseContent,
+    input: ListTestRunsRequest,
+    output: ListTestRunsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1830,19 +1973,45 @@ const listTestSourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTestSourcesRequest.mapFields(
-        FxStruct_pick(["testId"]),
-      ),
-      query: Schemas_ListTestSourcesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "serviceArn", "type"]),
+      params: ListTestSourcesRequest.mapFields(pick(["testId"])),
+      query: ListTestSourcesRequest.mapFields(
+        pick(["maxResults", "nextToken", "serviceArn", "type"]),
       ),
     },
-    input: Schemas_ListTestSourcesRequest,
-    output: Schemas_ListTestSourcesResponseContent,
+    input: ListTestSourcesRequest,
+    output: ListTestSourcesResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
       resilienceHubV2ErrorResourceNotFoundException,
+      resilienceHubV2ErrorValidationException,
+    ],
+  }) as const;
+
+const listTestTemplateVersionsOperation = () =>
+  ({
+    name: "ListTestTemplateVersions",
+    method: "GET",
+    path: "/v2/list-test-template-versions",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListTestTemplateVersionsRequest.mapFields(
+        pick(["maxResults", "nextToken", "testTemplateArn"]),
+      ),
+    },
+    input: ListTestTemplateVersionsRequest,
+    output: ListTestTemplateVersionsResponseContent,
+    errors: [
+      resilienceHubV2ErrorAccessDeniedException,
+      resilienceHubV2ErrorInternalServerException,
+      resilienceHubV2ErrorResourceNotFoundException,
+      resilienceHubV2ErrorThrottlingException,
       resilienceHubV2ErrorValidationException,
     ],
   }) as const;
@@ -1852,15 +2021,24 @@ const listTestTemplatesOperation = () =>
     name: "ListTestTemplates",
     method: "GET",
     path: "/v2/list-test-templates",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
     rest: {
       status: 200,
     },
-    requestFields: {},
-    input: Schemas_ListTestTemplatesRequest,
-    output: Schemas_ListTestTemplatesResponseContent,
+    requestFields: {
+      query: ListTestTemplatesRequest.mapFields(
+        pick(["maxResults", "nextToken", "source"]),
+      ),
+    },
+    input: ListTestTemplatesRequest,
+    output: ListTestTemplatesResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
+      resilienceHubV2ErrorThrottlingException,
       resilienceHubV2ErrorValidationException,
     ],
   }) as const;
@@ -1878,12 +2056,12 @@ const listTestsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListTestsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "serviceArn"]),
+      query: ListTestsRequest.mapFields(
+        pick(["maxResults", "nextToken", "serviceArn"]),
       ),
     },
-    input: Schemas_ListTestsRequest,
-    output: Schemas_ListTestsResponseContent,
+    input: ListTestsRequest,
+    output: ListTestsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -1905,16 +2083,38 @@ const listUserJourneysOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListUserJourneysRequest.mapFields(
-        FxStruct_pick(["systemArn", "maxResults", "nextToken"]),
+      query: ListUserJourneysRequest.mapFields(
+        pick(["systemArn", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListUserJourneysRequest,
-    output: Schemas_ListUserJourneysResponseContent,
+    input: ListUserJourneysRequest,
+    output: ListUserJourneysResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
       resilienceHubV2ErrorResourceNotFoundException,
+      resilienceHubV2ErrorValidationException,
+    ],
+  }) as const;
+
+const putScoringConfigurationOperation = () =>
+  ({
+    name: "PutScoringConfiguration",
+    method: "POST",
+    path: "/v2/put-scoring-configuration",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: PutScoringConfigurationRequest.mapFields(
+        pick(["scoreThresholds", "signals", "scope", "status"]),
+      ),
+    },
+    input: PutScoringConfigurationRequest,
+    output: PutScoringConfigurationResponseContent,
+    errors: [
+      resilienceHubV2ErrorAccessDeniedException,
+      resilienceHubV2ErrorInternalServerException,
       resilienceHubV2ErrorValidationException,
     ],
   }) as const;
@@ -1928,12 +2128,12 @@ const putTestSourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutTestSourcesRequest.mapFields(
-        FxStruct_pick(["testSources", "serviceArn", "testId"]),
+      payload: PutTestSourcesRequest.mapFields(
+        pick(["testSources", "serviceArn", "testId"]),
       ),
     },
-    input: Schemas_PutTestSourcesRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutTestSourcesRequest,
+    output: Empty(200),
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -1954,12 +2154,12 @@ const startDependencyInsightsOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_StartDependencyInsightsRequest.mapFields(
-        FxStruct_pick(["clientToken", "serviceArn"]),
+      payload: StartDependencyInsightsRequest.mapFields(
+        pick(["clientToken", "serviceArn"]),
       ),
     },
-    input: Schemas_StartDependencyInsightsRequest,
-    output: Schemas_StartDependencyInsightsResponseContent,
+    input: StartDependencyInsightsRequest,
+    output: StartDependencyInsightsResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -1980,12 +2180,12 @@ const startFailureModeAssessmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartFailureModeAssessmentRequest.mapFields(
-        FxStruct_pick(["clientToken", "serviceArn"]),
+      payload: StartFailureModeAssessmentRequest.mapFields(
+        pick(["clientToken", "serviceArn"]),
       ),
     },
-    input: Schemas_StartFailureModeAssessmentRequest,
-    output: Schemas_StartFailureModeAssessmentResponseContent,
+    input: StartFailureModeAssessmentRequest,
+    output: StartFailureModeAssessmentResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -2005,12 +2205,10 @@ const startTestRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartTestRunRequest.mapFields(
-        FxStruct_pick(["serviceArn", "testId"]),
-      ),
+      payload: StartTestRunRequest.mapFields(pick(["serviceArn", "testId"])),
     },
-    input: Schemas_StartTestRunRequest,
-    output: Schemas_StartTestRunResponseContent,
+    input: StartTestRunRequest,
+    output: StartTestRunResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -2029,12 +2227,10 @@ const stopTestRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StopTestRunRequest.mapFields(
-        FxStruct_pick(["testRunId", "serviceArn"]),
-      ),
+      payload: StopTestRunRequest.mapFields(pick(["testRunId", "serviceArn"])),
     },
-    input: Schemas_StopTestRunRequest,
-    output: Schemas_StopTestRunResponseContent,
+    input: StopTestRunRequest,
+    output: StopTestRunResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -2053,13 +2249,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -2078,13 +2272,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorInternalServerException,
@@ -2103,12 +2295,12 @@ const updateAssertionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateAssertionRequest.mapFields(
-        FxStruct_pick(["assertionId", "serviceArn", "text"]),
+      payload: UpdateAssertionRequest.mapFields(
+        pick(["assertionId", "serviceArn", "text"]),
       ),
     },
-    input: Schemas_UpdateAssertionRequest,
-    output: Schemas_UpdateAssertionResponseContent,
+    input: UpdateAssertionRequest,
+    output: UpdateAssertionResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -2127,12 +2319,12 @@ const updateDependencyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateDependencyRequest.mapFields(
-        FxStruct_pick(["dependencyId", "criticality", "serviceArn", "comment"]),
+      payload: UpdateDependencyRequest.mapFields(
+        pick(["dependencyId", "criticality", "serviceArn", "comment"]),
       ),
     },
-    input: Schemas_UpdateDependencyRequest,
-    output: Schemas_UpdateDependencyResponseContent,
+    input: UpdateDependencyRequest,
+    output: UpdateDependencyResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -2151,12 +2343,12 @@ const updateFailureModeFindingOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateFailureModeFindingRequest.mapFields(
-        FxStruct_pick(["findingId", "serviceArn", "comment", "status"]),
+      payload: UpdateFailureModeFindingRequest.mapFields(
+        pick(["findingId", "serviceArn", "comment", "status"]),
       ),
     },
-    input: Schemas_UpdateFailureModeFindingRequest,
-    output: Schemas_UpdateFailureModeFindingResponseContent,
+    input: UpdateFailureModeFindingRequest,
+    output: UpdateFailureModeFindingResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -2175,8 +2367,8 @@ const updatePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdatePolicyRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdatePolicyRequest.mapFields(
+        pick([
           "policyArn",
           "multiAz",
           "dataRecovery",
@@ -2187,8 +2379,8 @@ const updatePolicyOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdatePolicyRequest,
-    output: Schemas_UpdatePolicyResponseContent,
+    input: UpdatePolicyRequest,
+    output: UpdatePolicyResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -2207,8 +2399,8 @@ const updateServiceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateServiceRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateServiceRequest.mapFields(
+        pick([
           "policyArn",
           "regions",
           "permissionModel",
@@ -2221,8 +2413,8 @@ const updateServiceOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateServiceRequest,
-    output: Schemas_UpdateServiceResponseContent,
+    input: UpdateServiceRequest,
+    output: UpdateServiceResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -2242,8 +2434,8 @@ const updateServiceFunctionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateServiceFunctionRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateServiceFunctionRequest.mapFields(
+        pick([
           "serviceFunctionId",
           "name",
           "criticality",
@@ -2252,8 +2444,8 @@ const updateServiceFunctionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateServiceFunctionRequest,
-    output: Schemas_UpdateServiceFunctionResponseContent,
+    input: UpdateServiceFunctionRequest,
+    output: UpdateServiceFunctionResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -2272,12 +2464,12 @@ const updateSystemOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateSystemRequest.mapFields(
-        FxStruct_pick(["systemArn", "description", "sharingEnabled"]),
+      payload: UpdateSystemRequest.mapFields(
+        pick(["systemArn", "description", "sharingEnabled"]),
       ),
     },
-    input: Schemas_UpdateSystemRequest,
-    output: Schemas_UpdateSystemResponseContent,
+    input: UpdateSystemRequest,
+    output: UpdateSystemResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -2296,24 +2488,50 @@ const updateTestOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateTestRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateTestRequest.mapFields(
+        pick([
           "stopConditions",
           "roleName",
           "serviceArn",
           "testId",
           "loggingConfiguration",
           "parameters",
+          "testTemplateVersion",
         ]),
       ),
     },
-    input: Schemas_UpdateTestRequest,
-    output: Schemas_UpdateTestResponseContent,
+    input: UpdateTestRequest,
+    output: UpdateTestResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
       resilienceHubV2ErrorInternalServerException,
       resilienceHubV2ErrorResourceNotFoundException,
+      resilienceHubV2ErrorValidationException,
+    ],
+  }) as const;
+
+const updateTestTemplateOperation = () =>
+  ({
+    name: "UpdateTestTemplate",
+    method: "POST",
+    path: "/v2/update-test-template",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: UpdateTestTemplateRequest.mapFields(
+        pick(["description", "testTemplateArn", "sharingEnabled"]),
+      ),
+    },
+    input: UpdateTestTemplateRequest,
+    output: UpdateTestTemplateResponseContent,
+    errors: [
+      resilienceHubV2ErrorAccessDeniedException,
+      resilienceHubV2ErrorConflictException,
+      resilienceHubV2ErrorInternalServerException,
+      resilienceHubV2ErrorResourceNotFoundException,
+      resilienceHubV2ErrorThrottlingException,
       resilienceHubV2ErrorValidationException,
     ],
   }) as const;
@@ -2327,8 +2545,8 @@ const updateUserJourneyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateUserJourneyRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateUserJourneyRequest.mapFields(
+        pick([
           "policyArn",
           "systemArn",
           "userJourneyId",
@@ -2337,8 +2555,8 @@ const updateUserJourneyOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateUserJourneyRequest,
-    output: Schemas_UpdateUserJourneyResponseContent,
+    input: UpdateUserJourneyRequest,
+    output: UpdateUserJourneyResponseContent,
     errors: [
       resilienceHubV2ErrorAccessDeniedException,
       resilienceHubV2ErrorConflictException,
@@ -2350,43 +2568,43 @@ const updateUserJourneyOperation = () =>
 
 /** Creates a resilience assertion for a service. */
 export const makeCreateAssertion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(createAssertionOperation()),
   );
 
 /** Creates an input source for a service. */
 export const makeCreateInputSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(createInputSourceOperation()),
   );
 
 /** Creates a resilience policy that defines availability and disaster recovery requirements. */
 export const makeCreatePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(createPolicyOperation()),
   );
 
 /** On-demand report creation. Idempotent — duplicate requests with same clientToken return existing result. */
 export const makeCreateReport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(createReportOperation()),
   );
 
 /** Creates a service. */
 export const makeCreateService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(createServiceOperation()),
   );
 
 /** Creates a service function within a service. */
 export const makeCreateServiceFunction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(createServiceFunctionOperation()),
   );
 
 /** Associates resources with a service function. */
 export const makeCreateServiceFunctionResources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(
       createServiceFunctionResourcesOperation(),
     ),
@@ -2394,55 +2612,69 @@ export const makeCreateServiceFunctionResources = () =>
 
 /** Creates a system that represents a logical grouping of services. */
 export const makeCreateSystem = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(createSystemOperation()),
   );
 
 /** Creates a test for a service by configuring a test template. Each service has one test per template. */
 export const makeCreateTest = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(createTestOperation()),
+  );
+
+/** The CreateTestTemplate operation creates a custom test template in AWS Resilience Hub. A custom test template defines the fault actions to run, the order to run them in, the test boundary, and the evaluation criteria. You can then create tests for your services from the template. The new template starts at version 1. */
+export const makeCreateTestTemplate = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(resilienceHubV2Service)(createTestTemplateOperation()),
+  );
+
+/** Creates a new version of a custom test template. You must specify at least one of evaluationCriteria, actions, or versionDescription. Every request creates a new version, even if it matches the previous version. The new version becomes the latest version of the template, and fields that you don't specify keep their values from the previous latest version. */
+export const makeCreateTestTemplateVersion = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(resilienceHubV2Service)(
+      createTestTemplateVersionOperation(),
+    ),
   );
 
 /** Creates a user journey within a system. */
 export const makeCreateUserJourney = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(createUserJourneyOperation()),
   );
 
 /** Deletes a resilience assertion from a service. */
 export const makeDeleteAssertion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(deleteAssertionOperation()),
   );
 
 /** Deletes an input source. */
 export const makeDeleteInputSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(deleteInputSourceOperation()),
   );
 
 /** Deletes a resilience policy. */
 export const makeDeletePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(deletePolicyOperation()),
   );
 
 /** Deletes a service. */
 export const makeDeleteService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(deleteServiceOperation()),
   );
 
 /** Deletes a service function. */
 export const makeDeleteServiceFunction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(deleteServiceFunctionOperation()),
   );
 
 /** Removes resources from a service function. */
 export const makeDeleteServiceFunctionResources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(
       deleteServiceFunctionResourcesOperation(),
     ),
@@ -2450,109 +2682,129 @@ export const makeDeleteServiceFunctionResources = () =>
 
 /** Deletes a system. */
 export const makeDeleteSystem = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(deleteSystemOperation()),
   );
 
 /** Deletes a test. */
 export const makeDeleteTest = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(deleteTestOperation()),
   );
 
 /** Removes monitoring sources from a test. The operation is transactional and idempotent — removing a source that is not attached is a no-op. Success means AWS accepted the request. */
 export const makeDeleteTestSources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(deleteTestSourcesOperation()),
+  );
+
+/** Deletes a custom test template and all of its versions. You can't delete recommended test templates. */
+export const makeDeleteTestTemplate = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(resilienceHubV2Service)(deleteTestTemplateOperation()),
   );
 
 /** Deletes a user journey. */
 export const makeDeleteUserJourney = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(deleteUserJourneyOperation()),
   );
 
 /** Retrieves the dependency insights generated for a service. The response reports the current generation status; insights are populated once generation has completed. If generation failed, the response includes an error code, whose possible values are listed under the response's errorCode field, and a message describing the cause. To use this operation, you must have the resiliencehub:GetDependencyInsights permission on the service. */
 export const makeGetDependencyInsights = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(getDependencyInsightsOperation()),
   );
 
 /** Retrieves a finding by findingId. */
 export const makeGetFailureModeFinding = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(getFailureModeFindingOperation()),
   );
 
 /** Retrieves a resilience policy by ARN. */
 export const makeGetPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(getPolicyOperation()),
+  );
+
+/** Retrieves the resilience score of a service, or previews it under a proposed scoring configuration. */
+export const makeGetResilienceScore = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(resilienceHubV2Service)(getResilienceScoreOperation()),
+  );
+
+/** Retrieves the active resilience scoring configuration for your account. */
+export const makeGetScoringConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(resilienceHubV2Service)(
+      getScoringConfigurationOperation(),
+    ),
   );
 
 /** Retrieves a service by ARN. */
 export const makeGetService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(getServiceOperation()),
   );
 
 /** Retrieves a system by ARN. */
 export const makeGetSystem = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(getSystemOperation()),
   );
 
 /** Retrieves a test by ID. */
 export const makeGetTest = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(getTestOperation()),
   );
 
 /** Retrieves a test run by ID, including its status, results, and the configuration snapshotted when the run started. */
 export const makeGetTestRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(getTestRunOperation()),
   );
 
 /** Retrieves a resilience test template by ARN, including the parameters it accepts and the fault actions it runs. */
 export const makeGetTestTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(getTestTemplateOperation()),
   );
 
 /** Retrieves a user journey. */
 export const makeGetUserJourney = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(getUserJourneyOperation()),
   );
 
 /** Imports a V1 app into the V2 resource model, creating a service with the same name. */
 export const makeImportApp = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(importAppOperation()),
   );
 
 /** Imports a V1 policy into V2, mapping RTO/RPO values from V1 scenarios. */
 export const makeImportPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(importPolicyOperation()),
   );
 
 /** Lists resilience assertions for a service. This call returns one page. Use listAssertionsPages to read subsequent pages. */
 export const makeListAssertions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listAssertionsOperation()),
   );
 
 /** Lists dependencies discovered for services. This call returns one page. Use listDependenciesPages to read subsequent pages. */
 export const makeListDependencies = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listDependenciesOperation()),
   );
 
 /** Lists failure mode assessments. This call returns one page. Use listFailureModeAssessmentsPages to read subsequent pages. */
 export const makeListFailureModeAssessments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(
       listFailureModeAssessmentsOperation(),
     ),
@@ -2560,7 +2812,7 @@ export const makeListFailureModeAssessments = () =>
 
 /** List findings. This call returns one page. Use listFailureModeFindingsPages to read subsequent pages. */
 export const makeListFailureModeFindings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(
       listFailureModeFindingsOperation(),
     ),
@@ -2568,31 +2820,31 @@ export const makeListFailureModeFindings = () =>
 
 /** Lists input sources for a service. This call returns one page. Use listInputSourcesPages to read subsequent pages. */
 export const makeListInputSources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listInputSourcesOperation()),
   );
 
 /** Lists resilience policies. This call returns one page. Use listPoliciesPages to read subsequent pages. */
 export const makeListPolicies = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listPoliciesOperation()),
   );
 
 /** Lists events for a resilience policy, including services that started or stopped using it, changes to cross-account sharing, and deletion of the policy. This call returns one page. Use listPolicyEventsPages to read subsequent pages. */
 export const makeListPolicyEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listPolicyEventsOperation()),
   );
 
 /** List reports for a service, or all reports owned by the account if serviceArn is not provided. This call returns one page. Use listReportsPages to read subsequent pages. */
 export const makeListReports = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listReportsOperation()),
   );
 
 /** Lists the AWS resources that AWS Fault Injection Service (AWS FIS) resolved as targets for a test run. This call returns one page. Use listResolvedTestRunTargetResourcesPages to read subsequent pages. */
 export const makeListResolvedTestRunTargetResources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(
       listResolvedTestRunTargetResourcesOperation(),
     ),
@@ -2600,25 +2852,33 @@ export const makeListResolvedTestRunTargetResources = () =>
 
 /** List resources. This call returns one page. Use listResourcesPages to read subsequent pages. */
 export const makeListResources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listResourcesOperation()),
   );
 
 /** Lists events for a service. This call returns one page. Use listServiceEventsPages to read subsequent pages. */
 export const makeListServiceEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listServiceEventsOperation()),
   );
 
 /** Lists service functions for a service. This call returns one page. Use listServiceFunctionsPages to read subsequent pages. */
 export const makeListServiceFunctions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listServiceFunctionsOperation()),
+  );
+
+/** Lists score events for a service. This call returns one page. Use listServiceScoreEventsPages to read subsequent pages. */
+export const makeListServiceScoreEvents = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(resilienceHubV2Service)(
+      listServiceScoreEventsOperation(),
+    ),
   );
 
 /** Lists topology edges for a service. This call returns one page. Use listServiceTopologyEdgesPages to read subsequent pages. */
 export const makeListServiceTopologyEdges = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(
       listServiceTopologyEdgesOperation(),
     ),
@@ -2626,31 +2886,31 @@ export const makeListServiceTopologyEdges = () =>
 
 /** Lists services. This call returns one page. Use listServicesPages to read subsequent pages. */
 export const makeListServices = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listServicesOperation()),
   );
 
 /** Lists events for a system. This call returns one page. Use listSystemEventsPages to read subsequent pages. */
 export const makeListSystemEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listSystemEventsOperation()),
   );
 
 /** Lists systems. This call returns one page. Use listSystemsPages to read subsequent pages. */
 export const makeListSystems = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listSystemsOperation()),
   );
 
 /** Lists the tags for a resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listTagsForResourceOperation()),
   );
 
 /** Lists the dependencies that a test run blocked. Each dependency reflects the discovered classification captured when the run started, so results do not change if a dependency is reclassified after the run. This call returns one page. Use listTestRunDependenciesPages to read subsequent pages. */
 export const makeListTestRunDependencies = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(
       listTestRunDependenciesOperation(),
     ),
@@ -2658,13 +2918,13 @@ export const makeListTestRunDependencies = () =>
 
 /** Lists the events in a test run's timeline. This call returns one page. Use listTestRunEventsPages to read subsequent pages. */
 export const makeListTestRunEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listTestRunEventsOperation()),
   );
 
 /** Lists the state-change events observed for a test run monitoring source. Events are returned for one source per call, in chronological order. This call returns one page. Use listTestRunSourceEventsPages to read subsequent pages. */
 export const makeListTestRunSourceEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(
       listTestRunSourceEventsOperation(),
     ),
@@ -2672,49 +2932,65 @@ export const makeListTestRunSourceEvents = () =>
 
 /** Lists the monitoring source snapshots captured for a test run, optionally filtered by type. This call returns one page. Use listTestRunSourcesPages to read subsequent pages. */
 export const makeListTestRunSources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listTestRunSourcesOperation()),
   );
 
 /** Lists the runs of a test, or all test runs for a service. This call returns one page. Use listTestRunsPages to read subsequent pages. */
 export const makeListTestRuns = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listTestRunsOperation()),
   );
 
 /** Lists the monitoring sources attached to a test, optionally filtered by type. This call returns one page. Use listTestSourcesPages to read subsequent pages. */
 export const makeListTestSources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listTestSourcesOperation()),
   );
 
-/** Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate. */
+/** Lists the versions of a test template. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listTestTemplateVersionsPages to read subsequent pages. */
+export const makeListTestTemplateVersions = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(resilienceHubV2Service)(
+      listTestTemplateVersionsOperation(),
+    ),
+  );
+
+/** Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate. This call returns one page. Use listTestTemplatesPages to read subsequent pages. */
 export const makeListTestTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listTestTemplatesOperation()),
   );
 
 /** Lists the tests configured for a service. This call returns one page. Use listTestsPages to read subsequent pages. */
 export const makeListTests = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listTestsOperation()),
   );
 
 /** Lists user journeys for a system. This call returns one page. Use listUserJourneysPages to read subsequent pages. */
 export const makeListUserJourneys = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(listUserJourneysOperation()),
+  );
+
+/** Sets the resilience scoring configuration for your account. */
+export const makePutScoringConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(resilienceHubV2Service)(
+      putScoringConfigurationOperation(),
+    ),
   );
 
 /** Adds or updates the monitoring sources on a test. The operation is transactional — either every source is written or the call fails and nothing is written. Success means AWS accepted the request. */
 export const makePutTestSources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(putTestSourcesOperation()),
   );
 
 /** Starts generating dependency insights for a service. Generation runs asynchronously; the response returns the initial status, and you retrieve the results with GetDependencyInsights. To use this operation, you must have the resiliencehub:StartDependencyInsights permission on the service. */
 export const makeStartDependencyInsights = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(
       startDependencyInsightsOperation(),
     ),
@@ -2722,7 +2998,7 @@ export const makeStartDependencyInsights = () =>
 
 /** Starts a failure mode assessment. */
 export const makeStartFailureModeAssessment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(
       startFailureModeAssessmentOperation(),
     ),
@@ -2730,43 +3006,43 @@ export const makeStartFailureModeAssessment = () =>
 
 /** Starts a run of a test. Each run scopes to the current resources in the service and produces a pass or fail outcome. */
 export const makeStartTestRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(startTestRunOperation()),
   );
 
 /** Stops an in-progress test run. */
 export const makeStopTestRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(stopTestRunOperation()),
   );
 
 /** Adds tags to a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(tagResourceOperation()),
   );
 
 /** Removes tags from a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(untagResourceOperation()),
   );
 
 /** Updates a resilience assertion. */
 export const makeUpdateAssertion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(updateAssertionOperation()),
   );
 
 /** Updates a dependency classification. */
 export const makeUpdateDependency = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(updateDependencyOperation()),
   );
 
 /** Updates an existing finding. */
 export const makeUpdateFailureModeFinding = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(
       updateFailureModeFindingOperation(),
     ),
@@ -2774,42 +3050,48 @@ export const makeUpdateFailureModeFinding = () =>
 
 /** Updates an existing resilience policy. */
 export const makeUpdatePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(updatePolicyOperation()),
   );
 
 /** Updates an existing service. */
 export const makeUpdateService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(updateServiceOperation()),
   );
 
 /** Updates a service function. */
 export const makeUpdateServiceFunction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(updateServiceFunctionOperation()),
   );
 
 /** Updates an existing system. */
 export const makeUpdateSystem = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(updateSystemOperation()),
   );
 
 /** Updates the configuration of an existing test. */
 export const makeUpdateTest = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(updateTestOperation()),
+  );
+
+/** Updates the description and organization sharing of a custom test template. These settings apply to the template as a whole and don't create a new version. To change the actions or evaluation criteria, use CreateTestTemplateVersion. */
+export const makeUpdateTestTemplate = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(resilienceHubV2Service)(updateTestTemplateOperation()),
   );
 
 /** Updates an existing user journey. */
 export const makeUpdateUserJourney = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resilienceHubV2Service)(updateUserJourneyOperation()),
   );
 
 /** The makeResilienceHubV2Client Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeResilienceHubV2Client = /* @__PURE__ */ FxEffect_map(
+export const makeResilienceHubV2Client = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(resilienceHubV2Service);
@@ -2830,6 +3112,8 @@ export const makeResilienceHubV2Client = /* @__PURE__ */ FxEffect_map(
     const listServiceEventsOperationDefinition = listServiceEventsOperation();
     const listServiceFunctionsOperationDefinition =
       listServiceFunctionsOperation();
+    const listServiceScoreEventsOperationDefinition =
+      listServiceScoreEventsOperation();
     const listServiceTopologyEdgesOperationDefinition =
       listServiceTopologyEdgesOperation();
     const listServicesOperationDefinition = listServicesOperation();
@@ -2843,6 +3127,9 @@ export const makeResilienceHubV2Client = /* @__PURE__ */ FxEffect_map(
     const listTestRunSourcesOperationDefinition = listTestRunSourcesOperation();
     const listTestRunsOperationDefinition = listTestRunsOperation();
     const listTestSourcesOperationDefinition = listTestSourcesOperation();
+    const listTestTemplateVersionsOperationDefinition =
+      listTestTemplateVersionsOperation();
+    const listTestTemplatesOperationDefinition = listTestTemplatesOperation();
     const listTestsOperationDefinition = listTestsOperation();
     const listUserJourneysOperationDefinition = listUserJourneysOperation();
     return {
@@ -2866,6 +3153,12 @@ export const makeResilienceHubV2Client = /* @__PURE__ */ FxEffect_map(
       createSystem: bindOperation(createSystemOperation()),
       /** Creates a test for a service by configuring a test template. Each service has one test per template. */
       createTest: bindOperation(createTestOperation()),
+      /** The CreateTestTemplate operation creates a custom test template in AWS Resilience Hub. A custom test template defines the fault actions to run, the order to run them in, the test boundary, and the evaluation criteria. You can then create tests for your services from the template. The new template starts at version 1. */
+      createTestTemplate: bindOperation(createTestTemplateOperation()),
+      /** Creates a new version of a custom test template. You must specify at least one of evaluationCriteria, actions, or versionDescription. Every request creates a new version, even if it matches the previous version. The new version becomes the latest version of the template, and fields that you don't specify keep their values from the previous latest version. */
+      createTestTemplateVersion: bindOperation(
+        createTestTemplateVersionOperation(),
+      ),
       /** Creates a user journey within a system. */
       createUserJourney: bindOperation(createUserJourneyOperation()),
       /** Deletes a resilience assertion from a service. */
@@ -2888,6 +3181,8 @@ export const makeResilienceHubV2Client = /* @__PURE__ */ FxEffect_map(
       deleteTest: bindOperation(deleteTestOperation()),
       /** Removes monitoring sources from a test. The operation is transactional and idempotent — removing a source that is not attached is a no-op. Success means AWS accepted the request. */
       deleteTestSources: bindOperation(deleteTestSourcesOperation()),
+      /** Deletes a custom test template and all of its versions. You can't delete recommended test templates. */
+      deleteTestTemplate: bindOperation(deleteTestTemplateOperation()),
       /** Deletes a user journey. */
       deleteUserJourney: bindOperation(deleteUserJourneyOperation()),
       /** Retrieves the dependency insights generated for a service. The response reports the current generation status; insights are populated once generation has completed. If generation failed, the response includes an error code, whose possible values are listed under the response's errorCode field, and a message describing the cause. To use this operation, you must have the resiliencehub:GetDependencyInsights permission on the service. */
@@ -2896,6 +3191,12 @@ export const makeResilienceHubV2Client = /* @__PURE__ */ FxEffect_map(
       getFailureModeFinding: bindOperation(getFailureModeFindingOperation()),
       /** Retrieves a resilience policy by ARN. */
       getPolicy: bindOperation(getPolicyOperation()),
+      /** Retrieves the resilience score of a service, or previews it under a proposed scoring configuration. */
+      getResilienceScore: bindOperation(getResilienceScoreOperation()),
+      /** Retrieves the active resilience scoring configuration for your account. */
+      getScoringConfiguration: bindOperation(
+        getScoringConfigurationOperation(),
+      ),
       /** Retrieves a service by ARN. */
       getService: bindOperation(getServiceOperation()),
       /** Retrieves a system by ARN. */
@@ -2944,6 +3245,10 @@ export const makeResilienceHubV2Client = /* @__PURE__ */ FxEffect_map(
       listServiceFunctions: bindOperation(
         listServiceFunctionsOperationDefinition,
       ),
+      /** Lists score events for a service. This call returns one page. Use listServiceScoreEventsPages to read subsequent pages. */
+      listServiceScoreEvents: bindOperation(
+        listServiceScoreEventsOperationDefinition,
+      ),
       /** Lists topology edges for a service. This call returns one page. Use listServiceTopologyEdgesPages to read subsequent pages. */
       listServiceTopologyEdges: bindOperation(
         listServiceTopologyEdgesOperationDefinition,
@@ -2972,12 +3277,20 @@ export const makeResilienceHubV2Client = /* @__PURE__ */ FxEffect_map(
       listTestRuns: bindOperation(listTestRunsOperationDefinition),
       /** Lists the monitoring sources attached to a test, optionally filtered by type. This call returns one page. Use listTestSourcesPages to read subsequent pages. */
       listTestSources: bindOperation(listTestSourcesOperationDefinition),
-      /** Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate. */
-      listTestTemplates: bindOperation(listTestTemplatesOperation()),
+      /** Lists the versions of a test template. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listTestTemplateVersionsPages to read subsequent pages. */
+      listTestTemplateVersions: bindOperation(
+        listTestTemplateVersionsOperationDefinition,
+      ),
+      /** Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate. This call returns one page. Use listTestTemplatesPages to read subsequent pages. */
+      listTestTemplates: bindOperation(listTestTemplatesOperationDefinition),
       /** Lists the tests configured for a service. This call returns one page. Use listTestsPages to read subsequent pages. */
       listTests: bindOperation(listTestsOperationDefinition),
       /** Lists user journeys for a system. This call returns one page. Use listUserJourneysPages to read subsequent pages. */
       listUserJourneys: bindOperation(listUserJourneysOperationDefinition),
+      /** Sets the resilience scoring configuration for your account. */
+      putScoringConfiguration: bindOperation(
+        putScoringConfigurationOperation(),
+      ),
       /** Adds or updates the monitoring sources on a test. The operation is transactional — either every source is written or the call fails and nothing is written. Success means AWS accepted the request. */
       putTestSources: bindOperation(putTestSourcesOperation()),
       /** Starts generating dependency insights for a service. Generation runs asynchronously; the response returns the initial status, and you retrieve the results with GetDependencyInsights. To use this operation, you must have the resiliencehub:StartDependencyInsights permission on the service. */
@@ -3014,6 +3327,8 @@ export const makeResilienceHubV2Client = /* @__PURE__ */ FxEffect_map(
       updateSystem: bindOperation(updateSystemOperation()),
       /** Updates the configuration of an existing test. */
       updateTest: bindOperation(updateTestOperation()),
+      /** Updates the description and organization sharing of a custom test template. These settings apply to the template as a whole and don't create a new version. To change the actions or evaluation criteria, use CreateTestTemplateVersion. */
+      updateTestTemplate: bindOperation(updateTestTemplateOperation()),
       /** Updates an existing user journey. */
       updateUserJourney: bindOperation(updateUserJourneyOperation()),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
@@ -3059,6 +3374,10 @@ export const makeResilienceHubV2Client = /* @__PURE__ */ FxEffect_map(
         listServiceFunctionsOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listServiceScoreEventsPages: bindOperationPages(
+        listServiceScoreEventsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listServiceTopologyEdgesPages: bindOperationPages(
         listServiceTopologyEdgesOperationDefinition,
       ),
@@ -3091,6 +3410,14 @@ export const makeResilienceHubV2Client = /* @__PURE__ */ FxEffect_map(
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listTestSourcesPages: bindOperationPages(
         listTestSourcesOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listTestTemplateVersionsPages: bindOperationPages(
+        listTestTemplateVersionsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listTestTemplatesPages: bindOperationPages(
+        listTestTemplatesOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listTestsPages: bindOperationPages(listTestsOperationDefinition),

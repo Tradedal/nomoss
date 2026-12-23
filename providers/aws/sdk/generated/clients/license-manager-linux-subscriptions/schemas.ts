@@ -4,31 +4,31 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  isUnique,
+  Json,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  isUnique as Schema_isUnique,
-  Json as Schema_Json,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
+  Struct,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{1,510}\\/[a-z0-9-\\.]{1,510}$",
       "u",
@@ -37,7 +37,7 @@ const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:[a-z0-9-\\.]{1,63}:secretsmanager:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:secret:[^/]{1,1023}$",
       "u",
@@ -47,7 +47,7 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
 
 export const DeregisterSubscriptionProviderRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SubscriptionProviderArn: Schema_String.check(schemaPattern),
     }),
   );
@@ -56,8 +56,8 @@ export type DeregisterSubscriptionProviderRequest =
   typeof DeregisterSubscriptionProviderRequest.Type;
 
 export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -82,16 +82,13 @@ export type GetRegisteredSubscriptionProviderRequest =
   typeof GetRegisteredSubscriptionProviderRequest.Type;
 
 export const GetServiceSettingsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(
-    Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
-  ),
+  Schema_Record(Schema_String, Json.annotate({ expected: "JSON value" })),
 );
 
 export type GetServiceSettingsRequest = typeof GetServiceSettingsRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(schemaPattern),
   }),
 );
@@ -99,11 +96,11 @@ export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(schemaPattern),
     tagKeys: Schema_Array(Schema_String)
       .annotate({ format: "password" })
-      .check(Schema_isMinLength(0), Schema_isMaxLength(50)),
+      .check(isMinLength(0), isMaxLength(50)),
   }),
 );
 
@@ -136,7 +133,7 @@ export type Status = typeof Status.Type;
 
 export const StringMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "StringMap",
       expected: "an object with property names matching the schema",
     }),
@@ -146,28 +143,28 @@ export const StringMap = /* @__PURE__ */ initializeSchema(() =>
 export type StringMap = typeof StringMap.Type;
 
 export const Instance = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AmiId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    InstanceID: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    InstanceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    AccountID: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Status: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Region: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    UsageOperation: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ProductCode: Schema_optionalKey(
+  Struct({
+    AmiId: optionalKey(optionalRestJsonMember(Schema_String)),
+    InstanceID: optionalKey(optionalRestJsonMember(Schema_String)),
+    InstanceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    AccountID: optionalKey(optionalRestJsonMember(Schema_String)),
+    Status: optionalKey(optionalRestJsonMember(Schema_String)),
+    Region: optionalKey(optionalRestJsonMember(Schema_String)),
+    UsageOperation: optionalKey(optionalRestJsonMember(Schema_String)),
+    ProductCode: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    LastUpdatedTime: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    SubscriptionName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    OsVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    SubscriptionProviderCreateTime: Schema_optionalKey(
+    LastUpdatedTime: optionalKey(optionalRestJsonMember(Schema_String)),
+    SubscriptionName: optionalKey(optionalRestJsonMember(Schema_String)),
+    OsVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    SubscriptionProviderCreateTime: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    SubscriptionProviderUpdateTime: Schema_optionalKey(
+    SubscriptionProviderUpdateTime: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    DualSubscription: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    RegisteredWithSubscriptionProvider: Schema_optionalKey(
+    DualSubscription: optionalKey(optionalRestJsonMember(Schema_String)),
+    RegisteredWithSubscriptionProvider: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
   }).annotate({ identifier: "Instance" }),
@@ -176,10 +173,10 @@ export const Instance = /* @__PURE__ */ initializeSchema(() =>
 export type Instance = typeof Instance.Type;
 
 export const Subscription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Type: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    InstanceCount: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(optionalRestJsonMember(Schema_String)),
+    Type: optionalKey(optionalRestJsonMember(Schema_String)),
+    InstanceCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "Subscription" }),
@@ -191,13 +188,13 @@ export const Tags = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String)
     .annotate({ format: "password" })
     .check(
-      Schema_isMinProperties(0).annotate({
+      isMinProperties(0).annotate({
         expected: "a value with at least 0 entries",
       }),
-      Schema_isMaxProperties(50).annotate({
+      isMaxProperties(50).annotate({
         expected: "a value with at most 50 entries",
       }),
-      Schema_isPropertyNames(Schema_String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "Tags",
         expected: "an object with property names matching the schema",
       }),
@@ -214,8 +211,8 @@ export type OrganizationIntegration = typeof OrganizationIntegration.Type;
 
 export const Operator = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(20).annotate({ identifier: "Operator" }),
+    isMinLength(1),
+    isMaxCodePoints(20).annotate({ identifier: "Operator" }),
   ),
 );
 
@@ -223,24 +220,24 @@ export type Operator = typeof Operator.Type;
 
 export const ListRegisteredSubscriptionProvidersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SubscriptionProviderSources: Schema_optionalKey(
+    Struct({
+      SubscriptionProviderSources: optionalKey(
         optionalRestJsonMember(Schema_Array(SubscriptionProviderSource)),
       ),
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -249,23 +246,23 @@ export type ListRegisteredSubscriptionProvidersRequest =
 
 export const GetRegisteredSubscriptionProviderResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SubscriptionProviderArn: Schema_optionalKey(
+    Struct({
+      SubscriptionProviderArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SubscriptionProviderSource: Schema_optionalKey(
+      SubscriptionProviderSource: optionalKey(
         optionalRestJsonMember(SubscriptionProviderSource),
       ),
-      SecretArn: Schema_optionalKey(
+      SecretArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
       ),
-      SubscriptionProviderStatus: Schema_optionalKey(
+      SubscriptionProviderStatus: optionalKey(
         optionalRestJsonMember(SubscriptionProviderStatus),
       ),
-      SubscriptionProviderStatusMessage: Schema_optionalKey(
+      SubscriptionProviderStatusMessage: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      LastSuccessfulDataRetrievalTime: Schema_optionalKey(
+      LastSuccessfulDataRetrievalTime: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
     }),
@@ -276,14 +273,14 @@ export type GetRegisteredSubscriptionProviderResponseContent =
 
 export const RegisterSubscriptionProviderResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SubscriptionProviderSource: Schema_optionalKey(
+    Struct({
+      SubscriptionProviderSource: optionalKey(
         optionalRestJsonMember(SubscriptionProviderSource),
       ),
-      SubscriptionProviderArn: Schema_optionalKey(
+      SubscriptionProviderArn: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      SubscriptionProviderStatus: Schema_optionalKey(
+      SubscriptionProviderStatus: optionalKey(
         optionalRestJsonMember(SubscriptionProviderStatus),
       ),
     }),
@@ -294,23 +291,23 @@ export type RegisterSubscriptionProviderResponseContent =
 
 export const RegisteredSubscriptionProvider = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      SubscriptionProviderArn: Schema_optionalKey(
+    Struct({
+      SubscriptionProviderArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      SubscriptionProviderSource: Schema_optionalKey(
+      SubscriptionProviderSource: optionalKey(
         optionalRestJsonMember(SubscriptionProviderSource),
       ),
-      SecretArn: Schema_optionalKey(
+      SecretArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
       ),
-      SubscriptionProviderStatus: Schema_optionalKey(
+      SubscriptionProviderStatus: optionalKey(
         optionalRestJsonMember(SubscriptionProviderStatus),
       ),
-      SubscriptionProviderStatusMessage: Schema_optionalKey(
+      SubscriptionProviderStatusMessage: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      LastSuccessfulDataRetrievalTime: Schema_optionalKey(
+      LastSuccessfulDataRetrievalTime: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
     }).annotate({ identifier: "RegisteredSubscriptionProvider" }),
@@ -321,11 +318,9 @@ export type RegisteredSubscriptionProvider =
 
 export const ListLinuxSubscriptionInstancesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Instances: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(Instance)),
-      ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      Instances: optionalKey(optionalRestJsonMember(Schema_Array(Instance))),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -334,11 +329,11 @@ export type ListLinuxSubscriptionInstancesResponseContent =
 
 export const ListLinuxSubscriptionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Subscriptions: Schema_optionalKey(
+    Struct({
+      Subscriptions: optionalKey(
         optionalRestJsonMember(Schema_Array(Subscription)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -347,8 +342,8 @@ export type ListLinuxSubscriptionsResponseContent =
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    Struct({
+      tags: optionalKey(optionalRestJsonMember(Tags)),
     }),
   );
 
@@ -357,10 +352,10 @@ export type ListTagsForResourceResponseContent =
 
 export const RegisterSubscriptionProviderRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SubscriptionProviderSource: SubscriptionProviderSource,
       SecretArn: Schema_String.check(schemaPattern_2),
-      Tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+      Tags: optionalKey(optionalRestJsonMember(Tags)),
     }),
   );
 
@@ -368,7 +363,7 @@ export type RegisterSubscriptionProviderRequest =
   typeof RegisterSubscriptionProviderRequest.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(schemaPattern),
     tags: Tags,
   }),
@@ -378,13 +373,13 @@ export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const LinuxSubscriptionsDiscoverySettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SourceRegions: Schema_Array(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(100)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(100)),
       ).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(100),
-        Schema_isUnique().annotate({ expected: "an array with unique items" }),
+        isMinLength(1),
+        isMaxLength(100),
+        isUnique().annotate({ expected: "an array with unique items" }),
       ),
       OrganizationIntegration: OrganizationIntegration,
     }).annotate({ identifier: "LinuxSubscriptionsDiscoverySettings" }),
@@ -394,25 +389,20 @@ export type LinuxSubscriptionsDiscoverySettings =
   typeof LinuxSubscriptionsDiscoverySettings.Type;
 
 export const Filter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Values: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(optionalRestJsonMember(Schema_String)),
+    Values: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(100),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(100)),
         ).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(100),
-          Schema_isUnique().annotate({
-            expected: "an array with unique items",
-          }),
+          isMinLength(1),
+          isMaxLength(100),
+          isUnique().annotate({ expected: "an array with unique items" }),
         ),
       ),
     ),
-    Operator: Schema_optionalKey(optionalRestJsonMember(Operator)),
+    Operator: optionalKey(optionalRestJsonMember(Operator)),
   }).annotate({ identifier: "Filter" }),
 );
 
@@ -420,11 +410,11 @@ export type Filter = typeof Filter.Type;
 
 export const ListRegisteredSubscriptionProvidersResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      RegisteredSubscriptionProviders: Schema_optionalKey(
+    Struct({
+      RegisteredSubscriptionProviders: optionalKey(
         optionalRestJsonMember(Schema_Array(RegisteredSubscriptionProvider)),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -433,28 +423,23 @@ export type ListRegisteredSubscriptionProvidersResponseContent =
 
 export const GetServiceSettingsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LinuxSubscriptionsDiscovery: Schema_optionalKey(
+    Struct({
+      LinuxSubscriptionsDiscovery: optionalKey(
         optionalRestJsonMember(LinuxSubscriptionsDiscovery),
       ),
-      LinuxSubscriptionsDiscoverySettings: Schema_optionalKey(
+      LinuxSubscriptionsDiscoverySettings: optionalKey(
         optionalRestJsonMember(LinuxSubscriptionsDiscoverySettings),
       ),
-      Status: Schema_optionalKey(optionalRestJsonMember(Status)),
-      StatusMessage: Schema_optionalKey(optionalRestJsonMember(StringMap)),
-      HomeRegions: Schema_optionalKey(
+      Status: optionalKey(optionalRestJsonMember(Status)),
+      StatusMessage: optionalKey(optionalRestJsonMember(StringMap)),
+      HomeRegions: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(100),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(100)),
           ).check(
-            Schema_isMinLength(1),
-            Schema_isMaxLength(100),
-            Schema_isUnique().annotate({
-              expected: "an array with unique items",
-            }),
+            isMinLength(1),
+            isMaxLength(100),
+            isUnique().annotate({ expected: "an array with unique items" }),
           ),
         ),
       ),
@@ -466,10 +451,10 @@ export type GetServiceSettingsResponseContent =
 
 export const UpdateServiceSettingsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       LinuxSubscriptionsDiscovery: LinuxSubscriptionsDiscovery,
       LinuxSubscriptionsDiscoverySettings: LinuxSubscriptionsDiscoverySettings,
-      AllowUpdate: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      AllowUpdate: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }),
 );
 
@@ -484,17 +469,14 @@ export type UpdateServiceSettingsResponseContent =
 
 export const ListLinuxSubscriptionInstancesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Filters: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Filter))),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      Filters: optionalKey(optionalRestJsonMember(Schema_Array(Filter))),
+      MaxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      NextToken: Schema_optionalKey(
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(16384),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(16384)),
         ),
       ),
     }),
