@@ -166,7 +166,18 @@ export const StripeCustomerPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The sequence to be used on the customer's next invoice. Defaults to 1.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        )
+        .check(
+          Schema.isLessThanOrEqualTo(1000000000).annotate({
+            expected: "a value less than or equal to 1000000000",
+          }),
+        ),
     ),
     payment_method: Schema.optionalKey(
       Schema.String.check(

@@ -50,12 +50,21 @@ export type StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives_4 =
 
 export const StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives =
   Schema.Union([
-    Schema.StructWithRest(Schema.Struct({ usage_gte: Schema.Int }), [
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-    ]).annotate({ title: "item_billing_thresholds_param" }),
+    Schema.StructWithRest(
+      Schema.Struct({
+        usage_gte: Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({ title: "item_billing_thresholds_param" }),
     Schema.Literal(""),
   ]).annotate({
     description:
@@ -91,7 +100,14 @@ export const StripeSubscriptionItemPropsSchemaInputResourceInputItems =
     description: "Specifies which fields in the response should be expanded.",
   });
 export const StripeSubscriptionItemPropsSchemaInputResourceInputProperties_1 =
-  Schema.Record(Schema.String, Schema.String).annotate({
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  ).annotate({
     description:
       "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
   });
@@ -117,7 +133,13 @@ export const StripeSubscriptionItemPropsSchemaInputResourceInputProperties_2 =
       recurring: Schema.StructWithRest(
         Schema.Struct({
           interval: Schema.Literals(["day", "month", "week", "year"]),
-          interval_count: Schema.optionalKey(Schema.Int),
+          interval_count: Schema.optionalKey(
+            Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+            ),
+          ),
         }),
         [
           Schema.Record(
@@ -129,7 +151,17 @@ export const StripeSubscriptionItemPropsSchemaInputResourceInputProperties_2 =
       tax_behavior: Schema.optionalKey(
         Schema.Literals(["exclusive", "inclusive", "unspecified"]),
       ),
-      unit_amount: Schema.optionalKey(Schema.Int),
+      unit_amount: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(99999999999999).annotate({
+            expected: "a value less than or equal to 99999999999999",
+          }),
+        ),
+      ),
       unit_amount_decimal: Schema.optionalKey(
         Schema.String.annotate({ format: "decimal" }),
       ),

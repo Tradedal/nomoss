@@ -165,6 +165,7 @@ export type StripeSetupIntentPropsSchemaInputResourceInputItems_1 =
     | "upi"
     | "us_bank_account"
     | "wechat_pay"
+    | "wero"
     | "zip"
   >;
 export type StripeSetupIntentPropsSchemaInputResourceInputItems_2 =
@@ -458,6 +459,7 @@ export type StripeSetupIntentPropsSchemaInputResourceInputProperties_2 = {
     | "upi"
     | "us_bank_account"
     | "wechat_pay"
+    | "wero"
     | "zip";
   readonly upi?: {
     readonly mandate_options?: {
@@ -473,8 +475,10 @@ export type StripeSetupIntentPropsSchemaInputResourceInputProperties_2 = {
     readonly account_type?: "checking" | "savings";
     readonly financial_connections_account?: string;
     readonly routing_number?: string;
+    readonly token?: string;
   } & { readonly [x: string]: Schema.Json };
   readonly wechat_pay?: { readonly [x: string]: Schema.Json };
+  readonly wero?: { readonly [x: string]: Schema.Json };
   readonly zip?: { readonly [x: string]: Schema.Json };
 } & { readonly [x: string]: Schema.Json };
 export type StripeSetupIntentPropsSchemaInputResourceInputProperties_3 = {
@@ -716,6 +720,9 @@ export type StripeSetupIntentPropsSchemaInputResourceInputProperties_3 = {
   } & { readonly [x: string]: Schema.Json };
 } & { readonly [x: string]: Schema.Json };
 export type StripeSetupIntentPropsSchemaInputResourceInputProperties_4 = {
+  readonly is_free_trial?: boolean;
+} & { readonly [x: string]: Schema.Json };
+export type StripeSetupIntentPropsSchemaInputResourceInputProperties_5 = {
   readonly amount: number;
   readonly currency: string;
 } & { readonly [x: string]: Schema.Json };
@@ -903,6 +910,7 @@ export const StripeSetupIntentPropsSchemaInputResourceInputItems_1 =
       "upi",
       "us_bank_account",
       "wechat_pay",
+      "wero",
       "zip",
     ]),
   ).annotate({
@@ -931,9 +939,13 @@ export const StripeSetupIntentPropsSchemaInputResourceInputAlternatives =
         customer_acceptance: Schema.StructWithRest(
           Schema.Struct({
             accepted_at: Schema.optionalKey(
-              Schema.Number.annotate({ format: "unix-time" }).check(
-                Schema.isInt().annotate({ expected: "an integer" }),
-              ),
+              Schema.Number.annotate({ format: "unix-time" })
+                .check(Schema.isInt().annotate({ expected: "an integer" }))
+                .check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
             ),
             offline: Schema.optionalKey(
               Schema.Record(
@@ -944,7 +956,11 @@ export const StripeSetupIntentPropsSchemaInputResourceInputAlternatives =
             online: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  ip_address: Schema.String,
+                  ip_address: Schema.String.check(
+                    Schema.isMinCodePoints(2).annotate({
+                      expected: "a string with at least 2 code points",
+                    }),
+                  ),
                   user_agent: Schema.String.check(
                     Schema.isMaxCodePoints(5000).annotate({
                       expected: "a string with at most 5000 code points",
@@ -982,7 +998,14 @@ export const StripeSetupIntentPropsSchemaInputResourceInputAlternatives =
       "This hash contains details about the mandate to create. This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/setup_intents/create#create_setup_intent-confirm).",
   });
 export const StripeSetupIntentPropsSchemaInputResourceInputProperties_1 =
-  Schema.Record(Schema.String, Schema.String).annotate({
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  ).annotate({
     description:
       "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
   });
@@ -1172,6 +1195,10 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_2 =
             email: Schema.optionalKey(
               Schema.Union([
                 Schema.String.check(
+                  Schema.isMinLength(1).annotate({
+                    expected: "a value with a length of at least 1",
+                  }),
+                ).check(
                   Schema.isMaxCodePoints(800).annotate({
                     expected: "a string with at most 800 code points",
                   }),
@@ -1411,9 +1438,29 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_2 =
             dob: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  day: Schema.Int,
-                  month: Schema.Int,
-                  year: Schema.Int,
+                  day: Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(31).annotate({
+                      expected: "a value less than or equal to 31",
+                    }),
+                  ),
+                  month: Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(12).annotate({
+                      expected: "a value less than or equal to 12",
+                    }),
+                  ),
+                  year: Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -1456,7 +1503,16 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_2 =
           Schema.Json.annotate({ expected: "JSON value" }),
         ).annotate({ title: "param" }),
       ),
-      metadata: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+      metadata: Schema.optionalKey(
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(
+            Schema.isMaxCodePoints(500).annotate({
+              expected: "a string with at most 500 code points",
+            }),
+          ),
+        ),
+      ),
       mobilepay: Schema.optionalKey(
         Schema.Record(
           Schema.String,
@@ -1803,6 +1859,7 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_2 =
         "upi",
         "us_bank_account",
         "wechat_pay",
+        "wero",
         "zip",
       ]),
       upi: Schema.optionalKey(
@@ -1811,7 +1868,13 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_2 =
             mandate_options: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  amount: Schema.optionalKey(Schema.Int),
+                  amount: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
+                  ),
                   amount_type: Schema.optionalKey(
                     Schema.Literals(["fixed", "maximum"]),
                   ),
@@ -1823,9 +1886,15 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_2 =
                     ),
                   ),
                   end_date: Schema.optionalKey(
-                    Schema.Number.annotate({ format: "unix-time" }).check(
-                      Schema.isInt().annotate({ expected: "an integer" }),
-                    ),
+                    Schema.Number.annotate({ format: "unix-time" })
+                      .check(
+                        Schema.isInt().annotate({ expected: "an integer" }),
+                      )
+                      .check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
                   ),
                 }),
                 [
@@ -1875,6 +1944,13 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_2 =
                 }),
               ),
             ),
+            token: Schema.optionalKey(
+              Schema.String.check(
+                Schema.isMaxCodePoints(5000).annotate({
+                  expected: "a string with at most 5000 code points",
+                }),
+              ),
+            ),
           }),
           [
             Schema.Record(
@@ -1885,6 +1961,12 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_2 =
         ).annotate({ title: "payment_method_param" }),
       ),
       wechat_pay: Schema.optionalKey(
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ).annotate({ title: "param" }),
+      ),
+      wero: Schema.optionalKey(
         Schema.Record(
           Schema.String,
           Schema.Json.annotate({ expected: "JSON value" }),
@@ -1919,7 +2001,18 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
               Schema.StructWithRest(
                 Schema.Struct({
                   custom_mandate_url: Schema.optionalKey(
-                    Schema.Union([Schema.String, Schema.Literal("")]),
+                    Schema.Union([
+                      Schema.String.check(
+                        Schema.isMinLength(1).annotate({
+                          expected: "a value with a length of at least 1",
+                        }),
+                      ).check(
+                        Schema.isMaxCodePoints(2048).annotate({
+                          expected: "a string with at most 2048 code points",
+                        }),
+                      ),
+                      Schema.Literal(""),
+                    ]),
                   ),
                   default_for: Schema.optionalKey(
                     Schema.Array(Schema.Literals(["invoice", "subscription"])),
@@ -2023,9 +2116,15 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
               Schema.StructWithRest(
                 Schema.Struct({
                   expires_at: Schema.optionalKey(
-                    Schema.Number.annotate({ format: "unix-time" }).check(
-                      Schema.isInt().annotate({ expected: "an integer" }),
-                    ),
+                    Schema.Number.annotate({ format: "unix-time" })
+                      .check(
+                        Schema.isInt().annotate({ expected: "an integer" }),
+                      )
+                      .check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
                   ),
                 }),
                 [
@@ -2054,7 +2153,11 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
             mandate_options: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  amount: Schema.Int,
+                  amount: Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
                   amount_type: Schema.Literals(["fixed", "maximum"]),
                   currency: Schema.String.annotate({ format: "currency" }),
                   description: Schema.optionalKey(
@@ -2065,9 +2168,15 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
                     ),
                   ),
                   end_date: Schema.optionalKey(
-                    Schema.Number.annotate({ format: "unix-time" }).check(
-                      Schema.isInt().annotate({ expected: "an integer" }),
-                    ),
+                    Schema.Number.annotate({ format: "unix-time" })
+                      .check(
+                        Schema.isInt().annotate({ expected: "an integer" }),
+                      )
+                      .check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
                   ),
                   interval: Schema.Literals([
                     "day",
@@ -2076,15 +2185,25 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
                     "week",
                     "year",
                   ]),
-                  interval_count: Schema.optionalKey(Schema.Int),
+                  interval_count: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
+                  ),
                   reference: Schema.String.check(
                     Schema.isMaxCodePoints(80).annotate({
                       expected: "a string with at most 80 code points",
                     }),
                   ),
-                  start_date: Schema.Number.annotate({
-                    format: "unix-time",
-                  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+                  start_date: Schema.Number.annotate({ format: "unix-time" })
+                    .check(Schema.isInt().annotate({ expected: "an integer" }))
+                    .check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
                   supported_types: Schema.optionalKey(
                     Schema.Array(Schema.Literal("india")),
                   ),
@@ -2158,7 +2277,19 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
                                   }),
                                 ),
                               ),
-                              cb_score: Schema.optionalKey(Schema.Int),
+                              cb_score: Schema.optionalKey(
+                                Schema.Int.check(
+                                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                                    expected:
+                                      "a value greater than or equal to 0",
+                                  }),
+                                ).check(
+                                  Schema.isLessThanOrEqualTo(99).annotate({
+                                    expected:
+                                      "a value less than or equal to 99",
+                                  }),
+                                ),
+                              ),
                             }),
                             [
                               Schema.Record(
@@ -2239,13 +2370,37 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
             on_demand: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  average_amount: Schema.optionalKey(Schema.Int),
-                  maximum_amount: Schema.optionalKey(Schema.Int),
-                  minimum_amount: Schema.optionalKey(Schema.Int),
+                  average_amount: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
+                  ),
+                  maximum_amount: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
+                  ),
+                  minimum_amount: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
+                  ),
                   purchase_interval: Schema.optionalKey(
                     Schema.Literals(["day", "month", "week", "year"]),
                   ),
-                  purchase_interval_count: Schema.optionalKey(Schema.Int),
+                  purchase_interval_count: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -2316,7 +2471,13 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
                         "week",
                         "year",
                       ]),
-                      interval_count: Schema.optionalKey(Schema.Int),
+                      interval_count: Schema.optionalKey(
+                        Schema.Int.check(
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
+                      ),
                       name: Schema.optionalKey(
                         Schema.String.check(
                           Schema.isMaxCodePoints(255).annotate({
@@ -2326,7 +2487,11 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
                       ),
                       next_billing: Schema.StructWithRest(
                         Schema.Struct({
-                          amount: Schema.Int,
+                          amount: Schema.Int.check(
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                           date: Schema.String.check(
                             Schema.isMaxCodePoints(5000).annotate({
                               expected:
@@ -2399,7 +2564,14 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
               Schema.StructWithRest(
                 Schema.Struct({
                   amount: Schema.optionalKey(
-                    Schema.Union([Schema.Int, Schema.Literal("")]),
+                    Schema.Union([
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                      Schema.Literal(""),
+                    ]),
                   ),
                   amount_type: Schema.optionalKey(
                     Schema.Literals(["", "fixed", "maximum"]),
@@ -2428,7 +2600,14 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
                     ]),
                   ),
                   payments_per_period: Schema.optionalKey(
-                    Schema.Union([Schema.Int, Schema.Literal("")]),
+                    Schema.Union([
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                      Schema.Literal(""),
+                    ]),
                   ),
                   purpose: Schema.optionalKey(
                     Schema.Literals([
@@ -2483,7 +2662,13 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
             mandate_options: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  amount: Schema.optionalKey(Schema.Int),
+                  amount: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
+                  ),
                   amount_includes_iof: Schema.optionalKey(
                     Schema.Literals(["always", "never"]),
                   ),
@@ -2585,7 +2770,13 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
             mandate_options: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  amount: Schema.optionalKey(Schema.Int),
+                  amount: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
+                  ),
                   amount_type: Schema.optionalKey(
                     Schema.Literals(["fixed", "maximum"]),
                   ),
@@ -2597,9 +2788,15 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
                     ),
                   ),
                   end_date: Schema.optionalKey(
-                    Schema.Number.annotate({ format: "unix-time" }).check(
-                      Schema.isInt().annotate({ expected: "an integer" }),
-                    ),
+                    Schema.Number.annotate({ format: "unix-time" })
+                      .check(
+                        Schema.isInt().annotate({ expected: "an integer" }),
+                      )
+                      .check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
                   ),
                 }),
                 [
@@ -2682,7 +2879,9 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
                     Schema.Json.annotate({ expected: "JSON value" }),
                   ),
                 ],
-              ).annotate({ title: "linked_account_options_param" }),
+              ).annotate({
+                title: "setup_intent_linked_account_options_param",
+              }),
             ),
             mandate_options: Schema.optionalKey(
               Schema.StructWithRest(
@@ -2739,8 +2938,25 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_3 =
   });
 export const StripeSetupIntentPropsSchemaInputResourceInputProperties_4 =
   Schema.StructWithRest(
+    Schema.Struct({ is_free_trial: Schema.optionalKey(Schema.Boolean) }),
+    [
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+    ],
+  ).annotate({
+    title: "setup_intent_radar_options",
+    description: "Options to configure Radar.",
+  });
+export const StripeSetupIntentPropsSchemaInputResourceInputProperties_5 =
+  Schema.StructWithRest(
     Schema.Struct({
-      amount: Schema.Int,
+      amount: Schema.Int.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
       currency: Schema.String.annotate({ format: "currency" }),
     }),
     [
@@ -2752,7 +2968,7 @@ export const StripeSetupIntentPropsSchemaInputResourceInputProperties_4 =
   ).annotate({
     title: "setup_intent_single_use_params",
     description:
-      "If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion.\n\nSingle-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `sepa_debit`, and `us_bank_account`.",
+      "If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion.\n\nSingle-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `nz_bank_account`, `sepa_debit`, and `us_bank_account`.",
   });
 export const StripeSetupIntentPropsSchemaInputResourceInputAlternatives_1 =
   Schema.Literals(["off_session", "on_session"]).annotate({

@@ -94,7 +94,13 @@ export const StripeSourcePropsSchemaInputResourceInputProperties =
       Schema.Number.annotate({
         description:
           "Amount associated with the source. This is the amount for which the source will be chargeable once ready. Required for `single_use` sources. Not supported for `receiver` type sources, where charge amount may not be specified until funds land.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
     ),
     currency: Schema.optionalKey(
       Schema.String.annotate({
@@ -143,15 +149,29 @@ export const StripeSourcePropsSchemaInputResourceInputProperties =
             Schema.StructWithRest(
               Schema.Struct({
                 date: Schema.optionalKey(
-                  Schema.Number.annotate({ format: "unix-time" }).check(
-                    Schema.isInt().annotate({ expected: "an integer" }),
+                  Schema.Number.annotate({ format: "unix-time" })
+                    .check(Schema.isInt().annotate({ expected: "an integer" }))
+                    .check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
+                ),
+                ip: Schema.optionalKey(
+                  Schema.String.check(
+                    Schema.isMinCodePoints(2).annotate({
+                      expected: "a string with at least 2 code points",
+                    }),
                   ),
                 ),
-                ip: Schema.optionalKey(Schema.String),
                 offline: Schema.optionalKey(
                   Schema.StructWithRest(
                     Schema.Struct({
                       contact_email: Schema.String.check(
+                        Schema.isMinLength(1).annotate({
+                          expected: "a value with a length of at least 1",
+                        }),
+                      ).check(
                         Schema.isMaxCodePoints(800).annotate({
                           expected: "a string with at most 800 code points",
                         }),
@@ -169,11 +189,23 @@ export const StripeSourcePropsSchemaInputResourceInputProperties =
                   Schema.StructWithRest(
                     Schema.Struct({
                       date: Schema.optionalKey(
-                        Schema.Number.annotate({ format: "unix-time" }).check(
-                          Schema.isInt().annotate({ expected: "an integer" }),
+                        Schema.Number.annotate({ format: "unix-time" })
+                          .check(
+                            Schema.isInt().annotate({ expected: "an integer" }),
+                          )
+                          .check(
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
+                      ),
+                      ip: Schema.optionalKey(
+                        Schema.String.check(
+                          Schema.isMinCodePoints(2).annotate({
+                            expected: "a string with at least 2 code points",
+                          }),
                         ),
                       ),
-                      ip: Schema.optionalKey(Schema.String),
                       user_agent: Schema.optionalKey(
                         Schema.String.check(
                           Schema.isMaxCodePoints(5000).annotate({
@@ -246,7 +278,16 @@ export const StripeSourcePropsSchemaInputResourceInputProperties =
           "Information about a mandate possibility attached to a source object (generally for bank debits) as well as its acceptance status.",
       }),
     ),
-    metadata: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+    metadata: Schema.optionalKey(
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(
+          Schema.isMaxCodePoints(500).annotate({
+            expected: "a string with at most 500 code points",
+          }),
+        ),
+      ),
+    ),
     original_source: Schema.optionalKey(
       Schema.String.annotate({ description: "The source to share." }).check(
         Schema.isMaxCodePoints(5000).annotate({
@@ -313,6 +354,10 @@ export const StripeSourcePropsSchemaInputResourceInputProperties =
           ),
           email: Schema.optionalKey(
             Schema.String.check(
+              Schema.isMinLength(1).annotate({
+                expected: "a value with a length of at least 1",
+              }),
+            ).check(
               Schema.isMaxCodePoints(800).annotate({
                 expected: "a string with at most 800 code points",
               }),
@@ -365,12 +410,25 @@ export const StripeSourcePropsSchemaInputResourceInputProperties =
       }),
     ),
     redirect: Schema.optionalKey(
-      Schema.StructWithRest(Schema.Struct({ return_url: Schema.String }), [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ]).annotate({
+      Schema.StructWithRest(
+        Schema.Struct({
+          return_url: Schema.String.check(
+            Schema.isMinLength(1).annotate({
+              expected: "a value with a length of at least 1",
+            }),
+          ).check(
+            Schema.isMaxCodePoints(2048).annotate({
+              expected: "a string with at most 2048 code points",
+            }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
         title: "redirect_params",
         description:
           "Parameters required for the redirect flow. Required if the source is authenticated by a redirect (`flow` is `redirect`).",
@@ -401,7 +459,13 @@ export const StripeSourcePropsSchemaInputResourceInputProperties =
                       }),
                     ),
                   ),
-                  quantity: Schema.optionalKey(Schema.Int),
+                  quantity: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
+                  ),
                   type: Schema.optionalKey(
                     Schema.Literals(["discount", "shipping", "sku", "tax"]),
                   ),

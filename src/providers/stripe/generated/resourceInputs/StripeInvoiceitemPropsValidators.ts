@@ -53,7 +53,14 @@ export const StripeInvoiceitemPropsSchemaInputResourceInputItems = Schema.Array(
 });
 export const StripeInvoiceitemPropsSchemaInputResourceInputAlternatives =
   Schema.Union([
-    Schema.Record(Schema.String, Schema.String),
+    Schema.Record(
+      Schema.String,
+      Schema.String.check(
+        Schema.isMaxCodePoints(500).annotate({
+          expected: "a string with at most 500 code points",
+        }),
+      ),
+    ),
     Schema.Literal(""),
   ]).annotate({
     description:
@@ -62,12 +69,20 @@ export const StripeInvoiceitemPropsSchemaInputResourceInputAlternatives =
 export const StripeInvoiceitemPropsSchemaInputResourceInputProperties =
   Schema.StructWithRest(
     Schema.Struct({
-      end: Schema.Number.annotate({ format: "unix-time" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
-      start: Schema.Number.annotate({ format: "unix-time" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+      end: Schema.Number.annotate({ format: "unix-time" })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
+      start: Schema.Number.annotate({ format: "unix-time" })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     }),
     [
       Schema.Record(
@@ -92,7 +107,17 @@ export const StripeInvoiceitemPropsSchemaInputResourceInputProperties_1 =
       tax_behavior: Schema.optionalKey(
         Schema.Literals(["exclusive", "inclusive", "unspecified"]),
       ),
-      unit_amount: Schema.optionalKey(Schema.Int),
+      unit_amount: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(99999999999999).annotate({
+            expected: "a value less than or equal to 99999999999999",
+          }),
+        ),
+      ),
       unit_amount_decimal: Schema.optionalKey(
         Schema.String.annotate({ format: "decimal" }),
       ),
@@ -132,7 +157,7 @@ export const StripeInvoiceitemPropsSchemaInputResourceInputProperties_2 =
 export const StripeInvoiceitemPropsSchemaInputResourceInputAlternatives_1 =
   Schema.Literals(["exclusive", "inclusive", "unspecified"]).annotate({
     description:
-      "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
+      "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
   });
 export const StripeInvoiceitemPropsSchemaInputResourceInputAlternatives_2 =
   Schema.Union([Schema.String, Schema.Literal("")]).annotate({

@@ -1,18 +1,8 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeTopupPropsEntity } from "../resourceInputs/StripeTopupPropsEntitySchema.js";
-import type { StripeTopupProps } from "../resourceInputs/StripeTopupPropsSchema.js";
-import {
-  type StripeTopupOutputs,
-  StripeTopupOutputsSchema,
-} from "../resourceOutputs.js";
-import type { GetTopupsTopupInput, GetTopupsTopupOutput } from "@nomoss/stripe-sdk/topups";
+import type {
+  GetTopupsTopupInput,
+  GetTopupsTopupOutput,
+} from "@nomoss/stripe-sdk/topups";
 import {
   GetTopupsTopupOperation,
   PostTopupsInput,
@@ -22,6 +12,19 @@ import {
   PostTopupsTopupOperation,
   type PostTopupsTopupOutput,
 } from "@nomoss/stripe-sdk/topups";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeTopupPropsEntity } from "../resourceInputs/StripeTopupPropsEntitySchema.js";
+import type { StripeTopupProps } from "../resourceInputs/StripeTopupPropsSchema.js";
+import {
+  type StripeTopupOutputs,
+  StripeTopupOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeTopupOutputs function selects values to save

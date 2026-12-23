@@ -15,6 +15,12 @@ export type StripeOutboundSetupIntentPropsSchemaInputResourceInputProperties = {
       readonly routing_number?: string;
       readonly swift_code?: string;
     } & { readonly [x: string]: Schema.Json };
+    readonly card?: {
+      readonly currency: string;
+      readonly exp_month: string;
+      readonly exp_year: string;
+      readonly number: string;
+    } & { readonly [x: string]: Schema.Json };
     readonly type: "bank_account" | "card";
   } & { readonly [x: string]: Schema.Json };
   readonly usage_intent?: "payment" | "transfer";
@@ -47,7 +53,7 @@ export const StripeOutboundSetupIntentPropsSchemaInputResourceInputProperties =
                       "toza",
                     ]).annotate({
                       description:
-                        "Closed Enum. The type of the bank account (checking or savings).",
+                        "Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.",
                     }),
                   ),
                   branch_number: Schema.optionalKey(
@@ -84,6 +90,33 @@ export const StripeOutboundSetupIntentPropsSchemaInputResourceInputProperties =
               ).annotate({
                 description:
                   "The type specific details of the bank account payout method.",
+              }),
+            ),
+            card: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  currency: Schema.String.annotate({
+                    description: "The currency of the card.",
+                  }),
+                  exp_month: Schema.String.annotate({
+                    description: "The expiration month of the card.",
+                  }),
+                  exp_year: Schema.String.annotate({
+                    description: "The expiration year of the card.",
+                  }),
+                  number: Schema.String.annotate({
+                    description: "The card number.",
+                  }),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({
+                description:
+                  "The type specific details of the card payout method.",
               }),
             ),
             type: Schema.Literals(["bank_account", "card"]).annotate({

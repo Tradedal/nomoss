@@ -1,10 +1,3 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
 import type {
   GetBillingPortalConfigurationsConfigurationInput,
@@ -19,6 +12,13 @@ import {
   PostBillingPortalConfigurationsOperation,
   type PostBillingPortalConfigurationsOutput,
 } from "@nomoss/stripe-sdk/billingPortalConfigurations";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import type { StripeBillingPortalConfigurationPropsEntity } from "../resourceInputs/StripeBillingPortalConfigurationPropsEntitySchema.js";
 import type { StripeBillingPortalConfigurationProps } from "../resourceInputs/StripeBillingPortalConfigurationPropsSchema.js";
 import {

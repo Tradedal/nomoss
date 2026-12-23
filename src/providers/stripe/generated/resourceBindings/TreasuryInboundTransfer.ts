@@ -1,17 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeTreasuryInboundTransferPropsEntity } from "../resourceInputs/StripeTreasuryInboundTransferPropsEntitySchema.js";
-import type { StripeTreasuryInboundTransferProps } from "../resourceInputs/StripeTreasuryInboundTransferPropsSchema.js";
-import {
-  type StripeTreasuryInboundTransferOutputs,
-  StripeTreasuryInboundTransferOutputsSchema,
-} from "../resourceOutputs.js";
 import type {
   GetTreasuryInboundTransfersIdInput,
   GetTreasuryInboundTransfersIdOutput,
@@ -22,6 +9,19 @@ import {
   PostTreasuryInboundTransfersOperation,
   type PostTreasuryInboundTransfersOutput,
 } from "@nomoss/stripe-sdk/treasuryInboundTransfers";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeTreasuryInboundTransferPropsEntity } from "../resourceInputs/StripeTreasuryInboundTransferPropsEntitySchema.js";
+import type { StripeTreasuryInboundTransferProps } from "../resourceInputs/StripeTreasuryInboundTransferPropsSchema.js";
+import {
+  type StripeTreasuryInboundTransferOutputs,
+  StripeTreasuryInboundTransferOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeTreasuryInboundTransferOutputs function selects values to save

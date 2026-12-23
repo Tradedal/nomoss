@@ -1,17 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeV1AccountPropsEntity } from "../resourceInputs/StripeV1AccountPropsEntitySchema.js";
-import type { StripeV1AccountProps } from "../resourceInputs/StripeV1AccountPropsSchema.js";
-import {
-  type StripeV1AccountOutputs,
-  StripeV1AccountOutputsSchema,
-} from "../resourceOutputs.js";
 import type {
   GetAccountsAccountInput,
   GetAccountsAccountOutput,
@@ -25,6 +12,19 @@ import {
   PostAccountsOperation,
   type PostAccountsOutput,
 } from "@nomoss/stripe-sdk/v1Accounts";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeV1AccountPropsEntity } from "../resourceInputs/StripeV1AccountPropsEntitySchema.js";
+import type { StripeV1AccountProps } from "../resourceInputs/StripeV1AccountPropsSchema.js";
+import {
+  type StripeV1AccountOutputs,
+  StripeV1AccountOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeV1AccountOutputs function selects values to save

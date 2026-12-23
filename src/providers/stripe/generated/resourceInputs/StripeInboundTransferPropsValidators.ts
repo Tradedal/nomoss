@@ -12,6 +12,7 @@ export type StripeInboundTransferPropsSchemaInputResourceInputProperties = {
     readonly currency?: string;
     readonly payment_method: string;
   } & { readonly [x: string]: Schema.Json };
+  readonly metadata?: { readonly [x: string]: string };
   readonly to: {
     readonly currency: string;
     readonly financial_account: string;
@@ -29,7 +30,7 @@ export const StripeInboundTransferPropsSchemaInputResourceInputProperties =
           }),
           value: Schema.Number.annotate({
             description:
-              "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+              "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
           }).check(Schema.isInt().annotate({ expected: "an integer" })),
         }),
         [
@@ -71,6 +72,12 @@ export const StripeInboundTransferPropsSchemaInputResourceInputProperties =
         description:
           "The verified bank account credential to debit for this InboundTransfer.",
       }),
+      metadata: Schema.optionalKey(
+        Schema.Record(Schema.String, Schema.String).annotate({
+          description:
+            "Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.",
+        }),
+      ),
       to: Schema.StructWithRest(
         Schema.Struct({
           currency: Schema.String.annotate({

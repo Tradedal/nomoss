@@ -137,12 +137,30 @@ export type StripeQuotePropsSchemaInputResourceInputAlternatives_15 =
   }>;
 
 export const StripeQuotePropsSchemaInputResourceInputAlternatives =
-  Schema.Union([Schema.Int, Schema.Literal("")]).annotate({
+  Schema.Union([
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ),
+    Schema.Literal(""),
+  ]).annotate({
     description:
       "The amount of the application fee (if any) that will be requested to be applied to the payment and transferred to the application owner's Stripe account. There cannot be any line items with recurring prices when using this field.",
   });
 export const StripeQuotePropsSchemaInputResourceInputAlternatives_1 =
-  Schema.Union([Schema.Finite, Schema.Literal("")]).annotate({
+  Schema.Union([
+    Schema.Finite.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(100).annotate({
+        expected: "a value less than or equal to 100",
+      }),
+    ),
+    Schema.Literal(""),
+  ]).annotate({
     description:
       "A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. There must be at least 1 line item with a recurring price to use this field.",
   });
@@ -221,6 +239,10 @@ export const StripeQuotePropsSchemaInputResourceInputAlternatives_7 =
           ),
         ],
       ).annotate({ title: "custom_field_params" }),
+    ).check(
+      Schema.isMaxLength(4).annotate({
+        expected: "a value with a length of at most 4",
+      }),
     ),
     Schema.Literal(""),
   ]);
@@ -281,6 +303,10 @@ export const StripeQuotePropsSchemaInputResourceInputItems_1 = Schema.Array(
                 ),
               ],
             ).annotate({ title: "discounts_data_param" }),
+          ).check(
+            Schema.isMaxLength(20).annotate({
+              expected: "a value with a length of at most 20",
+            }),
           ),
           Schema.Literal(""),
         ]),
@@ -305,7 +331,13 @@ export const StripeQuotePropsSchemaInputResourceInputItems_1 = Schema.Array(
               Schema.StructWithRest(
                 Schema.Struct({
                   interval: Schema.Literals(["day", "month", "week", "year"]),
-                  interval_count: Schema.optionalKey(Schema.Int),
+                  interval_count: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -318,7 +350,17 @@ export const StripeQuotePropsSchemaInputResourceInputItems_1 = Schema.Array(
             tax_behavior: Schema.optionalKey(
               Schema.Literals(["exclusive", "inclusive", "unspecified"]),
             ),
-            unit_amount: Schema.optionalKey(Schema.Int),
+            unit_amount: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                  expected: "a value less than or equal to 99999999999999",
+                }),
+              ),
+            ),
             unit_amount_decimal: Schema.optionalKey(
               Schema.String.annotate({ format: "decimal" }),
             ),
@@ -331,7 +373,13 @@ export const StripeQuotePropsSchemaInputResourceInputItems_1 = Schema.Array(
           ],
         ).annotate({ title: "price_data" }),
       ),
-      quantity: Schema.optionalKey(Schema.Int),
+      quantity: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
+      ),
       tax_rates: Schema.optionalKey(
         Schema.Union([
           Schema.Array(
@@ -358,7 +406,11 @@ export const StripeQuotePropsSchemaInputResourceInputItems_1 = Schema.Array(
 });
 export const StripeQuotePropsSchemaInputResourceInputProperties = Schema.Record(
   Schema.String,
-  Schema.String,
+  Schema.String.check(
+    Schema.isMaxCodePoints(500).annotate({
+      expected: "a string with at most 500 code points",
+    }),
+  ),
 ).annotate({
   description:
     "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
@@ -404,13 +456,26 @@ export const StripeQuotePropsSchemaInputResourceInputProperties_1 =
       effective_date: Schema.optionalKey(
         Schema.Union([
           Schema.Literal("current_period_end"),
-          Schema.Number.annotate({ format: "unix-time" }).check(
-            Schema.isInt().annotate({ expected: "an integer" }),
-          ),
+          Schema.Number.annotate({ format: "unix-time" })
+            .check(Schema.isInt().annotate({ expected: "an integer" }))
+            .check(
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+            ),
           Schema.Literal(""),
         ]),
       ),
-      metadata: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+      metadata: Schema.optionalKey(
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(
+            Schema.isMaxCodePoints(500).annotate({
+              expected: "a string with at most 500 code points",
+            }),
+          ),
+        ),
+      ),
       trial_period_days: Schema.optionalKey(
         Schema.Union([Schema.Int, Schema.Literal("")]),
       ),

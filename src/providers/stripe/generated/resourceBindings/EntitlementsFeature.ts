@@ -1,10 +1,3 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
 import type {
   GetEntitlementsFeaturesIdInput,
@@ -19,6 +12,13 @@ import {
   PostEntitlementsFeaturesOperation,
   type PostEntitlementsFeaturesOutput,
 } from "@nomoss/stripe-sdk/entitlementsFeatures";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import type { StripeEntitlementsFeaturePropsEntity } from "../resourceInputs/StripeEntitlementsFeaturePropsEntitySchema.js";
 import type { StripeEntitlementsFeatureProps } from "../resourceInputs/StripeEntitlementsFeaturePropsSchema.js";
 import {

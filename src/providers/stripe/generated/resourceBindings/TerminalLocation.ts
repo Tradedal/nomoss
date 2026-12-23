@@ -1,17 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeTerminalLocationPropsEntity } from "../resourceInputs/StripeTerminalLocationPropsEntitySchema.js";
-import type { StripeTerminalLocationProps } from "../resourceInputs/StripeTerminalLocationPropsSchema.js";
-import {
-  type StripeTerminalLocationOutputs,
-  StripeTerminalLocationOutputsSchema,
-} from "../resourceOutputs.js";
 import type {
   GetTerminalLocationsLocationInput,
   GetTerminalLocationsLocationOutput,
@@ -25,6 +12,19 @@ import {
   PostTerminalLocationsOperation,
   type PostTerminalLocationsOutput,
 } from "@nomoss/stripe-sdk/terminalLocations";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeTerminalLocationPropsEntity } from "../resourceInputs/StripeTerminalLocationPropsEntitySchema.js";
+import type { StripeTerminalLocationProps } from "../resourceInputs/StripeTerminalLocationPropsSchema.js";
+import {
+  type StripeTerminalLocationOutputs,
+  StripeTerminalLocationOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeTerminalLocationOutputs function selects values to save

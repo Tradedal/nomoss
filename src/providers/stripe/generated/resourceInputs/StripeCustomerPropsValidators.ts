@@ -368,6 +368,10 @@ export const StripeCustomerPropsSchemaInputResourceInputAlternatives_3 =
           ),
         ],
       ).annotate({ title: "custom_field_params" }),
+    ).check(
+      Schema.isMaxLength(4).annotate({
+        expected: "a value with a length of at most 4",
+      }),
     ),
     Schema.Literal(""),
   ]);
@@ -397,7 +401,14 @@ export const StripeCustomerPropsSchemaInputResourceInputAlternatives_4 =
   ]);
 export const StripeCustomerPropsSchemaInputResourceInputAlternatives_5 =
   Schema.Union([
-    Schema.Record(Schema.String, Schema.String),
+    Schema.Record(
+      Schema.String,
+      Schema.String.check(
+        Schema.isMaxCodePoints(500).annotate({
+          expected: "a string with at most 500 code points",
+        }),
+      ),
+    ),
     Schema.Literal(""),
   ]).annotate({
     description:
@@ -497,7 +508,14 @@ export const StripeCustomerPropsSchemaInputResourceInputProperties_1 =
   Schema.StructWithRest(
     Schema.Struct({
       ip_address: Schema.optionalKey(
-        Schema.Union([Schema.String, Schema.Literal("")]),
+        Schema.Union([
+          Schema.String.check(
+            Schema.isMinCodePoints(2).annotate({
+              expected: "a string with at least 2 code points",
+            }),
+          ),
+          Schema.Literal(""),
+        ]),
       ),
       validate_location: Schema.optionalKey(
         Schema.Literals(["deferred", "immediately"]),
@@ -667,7 +685,13 @@ export const StripeCustomerPropsSchemaInputResourceInputItems_2 = Schema.Array(
       ),
     ],
   ).annotate({ title: "data_params" }),
-).annotate({ description: "The customer's tax IDs." });
+)
+  .annotate({ description: "The customer's tax IDs." })
+  .check(
+    Schema.isMaxLength(5).annotate({
+      expected: "a value with a length of at most 5",
+    }),
+  );
 export const StripeCustomerPropsSchemaInputResourceInputAlternatives_8 =
   Schema.Union([
     Schema.Union([

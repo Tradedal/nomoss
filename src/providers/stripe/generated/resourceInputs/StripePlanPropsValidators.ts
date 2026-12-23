@@ -58,7 +58,14 @@ export const StripePlanPropsSchemaInputResourceInputAlternatives_1 =
   });
 export const StripePlanPropsSchemaInputResourceInputAlternatives_2 =
   Schema.Union([
-    Schema.Record(Schema.String, Schema.String),
+    Schema.Record(
+      Schema.String,
+      Schema.String.check(
+        Schema.isMaxCodePoints(500).annotate({
+          expected: "a string with at most 500 code points",
+        }),
+      ),
+    ),
     Schema.Literal(""),
   ]).annotate({
     description:
@@ -67,15 +74,42 @@ export const StripePlanPropsSchemaInputResourceInputAlternatives_2 =
 export const StripePlanPropsSchemaInputResourceInputItems_1 = Schema.Array(
   Schema.StructWithRest(
     Schema.Struct({
-      flat_amount: Schema.optionalKey(Schema.Int),
+      flat_amount: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(99999999999999).annotate({
+            expected: "a value less than or equal to 99999999999999",
+          }),
+        ),
+      ),
       flat_amount_decimal: Schema.optionalKey(
         Schema.String.annotate({ format: "decimal" }),
       ),
-      unit_amount: Schema.optionalKey(Schema.Int),
+      unit_amount: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(99999999999999).annotate({
+            expected: "a value less than or equal to 99999999999999",
+          }),
+        ),
+      ),
       unit_amount_decimal: Schema.optionalKey(
         Schema.String.annotate({ format: "decimal" }),
       ),
-      up_to: Schema.Union([Schema.Literal("inf"), Schema.Int]),
+      up_to: Schema.Union([
+        Schema.Literal("inf"),
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
+      ]),
     }),
     [
       Schema.Record(
@@ -96,7 +130,11 @@ export const StripePlanPropsSchemaInputResourceInputAlternatives_3 =
 export const StripePlanPropsSchemaInputResourceInputProperties =
   Schema.StructWithRest(
     Schema.Struct({
-      divide_by: Schema.Int,
+      divide_by: Schema.Int.check(
+        Schema.isGreaterThanOrEqualTo(2).annotate({
+          expected: "a value greater than or equal to 2",
+        }),
+      ),
       round: Schema.Literals(["down", "up"]),
     }),
     [
@@ -113,5 +151,5 @@ export const StripePlanPropsSchemaInputResourceInputProperties =
 export const StripePlanPropsSchemaInputResourceInputAlternatives_4 =
   Schema.Literals(["licensed", "metered"]).annotate({
     description:
-      "Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` aggregates the total usage based on usage records. Defaults to `licensed`.",
+      "Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` bills the total usage reported for the period, such as meter events sent to the [meter](https://docs.stripe.com/api/billing/meter) attached to the price. Defaults to `licensed`.",
   });

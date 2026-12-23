@@ -1086,11 +1086,21 @@ export const StripeIssuingCardholderPropsSchemaInputResourceInputProperties_2 =
         Schema.StructWithRest(
           Schema.Struct({
             date: Schema.optionalKey(
-              Schema.Number.annotate({ format: "unix-time" }).check(
-                Schema.isInt().annotate({ expected: "an integer" }),
+              Schema.Number.annotate({ format: "unix-time" })
+                .check(Schema.isInt().annotate({ expected: "an integer" }))
+                .check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
+            ),
+            ip: Schema.optionalKey(
+              Schema.String.check(
+                Schema.isMinCodePoints(2).annotate({
+                  expected: "a string with at least 2 code points",
+                }),
               ),
             ),
-            ip: Schema.optionalKey(Schema.String),
             user_agent: Schema.optionalKey(
               Schema.Union([
                 Schema.String.check(
@@ -1120,7 +1130,31 @@ export const StripeIssuingCardholderPropsSchemaInputResourceInputProperties_2 =
   ).annotate({ title: "card_issuing_param" });
 export const StripeIssuingCardholderPropsSchemaInputResourceInputProperties_3 =
   Schema.StructWithRest(
-    Schema.Struct({ day: Schema.Int, month: Schema.Int, year: Schema.Int }),
+    Schema.Struct({
+      day: Schema.Int.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(31).annotate({
+          expected: "a value less than or equal to 31",
+        }),
+      ),
+      month: Schema.Int.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(12).annotate({
+          expected: "a value less than or equal to 12",
+        }),
+      ),
+      year: Schema.Int.check(
+        Schema.isGreaterThanOrEqualTo(1900).annotate({
+          expected: "a value greater than or equal to 1900",
+        }),
+      ),
+    }),
     [
       Schema.Record(
         Schema.String,
@@ -1129,7 +1163,14 @@ export const StripeIssuingCardholderPropsSchemaInputResourceInputProperties_3 =
     ],
   ).annotate({ title: "date_of_birth_specs" });
 export const StripeIssuingCardholderPropsSchemaInputResourceInputProperties_4 =
-  Schema.Record(Schema.String, Schema.String).annotate({
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  ).annotate({
     description:
       "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
   });
@@ -1771,7 +1812,11 @@ export const StripeIssuingCardholderPropsSchemaInputResourceInputProperties_5 =
         Schema.Array(
           Schema.StructWithRest(
             Schema.Struct({
-              amount: Schema.Int,
+              amount: Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
               categories: Schema.optionalKey(
                 Schema.Array(
                   Schema.Literals([

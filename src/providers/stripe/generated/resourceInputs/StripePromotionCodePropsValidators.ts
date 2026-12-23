@@ -40,7 +40,14 @@ export const StripePromotionCodePropsSchemaInputResourceInputItems =
     description: "Specifies which fields in the response should be expanded.",
   });
 export const StripePromotionCodePropsSchemaInputResourceInputProperties =
-  Schema.Record(Schema.String, Schema.String).annotate({
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  ).annotate({
     description:
       "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
   });
@@ -51,7 +58,19 @@ export const StripePromotionCodePropsSchemaInputResourceInputProperties_1 =
         Schema.Record(
           Schema.String,
           Schema.StructWithRest(
-            Schema.Struct({ minimum_amount: Schema.optionalKey(Schema.Int) }),
+            Schema.Struct({
+              minimum_amount: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(999999999999).annotate({
+                    expected: "a value less than or equal to 999999999999",
+                  }),
+                ),
+              ),
+            }),
             [
               Schema.Record(
                 Schema.String,
@@ -59,10 +78,24 @@ export const StripePromotionCodePropsSchemaInputResourceInputProperties_1 =
               ),
             ],
           ).annotate({ title: "currency_option" }),
+        ).check(
+          Schema.isMinProperties(1).annotate({
+            expected: "a value with at least 1 entry",
+          }),
         ),
       ),
       first_time_transaction: Schema.optionalKey(Schema.Boolean),
-      minimum_amount: Schema.optionalKey(Schema.Int),
+      minimum_amount: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(999999999999).annotate({
+            expected: "a value less than or equal to 999999999999",
+          }),
+        ),
+      ),
       minimum_amount_currency: Schema.optionalKey(
         Schema.String.annotate({ format: "currency" }),
       ),

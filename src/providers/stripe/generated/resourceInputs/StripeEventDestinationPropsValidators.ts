@@ -23,6 +23,7 @@ export type StripeEventDestinationPropsSchemaInputResourceInputProperties = {
   readonly metadata?: { readonly [x: string]: string };
   readonly name: string;
   readonly snapshot_api_version?: string;
+  readonly status?: "disabled" | "enabled";
   readonly type: "amazon_eventbridge" | "azure_event_grid" | "webhook_endpoint";
   readonly webhook_endpoint?: { readonly url: string } & {
     readonly [x: string]: Schema.Json;
@@ -124,6 +125,12 @@ export const StripeEventDestinationPropsSchemaInputResourceInputProperties =
         Schema.String.annotate({
           description:
             "For snapshot events only, the Stripe API version used to render event objects; do not provide this for thin events.",
+        }),
+      ),
+      status: Schema.optionalKey(
+        Schema.Literals(["disabled", "enabled"]).annotate({
+          description:
+            "The initial status of the destination. Defaults to `enabled`. A destination created as\n`disabled` receives no delivery attempts until it is enabled. After creation, use the enable\nand disable actions to change the status.",
         }),
       ),
       type: Schema.Literals([

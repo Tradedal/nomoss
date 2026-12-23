@@ -1,17 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeShippingRatePropsEntity } from "../resourceInputs/StripeShippingRatePropsEntitySchema.js";
-import type { StripeShippingRateProps } from "../resourceInputs/StripeShippingRatePropsSchema.js";
-import {
-  type StripeShippingRateOutputs,
-  StripeShippingRateOutputsSchema,
-} from "../resourceOutputs.js";
 import type {
   GetShippingRatesShippingRateTokenInput,
   GetShippingRatesShippingRateTokenOutput,
@@ -25,6 +12,19 @@ import {
   PostShippingRatesShippingRateTokenOperation,
   type PostShippingRatesShippingRateTokenOutput,
 } from "@nomoss/stripe-sdk/shippingRates";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeShippingRatePropsEntity } from "../resourceInputs/StripeShippingRatePropsEntitySchema.js";
+import type { StripeShippingRateProps } from "../resourceInputs/StripeShippingRatePropsSchema.js";
+import {
+  type StripeShippingRateOutputs,
+  StripeShippingRateOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeShippingRateOutputs function selects values to save

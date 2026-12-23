@@ -139,7 +139,18 @@ export const StripeIssuingDisputePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The dispute amount in the card's currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). If not set, defaults to the full transaction amount.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        )
+        .check(
+          Schema.isLessThanOrEqualTo(99999999).annotate({
+            expected: "a value less than or equal to 99999999",
+          }),
+        ),
     ),
     evidence: Schema.optionalKey(
       Schema.StructWithRest(

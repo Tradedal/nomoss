@@ -35,6 +35,7 @@ export type StripeTreasuryOutboundPaymentPropsSchemaInputResourceInputProperties
         readonly account_type?: "checking" | "savings";
         readonly financial_connections_account?: string;
         readonly routing_number?: string;
+        readonly token?: string;
       } & { readonly [x: string]: Schema.Json };
     } & { readonly [x: string]: Schema.Json };
     readonly destination_payment_method_options?: {
@@ -58,7 +59,18 @@ export const StripeTreasuryOutboundPaymentPropsSchemaInputResourceInputPropertie
   Schema.Struct({
     amount: Schema.Number.annotate({
       description: "Amount (in cents) to be transferred.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    })
+      .check(Schema.isInt().annotate({ expected: "an integer" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      )
+      .check(
+        Schema.isLessThanOrEqualTo(9999999999).annotate({
+          expected: "a value less than or equal to 9999999999",
+        }),
+      ),
     currency: Schema.String.annotate({
       description:
         "Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).",
@@ -166,6 +178,10 @@ export const StripeTreasuryOutboundPaymentPropsSchemaInputResourceInputPropertie
                 email: Schema.optionalKey(
                   Schema.Union([
                     Schema.String.check(
+                      Schema.isMinLength(1).annotate({
+                        expected: "a value with a length of at least 1",
+                      }),
+                    ).check(
                       Schema.isMaxCodePoints(800).annotate({
                         expected: "a string with at most 800 code points",
                       }),
@@ -204,7 +220,14 @@ export const StripeTreasuryOutboundPaymentPropsSchemaInputResourceInputPropertie
           ),
           financial_account: Schema.optionalKey(Schema.String),
           metadata: Schema.optionalKey(
-            Schema.Record(Schema.String, Schema.String),
+            Schema.Record(
+              Schema.String,
+              Schema.String.check(
+                Schema.isMaxCodePoints(500).annotate({
+                  expected: "a string with at most 500 code points",
+                }),
+              ),
+            ),
           ),
           type: Schema.Literals(["financial_account", "us_bank_account"]),
           us_bank_account: Schema.optionalKey(
@@ -231,6 +254,13 @@ export const StripeTreasuryOutboundPaymentPropsSchemaInputResourceInputPropertie
                   ),
                 ),
                 routing_number: Schema.optionalKey(
+                  Schema.String.check(
+                    Schema.isMaxCodePoints(5000).annotate({
+                      expected: "a string with at most 5000 code points",
+                    }),
+                  ),
+                ),
+                token: Schema.optionalKey(
                   Schema.String.check(
                     Schema.isMaxCodePoints(5000).annotate({
                       expected: "a string with at most 5000 code points",
@@ -296,7 +326,13 @@ export const StripeTreasuryOutboundPaymentPropsSchemaInputResourceInputPropertie
     end_user_details: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          ip_address: Schema.optionalKey(Schema.String),
+          ip_address: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isMinCodePoints(2).annotate({
+                expected: "a string with at least 2 code points",
+              }),
+            ),
+          ),
           present: Schema.Boolean,
         }),
         [
@@ -326,7 +362,14 @@ export const StripeTreasuryOutboundPaymentPropsSchemaInputResourceInputPropertie
       description: "The FinancialAccount to pull funds from.",
     }),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(
+          Schema.isMaxCodePoints(500).annotate({
+            expected: "a string with at most 500 code points",
+          }),
+        ),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),

@@ -1,12 +1,8 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { GetProductsIdInput, GetProductsIdOutput } from "@nomoss/stripe-sdk/products";
+import type {
+  GetProductsIdInput,
+  GetProductsIdOutput,
+} from "@nomoss/stripe-sdk/products";
 import {
   GetProductsIdOperation,
   PostProductsIdInput,
@@ -16,6 +12,13 @@ import {
   PostProductsOperation,
   type PostProductsOutput,
 } from "@nomoss/stripe-sdk/products";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import type { StripeProductPropsEntity } from "../resourceInputs/StripeProductPropsEntitySchema.js";
 import type { StripeProductProps } from "../resourceInputs/StripeProductPropsSchema.js";
 import {

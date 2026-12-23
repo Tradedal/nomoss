@@ -86,6 +86,9 @@ export type StripeAccountPropsSchemaInputResourceInputProperties = {
         readonly bancontact_payments?: { readonly requested: boolean } & {
           readonly [x: string]: Schema.Json;
         };
+        readonly billie_payments?: { readonly requested: boolean } & {
+          readonly [x: string]: Schema.Json;
+        };
         readonly blik_payments?: { readonly requested: boolean } & {
           readonly [x: string]: Schema.Json;
         };
@@ -140,6 +143,9 @@ export type StripeAccountPropsSchemaInputResourceInputProperties = {
         readonly link_payments?: { readonly requested: boolean } & {
           readonly [x: string]: Schema.Json;
         };
+        readonly mb_way_payments?: { readonly requested: boolean } & {
+          readonly [x: string]: Schema.Json;
+        };
         readonly mobilepay_payments?: { readonly requested: boolean } & {
           readonly [x: string]: Schema.Json;
         };
@@ -152,6 +158,9 @@ export type StripeAccountPropsSchemaInputResourceInputProperties = {
         readonly naver_pay_payments?: { readonly requested: boolean } & {
           readonly [x: string]: Schema.Json;
         };
+        readonly nz_bank_account_becs_debit_payments?: {
+          readonly requested: boolean;
+        } & { readonly [x: string]: Schema.Json };
         readonly oxxo_payments?: { readonly requested: boolean } & {
           readonly [x: string]: Schema.Json;
         };
@@ -165,6 +174,12 @@ export type StripeAccountPropsSchemaInputResourceInputProperties = {
           readonly [x: string]: Schema.Json;
         };
         readonly paynow_payments?: { readonly requested: boolean } & {
+          readonly [x: string]: Schema.Json;
+        };
+        readonly paypay_payments?: { readonly requested: boolean } & {
+          readonly [x: string]: Schema.Json;
+        };
+        readonly pix_payments?: { readonly requested: boolean } & {
           readonly [x: string]: Schema.Json;
         };
         readonly promptpay_payments?: { readonly requested: boolean } & {
@@ -200,6 +215,9 @@ export type StripeAccountPropsSchemaInputResourceInputProperties = {
         readonly us_bank_transfer_payments?: { readonly requested: boolean } & {
           readonly [x: string]: Schema.Json;
         };
+        readonly wero_payments?: { readonly requested: boolean } & {
+          readonly [x: string]: Schema.Json;
+        };
         readonly zip_payments?: { readonly requested: boolean } & {
           readonly [x: string]: Schema.Json;
         };
@@ -211,6 +229,7 @@ export type StripeAccountPropsSchemaInputResourceInputProperties = {
         } & { readonly [x: string]: Schema.Json };
       } & { readonly [x: string]: Schema.Json };
       readonly konbini_payments?: {
+        readonly additional_material?: string;
         readonly support?: {
           readonly email?: string;
           readonly hours?: {
@@ -221,6 +240,22 @@ export type StripeAccountPropsSchemaInputResourceInputProperties = {
         } & { readonly [x: string]: Schema.Json };
       } & { readonly [x: string]: Schema.Json };
       readonly mcc?: string;
+      readonly paypay_payments?: {
+        readonly additional_files: globalThis.ReadonlyArray<string>;
+        readonly goods_type?: "digital_content" | "other";
+        readonly site?: {
+          readonly accessible?: { readonly [x: string]: Schema.Json };
+          readonly in_development?: {
+            readonly password?: string;
+            readonly username?: string;
+          } & { readonly [x: string]: Schema.Json };
+          readonly restricted?: { readonly payment_flow_file?: string } & {
+            readonly [x: string]: Schema.Json;
+          };
+          readonly type?: "accessible" | "in_development" | "restricted";
+        } & { readonly [x: string]: Schema.Json };
+        readonly specified_commercial_transactions_act_url?: string;
+      } & { readonly [x: string]: Schema.Json };
       readonly script_statement_descriptor?: {
         readonly kana?: {
           readonly descriptor?: string;
@@ -272,6 +307,9 @@ export type StripeAccountPropsSchemaInputResourceInputProperties = {
             readonly [x: string]: Schema.Json;
           };
           readonly sepa?: { readonly requested: boolean } & {
+            readonly [x: string]: Schema.Json;
+          };
+          readonly sepa_instant?: { readonly requested: boolean } & {
             readonly [x: string]: Schema.Json;
           };
           readonly swift?: { readonly requested: boolean } & {
@@ -838,6 +876,7 @@ export type StripeAccountPropsSchemaInputResourceInputProperties = {
             | "pl_pesel"
             | "pt_nif"
             | "ro_cnp"
+            | "rs_jmbg"
             | "sa_tin"
             | "se_pin"
             | "sg_fin"
@@ -1454,6 +1493,27 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                               "Allow the merchant to process Bancontact payments.",
                           }),
                         ),
+                        billie_payments: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              requested: Schema.Boolean.annotate({
+                                description:
+                                  "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                              }),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "Allow the merchant to process Billie payments.",
+                          }),
+                        ),
                         blik_payments: Schema.optionalKey(
                           Schema.StructWithRest(
                             Schema.Struct({
@@ -1832,6 +1892,27 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                               "Allow the merchant to process Link payments.",
                           }),
                         ),
+                        mb_way_payments: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              requested: Schema.Boolean.annotate({
+                                description:
+                                  "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                              }),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "Allow the merchant to process MB WAY payments.",
+                          }),
+                        ),
                         mobilepay_payments: Schema.optionalKey(
                           Schema.StructWithRest(
                             Schema.Struct({
@@ -1914,6 +1995,27 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                           ).annotate({
                             description:
                               "Allow the merchant to process Naver Pay payments.",
+                          }),
+                        ),
+                        nz_bank_account_becs_debit_payments: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              requested: Schema.Boolean.annotate({
+                                description:
+                                  "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                              }),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "Allow the merchant to process New Zealand BECS Direct Debit payments.",
                           }),
                         ),
                         oxxo_payments: Schema.optionalKey(
@@ -2019,6 +2121,48 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                           ).annotate({
                             description:
                               "Allow the merchant to process PayNow payments.",
+                          }),
+                        ),
+                        paypay_payments: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              requested: Schema.Boolean.annotate({
+                                description:
+                                  "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                              }),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "Allow the merchant to process PayPay payments.",
+                          }),
+                        ),
+                        pix_payments: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              requested: Schema.Boolean.annotate({
+                                description:
+                                  "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                              }),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "Allow the merchant to process Pix payments.",
                           }),
                         ),
                         promptpay_payments: Schema.optionalKey(
@@ -2252,6 +2396,27 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                               "Allow the merchant to process US bank transfer payments.",
                           }),
                         ),
+                        wero_payments: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              requested: Schema.Boolean.annotate({
+                                description:
+                                  "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                              }),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "Allow the merchant to process Wero payments.",
+                          }),
+                        ),
                         zip_payments: Schema.optionalKey(
                           Schema.StructWithRest(
                             Schema.Struct({
@@ -2329,6 +2494,12 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                   konbini_payments: Schema.optionalKey(
                     Schema.StructWithRest(
                       Schema.Struct({
+                        additional_material: Schema.optionalKey(
+                          Schema.String.annotate({
+                            description:
+                              "Information provided to support the onboarding process for Konbini payments.",
+                          }),
+                        ),
                         support: Schema.optionalKey(
                           Schema.StructWithRest(
                             Schema.Struct({
@@ -2402,6 +2573,130 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                     Schema.String.annotate({
                       description:
                         "The Merchant Category Code (MCC) for the Merchant Configuration. MCCs classify businesses based on the goods or services they provide.",
+                    }),
+                  ),
+                  paypay_payments: Schema.optionalKey(
+                    Schema.StructWithRest(
+                      Schema.Struct({
+                        additional_files: Schema.Array(Schema.String).annotate({
+                          description:
+                            "Additional files supporting PayPay payments configuration.",
+                        }),
+                        goods_type: Schema.optionalKey(
+                          Schema.Literals([
+                            "digital_content",
+                            "other",
+                          ]).annotate({
+                            description:
+                              "The type of goods sold by the merchant for PayPay payments.",
+                          }),
+                        ),
+                        site: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              accessible: Schema.optionalKey(
+                                Schema.Record(
+                                  Schema.String,
+                                  Schema.Json.annotate({
+                                    expected: "JSON value",
+                                  }),
+                                ).annotate({
+                                  description:
+                                    "Additional information about the business's website when it's accessible.",
+                                }),
+                              ),
+                              in_development: Schema.optionalKey(
+                                Schema.StructWithRest(
+                                  Schema.Struct({
+                                    password: Schema.optionalKey(
+                                      Schema.String.annotate({
+                                        description:
+                                          "The password needed to access the business's website.",
+                                      }),
+                                    ),
+                                    username: Schema.optionalKey(
+                                      Schema.String.annotate({
+                                        description:
+                                          "The username needed to access the business's website.",
+                                      }),
+                                    ),
+                                  }),
+                                  [
+                                    Schema.Record(
+                                      Schema.String,
+                                      Schema.Json.annotate({
+                                        expected: "JSON value",
+                                      }),
+                                    ),
+                                  ],
+                                ).annotate({
+                                  description:
+                                    "Additional information about the business's website when it's in development.",
+                                }),
+                              ),
+                              restricted: Schema.optionalKey(
+                                Schema.StructWithRest(
+                                  Schema.Struct({
+                                    payment_flow_file: Schema.optionalKey(
+                                      Schema.String.annotate({
+                                        description:
+                                          "The file explaining the payment flow for the business.",
+                                      }),
+                                    ),
+                                  }),
+                                  [
+                                    Schema.Record(
+                                      Schema.String,
+                                      Schema.Json.annotate({
+                                        expected: "JSON value",
+                                      }),
+                                    ),
+                                  ],
+                                ).annotate({
+                                  description:
+                                    "Additional information about the business's website when it has restricted access.",
+                                }),
+                              ),
+                              type: Schema.optionalKey(
+                                Schema.Literals([
+                                  "accessible",
+                                  "in_development",
+                                  "restricted",
+                                ]).annotate({
+                                  description:
+                                    "The status of the business's website.",
+                                }),
+                              ),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "The business's website for PayPay payments.",
+                          }),
+                        ),
+                        specified_commercial_transactions_act_url:
+                          Schema.optionalKey(
+                            Schema.String.annotate({
+                              description:
+                                "URL to the Specified Commercial Transactions Act page for PayPay payments.",
+                            }),
+                          ),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({
+                      description: "Settings for PayPay payments.",
                     }),
                   ),
                   script_statement_descriptor: Schema.optionalKey(
@@ -2757,6 +3052,27 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                                     "Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.",
                                 }),
                               ),
+                              sepa_instant: Schema.optionalKey(
+                                Schema.StructWithRest(
+                                  Schema.Struct({
+                                    requested: Schema.Boolean.annotate({
+                                      description:
+                                        "To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.",
+                                    }),
+                                  }),
+                                  [
+                                    Schema.Record(
+                                      Schema.String,
+                                      Schema.Json.annotate({
+                                        expected: "JSON value",
+                                      }),
+                                    ),
+                                  ],
+                                ).annotate({
+                                  description:
+                                    "Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.",
+                                }),
+                              ),
                               swift: Schema.optionalKey(
                                 Schema.StructWithRest(
                                   Schema.Struct({
@@ -2900,7 +3216,7 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
       dashboard: Schema.optionalKey(
         Schema.Literals(["express", "full", "none"]).annotate({
           description:
-            "A value indicating the Stripe dashboard this Account has access to. This will depend on which configurations are enabled for this account.",
+            "Specifies the account's Stripe-hosted Dashboard access. Available values depend on the configurations enabled for the account. Learn more about [configuring Dashboard access](https://docs.stripe.com/connect/accounts-v2/connected-account-configuration#set-dashboard-access).",
         }),
       ),
       defaults: Schema.optionalKey(
@@ -3043,14 +3359,14 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                     "stripe",
                   ]).annotate({
                     description:
-                      "A value indicating the party responsible for collecting fees from this account.",
+                      "Controls who pays Stripe fees for direct charges and other pricing-control-eligible Stripe products. For new integrations, setting `losses_collector=application` requires `fees_collector=application`; legacy Custom and Express accounts can also use `application_custom` or `application_express`. For destination charges and separate charges and transfers, Stripe bills the platform regardless of this setting. Learn more about [fee behavior on connected accounts](https://docs.stripe.com/connect/direct-charges-fee-payer-behavior), including application fees and pricing considerations.",
                   }),
                   losses_collector: Schema.Literals([
                     "application",
                     "stripe",
                   ]).annotate({
                     description:
-                      "A value indicating who is responsible for losses when this Account can’t pay back negative balances from payments.",
+                      "Controls who is responsible for payment-related negative balances on this account. The platform remains liable for negative balances on its own account. To use Stripe negative balance liability, your integration must meet [Managed Risk requirements](https://docs.stripe.com/connect/risk-management/managed-risk).",
                   }),
                 }),
                 [
@@ -3161,19 +3477,19 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                         directors: Schema.optionalKey(
                           Schema.Boolean.annotate({
                             description:
-                              "Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                              "Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                           }),
                         ),
                         executives: Schema.optionalKey(
                           Schema.Boolean.annotate({
                             description:
-                              "Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                              "Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                           }),
                         ),
                         owners: Schema.optionalKey(
                           Schema.Boolean.annotate({
                             description:
-                              "Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                              "Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                           }),
                         ),
                         ownership_exemption_reason: Schema.optionalKey(
@@ -3420,7 +3736,7 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                               }),
                               value: Schema.Number.annotate({
                                 description:
-                                  "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                                  "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                               }).check(
                                 Schema.isInt().annotate({
                                   expected: "an integer",
@@ -3789,9 +4105,20 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                     Schema.Number.annotate({
                       description:
                         "Estimated maximum number of workers currently engaged by the business (including employees, contractors, and vendors).",
-                    }).check(
-                      Schema.isInt().annotate({ expected: "an integer" }),
-                    ),
+                    })
+                      .check(
+                        Schema.isInt().annotate({ expected: "an integer" }),
+                      )
+                      .check(
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                      )
+                      .check(
+                        Schema.isLessThanOrEqualTo(5000000).annotate({
+                          expected: "a value less than or equal to 5000000",
+                        }),
+                      ),
                   ),
                   id_numbers: Schema.optionalKey(
                     Schema.Array(
@@ -3950,7 +4277,7 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                               }),
                               value: Schema.Number.annotate({
                                 description:
-                                  "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                                  "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                               }).check(
                                 Schema.isInt().annotate({
                                   expected: "an integer",
@@ -3998,20 +4325,53 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                         day: Schema.Number.annotate({
                           description:
                             "The day of registration, between 1 and 31.",
-                        }).check(
-                          Schema.isInt().annotate({ expected: "an integer" }),
-                        ),
+                        })
+                          .check(
+                            Schema.isInt().annotate({ expected: "an integer" }),
+                          )
+                          .check(
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          )
+                          .check(
+                            Schema.isLessThanOrEqualTo(31).annotate({
+                              expected: "a value less than or equal to 31",
+                            }),
+                          ),
                         month: Schema.Number.annotate({
                           description:
                             "The month of registration, between 1 and 12.",
-                        }).check(
-                          Schema.isInt().annotate({ expected: "an integer" }),
-                        ),
+                        })
+                          .check(
+                            Schema.isInt().annotate({ expected: "an integer" }),
+                          )
+                          .check(
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          )
+                          .check(
+                            Schema.isLessThanOrEqualTo(12).annotate({
+                              expected: "a value less than or equal to 12",
+                            }),
+                          ),
                         year: Schema.Number.annotate({
                           description: "The four-digit year of registration.",
-                        }).check(
-                          Schema.isInt().annotate({ expected: "an integer" }),
-                        ),
+                        })
+                          .check(
+                            Schema.isInt().annotate({ expected: "an integer" }),
+                          )
+                          .check(
+                            Schema.isGreaterThanOrEqualTo(1000).annotate({
+                              expected: "a value greater than or equal to 1000",
+                            }),
+                          )
+                          .check(
+                            Schema.isLessThanOrEqualTo(9999).annotate({
+                              expected: "a value less than or equal to 9999",
+                            }),
+                          ),
                       }),
                       [
                         Schema.Record(
@@ -4416,19 +4776,52 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                       Schema.Struct({
                         day: Schema.Number.annotate({
                           description: "The day of birth.",
-                        }).check(
-                          Schema.isInt().annotate({ expected: "an integer" }),
-                        ),
+                        })
+                          .check(
+                            Schema.isInt().annotate({ expected: "an integer" }),
+                          )
+                          .check(
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          )
+                          .check(
+                            Schema.isLessThanOrEqualTo(31).annotate({
+                              expected: "a value less than or equal to 31",
+                            }),
+                          ),
                         month: Schema.Number.annotate({
                           description: "The month of birth.",
-                        }).check(
-                          Schema.isInt().annotate({ expected: "an integer" }),
-                        ),
+                        })
+                          .check(
+                            Schema.isInt().annotate({ expected: "an integer" }),
+                          )
+                          .check(
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          )
+                          .check(
+                            Schema.isLessThanOrEqualTo(12).annotate({
+                              expected: "a value less than or equal to 12",
+                            }),
+                          ),
                         year: Schema.Number.annotate({
                           description: "The year of birth.",
-                        }).check(
-                          Schema.isInt().annotate({ expected: "an integer" }),
-                        ),
+                        })
+                          .check(
+                            Schema.isInt().annotate({ expected: "an integer" }),
+                          )
+                          .check(
+                            Schema.isGreaterThanOrEqualTo(1800).annotate({
+                              expected: "a value greater than or equal to 1800",
+                            }),
+                          )
+                          .check(
+                            Schema.isLessThanOrEqualTo(9999).annotate({
+                              expected: "a value less than or equal to 9999",
+                            }),
+                          ),
                       }),
                       [
                         Schema.Record(
@@ -4701,6 +5094,7 @@ export const StripeAccountPropsSchemaInputResourceInputProperties =
                             "pl_pesel",
                             "pt_nif",
                             "ro_cnp",
+                            "rs_jmbg",
                             "sa_tin",
                             "se_pin",
                             "sg_fin",

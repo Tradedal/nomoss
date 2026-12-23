@@ -60,7 +60,14 @@ export const StripeIdentityVerificationSessionPropsSchemaInputResourceInputPrope
       }),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(
+          Schema.isMaxCodePoints(500).annotate({
+            expected: "a string with at most 500 code points",
+          }),
+        ),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
@@ -112,6 +119,10 @@ export const StripeIdentityVerificationSessionPropsSchemaInputResourceInputPrope
         Schema.Struct({
           email: Schema.optionalKey(
             Schema.String.check(
+              Schema.isMinLength(1).annotate({
+                expected: "a value with a length of at least 1",
+              }),
+            ).check(
               Schema.isMaxCodePoints(800).annotate({
                 expected: "a string with at most 800 code points",
               }),
@@ -177,7 +188,17 @@ export const StripeIdentityVerificationSessionPropsSchemaInputResourceInputPrope
       Schema.String.annotate({
         description:
           "The URL that the user will be redirected to upon completing the verification flow.",
-      }),
+      })
+        .check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+        .check(
+          Schema.isMaxCodePoints(2048).annotate({
+            expected: "a string with at most 2048 code points",
+          }),
+        ),
     ),
     type: Schema.optionalKey(
       Schema.Literals(["document", "id_number"]).annotate({

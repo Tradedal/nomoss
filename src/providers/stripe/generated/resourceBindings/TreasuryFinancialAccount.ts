@@ -1,17 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeTreasuryFinancialAccountPropsEntity } from "../resourceInputs/StripeTreasuryFinancialAccountPropsEntitySchema.js";
-import type { StripeTreasuryFinancialAccountProps } from "../resourceInputs/StripeTreasuryFinancialAccountPropsSchema.js";
-import {
-  type StripeTreasuryFinancialAccountOutputs,
-  StripeTreasuryFinancialAccountOutputsSchema,
-} from "../resourceOutputs.js";
 import type {
   GetTreasuryFinancialAccountsFinancialAccountInput,
   GetTreasuryFinancialAccountsFinancialAccountOutput,
@@ -25,6 +12,19 @@ import {
   PostTreasuryFinancialAccountsOperation,
   type PostTreasuryFinancialAccountsOutput,
 } from "@nomoss/stripe-sdk/treasuryFinancialAccounts";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeTreasuryFinancialAccountPropsEntity } from "../resourceInputs/StripeTreasuryFinancialAccountPropsEntitySchema.js";
+import type { StripeTreasuryFinancialAccountProps } from "../resourceInputs/StripeTreasuryFinancialAccountPropsSchema.js";
+import {
+  type StripeTreasuryFinancialAccountOutputs,
+  StripeTreasuryFinancialAccountOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeTreasuryFinancialAccountOutputs function selects values to save

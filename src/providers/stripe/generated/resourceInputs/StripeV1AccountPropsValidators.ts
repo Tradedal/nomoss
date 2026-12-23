@@ -271,6 +271,9 @@ export type StripeV1AccountPropsSchemaInputResourceInputProperties_1 = {
   readonly us_bank_transfer_payments?: { readonly requested?: boolean } & {
     readonly [x: string]: Schema.Json;
   };
+  readonly vipps_payments?: { readonly requested?: boolean } & {
+    readonly [x: string]: Schema.Json;
+  };
   readonly wero_payments?: { readonly requested?: boolean } & {
     readonly [x: string]: Schema.Json;
   };
@@ -413,6 +416,12 @@ export type StripeV1AccountPropsSchemaInputResourceInputProperties_12 = {
   } & { readonly [x: string]: Schema.Json };
   readonly proof_of_business_presence?: {
     readonly files?: globalThis.ReadonlyArray<string>;
+  } & { readonly [x: string]: Schema.Json };
+  readonly proof_of_registration?: {
+    readonly files?: globalThis.ReadonlyArray<string>;
+    readonly signer?: { readonly person?: string } & {
+      readonly [x: string]: Schema.Json;
+    };
   } & { readonly [x: string]: Schema.Json };
   readonly proof_of_ultimate_beneficial_ownership?: {
     readonly files?: globalThis.ReadonlyArray<string>;
@@ -780,7 +789,13 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties =
           ],
         ).annotate({ title: "annual_revenue_specs" }),
       ),
-      estimated_worker_count: Schema.optionalKey(Schema.Int),
+      estimated_worker_count: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
+      ),
       mcc: Schema.optionalKey(
         Schema.String.check(
           Schema.isMaxCodePoints(4).annotate({
@@ -802,7 +817,11 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties =
       monthly_estimated_revenue: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            amount: Schema.Int,
+            amount: Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+            ),
             currency: Schema.String.annotate({ format: "currency" }),
           }),
           [
@@ -828,7 +847,18 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties =
         ),
       ),
       specified_commercial_transactions_act_url: Schema.optionalKey(
-        Schema.Union([Schema.String, Schema.Literal("")]),
+        Schema.Union([
+          Schema.String.check(
+            Schema.isMinLength(1).annotate({
+              expected: "a value with a length of at least 1",
+            }),
+          ).check(
+            Schema.isMaxCodePoints(255).annotate({
+              expected: "a string with at most 255 code points",
+            }),
+          ),
+          Schema.Literal(""),
+        ]),
       ),
       support_address: Schema.optionalKey(
         Schema.StructWithRest(
@@ -886,6 +916,10 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties =
       ),
       support_email: Schema.optionalKey(
         Schema.String.check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        ).check(
           Schema.isMaxCodePoints(800).annotate({
             expected: "a string with at most 800 code points",
           }),
@@ -899,9 +933,26 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties =
         ),
       ),
       support_url: Schema.optionalKey(
-        Schema.Union([Schema.String, Schema.Literal("")]),
+        Schema.Union([
+          Schema.String.check(
+            Schema.isMinLength(1).annotate({
+              expected: "a value with a length of at least 1",
+            }),
+          ).check(
+            Schema.isMaxCodePoints(2048).annotate({
+              expected: "a string with at most 2048 code points",
+            }),
+          ),
+          Schema.Literal(""),
+        ]),
       ),
-      url: Schema.optionalKey(Schema.String),
+      url: Schema.optionalKey(
+        Schema.String.check(
+          Schema.isMaxCodePoints(900).annotate({
+            expected: "a string with at most 900 code points",
+          }),
+        ),
+      ),
     }),
     [
       Schema.Record(
@@ -910,7 +961,7 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties =
       ),
     ],
   ).annotate({
-    title: "business_profile_specs",
+    title: "business_profile_specs_api_params",
     description: "Business information about the account.",
   });
 export const StripeV1AccountPropsSchemaInputResourceInputAlternatives_1 =
@@ -1674,6 +1725,17 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_1 =
           ],
         ).annotate({ title: "capability_param" }),
       ),
+      vipps_payments: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "capability_param" }),
+      ),
       wero_payments: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({ requested: Schema.optionalKey(Schema.Boolean) }),
@@ -1938,11 +2000,21 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_6 =
   Schema.StructWithRest(
     Schema.Struct({
       date: Schema.optionalKey(
-        Schema.Number.annotate({ format: "unix-time" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.Number.annotate({ format: "unix-time" })
+          .check(Schema.isInt().annotate({ expected: "an integer" }))
+          .check(
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
+      ),
+      ip: Schema.optionalKey(
+        Schema.String.check(
+          Schema.isMinCodePoints(2).annotate({
+            expected: "a string with at least 2 code points",
+          }),
         ),
       ),
-      ip: Schema.optionalKey(Schema.String),
       user_agent: Schema.optionalKey(
         Schema.String.check(
           Schema.isMaxCodePoints(5000).annotate({
@@ -1962,11 +2034,21 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_7 =
   Schema.StructWithRest(
     Schema.Struct({
       date: Schema.optionalKey(
-        Schema.Number.annotate({ format: "unix-time" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.Number.annotate({ format: "unix-time" })
+          .check(Schema.isInt().annotate({ expected: "an integer" }))
+          .check(
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
+      ),
+      ip: Schema.optionalKey(
+        Schema.String.check(
+          Schema.isMinCodePoints(2).annotate({
+            expected: "a string with at least 2 code points",
+          }),
         ),
       ),
-      ip: Schema.optionalKey(Schema.String),
       user_agent: Schema.optionalKey(
         Schema.String.check(
           Schema.isMaxCodePoints(5000).annotate({
@@ -2097,7 +2179,31 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_9 =
 export const StripeV1AccountPropsSchemaInputResourceInputAlternatives_3 =
   Schema.Union([
     Schema.StructWithRest(
-      Schema.Struct({ day: Schema.Int, month: Schema.Int, year: Schema.Int }),
+      Schema.Struct({
+        day: Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(31).annotate({
+            expected: "a value less than or equal to 31",
+          }),
+        ),
+        month: Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(12).annotate({
+            expected: "a value less than or equal to 12",
+          }),
+        ),
+        year: Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1000).annotate({
+            expected: "a value greater than or equal to 1000",
+          }),
+        ),
+      }),
       [
         Schema.Record(
           Schema.String,
@@ -2111,11 +2217,21 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_10 =
   Schema.StructWithRest(
     Schema.Struct({
       date: Schema.optionalKey(
-        Schema.Number.annotate({ format: "unix-time" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.Number.annotate({ format: "unix-time" })
+          .check(Schema.isInt().annotate({ expected: "an integer" }))
+          .check(
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
+      ),
+      ip: Schema.optionalKey(
+        Schema.String.check(
+          Schema.isMinCodePoints(2).annotate({
+            expected: "a string with at least 2 code points",
+          }),
         ),
       ),
-      ip: Schema.optionalKey(Schema.String),
       user_agent: Schema.optionalKey(
         Schema.String.check(
           Schema.isMaxCodePoints(5000).annotate({
@@ -2174,7 +2290,7 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_11 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "controller_fees_specs" }),
+        ).annotate({ title: "controller_fees_specs_api_params" }),
       ),
       losses: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2189,7 +2305,7 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_11 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "controller_losses_specs" }),
+        ).annotate({ title: "controller_losses_specs_api_params" }),
       ),
       requirement_collection: Schema.optionalKey(
         Schema.Literals(["application", "stripe"]),
@@ -2207,7 +2323,7 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_11 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "controller_dashboard_specs" }),
+        ).annotate({ title: "controller_dashboard_specs_api_params" }),
       ),
     }),
     [
@@ -2217,7 +2333,7 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_11 =
       ),
     ],
   ).annotate({
-    title: "controller_specs",
+    title: "controller_specs_api_params",
     description:
       "Configures the account's Dashboard access, loss liability, requirements collection, and Stripe fee responsibility.",
   });
@@ -2391,6 +2507,46 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_12 =
             ),
           ],
         ).annotate({ title: "documents_param" }),
+      ),
+      proof_of_registration: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            files: Schema.optionalKey(
+              Schema.Array(
+                Schema.String.check(
+                  Schema.isMaxCodePoints(500).annotate({
+                    expected: "a string with at most 500 code points",
+                  }),
+                ),
+              ),
+            ),
+            signer: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  person: Schema.optionalKey(
+                    Schema.String.check(
+                      Schema.isMaxCodePoints(5000).annotate({
+                        expected: "a string with at most 5000 code points",
+                      }),
+                    ),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({ title: "signer_name_param" }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "signer_param" }),
       ),
       proof_of_ultimate_beneficial_ownership: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2654,7 +2810,31 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_16 =
 export const StripeV1AccountPropsSchemaInputResourceInputAlternatives_5 =
   Schema.Union([
     Schema.StructWithRest(
-      Schema.Struct({ day: Schema.Int, month: Schema.Int, year: Schema.Int }),
+      Schema.Struct({
+        day: Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(31).annotate({
+            expected: "a value less than or equal to 31",
+          }),
+        ),
+        month: Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(12).annotate({
+            expected: "a value less than or equal to 12",
+          }),
+        ),
+        year: Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1900).annotate({
+            expected: "a value greater than or equal to 1900",
+          }),
+        ),
+      }),
       [
         Schema.Record(
           Schema.String,
@@ -2677,7 +2857,14 @@ export const StripeV1AccountPropsSchemaInputResourceInputAlternatives_6 =
   ]);
 export const StripeV1AccountPropsSchemaInputResourceInputAlternatives_7 =
   Schema.Union([
-    Schema.Record(Schema.String, Schema.String),
+    Schema.Record(
+      Schema.String,
+      Schema.String.check(
+        Schema.isMaxCodePoints(500).annotate({
+          expected: "a string with at most 500 code points",
+        }),
+      ),
+    ),
     Schema.Literal(""),
   ]);
 export const StripeV1AccountPropsSchemaInputResourceInputAlternatives_8 =
@@ -2742,7 +2929,18 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_18 =
       executive: Schema.optionalKey(Schema.Boolean),
       owner: Schema.optionalKey(Schema.Boolean),
       percent_ownership: Schema.optionalKey(
-        Schema.Union([Schema.Finite, Schema.Literal("")]),
+        Schema.Union([
+          Schema.Finite.check(
+            Schema.isGreaterThanOrEqualTo(0).annotate({
+              expected: "a value greater than or equal to 0",
+            }),
+          ).check(
+            Schema.isLessThanOrEqualTo(100).annotate({
+              expected: "a value less than or equal to 100",
+            }),
+          ),
+          Schema.Literal(""),
+        ]),
       ),
       title: Schema.optionalKey(
         Schema.String.check(
@@ -2761,7 +2959,14 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_18 =
   ).annotate({ title: "individual_relationship_specs" });
 export const StripeV1AccountPropsSchemaInputResourceInputAlternatives_9 =
   Schema.Union([
-    Schema.Record(Schema.String, Schema.String),
+    Schema.Record(
+      Schema.String,
+      Schema.String.check(
+        Schema.isMaxCodePoints(500).annotate({
+          expected: "a string with at most 500 code points",
+        }),
+      ),
+    ),
     Schema.Literal(""),
   ]).annotate({
     description:
@@ -2784,11 +2989,21 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_20 =
         Schema.StructWithRest(
           Schema.Struct({
             date: Schema.optionalKey(
-              Schema.Number.annotate({ format: "unix-time" }).check(
-                Schema.isInt().annotate({ expected: "an integer" }),
+              Schema.Number.annotate({ format: "unix-time" })
+                .check(Schema.isInt().annotate({ expected: "an integer" }))
+                .check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
+            ),
+            ip: Schema.optionalKey(
+              Schema.String.check(
+                Schema.isMinCodePoints(2).annotate({
+                  expected: "a string with at least 2 code points",
+                }),
               ),
             ),
-            ip: Schema.optionalKey(Schema.String),
             user_agent: Schema.optionalKey(
               Schema.Union([
                 Schema.String.check(
@@ -2922,13 +3137,46 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_24 =
         Schema.StructWithRest(
           Schema.Struct({
             delay_days: Schema.optionalKey(
-              Schema.Union([Schema.Literal("minimum"), Schema.Int]),
+              Schema.Union([
+                Schema.Literal("minimum"),
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(31).annotate({
+                    expected: "a value less than or equal to 31",
+                  }),
+                ),
+              ]),
             ),
             interval: Schema.optionalKey(
               Schema.Literals(["daily", "manual", "monthly", "weekly"]),
             ),
-            monthly_anchor: Schema.optionalKey(Schema.Int),
-            monthly_payout_days: Schema.optionalKey(Schema.Array(Schema.Int)),
+            monthly_anchor: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(31).annotate({
+                  expected: "a value less than or equal to 31",
+                }),
+              ),
+            ),
+            monthly_payout_days: Schema.optionalKey(
+              Schema.Array(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(31).annotate({
+                    expected: "a value less than or equal to 31",
+                  }),
+                ),
+              ),
+            ),
             weekly_anchor: Schema.optionalKey(
               Schema.Literals([
                 "friday",
@@ -3079,11 +3327,21 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_27 =
         Schema.StructWithRest(
           Schema.Struct({
             date: Schema.optionalKey(
-              Schema.Number.annotate({ format: "unix-time" }).check(
-                Schema.isInt().annotate({ expected: "an integer" }),
+              Schema.Number.annotate({ format: "unix-time" })
+                .check(Schema.isInt().annotate({ expected: "an integer" }))
+                .check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
+            ),
+            ip: Schema.optionalKey(
+              Schema.String.check(
+                Schema.isMinCodePoints(2).annotate({
+                  expected: "a string with at least 2 code points",
+                }),
               ),
             ),
-            ip: Schema.optionalKey(Schema.String),
             user_agent: Schema.optionalKey(
               Schema.Union([
                 Schema.String.check(
@@ -3115,11 +3373,21 @@ export const StripeV1AccountPropsSchemaInputResourceInputProperties_28 =
   Schema.StructWithRest(
     Schema.Struct({
       date: Schema.optionalKey(
-        Schema.Number.annotate({ format: "unix-time" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
+        Schema.Number.annotate({ format: "unix-time" })
+          .check(Schema.isInt().annotate({ expected: "an integer" }))
+          .check(
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
+      ),
+      ip: Schema.optionalKey(
+        Schema.String.check(
+          Schema.isMinCodePoints(2).annotate({
+            expected: "a string with at least 2 code points",
+          }),
         ),
       ),
-      ip: Schema.optionalKey(Schema.String),
       service_agreement: Schema.optionalKey(
         Schema.String.check(
           Schema.isMaxCodePoints(5000).annotate({

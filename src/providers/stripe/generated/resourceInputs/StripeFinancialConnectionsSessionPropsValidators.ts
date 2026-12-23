@@ -94,7 +94,16 @@ export const StripeFinancialConnectionsSessionPropsSchemaInputResourceInputPrope
   });
 export const StripeFinancialConnectionsSessionPropsSchemaInputResourceInputProperties_1 =
   Schema.StructWithRest(
-    Schema.Struct({ accounts: Schema.Union([Schema.Int, Schema.Literal("")]) }),
+    Schema.Struct({
+      accounts: Schema.Union([
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
+        Schema.Literal(""),
+      ]),
+    }),
     [
       Schema.Record(
         Schema.String,

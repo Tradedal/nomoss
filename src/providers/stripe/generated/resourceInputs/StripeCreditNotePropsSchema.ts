@@ -57,20 +57,38 @@ export const StripeCreditNotePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The integer amount in cents (or local equivalent) representing the total amount of the credit note. One of `amount`, `lines`, or `shipping_cost` must be provided.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     credit_amount: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The integer amount in cents (or local equivalent) representing the amount to credit the customer's balance, which will be automatically applied to their next invoice.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     effective_at: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The date when this credit note is in effect. Same as `created` unless overwritten. When defined, this value replaces the system-generated 'Date of issue' printed on the credit note PDF.",
         format: "unix-time",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     email_type: Schema.optionalKey(
       StripeCreditNotePropsSchemaInputResourceInputAlternatives,
@@ -113,13 +131,25 @@ export const StripeCreditNotePropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The integer amount in cents (or local equivalent) representing the amount to refund. If set, a refund will be created for the charge associated with the invoice.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     refunds: Schema.optionalKey(
       Schema.Array(
         Schema.StructWithRest(
           Schema.Struct({
-            amount_refunded: Schema.optionalKey(Schema.Int),
+            amount_refunded: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
+            ),
             payment_record_refund: Schema.optionalKey(
               StripeCreditNotePropsSchemaInputResourceInputProperties_1,
             ),
