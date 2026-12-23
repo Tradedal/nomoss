@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.16](https://github.com/Tradedal/nomoss/compare/v0.0.15...v0.0.16) (2026-12-23)
+
+
+### Features
+
+* **aws-sdk:** add 22 clients and support S3 Tables PutRows ([b2eafaf](https://github.com/Tradedal/nomoss/commit/b2eafafe449ea9e3db76fbe3de93e75f121003ba))
+* expand AWS and Stripe API coverage and refresh Tastytrade contracts ([f15981e](https://github.com/Tradedal/nomoss/commit/f15981e85282e4b2256743c0216cbba7de9641e9))
+
 ## 0.0.16 (unreleased)
 
 ### Breaking changes in the AWS SDK
