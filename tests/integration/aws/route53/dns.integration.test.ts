@@ -466,6 +466,7 @@ it.live(
       assert.deepStrictEqual(plan.plan, {
         createOrUpdate: [],
         delete: [],
+        deleteAfterUpdate: [],
         destroy: [],
       });
 
