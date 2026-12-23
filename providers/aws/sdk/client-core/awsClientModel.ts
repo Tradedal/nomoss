@@ -159,7 +159,7 @@ export type AwsServiceDefinition = typeof AwsServiceDefinition.Type;
 
 type AwsErrorDocument = {
   readonly fields: Schema.JsonObject;
-  readonly requestId?: string;
+  readonly requestId?: string | undefined;
 };
 
 /**
