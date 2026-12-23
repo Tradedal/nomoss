@@ -697,7 +697,7 @@ export class TastytradeAccountStatusApi extends HttpApi.make(
   "TastytradeAccountStatusApi",
 )
   .annotate(OpenApi.Title, "Account Status")
-  .annotate(OpenApi.Version, "7.8.5")
+  .annotate(OpenApi.Version, "7.9.0")
   .annotate(OpenApi.Description, "tastytrade Account Status API.")
   .annotate(OpenApi.Servers, [
     { url: "https://api.cert.tastyworks.com", description: "Sandbox" },

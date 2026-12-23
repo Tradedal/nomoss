@@ -1706,7 +1706,7 @@ export class TastytradeTransactionsApi extends HttpApi.make(
   "TastytradeTransactionsApi",
 )
   .annotate(OpenApi.Title, "Transactions")
-  .annotate(OpenApi.Version, "11.9.0")
+  .annotate(OpenApi.Version, "11.9.1")
   .annotate(OpenApi.Description, "tastytrade Transactions API.")
   .annotate(OpenApi.Servers, [
     { url: "https://api.cert.tastyworks.com", description: "Sandbox" },
