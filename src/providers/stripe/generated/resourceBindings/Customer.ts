@@ -1,10 +1,3 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
 import type {
   GetCustomersCustomerInput,
@@ -19,6 +12,13 @@ import {
   PostCustomersOperation,
   type PostCustomersOutput,
 } from "@nomoss/stripe-sdk/customers";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import type { StripeCustomerPropsEntity } from "../resourceInputs/StripeCustomerPropsEntitySchema.js";
 import type { StripeCustomerProps } from "../resourceInputs/StripeCustomerPropsSchema.js";
 import {

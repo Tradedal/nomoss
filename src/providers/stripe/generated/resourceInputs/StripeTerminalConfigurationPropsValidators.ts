@@ -277,7 +277,26 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
   ]).annotate({ description: "Configurations for reader security settings." });
 export const StripeTerminalConfigurationPropsSchemaInputResourceInputProperties =
   Schema.StructWithRest(
-    Schema.Struct({ end_hour: Schema.Int, start_hour: Schema.Int }),
+    Schema.Struct({
+      end_hour: Schema.Int.check(
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(23).annotate({
+          expected: "a value less than or equal to 23",
+        }),
+      ),
+      start_hour: Schema.Int.check(
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(23).annotate({
+          expected: "a value less than or equal to 23",
+        }),
+      ),
+    }),
     [
       Schema.Record(
         Schema.String,
@@ -296,9 +315,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         aed: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -311,9 +380,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         aud: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -326,9 +445,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         cad: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -341,9 +510,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         chf: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -356,9 +575,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         czk: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -371,9 +640,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         dkk: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -386,9 +705,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         eur: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -401,9 +770,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         gbp: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -416,9 +835,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         gip: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -431,9 +900,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         hkd: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -446,9 +965,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         huf: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -461,9 +1030,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         jpy: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -476,9 +1095,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         mxn: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -491,9 +1160,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         myr: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -506,9 +1225,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         nok: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -521,9 +1290,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         nzd: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -536,9 +1355,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         pln: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -551,9 +1420,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         ron: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -566,9 +1485,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         sek: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -581,9 +1550,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         sgd: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -596,9 +1615,59 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
         usd: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
-              fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-              percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-              smart_tip_threshold: Schema.optionalKey(Schema.Int),
+              fixed_amounts: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              percentages: Schema.optionalKey(
+                Schema.Array(
+                  Schema.Int.check(
+                    Schema.isLessThanOrEqualTo(100).annotate({
+                      expected: "a value less than or equal to 100",
+                    }),
+                  ),
+                )
+                  .check(
+                    Schema.isMinLength(3).annotate({
+                      expected: "a value with a length of at least 3",
+                    }),
+                  )
+                  .check(
+                    Schema.isMaxLength(3).annotate({
+                      expected: "a value with a length of at most 3",
+                    }),
+                  ),
+              ),
+              smart_tip_threshold: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999).annotate({
+                    expected: "a value less than or equal to 99999999",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -684,6 +1753,10 @@ export const StripeTerminalConfigurationPropsSchemaInputResourceInputAlternative
           Schema.StructWithRest(
             Schema.Struct({
               password: Schema.String.check(
+                Schema.isMinCodePoints(8).annotate({
+                  expected: "a string with at least 8 code points",
+                }),
+              ).check(
                 Schema.isMaxCodePoints(63).annotate({
                   expected: "a string with at most 63 code points",
                 }),

@@ -89,6 +89,10 @@ export const StripeSubscriptionItemPropsEntitySchema = annotateResourceSchema(
               ),
             ],
           ).annotate({ title: "discounts_data_param" }),
+        ).check(
+          Schema.isMaxLength(20).annotate({
+            expected: "a value with a length of at most 20",
+          }),
         ),
         Schema.Literal(""),
       ]).annotate({
@@ -125,13 +129,25 @@ export const StripeSubscriptionItemPropsEntitySchema = annotateResourceSchema(
         description:
           "If set, the proration will be calculated as though the subscription was updated at the given time. This can be used to apply the same proration that was previewed with the [upcoming invoice](/api/invoices/create_preview) endpoint.",
         format: "unix-time",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     quantity: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The quantity you'd like to apply to the subscription item you're creating.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
     ),
     subscription: Schema.String.annotate({
       description: "The identifier of the subscription to modify.",

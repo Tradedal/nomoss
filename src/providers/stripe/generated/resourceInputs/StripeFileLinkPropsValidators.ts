@@ -20,7 +20,14 @@ export const StripeFileLinkPropsSchemaInputResourceInputItems = Schema.Array(
 });
 export const StripeFileLinkPropsSchemaInputResourceInputAlternatives =
   Schema.Union([
-    Schema.Record(Schema.String, Schema.String),
+    Schema.Record(
+      Schema.String,
+      Schema.String.check(
+        Schema.isMaxCodePoints(500).annotate({
+          expected: "a string with at most 500 code points",
+        }),
+      ),
+    ),
     Schema.Literal(""),
   ]).annotate({
     description:

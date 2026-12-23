@@ -52,7 +52,11 @@ export const StripeBillingAlertPropsEntitySchema = annotateResourceSchema(
           filters: Schema.optionalKey(
             StripeBillingAlertPropsSchemaInputResourceInputItems_1,
           ),
-          gte: Schema.Int,
+          gte: Schema.Int.check(
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
           meter: StripeBillingAlertPropsSchemaInputResourceInputAlternatives_1,
           recurrence: Schema.Literal("one_time"),
         }),

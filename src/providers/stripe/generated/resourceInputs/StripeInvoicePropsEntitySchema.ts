@@ -166,6 +166,10 @@ export const StripeInvoicePropsEntitySchema = annotateResourceSchema(
               ).annotate({ expected: "ResourceEntity" }),
             ]),
           ]),
+        ).check(
+          Schema.isMaxLength(100).annotate({
+            expected: "a value with a length of at most 100",
+          }),
         ),
         Schema.Literal(""),
       ]).annotate({
@@ -177,7 +181,18 @@ export const StripeInvoicePropsEntitySchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "A fee in cents (or local equivalent) that will be applied to the invoice and transferred to the application owner's Stripe account. The request must be made with an OAuth key or the Stripe-Account header in order to take an application fee. For more information, see the application fees [documentation](https://docs.stripe.com/billing/invoices/connect#collecting-fees).",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        )
+        .check(
+          Schema.isLessThanOrEqualTo(999999999999).annotate({
+            expected: "a value less than or equal to 999999999999",
+          }),
+        ),
     ),
     auto_advance: Schema.optionalKey(
       Schema.Boolean.annotate({
@@ -212,7 +227,13 @@ export const StripeInvoicePropsEntitySchema = annotateResourceSchema(
         description:
           "The time when this invoice should be scheduled to finalize (up to 5 years in the future). The invoice is finalized at this time if it's still in draft state.",
         format: "unix-time",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     collection_method: Schema.optionalKey(
       StripeInvoicePropsSchemaInputResourceInputAlternatives_1,
@@ -262,7 +283,18 @@ export const StripeInvoicePropsEntitySchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The number of days from when the invoice is created until it is due. Valid only for invoices where `collection_method=send_invoice`.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        )
+        .check(
+          Schema.isLessThanOrEqualTo(1826).annotate({
+            expected: "a value less than or equal to 1826",
+          }),
+        ),
     ),
     default_payment_method: Schema.optionalKey(
       Schema.Union([
@@ -386,6 +418,10 @@ export const StripeInvoicePropsEntitySchema = annotateResourceSchema(
               ),
             ],
           ).annotate({ title: "discounts_data_param" }),
+        ).check(
+          Schema.isMaxLength(20).annotate({
+            expected: "a value with a length of at most 20",
+          }),
         ),
         Schema.Literal(""),
       ]).annotate({
@@ -398,14 +434,26 @@ export const StripeInvoicePropsEntitySchema = annotateResourceSchema(
         description:
           "The date on which payment for this invoice is due. Valid only for invoices where `collection_method=send_invoice`.",
         format: "unix-time",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     effective_at: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The date when this invoice is in effect. Same as `finalized_at` unless overwritten. When defined, this value replaces the system-generated 'Date of issue' printed on the invoice PDF and receipt.",
         format: "unix-time",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     expand: Schema.optionalKey(
       StripeInvoicePropsSchemaInputResourceInputItems_1,

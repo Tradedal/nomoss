@@ -1632,6 +1632,7 @@ export const stripeResourceCatalog = {
     },
     observedProperties: [
       "amount",
+      "application",
       "balance_transaction",
       "charge",
       "created",
@@ -2672,6 +2673,7 @@ export const stripeResourceCatalog = {
       "cancel_at_period_end",
       "canceled_at",
       "cancellation_details",
+      "collection_details",
       "collection_method",
       "created",
       "currency",
@@ -5239,6 +5241,7 @@ export const stripeResourceCatalog = {
       "upi",
       "us_bank_account",
       "wechat_pay",
+      "wero",
       "zip",
     ],
     outputs: {
@@ -5456,6 +5459,7 @@ export const stripeResourceCatalog = {
       "upi",
       "us_bank_account",
       "wechat_pay",
+      "wero",
       "zip",
     ],
     outputs: {
@@ -8269,6 +8273,323 @@ export const stripeResourceCatalog = {
       "#/paths/~1v1~1terminal~1connection_tokens/post/requestBody/content/application~1x-www-form-urlencoded/schema",
     relationships: [],
   },
+  "Stripe::Billing::TerminalDeployPlan": {
+    source: {
+      provider: "Stripe",
+      service: "Stripe",
+      name: "latest/openapi.spec3.json",
+      format: "OpenApi",
+    },
+    typeName: "Stripe::Billing::TerminalDeployPlan",
+    resource: "terminal-deploy-plan",
+    propsSchema: "StripeTerminalDeployPlanPropsSchema",
+    stateSecretOutputKeys: [],
+    primaryIdentifier: ["/properties/TerminalDeployPlanId"],
+    operations: {
+      create: "PostTerminalDeployPlans",
+      read: {
+        operationId: "GetTerminalDeployPlansDeployPlan",
+        parameters: {
+          deploy_plan: "TerminalDeployPlanId",
+        },
+      },
+    },
+    observedProperties: [
+      "activated_rollout_stages",
+      "created",
+      "current_rollout_stage",
+      "description",
+      "device_asset_versions_to_install",
+      "device_assets_to_uninstall",
+      "device_deploy_group",
+      "id",
+      "install_deploy_statuses",
+      "livemode",
+      "mandatory_update_configuration",
+      "name",
+      "object",
+      "preferred_device_assets",
+      "rollout_percentages",
+      "status",
+      "total_device_count",
+      "uninstall_deploy_statuses",
+    ],
+    outputs: {
+      TerminalDeployPlanId: {
+        schema: {
+          maxLength: 5000,
+          type: "string",
+          description: "Unique identifier for the object.",
+        },
+        schemaPath: "#/components/schemas/terminal.deploy_plan/properties/id",
+        valuePath: "/id",
+        required: true,
+        retainOnRead: false,
+      },
+    },
+    providerResource: "terminal.deploy_plan",
+    schemaPath: "#/components/schemas/terminal.deploy_plan",
+    creations: [
+      {
+        operationId: "PostTerminalDeployPlans",
+        inputSchemaPath:
+          "#/paths/~1v1~1terminal~1deploy_plans/post/requestBody/content/application~1x-www-form-urlencoded/schema",
+        responseSchemaPath: "#/components/schemas/terminal.deploy_plan",
+      },
+    ],
+    bindingIssues: [
+      {
+        operationId: "PostTerminalDeployPlans",
+        reason:
+          "No update operation matches the saved-identity resource path /v1/terminal/deploy_plans/{deploy_plan}",
+      },
+      {
+        operationId: "PostTerminalDeployPlans",
+        reason:
+          "No remove operation matches the saved-identity resource path /v1/terminal/deploy_plans/{deploy_plan}",
+      },
+      {
+        operationId: "PostTerminalDeployPlans",
+        reason: "Replacement properties require a reviewed resource hint",
+      },
+    ],
+    inputSchemaPath:
+      "#/paths/~1v1~1terminal~1deploy_plans/post/requestBody/content/application~1x-www-form-urlencoded/schema",
+    relationships: [],
+  },
+  "Stripe::Billing::TerminalDeviceAssetVersion": {
+    source: {
+      provider: "Stripe",
+      service: "Stripe",
+      name: "latest/openapi.spec3.json",
+      format: "OpenApi",
+    },
+    typeName: "Stripe::Billing::TerminalDeviceAssetVersion",
+    resource: "terminal-device-asset-version",
+    propsSchema: "StripeTerminalDeviceAssetVersionPropsSchema",
+    stateSecretOutputKeys: [],
+    primaryIdentifier: ["/properties/TerminalDeviceAssetVersionId"],
+    operations: {
+      create: "PostTerminalDeviceAssetVersions",
+      read: {
+        operationId: "GetTerminalDeviceAssetVersionsDeviceAssetVersion",
+        parameters: {
+          device_asset_version: "TerminalDeviceAssetVersionId",
+        },
+      },
+      update: {
+        operationId: "PostTerminalDeviceAssetVersionsDeviceAssetVersion",
+        parameters: {
+          device_asset_version: "TerminalDeviceAssetVersionId",
+        },
+      },
+    },
+    observedProperties: [
+      "android_apk",
+      "compatible_device_types",
+      "created",
+      "device_asset",
+      "file",
+      "id",
+      "livemode",
+      "object",
+      "status",
+      "type",
+    ],
+    outputs: {
+      TerminalDeviceAssetVersionId: {
+        schema: {
+          maxLength: 5000,
+          type: "string",
+          description: "Unique identifier for the object.",
+        },
+        schemaPath:
+          "#/components/schemas/terminal.device_asset_version/properties/id",
+        valuePath: "/id",
+        required: true,
+        retainOnRead: false,
+      },
+    },
+    providerResource: "terminal.device_asset_version",
+    schemaPath: "#/components/schemas/terminal.device_asset_version",
+    creations: [
+      {
+        operationId: "PostTerminalDeviceAssetVersions",
+        inputSchemaPath:
+          "#/paths/~1v1~1terminal~1device_asset_versions/post/requestBody/content/application~1x-www-form-urlencoded/schema",
+        responseSchemaPath:
+          "#/components/schemas/terminal.device_asset_version",
+      },
+    ],
+    bindingIssues: [
+      {
+        operationId: "PostTerminalDeviceAssetVersions",
+        reason:
+          "No remove operation matches the saved-identity resource path /v1/terminal/device_asset_versions/{device_asset_version}",
+      },
+      {
+        operationId: "PostTerminalDeviceAssetVersions",
+        reason: "Replacement properties require a reviewed resource hint",
+      },
+    ],
+    inputSchemaPath:
+      "#/paths/~1v1~1terminal~1device_asset_versions/post/requestBody/content/application~1x-www-form-urlencoded/schema",
+    relationships: [],
+  },
+  "Stripe::Billing::TerminalDeviceAsset": {
+    source: {
+      provider: "Stripe",
+      service: "Stripe",
+      name: "latest/openapi.spec3.json",
+      format: "OpenApi",
+    },
+    typeName: "Stripe::Billing::TerminalDeviceAsset",
+    resource: "terminal-device-asset",
+    propsSchema: "StripeTerminalDeviceAssetPropsSchema",
+    stateSecretOutputKeys: [],
+    primaryIdentifier: ["/properties/TerminalDeviceAssetId"],
+    operations: {
+      create: "PostTerminalDeviceAssets",
+      read: {
+        operationId: "GetTerminalDeviceAssetsDeviceAsset",
+        parameters: {
+          device_asset: "TerminalDeviceAssetId",
+        },
+      },
+    },
+    observedProperties: [
+      "android_apk",
+      "created",
+      "id",
+      "livemode",
+      "name",
+      "object",
+      "status",
+      "type",
+    ],
+    outputs: {
+      TerminalDeviceAssetId: {
+        schema: {
+          maxLength: 5000,
+          type: "string",
+          description: "Unique identifier for the object.",
+        },
+        schemaPath: "#/components/schemas/terminal.device_asset/properties/id",
+        valuePath: "/id",
+        required: true,
+        retainOnRead: false,
+      },
+    },
+    providerResource: "terminal.device_asset",
+    schemaPath: "#/components/schemas/terminal.device_asset",
+    creations: [
+      {
+        operationId: "PostTerminalDeviceAssets",
+        inputSchemaPath:
+          "#/paths/~1v1~1terminal~1device_assets/post/requestBody/content/application~1x-www-form-urlencoded/schema",
+        responseSchemaPath: "#/components/schemas/terminal.device_asset",
+      },
+    ],
+    bindingIssues: [
+      {
+        operationId: "PostTerminalDeviceAssets",
+        reason:
+          "No update operation matches the saved-identity resource path /v1/terminal/device_assets/{device_asset}",
+      },
+      {
+        operationId: "PostTerminalDeviceAssets",
+        reason:
+          "No remove operation matches the saved-identity resource path /v1/terminal/device_assets/{device_asset}",
+      },
+      {
+        operationId: "PostTerminalDeviceAssets",
+        reason: "Replacement properties require a reviewed resource hint",
+      },
+    ],
+    inputSchemaPath:
+      "#/paths/~1v1~1terminal~1device_assets/post/requestBody/content/application~1x-www-form-urlencoded/schema",
+    relationships: [],
+  },
+  "Stripe::Billing::TerminalDeviceDeployGroup": {
+    source: {
+      provider: "Stripe",
+      service: "Stripe",
+      name: "latest/openapi.spec3.json",
+      format: "OpenApi",
+    },
+    typeName: "Stripe::Billing::TerminalDeviceDeployGroup",
+    resource: "terminal-device-deploy-group",
+    propsSchema: "StripeTerminalDeviceDeployGroupPropsSchema",
+    stateSecretOutputKeys: [],
+    primaryIdentifier: ["/properties/TerminalDeviceDeployGroupId"],
+    operations: {
+      create: "PostTerminalDeviceDeployGroups",
+      read: {
+        operationId: "GetTerminalDeviceDeployGroupsDeviceDeployGroup",
+        parameters: {
+          device_deploy_group: "TerminalDeviceDeployGroupId",
+        },
+      },
+      update: {
+        operationId: "PostTerminalDeviceDeployGroupsDeviceDeployGroup",
+        parameters: {
+          device_deploy_group: "TerminalDeviceDeployGroupId",
+        },
+      },
+      remove: {
+        operationId: "DeleteTerminalDeviceDeployGroupsDeviceDeployGroup",
+        parameters: {
+          device_deploy_group: "TerminalDeviceDeployGroupId",
+        },
+      },
+    },
+    observedProperties: [
+      "compatible_device_types",
+      "connected_devices_last_24_hours_count",
+      "created",
+      "current_device_asset_versions",
+      "id",
+      "is_default",
+      "livemode",
+      "name",
+      "object",
+      "preferred_device_assets",
+      "total_device_count",
+    ],
+    outputs: {
+      TerminalDeviceDeployGroupId: {
+        schema: {
+          maxLength: 5000,
+          type: "string",
+          description: "Unique identifier for the object.",
+        },
+        schemaPath:
+          "#/components/schemas/terminal.device_deploy_group/properties/id",
+        valuePath: "/id",
+        required: true,
+        retainOnRead: false,
+      },
+    },
+    providerResource: "terminal.device_deploy_group",
+    schemaPath: "#/components/schemas/terminal.device_deploy_group",
+    creations: [
+      {
+        operationId: "PostTerminalDeviceDeployGroups",
+        inputSchemaPath:
+          "#/paths/~1v1~1terminal~1device_deploy_groups/post/requestBody/content/application~1x-www-form-urlencoded/schema",
+        responseSchemaPath: "#/components/schemas/terminal.device_deploy_group",
+      },
+    ],
+    bindingIssues: [
+      {
+        operationId: "PostTerminalDeviceDeployGroups",
+        reason: "Replacement properties require a reviewed resource hint",
+      },
+    ],
+    inputSchemaPath:
+      "#/paths/~1v1~1terminal~1device_deploy_groups/post/requestBody/content/application~1x-www-form-urlencoded/schema",
+    relationships: [],
+  },
   "Stripe::Billing::TerminalLocation": {
     source: {
       provider: "Stripe",
@@ -8307,6 +8628,8 @@ export const stripeResourceCatalog = {
       "address_kana",
       "address_kanji",
       "configuration_overrides",
+      "device_deploy_group_details",
+      "device_deploy_groups",
       "display_name",
       "display_name_kana",
       "display_name_kanji",
@@ -8415,17 +8738,21 @@ export const stripeResourceCatalog = {
     },
     observedProperties: [
       "action",
+      "deployment_details",
+      "device_deploy_group",
       "device_sw_version",
       "device_type",
       "id",
       "ip_address",
       "label",
+      "last_reported_at",
       "last_seen_at",
       "livemode",
       "location",
       "metadata",
       "object",
       "serial_number",
+      "software",
       "status",
     ],
     outputs: {
@@ -10115,6 +10442,7 @@ export const stripeResourceCatalog = {
       "livemode",
       "metadata",
       "object",
+      "rejection",
       "requirements",
     ],
     outputs: {
@@ -10214,6 +10542,84 @@ export const stripeResourceCatalog = {
     ],
     inputSchemaPath:
       "#/paths/~1v2~1core~1accounts~1%7Baccount_id%7D~1persons/post/requestBody/content/application~1json/schema",
+    relationships: [],
+  },
+  "Stripe::Core::ClaimableSandbox": {
+    source: {
+      provider: "Stripe",
+      service: "Stripe",
+      name: "latest/openapi.spec3.json",
+      format: "OpenApi",
+    },
+    typeName: "Stripe::Core::ClaimableSandbox",
+    resource: "claimable-sandbox",
+    propsSchema: "StripeClaimableSandboxPropsSchema",
+    stateSecretOutputKeys: [],
+    primaryIdentifier: ["/properties/ClaimableSandboxId"],
+    operations: {
+      create: "PostV2CoreClaimableSandboxes",
+      read: {
+        operationId: "GetV2CoreClaimableSandboxesId",
+        parameters: {
+          id: "ClaimableSandboxId",
+        },
+      },
+    },
+    observedProperties: [
+      "channel",
+      "claimed_at",
+      "created",
+      "expires_at",
+      "id",
+      "livemode",
+      "object",
+      "onboarding_link_details",
+      "owner_details",
+      "prefill",
+      "sandbox_details",
+      "status",
+    ],
+    outputs: {
+      ClaimableSandboxId: {
+        schema: {
+          type: "string",
+          description: "Unique identifier for the claimable sandbox.",
+        },
+        schemaPath:
+          "#/components/schemas/v2.core.claimable_sandbox/properties/id",
+        valuePath: "/id",
+        required: true,
+        retainOnRead: false,
+      },
+    },
+    providerResource: "v2.core.claimable_sandbox",
+    schemaPath: "#/components/schemas/v2.core.claimable_sandbox",
+    creations: [
+      {
+        operationId: "PostV2CoreClaimableSandboxes",
+        inputSchemaPath:
+          "#/paths/~1v2~1core~1claimable_sandboxes/post/requestBody/content/application~1json/schema",
+        responseSchemaPath: "#/components/schemas/v2.core.claimable_sandbox",
+      },
+    ],
+    bindingIssues: [
+      {
+        operationId: "PostV2CoreClaimableSandboxes",
+        reason:
+          "No update operation matches the saved-identity resource path /v2/core/claimable_sandboxes/{id}",
+      },
+      {
+        operationId: "PostV2CoreClaimableSandboxes",
+        reason:
+          "No remove operation matches the saved-identity resource path /v2/core/claimable_sandboxes/{id}",
+      },
+      {
+        operationId: "PostV2CoreClaimableSandboxes",
+        reason: "Replacement properties require a reviewed resource hint",
+      },
+    ],
+    inputSchemaPath:
+      "#/paths/~1v2~1core~1claimable_sandboxes/post/requestBody/content/application~1json/schema",
     relationships: [],
   },
   "Stripe::Core::EventDestination": {
@@ -10566,6 +10972,7 @@ export const stripeResourceCatalog = {
       "from",
       "id",
       "livemode",
+      "metadata",
       "object",
       "to",
       "transfer_history",
@@ -10955,6 +11362,161 @@ export const stripeResourceCatalog = {
     ],
     inputSchemaPath:
       "#/paths/~1v2~1money_management~1recipient_verifications/post/requestBody/content/application~1json/schema",
+    relationships: [],
+  },
+  "Stripe::Signals::AccountActivity": {
+    source: {
+      provider: "Stripe",
+      service: "Stripe",
+      name: "latest/openapi.spec3.json",
+      format: "OpenApi",
+    },
+    typeName: "Stripe::Signals::AccountActivity",
+    resource: "account-activity",
+    propsSchema: "StripeAccountActivityPropsSchema",
+    stateSecretOutputKeys: [],
+    primaryIdentifier: ["/properties/AccountActivityId"],
+    operations: {
+      create: "PostV2SignalsAccountActivities",
+      read: {
+        operationId: "GetV2SignalsAccountActivitiesId",
+        parameters: {
+          id: "AccountActivityId",
+        },
+      },
+      remove: {
+        operationId: "DeleteV2SignalsAccountActivitiesId",
+        parameters: {
+          id: "AccountActivityId",
+        },
+      },
+    },
+    observedProperties: [
+      "account_details",
+      "account_evaluation",
+      "created",
+      "id",
+      "livemode",
+      "login_attempt",
+      "login_decision",
+      "object",
+      "occurred_at",
+      "registration_attempt",
+      "registration_decision",
+      "type",
+    ],
+    outputs: {
+      AccountActivityId: {
+        schema: {
+          type: "string",
+          description: "Unique identifier for the account activity.",
+        },
+        schemaPath:
+          "#/components/schemas/v2.signals.account_activity/properties/id",
+        valuePath: "/id",
+        required: true,
+        retainOnRead: false,
+      },
+    },
+    providerResource: "v2.signals.account_activity",
+    schemaPath: "#/components/schemas/v2.signals.account_activity",
+    creations: [
+      {
+        operationId: "PostV2SignalsAccountActivities",
+        inputSchemaPath:
+          "#/paths/~1v2~1signals~1account_activities/post/requestBody/content/application~1json/schema",
+        responseSchemaPath: "#/components/schemas/v2.signals.account_activity",
+      },
+    ],
+    bindingIssues: [
+      {
+        operationId: "PostV2SignalsAccountActivities",
+        reason:
+          "No update operation matches the saved-identity resource path /v2/signals/account_activities/{id}",
+      },
+      {
+        operationId: "PostV2SignalsAccountActivities",
+        reason: "Replacement properties require a reviewed resource hint",
+      },
+    ],
+    inputSchemaPath:
+      "#/paths/~1v2~1signals~1account_activities/post/requestBody/content/application~1json/schema",
+    relationships: [],
+  },
+  "Stripe::Signals::AccountEvaluation": {
+    source: {
+      provider: "Stripe",
+      service: "Stripe",
+      name: "latest/openapi.spec3.json",
+      format: "OpenApi",
+    },
+    typeName: "Stripe::Signals::AccountEvaluation",
+    resource: "account-evaluation",
+    propsSchema: "StripeAccountEvaluationPropsSchema",
+    stateSecretOutputKeys: [],
+    primaryIdentifier: ["/properties/AccountEvaluationId"],
+    operations: {
+      create: "PostV2SignalsAccountEvaluations",
+      read: {
+        operationId: "GetV2SignalsAccountEvaluationsId",
+        parameters: {
+          id: "AccountEvaluationId",
+        },
+      },
+    },
+    observedProperties: [
+      "account_activity_details",
+      "account_details",
+      "created",
+      "evaluated_signals",
+      "id",
+      "livemode",
+      "object",
+      "pending_signals",
+      "requested_signals",
+    ],
+    outputs: {
+      AccountEvaluationId: {
+        schema: {
+          type: "string",
+          description: "Unique identifier for the account evaluation.",
+        },
+        schemaPath:
+          "#/components/schemas/v2.signals.account_evaluation/properties/id",
+        valuePath: "/id",
+        required: true,
+        retainOnRead: false,
+      },
+    },
+    providerResource: "v2.signals.account_evaluation",
+    schemaPath: "#/components/schemas/v2.signals.account_evaluation",
+    creations: [
+      {
+        operationId: "PostV2SignalsAccountEvaluations",
+        inputSchemaPath:
+          "#/paths/~1v2~1signals~1account_evaluations/post/requestBody/content/application~1json/schema",
+        responseSchemaPath:
+          "#/components/schemas/v2.signals.account_evaluation",
+      },
+    ],
+    bindingIssues: [
+      {
+        operationId: "PostV2SignalsAccountEvaluations",
+        reason:
+          "No update operation matches the saved-identity resource path /v2/signals/account_evaluations/{id}",
+      },
+      {
+        operationId: "PostV2SignalsAccountEvaluations",
+        reason:
+          "No remove operation matches the saved-identity resource path /v2/signals/account_evaluations/{id}",
+      },
+      {
+        operationId: "PostV2SignalsAccountEvaluations",
+        reason: "Replacement properties require a reviewed resource hint",
+      },
+    ],
+    inputSchemaPath:
+      "#/paths/~1v2~1signals~1account_evaluations/post/requestBody/content/application~1json/schema",
     relationships: [],
   },
   "Stripe::Billing::BillingConfigurationExport": {
@@ -11603,6 +12165,47 @@ export const stripeUnresolvedResources = [
       "Creation is cataloged; a compatible saved-identity read binding is unresolved",
   },
   {
+    operationId: "PostTerminalDeployPlans",
+    reason:
+      "No update operation matches the saved-identity resource path /v1/terminal/deploy_plans/{deploy_plan}",
+  },
+  {
+    operationId: "PostTerminalDeployPlans",
+    reason:
+      "No remove operation matches the saved-identity resource path /v1/terminal/deploy_plans/{deploy_plan}",
+  },
+  {
+    operationId: "PostTerminalDeployPlans",
+    reason: "Replacement properties require a reviewed resource hint",
+  },
+  {
+    operationId: "PostTerminalDeviceAssetVersions",
+    reason:
+      "No remove operation matches the saved-identity resource path /v1/terminal/device_asset_versions/{device_asset_version}",
+  },
+  {
+    operationId: "PostTerminalDeviceAssetVersions",
+    reason: "Replacement properties require a reviewed resource hint",
+  },
+  {
+    operationId: "PostTerminalDeviceAssets",
+    reason:
+      "No update operation matches the saved-identity resource path /v1/terminal/device_assets/{device_asset}",
+  },
+  {
+    operationId: "PostTerminalDeviceAssets",
+    reason:
+      "No remove operation matches the saved-identity resource path /v1/terminal/device_assets/{device_asset}",
+  },
+  {
+    operationId: "PostTerminalDeviceAssets",
+    reason: "Replacement properties require a reviewed resource hint",
+  },
+  {
+    operationId: "PostTerminalDeviceDeployGroups",
+    reason: "Replacement properties require a reviewed resource hint",
+  },
+  {
     operationId: "PostTerminalLocations",
     reason: "Replacement properties require a reviewed resource hint",
   },
@@ -11849,6 +12452,20 @@ export const stripeUnresolvedResources = [
     reason: "Required creation parameters need relationship hints: account_id",
   },
   {
+    operationId: "PostV2CoreClaimableSandboxes",
+    reason:
+      "No update operation matches the saved-identity resource path /v2/core/claimable_sandboxes/{id}",
+  },
+  {
+    operationId: "PostV2CoreClaimableSandboxes",
+    reason:
+      "No remove operation matches the saved-identity resource path /v2/core/claimable_sandboxes/{id}",
+  },
+  {
+    operationId: "PostV2CoreClaimableSandboxes",
+    reason: "Replacement properties require a reviewed resource hint",
+  },
+  {
     operationId: "PostV2CoreEventDestinations",
     reason: "Replacement properties require a reviewed resource hint",
   },
@@ -11953,6 +12570,29 @@ export const stripeUnresolvedResources = [
     operationId: "PostV2TestHelpersMoneyManagementRecipientVerifications",
     reason:
       "Creation is cataloged; a compatible saved-identity read binding is unresolved",
+  },
+  {
+    operationId: "PostV2SignalsAccountActivities",
+    reason:
+      "No update operation matches the saved-identity resource path /v2/signals/account_activities/{id}",
+  },
+  {
+    operationId: "PostV2SignalsAccountActivities",
+    reason: "Replacement properties require a reviewed resource hint",
+  },
+  {
+    operationId: "PostV2SignalsAccountEvaluations",
+    reason:
+      "No update operation matches the saved-identity resource path /v2/signals/account_evaluations/{id}",
+  },
+  {
+    operationId: "PostV2SignalsAccountEvaluations",
+    reason:
+      "No remove operation matches the saved-identity resource path /v2/signals/account_evaluations/{id}",
+  },
+  {
+    operationId: "PostV2SignalsAccountEvaluations",
+    reason: "Replacement properties require a reviewed resource hint",
   },
   {
     operationId: "PostFiles",

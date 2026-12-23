@@ -6,6 +6,16 @@ import {
   StripeAccountResourceTypeSchema,
 } from "./resourceBindings/Account.js";
 import {
+  createStripeAccountActivityDeclaration,
+  type StripeAccountActivityResource,
+  StripeAccountActivityResourceTypeSchema,
+} from "./resourceBindings/AccountActivity.js";
+import {
+  createStripeAccountEvaluationDeclaration,
+  type StripeAccountEvaluationResource,
+  StripeAccountEvaluationResourceTypeSchema,
+} from "./resourceBindings/AccountEvaluation.js";
+import {
   createStripeAccountTokenDeclaration,
   type StripeAccountTokenResource,
   StripeAccountTokenResourceTypeSchema,
@@ -70,6 +80,11 @@ import {
   type StripeCheckoutSessionResource,
   StripeCheckoutSessionResourceTypeSchema,
 } from "./resourceBindings/CheckoutSession.js";
+import {
+  createStripeClaimableSandboxDeclaration,
+  type StripeClaimableSandboxResource,
+  StripeClaimableSandboxResourceTypeSchema,
+} from "./resourceBindings/ClaimableSandbox.js";
 import {
   createStripeClimateOrderDeclaration,
   type StripeClimateOrderResource,
@@ -326,6 +341,26 @@ import {
   StripeTerminalConfigurationResourceTypeSchema,
 } from "./resourceBindings/TerminalConfiguration.js";
 import {
+  createStripeTerminalDeployPlanDeclaration,
+  type StripeTerminalDeployPlanResource,
+  StripeTerminalDeployPlanResourceTypeSchema,
+} from "./resourceBindings/TerminalDeployPlan.js";
+import {
+  createStripeTerminalDeviceAssetDeclaration,
+  type StripeTerminalDeviceAssetResource,
+  StripeTerminalDeviceAssetResourceTypeSchema,
+} from "./resourceBindings/TerminalDeviceAsset.js";
+import {
+  createStripeTerminalDeviceAssetVersionDeclaration,
+  type StripeTerminalDeviceAssetVersionResource,
+  StripeTerminalDeviceAssetVersionResourceTypeSchema,
+} from "./resourceBindings/TerminalDeviceAssetVersion.js";
+import {
+  createStripeTerminalDeviceDeployGroupDeclaration,
+  type StripeTerminalDeviceDeployGroupResource,
+  StripeTerminalDeviceDeployGroupResourceTypeSchema,
+} from "./resourceBindings/TerminalDeviceDeployGroup.js";
+import {
   createStripeTerminalLocationDeclaration,
   type StripeTerminalLocationResource,
   StripeTerminalLocationResourceTypeSchema,
@@ -406,6 +441,16 @@ import {
   StripeWebhookEndpointResourceTypeSchema,
 } from "./resourceBindings/WebhookEndpoint.js";
 import {
+  type StripeAccountActivityPropsEntity,
+  StripeAccountActivityPropsEntitySchema,
+} from "./resourceInputs/StripeAccountActivityPropsEntitySchema.js";
+import { StripeAccountActivityPropsSchema } from "./resourceInputs/StripeAccountActivityPropsSchema.js";
+import {
+  type StripeAccountEvaluationPropsEntity,
+  StripeAccountEvaluationPropsEntitySchema,
+} from "./resourceInputs/StripeAccountEvaluationPropsEntitySchema.js";
+import { StripeAccountEvaluationPropsSchema } from "./resourceInputs/StripeAccountEvaluationPropsSchema.js";
+import {
   type StripeAccountPropsEntity,
   StripeAccountPropsEntitySchema,
 } from "./resourceInputs/StripeAccountPropsEntitySchema.js";
@@ -475,6 +520,11 @@ import {
   StripeCheckoutSessionPropsEntitySchema,
 } from "./resourceInputs/StripeCheckoutSessionPropsEntitySchema.js";
 import { StripeCheckoutSessionPropsSchema } from "./resourceInputs/StripeCheckoutSessionPropsSchema.js";
+import {
+  type StripeClaimableSandboxPropsEntity,
+  StripeClaimableSandboxPropsEntitySchema,
+} from "./resourceInputs/StripeClaimableSandboxPropsEntitySchema.js";
+import { StripeClaimableSandboxPropsSchema } from "./resourceInputs/StripeClaimableSandboxPropsSchema.js";
 import {
   type StripeClimateOrderPropsEntity,
   StripeClimateOrderPropsEntitySchema,
@@ -731,6 +781,26 @@ import {
 } from "./resourceInputs/StripeTerminalConfigurationPropsEntitySchema.js";
 import { StripeTerminalConfigurationPropsSchema } from "./resourceInputs/StripeTerminalConfigurationPropsSchema.js";
 import {
+  type StripeTerminalDeployPlanPropsEntity,
+  StripeTerminalDeployPlanPropsEntitySchema,
+} from "./resourceInputs/StripeTerminalDeployPlanPropsEntitySchema.js";
+import { StripeTerminalDeployPlanPropsSchema } from "./resourceInputs/StripeTerminalDeployPlanPropsSchema.js";
+import {
+  type StripeTerminalDeviceAssetPropsEntity,
+  StripeTerminalDeviceAssetPropsEntitySchema,
+} from "./resourceInputs/StripeTerminalDeviceAssetPropsEntitySchema.js";
+import { StripeTerminalDeviceAssetPropsSchema } from "./resourceInputs/StripeTerminalDeviceAssetPropsSchema.js";
+import {
+  type StripeTerminalDeviceAssetVersionPropsEntity,
+  StripeTerminalDeviceAssetVersionPropsEntitySchema,
+} from "./resourceInputs/StripeTerminalDeviceAssetVersionPropsEntitySchema.js";
+import { StripeTerminalDeviceAssetVersionPropsSchema } from "./resourceInputs/StripeTerminalDeviceAssetVersionPropsSchema.js";
+import {
+  type StripeTerminalDeviceDeployGroupPropsEntity,
+  StripeTerminalDeviceDeployGroupPropsEntitySchema,
+} from "./resourceInputs/StripeTerminalDeviceDeployGroupPropsEntitySchema.js";
+import { StripeTerminalDeviceDeployGroupPropsSchema } from "./resourceInputs/StripeTerminalDeviceDeployGroupPropsSchema.js";
+import {
   type StripeTerminalLocationPropsEntity,
   StripeTerminalLocationPropsEntitySchema,
 } from "./resourceInputs/StripeTerminalLocationPropsEntitySchema.js";
@@ -811,6 +881,8 @@ import {
 } from "./resourceInputs/StripeWebhookEndpointDeclarationPropsEntitySchema.js";
 import { StripeWebhookEndpointDeclarationPropsSchema } from "./resourceInputs/StripeWebhookEndpointDeclarationPropsSchema.js";
 import {
+  StripeAccountActivityOutputsSchema,
+  StripeAccountEvaluationOutputsSchema,
   StripeAccountOutputsSchema,
   StripeAccountTokenOutputsSchema,
   StripeApplePayDomainOutputsSchema,
@@ -825,6 +897,7 @@ import {
   StripeCardOutputsSchema,
   StripeChargeOutputsSchema,
   StripeCheckoutSessionOutputsSchema,
+  StripeClaimableSandboxOutputsSchema,
   StripeClimateOrderOutputsSchema,
   StripeCouponOutputsSchema,
   StripeCreditNoteOutputsSchema,
@@ -876,6 +949,10 @@ import {
   StripeTaxRateOutputsSchema,
   StripeTaxRegistrationOutputsSchema,
   StripeTerminalConfigurationOutputsSchema,
+  StripeTerminalDeployPlanOutputsSchema,
+  StripeTerminalDeviceAssetOutputsSchema,
+  StripeTerminalDeviceAssetVersionOutputsSchema,
+  StripeTerminalDeviceDeployGroupOutputsSchema,
   StripeTerminalLocationOutputsSchema,
   StripeTerminalReaderOutputsSchema,
   StripeTestHelpersTestClockOutputsSchema,
@@ -2528,6 +2605,134 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
+  const TerminalDeployPlan = Effect.fn("StripeResources.TerminalDeployPlan")(
+    function* (input: {
+      readonly logicalId: string;
+      readonly props: StripeTerminalDeployPlanPropsEntity;
+    }) {
+      const props = yield* Schema.decodeEffect(
+        Schema.toType(StripeTerminalDeployPlanPropsEntitySchema),
+      )(input.props);
+
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeTerminalDeployPlanResourceTypeSchema,
+        {
+          propsSchema: StripeTerminalDeployPlanPropsEntitySchema,
+          requestSchema: StripeTerminalDeployPlanPropsSchema,
+          outputsSchema: StripeTerminalDeployPlanOutputsSchema,
+          props,
+        },
+      );
+
+      const resource: StripeTerminalDeployPlanResource =
+        createStripeTerminalDeployPlanDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
+
+      return resource;
+    },
+  );
+
+  const TerminalDeviceAssetVersion = Effect.fn(
+    "StripeResources.TerminalDeviceAssetVersion",
+  )(function* (input: {
+    readonly logicalId: string;
+    readonly props: StripeTerminalDeviceAssetVersionPropsEntity;
+  }) {
+    const props = yield* Schema.decodeEffect(
+      Schema.toType(StripeTerminalDeviceAssetVersionPropsEntitySchema),
+    )(input.props);
+
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTerminalDeviceAssetVersionResourceTypeSchema,
+      {
+        propsSchema: StripeTerminalDeviceAssetVersionPropsEntitySchema,
+        requestSchema: StripeTerminalDeviceAssetVersionPropsSchema,
+        outputsSchema: StripeTerminalDeviceAssetVersionOutputsSchema,
+        props,
+      },
+    );
+
+    const resource: StripeTerminalDeviceAssetVersionResource =
+      createStripeTerminalDeviceAssetVersionDeclaration(
+        entity,
+        props,
+        declaration.outputs,
+      );
+
+    return resource;
+  });
+
+  const TerminalDeviceAsset = Effect.fn("StripeResources.TerminalDeviceAsset")(
+    function* (input: {
+      readonly logicalId: string;
+      readonly props: StripeTerminalDeviceAssetPropsEntity;
+    }) {
+      const props = yield* Schema.decodeEffect(
+        Schema.toType(StripeTerminalDeviceAssetPropsEntitySchema),
+      )(input.props);
+
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeTerminalDeviceAssetResourceTypeSchema,
+        {
+          propsSchema: StripeTerminalDeviceAssetPropsEntitySchema,
+          requestSchema: StripeTerminalDeviceAssetPropsSchema,
+          outputsSchema: StripeTerminalDeviceAssetOutputsSchema,
+          props,
+        },
+      );
+
+      const resource: StripeTerminalDeviceAssetResource =
+        createStripeTerminalDeviceAssetDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
+
+      return resource;
+    },
+  );
+
+  const TerminalDeviceDeployGroup = Effect.fn(
+    "StripeResources.TerminalDeviceDeployGroup",
+  )(function* (input: {
+    readonly logicalId: string;
+    readonly props: StripeTerminalDeviceDeployGroupPropsEntity;
+  }) {
+    const props = yield* Schema.decodeEffect(
+      Schema.toType(StripeTerminalDeviceDeployGroupPropsEntitySchema),
+    )(input.props);
+
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+    const entity = yield* declaration.registerEntity(
+      StripeTerminalDeviceDeployGroupResourceTypeSchema,
+      {
+        propsSchema: StripeTerminalDeviceDeployGroupPropsEntitySchema,
+        requestSchema: StripeTerminalDeviceDeployGroupPropsSchema,
+        outputsSchema: StripeTerminalDeviceDeployGroupOutputsSchema,
+        props,
+      },
+    );
+
+    const resource: StripeTerminalDeviceDeployGroupResource =
+      createStripeTerminalDeviceDeployGroupDeclaration(
+        entity,
+        props,
+        declaration.outputs,
+      );
+
+    return resource;
+  });
+
   const TerminalLocation = Effect.fn("StripeResources.TerminalLocation")(
     function* (input: {
       readonly logicalId: string;
@@ -3066,6 +3271,38 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
+  const ClaimableSandbox = Effect.fn("StripeResources.ClaimableSandbox")(
+    function* (input: {
+      readonly logicalId: string;
+      readonly props: StripeClaimableSandboxPropsEntity;
+    }) {
+      const props = yield* Schema.decodeEffect(
+        Schema.toType(StripeClaimableSandboxPropsEntitySchema),
+      )(input.props);
+
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeClaimableSandboxResourceTypeSchema,
+        {
+          propsSchema: StripeClaimableSandboxPropsEntitySchema,
+          requestSchema: StripeClaimableSandboxPropsSchema,
+          outputsSchema: StripeClaimableSandboxOutputsSchema,
+          props,
+        },
+      );
+
+      const resource: StripeClaimableSandboxResource =
+        createStripeClaimableSandboxDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
+
+      return resource;
+    },
+  );
+
   const EventDestination = Effect.fn("StripeResources.EventDestination")(
     function* (input: {
       readonly logicalId: string;
@@ -3350,6 +3587,70 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     return resource;
   });
 
+  const AccountActivity = Effect.fn("StripeResources.AccountActivity")(
+    function* (input: {
+      readonly logicalId: string;
+      readonly props: StripeAccountActivityPropsEntity;
+    }) {
+      const props = yield* Schema.decodeEffect(
+        Schema.toType(StripeAccountActivityPropsEntitySchema),
+      )(input.props);
+
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeAccountActivityResourceTypeSchema,
+        {
+          propsSchema: StripeAccountActivityPropsEntitySchema,
+          requestSchema: StripeAccountActivityPropsSchema,
+          outputsSchema: StripeAccountActivityOutputsSchema,
+          props,
+        },
+      );
+
+      const resource: StripeAccountActivityResource =
+        createStripeAccountActivityDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
+
+      return resource;
+    },
+  );
+
+  const AccountEvaluation = Effect.fn("StripeResources.AccountEvaluation")(
+    function* (input: {
+      readonly logicalId: string;
+      readonly props: StripeAccountEvaluationPropsEntity;
+    }) {
+      const props = yield* Schema.decodeEffect(
+        Schema.toType(StripeAccountEvaluationPropsEntitySchema),
+      )(input.props);
+
+      const declaration = yield* graph.resource({ logicalId: input.logicalId });
+
+      const entity = yield* declaration.registerEntity(
+        StripeAccountEvaluationResourceTypeSchema,
+        {
+          propsSchema: StripeAccountEvaluationPropsEntitySchema,
+          requestSchema: StripeAccountEvaluationPropsSchema,
+          outputsSchema: StripeAccountEvaluationOutputsSchema,
+          props,
+        },
+      );
+
+      const resource: StripeAccountEvaluationResource =
+        createStripeAccountEvaluationDeclaration(
+          entity,
+          props,
+          declaration.outputs,
+        );
+
+      return resource;
+    },
+  );
+
   const BillingConfigurationExport = Effect.fn(
     "StripeResources.BillingConfigurationExport",
   )(function* (input: {
@@ -3437,6 +3738,10 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     TaxRegistration,
     TaxRate,
     TerminalConfiguration,
+    TerminalDeployPlan,
+    TerminalDeviceAssetVersion,
+    TerminalDeviceAsset,
+    TerminalDeviceDeployGroup,
     TerminalLocation,
     TerminalReader,
     TestHelpersTestClock,
@@ -3454,6 +3759,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     ProductCatalogImport,
     AccountToken,
     Account,
+    ClaimableSandbox,
     EventDestination,
     GBBankAccount,
     USBankAccount,
@@ -3463,6 +3769,8 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     OutboundSetupIntent,
     PayoutIntent,
     RecipientVerification,
+    AccountActivity,
+    AccountEvaluation,
     BillingConfigurationExport,
   };
 });

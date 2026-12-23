@@ -1,17 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeTaxRatePropsEntity } from "../resourceInputs/StripeTaxRatePropsEntitySchema.js";
-import type { StripeTaxRateProps } from "../resourceInputs/StripeTaxRatePropsSchema.js";
-import {
-  type StripeTaxRateOutputs,
-  StripeTaxRateOutputsSchema,
-} from "../resourceOutputs.js";
 import type {
   GetTaxRatesTaxRateInput,
   GetTaxRatesTaxRateOutput,
@@ -25,6 +12,19 @@ import {
   PostTaxRatesTaxRateOperation,
   type PostTaxRatesTaxRateOutput,
 } from "@nomoss/stripe-sdk/taxRates";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeTaxRatePropsEntity } from "../resourceInputs/StripeTaxRatePropsEntitySchema.js";
+import type { StripeTaxRateProps } from "../resourceInputs/StripeTaxRatePropsSchema.js";
+import {
+  type StripeTaxRateOutputs,
+  StripeTaxRateOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeTaxRateOutputs function selects values to save

@@ -97,9 +97,22 @@ export const StripeCreditNotePropsSchemaInputResourceInputItems_1 =
           ),
         ),
         metadata: Schema.optionalKey(
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(
+              Schema.isMaxCodePoints(500).annotate({
+                expected: "a string with at most 500 code points",
+              }),
+            ),
+          ),
         ),
-        quantity: Schema.optionalKey(Schema.Int),
+        quantity: Schema.optionalKey(
+          Schema.Int.check(
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
+        ),
         tax_amounts: Schema.optionalKey(
           Schema.Union([
             Schema.Array(
@@ -120,6 +133,10 @@ export const StripeCreditNotePropsSchemaInputResourceInputItems_1 =
                   ),
                 ],
               ).annotate({ title: "tax_amount_with_tax_rate_param" }),
+            ).check(
+              Schema.isMaxLength(20).annotate({
+                expected: "a value with a length of at most 20",
+              }),
             ),
             Schema.Literal(""),
           ]),
@@ -154,7 +171,14 @@ export const StripeCreditNotePropsSchemaInputResourceInputItems_1 =
       "Line items that make up the credit note. One of `amount`, `lines`, or `shipping_cost` must be provided.",
   });
 export const StripeCreditNotePropsSchemaInputResourceInputProperties =
-  Schema.Record(Schema.String, Schema.String).annotate({
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  ).annotate({
     description:
       "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
   });

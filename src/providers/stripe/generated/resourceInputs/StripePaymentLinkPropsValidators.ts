@@ -165,7 +165,7 @@ export type StripePaymentLinkPropsSchemaInputResourceInputItems_3 =
     } & { readonly [x: string]: Schema.Json }
   >;
 export type StripePaymentLinkPropsSchemaInputResourceInputProperties_6 = {
-  readonly capture_method?: "automatic" | "automatic_async" | "manual";
+  readonly capture_method?: "" | "automatic" | "automatic_async" | "manual";
   readonly description?: string;
   readonly metadata?: { readonly [x: string]: string };
   readonly setup_future_usage?: "off_session" | "on_session";
@@ -231,6 +231,7 @@ export type StripePaymentLinkPropsSchemaInputResourceInputItems_4 =
     | "upi"
     | "us_bank_account"
     | "wechat_pay"
+    | "wero"
     | "zip"
   >;
 export type StripePaymentLinkPropsSchemaInputResourceInputProperties_8 = {
@@ -633,12 +634,25 @@ export const StripePaymentLinkPropsSchemaInputResourceInputProperties =
         ).annotate({ title: "after_completion_confirmation_page_params" }),
       ),
       redirect: Schema.optionalKey(
-        Schema.StructWithRest(Schema.Struct({ url: Schema.String }), [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ]).annotate({ title: "after_completion_redirect_params" }),
+        Schema.StructWithRest(
+          Schema.Struct({
+            url: Schema.String.check(
+              Schema.isMinLength(1).annotate({
+                expected: "a value with a length of at least 1",
+              }),
+            ).check(
+              Schema.isMaxCodePoints(2048).annotate({
+                expected: "a string with at most 2048 code points",
+              }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "after_completion_redirect_params" }),
       ),
       type: Schema.Literals(["hosted_confirmation", "redirect"]),
     }),
@@ -722,7 +736,17 @@ export const StripePaymentLinkPropsSchemaInputResourceInputItems = Schema.Array(
                   ),
                 ],
               ).annotate({ title: "custom_field_option_param" }),
-            ),
+            )
+              .check(
+                Schema.isMinLength(1).annotate({
+                  expected: "a value with a length of at least 1",
+                }),
+              )
+              .check(
+                Schema.isMaxLength(200).annotate({
+                  expected: "a value with a length of at most 200",
+                }),
+              ),
           }),
           [
             Schema.Record(
@@ -763,8 +787,28 @@ export const StripePaymentLinkPropsSchemaInputResourceInputItems = Schema.Array(
                 }),
               ),
             ),
-            maximum_length: Schema.optionalKey(Schema.Int),
-            minimum_length: Schema.optionalKey(Schema.Int),
+            maximum_length: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(255).annotate({
+                  expected: "a value less than or equal to 255",
+                }),
+              ),
+            ),
+            minimum_length: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(255).annotate({
+                  expected: "a value less than or equal to 255",
+                }),
+              ),
+            ),
           }),
           [
             Schema.Record(
@@ -785,8 +829,28 @@ export const StripePaymentLinkPropsSchemaInputResourceInputItems = Schema.Array(
                 }),
               ),
             ),
-            maximum_length: Schema.optionalKey(Schema.Int),
-            minimum_length: Schema.optionalKey(Schema.Int),
+            maximum_length: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(255).annotate({
+                  expected: "a value less than or equal to 255",
+                }),
+              ),
+            ),
+            minimum_length: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(255).annotate({
+                  expected: "a value less than or equal to 255",
+                }),
+              ),
+            ),
           }),
           [
             Schema.Record(
@@ -805,10 +869,21 @@ export const StripePaymentLinkPropsSchemaInputResourceInputItems = Schema.Array(
       ),
     ],
   ).annotate({ title: "custom_field_param" }),
-).annotate({
-  description:
-    "Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.",
-});
+)
+  .annotate({
+    description:
+      "Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.",
+  })
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxLength(3).annotate({
+      expected: "a value with a length of at most 3",
+    }),
+  );
 export const StripePaymentLinkPropsSchemaInputResourceInputProperties_2 =
   Schema.StructWithRest(
     Schema.Struct({
@@ -942,6 +1017,10 @@ export const StripePaymentLinkPropsSchemaInputResourceInputAlternatives_3 =
           ),
         ],
       ).annotate({ title: "custom_field_params" }),
+    ).check(
+      Schema.isMaxLength(4).annotate({
+        expected: "a value with a length of at most 4",
+      }),
     ),
     Schema.Literal(""),
   ]);
@@ -949,7 +1028,14 @@ export const StripePaymentLinkPropsSchemaInputResourceInputAlternatives_4 =
   Schema.Literals(["account", "self"]);
 export const StripePaymentLinkPropsSchemaInputResourceInputAlternatives_5 =
   Schema.Union([
-    Schema.Record(Schema.String, Schema.String),
+    Schema.Record(
+      Schema.String,
+      Schema.String.check(
+        Schema.isMaxCodePoints(500).annotate({
+          expected: "a string with at most 500 code points",
+        }),
+      ),
+    ),
     Schema.Literal(""),
   ]);
 export const StripePaymentLinkPropsSchemaInputResourceInputAlternatives_6 =
@@ -973,7 +1059,7 @@ export const StripePaymentLinkPropsSchemaInputResourceInputAlternatives_6 =
           Schema.Json.annotate({ expected: "JSON value" }),
         ),
       ],
-    ).annotate({ title: "checkout_rendering_options_param" }),
+    ).annotate({ title: "payment_link_rendering_options_param" }),
     Schema.Literal(""),
   ]);
 export const StripePaymentLinkPropsSchemaInputResourceInputItems_2 =
@@ -984,8 +1070,28 @@ export const StripePaymentLinkPropsSchemaInputResourceInputItems_2 =
           Schema.StructWithRest(
             Schema.Struct({
               enabled: Schema.Boolean,
-              maximum: Schema.optionalKey(Schema.Int),
-              minimum: Schema.optionalKey(Schema.Int),
+              maximum: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(999999).annotate({
+                    expected: "a value less than or equal to 999999",
+                  }),
+                ),
+              ),
+              minimum: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(999998).annotate({
+                    expected: "a value less than or equal to 999998",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -1023,9 +1129,28 @@ export const StripePaymentLinkPropsSchemaInputResourceInputItems_2 =
                         }),
                       ),
                     ),
-                    images: Schema.optionalKey(Schema.Array(Schema.String)),
+                    images: Schema.optionalKey(
+                      Schema.Array(
+                        Schema.String.check(
+                          Schema.isMinLength(1).annotate({
+                            expected: "a value with a length of at least 1",
+                          }),
+                        ).check(
+                          Schema.isMaxCodePoints(2048).annotate({
+                            expected: "a string with at most 2048 code points",
+                          }),
+                        ),
+                      ),
+                    ),
                     metadata: Schema.optionalKey(
-                      Schema.Record(Schema.String, Schema.String),
+                      Schema.Record(
+                        Schema.String,
+                        Schema.String.check(
+                          Schema.isMaxCodePoints(500).annotate({
+                            expected: "a string with at most 500 code points",
+                          }),
+                        ),
+                      ),
                     ),
                     name: Schema.String.check(
                       Schema.isMaxCodePoints(5000).annotate({
@@ -1082,7 +1207,13 @@ export const StripePaymentLinkPropsSchemaInputResourceInputItems_2 =
                 Schema.StructWithRest(
                   Schema.Struct({
                     interval: Schema.Literals(["day", "month", "week", "year"]),
-                    interval_count: Schema.optionalKey(Schema.Int),
+                    interval_count: Schema.optionalKey(
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                    ),
                   }),
                   [
                     Schema.Record(
@@ -1095,7 +1226,17 @@ export const StripePaymentLinkPropsSchemaInputResourceInputItems_2 =
               tax_behavior: Schema.optionalKey(
                 Schema.Literals(["exclusive", "inclusive", "unspecified"]),
               ),
-              unit_amount: Schema.optionalKey(Schema.Int),
+              unit_amount: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                    expected: "a value less than or equal to 99999999999999",
+                  }),
+                ),
+              ),
               unit_amount_decimal: Schema.optionalKey(
                 Schema.String.annotate({ format: "decimal" }),
               ),
@@ -1108,7 +1249,11 @@ export const StripePaymentLinkPropsSchemaInputResourceInputItems_2 =
             ],
           ).annotate({ title: "custom_amount_price_data_with_product_data" }),
         ),
-        quantity: Schema.Int,
+        quantity: Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
       }),
       [
         Schema.Record(
@@ -1117,10 +1262,16 @@ export const StripePaymentLinkPropsSchemaInputResourceInputItems_2 =
         ),
       ],
     ).annotate({ title: "line_items_create_params" }),
-  ).annotate({
-    description:
-      "The line items representing what is being sold. Each line item represents an item being sold. Up to 20 line items are supported.",
-  });
+  )
+    .annotate({
+      description:
+        "The line items representing what is being sold. Each line item represents an item being sold. Up to 20 line items are supported.",
+    })
+    .check(
+      Schema.isMaxLength(20).annotate({
+        expected: "a value with a length of at most 20",
+      }),
+    );
 export const StripePaymentLinkPropsSchemaInputResourceInputProperties_3 =
   Schema.StructWithRest(
     Schema.Struct({ enabled: Schema.optionalKey(Schema.Boolean) }),
@@ -1136,7 +1287,14 @@ export const StripePaymentLinkPropsSchemaInputResourceInputProperties_3 =
       "Settings for Managed Payments for this Payment Link and resulting [CheckoutSessions](/api/checkout/sessions/object), [PaymentIntents](/api/payment_intents/object), [Invoices](/api/invoices/object), and [Subscriptions](/api/subscriptions/object).",
   });
 export const StripePaymentLinkPropsSchemaInputResourceInputProperties_4 =
-  Schema.Record(Schema.String, Schema.String).annotate({
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  ).annotate({
     description:
       "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`. Metadata associated with this Payment Link will automatically be copied to [checkout sessions](https://docs.stripe.com/api/checkout/sessions) created by this payment link.",
   });
@@ -1191,8 +1349,28 @@ export const StripePaymentLinkPropsSchemaInputResourceInputItems_3 =
           Schema.StructWithRest(
             Schema.Struct({
               enabled: Schema.Boolean,
-              maximum: Schema.optionalKey(Schema.Int),
-              minimum: Schema.optionalKey(Schema.Int),
+              maximum: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(999999).annotate({
+                    expected: "a value less than or equal to 999999",
+                  }),
+                ),
+              ),
+              minimum: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(999998).annotate({
+                    expected: "a value less than or equal to 999998",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -1207,7 +1385,15 @@ export const StripePaymentLinkPropsSchemaInputResourceInputItems_3 =
             expected: "a string with at most 5000 code points",
           }),
         ),
-        quantity: Schema.Int,
+        quantity: Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(10000000000).annotate({
+            expected: "a value less than or equal to 10000000000",
+          }),
+        ),
       }),
       [
         Schema.Record(
@@ -1216,15 +1402,21 @@ export const StripePaymentLinkPropsSchemaInputResourceInputItems_3 =
         ),
       ],
     ).annotate({ title: "optional_item_params" }),
-  ).annotate({
-    description:
-      "A list of optional items the customer can add to their order at checkout. Use this parameter to pass one-time or recurring [Prices](https://docs.stripe.com/api/prices).\nThere is a maximum of 10 optional items allowed on a payment link, and the existing limits on the number of line items allowed on a payment link apply to the combined number of line items and optional items.\nThere is a maximum of 20 combined line items and optional items.",
-  });
+  )
+    .annotate({
+      description:
+        "A list of optional items the customer can add to their order at checkout. Use this parameter to pass one-time or recurring [Prices](https://docs.stripe.com/api/prices).\nThere is a maximum of 10 optional items allowed on a payment link, and the existing limits on the number of line items allowed on a payment link apply to the combined number of line items and optional items.\nThere is a maximum of 20 combined line items and optional items.",
+    })
+    .check(
+      Schema.isMaxLength(10).annotate({
+        expected: "a value with a length of at most 10",
+      }),
+    );
 export const StripePaymentLinkPropsSchemaInputResourceInputProperties_6 =
   Schema.StructWithRest(
     Schema.Struct({
       capture_method: Schema.optionalKey(
-        Schema.Literals(["automatic", "automatic_async", "manual"]),
+        Schema.Literals(["", "automatic", "automatic_async", "manual"]),
       ),
       description: Schema.optionalKey(
         Schema.String.check(
@@ -1233,7 +1425,16 @@ export const StripePaymentLinkPropsSchemaInputResourceInputProperties_6 =
           }),
         ),
       ),
-      metadata: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+      metadata: Schema.optionalKey(
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(
+            Schema.isMaxCodePoints(500).annotate({
+              expected: "a string with at most 500 code points",
+            }),
+          ),
+        ),
+      ),
       setup_future_usage: Schema.optionalKey(
         Schema.Literals(["off_session", "on_session"]),
       ),
@@ -1370,6 +1571,7 @@ export const StripePaymentLinkPropsSchemaInputResourceInputItems_4 =
       "upi",
       "us_bank_account",
       "wechat_pay",
+      "wero",
       "zip",
     ]),
   ).annotate({
@@ -1391,7 +1593,17 @@ export const StripePaymentLinkPropsSchemaInputResourceInputProperties_9 =
   Schema.StructWithRest(
     Schema.Struct({
       completed_sessions: Schema.StructWithRest(
-        Schema.Struct({ limit: Schema.Int }),
+        Schema.Struct({
+          limit: Schema.Int.check(
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ).check(
+            Schema.isLessThanOrEqualTo(999).annotate({
+              expected: "a value less than or equal to 999",
+            }),
+          ),
+        }),
         [
           Schema.Record(
             Schema.String,
@@ -1695,13 +1907,24 @@ export const StripePaymentLinkPropsSchemaInputResourceInputAlternatives_9 =
           ),
         ],
       ).annotate({ title: "custom_field_params" }),
+    ).check(
+      Schema.isMaxLength(4).annotate({
+        expected: "a value with a length of at most 4",
+      }),
     ),
     Schema.Literal(""),
   ]);
 export const StripePaymentLinkPropsSchemaInputResourceInputAlternatives_10 =
   Schema.Literals(["account", "self"]);
 export const StripePaymentLinkPropsSchemaInputResourceInputProperties_11 =
-  Schema.Record(Schema.String, Schema.String);
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  );
 export const StripePaymentLinkPropsSchemaInputResourceInputProperties_12 =
   Schema.StructWithRest(
     Schema.Struct({
@@ -1806,6 +2029,10 @@ export const StripePaymentLinkPropsSchemaInputResourceInputAlternatives_12 =
           ).annotate({ expected: "ResourceEntity" }),
         ]),
       ]),
+    ).check(
+      Schema.isMaxLength(100).annotate({
+        expected: "a value with a length of at most 100",
+      }),
     ),
     Schema.Literal(""),
   ]);
@@ -1936,6 +2163,10 @@ export const StripePaymentLinkPropsSchemaInputResourceInputAlternatives_15 =
           ).annotate({ expected: "ResourceEntity" }),
         ]),
       ]),
+    ).check(
+      Schema.isMaxLength(100).annotate({
+        expected: "a value with a length of at most 100",
+      }),
     ),
     Schema.Literal(""),
   ]);

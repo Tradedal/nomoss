@@ -18,6 +18,7 @@ import {
   StripeSetupIntentPropsSchemaInputResourceInputProperties_2,
   StripeSetupIntentPropsSchemaInputResourceInputProperties_3,
   StripeSetupIntentPropsSchemaInputResourceInputProperties_4,
+  StripeSetupIntentPropsSchemaInputResourceInputProperties_5,
 } from "./StripeSetupIntentPropsValidators.js";
 
 export type StripeSetupIntentProps = {
@@ -39,8 +40,9 @@ export type StripeSetupIntentProps = {
   readonly payment_method_configuration?: string;
   readonly payment_method_data?: StripeSetupIntentPropsSchemaInputResourceInputProperties_2;
   readonly payment_method_options?: StripeSetupIntentPropsSchemaInputResourceInputProperties_3;
+  readonly radar_options?: StripeSetupIntentPropsSchemaInputResourceInputProperties_4;
   readonly return_url?: string;
-  readonly single_use?: StripeSetupIntentPropsSchemaInputResourceInputProperties_4;
+  readonly single_use?: StripeSetupIntentPropsSchemaInputResourceInputProperties_5;
   readonly usage?: StripeSetupIntentPropsSchemaInputResourceInputAlternatives_1;
   readonly use_stripe_sdk?: boolean;
 };
@@ -131,7 +133,8 @@ export const StripeSetupIntentPropsSchema = annotateResourceSchema(
     ),
     on_behalf_of: Schema.optionalKey(
       Schema.String.annotate({
-        description: "The Stripe account ID created for this SetupIntent.",
+        description:
+          "The Stripe account ID for which this SetupIntent is created.",
       }),
     ),
     payment_method: Schema.optionalKey(
@@ -159,14 +162,27 @@ export const StripeSetupIntentPropsSchema = annotateResourceSchema(
     payment_method_options: Schema.optionalKey(
       StripeSetupIntentPropsSchemaInputResourceInputProperties_3,
     ),
+    radar_options: Schema.optionalKey(
+      StripeSetupIntentPropsSchemaInputResourceInputProperties_4,
+    ),
     return_url: Schema.optionalKey(
       Schema.String.annotate({
         description:
           "The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site. To redirect to a mobile application, you can alternatively supply an application URI scheme. This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/setup_intents/create#create_setup_intent-confirm).",
-      }),
+      })
+        .check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+        .check(
+          Schema.isMaxCodePoints(2048).annotate({
+            expected: "a string with at most 2048 code points",
+          }),
+        ),
     ),
     single_use: Schema.optionalKey(
-      StripeSetupIntentPropsSchemaInputResourceInputProperties_4,
+      StripeSetupIntentPropsSchemaInputResourceInputProperties_5,
     ),
     usage: Schema.optionalKey(
       StripeSetupIntentPropsSchemaInputResourceInputAlternatives_1,

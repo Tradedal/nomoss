@@ -1,10 +1,3 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
 import type {
   GetIdentityVerificationSessionsSessionInput,
@@ -19,6 +12,13 @@ import {
   PostIdentityVerificationSessionsSessionOperation,
   type PostIdentityVerificationSessionsSessionOutput,
 } from "@nomoss/stripe-sdk/identityVerificationSessions";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import type { StripeIdentityVerificationSessionPropsEntity } from "../resourceInputs/StripeIdentityVerificationSessionPropsEntitySchema.js";
 import type { StripeIdentityVerificationSessionProps } from "../resourceInputs/StripeIdentityVerificationSessionPropsSchema.js";
 import {

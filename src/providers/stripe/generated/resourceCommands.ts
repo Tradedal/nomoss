@@ -1,9 +1,3 @@
-import { Layer } from "effect";
-import { jsonFileResourcePolicyRegistration } from "nomoss/providers/file";
-import {
-  stripeResourcePoliciesLayer,
-  stripeResourcePolicyDefinition,
-} from "../management/resourcePolicy.js";
 import {
   GetV2CoreAccountsIdOperation,
   PostV2CoreAccountsIdOperation,
@@ -67,6 +61,10 @@ import {
   GetV2CoreAccountTokensIdOperation,
   PostV2CoreAccountTokensOperation,
 } from "@nomoss/stripe-sdk/coreAccountTokens";
+import {
+  GetV2CoreClaimableSandboxesIdOperation,
+  PostV2CoreClaimableSandboxesOperation,
+} from "@nomoss/stripe-sdk/coreClaimableSandboxes";
 import {
   DeleteV2CoreEventDestinationsIdOperation,
   GetV2CoreEventDestinationsIdOperation,
@@ -264,9 +262,185 @@ import {
   PostReportingReportRunsOperation,
 } from "@nomoss/stripe-sdk/reportingReportRuns";
 import {
+  GetSetupIntentsIntentOperation,
+  PostSetupIntentsIntentOperation,
+  PostSetupIntentsOperation,
+} from "@nomoss/stripe-sdk/setupIntents";
+import {
+  GetShippingRatesShippingRateTokenOperation,
+  PostShippingRatesOperation,
+  PostShippingRatesShippingRateTokenOperation,
+} from "@nomoss/stripe-sdk/shippingRates";
+import {
+  DeleteV2SignalsAccountActivitiesIdOperation,
+  GetV2SignalsAccountActivitiesIdOperation,
+  PostV2SignalsAccountActivitiesOperation,
+} from "@nomoss/stripe-sdk/signalsAccountActivities";
+import {
+  GetV2SignalsAccountEvaluationsIdOperation,
+  PostV2SignalsAccountEvaluationsOperation,
+} from "@nomoss/stripe-sdk/signalsAccountEvaluations";
+import {
+  GetSourcesSourceOperation,
+  PostSourcesOperation,
+  PostSourcesSourceOperation,
+} from "@nomoss/stripe-sdk/sources";
+import {
+  DeleteSubscriptionItemsItemOperation,
+  GetSubscriptionItemsItemOperation,
+  PostSubscriptionItemsItemOperation,
+  PostSubscriptionItemsOperation,
+} from "@nomoss/stripe-sdk/subscriptionItems";
+import {
+  GetSubscriptionSchedulesScheduleOperation,
+  PostSubscriptionSchedulesOperation,
+  PostSubscriptionSchedulesScheduleOperation,
+} from "@nomoss/stripe-sdk/subscriptionSchedules";
+import {
+  DeleteSubscriptionsSubscriptionExposedIdOperation,
+  GetSubscriptionsSubscriptionExposedIdOperation,
+  PostSubscriptionsOperation,
+  PostSubscriptionsSubscriptionExposedIdOperation,
+} from "@nomoss/stripe-sdk/subscriptions";
+import {
+  DeleteTaxIdsIdOperation,
+  GetTaxIdsIdOperation,
+  PostTaxIdsOperation,
+} from "@nomoss/stripe-sdk/taxIds";
+import {
+  GetTaxLocationsLocationOperation,
+  PostTaxLocationsOperation,
+} from "@nomoss/stripe-sdk/taxLocations";
+import {
+  GetTaxRatesTaxRateOperation,
+  PostTaxRatesOperation,
+  PostTaxRatesTaxRateOperation,
+} from "@nomoss/stripe-sdk/taxRates";
+import {
+  GetTaxRegistrationsIdOperation,
+  PostTaxRegistrationsIdOperation,
+  PostTaxRegistrationsOperation,
+} from "@nomoss/stripe-sdk/taxRegistrations";
+import {
+  DeleteTerminalConfigurationsConfigurationOperation,
+  GetTerminalConfigurationsConfigurationOperation,
+  PostTerminalConfigurationsConfigurationOperation,
+  PostTerminalConfigurationsOperation,
+} from "@nomoss/stripe-sdk/terminalConfigurations";
+import {
+  GetTerminalDeployPlansDeployPlanOperation,
+  PostTerminalDeployPlansOperation,
+} from "@nomoss/stripe-sdk/terminalDeployPlans";
+import {
+  GetTerminalDeviceAssetsDeviceAssetOperation,
+  PostTerminalDeviceAssetsOperation,
+} from "@nomoss/stripe-sdk/terminalDeviceAssets";
+import {
+  GetTerminalDeviceAssetVersionsDeviceAssetVersionOperation,
+  PostTerminalDeviceAssetVersionsDeviceAssetVersionOperation,
+  PostTerminalDeviceAssetVersionsOperation,
+} from "@nomoss/stripe-sdk/terminalDeviceAssetVersions";
+import {
+  DeleteTerminalDeviceDeployGroupsDeviceDeployGroupOperation,
+  GetTerminalDeviceDeployGroupsDeviceDeployGroupOperation,
+  PostTerminalDeviceDeployGroupsDeviceDeployGroupOperation,
+  PostTerminalDeviceDeployGroupsOperation,
+} from "@nomoss/stripe-sdk/terminalDeviceDeployGroups";
+import {
+  DeleteTerminalLocationsLocationOperation,
+  GetTerminalLocationsLocationOperation,
+  PostTerminalLocationsLocationOperation,
+  PostTerminalLocationsOperation,
+} from "@nomoss/stripe-sdk/terminalLocations";
+import {
+  DeleteTerminalReadersReaderOperation,
+  GetTerminalReadersReaderOperation,
+  PostTerminalReadersOperation,
+  PostTerminalReadersReaderOperation,
+} from "@nomoss/stripe-sdk/terminalReaders";
+import {
+  DeleteTestHelpersTestClocksTestClockOperation,
+  GetTestHelpersTestClocksTestClockOperation,
+  PostTestHelpersTestClocksOperation,
+  PostTestHelpersTestClocksTestClockAdvanceOperation,
+} from "@nomoss/stripe-sdk/testHelpersTestClocks";
+import {
+  GetThreeDSecureAuthenticationsAuthenticationOperation,
+  PostThreeDSecureAuthenticationsOperation,
+} from "@nomoss/stripe-sdk/threeDSecureAuthentications";
+import {
+  GetTokensTokenOperation,
+  PostTokensOperation,
+} from "@nomoss/stripe-sdk/tokens";
+import {
+  GetTopupsTopupOperation,
+  PostTopupsOperation,
+  PostTopupsTopupOperation,
+} from "@nomoss/stripe-sdk/topups";
+import {
+  GetTransfersTransferOperation,
+  PostTransfersOperation,
+  PostTransfersTransferOperation,
+} from "@nomoss/stripe-sdk/transfers";
+import {
+  GetTreasuryCreditReversalsCreditReversalOperation,
+  PostTreasuryCreditReversalsOperation,
+} from "@nomoss/stripe-sdk/treasuryCreditReversals";
+import {
+  GetTreasuryDebitReversalsDebitReversalOperation,
+  PostTreasuryDebitReversalsOperation,
+} from "@nomoss/stripe-sdk/treasuryDebitReversals";
+import {
+  GetTreasuryFinancialAccountsFinancialAccountOperation,
+  PostTreasuryFinancialAccountsFinancialAccountOperation,
+  PostTreasuryFinancialAccountsOperation,
+} from "@nomoss/stripe-sdk/treasuryFinancialAccounts";
+import {
+  GetTreasuryInboundTransfersIdOperation,
+  PostTreasuryInboundTransfersOperation,
+} from "@nomoss/stripe-sdk/treasuryInboundTransfers";
+import {
+  GetTreasuryOutboundPaymentsIdOperation,
+  PostTreasuryOutboundPaymentsOperation,
+} from "@nomoss/stripe-sdk/treasuryOutboundPayments";
+import {
+  GetTreasuryOutboundTransfersOutboundTransferOperation,
+  PostTreasuryOutboundTransfersOperation,
+} from "@nomoss/stripe-sdk/treasuryOutboundTransfers";
+import {
+  DeleteAccountsAccountExternalAccountsIdOperation,
+  DeleteAccountsAccountOperation,
+  GetAccountsAccountExternalAccountsIdOperation,
+  GetAccountsAccountOperation,
+  PostAccountsAccountExternalAccountsIdOperation,
+  PostAccountsAccountExternalAccountsOperation,
+  PostAccountsAccountOperation,
+  PostAccountsOperation,
+} from "@nomoss/stripe-sdk/v1Accounts";
+import {
+  DeleteWebhookEndpointsWebhookEndpointOperation,
+  GetWebhookEndpointsWebhookEndpointOperation,
+  PostWebhookEndpointsOperation,
+  PostWebhookEndpointsWebhookEndpointOperation,
+} from "@nomoss/stripe-sdk/webhookEndpoints";
+import { Layer } from "effect";
+import { jsonFileResourcePolicyRegistration } from "nomoss/providers/file";
+import {
+  stripeResourcePoliciesLayer,
+  stripeResourcePolicyDefinition,
+} from "../management/resourcePolicy.js";
+import {
   bindStripeAccountReadInput,
   projectStripeAccountOutputs,
 } from "./resourceBindings/Account.js";
+import {
+  bindStripeAccountActivityReadInput,
+  projectStripeAccountActivityOutputs,
+} from "./resourceBindings/AccountActivity.js";
+import {
+  bindStripeAccountEvaluationReadInput,
+  projectStripeAccountEvaluationOutputs,
+} from "./resourceBindings/AccountEvaluation.js";
 import {
   bindStripeAccountTokenReadInput,
   projectStripeAccountTokenOutputs,
@@ -315,6 +489,10 @@ import {
   bindStripeCheckoutSessionReadInput,
   projectStripeCheckoutSessionOutputs,
 } from "./resourceBindings/CheckoutSession.js";
+import {
+  bindStripeClaimableSandboxReadInput,
+  projectStripeClaimableSandboxOutputs,
+} from "./resourceBindings/ClaimableSandbox.js";
 import {
   bindStripeClimateOrderReadInput,
   projectStripeClimateOrderOutputs,
@@ -520,6 +698,22 @@ import {
   projectStripeTerminalConfigurationOutputs,
 } from "./resourceBindings/TerminalConfiguration.js";
 import {
+  bindStripeTerminalDeployPlanReadInput,
+  projectStripeTerminalDeployPlanOutputs,
+} from "./resourceBindings/TerminalDeployPlan.js";
+import {
+  bindStripeTerminalDeviceAssetReadInput,
+  projectStripeTerminalDeviceAssetOutputs,
+} from "./resourceBindings/TerminalDeviceAsset.js";
+import {
+  bindStripeTerminalDeviceAssetVersionReadInput,
+  projectStripeTerminalDeviceAssetVersionOutputs,
+} from "./resourceBindings/TerminalDeviceAssetVersion.js";
+import {
+  bindStripeTerminalDeviceDeployGroupReadInput,
+  projectStripeTerminalDeviceDeployGroupOutputs,
+} from "./resourceBindings/TerminalDeviceDeployGroup.js";
+import {
   bindStripeTerminalLocationReadInput,
   projectStripeTerminalLocationOutputs,
 } from "./resourceBindings/TerminalLocation.js";
@@ -584,6 +778,8 @@ import {
   projectStripeWebhookEndpointOutputs,
 } from "./resourceBindings/WebhookEndpoint.js";
 import { stripeResourceCatalog } from "./resourceCatalog.js";
+import { StripeAccountActivityPropsSchema } from "./resourceInputs/StripeAccountActivityPropsSchema.js";
+import { StripeAccountEvaluationPropsSchema } from "./resourceInputs/StripeAccountEvaluationPropsSchema.js";
 import { StripeAccountPropsSchema } from "./resourceInputs/StripeAccountPropsSchema.js";
 import { StripeAccountTokenPropsSchema } from "./resourceInputs/StripeAccountTokenPropsSchema.js";
 import { StripeApplePayDomainPropsSchema } from "./resourceInputs/StripeApplePayDomainPropsSchema.js";
@@ -599,6 +795,7 @@ import { StripeBillingPortalConfigurationPropsSchema } from "./resourceInputs/St
 import { StripeCardPropsSchema } from "./resourceInputs/StripeCardPropsSchema.js";
 import { StripeChargePropsSchema } from "./resourceInputs/StripeChargePropsSchema.js";
 import { StripeCheckoutSessionPropsSchema } from "./resourceInputs/StripeCheckoutSessionPropsSchema.js";
+import { StripeClaimableSandboxPropsSchema } from "./resourceInputs/StripeClaimableSandboxPropsSchema.js";
 import { StripeClimateOrderPropsSchema } from "./resourceInputs/StripeClimateOrderPropsSchema.js";
 import { StripeCouponPropsSchema } from "./resourceInputs/StripeCouponPropsSchema.js";
 import { StripeCreditNotePropsSchema } from "./resourceInputs/StripeCreditNotePropsSchema.js";
@@ -650,6 +847,10 @@ import { StripeTaxLocationPropsSchema } from "./resourceInputs/StripeTaxLocation
 import { StripeTaxRatePropsSchema } from "./resourceInputs/StripeTaxRatePropsSchema.js";
 import { StripeTaxRegistrationPropsSchema } from "./resourceInputs/StripeTaxRegistrationPropsSchema.js";
 import { StripeTerminalConfigurationPropsSchema } from "./resourceInputs/StripeTerminalConfigurationPropsSchema.js";
+import { StripeTerminalDeployPlanPropsSchema } from "./resourceInputs/StripeTerminalDeployPlanPropsSchema.js";
+import { StripeTerminalDeviceAssetPropsSchema } from "./resourceInputs/StripeTerminalDeviceAssetPropsSchema.js";
+import { StripeTerminalDeviceAssetVersionPropsSchema } from "./resourceInputs/StripeTerminalDeviceAssetVersionPropsSchema.js";
+import { StripeTerminalDeviceDeployGroupPropsSchema } from "./resourceInputs/StripeTerminalDeviceDeployGroupPropsSchema.js";
 import { StripeTerminalLocationPropsSchema } from "./resourceInputs/StripeTerminalLocationPropsSchema.js";
 import { StripeTerminalReaderPropsSchema } from "./resourceInputs/StripeTerminalReaderPropsSchema.js";
 import { StripeTestHelpersTestClockPropsSchema } from "./resourceInputs/StripeTestHelpersTestClockPropsSchema.js";
@@ -667,6 +868,8 @@ import { StripeUSBankAccountPropsSchema } from "./resourceInputs/StripeUSBankAcc
 import { StripeV1AccountPropsSchema } from "./resourceInputs/StripeV1AccountPropsSchema.js";
 import { StripeWebhookEndpointDeclarationPropsSchema } from "./resourceInputs/StripeWebhookEndpointDeclarationPropsSchema.js";
 import {
+  StripeAccountActivityOutputsSchema,
+  StripeAccountEvaluationOutputsSchema,
   StripeAccountOutputsSchema,
   StripeAccountTokenOutputsSchema,
   StripeApplePayDomainOutputsSchema,
@@ -683,6 +886,7 @@ import {
   StripeCardResponseSchema,
   StripeChargeOutputsSchema,
   StripeCheckoutSessionOutputsSchema,
+  StripeClaimableSandboxOutputsSchema,
   StripeClimateOrderOutputsSchema,
   StripeCouponOutputsSchema,
   StripeCreditNoteOutputsSchema,
@@ -734,6 +938,10 @@ import {
   StripeTaxRateOutputsSchema,
   StripeTaxRegistrationOutputsSchema,
   StripeTerminalConfigurationOutputsSchema,
+  StripeTerminalDeployPlanOutputsSchema,
+  StripeTerminalDeviceAssetOutputsSchema,
+  StripeTerminalDeviceAssetVersionOutputsSchema,
+  StripeTerminalDeviceDeployGroupOutputsSchema,
   StripeTerminalLocationOutputsSchema,
   StripeTerminalReaderOutputsSchema,
   StripeTestHelpersTestClockOutputsSchema,
@@ -751,137 +959,6 @@ import {
   StripeV1AccountOutputsSchema,
   StripeWebhookEndpointOutputsSchema,
 } from "./resourceOutputs.js";
-import {
-  GetSetupIntentsIntentOperation,
-  PostSetupIntentsIntentOperation,
-  PostSetupIntentsOperation,
-} from "@nomoss/stripe-sdk/setupIntents";
-import {
-  GetShippingRatesShippingRateTokenOperation,
-  PostShippingRatesOperation,
-  PostShippingRatesShippingRateTokenOperation,
-} from "@nomoss/stripe-sdk/shippingRates";
-import {
-  GetSourcesSourceOperation,
-  PostSourcesOperation,
-  PostSourcesSourceOperation,
-} from "@nomoss/stripe-sdk/sources";
-import {
-  DeleteSubscriptionItemsItemOperation,
-  GetSubscriptionItemsItemOperation,
-  PostSubscriptionItemsItemOperation,
-  PostSubscriptionItemsOperation,
-} from "@nomoss/stripe-sdk/subscriptionItems";
-import {
-  GetSubscriptionSchedulesScheduleOperation,
-  PostSubscriptionSchedulesOperation,
-  PostSubscriptionSchedulesScheduleOperation,
-} from "@nomoss/stripe-sdk/subscriptionSchedules";
-import {
-  DeleteSubscriptionsSubscriptionExposedIdOperation,
-  GetSubscriptionsSubscriptionExposedIdOperation,
-  PostSubscriptionsOperation,
-  PostSubscriptionsSubscriptionExposedIdOperation,
-} from "@nomoss/stripe-sdk/subscriptions";
-import {
-  DeleteTaxIdsIdOperation,
-  GetTaxIdsIdOperation,
-  PostTaxIdsOperation,
-} from "@nomoss/stripe-sdk/taxIds";
-import {
-  GetTaxLocationsLocationOperation,
-  PostTaxLocationsOperation,
-} from "@nomoss/stripe-sdk/taxLocations";
-import {
-  GetTaxRatesTaxRateOperation,
-  PostTaxRatesOperation,
-  PostTaxRatesTaxRateOperation,
-} from "@nomoss/stripe-sdk/taxRates";
-import {
-  GetTaxRegistrationsIdOperation,
-  PostTaxRegistrationsIdOperation,
-  PostTaxRegistrationsOperation,
-} from "@nomoss/stripe-sdk/taxRegistrations";
-import {
-  DeleteTerminalConfigurationsConfigurationOperation,
-  GetTerminalConfigurationsConfigurationOperation,
-  PostTerminalConfigurationsConfigurationOperation,
-  PostTerminalConfigurationsOperation,
-} from "@nomoss/stripe-sdk/terminalConfigurations";
-import {
-  DeleteTerminalLocationsLocationOperation,
-  GetTerminalLocationsLocationOperation,
-  PostTerminalLocationsLocationOperation,
-  PostTerminalLocationsOperation,
-} from "@nomoss/stripe-sdk/terminalLocations";
-import {
-  DeleteTerminalReadersReaderOperation,
-  GetTerminalReadersReaderOperation,
-  PostTerminalReadersOperation,
-  PostTerminalReadersReaderOperation,
-} from "@nomoss/stripe-sdk/terminalReaders";
-import {
-  DeleteTestHelpersTestClocksTestClockOperation,
-  GetTestHelpersTestClocksTestClockOperation,
-  PostTestHelpersTestClocksOperation,
-  PostTestHelpersTestClocksTestClockAdvanceOperation,
-} from "@nomoss/stripe-sdk/testHelpersTestClocks";
-import {
-  GetThreeDSecureAuthenticationsAuthenticationOperation,
-  PostThreeDSecureAuthenticationsOperation,
-} from "@nomoss/stripe-sdk/threeDSecureAuthentications";
-import { GetTokensTokenOperation, PostTokensOperation } from "@nomoss/stripe-sdk/tokens";
-import {
-  GetTopupsTopupOperation,
-  PostTopupsOperation,
-  PostTopupsTopupOperation,
-} from "@nomoss/stripe-sdk/topups";
-import {
-  GetTransfersTransferOperation,
-  PostTransfersOperation,
-  PostTransfersTransferOperation,
-} from "@nomoss/stripe-sdk/transfers";
-import {
-  GetTreasuryCreditReversalsCreditReversalOperation,
-  PostTreasuryCreditReversalsOperation,
-} from "@nomoss/stripe-sdk/treasuryCreditReversals";
-import {
-  GetTreasuryDebitReversalsDebitReversalOperation,
-  PostTreasuryDebitReversalsOperation,
-} from "@nomoss/stripe-sdk/treasuryDebitReversals";
-import {
-  GetTreasuryFinancialAccountsFinancialAccountOperation,
-  PostTreasuryFinancialAccountsFinancialAccountOperation,
-  PostTreasuryFinancialAccountsOperation,
-} from "@nomoss/stripe-sdk/treasuryFinancialAccounts";
-import {
-  GetTreasuryInboundTransfersIdOperation,
-  PostTreasuryInboundTransfersOperation,
-} from "@nomoss/stripe-sdk/treasuryInboundTransfers";
-import {
-  GetTreasuryOutboundPaymentsIdOperation,
-  PostTreasuryOutboundPaymentsOperation,
-} from "@nomoss/stripe-sdk/treasuryOutboundPayments";
-import {
-  GetTreasuryOutboundTransfersOutboundTransferOperation,
-  PostTreasuryOutboundTransfersOperation,
-} from "@nomoss/stripe-sdk/treasuryOutboundTransfers";
-import {
-  DeleteAccountsAccountExternalAccountsIdOperation,
-  DeleteAccountsAccountOperation,
-  GetAccountsAccountExternalAccountsIdOperation,
-  GetAccountsAccountOperation,
-  PostAccountsAccountExternalAccountsIdOperation,
-  PostAccountsAccountExternalAccountsOperation,
-  PostAccountsAccountOperation,
-  PostAccountsOperation,
-} from "@nomoss/stripe-sdk/v1Accounts";
-import {
-  DeleteWebhookEndpointsWebhookEndpointOperation,
-  GetWebhookEndpointsWebhookEndpointOperation,
-  PostWebhookEndpointsOperation,
-  PostWebhookEndpointsWebhookEndpointOperation,
-} from "@nomoss/stripe-sdk/webhookEndpoints";
 
 const stripeV1AccountResourcePolicyDefinition = stripeResourcePolicyDefinition({
   propsSchema: StripeV1AccountPropsSchema,
@@ -1839,6 +1916,77 @@ const stripeTerminalConfigurationResourcePolicyDefinition =
     deletedResponseMeansMissing: false,
   });
 
+const stripeTerminalDeployPlanResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
+    propsSchema: StripeTerminalDeployPlanPropsSchema,
+    outputsSchema: StripeTerminalDeployPlanOutputsSchema,
+    identify: bindStripeTerminalDeployPlanReadInput,
+    projectOutputs: projectStripeTerminalDeployPlanOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TerminalDeployPlan"]
+        .observedProperties,
+    operations: {
+      create: PostTerminalDeployPlansOperation,
+      read: GetTerminalDeployPlansDeployPlanOperation,
+    },
+    removalValues: {},
+    deletedResponseMeansMissing: false,
+  });
+
+const stripeTerminalDeviceAssetVersionResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
+    propsSchema: StripeTerminalDeviceAssetVersionPropsSchema,
+    outputsSchema: StripeTerminalDeviceAssetVersionOutputsSchema,
+    identify: bindStripeTerminalDeviceAssetVersionReadInput,
+    projectOutputs: projectStripeTerminalDeviceAssetVersionOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TerminalDeviceAssetVersion"]
+        .observedProperties,
+    operations: {
+      create: PostTerminalDeviceAssetVersionsOperation,
+      read: GetTerminalDeviceAssetVersionsDeviceAssetVersionOperation,
+      update: PostTerminalDeviceAssetVersionsDeviceAssetVersionOperation,
+    },
+    removalValues: {},
+    deletedResponseMeansMissing: false,
+  });
+
+const stripeTerminalDeviceAssetResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
+    propsSchema: StripeTerminalDeviceAssetPropsSchema,
+    outputsSchema: StripeTerminalDeviceAssetOutputsSchema,
+    identify: bindStripeTerminalDeviceAssetReadInput,
+    projectOutputs: projectStripeTerminalDeviceAssetOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TerminalDeviceAsset"]
+        .observedProperties,
+    operations: {
+      create: PostTerminalDeviceAssetsOperation,
+      read: GetTerminalDeviceAssetsDeviceAssetOperation,
+    },
+    removalValues: {},
+    deletedResponseMeansMissing: false,
+  });
+
+const stripeTerminalDeviceDeployGroupResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
+    propsSchema: StripeTerminalDeviceDeployGroupPropsSchema,
+    outputsSchema: StripeTerminalDeviceDeployGroupOutputsSchema,
+    identify: bindStripeTerminalDeviceDeployGroupReadInput,
+    projectOutputs: projectStripeTerminalDeviceDeployGroupOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TerminalDeviceDeployGroup"]
+        .observedProperties,
+    operations: {
+      create: PostTerminalDeviceDeployGroupsOperation,
+      read: GetTerminalDeviceDeployGroupsDeviceDeployGroupOperation,
+      update: PostTerminalDeviceDeployGroupsDeviceDeployGroupOperation,
+      remove: DeleteTerminalDeviceDeployGroupsDeviceDeployGroupOperation,
+    },
+    removalValues: {},
+    deletedResponseMeansMissing: false,
+  });
+
 const stripeTerminalLocationResourcePolicyDefinition =
   stripeResourcePolicyDefinition({
     propsSchema: StripeTerminalLocationPropsSchema,
@@ -2141,6 +2289,23 @@ const stripeAccountResourcePolicyDefinition = stripeResourcePolicyDefinition({
   deletedResponseMeansMissing: false,
 });
 
+const stripeClaimableSandboxResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
+    propsSchema: StripeClaimableSandboxPropsSchema,
+    outputsSchema: StripeClaimableSandboxOutputsSchema,
+    identify: bindStripeClaimableSandboxReadInput,
+    projectOutputs: projectStripeClaimableSandboxOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Core::ClaimableSandbox"]
+        .observedProperties,
+    operations: {
+      create: PostV2CoreClaimableSandboxesOperation,
+      read: GetV2CoreClaimableSandboxesIdOperation,
+    },
+    removalValues: {},
+    deletedResponseMeansMissing: false,
+  });
+
 const stripeEventDestinationResourcePolicyDefinition =
   stripeResourcePolicyDefinition({
     propsSchema: StripeEventDestinationPropsSchema,
@@ -2297,6 +2462,41 @@ const stripeRecipientVerificationResourcePolicyDefinition =
     deletedResponseMeansMissing: false,
   });
 
+const stripeAccountActivityResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
+    propsSchema: StripeAccountActivityPropsSchema,
+    outputsSchema: StripeAccountActivityOutputsSchema,
+    identify: bindStripeAccountActivityReadInput,
+    projectOutputs: projectStripeAccountActivityOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Signals::AccountActivity"]
+        .observedProperties,
+    operations: {
+      create: PostV2SignalsAccountActivitiesOperation,
+      read: GetV2SignalsAccountActivitiesIdOperation,
+      remove: DeleteV2SignalsAccountActivitiesIdOperation,
+    },
+    removalValues: {},
+    deletedResponseMeansMissing: false,
+  });
+
+const stripeAccountEvaluationResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
+    propsSchema: StripeAccountEvaluationPropsSchema,
+    outputsSchema: StripeAccountEvaluationOutputsSchema,
+    identify: bindStripeAccountEvaluationReadInput,
+    projectOutputs: projectStripeAccountEvaluationOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Signals::AccountEvaluation"]
+        .observedProperties,
+    operations: {
+      create: PostV2SignalsAccountEvaluationsOperation,
+      read: GetV2SignalsAccountEvaluationsIdOperation,
+    },
+    removalValues: {},
+    deletedResponseMeansMissing: false,
+  });
+
 const stripeBillingConfigurationExportResourceCommandMetadataLayer =
   jsonFileResourcePolicyRegistration({
     propsSchema: StripeBillingConfigurationExportPropsSchema,
@@ -2371,6 +2571,10 @@ export const stripeGeneratedResourceCommandLayer = Layer.mergeAll(
     stripeTaxRegistrationResourcePolicyDefinition,
     stripeTaxRateResourcePolicyDefinition,
     stripeTerminalConfigurationResourcePolicyDefinition,
+    stripeTerminalDeployPlanResourcePolicyDefinition,
+    stripeTerminalDeviceAssetVersionResourcePolicyDefinition,
+    stripeTerminalDeviceAssetResourcePolicyDefinition,
+    stripeTerminalDeviceDeployGroupResourcePolicyDefinition,
     stripeTerminalLocationResourcePolicyDefinition,
     stripeTerminalReaderResourcePolicyDefinition,
     stripeTestHelpersTestClockResourcePolicyDefinition,
@@ -2388,6 +2592,7 @@ export const stripeGeneratedResourceCommandLayer = Layer.mergeAll(
     stripeProductCatalogImportResourcePolicyDefinition,
     stripeAccountTokenResourcePolicyDefinition,
     stripeAccountResourcePolicyDefinition,
+    stripeClaimableSandboxResourcePolicyDefinition,
     stripeEventDestinationResourcePolicyDefinition,
     stripeGBBankAccountResourcePolicyDefinition,
     stripeUSBankAccountResourcePolicyDefinition,
@@ -2397,6 +2602,8 @@ export const stripeGeneratedResourceCommandLayer = Layer.mergeAll(
     stripeOutboundSetupIntentResourcePolicyDefinition,
     stripePayoutIntentResourcePolicyDefinition,
     stripeRecipientVerificationResourcePolicyDefinition,
+    stripeAccountActivityResourcePolicyDefinition,
+    stripeAccountEvaluationResourcePolicyDefinition,
   ]),
   stripeBillingConfigurationExportResourceCommandMetadataLayer,
 );

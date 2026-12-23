@@ -134,7 +134,9 @@ export type StripeWebhookEndpointRequestPropsSchemaInputResourceInputProperties 
       | "2026-07-29.dahlia"
       | "2026-08-26.dahlia"
       | "2026-09-30.endive"
-      | "2026-10-28.endive";
+      | "2026-10-28.endive"
+      | "2026-11-18.endive"
+      | "2026-12-16.endive";
     readonly connect?: boolean;
     readonly description?: string | "";
     readonly enabled_events: globalThis.ReadonlyArray<
@@ -361,9 +363,14 @@ export type StripeWebhookEndpointRequestPropsSchemaInputResourceInputProperties 
       | "tax.settings.updated"
       | "tax_rate.created"
       | "tax_rate.updated"
+      | "terminal.device_asset_version.app_review_approved"
+      | "terminal.device_asset_version.app_review_rejected"
       | "terminal.reader.action_failed"
       | "terminal.reader.action_succeeded"
       | "terminal.reader.action_updated"
+      | "terminal.reader.deployment_deferred"
+      | "terminal.reader.deployment_failed"
+      | "terminal.reader.deployment_succeeded"
       | "test_helpers.test_clock.advancing"
       | "test_helpers.test_clock.created"
       | "test_helpers.test_clock.deleted"
@@ -553,6 +560,8 @@ export const StripeWebhookEndpointRequestPropsSchemaInputResourceInputProperties
         "2026-08-26.dahlia",
         "2026-09-30.endive",
         "2026-10-28.endive",
+        "2026-11-18.endive",
+        "2026-12-16.endive",
       ]).annotate({
         description:
           "Events sent to this endpoint will be generated with this Stripe Version instead of your account's default Stripe Version.",
@@ -801,9 +810,14 @@ export const StripeWebhookEndpointRequestPropsSchemaInputResourceInputProperties
         "tax.settings.updated",
         "tax_rate.created",
         "tax_rate.updated",
+        "terminal.device_asset_version.app_review_approved",
+        "terminal.device_asset_version.app_review_rejected",
         "terminal.reader.action_failed",
         "terminal.reader.action_succeeded",
         "terminal.reader.action_updated",
+        "terminal.reader.deployment_deferred",
+        "terminal.reader.deployment_failed",
+        "terminal.reader.deployment_succeeded",
         "test_helpers.test_clock.advancing",
         "test_helpers.test_clock.created",
         "test_helpers.test_clock.deleted",
@@ -873,7 +887,14 @@ export const StripeWebhookEndpointRequestPropsSchemaInputResourceInputProperties
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(
+            Schema.isMaxCodePoints(500).annotate({
+              expected: "a string with at most 500 code points",
+            }),
+          ),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -882,5 +903,9 @@ export const StripeWebhookEndpointRequestPropsSchemaInputResourceInputProperties
     ),
     url: Schema.String.annotate({
       description: "The URL of the webhook endpoint.",
-    }),
+    }).check(
+      Schema.isMaxCodePoints(2048).annotate({
+        expected: "a string with at most 2048 code points",
+      }),
+    ),
   });

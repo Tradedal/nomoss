@@ -202,6 +202,10 @@ export const StripeQuotePropsSchema = annotateResourceSchema(
               ),
             ],
           ).annotate({ title: "discounts_data_param" }),
+        ).check(
+          Schema.isMaxLength(20).annotate({
+            expected: "a value with a length of at most 20",
+          }),
         ),
         Schema.Literal(""),
       ]).annotate({ description: "The discounts applied to the quote." }),
@@ -212,7 +216,13 @@ export const StripeQuotePropsSchema = annotateResourceSchema(
         description:
           "A future timestamp on which the quote will be canceled if in `open` or `draft` status. Measured in seconds since the Unix epoch. If no value is passed, the default expiration date configured in your [quote template settings](https://dashboard.stripe.com/settings/billing/quote) will be used.",
         format: "unix-time",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     footer: Schema.optionalKey(
       StripeQuotePropsSchemaInputResourceInputAlternatives_5,
@@ -248,7 +258,17 @@ export const StripeQuotePropsSchema = annotateResourceSchema(
           custom_fields: Schema.optionalKey(
             StripeQuotePropsSchemaInputResourceInputAlternatives_7,
           ),
-          days_until_due: Schema.optionalKey(Schema.Int),
+          days_until_due: Schema.optionalKey(
+            Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+            ).check(
+              Schema.isLessThanOrEqualTo(1826).annotate({
+                expected: "a value less than or equal to 1826",
+              }),
+            ),
+          ),
           description: Schema.optionalKey(
             StripeQuotePropsSchemaInputResourceInputAlternatives_8,
           ),
@@ -309,8 +329,28 @@ export const StripeQuotePropsSchema = annotateResourceSchema(
       Schema.Union([
         Schema.StructWithRest(
           Schema.Struct({
-            amount: Schema.optionalKey(Schema.Int),
-            amount_percent: Schema.optionalKey(Schema.Finite),
+            amount: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(999999999999).annotate({
+                  expected: "a value less than or equal to 999999999999",
+                }),
+              ),
+            ),
+            amount_percent: Schema.optionalKey(
+              Schema.Finite.check(
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(100).annotate({
+                  expected: "a value less than or equal to 100",
+                }),
+              ),
+            ),
             destination: Schema.String,
           }),
           [

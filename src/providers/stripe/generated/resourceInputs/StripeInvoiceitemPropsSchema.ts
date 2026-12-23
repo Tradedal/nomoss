@@ -141,6 +141,10 @@ export const StripeInvoiceitemPropsSchema = annotateResourceSchema(
               ),
             ],
           ).annotate({ title: "discounts_data_param" }),
+        ).check(
+          Schema.isMaxLength(20).annotate({
+            expected: "a value with a length of at most 20",
+          }),
         ),
         Schema.Literal(""),
       ]).annotate({
@@ -177,7 +181,13 @@ export const StripeInvoiceitemPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "Non-negative integer. The quantity of units for the invoice item. Use `quantity_decimal` instead to provide decimal precision. This field will be deprecated in favor of `quantity_decimal` in a future version.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
     ),
     quantity_decimal: Schema.optionalKey(
       Schema.String.annotate({
@@ -189,7 +199,7 @@ export const StripeInvoiceitemPropsSchema = annotateResourceSchema(
     subscription: Schema.optionalKey(
       Schema.String.annotate({
         description:
-          "The ID of a subscription to add this invoice item to. When left blank, the invoice item is added to the next upcoming scheduled invoice. When set, scheduled invoices for subscriptions other than the specified subscription will ignore the invoice item. Use this when you want to express that an invoice item has been accrued within the context of a particular subscription.",
+          "The ID of a subscription to add this invoice item to. When left blank, the invoice item is added to the next upcoming scheduled invoice. When set, scheduled invoices for subscriptions other than the specified subscription will ignore the invoice item. Use this when you want to express that an invoice item has been accrued within the context of a particular subscription. You can use this parameter with either `customer` or `customer_account`. The subscription must belong to the customer you specify.",
       }).check(
         Schema.isMaxCodePoints(5000).annotate({
           expected: "a string with at most 5000 code points",

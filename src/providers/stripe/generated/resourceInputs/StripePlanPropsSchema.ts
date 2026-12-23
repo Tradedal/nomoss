@@ -72,7 +72,18 @@ export const StripePlanPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "A positive integer in cents (or local equivalent) (or 0 for a free plan) representing how much to charge on a recurring basis.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        )
+        .check(
+          Schema.isLessThanOrEqualTo(99999999999999).annotate({
+            expected: "a value less than or equal to 99999999999999",
+          }),
+        ),
     ),
     amount_decimal: Schema.optionalKey(
       Schema.String.annotate({
@@ -105,7 +116,13 @@ export const StripePlanPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks).",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     metadata: Schema.optionalKey(
       StripePlanPropsSchemaInputResourceInputAlternatives_2,
@@ -141,7 +158,14 @@ export const StripePlanPropsSchema = annotateResourceSchema(
               ),
             ),
             metadata: Schema.optionalKey(
-              Schema.Record(Schema.String, Schema.String),
+              Schema.Record(
+                Schema.String,
+                Schema.String.check(
+                  Schema.isMaxCodePoints(500).annotate({
+                    expected: "a string with at most 500 code points",
+                  }),
+                ),
+              ),
             ),
             name: Schema.String.check(
               Schema.isMaxCodePoints(5000).annotate({
@@ -201,7 +225,7 @@ export const StripePlanPropsSchema = annotateResourceSchema(
         ).annotate({
           title: "inline_product_params",
           description:
-            "The product whose pricing the created plan will represent. This can either be the ID of an existing product, or a dictionary containing fields used to create a [service product](https://docs.stripe.com/api#product_object-type).",
+            "The product whose pricing the created plan will represent. This can either be the ID of an existing product, or a dictionary containing fields used to create a [product](https://docs.stripe.com/api/products/object).",
         }),
         Schema.String.annotate({
           description:

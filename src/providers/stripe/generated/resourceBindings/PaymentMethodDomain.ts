@@ -1,10 +1,3 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
 import type {
   GetPaymentMethodDomainsPaymentMethodDomainInput,
@@ -19,6 +12,13 @@ import {
   PostPaymentMethodDomainsPaymentMethodDomainOperation,
   type PostPaymentMethodDomainsPaymentMethodDomainOutput,
 } from "@nomoss/stripe-sdk/paymentMethodDomains";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import type { StripePaymentMethodDomainPropsEntity } from "../resourceInputs/StripePaymentMethodDomainPropsEntitySchema.js";
 import type { StripePaymentMethodDomainProps } from "../resourceInputs/StripePaymentMethodDomainPropsSchema.js";
 import {

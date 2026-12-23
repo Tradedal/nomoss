@@ -20,8 +20,14 @@ export const StripeClimateOrderPropsSchemaInputResourceInputProperties =
     amount: Schema.optionalKey(
       Schema.Number.annotate({
         description:
-          "Requested amount of carbon removal units. Either this or `metric_tons` must be specified.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+          "Requested amount of carbon removal to purchase, in the order currency's smallest unit (for example, 1000 for 10.00 USD), including fees. Stripe orders the largest quantity that fits within this amount, so the order's total can differ from it slightly because of currency rounding. Either this or `metric_tons` must be specified.",
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     beneficiary: Schema.optionalKey(
       Schema.StructWithRest(
@@ -67,7 +73,14 @@ export const StripeClimateOrderPropsSchemaInputResourceInputProperties =
       }),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(
+          Schema.isMaxCodePoints(500).annotate({
+            expected: "a string with at most 500 code points",
+          }),
+        ),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),

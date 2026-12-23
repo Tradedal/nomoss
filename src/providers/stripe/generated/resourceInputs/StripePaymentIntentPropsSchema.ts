@@ -91,7 +91,13 @@ export const StripePaymentIntentPropsSchema = annotateResourceSchema(
     amount: Schema.Number.annotate({
       description:
         "Amount intended to be collected by this PaymentIntent. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to charge $1.00 or 100 to charge ¥100, a zero-decimal currency). The minimum amount is $0.50 US or [equivalent in charge currency](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts). The amount value supports up to eight digits (e.g., a value of 99999999 for a USD charge of $999,999.99).",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    })
+      .check(Schema.isInt().annotate({ expected: "an integer" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     amount_details: Schema.optionalKey(
       StripePaymentIntentPropsSchemaInputResourceInputProperties,
     ),
@@ -99,7 +105,13 @@ export const StripePaymentIntentPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "The amount of the application fee (if any) that will be requested to be applied to the payment and transferred to the application owner's Stripe account. The amount of the application fee collected will be capped at the total amount captured. For more information, see the PaymentIntents [use case for connected accounts](https://docs.stripe.com/payments/connected-accounts).",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
     ),
     automatic_payment_methods: Schema.optionalKey(
       StripePaymentIntentPropsSchemaInputResourceInputProperties_1,
@@ -237,17 +249,33 @@ export const StripePaymentIntentPropsSchema = annotateResourceSchema(
       Schema.String.annotate({
         description:
           "Email address to send the receipt to. If you specify `receipt_email` for a payment in live mode, you send a receipt regardless of your [email settings](https://dashboard.stripe.com/account/emails).",
-      }).check(
-        Schema.isMaxCodePoints(5000).annotate({
-          expected: "a string with at most 5000 code points",
-        }),
-      ),
+      })
+        .check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+        .check(
+          Schema.isMaxCodePoints(5000).annotate({
+            expected: "a string with at most 5000 code points",
+          }),
+        ),
     ),
     return_url: Schema.optionalKey(
       Schema.String.annotate({
         description:
           "The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site. If you'd prefer to redirect to a mobile application, you can alternatively supply an application URI scheme. This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/payment_intents/create#create_payment_intent-confirm).",
-      }),
+      })
+        .check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+        .check(
+          Schema.isMaxCodePoints(2048).annotate({
+            expected: "a string with at most 2048 code points",
+          }),
+        ),
     ),
     setup_future_usage: Schema.optionalKey(
       StripePaymentIntentPropsSchemaInputResourceInputAlternatives_4,
@@ -268,7 +296,7 @@ export const StripePaymentIntentPropsSchema = annotateResourceSchema(
     statement_descriptor_suffix: Schema.optionalKey(
       Schema.String.annotate({
         description:
-          "Provides information about a card charge. Concatenated to the account's [statement descriptor prefix](https://docs.stripe.com/get-started/account/statement-descriptors#static) to form the complete statement descriptor that appears on the customer's statement.",
+          "Provides information about a card charge. Concatenated to the account's [statement descriptor prefix](https://docs.stripe.com/get-started/account/statement-descriptors#static) to form the complete statement descriptor that appears on the customer's statement. A suffix longer than 22 characters returns an error. If a valid suffix makes the complete statement descriptor longer than 22 characters, Stripe truncates the descriptor instead of returning an error. Learn how to [fit the suffix in the complete descriptor](https://docs.stripe.com/get-started/account/statement-descriptors#suffix-length).",
       }).check(
         Schema.isMaxCodePoints(22).annotate({
           expected: "a string with at most 22 code points",
@@ -278,7 +306,13 @@ export const StripePaymentIntentPropsSchema = annotateResourceSchema(
     transfer_data: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          amount: Schema.optionalKey(Schema.Int),
+          amount: Schema.optionalKey(
+            Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+            ),
+          ),
           description: Schema.optionalKey(
             Schema.String.check(
               Schema.isMaxCodePoints(5000).annotate({

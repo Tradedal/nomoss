@@ -194,7 +194,17 @@ export const StripeThreeDSecureAuthenticationPropsSchemaInputResourceInputProper
                 expected: "a string with at most 2048 code points",
               }),
             ),
-            color_depth: Schema.optionalKey(Schema.Int),
+            color_depth: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(99).annotate({
+                  expected: "a value less than or equal to 99",
+                }),
+              ),
+            ),
             device_id: Schema.optionalKey(
               Schema.String.check(
                 Schema.isMaxCodePoints(64).annotate({
@@ -214,9 +224,39 @@ export const StripeThreeDSecureAuthenticationPropsSchemaInputResourceInputProper
                 expected: "a string with at most 35 code points",
               }),
             ),
-            screen_height: Schema.optionalKey(Schema.Int),
-            screen_width: Schema.optionalKey(Schema.Int),
-            timezone_offset: Schema.optionalKey(Schema.Int),
+            screen_height: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(999999).annotate({
+                  expected: "a value less than or equal to 999999",
+                }),
+              ),
+            ),
+            screen_width: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(999999).annotate({
+                  expected: "a value less than or equal to 999999",
+                }),
+              ),
+            ),
+            timezone_offset: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(-9999).annotate({
+                  expected: "a value greater than or equal to -9999",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(9999).annotate({
+                  expected: "a value less than or equal to 9999",
+                }),
+              ),
+            ),
             user_agent: Schema.String.check(
               Schema.isMaxCodePoints(2048).annotate({
                 expected: "a string with at most 2048 code points",
@@ -345,7 +385,11 @@ export const StripeThreeDSecureAuthenticationPropsSchemaInputResourceInputProper
       installment: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            amount: Schema.Int,
+            amount: Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+            ),
             expiry: Schema.StructWithRest(
               Schema.Struct({
                 date: Schema.optionalKey(
@@ -365,8 +409,26 @@ export const StripeThreeDSecureAuthenticationPropsSchemaInputResourceInputProper
               ],
             ).annotate({ title: "expiry" }),
             interval: Schema.optionalKey(Schema.Literal("day")),
-            interval_count: Schema.optionalKey(Schema.Int),
-            number: Schema.Int,
+            interval_count: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(9999).annotate({
+                  expected: "a value less than or equal to 9999",
+                }),
+              ),
+            ),
+            number: Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(2).annotate({
+                expected: "a value greater than or equal to 2",
+              }),
+            ).check(
+              Schema.isLessThanOrEqualTo(999).annotate({
+                expected: "a value less than or equal to 999",
+              }),
+            ),
           }),
           [
             Schema.Record(
@@ -379,7 +441,11 @@ export const StripeThreeDSecureAuthenticationPropsSchemaInputResourceInputProper
       recurring: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            amount: Schema.Int,
+            amount: Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+            ),
             expiry: Schema.StructWithRest(
               Schema.Struct({
                 date: Schema.optionalKey(
@@ -399,7 +465,17 @@ export const StripeThreeDSecureAuthenticationPropsSchemaInputResourceInputProper
               ],
             ).annotate({ title: "expiry" }),
             interval: Schema.optionalKey(Schema.Literal("day")),
-            interval_count: Schema.optionalKey(Schema.Int),
+            interval_count: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(9999).annotate({
+                  expected: "a value less than or equal to 9999",
+                }),
+              ),
+            ),
           }),
           [
             Schema.Record(
@@ -432,7 +508,14 @@ export const StripeThreeDSecureAuthenticationPropsSchemaInputResourceInputAltern
   });
 export const StripeThreeDSecureAuthenticationPropsSchemaInputResourceInputAlternatives_2 =
   Schema.Union([
-    Schema.Record(Schema.String, Schema.String),
+    Schema.Record(
+      Schema.String,
+      Schema.String.check(
+        Schema.isMaxCodePoints(500).annotate({
+          expected: "a string with at most 500 code points",
+        }),
+      ),
+    ),
     Schema.Literal(""),
   ]).annotate({
     description:
@@ -500,6 +583,10 @@ export const StripeThreeDSecureAuthenticationPropsSchemaInputResourceInputProper
             ),
             email: Schema.optionalKey(
               Schema.String.check(
+                Schema.isMinLength(1).annotate({
+                  expected: "a value with a length of at least 1",
+                }),
+              ).check(
                 Schema.isMaxCodePoints(800).annotate({
                   expected: "a string with at most 800 code points",
                 }),

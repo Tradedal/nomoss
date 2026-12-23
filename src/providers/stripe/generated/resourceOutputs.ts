@@ -1,6 +1,10 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
+
+import {
+  Stripebank_account,
+  Stripecard,
+} from "@nomoss/stripe-sdk/models/paymentSources";
 import { Function as Fn, Schema } from "effect";
-import { Stripebank_account, Stripecard } from "@nomoss/stripe-sdk/models/paymentSources";
 
 const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 export const StripeV1AccountOutputsSchema = /* @__PURE__ */ initializeSchema(
@@ -516,6 +520,46 @@ export const StripeTerminalConfigurationOutputsSchema =
   );
 export type StripeTerminalConfigurationOutputs =
   typeof StripeTerminalConfigurationOutputsSchema.Type;
+export const StripeTerminalDeployPlanOutputsSchema =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      TerminalDeployPlanId: Schema.String.annotate({
+        description: "Unique identifier for the object.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type StripeTerminalDeployPlanOutputs =
+  typeof StripeTerminalDeployPlanOutputsSchema.Type;
+export const StripeTerminalDeviceAssetVersionOutputsSchema =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      TerminalDeviceAssetVersionId: Schema.String.annotate({
+        description: "Unique identifier for the object.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type StripeTerminalDeviceAssetVersionOutputs =
+  typeof StripeTerminalDeviceAssetVersionOutputsSchema.Type;
+export const StripeTerminalDeviceAssetOutputsSchema =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      TerminalDeviceAssetId: Schema.String.annotate({
+        description: "Unique identifier for the object.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type StripeTerminalDeviceAssetOutputs =
+  typeof StripeTerminalDeviceAssetOutputsSchema.Type;
+export const StripeTerminalDeviceDeployGroupOutputsSchema =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      TerminalDeviceDeployGroupId: Schema.String.annotate({
+        description: "Unique identifier for the object.",
+      }).check(Schema.isMaxCodePoints(5000)),
+    }),
+  );
+export type StripeTerminalDeviceDeployGroupOutputs =
+  typeof StripeTerminalDeviceDeployGroupOutputsSchema.Type;
 export const StripeTerminalLocationOutputsSchema =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.Struct({
@@ -685,6 +729,16 @@ export const StripeAccountOutputsSchema = /* @__PURE__ */ initializeSchema(() =>
   }),
 );
 export type StripeAccountOutputs = typeof StripeAccountOutputsSchema.Type;
+export const StripeClaimableSandboxOutputsSchema =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      ClaimableSandboxId: Schema.String.annotate({
+        description: "Unique identifier for the claimable sandbox.",
+      }),
+    }),
+  );
+export type StripeClaimableSandboxOutputs =
+  typeof StripeClaimableSandboxOutputsSchema.Type;
 export const StripeEventDestinationOutputsSchema =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.Struct({
@@ -775,6 +829,26 @@ export const StripeRecipientVerificationOutputsSchema =
   );
 export type StripeRecipientVerificationOutputs =
   typeof StripeRecipientVerificationOutputsSchema.Type;
+export const StripeAccountActivityOutputsSchema =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      AccountActivityId: Schema.String.annotate({
+        description: "Unique identifier for the account activity.",
+      }),
+    }),
+  );
+export type StripeAccountActivityOutputs =
+  typeof StripeAccountActivityOutputsSchema.Type;
+export const StripeAccountEvaluationOutputsSchema =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      AccountEvaluationId: Schema.String.annotate({
+        description: "Unique identifier for the account evaluation.",
+      }),
+    }),
+  );
+export type StripeAccountEvaluationOutputs =
+  typeof StripeAccountEvaluationOutputsSchema.Type;
 export const StripeBillingConfigurationExportOutputsSchema =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.Struct({

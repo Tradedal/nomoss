@@ -69,7 +69,13 @@ export const StripeBillingCreditGrantPropsSchema = annotateResourceSchema(
         description:
           "The time when the billing credits become effective-when they're eligible for use. It defaults to the current timestamp if not specified.",
         format: "unix-time",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     expand: Schema.optionalKey(
       StripeBillingCreditGrantPropsSchemaInputResourceInputItems,
@@ -79,7 +85,13 @@ export const StripeBillingCreditGrantPropsSchema = annotateResourceSchema(
         description:
           "The time when the billing credits expire. If not specified, the billing credits don't expire.",
         format: "unix-time",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     metadata: Schema.optionalKey(
       StripeBillingCreditGrantPropsSchemaInputResourceInputProperties_2,

@@ -37,12 +37,21 @@ export const StripeProductCatalogTrialOfferPropsSchemaInputResourceInputProperti
   Schema.StructWithRest(
     Schema.Struct({
       relative: Schema.optionalKey(
-        Schema.StructWithRest(Schema.Struct({ iterations: Schema.Int }), [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ]).annotate({ title: "trial_offer_duration_relative_param" }),
+        Schema.StructWithRest(
+          Schema.Struct({
+            iterations: Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "trial_offer_duration_relative_param" }),
       ),
       type: Schema.Literal("relative"),
     }),
