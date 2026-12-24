@@ -2,23 +2,23 @@
 
 ## [0.0.16](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.15...aws-sdk-v0.0.16) (2026-12-23)
 
+The SDK adds 22 clients and 1,340 operations across new and existing services. It now covers 455 services and 20,645 operations, up from 435 services and 19,463 operations on October 30.
+
 ### Breaking changes
 
-The SDK removes 158 operations, including all operations for Proton and Lookout for Equipment. Imports from `@nomoss/aws-sdk/proton`, `@nomoss/aws-sdk/lookoutequipment` and their `/schemas` subpaths will fail after the upgrade.
+The following removals affect 158 operations:
 
-The Network Firewall client drops 20 proxy operations. The Glue client drops `putAssetType` and `deleteAssetType`.
+- **Proton and Lookout for Equipment:** The SDK no longer exports `@nomoss/aws-sdk/proton`, `@nomoss/aws-sdk/lookoutequipment` or their `/schemas` paths.
+- **Network Firewall:** The client removes 20 methods for proxies, proxy configurations and proxy rules.
+- **Glue:** The client removes `putAssetType` and `deleteAssetType`.
 
 ### S3 Tables and Outposts
 
-The S3 Tables client now accepts rows through `putRows` and sends the required checksum. The first write creates the default channel. Before that write, `getChannel` returns `NotFoundException`. Afterward, it reports the channel state and the approximate number of rows that await a commit.
+Applications can now stream rows into an S3 table with `putRows`. After the first write, `getChannel` reports the approximate number of rows still buffered. The [AWS SDK core](https://github.com/Tradedal/nomoss/releases/tag/aws-sdk-core-v0.0.15) routes both requests to the account in the table ARN.
 
 The S3 client now signs requests to regional Outposts access points with SigV4a.
 
-### Service coverage
-
-The SDK adds 22 clients and 1,340 operations, for a total of 455 clients and 20,645 operations.
-
-The [December benchmark](https://github.com/Tradedal/nomoss/blob/v0.0.16/docs/benchmarks/aws-sdk.md) compares Nomoss and AWS SDK for JavaScript v3 on the same S3, Lambda and STS requests.
+[Compare bundle sizes and request latency for S3, Lambda and STS](https://github.com/Tradedal/nomoss/blob/v0.0.16/docs/benchmarks/aws-sdk.md).
 
 ## [0.0.15](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.14...aws-sdk-v0.0.15) (2026-12-23)
 

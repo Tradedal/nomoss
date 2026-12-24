@@ -2,19 +2,13 @@
 
 ## [0.0.15](https://github.com/Tradedal/nomoss/compare/stripe-sdk-v0.0.14...stripe-sdk-v0.0.15) (2026-12-23)
 
-### Stripe API 2026-12-16.endive
+The SDK moves from Stripe API `2026-10-28.endive` to `2026-12-16.endive`. It adds 32 operations for a total of 531.
 
-The SDK adds 32 operations and retains all 499 previous operations, for a total of 531.
+**Terminal:** Applications can deploy an app version to a group of readers in stages. The client returned by `makeTerminalDeployPlansClient` can create and activate a deployment plan, pause the rollout or increase the percentage of readers that receive the update.
 
-### Terminal deployments
+**Connect:** Platforms can now reverse their own account rejections through the v2 API.
 
-Applications can create a deployment plan for a group of Terminal readers. Import `makeTerminalDeployPlansClient` from `@nomoss/stripe-sdk/terminalDeployPlans` to activate the plan, pause it or advance it to the next rollout percentage.
-
-### Account decisions
-
-Connect platforms can now reverse their own account rejections through the v2 API. Restrictions that Stripe imposed remain in effect.
-
-The SDK can request and retrieve account evaluations. It does not yet support the two Stripe operations that list account signals or retrieve one by ID.
+**Signals:** Applications can request an account evaluation and retrieve the result by ID.
 
 ## [0.0.14](https://github.com/Tradedal/nomoss/compare/stripe-sdk-v0.0.13...stripe-sdk-v0.0.14) (2026-12-23)
 
