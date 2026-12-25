@@ -20,6 +20,8 @@ Nomoss derives both the SDK clients and resource definitions from provider speci
 
 ![Provider specifications supply the types for infrastructure declarations and the API clients that Nomoss calls during deployment.](https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.12/media/nomoss-stack-flow.png)
 
-The [AWS provider](providers/aws/README.md#first-project) manages cloud infrastructure. The [Stripe provider](src/providers/stripe/README.md#first-project) manages billing resources. Applications can also import the [standalone SDKs](docs/providers/provider-packages.md#direct-api-calls) for AWS, Stripe and Tastytrade and compose API calls with their own Effects.
+The [AWS provider](providers/aws/README.md#first-project) manages cloud infrastructure. The [Stripe provider](src/providers/stripe/README.md#first-project) manages billing resources.
+
+Applications can use the [standalone SDKs](docs/providers/provider-packages.md#direct-api-calls) to call AWS, Stripe and Tastytrade directly. The [dxFeed SDK](src/providers/dxfeed/README.md) delivers historical and live market data as Effect streams. Try the [quote monitor and terminal price chart](examples/dxfeed/README.md) with the public dxFeed demo.
 
 [AWS coverage](docs/providers/aws-resource-coverage.md) · [Deployment recovery](docs/cli/stack-commands.md#resume-an-interrupted-deployment) · [Roadmap](ROADMAP.md) · [MIT license](LICENSE)

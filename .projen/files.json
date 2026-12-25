@@ -30,6 +30,7 @@
     "providers/aws/tsconfig.build.json",
     "release-please-config.dev.json",
     "release-please-config.json",
+    "src/providers/dxfeed/tsconfig.build.json",
     "src/providers/stripe/client/tsconfig.build.json",
     "src/providers/stripe/tsconfig.build.json",
     "src/providers/tastytrade/tsconfig.build.json",

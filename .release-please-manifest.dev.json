@@ -7,5 +7,6 @@
   "providers/aws": "0.0.15-dev",
   "src/providers/stripe/client": "0.0.13",
   "src/providers/stripe": "0.0.13",
-  "src/providers/tastytrade": "0.0.13"
+  "src/providers/tastytrade": "0.0.13",
+  "src/providers/dxfeed": "0.0.0"
 }

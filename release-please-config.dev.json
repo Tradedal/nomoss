@@ -24,7 +24,8 @@
         "providers/aws",
         "src/providers/stripe/client",
         "src/providers/stripe",
-        "src/providers/tastytrade"
+        "src/providers/tastytrade",
+        "src/providers/dxfeed"
       ]
     },
     "providers/aws/sdk/client-core": {
@@ -144,6 +145,21 @@
       "changelog-path": "CHANGELOG.md",
       "include-component-in-tag": true,
       "package-name": "@nomoss/tastytrade-sdk",
+      "exclude-paths": [
+        ".github",
+        ".projen",
+        "attempts",
+        "docs",
+        "examples",
+        "media",
+        "tests",
+        "tools"
+      ]
+    },
+    "src/providers/dxfeed": {
+      "changelog-path": "CHANGELOG.md",
+      "include-component-in-tag": true,
+      "package-name": "@nomoss/dxfeed-sdk",
       "exclude-paths": [
         ".github",
         ".projen",

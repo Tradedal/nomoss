@@ -96,6 +96,7 @@ const project = new javascript.NodeProject({
     // See refs/aws-sdk-js-v3/packages/cloudfront-signer/README.md (Sign a URL).
     "@aws-sdk/cloudfront-signer@^3",
 
+    "@asyncapi/parser@3.6.6",
     "@biomejs/biome@2.6.9",
     "@tradedal/linteffect@0.1.2-dev",
 
@@ -116,6 +117,7 @@ const project = new javascript.NodeProject({
 
     `@effect/vitest@${effectVersion}`,
     `@effect/openapi-generator@${effectVersion}`,
+    "msw@2.14.6",
     "vite@^8.0.7",
     "vitest@^5.0.5",
   ],
@@ -190,7 +192,11 @@ new JsonFile(project, "tsconfig.build.json", {
       verbatimModuleSyntax: true,
     },
     include: ["src/**/*.ts"],
-    exclude: [stripeDirectory, tastytradeDirectory],
+    exclude: [
+      stripeDirectory,
+      tastytradeDirectory,
+      workspacePackages["@nomoss/dxfeed-sdk"],
+    ],
   },
 });
 
@@ -243,6 +249,7 @@ project.package.addField("scripts", {
   "generate:aws-resources":
     "tsx tools/compileAwsServiceResourceDeclarations.ts",
   "generate:aws-credential-clients": "tsx tools/compileAwsCredentialClients.ts",
+  "generate:dxfeed-client": "node --import tsx tools/compileDxFeedClient.ts",
   "generate:stripe-client": "tsx tools/compileStripeClient.ts",
   "generate:tastytrade-client":
     "node --import tsx tools/compileTastytradeClient.ts",
