@@ -46,6 +46,39 @@ Return a callback from the stack declaration to expose values that the provider 
 
 The callback reads `queue.QueueUrl` synchronously from the entity's applied record in memory. An unchanged apply returns the same URL. A successful replacement makes the new URL available through the same entity. A failed update leaves the last applied value available.
 
+### Read an output from a separate deployment
+
+Use `ResourceStateStore.loadOutputs` when the producer has its own release schedule. Each reader sees one snapshot of the producer's applied values. Import the resource and output schemas from the same provider module.
+
+```ts
+import { AWSUrlOutputsSchema, AWSUrlResourceSchema } from "@nomoss/aws-provider/resources/lambda/url";
+import { Effect } from "effect";
+import { ResourceStateStore } from "nomoss/core";
+
+const functionUrl = Effect.gen(function* () {
+  const store = yield* ResourceStateStore;
+  const read = yield* store.loadOutputs("api");
+  return yield* read("ApiUrl", AWSUrlResourceSchema, AWSUrlOutputsSchema, "FunctionUrl");
+});
+```
+
+Supply the producer's project root to `localState` when the consumer starts in another directory. A logical ID that belongs to a different resource type fails with `ResourceEntityTypeMismatch`. Deploy the producer first and prepare the consumer again after a replacement.
+
+### Deploy dependent AWS stacks together
+
+Use `awsStackLayer` from `@nomoss/aws-provider` to run each stack with its own target and bootstrap role. A consumer reads the producer's saved outputs when its declaration runs. Share the same producer layer across consumers so Effect deploys it once.
+
+```ts
+const storage = awsStackLayer(storageStack, "deploy");
+const website = awsStackLayer(websiteStack, "deploy").pipe(
+  Layer.provide(storage),
+);
+
+const release = Layer.build(website).pipe(Effect.scoped);
+```
+
+Provide the state and asset services that the declarations require. Use `"diff"` on every layer to preview against the current saved state. During deployment each consumer plans against the outputs its prerequisites just saved. A failed prerequisite stops the consumer. Correct the failure and run the release again to resume from saved state.
+
 ### Missing resource outputs
 
 Nomoss throws `ResourceOutputResolutionMissing` if you read an output before the stack is ready, if the resource has no applied record or if the optional field is absent. The error names the resource and field. A missing required field or another schema violation produces `SchemaError`.
