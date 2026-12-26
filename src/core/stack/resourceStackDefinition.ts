@@ -1,4 +1,4 @@
-import { type Cause, Context, Data } from "effect";
+import { type Cause, Context, Data, Effect } from "effect";
 import type { ResourceApplicationPreparation } from "./resourceStackOperations.js";
 
 /**
@@ -11,7 +11,18 @@ export class ResourceStackDeclarationFailed extends Data.TaggedError(
 )<{
   readonly stackName: string;
   readonly cause: Cause.Cause<unknown>;
-}> {}
+}> {
+  /**
+   * Apply this handler to the declaration alone. Effect.catchCause keeps
+   * the original diagnostic and identifies which stack failed before apply.
+   *
+   * @see ../../../refs/effect/packages/effect/src/Effect.ts (catchCause)
+   */
+  static readonly forStack = (stackName: string) =>
+    Effect.catchCause((cause) =>
+      Effect.fail(new ResourceStackDeclarationFailed({ stackName, cause })),
+    );
+}
 
 /**
  * The ResourceStackName service identifies the state document the selected
