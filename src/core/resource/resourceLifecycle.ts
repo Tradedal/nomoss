@@ -367,11 +367,20 @@ const makeResourceLifecycle = Effect.gen(function* () {
        * A policy can omit update when every input change requires replacement.
        * In that case a direct update fails before the provider read.
        *
+       * Provide configureAfterCreate when the provider accepts a setting
+       * only after creation. The stack saves the identity first. A retry
+       * can repeat the callback, so it must tolerate a completed write.
+       * Mark a rejection as definitive only when the provider could not
+       * have accepted the create request.
+       *
        * @see ../../../docs/design/resource-operations.md (Create a resource and Update a resource)
        * @see ../../../refs/effect/packages/effect/src/Stream.ts (filter)
        * @see ../../../refs/effect/packages/effect/src/Effect.ts (fromOption)
        */
       const direct = <Desired>(definition: {
+        readonly definitiveRejection?: (
+          failure: ResourceCommandFailure,
+        ) => boolean;
         readonly checkpoint: Schema.Schema<Outputs>;
         readonly prepare: (
           node: ResourceNode,
@@ -380,6 +389,10 @@ const makeResourceLifecycle = Effect.gen(function* () {
         readonly create: (
           desired: Desired,
         ) => Effect.Effect<Outputs, ResourceCommandFailure>;
+        readonly configureAfterCreate?: (
+          desired: Desired,
+          observed: Outputs,
+        ) => Effect.Effect<unknown, ResourceCommandFailure>;
         readonly update?: (
           desired: Desired,
           observed: Outputs,
@@ -394,16 +407,40 @@ const makeResourceLifecycle = Effect.gen(function* () {
           function* ({ node }: { readonly node: ResourceNode }) {
             const desired = yield* definition.prepare(node, Option.none());
 
-            const { observed } = yield* create(
+            const { observed, afterConfiguration } = yield* create(
               node,
               definition.create(desired),
               {
                 checkpoint: definition.checkpoint,
-                matches: (_, outputs) => definition.matches(desired, outputs),
+                definitiveRejection:
+                  definition.definitiveRejection ?? Fn.constFalse,
+                matches: (_, outputs) =>
+                  definition.configureAfterCreate !== undefined ||
+                  definition.matches(desired, outputs),
               },
             );
 
-            return created(observed);
+            const pending = Option.fromUndefinedOr(
+              definition.configureAfterCreate,
+            ).pipe(
+              Option.filter(
+                () => !definition.matches(desired, observed.outputs),
+              ),
+            );
+            const confirmed = afterConfiguration.pipe(
+              Stream.filter(({ outputs }) =>
+                definition.matches(desired, outputs),
+              ),
+              confirmCreated,
+            );
+
+            return yield* Option.match(pending, {
+              onNone: () => Effect.succeed(created(observed)),
+              onSome: (configure) =>
+                configure(desired, observed.outputs).pipe(
+                  Effect.andThen(confirmed),
+                ),
+            });
           },
         );
 
