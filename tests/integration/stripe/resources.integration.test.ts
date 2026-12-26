@@ -44,7 +44,10 @@ const initialBillingStack = Effect.fn("StripeIntegration.initialBillingStack")(
     });
     const product = yield* stripe.Product({
       logicalId: productKey.logicalId,
-      props: { name: stackName, metadata },
+      props: {
+        name: stackName,
+        metadata: { ...metadata, discontinued: "old" },
+      },
     });
     yield* stripe.Price({
       logicalId: priceKey.logicalId,
@@ -53,6 +56,7 @@ const initialBillingStack = Effect.fn("StripeIntegration.initialBillingStack")(
         currency: "usd",
         recurring: { interval: "month" },
         unit_amount: 100,
+        lookup_key: stackName,
         nickname: "Initial price",
         metadata,
       },
@@ -100,8 +104,10 @@ const verifyCreatedBillingResources = Effect.fn(
   assert.strictEqual(product.livemode, false);
   assert.strictEqual(price.livemode, false);
   assert.strictEqual(product.name, applied.stackName);
+  assert.strictEqual(product.metadata.discontinued, "old");
   assert.strictEqual(price.product, productId);
   assert.strictEqual(price.unit_amount, 100);
+  assert.strictEqual(price.lookup_key, applied.stackName);
 });
 
 const updatedBillingStack = Effect.fn("StripeIntegration.updatedBillingStack")(
@@ -118,7 +124,7 @@ const updatedBillingStack = Effect.fn("StripeIntegration.updatedBillingStack")(
     });
     const product = yield* stripe.Product({
       logicalId: productKey.logicalId,
-      props: { name: `${stackName} updated`, metadata },
+      props: { name: `${stackName} updated`, metadata: { discontinued: "" } },
     });
     yield* stripe.Price({
       logicalId: priceKey.logicalId,
@@ -127,6 +133,7 @@ const updatedBillingStack = Effect.fn("StripeIntegration.updatedBillingStack")(
         currency: "usd",
         recurring: { interval: "month" },
         unit_amount: 200,
+        lookup_key: stackName,
         nickname: "Updated price",
         metadata,
       },
@@ -179,9 +186,17 @@ const verifyUpdatedBillingResources = Effect.fn(
 
   assert.strictEqual(customer.description, "Updated customer");
   assert.strictEqual(product.name, `${updated.stackName} updated`);
+  assert.deepEqual(product.metadata, { nomoss_integration: updated.stackName });
+  assert.strictEqual(
+    yield* resolver.resolveOutput(productIdRef, saved, Schema.String),
+    productId,
+  );
   assert.strictEqual(price.nickname, "Updated price");
   assert.strictEqual(price.unit_amount, 200);
+  assert.notStrictEqual(updatedPriceId, previousPriceId);
+  assert.strictEqual(price.lookup_key, updated.stackName);
   assert.strictEqual(replacedPrice.active, false);
+  assert.isNull(replacedPrice.lookup_key);
 });
 
 const verifyBillingReconciliation = Effect.fn(
