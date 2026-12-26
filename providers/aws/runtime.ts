@@ -79,15 +79,16 @@ const targetStackRuntime = (
   );
 
 /**
- * A stack can read the outputs of its prerequisites once their layers
- * succeed. A diff reads the last applied outputs. A deployment applies the
- * displayed plan once and saves its outputs for the next stack.
+ * The awsStackLayer function lets a dependent stack read the outputs of
+ * its prerequisites. A diff reads the last saved outputs. A deployment
+ * applies the displayed plan and saves the outputs before the next stack
+ * starts.
  *
- * Share a producer layer across its consumers with Layer.provide. Each stack
- * needs its own runtime because parallel declarations register different
- * resource graphs and can assume roles in different accounts.
+ * Pass the same prerequisite layer to each consumer with Layer.provide.
+ * Effect runs that prerequisite once. Each stack still has its own resource
+ * graph and can assume a role in a different account.
  *
- * @see ../../refs/effect/packages/effect/src/Layer.ts (effectDiscard, provide and fresh)
+ * @see ../../refs/effect/packages/effect/src/Layer.ts (effectDiscard and provide)
  * @see ../../docs/stacks.md (Deploy dependent AWS stacks together)
  */
 export const awsStackLayer = <Output, Error, Requirements>(
@@ -109,6 +110,12 @@ export const awsStackLayer = <Output, Error, Requirements>(
     Match.exhaustive,
   );
 
+  // The awsStackLayer function needs the same Assets instance for the
+  // planner and the Lambda policy. With local provision, LayerMap.make
+  // inherits the stack's memoization map and can reuse the planner's ZIP
+  // when the AWS provider loads the policy during apply.
+  // See ../../refs/effect/packages/effect/src/Effect.ts (provide, options.local)
+  // and ../../refs/effect/packages/effect/src/LayerMap.ts (make).
   return Layer.effectDiscard(
     Effect.gen(function* () {
       const operations = yield* ResourceStackOperations;
@@ -121,8 +128,8 @@ export const awsStackLayer = <Output, Error, Requirements>(
         Match.when("deploy", () => operations.renderPlanThenApply(prepared)),
         Match.exhaustive,
       );
-    }),
-  ).pipe(Layer.provide(Layer.fresh(runtime)));
+    }).pipe(Effect.provide(runtime, { local: true })),
+  );
 };
 
 /**
