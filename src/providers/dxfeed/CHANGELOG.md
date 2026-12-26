@@ -1,8 +1,7 @@
 # Changelog
 
-## 1.0.0 (2026-12-26)
+## 0.0.1 (2026-12-26)
 
+The new `@nomoss/dxfeed-sdk` delivers real-time and historical market data to Effect applications in Node.js and browsers. It supports quotes, trades, candles, option Greeks and market depth over dxLink.
 
-### Features
-
-* **dxfeed:** stream market data and restore subscriptions after reconnects ([ba4f982](https://github.com/Tradedal/nomoss/commit/ba4f982af254225cc7a3ffa7c05d34fdb6476807))
+Applications can request snapshots and run multiple live subscriptions over one authenticated WebSocket. The SDK automatically reconnects and restores active subscriptions after a connection loss.

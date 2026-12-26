@@ -8,5 +8,5 @@
   "src/providers/stripe/client": "0.0.15",
   "src/providers/stripe": "0.0.16",
   "src/providers/tastytrade": "0.0.15",
-  "src/providers/dxfeed": "1.0.0"
+  "src/providers/dxfeed": "0.0.1"
 }

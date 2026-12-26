@@ -2,17 +2,33 @@
 
 ## [0.0.17](https://github.com/Tradedal/nomoss/compare/v0.0.16...v0.0.17) (2026-12-26)
 
+### dxFeed SDK
 
-### Features
+The new `@nomoss/dxfeed-sdk` delivers real-time and historical market data to Effect applications in Node.js and browsers. It supports quotes, trades, candles, option Greeks and market depth over dxLink.
 
-* **aws:** deliver CloudWatch logs to an archive and manage Athena workgroups ([66a948c](https://github.com/Tradedal/nomoss/commit/66a948c4c4ff7c5c7650941b7349033452b10e41))
-* **dxfeed:** stream market data and restore subscriptions after reconnects ([ba4f982](https://github.com/Tradedal/nomoss/commit/ba4f982af254225cc7a3ffa7c05d34fdb6476807))
-* **stacks:** deploy dependent AWS stacks from applied outputs ([417ea50](https://github.com/Tradedal/nomoss/commit/417ea505760b20d6110a4e1c301129d7b5e72dd5))
+Applications can request snapshots and run multiple live subscriptions over one authenticated WebSocket. The SDK automatically reconnects and restores active subscriptions after a connection loss.
 
+### Stack deployments
 
-### Bug Fixes
+Nomoss now deploys dependent AWS stacks in one command. It deploys each shared prerequisite once and uses its saved outputs to plan dependent stacks. Stacks deployed independently can also read outputs from a previous deployment.
 
-* **stack:** correct replacement previews and CloudFront policy requests ([487daf7](https://github.com/Tradedal/nomoss/commit/487daf7bd75ebeb8af6a506a753d236a056f5f1a))
+The CLI now distinguishes required replacements from changes that may qualify for an in-place update once all input values are known.
+
+### Stripe
+
+The Stripe provider now adopts existing products, prices, billing portal configurations and webhooks by ID. Adoption preserves the original Stripe IDs and requires no changes to existing subscriptions or webhook signing secrets.
+
+### AWS provider
+
+- The AWS provider now manages CloudWatch Logs delivery sources, destinations and deliveries. Stacks can route logs from supported AWS resources to an archive.
+- Stacks can create Athena workgroups, configure query settings and enable or disable workgroups. If configuration fails after creation, the next deployment resumes with the existing workgroup.
+- Fixed the "no prepared artifact" error when a dependent stack deploys updated Lambda code from a local directory.
+- CloudFront distribution updates now tolerate changes in the order of aliases and origins while preserving cache behavior priority. Cache and origin request policies no longer send empty lists for unspecified settings.
+
+### AWS SDK
+
+- Fixed a decoding error when CloudFront returns an empty `ContentSecurityPolicy` element in a response headers policy.
+- Fixed a decoding error when AWS returns `{}` for a successful operation that declares no response content.
 
 ## [0.0.16](https://github.com/Tradedal/nomoss/compare/v0.0.15...v0.0.16) (2026-12-23)
 

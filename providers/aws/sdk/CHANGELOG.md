@@ -2,10 +2,7 @@
 
 ## [0.0.17](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.16...aws-sdk-v0.0.17) (2026-12-26)
 
-
-### Bug Fixes
-
-* **cloudfront:** preserve distribution settings and read optional security policies ([aea4ab1](https://github.com/Tradedal/nomoss/commit/aea4ab1b4ce87b63e63548585c6517836d9ca68e))
+Fixed a decoding error when CloudFront returns an empty `ContentSecurityPolicy` element in a response headers policy.
 
 ## [0.0.16](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.15...aws-sdk-v0.0.16) (2026-12-23)
 

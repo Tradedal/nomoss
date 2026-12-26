@@ -2,10 +2,7 @@
 
 ## [0.0.16](https://github.com/Tradedal/nomoss/compare/aws-sdk-core-v0.0.15...aws-sdk-core-v0.0.16) (2026-12-26)
 
-
-### Features
-
-* **aws:** deliver CloudWatch logs to an archive and manage Athena workgroups ([66a948c](https://github.com/Tradedal/nomoss/commit/66a948c4c4ff7c5c7650941b7349033452b10e41))
+Fixed a decoding error when AWS returns `{}` for a successful operation that declares no response content.
 
 ## [0.0.15](https://github.com/Tradedal/nomoss/compare/aws-sdk-core-v0.0.14...aws-sdk-core-v0.0.15) (2026-12-23)
 

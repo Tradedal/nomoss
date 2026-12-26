@@ -2,18 +2,12 @@
 
 ## [0.0.16](https://github.com/Tradedal/nomoss/compare/aws-provider-v0.0.15...aws-provider-v0.0.16) (2026-12-26)
 
+Nomoss now deploys dependent AWS stacks in one command. It deploys each shared prerequisite once and uses its saved outputs to plan dependent stacks. Stacks deployed independently can also read outputs from a previous deployment.
 
-### Features
-
-* **aws:** deliver CloudWatch logs to an archive and manage Athena workgroups ([66a948c](https://github.com/Tradedal/nomoss/commit/66a948c4c4ff7c5c7650941b7349033452b10e41))
-* **stacks:** deploy dependent AWS stacks from applied outputs ([417ea50](https://github.com/Tradedal/nomoss/commit/417ea505760b20d6110a4e1c301129d7b5e72dd5))
-
-
-### Bug Fixes
-
-* **aws:** deploy local Lambda assets through dependent stacks ([817ba70](https://github.com/Tradedal/nomoss/commit/817ba7024203a5cde8e6bf8d00097b2b74645e46))
-* **cloudfront:** preserve distribution settings and read optional security policies ([aea4ab1](https://github.com/Tradedal/nomoss/commit/aea4ab1b4ce87b63e63548585c6517836d9ca68e))
-* **stack:** correct replacement previews and CloudFront policy requests ([487daf7](https://github.com/Tradedal/nomoss/commit/487daf7bd75ebeb8af6a506a753d236a056f5f1a))
+- The AWS provider now manages CloudWatch Logs delivery sources, destinations and deliveries. Stacks can route logs from supported AWS resources to an archive.
+- Stacks can create Athena workgroups, configure query settings and enable or disable workgroups. If configuration fails after creation, the next deployment resumes with the existing workgroup.
+- Fixed the "no prepared artifact" error when a dependent stack deploys updated Lambda code from a local directory.
+- CloudFront distribution updates now tolerate changes in the order of aliases and origins while preserving cache behavior priority. Cache and origin request policies no longer send empty lists for unspecified settings.
 
 ## [0.0.15](https://github.com/Tradedal/nomoss/compare/aws-provider-v0.0.14...aws-provider-v0.0.15) (2026-12-23)
 

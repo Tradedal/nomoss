@@ -1,6 +1,6 @@
 {
   "name": "@nomoss/dxfeed-sdk",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "description": "Stream dxFeed market events over dxLink with Effect.",
   "keywords": [
     "dxfeed",

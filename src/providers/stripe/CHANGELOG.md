@@ -2,10 +2,7 @@
 
 ## [0.0.16](https://github.com/Tradedal/nomoss/compare/stripe-provider-v0.0.15...stripe-provider-v0.0.16) (2026-12-26)
 
-
-### Features
-
-* **stripe:** adopt existing billing resources by ID ([140ad95](https://github.com/Tradedal/nomoss/commit/140ad95ad21908cc633cd60baa885c966f21eb71))
+The Stripe provider now adopts existing products, prices, billing portal configurations and webhooks by ID. Adoption preserves the original Stripe IDs and requires no changes to existing subscriptions or webhook signing secrets.
 
 ## [0.0.15](https://github.com/Tradedal/nomoss/compare/stripe-provider-v0.0.14...stripe-provider-v0.0.15) (2026-12-23)
 
