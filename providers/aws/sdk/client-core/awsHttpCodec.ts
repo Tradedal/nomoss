@@ -34,6 +34,7 @@ import { toRecord } from "effect/http/UrlParams";
 import {
   getEncodeToWithHeadersParts,
   getResponseEncodingSchema,
+  isNoContent,
   type StreamUint8Array,
 } from "effect/http-api/HttpApiSchema";
 import { exhaustive, orElse, tagsExhaustive, value, when } from "effect/Match";
@@ -43,6 +44,8 @@ import {
   map as mapOption,
   match,
 } from "effect/Option";
+import { isObject } from "effect/Predicate";
+import { isEmptyRecord } from "effect/Record";
 import {
   Array as ArraySchema,
   Uint8Array as BytesSchema,
@@ -163,12 +166,17 @@ export const compileAwsResponse = <Output>(
   );
   const decode = decodeUnknownEffect(codec);
   const encodesNull = encoding._tag === "Json" && isNull(toEncoded(codec.ast));
+  const emptyStructure = encodesNull && isNoContent(output.ast);
 
   return (response: HttpClientResponse) =>
     read(response).pipe(
       map((body) =>
         value({ paired, body, encodesNull }).pipe(
           when({ paired: true }, () => ({ body, headers: response.headers })),
+          when(
+            () => emptyStructure && isObject(body) && isEmptyRecord(body),
+            () => null,
+          ),
           when(
             (input) => input.body === undefined && input.encodesNull,
             () => null,
