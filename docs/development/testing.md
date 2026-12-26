@@ -36,7 +36,7 @@ Run the public command with the arguments an operator uses. Check how the comman
 
 ### Nomoss runtime tests
 
-Use the stack or state API to exercise behavior Nomoss owns across providers, such as dependency order, state persistence, or recovery after interruption. Give the runtime controlled provider results and check the resulting plan, saved state, or next operation. The [planner tests](../../tests/unit/core/stack/resourcePlanner.test.ts) and [stack lifecycle tests](../../tests/unit/core/stack/resourceStackLifecycle.test.ts) cover these contracts.
+Use the stack or state API to exercise behavior Nomoss owns across providers. The [planner tests](../../tests/unit/core/stack/resourcePlanner.test.ts) check which actions a deployment requires. The [recovery tests](../../tests/unit/core/stack/resourceStackRecovery.test.ts) check what the next plan retains after a failure. The [progress tests](../../tests/unit/core/stack/resourceStackProgress.test.ts) check what the operator sees as those actions complete.
 
 ### Resource management tests
 
