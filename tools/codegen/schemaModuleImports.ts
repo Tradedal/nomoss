@@ -1,5 +1,6 @@
 import {
   Array as Arr,
+  Effect,
   HashSet,
   Match,
   Option,
@@ -7,7 +8,32 @@ import {
   Record,
   String as Str,
 } from "effect";
-import { Node, type SourceFile, ts } from "ts-morph";
+import { Node, Project, type SourceFile, ts } from "ts-morph";
+
+/**
+ * Both Effect generators emit a namespace import for Schema. The repository
+ * requires generated clients to import Schema by name from effect.
+ *
+ * @see ../../refs/effect/packages/tools/openapi-generator/src/HttpApiTransformer.ts (imports)
+ * @see ../../node_modules/effect/src/Codegen.ts (Module.addSchemas)
+ * @see ../../node_modules/ts-morph/lib/ts-morph.d.ts (ImportDeclaration)
+ */
+export const useEffectBarrel = Effect.fn("SchemaModuleImports.useEffectBarrel")(
+  (source: string) =>
+    Effect.try(() => {
+      const project = new Project({ useInMemoryFileSystem: true });
+      const module = project.createSourceFile("generated.ts", source);
+      const importDeclaration =
+        module.getImportDeclarationOrThrow("effect/Schema");
+
+      importDeclaration
+        .setModuleSpecifier("effect")
+        .removeNamespaceImport()
+        .addNamedImport("Schema");
+
+      return module.getFullText();
+    }),
+);
 
 /**
  * Imports use the schema emitter's allocation of names to files. A reference

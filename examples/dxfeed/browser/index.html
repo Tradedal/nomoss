@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>dxFeed watchlist</title>
+  </head>
+  <body>
+    <h1>dxFeed watchlist</h1>
+    <p>Public dxFeed demo. Quotes may be delayed or unavailable outside trading hours.</p>
+    <button type="button" disabled>Refresh quotes</button>
+    <p role="status">Waiting for quotes…</p>
+    <table>
+      <thead>
+        <tr><th>Symbol</th><th>Bid</th><th>Ask</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <script type="module">
+      import { Effect } from "effect";
+      import { quotes } from "./quotes.ts";
+
+      const refresh = document.querySelector("button");
+      const status = document.querySelector('[role="status"]');
+      const rows = document.querySelector("tbody");
+
+      const loadQuotes = async () => {
+        refresh.disabled = true;
+        status.textContent = "Waiting for quotes…";
+
+        try {
+          const snapshot = await Effect.runPromise(quotes);
+          rows.replaceChildren(...Array.from(
+            snapshot,
+            ([symbol, quote]) => {
+              const row = document.createElement("tr");
+              for (const value of [symbol, quote.bidPrice, quote.askPrice]) {
+                row.insertCell().textContent = String(value ?? "—");
+              }
+              return row;
+            },
+          ));
+          status.textContent = "Quotes received.";
+        } catch (error) {
+          status.textContent = "Could not load quotes. Try refreshing.";
+          console.error(error);
+        } finally {
+          refresh.disabled = false;
+        }
+      };
+
+      refresh.addEventListener("click", loadQuotes);
+      void loadQuotes();
+    </script>
+  </body>
+</html>
