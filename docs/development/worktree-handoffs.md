@@ -1,10 +1,22 @@
 # Branch and worktree handoffs
 
-Every change starts on a named branch. Submit changes to code, documentation and examples through an implementation pull request (PR) so reviewers can inspect the complete diff before it reaches `dev`.
+Each change starts on a named branch. The user can review several branches together on local `dev` in the primary checkout. Changes to `dev` on GitHub require an implementation pull request (PR).
+
+## Review work on local dev
+
+When the user asks to see completed work on the primary checkout's `dev` branch, use local Git history. Skip the fetch and PR steps. Leave all remotes untouched.
+
+Run `git worktree list` to identify the primary checkout and each source branch. Check `git status -sb` in each checkout. Keep unfinished edits in their source worktrees. If the primary checkout has edits that a branch switch or merge would disturb, stop and report the affected files.
+
+In the primary checkout, run `git log --oneline dev..<commit>` for each proposed tip. [Review the commits](commit-message-spec.md#review-commits-before-integration) from all source worktrees together. Check whether separate branches contain parts of the same fix or duplicate a prerequisite. Resolve overlaps on the source branches before you advance `dev`.
+
+Name the source commits and local target. Run `git switch dev`. Use `git merge --ff-only <commit>` when the reviewed commits extend local `dev` in a straight line. For branches that diverge, use `git cherry-pick` to apply the reviewed commits in dependency order. Check status before and after each change to local history.
+
+Run the [relevant checks](testing.md#final-validation) on the combined result. Leave the primary checkout on `dev` and give the user the starting commit, final commit and test results. Keep each source branch available for feedback. If the user later requests a PR, submit the relevant source branch.
 
 ## Create a branch
 
-From the repository root, check which branch owns any local work and fetch the current integration branch. The example uses `dev` and a branch named for a change to the recovery guide. Substitute the target the user names if it differs.
+From the repository root, check which branch owns any local work. For local work, use the agreed base commit already in the checkout. The example below assumes the user authorized remote access and uses `dev` as the base for a change to the recovery guide.
 
 ```sh
 git status -sb
@@ -19,7 +31,7 @@ If a change depends on an open PR, branch from its reviewed commit and target th
 
 ## Implementation pull request
 
-Before you share the branch, review the [code](review-code.md) or [documentation](review-docs.md) and run the [checks for the change](testing.md#final-validation). Inspect the staged diff for unrelated edits, private repository links and credentials. Commit only the files in scope with a [message that describes the result](commit-message-spec.md).
+Before you share the branch, review the [code](review-code.md) or [documentation](review-docs.md) and run the [checks for the change](testing.md#final-validation). Inspect the staged diff for unrelated edits, private repository links and credentials. [Review each commit and the combined change](commit-message-spec.md#review-commits-before-integration) before you push.
 
 When the user asks for a PR, compare the committed work with the target. For the recovery guide, the comparison should contain just the instructions and examples needed to recover the stack.
 
