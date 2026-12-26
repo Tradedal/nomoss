@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.0.15-dev.1](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.15-dev...aws-sdk-v0.0.15-dev.1) (2026-12-26)
+
+
+### Features
+
+* **aws-sdk:** add 22 clients and support S3 Tables PutRows ([bbfdda7](https://github.com/Tradedal/nomoss/commit/bbfdda714f2bc0d393db20e0635a03d4b158a26d))
+* preview and deploy example stacks with the Nomoss CLI ([00d7e11](https://github.com/Tradedal/nomoss/commit/00d7e1198325f4d32ef3ad5f863bf2ed5443138c))
+* refresh AWS, Stripe and Tastytrade SDKs ([d9fa785](https://github.com/Tradedal/nomoss/commit/d9fa7858aafdc8fa6b73d6c1871f66a10978ee4f))
+
+
+### Bug Fixes
+
+* **cloudfront:** preserve distribution settings and read optional security policies ([b2a05aa](https://github.com/Tradedal/nomoss/commit/b2a05aac2029db437e73b3cc4ce826407951fe2c))
+
 ## [0.0.15-dev](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.14-dev...aws-sdk-v0.0.15-dev) (2026-12-17)
 
 
