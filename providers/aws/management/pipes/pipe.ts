@@ -42,6 +42,7 @@ import {
   makeAwsResourceName,
   resolveAwsResourceName,
 } from "../resourceName.js";
+import { containsSettings } from "../resourceRequest.js";
 import { AwsResourceTags } from "../resourceTags.js";
 
 const missing = AwsServiceError.hasCode("NotFoundException");
@@ -136,23 +137,6 @@ const createSettings = Effect.fnUntraced(function* (
     }),
   );
 });
-
-/**
- * DescribePipe includes service defaults in nested settings. A read must
- * contain every requested field, while lists such as filters must match
- * in full so an extra rule cannot silently allow more events.
- *
- * @see ../../../../refs/effect/packages/effect/src/Record.ts (isSubrecordBy)
- */
-const containsSettings = (expected: unknown, actual: unknown): boolean =>
-  Match.value({ expected, actual }).pipe(
-    Match.when(
-      { expected: Predicate.isObject, actual: Predicate.isObject },
-      ({ expected, actual }) =>
-        Record.isSubrecordBy(containsSettings)(expected, actual),
-    ),
-    Match.orElse(({ expected, actual }) => Equal.equals(expected, actual)),
-  );
 
 const updateKeys = Struct.keys(
   Struct.omit(UpdatePipeRequest.fields, [

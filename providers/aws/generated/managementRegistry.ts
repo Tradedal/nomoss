@@ -480,6 +480,23 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:athena:workgroup:create": {
+    resourceType: {
+      provider: "aws",
+      service: "athena",
+      resource: "workgroup",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/athena/workGroup.js");
+      const declaration = await import("./resources/athena/workgroup.js");
+      return {
+        policy: policyModule.AthenaWorkGroupPolicy,
+        schema: declaration.AWSWorkGroupResourceSchema,
+        outputsSchema: declaration.AWSWorkGroupOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:certificatemanager:certificate:create":
     {
       resourceType: {
@@ -2380,6 +2397,67 @@ export const awsManagementCatalog = {
           policy: policyModule.LambdaWebFunctionRevisionPolicy,
           schema: declaration.AWSWebFunctionRevisionResourceSchema,
           outputsSchema: declaration.AWSWebFunctionRevisionOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:logs:delivery:create": {
+    resourceType: {
+      provider: "aws",
+      service: "logs",
+      resource: "delivery",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import(
+        "../management/cloudwatchLogs/delivery.js"
+      );
+      const declaration = await import("./resources/logs/delivery.js");
+      return {
+        policy: policyModule.CloudWatchLogsDeliveryPolicy,
+        schema: declaration.AWSDeliveryResourceSchema,
+        outputsSchema: declaration.AWSDeliveryOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:logs:deliverydestination:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "logs",
+        resource: "deliverydestination",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudwatchLogs/deliveryDestination.js"
+        );
+        const declaration = await import(
+          "./resources/logs/deliverydestination.js"
+        );
+        return {
+          policy: policyModule.CloudWatchLogsDeliveryDestinationPolicy,
+          schema: declaration.AWSDeliveryDestinationResourceSchema,
+          outputsSchema: declaration.AWSDeliveryDestinationOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:logs:deliverysource:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "logs",
+        resource: "deliverysource",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudwatchLogs/deliverySource.js"
+        );
+        const declaration = await import("./resources/logs/deliverysource.js");
+        return {
+          policy: policyModule.CloudWatchLogsDeliverySourcePolicy,
+          schema: declaration.AWSDeliverySourceResourceSchema,
+          outputsSchema: declaration.AWSDeliverySourceOutputsSchema,
         };
       },
     },

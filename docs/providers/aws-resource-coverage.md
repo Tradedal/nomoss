@@ -67,4 +67,5 @@ Declare one replica per region, including the stack's region. All replicas must 
 | Service | Stack support | Deployment limits and update behavior |
 | --- | --- | --- |
 | CloudWatch | Set alarms, combine them into composite alarms and display metrics on dashboards. | Configure metric streams and anomaly detectors outside the stack. |
-| <a id="logs"></a>CloudWatch Logs | Collect logs in groups and streams, extract metrics and forward filtered events to subscribers. | Configure saved queries and account policies separately. |
+| <a id="logs"></a>CloudWatch Logs | Collect logs in groups and streams, extract metrics, forward filtered events to subscribers and connect delivery sources to destinations. | Supply the resource ARN and log type for each delivery source. A new source name or destination ARN replaces the delivery. Manage delivery tags, destination policies, saved queries and account policies separately. |
+| Athena | Create workgroups and manage their state, description and query settings. | Declare settings in `WorkGroupConfiguration`. Athena can retain settings you omit from an update. Manage tags separately and empty the workgroup before deletion. |
