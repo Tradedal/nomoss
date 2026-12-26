@@ -1,6 +1,6 @@
 {
   "name": "@nomoss/aws-http-node",
-  "version": "0.0.13",
+  "version": "0.0.14-dev",
   "description": "Effect HTTP/1 and HTTP/2 transports for applications that call AWS on Node.js.",
   "keywords": [
     "aws",

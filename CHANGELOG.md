@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.0.15-dev.1](https://github.com/Tradedal/nomoss/compare/nomoss-v0.0.15-dev...nomoss-v0.0.15-dev.1) (2026-12-26)
+
+
+### Features
+
+* **aws-sdk:** add 22 clients and support S3 Tables PutRows ([bbfdda7](https://github.com/Tradedal/nomoss/commit/bbfdda714f2bc0d393db20e0635a03d4b158a26d))
+* **aws:** deliver CloudWatch logs to an archive and manage Athena workgroups ([8cf6798](https://github.com/Tradedal/nomoss/commit/8cf67985029b8360075ae6c4a0eed1cd9e1ce5cf))
+* **dxfeed:** stream market data and restore subscriptions after reconnects ([003d24e](https://github.com/Tradedal/nomoss/commit/003d24ee072d6601c10a3378dbadbf1762dc6017))
+* preview and deploy example stacks with the Nomoss CLI ([00d7e11](https://github.com/Tradedal/nomoss/commit/00d7e1198325f4d32ef3ad5f863bf2ed5443138c))
+* refresh AWS, Stripe and Tastytrade SDKs ([d9fa785](https://github.com/Tradedal/nomoss/commit/d9fa7858aafdc8fa6b73d6c1871f66a10978ee4f))
+* **stacks:** deploy dependent AWS stacks from applied outputs ([4a2b7d6](https://github.com/Tradedal/nomoss/commit/4a2b7d6b955f2aae6746e247730ca071ae9a6072))
+* update AWS, Stripe and Tastytrade SDK coverage for Nomoss 0.0.16 ([bca1a70](https://github.com/Tradedal/nomoss/commit/bca1a70a0eee940dbf3b92ffd60fe0908cc87206))
+
+
+### Bug Fixes
+
+* **stack:** correct replacement previews and CloudFront policy requests ([ae5f402](https://github.com/Tradedal/nomoss/commit/ae5f4026896d1e48ca26623b146bd477655e114f))
+
 ## 0.0.16 (unreleased)
 
 ### Breaking changes in the AWS SDK

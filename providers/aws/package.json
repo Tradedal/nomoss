@@ -1,6 +1,6 @@
 {
   "name": "@nomoss/aws-provider",
-  "version": "0.0.15-dev",
+  "version": "0.0.15-dev.1",
   "description": "Declare and manage supported AWS resources in a Nomoss stack.",
   "keywords": [
     "aws",
