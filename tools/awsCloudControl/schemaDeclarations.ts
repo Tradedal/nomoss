@@ -70,6 +70,7 @@ export const awsSchemaConstructors = {
   awsXmlList: xml("awsXmlList"),
   awsXmlMap: xml("awsXmlMap"),
   awsXmlNamespace: xml("awsXmlNamespace"),
+  awsXmlOptionalStructure: xml("awsXmlOptionalStructure"),
   awsXmlStruct: xml("awsXmlStruct"),
   optionalRestJsonMember: {
     kind: "call",

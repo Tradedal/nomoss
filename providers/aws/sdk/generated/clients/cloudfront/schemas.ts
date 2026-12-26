@@ -4,6 +4,7 @@
 import {
   awsXmlEmptyStructure,
   awsXmlList,
+  awsXmlOptionalStructure,
   awsXmlStruct,
 } from "@nomoss/aws-sdk/rest-xml-codecs";
 import { apply } from "effect/Function";
@@ -6264,7 +6265,7 @@ export const ResponseHeadersPolicySecurityHeadersConfig =
         FrameOptions: optionalKey(ResponseHeadersPolicyFrameOptions),
         ReferrerPolicy: optionalKey(ResponseHeadersPolicyReferrerPolicy),
         ContentSecurityPolicy: optionalKey(
-          ResponseHeadersPolicyContentSecurityPolicy,
+          awsXmlOptionalStructure(ResponseHeadersPolicyContentSecurityPolicy),
         ),
         ContentTypeOptions: optionalKey(
           ResponseHeadersPolicyContentTypeOptions,

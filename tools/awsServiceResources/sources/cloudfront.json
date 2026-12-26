@@ -5,6 +5,9 @@
     "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "8e184abfc9b9e32459d83ee630587b14d86dddd2a5900d3747739cb6212fd3be",
     "serviceId": "com.amazonaws.cloudfront#Cloudfront2020_05_31",
+    "emptyXmlAsAbsent": {
+      "ResponseHeadersPolicySecurityHeadersConfig": ["ContentSecurityPolicy"]
+    },
     "corrections": [
       {
         "id": "cloudfront-distribution-summary-http-version",

@@ -105,6 +105,7 @@ export class AwsServiceClientGeneration extends Context.Service<AwsServiceClient
           source.smithy.serviceId,
           serviceName,
           packageName,
+          source.smithy.emptyXmlAsAbsent,
         );
       });
 
@@ -138,6 +139,7 @@ export class AwsServiceClientGeneration extends Context.Service<AwsServiceClient
           source.smithy.serviceId,
           serviceName,
           packageName,
+          source.smithy.emptyXmlAsAbsent,
         );
         return { manifest, client };
       });
