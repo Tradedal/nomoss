@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.16](https://github.com/Tradedal/nomoss/compare/aws-sdk-core-v0.0.15...aws-sdk-core-v0.0.16) (2026-12-26)
+
+Fixed a decoding error when AWS returns `{}` for a successful operation that declares no response content.
+
 ## [0.0.15](https://github.com/Tradedal/nomoss/compare/aws-sdk-core-v0.0.14...aws-sdk-core-v0.0.15) (2026-12-23)
 
 S3 Tables requests now use the AWS account in the table ARN. For `PutRows` and `GetChannel`, the client builds the regional service URL from that account and checks that the ARN matches the configured region and AWS partition.

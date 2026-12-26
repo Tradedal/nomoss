@@ -1,6 +1,6 @@
 {
   "name": "@nomoss/aws-sdk-core",
-  "version": "0.0.15",
+  "version": "0.0.16",
   "description": "Shared Effect services for AWS signing, request encoding, and runtime configuration.",
   "keywords": [
     "aws",
