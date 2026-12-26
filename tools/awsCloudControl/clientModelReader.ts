@@ -215,6 +215,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
         project: boolean,
         protocol: "restXml" | "awsQuery" | "ec2Query",
         form: boolean,
+        emptyXmlAsAbsent: readonly string[] = [],
       ): SchemaRepresentation.Representation =>
         Match.value({ schema, form }).pipe(
           Match.when(
@@ -332,6 +333,15 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                           ),
                         ]),
                       ),
+                      Match.when(
+                        () =>
+                          protocol === "restXml" &&
+                          field.isOptional &&
+                          fieldType._tag === "Reference" &&
+                          emptyXmlAsAbsent.includes(String(field.name)),
+                        () =>
+                          xmlCodec(fieldType, "awsXmlOptionalStructure", []),
+                      ),
                       Match.orElse(() => fieldType),
                     );
 
@@ -397,6 +407,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
           definitions: JsonSchema.Definitions,
           operations: ReadonlyArray<AwsOpenApiInvocation>,
           memberTraits: ReturnType<typeof xml.memberTraitsReader>,
+          emptyXmlAsAbsent: Readonly<Record<string, readonly string[]>>,
         ) {
           const restJsonBlobs = Record.fromEntries(
             Arr.flatMap(operations, ({ input, output, rest, eventStream }) =>
@@ -641,6 +652,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                           HashSet.has(xmlProjections, name),
                           protocol,
                           form,
+                          emptyXmlAsAbsent[name],
                         ),
                       ),
                     ),
@@ -739,7 +751,10 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
        * disagree about the service configuration or a shared component.
        */
       const readClientModel = Effect.fn("AwsClientModelReader.readClientModel")(
-        function* (documents: ReadonlyArray<OpenApiSpecification>) {
+        function* (
+          documents: ReadonlyArray<OpenApiSpecification>,
+          emptyXmlAsAbsent: Readonly<Record<string, readonly string[]>> = {},
+        ) {
           const providerDocuments = yield* Effect.forEach(
             documents,
             (document) =>
@@ -809,6 +824,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             definitions,
             operations,
             memberTraits,
+            emptyXmlAsAbsent,
           );
           const readDocument = xml.documentReader(memberTraits, importedRoots);
 

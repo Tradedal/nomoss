@@ -30,6 +30,17 @@ export const AwsServiceResourceManifest = Schema.Struct({
         Schema.NonEmptyArray(Schema.NonEmptyString),
       ),
       corrections: Schema.optionalKey(Schema.Array(SourceCorrection)),
+      /**
+       * Some services send an empty XML element for an absent optional
+       * structure. Scope each exception to its parent and member so other
+       * uses of the same shape still require their modeled fields.
+       */
+      emptyXmlAsAbsent: Schema.optionalKey(
+        Schema.Record(
+          Schema.NonEmptyString,
+          Schema.NonEmptyArray(Schema.NonEmptyString),
+        ),
+      ),
     }),
   ),
   cloudFormation: SpecificationFile.pipe(
