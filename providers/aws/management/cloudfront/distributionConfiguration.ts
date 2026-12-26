@@ -6,9 +6,11 @@ import {
   Equal,
   Match,
   Option,
+  Order,
   Predicate,
   Record,
   Schema,
+  Struct,
 } from "effect";
 import type { AWSDistributionRequest } from "../../generated/resources/cloudfront/distribution.js";
 
@@ -120,16 +122,23 @@ const behavior = <A extends Behavior>(value: A, standard: boolean) => {
   });
 };
 
+// UpdateDistribution requires the timeouts that CloudFront fills in on creation.
+// See refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json
+// (CustomOriginConfig and S3OriginConfig).
 const customOrigin = ({
   OriginSSLProtocols,
   HTTPPort = 80,
   HTTPSPort = 443,
+  OriginReadTimeout = 30,
+  OriginKeepaliveTimeout = 5,
   ...configuration
 }: NonNullable<Origin["CustomOriginConfig"]>) =>
   defined({
     ...configuration,
     HTTPPort,
     HTTPSPort,
+    OriginReadTimeout,
+    OriginKeepaliveTimeout,
     OriginSslProtocols: items(OriginSSLProtocols),
   });
 
@@ -156,6 +165,7 @@ const origin = ({
       (origin) => ({
         ...origin,
         OriginAccessIdentity: origin.OriginAccessIdentity ?? "",
+        OriginReadTimeout: origin.OriginReadTimeout ?? 30,
       }),
     ).pipe(Option.getOrUndefined),
   });
@@ -272,7 +282,18 @@ export const distributionConfiguration = Effect.fn(
       Aliases: items(Aliases ?? CNAMEs),
       Origins: withItems(Arr.map(Origins ?? legacyOrigins(config), origin)),
       CacheBehaviors: items(secondaryBehaviors),
-      CustomErrorResponses: items(CustomErrorResponses),
+      CustomErrorResponses: items(
+        Option.fromUndefinedOr(CustomErrorResponses).pipe(
+          Option.map(
+            Arr.map((response) => ({
+              ResponsePagePath: "",
+              ResponseCode: "",
+              ...response,
+            })),
+          ),
+          Option.getOrUndefined,
+        ),
+      ),
       DefaultCacheBehavior: behavior(DefaultCacheBehavior, standard),
       IsIPV6Enabled: IPV6Enabled,
       Logging: logging,
@@ -286,14 +307,7 @@ export const distributionConfiguration = Effect.fn(
 const isObject = Schema.is(Schema.JsonObject);
 const isArray = Schema.is(Schema.Array(Schema.Json));
 
-/**
- * CloudFront returns default values for omitted fields such as origin
- * timeouts and viewer settings. Require each declared value in the provider
- * observation and keep the length and order of declared lists.
- *
- * @see ../../../../refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (DistributionConfig and GetDistributionConfig)
- */
-export const distributionConfigurationMatches = (
+const declaredValuesMatch = (
   expected: Schema.Json,
   actual: Schema.Json,
 ): boolean =>
@@ -304,7 +318,7 @@ export const distributionConfigurationMatches = (
         isArray(actual) &&
         wanted.length === actual.length &&
         Arr.every(wanted, (entry, index) =>
-          distributionConfigurationMatches(entry, actual[index]),
+          declaredValuesMatch(entry, actual[index]),
         ),
     ),
     Match.when(
@@ -314,11 +328,46 @@ export const distributionConfigurationMatches = (
         isObject(wanted) &&
         Record.every<string, Schema.Json>(wanted, (entry, key) =>
           Record.get<string, Schema.Json>(actual, key).pipe(
-            Option.exists((value) =>
-              distributionConfigurationMatches(entry, value),
-            ),
+            Option.exists((value) => declaredValuesMatch(entry, value)),
           ),
         ),
     ),
     Match.orElse((wanted) => Equal.equals(wanted, actual)),
+  );
+
+const byOriginId = Order.mapInput(
+  Order.String,
+  (origin: CloudFront.Origin) => origin.Id,
+);
+
+const orderedConfiguration = (config: CloudFront.DistributionConfig) =>
+  Struct.evolve(config, {
+    Aliases: (aliases) =>
+      Option.fromUndefinedOr(aliases).pipe(
+        Option.map((value) =>
+          Struct.evolve(value, {
+            Items: (items) => Arr.sort(items ?? [], Order.String),
+          }),
+        ),
+        Option.getOrUndefined,
+      ),
+    Origins: (origins) =>
+      Struct.evolve(origins, { Items: Arr.sort(byOriginId) }),
+  });
+
+/**
+ * CloudFront returns aliases and origins in service order. Each behavior
+ * selects its origin by ID. Cache behaviors retain their order because the first
+ * matching path wins. AWS also supplies defaults for omitted settings.
+ *
+ * @see ../../../../refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (Origin.Id and CacheBehavior.PathPattern)
+ * @see ../../../../refs/effect/packages/effect/src/Order.ts (mapInput)
+ */
+export const distributionConfigurationMatches = (
+  expected: CloudFront.DistributionConfig,
+  actual: CloudFront.DistributionConfig,
+) =>
+  declaredValuesMatch(
+    orderedConfiguration(expected),
+    orderedConfiguration(actual),
   );
