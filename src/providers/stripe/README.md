@@ -89,6 +89,14 @@ const runtime = stackCommandRuntimeLayer.pipe(
 await Effect.runPromise(program.pipe(Effect.provide(runtime)));
 ```
 
+## Adopt existing billing resources
+
+Import `adoptStripeResource` from `@nomoss/stripe-provider`. Call it inside the declaration with an existing Product, Price, billing portal configuration or webhook ID. For example, after declaring `membership`, use `yield* adoptStripeResource(membership, productId)`. The monthly price still refers to `membership`.
+
+Review the first diff for an adoption action on each existing object. On apply the provider reads Stripe using the selected account and mode. Nomoss checks the returned ID and records ownership. Keep the same selection on later deployments. Reconciliation uses the same reader to refresh the saved identity.
+
+Stripe supplies a webhook signing secret only when it creates the webhook. An adopted webhook continues using the secret held by its receiver.
+
 ## Review the Stripe deployment plan
 
 Run the program with a placeholder key to review the plan before you connect to your sandbox. The provider reads `STRIPE_API_KEY` at startup, but `renderDiff` only reads your declaration and local state.
