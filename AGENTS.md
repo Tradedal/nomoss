@@ -148,11 +148,21 @@ Write every development task as a Markdown checklist item.
 
 ## Git and operations
 
+### Commit quality is required before integration
+
+Plan commits around the results the user will review. Read the staged changes, pending edits and earlier commits for the same task together. Keep each complete result in one commit. A change of file, package or commit scope alone never warrants another commit.
+
+Apply the [commit review requirements](docs/development/commit-message-spec.md#review-commits-before-integration) before you hand off work or advance `dev` or `main`. Stop if the reviewer must piece one result together across commits or a maintainer would have to revert unrelated work. Correct the unpublished source branch and review it again.
+
+### Branches and publication
+
 Start each change on a named branch from the current `origin/dev` or the integration branch the user specifies. Follow [Branch and worktree handoffs](docs/development/worktree-handoffs.md) for all changes, including documentation, guides, READMEs, examples and media. Inspect status before and after you change history. Keep review and validation fixes on the same branch.
 
 Stage only the requested files. Commit and push within the user's authorization. A request to open a pull request (PR) authorizes you to commit the scoped work and push its branch. Open an implementation PR against `dev` by default. Stop with the PR open when the user asks for review.
 
-Integrate changes into `dev` and `main` only through reviewed PRs with passing checks and authorization to merge. Direct pushes and local integration merges into either branch are prohibited. Name the source and target before you merge. Follow the [release procedure](docs/operations/releasing.md) for preview publication and stable promotion. Release approval preserves the implementation PR requirement.
+When the user asks to review completed work on the primary checkout's local `dev` branch, [apply the reviewed commits locally](docs/development/worktree-handoffs.md#review-work-on-local-dev). Leave the primary checkout on `dev` for feedback. A local review authorizes no remote operations.
+
+Update `dev` and `main` on GitHub only through reviewed PRs with passing checks and authorization to merge. Never push directly to either branch or merge locally into `main`. Name the source and target before you merge. Follow the [release procedure](docs/operations/releasing.md) for preview publication and stable promotion. Release approval preserves the implementation PR requirement.
 
 Follow the [progress guidance](docs/development/worktree-handoffs.md#report-progress) when you report agent work. Record handoffs in the active tracker and leave closed trackers unchanged.
 
@@ -162,7 +172,7 @@ Preserve staged and unstaged work. Restore or revert only exact files whose repl
 
 Create or use a `git worktree` only on explicit user request or approval. When one checkout contains mixed scoped work, keep the original checkout untouched as the recovery checkout and create one worktree per approved target branch with a separate index.
 
-Each worktree shares the repository's branch history. Hand off the committed branch through its PR. Keep the branch available until the PR merges.
+Each worktree shares the repository's branch history. Keep the source branches available for feedback and any subsequent PRs.
 
 ## Development annotations
 
