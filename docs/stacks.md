@@ -48,7 +48,9 @@ The callback reads `queue.QueueUrl` synchronously from the entity's applied reco
 
 ### Read an output from a separate deployment
 
-Use `ResourceStateStore.loadOutputs` when the producer has its own release schedule. Each reader sees one snapshot of the producer's applied values. Import the resource and output schemas from the same provider module.
+Suppose an `api` stack creates a Lambda function URL and a separate `website` stack needs that URL for its configuration. You can deploy the website whenever its content changes, even if the API stays the same.
+
+Deploy `api` first. Nomoss saves the URL under the resource's logical ID, `ApiUrl`. In the website declaration, run the following Effect to read `FunctionUrl` from that saved record. The website needs access to the API stack's state. It does not need to redeploy the API.
 
 ```ts
 import { AWSUrlOutputsSchema, AWSUrlResourceSchema } from "@nomoss/aws-provider/resources/lambda/url";
@@ -62,22 +64,26 @@ const functionUrl = Effect.gen(function* () {
 });
 ```
 
-Supply the producer's project root to `localState` when the consumer starts in another directory. A logical ID that belongs to a different resource type fails with `ResourceEntityTypeMismatch`. Deploy the producer first and prepare the consumer again after a replacement.
+With local storage, pass the API project's root directory to `localState` if you run the website deployment from another directory. Nomoss looks for the saved stack under `.nomoss/state` in that project.
+
+The reader returned by `loadOutputs("api")` sees the values saved at the time of the call. If an API deployment replaces the URL, prepare the website again to read the new value. Import both schemas from the same resource module. If `ApiUrl` identifies a different resource type, the read fails with `ResourceEntityTypeMismatch`.
 
 ### Deploy dependent AWS stacks together
 
-Use `awsStackLayer` from `@nomoss/aws-provider` to run each stack with its own target and bootstrap role. A consumer reads the producer's saved outputs when its declaration runs. Share the same producer layer across consumers so Effect deploys it once.
+When you deploy both stacks in one command, the website must wait for the API to save its URL. Use `awsStackLayer` from `@nomoss/aws-provider` for each stack and pass the API layer to `Layer.provide` on the website layer.
 
 ```ts
-const storage = awsStackLayer(storageStack, "deploy");
+const api = awsStackLayer(apiStack, "deploy");
 const website = awsStackLayer(websiteStack, "deploy").pipe(
-  Layer.provide(storage),
+  Layer.provide(api),
 );
 
-const release = Layer.build(website).pipe(Effect.scoped);
+const deploy = Layer.build(website).pipe(Effect.scoped);
 ```
 
-Provide the state and asset services that the declarations require. Use `"diff"` on every layer to preview against the current saved state. During deployment each consumer plans against the outputs its prerequisites just saved. A failed prerequisite stops the consumer. Correct the failure and run the release again to resume from saved state.
+Supply the state and asset services that the declarations require. When you run `deploy`, Nomoss prepares the website plan after the API deployment succeeds. If the API deployment fails, the website deployment never starts. If several stacks need the API, pass the same `api` layer to each so Effect deploys it once.
+
+To preview both plans, use `"diff"` on both layers. The website preview reads the last saved URL. It cannot show a URL that AWS has yet to assign.
 
 ### Missing resource outputs
 
