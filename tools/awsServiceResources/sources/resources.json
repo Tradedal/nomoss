@@ -1944,6 +1944,46 @@
       ]
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-athena-workgroup.json",
+      "management": {
+        "module": "athena/workGroup",
+        "export": "AthenaWorkGroupPolicy"
+      },
+      "stableOutputsOnUpdate": ["Name"],
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "6dba6a3ca0d87face7cc58244e07ff631d8559e9ec504a62cd0794822b709e31"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-delivery.json",
+      "management": {
+        "module": "cloudwatchLogs/delivery",
+        "export": "CloudWatchLogsDeliveryPolicy"
+      },
+      "stableOutputsOnUpdate": ["Arn", "DeliveryId"],
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "0c2f896cf5bc7025c400d636e87cc5e07d0a81ca11c2dbc102109e8e1a6defd4"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-deliverydestination.json",
+      "management": {
+        "module": "cloudwatchLogs/deliveryDestination",
+        "export": "CloudWatchLogsDeliveryDestinationPolicy"
+      },
+      "stableOutputsOnUpdate": ["Name", "Arn"],
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "32ed27c8dff985a9ffbc8abb82d2d1cceb764ed592730b278e5c10c39db6830c"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-deliverysource.json",
+      "management": {
+        "module": "cloudwatchLogs/deliverySource",
+        "export": "CloudWatchLogsDeliverySourcePolicy"
+      },
+      "stableOutputsOnUpdate": ["Name", "Arn"],
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "6c664503a2b7f10701ce4f6b4fb3771116c1d67f3bc9c4c43c1640f9f27bd780"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-loggroup.json",
       "management": {
         "module": "cloudwatchLogs/logGroup",
@@ -2755,6 +2795,32 @@
     }
   ],
   "relationshipOverrides": {
+    "AWS::Logs::Delivery": {
+      "relationships": {
+        "DeliverySourceName": [
+          {
+            "cloudformationType": "AWS::Logs::DeliverySource",
+            "propertyPath": "/properties/Name"
+          }
+        ],
+        "DeliveryDestinationArn": [
+          {
+            "cloudformationType": "AWS::Logs::DeliveryDestination",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
+    "AWS::Logs::DeliveryDestination": {
+      "relationships": {
+        "DestinationResourceArn": [
+          {
+            "cloudformationType": "AWS::S3::Bucket",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
     "AWS::CloudFront::ConnectionFunction": {
       "relationships": {
         "ConnectionFunctionConfig/KeyValueStoreAssociations/KeyValueStoreARN": [

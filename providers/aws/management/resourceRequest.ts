@@ -1,4 +1,29 @@
-import { Effect, Record, Schema, String as Str, Struct } from "effect";
+import {
+  Effect,
+  Equal,
+  Match,
+  Predicate,
+  Record,
+  Schema,
+  String as Str,
+  Struct,
+} from "effect";
+
+/**
+ * AWS can return defaults alongside the requested nested settings.
+ * Each declared field must match the live value before a write is confirmed.
+ *
+ * @see ../../../refs/effect/packages/effect/src/Record.ts (isSubrecordBy)
+ */
+export const containsSettings = (expected: unknown, actual: unknown): boolean =>
+  Match.value({ expected, actual }).pipe(
+    Match.when(
+      { expected: Predicate.isObject, actual: Predicate.isObject },
+      ({ expected, actual }) =>
+        Record.isSubrecordBy(containsSettings)(expected, actual),
+    ),
+    Match.orElse(({ expected, actual }) => Equal.equals(expected, actual)),
+  );
 
 /**
  * The resourceRequest helper lets a policy decode stack properties with
