@@ -80,6 +80,9 @@ refs/
 !/src/providers/tastytrade/package.json
 !/src/providers/tastytrade/tsconfig.build.json
 /src/providers/tastytrade/dist/
+!/src/providers/dxfeed/package.json
+!/src/providers/dxfeed/tsconfig.build.json
+/src/providers/dxfeed/dist/
 !/providers/aws/sdk/tsconfig.sdk-types.0.json
 !/providers/aws/sdk/tsconfig.sdk-types.1.json
 !/providers/aws/sdk/tsconfig.sdk-types.2.json

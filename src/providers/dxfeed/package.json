@@ -1,0 +1,49 @@
+{
+  "name": "@nomoss/dxfeed-sdk",
+  "version": "0.0.0",
+  "description": "Stream dxFeed market events over dxLink with Effect.",
+  "keywords": [
+    "dxfeed",
+    "dxlink",
+    "market-data",
+    "effect"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tradedal/nomoss.git",
+    "directory": "src/providers/dxfeed"
+  },
+  "files": [
+    "*.ts",
+    "generated/**/*.ts",
+    "dist/*.js",
+    "dist/generated/**/*.js"
+  ],
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "prepack": "tsc --project tsconfig.build.json"
+  },
+  "devDependencies": {
+    "effect": "4.2.1",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "effect": "4.2.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./index.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  }
+}

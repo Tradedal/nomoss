@@ -25,6 +25,12 @@ Core saves the planned action and confirmed identity. Each provider policy defin
 
 ## Tasks
 
+### Support TypeScript consumers with exact optional properties
+
+- [ ] Make `nomoss/core` compile with TypeScript 7.1.2, `strict: true` and `exactOptionalPropertyTypes: true`. In Nomoss 0.0.16, [Delete and Destroy](../src/core/stack/resourceStackLifecycle.ts#L671) both pass `pendingUpdate` explicitly. When there is no unfinished update, the value is `undefined`. [ResourceRemoval](../src/core/resource/lifecycle.ts#L68) permits omission but requires a `ResourceNode` whenever the property is present. TypeScript reports TS2379 at lines 671 and 674.
+
+The declaration compiles with those settings when it uses `readonly pendingUpdate?: ResourceNode | undefined`. Preserve the pending node during recovery because [IAM role removal](../providers/aws/management/iam/role.ts#L648) uses it to identify policies attached by an interrupted update. Verify the published package in a TypeScript project with those compiler settings.
+
 ### Recover interrupted changes
 
 A retry should finish the original change without creating another object or touching a resource the stack does not own.

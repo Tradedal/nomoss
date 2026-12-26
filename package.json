@@ -14,6 +14,7 @@
     "format:staged": "biome check --write --staged --no-errors-on-unmatched",
     "generate:aws-resources": "tsx tools/compileAwsServiceResourceDeclarations.ts",
     "generate:aws-credential-clients": "tsx tools/compileAwsCredentialClients.ts",
+    "generate:dxfeed-client": "node --import tsx tools/compileDxFeedClient.ts",
     "generate:stripe-client": "tsx tools/compileStripeClient.ts",
     "generate:tastytrade-client": "node --import tsx tools/compileTastytradeClient.ts",
     "lint": "biome lint --reporter=summary",
@@ -28,6 +29,7 @@
     "projen": "tsx .projenrc.ts"
   },
   "devDependencies": {
+    "@asyncapi/parser": "3.6.6",
     "@aws-cdk/cli-plugin-contract": "2.182.2",
     "@aws-cdk/service-spec-importers": "0.0.145",
     "@aws-cdk/service-spec-types": "0.0.289",
@@ -45,6 +47,7 @@
     "@nomoss/aws-provider": "workspace:*",
     "@nomoss/aws-sdk": "workspace:*",
     "@nomoss/aws-sdk-core": "workspace:*",
+    "@nomoss/dxfeed-sdk": "workspace:*",
     "@nomoss/stripe-provider": "workspace:*",
     "@nomoss/stripe-sdk": "workspace:*",
     "@nomoss/tastytrade-sdk": "workspace:*",
@@ -55,6 +58,7 @@
     "constructs": "^10.0.0",
     "effect": "4.2.1",
     "esbuild": "^0.27.0",
+    "msw": "2.14.6",
     "projen": "^0.98.34",
     "redis": "^6.3.1",
     "semver": "^7.7.3",
@@ -184,7 +188,8 @@
     "providers/aws",
     "src/providers/stripe/client",
     "src/providers/stripe",
-    "src/providers/tastytrade"
+    "src/providers/tastytrade",
+    "src/providers/dxfeed"
   ],
   "files": [
     "/README.md",

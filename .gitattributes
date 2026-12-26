@@ -45,6 +45,8 @@
 /providers/aws/tsconfig.build.json linguist-generated
 /release-please-config.dev.json linguist-generated
 /release-please-config.json linguist-generated
+/src/providers/dxfeed/package.json linguist-generated
+/src/providers/dxfeed/tsconfig.build.json linguist-generated
 /src/providers/stripe/client/package.json linguist-generated
 /src/providers/stripe/client/tsconfig.build.json linguist-generated
 /src/providers/stripe/package.json linguist-generated
