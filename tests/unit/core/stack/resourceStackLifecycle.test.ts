@@ -2,7 +2,11 @@ import { NodeFileSystem, NodePath } from "@effect/platform-node";
 import { assert, describe, it } from "@effect/vitest";
 import { AWSUserResourceSchema } from "@nomoss/aws-provider/resources/iam/user";
 import { AWSRecordSet } from "@nomoss/aws-provider/resources/route53/recordset";
-import { AWSQueue } from "@nomoss/aws-provider/resources/sqs/queue";
+import {
+  AWSQueue,
+  AWSQueueOutputsSchema,
+  AWSQueueResourceSchema,
+} from "@nomoss/aws-provider/resources/sqs/queue";
 import {
   Array as Arr,
   ConfigProvider,
@@ -1681,7 +1685,7 @@ const schedulingRuntime = (rejectSource: boolean) =>
 
 describe("Resource dependencies during apply", () => {
   it.effect(
-    "Apply records the dependent queue's URL before the provider confirms an unrelated queue",
+    "A dependent queue is available during apply and consumers need a fresh snapshot for queues confirmed later",
     () =>
       Effect.gen(function* () {
         const operations = yield* ResourceStackOperations;
@@ -1709,8 +1713,27 @@ describe("Resource dependencies during apply", () => {
         );
 
         const pending = yield* state.loadSnapshot("ready-resource");
+        const before = yield* state.loadOutputs("ready-resource");
+
         yield* Deferred.succeed(response, undefined);
         const applied = yield* Fiber.join(deployment);
+
+        const after = yield* state.loadOutputs("ready-resource");
+        const missing = yield* before(
+          "Independent",
+          AWSQueueResourceSchema,
+          AWSQueueOutputsSchema,
+          "QueueUrl",
+        ).pipe(Effect.flip);
+        const available = yield* after(
+          "Independent",
+          AWSQueueResourceSchema,
+          AWSQueueOutputsSchema,
+          "QueueUrl",
+        );
+
+        assert.strictEqual(missing._tag, "ResourceOutputResolutionMissing");
+        assert.strictEqual(available, "https://sqs.example/Independent");
 
         assert.isTrue(Option.isSome(completed));
         assert.nestedPropertyVal(

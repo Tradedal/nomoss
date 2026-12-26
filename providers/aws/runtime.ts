@@ -1,8 +1,12 @@
 import { awsClientLayer } from "@nomoss/aws-sdk-core";
 import { AwsRegion } from "@nomoss/aws-sdk-core/config";
-import { Data, Effect, Layer, Option, Schema } from "effect";
+import { Data, Effect, Layer, Match, Option, Schema } from "effect";
 import { Command } from "effect/cli";
 import { stackCommandRuntimeLayer, stackCommands } from "nomoss/cli";
+import {
+  ResourceStackDeclarationFailed,
+  ResourceStackOperations,
+} from "nomoss/core";
 import { resourceStackRuntimeLayer } from "nomoss/core/runtime/stackRuntimeLayer";
 import { providerResourceCommandPolicyLayerLive } from "nomoss/providers/commands";
 import { AwsTarget, awsTargetClientLayer } from "./awsBootstrap.js";
@@ -73,6 +77,53 @@ const targetStackRuntime = (
     Layer.provideMerge(awsProviderLayer),
     Layer.provideMerge(awsTargetClientLayer(input, role, capability)),
   );
+
+/**
+ * A stack can read the outputs of its prerequisites once their layers
+ * succeed. A diff reads the last applied outputs. A deployment applies the
+ * displayed plan once and saves its outputs for the next stack.
+ *
+ * Share a producer layer across its consumers with Layer.provide. Each stack
+ * needs its own runtime because parallel declarations register different
+ * resource graphs and can assume roles in different accounts.
+ *
+ * @see ../../refs/effect/packages/effect/src/Layer.ts (effectDiscard, provide and fresh)
+ * @see ../../docs/stacks.md (Deploy dependent AWS stacks together)
+ */
+export const awsStackLayer = <Output, Error, Requirements>(
+  stack: {
+    readonly name: string;
+    readonly resources: Effect.Effect<() => Output, Error, Requirements>;
+    readonly target: typeof AwsTarget.Encoded;
+    readonly bootstrap?: "assets";
+  },
+  operation: "diff" | "deploy",
+) => {
+  const runtime = Match.value(operation).pipe(
+    Match.when("diff", () =>
+      targetStackRuntime(stack.target, "lookup", "roles"),
+    ),
+    Match.when("deploy", () =>
+      targetStackRuntime(stack.target, "deploy", stack.bootstrap ?? "roles"),
+    ),
+    Match.exhaustive,
+  );
+
+  return Layer.effectDiscard(
+    Effect.gen(function* () {
+      const operations = yield* ResourceStackOperations;
+      const prepared = yield* operations
+        .Stack(stack.name, stack.resources)
+        .pipe(ResourceStackDeclarationFailed.forStack(stack.name));
+
+      yield* Match.value(operation).pipe(
+        Match.when("diff", () => operations.renderDiff(prepared)),
+        Match.when("deploy", () => operations.renderPlanThenApply(prepared)),
+        Match.exhaustive,
+      );
+    }),
+  ).pipe(Layer.provide(Layer.fresh(runtime)));
+};
 
 /**
  * The withAwsStackCommands function uses the bootstrapped lookup role for

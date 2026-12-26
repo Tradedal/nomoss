@@ -10,10 +10,11 @@ import {
   Match,
   Option,
   Order,
+  Path,
   Predicate,
   Record,
   Ref,
-  type Schema,
+  Schema,
   Semaphore,
   String as Str,
   Stream,
@@ -21,9 +22,13 @@ import {
 import { KeyValueStore } from "effect/persistence";
 import {
   type DependencyEdge,
+  ResourceEntityTypeMismatch,
   type ResourceKey,
   type ResourceNode,
   type ResourceOperation,
+  ResourceOutputResolutionMissing,
+  type ResourceType,
+  ResourceTypeSchema,
   resourceGeneration,
   resourceInstanceKey,
 } from "../resource/model.js";
@@ -314,6 +319,67 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
           const resources: ReadonlyArray<ResourceNode> = snapshot.resources;
 
           return resources;
+        },
+      );
+
+      /**
+       * Each reader sees one snapshot of the producer's applied outputs.
+       * Load another snapshot after the producer deploys a replacement.
+       * Supply both schemas from the same resource module. The reader checks
+       * the saved resource type before it validates the outputs. Schema.toType
+       * accepts the values the provider already decoded.
+       *
+       * @see ../../../refs/effect/packages/effect/src/Schema.ts (toType and toEquivalence)
+       */
+      const loadOutputs = Effect.fn("ResourceStateStore.loadOutputs")(
+        function* (stack: string) {
+          const resources = yield* loadResources(stack);
+
+          return Effect.fn("ResourceStateStore.readOutput")(function* <
+            Outputs extends Schema.Schema<unknown>,
+            Key extends keyof Outputs["Type"] & string,
+          >(
+            logicalId: string,
+            expected: ResourceType,
+            schema: Outputs,
+            property: Key,
+          ) {
+            const missing = () =>
+              new ResourceOutputResolutionMissing({
+                sourceLogicalId: logicalId,
+                property,
+              });
+
+            const node = yield* Effect.fromOption(
+              Arr.findFirst(
+                resources,
+                (entry) => entry.key.logicalId === logicalId,
+              ),
+              missing,
+            );
+
+            yield* Effect.succeed(ResourceTypeSchema.make(node.schema)).pipe(
+              Effect.filterOrFail(
+                (actual) =>
+                  Schema.toEquivalence(ResourceTypeSchema)(expected, actual),
+                (actual) =>
+                  new ResourceEntityTypeMismatch({
+                    source: node.key,
+                    expected,
+                    actual,
+                  }),
+              ),
+            );
+
+            const outputs: Outputs["Type"] = yield* Schema.decodeEffect(
+              Schema.toType(schema),
+            )(node.outputs);
+
+            return yield* Effect.fromOption(
+              Option.fromUndefinedOr(outputs[property]),
+              missing,
+            );
+          });
         },
       );
 
@@ -838,6 +904,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         loadResourceStates,
         loadSnapshot,
         loadResources,
+        loadOutputs,
         dependencyResources,
         saveResourceStates,
         saveResources,
@@ -866,5 +933,18 @@ export const resourceStateStoreBaseLayer = Layer.effect(
   ResourceStateStore.make,
 );
 
-export const resourceStateFileStorageLayer =
-  KeyValueStore.layerFileSystem("./.nomoss/state");
+/**
+ * KeyValueStore.layerFileSystem resolves each stack document relative to
+ * the project's .nomoss/state directory. Supply an absolute project root
+ * when commands run from different directories.
+ *
+ * @see ../../../refs/effect/packages/effect/src/persistence/KeyValueStore.ts (layerFileSystem)
+ */
+export const resourceStateFileStorage = (projectRoot = ".") =>
+  Layer.unwrap(
+    Effect.map(Path.Path, (path) =>
+      KeyValueStore.layerFileSystem(path.join(projectRoot, ".nomoss", "state")),
+    ),
+  );
+
+export const resourceStateFileStorageLayer = resourceStateFileStorage();

@@ -193,16 +193,9 @@ export const stackCommands = <
   readonly renderOutputs?: OutputWriter<Output, OutputError, OutputServices>;
 }) => {
   const prepare = ResourceStackOperations.use((operations) =>
-    operations.Stack(stack.name, stack.resources).pipe(
-      Effect.catchCause((cause) =>
-        Effect.fail(
-          new ResourceStackDeclarationFailed({
-            stackName: stack.name,
-            cause,
-          }),
-        ),
-      ),
-    ),
+    operations
+      .Stack(stack.name, stack.resources)
+      .pipe(ResourceStackDeclarationFailed.forStack(stack.name)),
   );
 
   const prepareRemoval = ResourceStackOperations.use((operations) =>
