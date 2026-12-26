@@ -20,6 +20,7 @@ import {
 } from "effect";
 import { TerminalCapabilities } from "effect/cli";
 import {
+  type PlanAction,
   ResourceModel,
   type ResourceNode,
   type ResourcePlan,
@@ -98,6 +99,21 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
           Match.orElse((action) => action),
         );
 
+      const replacementLabel = ({
+        operations,
+        conditional,
+      }: Extract<PlanAction, { _tag: "Replace" }>) => {
+        const label = Match.value(conditional).pipe(
+          Match.when(true, () => "update or replace after resolving inputs"),
+          Match.orElse(() => "replace"),
+        );
+        const order = Arr.map(operations, (operation) =>
+          Str.toLowerCase(operation._tag),
+        );
+
+        return `${label} (${Arr.join(order, " then ")})`;
+      };
+
       const removalLabel = (node: ResourceNode, action: string) =>
         Bool.match(node.retainOnDelete === true, {
           onTrue: () => "released from stack",
@@ -148,22 +164,8 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
                     }),
                   Update: ({ node }) =>
                     `\u001b[33m[~] ${model.resourceLabel(node)}\u001b[0m`,
-                  Replace: ({ node, operations, conditional }) => {
-                    const label = Match.value(conditional).pipe(
-                      Match.when(
-                        true,
-                        () => "update or replace after resolving inputs",
-                      ),
-                      Match.orElse(() => "replace"),
-                    );
-
-                    return `\u001b[33m[+-] ${model.resourceLabel(node)} ${label} (${Arr.join(
-                      Arr.map(operations, (operation) =>
-                        Str.toLowerCase(operation._tag),
-                      ),
-                      " then ",
-                    )})\u001b[0m`;
-                  },
+                  Replace: (action) =>
+                    `\u001b[33m[+-] ${model.resourceLabel(action.node)} ${replacementLabel(action)}\u001b[0m`,
                   Delete: removalPlan,
                   Destroy: removalPlan,
                 }),
@@ -233,16 +235,7 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
                         Option.getOrElse(() => "create"),
                       ),
                     ),
-                    Match.tag(
-                      "Replace",
-                      ({ operations }) =>
-                        `replace (${Arr.join(
-                          Arr.map(operations, (operation) =>
-                            Str.toLowerCase(operation._tag),
-                          ),
-                          " then ",
-                        )})`,
-                    ),
+                    Match.tag("Replace", replacementLabel),
                     Match.orElse((operation) =>
                       Str.toLowerCase(operation._tag),
                     ),

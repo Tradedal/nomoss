@@ -68,21 +68,17 @@ const count = <Item>(values: ReadonlyArray<Item> | undefined) =>
   );
 
 /**
- * The requestSelection function converts the lists on a policy declaration
- * to the quantities CloudFront checks on each write. A zero quantity clears
- * a list when an update no longer forwards those values.
+ * CloudFront rejects a list when the behavior is "none", even at quantity
+ * zero. Struct.evolve counts only the lists present in the declaration.
  *
- * @see ../../../../refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (Headers, CookieNames and QueryStringNames)
+ * @see ../../../../refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (OriginRequestPolicyHeadersConfig)
+ * @see ../../../../refs/effect/packages/effect/src/Struct.ts (evolve)
  */
 const requestSelection = (selection: ViewerRequestSelection) => ({
-  HeadersConfig: Struct.assign(selection.HeadersConfig, {
-    Headers: count(selection.HeadersConfig.Headers),
-  }),
-  CookiesConfig: Struct.assign(selection.CookiesConfig, {
-    Cookies: count(selection.CookiesConfig.Cookies),
-  }),
-  QueryStringsConfig: Struct.assign(selection.QueryStringsConfig, {
-    QueryStrings: count(selection.QueryStringsConfig.QueryStrings),
+  HeadersConfig: Struct.evolve(selection.HeadersConfig, { Headers: count }),
+  CookiesConfig: Struct.evolve(selection.CookiesConfig, { Cookies: count }),
+  QueryStringsConfig: Struct.evolve(selection.QueryStringsConfig, {
+    QueryStrings: count,
   }),
 });
 

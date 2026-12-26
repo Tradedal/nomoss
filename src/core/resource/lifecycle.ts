@@ -67,7 +67,7 @@ export const ResourceObservation = Data.taggedEnum<ResourceObservation>();
  */
 export interface ResourceRemoval {
   readonly node: ResourceNode;
-  readonly pendingUpdate?: ResourceNode;
+  readonly pendingUpdate?: ResourceNode | undefined;
 }
 
 /**
