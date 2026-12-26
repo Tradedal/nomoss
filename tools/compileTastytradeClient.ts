@@ -13,6 +13,7 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import { Project, ts, VariableDeclarationKind } from "ts-morph";
 import { SourceCorrectionRegistry } from "./codegen/catalogSchemas.js";
 import { makeGenerationWorkspace } from "./codegen/generationWorkspace.js";
+import { useEffectBarrel } from "./codegen/schemaModuleImports.js";
 import {
   SourceCorrections,
   sourceCorrectionsLayer,
@@ -114,30 +115,6 @@ const buildClientIndex = Effect.fn("TastytradeClient.buildClientIndex")(
           },
         ],
       });
-
-      return module.getFullText();
-    }),
-);
-
-/**
- * The repository requires the top level Effect import for Schema. The OpenAPI
- * generator emits a namespace import and offers no option for its path.
- *
- * @see ../refs/effect/packages/tools/openapi-generator/src/HttpApiTransformer.ts (imports)
- * @see ../node_modules/ts-morph/lib/ts-morph.d.ts (ImportDeclaration)
- */
-const useEffectBarrel = Effect.fn("TastytradeClient.useEffectBarrel")(
-  (source: string) =>
-    Effect.try(() => {
-      const project = new Project({ useInMemoryFileSystem: true });
-      const module = project.createSourceFile("generated.ts", source);
-      const importDeclaration =
-        module.getImportDeclarationOrThrow("effect/Schema");
-
-      importDeclaration
-        .setModuleSpecifier("effect")
-        .removeNamespaceImport()
-        .addNamedImport("Schema");
 
       return module.getFullText();
     }),

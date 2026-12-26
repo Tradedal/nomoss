@@ -1,14 +1,14 @@
 # Code documentation
 
-Read the declaration and the code that uses it before you write a comment. Identify what the caller needs to know to use it correctly. For example, a return type can tell the caller that a queue URL is a string. The caller also needs to know when AWS assigns that URL and when it can be read.
+Write ordinary, factual English in complete declarative sentences. Name the actual subjects and say what they do. State each relationship explicitly in the sentence that introduces it.
 
-Use complete declarative sentences. Name the component that performs the operation and explain why the result matters to the caller.
-
-## Technical prose
+## Write grounded English
 
 A comment explains the documented entity's behavior and purpose in its domain. Every claim must follow from requirements, contracts, or code behavior. Compression, noun chains, gerund phrases, contextless introductions, and slogans are prohibited.
 
-Identify the declaration in the first sentence through the contract its consumer needs. Omit introductions that repeat the name and type visible in the signature.
+The first sentence must identify the entity by its declared name and kind, such as a function, helper, class, service or service method. For example, write "the Transport class" or "the compileSchemas service method." Use that sentence to explain the behavior its consumers rely on.
+
+Use the established term for each concept throughout the comment. Keep identifiers exactly as declared. Verify unfamiliar terms against the relevant library, protocol or repository documentation.
 
 An inline comment must identify the domain entity or operation that its block implements. Name the schema module, client constructor, or other entity that the block concerns, then explain the behavior or constraint its consumer relies on. Every large body within a method needs this explanation beside that body.
 
@@ -28,26 +28,41 @@ Every public method gets documentation that explains what a caller can accomplis
 
 Input requirements and failures describe conditions that affect the call. Lifecycle constraints explain cancellation, refreshed credentials, or recovery after interruption when those affect the caller.
 
-Comments must follow both the humanizer skill and the [writing guidance](spec-writing.md#prose-conventions). Check noun chains, gerund phrases, repeated facts, unsupported claims, and paragraph structure.
+Comments must follow both the humanizer skill and the [prose guide](unslop.md). Check noun chains, gerund phrases, repeated facts, unsupported claims, and paragraph structure.
 
 ## Comment format
 
 Use JSDoc for comments attached to declarations. Put `/**` and `*/` on separate lines in a multiline comment. Use a blank `*` line between paragraphs and before `@see` tags. For library behavior, cite the checked-in guide or the documented API beside the operation that relies on it.
 
-## Comment revisions
+<a id="comment-revisions"></a>
 
-Read each comment with the declaration, the complete operation and its callers. Check that the opening explains a decision the caller must make. A class comment describes the contract shared by its consumers. Put a restriction specific to one method beside that method.
+## Comment remediation
 
-The [Stripe invocation method](../../src/providers/stripe/client/stripeClient.ts) accepts one value per input name. The caller needs to know where that value goes when a path parameter shares its name with a body field.
+Read each comment with its declaration, complete operation and consumers. Replace comments that open with a validation scenario, a statement without context, a bare identifier or a description of implementation steps. Rewrite the whole comment around the entity's purpose in its domain and the behavior its consumers rely on.
+
+A class comment describes the contract shared by its consumers. Put a restriction specific to one method beside that method. Explain a library operation beside the code that depends on it.
+
+In this example, the comment opens with a conflict between two request fields. It leaves the reader to infer which method handles the request and what the caller receives.
 
 ```ts
 /**
- * The invoke method uses each path parameter to construct the Stripe URL.
- * A field with the same name cannot also supply a value in the request body.
+ * Stripe requests can have a path parameter and a body field with the
+ * same name. A caller cannot supply different values for those two
+ * request locations through the current invocation contract.
  */
 ```
 
-## Redundant comments
+The replacement identifies the [invoke service method](../../src/providers/stripe/client/stripeClient.ts) and preserves the restriction that a caller needs to understand.
+
+```ts
+/**
+ * The invoke service method uses the input value for a path parameter
+ * to construct the Stripe URL. If a request body field shares that name,
+ * the caller cannot supply a separate value for it.
+ */
+```
+
+## Reject descriptive slogans
 
 Claims such as "must remain usable" and "ensures seamless synchronization" are prohibited. They assert a goal or a benefit but omit the action. State what the subject does, as in "The stack uses the saved resource identity to send a delete request." Explain a reason through the particular action and its consequence.
 

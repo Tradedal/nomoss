@@ -1,6 +1,11 @@
 {
   "dependencies": [
     {
+      "name": "@asyncapi/parser",
+      "version": "3.6.6",
+      "type": "build"
+    },
+    {
       "name": "@aws-cdk/cli-plugin-contract",
       "version": "2.182.2",
       "type": "build"
@@ -86,6 +91,11 @@
       "type": "build"
     },
     {
+      "name": "@nomoss/dxfeed-sdk",
+      "version": "workspace:*",
+      "type": "build"
+    },
+    {
       "name": "@nomoss/stripe-provider",
       "version": "workspace:*",
       "type": "build"
@@ -128,6 +138,11 @@
     {
       "name": "esbuild",
       "version": "^0.27.0",
+      "type": "build"
+    },
+    {
+      "name": "msw",
+      "version": "2.14.6",
       "type": "build"
     },
     {

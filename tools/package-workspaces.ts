@@ -15,6 +15,7 @@ export const workspacePackages = {
   "@nomoss/stripe-sdk": "src/providers/stripe/client",
   "@nomoss/stripe-provider": "src/providers/stripe",
   "@nomoss/tastytrade-sdk": "src/providers/tastytrade",
+  "@nomoss/dxfeed-sdk": "src/providers/dxfeed",
 };
 
 /**
@@ -268,6 +269,13 @@ export const configureWorkspaces = (
       "effect",
     ],
     entries: { ".": "index", "./*": "generated/*" },
+    sources: ["*.ts", "generated/**/*.ts"],
+  });
+
+  addPackage("@nomoss/dxfeed-sdk", {
+    description: "Stream dxFeed market events over dxLink with Effect.",
+    keywords: ["dxfeed", "dxlink", "market-data", "effect"],
+    entries: { ".": "index" },
     sources: ["*.ts", "generated/**/*.ts"],
   });
 };

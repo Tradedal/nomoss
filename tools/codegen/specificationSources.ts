@@ -19,12 +19,12 @@ export class SpecificationSources extends Context.Service<SpecificationSources>(
       const digest = yield* Digest.Digest;
 
       /**
-       * The readJson service method returns a JSON document only after its
-       * bytes match the source selection. Paths are relative to the supplied
-       * reference directory. A changed file produces
-       * SpecificationSourceMismatch before its contents reach a compiler.
+       * A parser receives the original UTF-8 text only after the file's bytes
+       * match the digest recorded for the selected revision.
+       *
+       * @see ../../refs/effect/packages/effect/src/crypto/Digest.ts (digestHex)
        */
-      const readJson = Effect.fn("SpecificationSources.readJson")(function* (
+      const readText = Effect.fn("SpecificationSources.readText")(function* (
         referenceDirectory: string,
         source: SpecificationFile,
       ) {
@@ -44,14 +44,26 @@ export class SpecificationSources extends Context.Service<SpecificationSources>(
           ),
         );
 
-        const document: Schema.JsonObject = yield* Schema.decodeEffect(
-          Schema.fromJsonString(Schema.JsonObject),
-        )(new TextDecoder().decode(bytes));
-
-        return document;
+        return new TextDecoder().decode(bytes);
       });
 
-      return { readJson };
+      /**
+       * JSON generators require a verified document with an object at its root.
+       *
+       * @see ../../refs/effect/packages/effect/src/Schema.ts (fromJsonString)
+       */
+      const readJson = Effect.fn("SpecificationSources.readJson")(function* (
+        referenceDirectory: string,
+        source: SpecificationFile,
+      ) {
+        const text = yield* readText(referenceDirectory, source);
+
+        return yield* Schema.decodeEffect(
+          Schema.fromJsonString(Schema.JsonObject),
+        )(text);
+      });
+
+      return { readJson, readText };
     }),
   },
 ) {}
