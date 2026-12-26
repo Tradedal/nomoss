@@ -135,6 +135,29 @@ export const awsXmlEmptyStructure = <S extends Schema.Constraint>(schema: S) =>
   );
 
 /**
+ * CloudFront returns an empty ContentSecurityPolicy element when the policy
+ * omits that header. A populated element must supply both the directives and
+ * the override flag. Only the XML response can use empty text for absence.
+ *
+ * @see ../../../refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (ResponseHeadersPolicyContentSecurityPolicy)
+ * @see ../../../refs/effect/packages/effect/src/SchemaGetter.ts (transformOptional)
+ */
+export const awsXmlOptionalStructure = <S extends Schema.Constraint>(
+  schema: S,
+) =>
+  xmlEncoded(schema, () =>
+    Schema.optionalKey(Schema.Union([emptyXmlContent, xmlFields])).pipe(
+      Schema.decodeTo(Schema.optionalKey(xmlFields), {
+        decode: SchemaGetter.transformOptional(
+          Option.filter(Schema.is(xmlFields)),
+        ),
+        encode: SchemaGetter.passthroughSupertype(),
+      }),
+      Schema.decodeTo(Schema.optionalKey(Schema.toCodecStringTree(schema))),
+    ),
+  );
+
+/**
  * A list wrapper can contain one child, several children, or no children.
  * A flattened list uses the surrounding member element for every child.
  * The list schema still checks the resulting collection.

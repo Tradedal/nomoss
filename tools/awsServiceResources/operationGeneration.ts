@@ -18,7 +18,7 @@ interface AwsServiceOperationSource {
   readonly source: {
     readonly smithy: Pick<
       AwsServiceResourceManifest["smithy"],
-      "serviceId" | "operations"
+      "serviceId" | "operations" | "emptyXmlAsAbsent"
     >;
   };
 }
@@ -120,7 +120,11 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
         const documents = yield* operationDocuments(prepared);
 
         const source = yield* converter
-          .emitClientModule(documents, serviceName)
+          .emitClientModule(
+            documents,
+            serviceName,
+            prepared.source.smithy.emptyXmlAsAbsent,
+          )
           .pipe(Effect.withSpan("codegen.typescript.emitClient"));
 
         return source;
@@ -217,9 +221,10 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
         serviceId: string,
         serviceName: string,
         packageName: string,
+        emptyXmlAsAbsent: AwsServiceResourceManifest["smithy"]["emptyXmlAsAbsent"] = {},
       ) {
         return yield* prepareModules(
-          { smithy, source: { smithy: { serviceId } } },
+          { smithy, source: { smithy: { serviceId, emptyXmlAsAbsent } } },
           serviceName,
           path.join(awsClientDirectory, packageName),
         );
@@ -259,7 +264,7 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
 
         const selection = {
           smithy: {
-            serviceId: source.smithy.serviceId,
+            ...source.smithy,
             operations: Arr.of(operation),
           },
         };
