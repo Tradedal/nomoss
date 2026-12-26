@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.0.17](https://github.com/Tradedal/nomoss/compare/v0.0.16...v0.0.17) (2026-12-26)
+
+
+### Features
+
+* **aws:** deliver CloudWatch logs to an archive and manage Athena workgroups ([66a948c](https://github.com/Tradedal/nomoss/commit/66a948c4c4ff7c5c7650941b7349033452b10e41))
+* **dxfeed:** stream market data and restore subscriptions after reconnects ([ba4f982](https://github.com/Tradedal/nomoss/commit/ba4f982af254225cc7a3ffa7c05d34fdb6476807))
+* **stacks:** deploy dependent AWS stacks from applied outputs ([417ea50](https://github.com/Tradedal/nomoss/commit/417ea505760b20d6110a4e1c301129d7b5e72dd5))
+
+
+### Bug Fixes
+
+* **stack:** correct replacement previews and CloudFront policy requests ([487daf7](https://github.com/Tradedal/nomoss/commit/487daf7bd75ebeb8af6a506a753d236a056f5f1a))
+
 ## [0.0.16](https://github.com/Tradedal/nomoss/compare/v0.0.15...v0.0.16) (2026-12-23)
 
 Nomoss 0.0.16 updates all three SDKs from the API specifications available on December 23, 2026.

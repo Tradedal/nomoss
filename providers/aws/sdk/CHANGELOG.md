@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.17](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.16...aws-sdk-v0.0.17) (2026-12-26)
+
+
+### Bug Fixes
+
+* **cloudfront:** preserve distribution settings and read optional security policies ([aea4ab1](https://github.com/Tradedal/nomoss/commit/aea4ab1b4ce87b63e63548585c6517836d9ca68e))
+
 ## [0.0.16](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.15...aws-sdk-v0.0.16) (2026-12-23)
 
 The SDK adds 22 clients and 1,340 operations across new and existing services. It now covers 455 services and 20,645 operations, up from 435 services and 19,463 operations on October 30.
