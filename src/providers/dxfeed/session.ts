@@ -1,198 +1,65 @@
-import {
-  Context,
-  Data,
-  Deferred,
-  Effect,
-  Exit,
-  flow,
-  Layer,
-  Option,
-  Redacted,
-  Schema,
-  Scope,
-} from "effect";
-import {
-  AuthorizationRejected,
-  openChannels,
-  ServiceError,
-} from "./channels.js";
-import { makeFeeds } from "./feed.js";
-import { ServerMessage } from "./generated/messages.js";
+import { Context, Effect, Layer, type Option, type Redacted } from "effect";
+import { Channels } from "./channels.js";
+import { Feeds } from "./feed.js";
+import { FeedSubscriptions } from "./subscriptions.js";
+
+export { AuthorizationRequired } from "./channels.js";
 
 /**
- * The AuthorizationRequired error tells the application that the server
- * requested credentials before the client submitted a token. The caller
- * must supply a token because only a rejection triggers token replacement.
+ * The Connection interface permits a URL alone for a public feed. A
+ * protected feed asks for a token during the initial handshake.
  *
  * @see ../../../tools/dxfeed/specs/asyncapi.yml (Authentication)
  */
-export class AuthorizationRequired extends Data.TaggedError(
-  "AuthorizationRequired",
-) {}
-
 interface Connection {
   readonly url: string;
   readonly token?: Redacted.Redacted<string>;
 }
 
-export interface ConnectionOptions<E = never, R = never> extends Connection {
-  /**
-   * The replaceRejectedToken option lets the application retry login once
-   * with a different token and, if necessary, a different server URL.
-   * The client closes the first socket before it requests the new token.
-   * A disconnect during login ends the attempt immediately.
-   *
-   * @see ../../../tools/dxfeed/specs/asyncapi.yml (Authentication and AuthStateMessage)
-   */
-  readonly replaceRejectedToken?: Effect.Effect<Required<Connection>, E, R>;
+/**
+ * The Credentials interface pairs a replacement token with the server that
+ * accepts it. The broker can supply a different URL when it renews access.
+ *
+ * @see ../../../tools/dxfeed/specs/asyncapi.yml (Authentication)
+ */
+export interface Credentials extends Connection {
+  readonly token: Redacted.Redacted<string>;
 }
 
 /**
- * The LoginOptions type lets connect infer the services and failures of
- * the application's token issuer from the replacement effect. A caller
- * that omits the effect needs no issuer and cannot receive its errors.
- *
- * @see ../../../refs/effect/packages/effect/src/Effect.ts (Error and Services)
- */
-type LoginOptions<Options extends ConnectionOptions<unknown, unknown>> =
-  Options &
-    ConnectionOptions<
-      Effect.Error<Options["replaceRejectedToken"]>,
-      Effect.Services<Options["replaceRejectedToken"]>
-    >;
-
-const server = ServerMessage.pipe(Schema.toTaggedUnion("type"));
-
-/**
- * The authorize function distinguishes a request for credentials from a
- * rejected token. The server sends UNAUTHORIZED in both cases, but only
- * the reply to AUTH can trigger a retry with a different token.
- *
- * @see ../../../tools/dxfeed/specs/asyncapi.yml (Authentication and AuthStateMessage)
- */
-const authorize = Effect.fn("dxLink.authorize")(function* (
-  {
-    listen,
-    read,
-    send,
-    heartbeat,
-  }: Effect.Success<ReturnType<typeof openChannels>>,
-  token: Connection["token"],
-) {
-  const control = yield* listen(0);
-
-  const readAuthState = () =>
-    read(control).pipe(
-      Effect.filterOrFail(
-        server.guards.AUTH_STATE,
-        () => new ServiceError({ channel: 0, reason: "Expected AUTH_STATE" }),
-      ),
-    );
-
-  yield* send({
-    type: "SETUP",
-    channel: 0,
-    version: "0.1-nomoss/1.0.0",
-    keepaliveTimeout: 60,
-    acceptKeepaliveTimeout: 60,
-  });
-
-  const setup = yield* read(control).pipe(
-    Effect.catchTag("AuthorizationRejected", () =>
-      Effect.fail(new AuthorizationRequired()),
-    ),
-    Effect.filterOrFail(
-      server.guards.SETUP,
-      () => new ServiceError({ channel: 0, reason: "Expected SETUP" }),
-    ),
-  );
-
-  yield* Option.match(Option.fromUndefinedOr(setup.keepaliveTimeout), {
-    onNone: () => Effect.void,
-    onSome: (seconds) => Deferred.succeed(heartbeat, seconds),
-  });
-
-  const initial = yield* readAuthState().pipe(
-    Effect.catchTag("AuthorizationRejected", () =>
-      Effect.fail(new AuthorizationRequired()),
-    ),
-  );
-
-  yield* Effect.fromNullishOr(token).pipe(
-    Effect.mapError(() => new AuthorizationRequired()),
-    Effect.flatMap((credential) =>
-      send({ type: "AUTH", channel: 0, token: Redacted.value(credential) }),
-    ),
-    Effect.andThen(readAuthState),
-    Effect.filterOrFail(
-      (reply) => reply.state === "AUTHORIZED",
-      () => new AuthorizationRejected(),
-    ),
-    Effect.when(Effect.succeed(initial.state === "UNAUTHORIZED")),
-  );
-}, Effect.scoped);
-
-const openSession = Effect.fn("dxLink.openSession")(function* (
-  options: Connection,
-) {
-  const channels = yield* openChannels(options.url);
-  const { session, stats } = channels;
-
-  yield* authorize(channels, options.token);
-  yield* session.set("Authorized");
-
-  const feeds = yield* makeFeeds(channels);
-
-  return {
-    ...feeds,
-    status: session.status,
-    changes: session.changes,
-    stats,
-    received: stats.pipe(Effect.map((current) => current.messagesReceived)),
-  };
-});
-
-/**
- * The connect function opens a dxLink session that stays available until
- * the caller's scope closes. If the server revokes access after login,
- * the application must open a new session with fresh credentials and
- * request its subscriptions again.
+ * The ConnectionOptions interface controls how the session recovers after
+ * login. The application handles initial credential rejection through the
+ * result of connect or the failure of DxLink.layer.
  *
  * @see ../../../tools/dxfeed/specs/asyncapi.yml (Authentication)
- * @see ../../../refs/effect/packages/effect/src/Scope.ts (fork, provide and close)
+ * @see ../../../refs/effect/packages/effect/src/Layer.ts (effect)
  */
-export const connect = Effect.fn("dxLink.connect")(function* <
-  Options extends ConnectionOptions<unknown, unknown>,
->(options: LoginOptions<Options>) {
-  const parent = yield* Scope.Scope;
+export interface ConnectionOptions extends Connection {
+  /**
+   * The onRevoked callback receives the token that lost access after login.
+   * Return fresh credentials to resume the readers or None to end their
+   * streams with AuthorizationRejected.
+   *
+   * The callback must handle broker errors. If the application needs the
+   * reason for a failure, record it before Effect.option converts the error
+   * to None.
+   *
+   * @see ../../../tools/dxfeed/specs/asyncapi.yml (Authentication and AuthStateMessage)
+   * @see ../../../refs/effect/packages/effect/src/Effect.ts (option)
+   */
+  readonly onRevoked?: (
+    token: Credentials["token"],
+  ) => Effect.Effect<Option.Option<Credentials>>;
 
-  const attempt = Effect.fnUntraced(function* (credentials: Connection) {
-    const scope = yield* Scope.fork(parent);
-
-    return yield* openSession(credentials).pipe(
-      Scope.provide(scope),
-      Effect.onError((cause) => Scope.close(scope, Exit.failCause(cause))),
-    );
-  });
-
-  return yield* attempt(options).pipe(
-    Effect.catchTag("AuthorizationRejected", (error) => {
-      const { token, replaceRejectedToken } = options;
-
-      return Effect.fromNullishOr(replaceRejectedToken).pipe(
-        Effect.mapError(() => error),
-        Effect.flatten,
-        Effect.filterOrFail(
-          (next) =>
-            token !== undefined &&
-            Redacted.value(next.token) !== Redacted.value(token),
-          () => error,
-        ),
-        Effect.flatMap(attempt),
-      );
-    }),
-  );
-});
+  /**
+   * The maxReconnectAttempts option limits how often the client retries
+   * after each outage. Set it to zero to report the first failure. By
+   * default, the client retries until the session scope closes.
+   *
+   * @see ../../../refs/effect/packages/effect/src/Effect.ts (retry)
+   */
+  readonly maxReconnectAttempts?: number;
+}
 
 /**
  * The DxLink service lets independent readers share one authorized
@@ -201,17 +68,62 @@ export const connect = Effect.fn("dxLink.connect")(function* <
  *
  * @see ../../../refs/effect/packages/effect/src/Layer.ts (effect)
  */
-export class DxLink extends Context.Service<
-  DxLink,
-  Effect.Success<ReturnType<typeof connect>>
->()("@nomoss/dxfeed-sdk/session/DxLink") {
+export class DxLink extends Context.Service<DxLink>()(
+  "@nomoss/dxfeed-sdk/session/DxLink",
+  {
+    make: Effect.gen(function* () {
+      const channels = yield* Channels;
+
+      const feeds = yield* Feeds;
+
+      const { session, stats } = channels;
+
+      return {
+        candles: feeds.candles,
+        subscribe: feeds.subscribe,
+        openTicker: feeds.openTicker,
+        ticker: feeds.ticker,
+        snapshot: feeds.snapshot,
+        quotes: feeds.quotes,
+        openFeed: feeds.openFeed,
+        openDepthOfMarket: feeds.openDepthOfMarket,
+        status: session.status,
+        changes: session.changes,
+        stats,
+        received: stats.pipe(Effect.map((current) => current.messagesReceived)),
+      };
+    }),
+  },
+) {
   /**
-   * The layer function requires a WebSocket constructor and any services
-   * the application needs to obtain a replacement token. If login or
-   * token renewal fails, the layer reports that failure before any
-   * dependent service starts.
+   * The layer method creates one channel registry and one set of shared
+   * feeds for this session. A second session may use different credentials
+   * or a different dxLink server in the same runtime.
    *
-   * @see ../../../refs/effect/packages/effect/src/socket/Socket.ts (WebSocketConstructor)
+   * @see ../../../refs/effect/packages/effect/src/Layer.ts (effect and provide)
    */
-  static readonly layer = flow(connect, Layer.effect(DxLink));
+  static layer(options: ConnectionOptions) {
+    return Layer.effect(DxLink, DxLink.make).pipe(
+      Layer.provide(Feeds.layer()),
+      Layer.provide(FeedSubscriptions.layer()),
+      Layer.provide(Channels.layer(options)),
+    );
+  }
 }
+
+/**
+ * The connect function returns an authorized session. Its readers keep
+ * their subscriptions across temporary outages until the caller closes
+ * the scope or the client exhausts the retry limit. New requests fail
+ * while the session reconnects.
+ *
+ * @see ../../../tools/dxfeed/specs/asyncapi.yml (Authentication and Channel)
+ * @see ../../../refs/effect/packages/effect/src/Layer.ts (build)
+ */
+export const connect = Effect.fn("dxLink.connect")(function* (
+  options: ConnectionOptions,
+) {
+  const context = yield* Layer.build(DxLink.layer(options));
+
+  return Context.get(context, DxLink);
+});

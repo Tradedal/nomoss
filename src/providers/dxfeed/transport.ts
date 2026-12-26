@@ -15,11 +15,15 @@ class Transport extends Context.Service<Transport>()(
     make: Effect.gen(function* () {
       const socket = yield* Socket.Socket;
 
-      // Socket.makeWebSocket opens a connection for each reader. A reader
-      // per channel would therefore require a separate dxLink handshake
-      // for each channel. See refs/effect/packages/effect/src/socket/Socket.ts
-      // (makeWebSocket and readerString).
+      /**
+       * The pull operation supplies frames to every channel in the session.
+       * Each call to Socket.readerString opens a WebSocket, so a separate
+       * reader per channel would require a separate login.
+       *
+       * @see ../../../refs/effect/packages/effect/src/socket/Socket.ts (makeWebSocket and readerString)
+       */
       const pull = yield* Socket.readerString(socket);
+
       const writer = yield* socket.writer;
 
       return {
@@ -37,9 +41,9 @@ class Transport extends Context.Service<Transport>()(
   },
 ) {
   /**
-   * The layer method keeps the WebSocket open until the scope that built
-   * the layer closes. Build it in the session scope so that closing one
-   * channel leaves the others connected.
+   * The layer method ties the WebSocket to the scope that builds the layer.
+   * Use the session scope so other channels stay connected when one reader
+   * leaves.
    *
    * @see ../../../refs/effect/packages/effect/src/Layer.ts (effect and build)
    * @see ../../../refs/effect/packages/effect/src/socket/Socket.ts (Socket.reader)
@@ -52,12 +56,10 @@ class Transport extends Context.Service<Transport>()(
 }
 
 /**
- * The bindProtocol function lets the session route messages by channel
- * before it validates each payload. The header schema must preserve the
- * other fields because the channel needs them to decode the message.
- *
- * An invalid header stops the session's reader. Once the session knows
- * the destination, it can report an invalid payload to that channel alone.
+ * The bindProtocol function binds the generated client and server schemas to
+ * a shared WebSocket. An invalid header stops the session because it cannot
+ * route that frame. Once the channel is known, its reader can report a
+ * malformed payload independently.
  *
  * @see ../../../refs/effect/packages/effect/src/Schema.ts (fromJsonString and decodeUnknownEffect)
  * @see ../../../refs/effect/packages/effect/src/Layer.ts (build)
@@ -76,6 +78,14 @@ export const bindProtocol = <
     Effect.mapError(invalidMessage("send")),
   );
 
+  /**
+   * The decodeHeader function must retain fields beyond the channel number
+   * and message type. A channel needs those fields to validate its payload
+   * after the session routes the frame.
+   *
+   * @see ../../../refs/effect/packages/effect/src/Schema.ts (fromJsonString and decodeEffect)
+   * @see ../../../tools/dxfeed/specs/asyncapi.yml (Message)
+   */
   const decodeHeader = flow(
     Schema.decodeEffect(Schema.fromJsonString(header)),
     Effect.mapError(invalidMessage("receive")),
@@ -88,6 +98,7 @@ export const bindProtocol = <
 
   return Effect.fn("dxLink.openProtocol")(function* (socket: Socket.Socket) {
     const context = yield* Layer.build(Transport.layer(socket));
+
     const transport = Context.get(context, Transport);
 
     const frames = Stream.mapEffect(transport.frames, (frame) =>

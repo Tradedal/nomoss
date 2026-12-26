@@ -6,12 +6,13 @@ import {
   type ServerMessage,
   type Subscription,
 } from "@nomoss/dxfeed-sdk";
-import { Effect, Layer, Match, Schema } from "effect";
+import { Array as Arr, Effect, Layer, Match, Schema } from "effect";
 import { Socket } from "effect/socket";
 import { ws } from "msw";
 import { setupServer } from "msw/node";
 
 const url = "wss://market.example.test/dxlink";
+const link = ws.link(url);
 const read = Schema.decodeUnknownSync(Schema.fromJsonString(ClientMessage));
 const encode = Schema.encodeSync(Schema.fromJsonString(Schema.Json));
 
@@ -47,7 +48,14 @@ const batch =
 export const dxFeedServer = (
   options: {
     readonly requiresToken?: boolean;
-    readonly disconnectOnLogin?: boolean;
+    readonly acceptsToken?: (token: string) => boolean;
+    readonly disconnectOnLogin?: () => boolean;
+    readonly disconnectOnChannel?: () => boolean;
+    readonly onChannelRequest?: (channel: number, confirm: () => void) => void;
+    readonly onRequest?: (
+      message: ClientMessage,
+      send: (reply: ServerMessage) => void,
+    ) => void;
     readonly rejectedSymbol?: string;
     readonly onSubscribe?: (
       entries: ReadonlyArray<Subscription>,
@@ -55,7 +63,10 @@ export const dxFeedServer = (
     ) => void;
   } = {},
 ) => {
-  const link = ws.link(url);
+  const {
+    acceptsToken = (token: string) => token === "demo",
+    onChannelRequest = (_, confirm) => confirm(),
+  } = options;
 
   const handler = link.addEventListener("connection", ({ client }) => {
     const send = (message: ServerMessage) => client.send(encode(message));
@@ -82,16 +93,33 @@ export const dxFeedServer = (
         ),
       );
 
-    const handleFeed = ({ data }: MessageEvent<unknown>) =>
-      Match.value(read(data)).pipe(
+    const handleFeed = ({ data }: MessageEvent<unknown>) => {
+      const message = read(data);
+
+      options.onRequest?.(message, send);
+
+      Match.value(message).pipe(
         Match.when(
           { type: "CHANNEL_REQUEST" },
           ({ channel, service, parameters }) =>
-            send({ type: "CHANNEL_OPENED", channel, service, parameters }),
+            Match.value(options.disconnectOnChannel?.()).pipe(
+              Match.when(true, () => client.close(1011)),
+              Match.orElse(() =>
+                onChannelRequest(channel, () =>
+                  send({
+                    type: "CHANNEL_OPENED",
+                    channel,
+                    service,
+                    parameters,
+                  }),
+                ),
+              ),
+            ),
         ),
         Match.when({ type: "FEED_SUBSCRIPTION" }, handleSubscription),
         Match.orElse(() => undefined),
       );
+    };
 
     const authorize = (accepted: boolean) =>
       Match.value(accepted).pipe(
@@ -113,9 +141,9 @@ export const dxFeedServer = (
           authorize(!options.requiresToken);
         }),
         Match.when({ type: "AUTH" }, ({ token }) =>
-          Match.value(options.disconnectOnLogin).pipe(
+          Match.value(options.disconnectOnLogin?.()).pipe(
             Match.when(true, () => client.close(1011)),
-            Match.orElse(() => authorize(token === "demo")),
+            Match.orElse(() => authorize(acceptsToken(token))),
           ),
         ),
         Match.orElse(() => undefined),
@@ -143,6 +171,20 @@ export const dxFeedServer = (
   return {
     url,
     layer,
+
+    /**
+     * The disconnect method closes the current sockets while the server
+     * remains available. A test can observe which subscriptions return
+     * after the client opens a new connection with the same credentials.
+     *
+     * @see ../../refs/effect/packages/effect/src/socket/Socket.ts (SocketCloseError)
+     * @see ../../tools/dxfeed/specs/asyncapi.yml (Connection and Authentication)
+     */
+    disconnect: () => {
+      Arr.forEach(Arr.fromIterable(link.clients), (client) =>
+        client.close(1011),
+      );
+    },
 
     /**
      * The revoke method withdraws authorization for every connected

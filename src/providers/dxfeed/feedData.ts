@@ -7,6 +7,8 @@ import {
   Predicate,
   Record,
   Schema,
+  Struct,
+  Tuple,
 } from "effect";
 import {
   type FeedConfigMessage,
@@ -41,10 +43,26 @@ const isFull = (
   data: FeedDataMessage["data"],
 ): data is ReadonlyArray<FeedEvent> => Predicate.isObject(data[0]);
 
+/**
+ * The decodeGroup function requires an array of values after each event
+ * name. The message schema checks each element separately, so it can accept
+ * a batch that ends with an event name alone.
+ *
+ * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedDataMessage)
+ * @see ../../../refs/effect/packages/effect/src/Schema.ts (Tuple and decodeUnknownEffect)
+ */
 const decodeGroup = Schema.decodeUnknownEffect(
   Schema.Tuple([Schema.String, Schema.Array(Schema.Json)]),
 );
 
+/**
+ * The compactEvents function decodes a whole batch under one channel
+ * configuration. A single invalid record fails the batch before a reader can
+ * apply a partial update.
+ *
+ * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedDataMessage and FeedConfigMessage)
+ * @see ../../../refs/effect/packages/effect/src/Effect.ts (forEach)
+ */
 const compactEvents = Effect.fn("dxLink.compactEvents")(function* (
   config: FeedConfigMessage,
   data: ReadonlyArray<unknown>,
@@ -52,6 +70,15 @@ const compactEvents = Effect.fn("dxLink.compactEvents")(function* (
   const invalid = (reason: string) =>
     new InvalidFeedData({ channel: config.channel, reason });
 
+  /**
+   * The readGroup function uses the field list for one event type to
+   * determine how many values belong to a record. Duplicate field names
+   * would cause one value to overwrite another.
+   *
+   * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedConfigMessage)
+   * @see ../../../refs/effect/packages/effect/src/Record.ts (fromEntries)
+   * @see ../../../refs/effect/packages/effect/src/Array.ts (chunksOf)
+   */
   const readGroup = Effect.fnUntraced(function* (
     group: ReadonlyArray<unknown>,
   ) {
@@ -59,7 +86,8 @@ const compactEvents = Effect.fn("dxLink.compactEvents")(function* (
       Effect.mapError(() => invalid("Expected an event type and its values")),
     );
 
-    const fields = yield* Record.get(config.eventFields ?? {}, eventType).pipe(
+    const fields = yield* Option.fromUndefinedOr(config.eventFields).pipe(
+      Option.flatMap(Record.get(eventType)),
       Effect.fromOption(() => invalid(`Missing fields for ${eventType}`)),
       Effect.filterOrFail(Arr.isReadonlyArrayNonEmpty, () =>
         invalid(`Empty field list for ${eventType}`),
@@ -76,19 +104,24 @@ const compactEvents = Effect.fn("dxLink.compactEvents")(function* (
       Effect.when(Effect.succeed(incomplete)),
     );
 
-    // A compact record reserves a position for each field, even when its
-    // value is null. If the decoder skips a position, it assigns every
-    // later value to the wrong field.
-    // See tools/dxfeed/specs/asyncapi.yml (FeedDataMessage, compact mode).
+    /**
+     * The rows array preserves the position of every compact field.
+     * Array.chunksOf separates records before the decoder omits null values
+     * so a missing price cannot shift the fields that follow.
+     *
+     * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedDataMessage)
+     * @see ../../../refs/effect/packages/effect/src/Array.ts (chunksOf and zip)
+     */
     const rows = Arr.chunksOf(values, fields.length);
 
     return yield* Effect.forEach(rows, (row) => {
       const pairs = Arr.zip(fields, row);
-      const present = Arr.filter(pairs, ([, value]) => value !== null);
-      const record = Record.fromEntries([
-        ["eventType", eventType] as const,
-        ...present,
-      ]);
+      const present = Arr.filter(pairs, ([, value]) =>
+        Predicate.isNotNull(value),
+      );
+      const record = Record.fromEntries(
+        Arr.prepend(present, Tuple.make("eventType", eventType)),
+      );
 
       return decodeEvent(record).pipe(
         Effect.mapError(() => invalid(`Invalid ${eventType} record`)),
@@ -119,19 +152,38 @@ export const decodeFeedData = Effect.fn("dxLink.decodeFeedData")(function* (
   message: FeedConfigMessage | FeedDataMessage,
 ) {
   const { channel } = message;
+
   const invalid = (reason: string) => new InvalidFeedData({ channel, reason });
 
   return yield* Match.value(message).pipe(
     Match.when({ type: "FEED_CONFIG" }, (config) => {
-      const eventFields = {
-        ...Option.getOrUndefined(previous)?.eventFields,
-        ...config.eventFields,
-      };
+      /**
+       * The eventFields map keeps the field order for event types that
+       * dxFeed omits from a configuration update. Record.union gives the new
+       * order priority for every type the update names.
+       *
+       * @see ../../../refs/effect/packages/effect/src/Record.ts (union)
+       * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedConfigMessage)
+       */
+      const eventFields = Record.union(
+        Option.getOrUndefined(previous)?.eventFields ?? {},
+        config.eventFields ?? {},
+        (_, fields) => fields,
+      );
 
-      return Effect.succeed([
-        Option.some({ ...config, eventFields }),
-        [],
-      ] as const);
+      const { type, aggregationPeriod, dataFormat } = config;
+
+      const current = Option.some(
+        Struct.assign(config, {
+          type,
+          channel,
+          aggregationPeriod,
+          dataFormat,
+          eventFields,
+        }),
+      );
+
+      return Effect.succeed(Tuple.make(current, []));
     }),
     Match.orElse((batch) =>
       Effect.gen(function* () {
@@ -140,6 +192,7 @@ export const decodeFeedData = Effect.fn("dxLink.decodeFeedData")(function* (
         );
 
         const { data } = batch;
+
         const events = yield* Match.value(config.dataFormat).pipe(
           Match.when("FULL", () =>
             Effect.succeed(data).pipe(
@@ -152,7 +205,7 @@ export const decodeFeedData = Effect.fn("dxLink.decodeFeedData")(function* (
           Match.exhaustive,
         );
 
-        return [previous, events] as const;
+        return Tuple.make(previous, events);
       }),
     ),
   );

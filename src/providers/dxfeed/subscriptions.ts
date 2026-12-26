@@ -1,255 +1,417 @@
 import {
   Array as Arr,
+  Context,
   Effect,
   HashMap,
+  Layer,
   Match,
   Option,
+  Predicate,
+  RcMap,
+  Schema,
   Stream,
+  Struct,
   SubscriptionRef,
+  Tuple,
 } from "effect";
-import type {
-  FeedSubscriptionMessage,
-  openProtocol,
+import { Channels } from "./channels.js";
+import {
+  type FeedContract,
+  FeedSubscription,
+  type FeedSubscriptionMessage,
 } from "./generated/messages.js";
-
-export type Subscription = NonNullable<FeedSubscriptionMessage["add"]>[number];
-
-const key = ({ type, symbol, source }: Subscription) =>
-  [type, symbol, source] as const;
-
-type Key = ReturnType<typeof key>;
-interface SubscriptionState {
-  readonly entry: Subscription;
-  readonly readers: number;
-}
-
-type Active = HashMap.HashMap<Key, SubscriptionState>;
-
-const releaseReader = (previous: Option.Option<SubscriptionState>) =>
-  previous.pipe(
-    Option.filter(({ readers }) => readers > 1),
-    Option.map(({ entry, readers }) => ({ entry, readers: readers - 1 })),
-  );
-
-const entriesOf = (active: Active) =>
-  Arr.map(Arr.fromIterable(HashMap.values(active)), ({ entry }) => entry);
-
-const latest = (entries: ReadonlyArray<Subscription>) =>
-  HashMap.fromIterable(
-    Arr.map(entries, (entry) => [key(entry), entry] as const),
-  );
+import { invalidMessage } from "./protocol.js";
 
 /**
- * The trackSubscriptions function lets readers share a subscription on
+ * The Subscription type describes one selection on a feed. A history request
+ * must include its start time or order book source even when the caller
+ * removes it.
+ *
+ * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedOrderBookSubscription and FeedTimeSeriesSubscription)
+ */
+export type Subscription = NonNullable<FeedSubscriptionMessage["add"]>[number];
+
+/**
+ * The key function treats a new start time as a change to the same series.
+ * Orders from different sources remain separate subscriptions.
+ *
+ * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedOrderBookSubscription and FeedTimeSeriesSubscription)
+ */
+const key = ({ type, symbol, source }: Subscription) =>
+  Tuple.make(type, symbol, source);
+
+type Key = ReturnType<typeof key>;
+
+type Active = HashMap.HashMap<Key, Subscription>;
+
+/**
+ * The Watchlist interface lets recovery read the requested symbols after
+ * dxFeed opens a replacement channel. A reader can release its symbols
+ * while the socket is offline.
+ *
+ * @see ../../../refs/effect/packages/effect/src/SubscriptionRef.ts (get)
+ * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedSubscriptionMessage)
+ */
+export interface Watchlist {
+  readonly active: SubscriptionRef.SubscriptionRef<{
+    readonly entries: Active;
+    readonly reset: boolean;
+  }>;
+  readonly replacement: (
+    selection: Active,
+  ) => ReadonlyArray<FeedSubscriptionMessage>;
+}
+
+const entriesOf = (active: Active) => Arr.fromIterable(HashMap.values(active));
+
+/**
+ * The latest function keeps the last request for a series when an edit
+ * supplies several start times. HashMap.fromIterable replaces earlier values
+ * with the same key.
+ *
+ * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedTimeSeriesSubscription)
+ * @see ../../../refs/effect/packages/effect/src/HashMap.ts (fromIterable)
+ */
+const latest = (entries: ReadonlyArray<Subscription>) =>
+  HashMap.fromIterable(
+    Arr.map(entries, (entry) => Tuple.make(key(entry), entry)),
+  );
+
+const history = Predicate.or(
+  Predicate.hasProperty("source"),
+  Predicate.hasProperty("fromTime"),
+);
+
+const regular = Predicate.not(history);
+
+const named = Predicate.Struct({ symbol: (symbol: string) => symbol !== "*" });
+
+/**
+ * The contracts map applies the rules of the channel to each subscription.
+ * The caller selects a contract when it opens the channel. Individual
+ * entries omit that choice, so the generated FeedSubscription schema accepts
+ * all three forms.
+ *
+ * Schema.makeFilter enforces the rules for the selected contract. HISTORY
+ * requires a start time or an order book source. Only STREAM and AUTO accept
+ * the wildcard symbol. One invalid entry prevents the entire edit.
+ *
+ * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedChannelRequestMessage, FeedSymbol and FeedSubscription)
+ * @see ../../../refs/effect/packages/effect/src/Schema.ts (check and makeFilter)
+ */
+const contracts = {
+  AUTO: FeedSubscription,
+  STREAM: FeedSubscription.check(Schema.makeFilter(regular)),
+  TICKER: FeedSubscription.check(
+    Schema.makeFilter(Predicate.and(named, regular)),
+  ),
+  HISTORY: FeedSubscription.check(
+    Schema.makeFilter(Predicate.and(named, history)),
+  ),
+};
+
+/**
+ * The FeedSubscriptions service lets readers share a subscription on
  * one feed channel. When a reader leaves, the client cancels only the
  * subscriptions that no other reader on that channel needs.
  *
  * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedSubscriptionMessage)
- * @see ../../../refs/effect/packages/effect/src/SubscriptionRef.ts (updateEffect)
+ * @see ../../../refs/effect/packages/effect/src/SubscriptionRef.ts (update and changes)
  */
-export const trackSubscriptions = Effect.fn("dxLink.trackSubscriptions")(
-  function* (
-    channel: number,
-    send: Effect.Success<ReturnType<typeof openProtocol>>["send"],
-  ) {
-    const active = yield* SubscriptionRef.make<Active>(HashMap.empty());
-
-    /**
-     * The add helper counts each request for a shared subscription as
-     * another reader. On a dedicated feed, one call to `remove` cancels
-     * the subscription even if the caller added it several times.
-     *
-     * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedSubscriptionMessage)
-     */
-    const add = (entries: ReadonlyArray<Subscription>, shared = false) =>
-      SubscriptionRef.updateEffect(active, (current) => {
-        const requested = latest(entries);
-
-        const additions = HashMap.filter(requested, (entry, id) => {
-          const previous = HashMap.get(current, id);
-
-          return !Option.exists(
-            previous,
-            (state) => state.entry.fromTime === entry.fromTime,
-          );
-        });
-
-        const changes = Arr.fromIterable(HashMap.values(additions));
-
-        const next = HashMap.reduce(requested, current, (result, entry, id) => {
-          const readers = HashMap.get(current, id).pipe(
-            Option.filter(() => shared),
-            Option.match({
-              onNone: () => 1,
-              onSome: (state) => state.readers + 1,
-            }),
-          );
-
-          return HashMap.set(result, id, { entry, readers });
-        });
-
-        return send({ type: "FEED_SUBSCRIPTION", channel, add: changes }).pipe(
-          Effect.when(Effect.succeed(changes.length > 0)),
-          Effect.map(() => next),
-        );
-      });
-
-    /**
-     * The remove method accepts just the event type and symbol for a time
-     * series. The client supplies the last start time because dxFeed
-     * requires the field but ignores its value on removal.
-     *
-     * For an order book, the caller must also specify the source because
-     * several sources can publish books for the same symbol.
-     *
-     * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedTimeSeriesSubscription and FeedOrderBookSubscription)
-     */
-    const remove = (entries: ReadonlyArray<Subscription>) =>
-      SubscriptionRef.updateEffect(active, (current) => {
-        const requested = latest(entries);
-        const keys = Arr.fromIterable(HashMap.keys(requested));
-
-        const released = Arr.map(keys, (id) =>
-          HashMap.get(current, id).pipe(
-            Option.filter(({ readers }) => readers === 1),
-            Option.map(({ entry }) => entry),
-          ),
-        );
-
-        const changes = Arr.getSomes(released);
-
-        const next = Arr.reduce(keys, current, (result, id) =>
-          HashMap.modifyAt(result, id, releaseReader),
-        );
-
-        return send({
-          type: "FEED_SUBSCRIPTION",
-          channel,
-          remove: changes,
-        }).pipe(
-          Effect.when(Effect.succeed(changes.length > 0)),
-          Effect.map(() => next),
-        );
-      });
-
-    /**
-     * The retain method keeps a reader's subscriptions active until its
-     * scope closes. A reader that can leave before the session ends needs
-     * a scope of its own.
-     *
-     * @see ../../../refs/effect/packages/effect/src/Effect.ts (acquireRelease)
-     */
-    const retain = (entries: ReadonlyArray<Subscription>) =>
-      Effect.acquireRelease(add(entries, true), () =>
-        remove(entries).pipe(Effect.ignore({ log: true })),
-      );
-
-    /**
-     * The replace helper must omit `add` when the caller clears the
-     * watchlist. The dxFeed protocol requires at least one subscription
-     * whenever a request includes `add`.
-     *
-     * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedSubscriptionMessage)
-     */
-    const replace = (next: Active) => {
-      const entries = entriesOf(next);
-
-      return Match.value(entries.length).pipe(
-        Match.when(0, () =>
-          send({ type: "FEED_SUBSCRIPTION", channel, reset: true }),
-        ),
-        Match.orElse(() =>
-          send({
-            type: "FEED_SUBSCRIPTION",
-            channel,
-            reset: true,
-            add: entries,
-          }),
-        ),
-        Effect.map(() => next),
-      );
-    };
-
-    /**
-     * The setSubscriptions method replaces subscriptions for every event
-     * type on the channel. If the caller supplies only quotes, the channel
-     * stops trade updates even for symbols in the new list.
-     *
-     * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedSubscriptionMessage)
-     */
-    const setSubscriptions = (entries: ReadonlyArray<Subscription>) =>
-      SubscriptionRef.updateEffect(active, () => {
-        const next = HashMap.map(latest(entries), (entry) => ({
-          entry,
-          readers: 1,
-        }));
-
-        return replace(next);
-      });
-
-    return {
-      retain,
+export class FeedSubscriptions extends Context.Service<FeedSubscriptions>()(
+  "@nomoss/dxfeed-sdk/subscriptions/FeedSubscriptions",
+  {
+    make: Effect.gen(function* () {
+      const { checkChannel, sendSubscription } = yield* Channels;
 
       /**
-       * The has method tells the ticker whether a queued event still
-       * belongs to the current watchlist. The caller may have removed
-       * the symbol after the event arrived.
-       *
-       * @see ../../../refs/effect/packages/effect/src/SubscriptionRef.ts (get)
-       */
-      has: (entry: Subscription) =>
-        SubscriptionRef.get(active).pipe(Effect.map(HashMap.has(key(entry)))),
-
-      /**
-       * The add method changes the start time of an existing series
-       * when the caller supplies a new `fromTime`. Readers need separate
-       * channels to request different start times for the same series.
-       *
-       * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedTimeSeriesSubscription)
-       */
-      add: (entries: ReadonlyArray<Subscription>) => add(entries),
-      remove,
-      setSubscriptions,
-
-      /**
-       * The reset effect clears the watchlist but leaves the channel
-       * open. The caller must supply the symbols again because
-       * `resubscribe` now has an empty list.
+       * The open method creates a watchlist for one channel. If several
+       * readers request the same symbol, the feed keeps it on the list until
+       * the last reader releases it.
        *
        * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedSubscriptionMessage)
+       * @see ../../../refs/effect/packages/effect/src/RcMap.ts (make and get)
        */
-      reset: setSubscriptions([]),
+      const open = Effect.fn("FeedSubscriptions.open")(function* (
+        channel: number,
+        contract: FeedContract,
+      ) {
+        const active = yield* SubscriptionRef.make({
+          entries: HashMap.empty<Key, Subscription>(),
+          reset: false,
+        });
 
-      /**
-       * The resubscribe effect restores the previous selection on the
-       * same open channel if the client could not encode or write a
-       * change. The caller must submit the change again to retry it.
-       *
-       * @see ../../../refs/effect/packages/effect/src/SubscriptionRef.ts (updateEffect)
-       */
-      resubscribe: SubscriptionRef.updateEffect(active, replace),
+        const validate = Schema.decodeEffect(Schema.Array(contracts[contract]));
 
-      /**
-       * The subscriptions effect returns the list the client requested.
-       * If dxFeed rejects a change after the socket accepts it, the list
-       * still includes that change. The reader receives the rejection
-       * through the feed's events stream.
-       *
-       * @see ../../../refs/effect/packages/effect/src/SubscriptionRef.ts (get)
-       * @see ../../../tools/dxfeed/specs/asyncapi.yml (ErrorMessage)
-       */
-      subscriptions: SubscriptionRef.get(active).pipe(Effect.map(entriesOf)),
+        const base = {
+          type: "FEED_SUBSCRIPTION",
+          channel,
+        } satisfies FeedSubscriptionMessage;
 
-      /**
-       * The subscriptionChanges stream gives each reader the current
-       * watchlist as its first value. Each later value replaces the whole
-       * list, so the reader can discard its previous copy.
-       *
-       * @see ../../../refs/effect/packages/effect/src/SubscriptionRef.ts (changes)
-       */
-      subscriptionChanges: SubscriptionRef.changes(active).pipe(
-        Stream.map(entriesOf),
-      ),
-    };
+        const batchSize = 128;
+
+        /**
+         * The additions function splits large selections across messages.
+         * Array.chunksOf produces only nonempty groups because dxLink
+         * requires at least one entry whenever a message includes add.
+         *
+         * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedSubscriptionMessage)
+         * @see ../../../refs/effect/packages/effect/src/Array.ts (chunksOf)
+         */
+        const additions = (selection: Active) =>
+          Arr.map(Arr.chunksOf(entriesOf(selection), batchSize), (add) =>
+            Struct.assign(base, { add }),
+          );
+
+        /**
+         * The replacement function clears the previous watchlist once. A
+         * second reset would discard the symbols sent in the first message.
+         * Array.matchLeft also handles an empty selection, which requires a
+         * reset with no add field.
+         *
+         * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedSubscriptionMessage)
+         * @see ../../../refs/effect/packages/effect/src/Array.ts (matchLeft)
+         */
+        const replacement = (
+          selection: Active,
+        ): Array<FeedSubscriptionMessage> =>
+          Arr.matchLeft(additions(selection), {
+            onEmpty: () => [Struct.assign(base, { reset: true })],
+            onNonEmpty: (first, rest) =>
+              Arr.prepend(rest, Struct.assign(first, { reset: true })),
+          });
+
+        /**
+         * The changes function preserves subscriptions that both selections
+         * share. A new start time replaces the previous one with a single
+         * add. A removal includes the original start time because dxLink
+         * requires it even though it identifies the series by event type and
+         * symbol.
+         *
+         * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedTimeSeriesSubscription)
+         * @see ../../../refs/effect/packages/effect/src/HashMap.ts (filter and get)
+         */
+        const changes = (
+          current: Active,
+          next: Active,
+        ): Array<FeedSubscriptionMessage> => {
+          const removed = HashMap.filter(
+            current,
+            (_, id) => !HashMap.has(next, id),
+          );
+
+          const added = HashMap.filter(
+            next,
+            (entry, id) =>
+              !Option.exists(
+                HashMap.get(current, id),
+                (old) => old.fromTime === entry.fromTime,
+              ),
+          );
+
+          const removals = Arr.map(
+            Arr.chunksOf(entriesOf(removed), batchSize),
+            (remove) => Struct.assign(base, { remove }),
+          );
+
+          return Arr.appendAll(removals, additions(added));
+        };
+
+        /**
+         * The outgoing stream sends the latest watchlist from each group of
+         * edits that Effect delivers together. Stream.mapAccumArray retains
+         * the previous selection so the feed can send only the differences.
+         * If any edit requests a reset, the feed sends the full selection.
+         *
+         * The local watchlist can change before a price arrives. A socket
+         * write failure ends the event stream.
+         *
+         * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedSubscriptionMessage)
+         * @see ../../../refs/effect/packages/effect/src/SubscriptionRef.ts (changes)
+         * @see ../../../refs/effect/packages/effect/src/Stream.ts (mapAccumArray and drainFork)
+         */
+        const outgoing = SubscriptionRef.changes(active).pipe(
+          Stream.mapAccumArray(
+            () => HashMap.empty<Key, Subscription>(),
+            (previous, selections) => {
+              const next = Arr.lastNonEmpty(selections).entries;
+
+              const messages = Match.value(
+                Arr.some(selections, (selection) => selection.reset),
+              ).pipe(
+                Match.when(true, () => replacement(next)),
+                Match.orElse(() => changes(previous, next)),
+              );
+
+              return Tuple.make(next, messages);
+            },
+          ),
+          Stream.mapEffect(sendSubscription),
+        );
+
+        /**
+         * The change function rejects the whole edit if an entry violates
+         * the channel contract or the channel has closed.
+         * SubscriptionRef.update applies each accepted edit to the latest
+         * selection so two concurrent additions can both take effect.
+         *
+         * @see ../../../refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+         * @see ../../../refs/effect/packages/effect/src/SubscriptionRef.ts (update)
+         */
+        const change = (
+          entries: ReadonlyArray<Subscription>,
+          update: (current: Active, requested: Active) => Active,
+          reset = false,
+        ) =>
+          validate(entries).pipe(
+            Effect.mapError(invalidMessage("send")),
+            Effect.map(latest),
+            Effect.tap(() => checkChannel(channel)),
+            Effect.flatMap((requested) =>
+              SubscriptionRef.update(active, (current) => ({
+                entries: update(current.entries, requested),
+                reset,
+              })),
+            ),
+          );
+
+        const add = (entries: ReadonlyArray<Subscription>) =>
+          change(entries, HashMap.union);
+
+        /**
+         * The shared map keeps a symbol active until its last reader leaves.
+         * RcMap releases the entry even during an outage so recovery omits
+         * symbols that readers no longer need.
+         *
+         * @see ../../../refs/effect/packages/effect/src/RcMap.ts (make and get)
+         */
+        const shared = yield* RcMap.make({
+          lookup: (entry: Subscription) =>
+            Effect.addFinalizer(() =>
+              SubscriptionRef.update(active, ({ entries }) => ({
+                entries: HashMap.remove(entries, key(entry)),
+                reset: false,
+              })),
+            ),
+        });
+
+        /**
+         * The retain method keeps each symbol on the watchlist until the
+         * last reader that requested it closes its scope.
+         *
+         * @see ../../../refs/effect/packages/effect/src/RcMap.ts (get)
+         */
+        const retain = (entries: ReadonlyArray<Subscription>) =>
+          Effect.forEach(entries, (entry) => RcMap.get(shared, entry), {
+            discard: true,
+          }).pipe(Effect.andThen(add(entries)));
+
+        const setSubscriptions = (entries: ReadonlyArray<Subscription>) =>
+          change(entries, (_, requested) => requested, true);
+
+        return {
+          retain,
+
+          selection: { active, replacement },
+          outgoing,
+
+          /**
+           * The has method tells the ticker whether a queued event still
+           * belongs to the current watchlist. The caller may have removed
+           * the symbol after the event arrived.
+           *
+           * @see ../../../refs/effect/packages/effect/src/SubscriptionRef.ts (get)
+           */
+          has: (entry: Subscription) =>
+            SubscriptionRef.get(active).pipe(
+              Effect.map(({ entries }) => HashMap.has(entries, key(entry))),
+            ),
+
+          /**
+           * The add method changes the start time of an existing series
+           * when the caller supplies a new `fromTime`. Readers need separate
+           * channels to request different start times for the same series.
+           *
+           * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedTimeSeriesSubscription)
+           */
+          add,
+
+          /**
+           * The remove method leaves the other symbols active. Include the
+           * source for an order book or the start time for a historical
+           * series.
+           *
+           * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedOrderBookSubscription and FeedTimeSeriesSubscription)
+           */
+          remove: (entries: ReadonlyArray<Subscription>) =>
+            change(entries, (current, requested) =>
+              HashMap.removeMany(current, HashMap.keys(requested)),
+            ),
+
+          /**
+           * The setSubscriptions method replaces the entire watchlist. If
+           * validation fails, the caller can continue to read the previous
+           * selection.
+           *
+           * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedSubscriptionMessage)
+           * @see ../../../refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+           */
+          setSubscriptions,
+
+          /**
+           * The reset effect clears the watchlist but leaves the channel
+           * open. The caller must supply the symbols again because
+           * `resubscribe` now has an empty list.
+           *
+           * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedSubscriptionMessage)
+           */
+          reset: setSubscriptions([]),
+
+          /**
+           * The resubscribe effect requests the current selection again
+           * on an open feed. Socket failures reach the events stream.
+           *
+           * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedSubscriptionMessage)
+           */
+          resubscribe: change([], (current) => current, true),
+
+          /**
+           * The subscriptions effect returns the list the client requested.
+           * If dxFeed rejects a change after the socket accepts it, the list
+           * still includes that change. The reader receives the rejection
+           * through the feed's events stream.
+           *
+           * @see ../../../refs/effect/packages/effect/src/SubscriptionRef.ts (get)
+           * @see ../../../tools/dxfeed/specs/asyncapi.yml (ErrorMessage)
+           */
+          subscriptions: SubscriptionRef.get(active).pipe(
+            Effect.map(({ entries }) => entriesOf(entries)),
+          ),
+
+          /**
+           * The subscriptionChanges stream gives each reader the current
+           * watchlist as its first value. Each later value replaces the whole
+           * list, so the reader can discard its previous copy.
+           *
+           * @see ../../../refs/effect/packages/effect/src/SubscriptionRef.ts (changes)
+           */
+          subscriptionChanges: SubscriptionRef.changes(active).pipe(
+            Stream.map(({ entries }) => entriesOf(entries)),
+          ),
+        };
+      });
+
+      return { open };
+    }),
   },
-);
+) {
+  /**
+   * The layer method binds watchlist edits to the session that owns
+   * the feed channels. A replacement socket serves the same watchlists.
+   *
+   * @see ../../../refs/effect/packages/effect/src/Layer.ts (effect)
+   */
+  static layer() {
+    return Layer.effect(FeedSubscriptions, FeedSubscriptions.make);
+  }
+}

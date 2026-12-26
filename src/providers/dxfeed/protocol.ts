@@ -16,11 +16,26 @@ export class InvalidMessage extends Data.TaggedError("InvalidMessage")<{
 
 type Outbound = (typeof ClientMessage.members)[number];
 
+/**
+ * The ParametersOf type exposes the settings a caller can choose for a
+ * channel. The SDK supplies the message type and the service and channel
+ * identifiers from the open channel.
+ *
+ * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedSetupMessage and DomSetupMessage)
+ */
 export type ParametersOf<S extends Outbound> = Omit<
   S["schema"]["Type"],
   "type" | "channel" | "service"
 >;
 
+/**
+ * The format function preserves field names and array indices so a caller
+ * can locate a rejected subscription within a message that contains several
+ * symbols.
+ *
+ * @see ../../../refs/effect/packages/effect/src/SchemaIssue.ts (makeFormatterStandardSchemaV1)
+ * @see ../../../tools/dxfeed/specs/asyncapi.yml (FeedSubscriptionMessage)
+ */
 const format = SchemaIssue.makeFormatterStandardSchemaV1();
 
 /**
@@ -33,7 +48,7 @@ export const invalidMessage =
   (direction: InvalidMessage["direction"]) => (error: Schema.SchemaError) =>
     new InvalidMessage({
       direction,
-      issues: Arr.map(format(error.issue).issues, ({ path }) =>
-        Arr.map(path ?? [], String).join("."),
+      issues: Arr.map(format(error.issue).issues, ({ path = [] }) =>
+        Arr.map(path, String).join("."),
       ),
     });
