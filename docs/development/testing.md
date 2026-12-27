@@ -193,6 +193,8 @@ Run the following command from the repository root. Replace the directory with a
 NOMOSS_AWS_INTEGRATION_PROFILE=your-integration-profile yarn exec vitest run --config vitest.integration.config.ts tests/integration/aws/ --pool forks --reporter=verbose
 ```
 
+The [Systems Manager maintenance test](../../tests/integration/aws/ssm/maintenanceWindow.integration.test.ts) requires the existing `AWSServiceRoleForAmazonSSM` role. The test checks the role with `iam:GetRole` before it registers the task. It schedules the window in the future and selects an empty fleet.
+
 ### CloudFront fixture for S3 content
 
 Set `NOMOSS_AWS_INTEGRATION_PROFILE` and `NOMOSS_AWS_INTEGRATION_ACCOUNT` for the isolated integration account in `us-east-1`. Use a public hosted zone delegated to that account. Set `NOMOSS_AWS_INTEGRATION_DNS_NAME` to the delegated name and `NOMOSS_AWS_INTEGRATION_DNS_ZONE_ID` to its hosted zone ID.

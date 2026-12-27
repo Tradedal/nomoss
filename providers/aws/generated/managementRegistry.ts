@@ -2984,6 +2984,72 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ssm:maintenancewindow:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "ssm",
+        resource: "maintenancewindow",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/ssm/maintenanceWindow.js"
+        );
+        const declaration = await import(
+          "./resources/ssm/maintenancewindow.js"
+        );
+        return {
+          policy: policyModule.SsmMaintenanceWindowPolicy,
+          schema: declaration.AWSMaintenanceWindowResourceSchema,
+          outputsSchema: declaration.AWSMaintenanceWindowOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ssm:maintenancewindowtarget:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "ssm",
+        resource: "maintenancewindowtarget",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/ssm/maintenanceWindowTarget.js"
+        );
+        const declaration = await import(
+          "./resources/ssm/maintenancewindowtarget.js"
+        );
+        return {
+          policy: policyModule.SsmMaintenanceWindowTargetPolicy,
+          schema: declaration.AWSMaintenanceWindowTargetResourceSchema,
+          outputsSchema: declaration.AWSMaintenanceWindowTargetOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ssm:maintenancewindowtask:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "ssm",
+        resource: "maintenancewindowtask",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/ssm/maintenanceWindowTask.js"
+        );
+        const declaration = await import(
+          "./resources/ssm/maintenancewindowtask.js"
+        );
+        return {
+          policy: policyModule.SsmMaintenanceWindowTaskPolicy,
+          schema: declaration.AWSMaintenanceWindowTaskResourceSchema,
+          outputsSchema: declaration.AWSMaintenanceWindowTaskOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ssm:parameter:create": {
     resourceType: {
       provider: "aws",
