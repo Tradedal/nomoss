@@ -10,6 +10,7 @@
     "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
     "sha256": "6c650d20b4487e56cd5e8423376d8af0cfa2ff42e1b9dcb02eb7f2edd9935c0e"
   },
+  "managedServices": ["ApplicationAutoScaling"],
   "resources": [
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-applicationautoscaling-scalabletarget.json",

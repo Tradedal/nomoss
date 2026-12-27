@@ -12,7 +12,7 @@ When handing off work from an agent worktree, record the branch, reviewed commit
 
 ## Scope statement
 
-The current work on `feat/aws-remaining-sdk-clients` aims to reduce the code an engineer must write to manage a whole AWS service. Demonstrate that improvement across two to four services, starting with Amplify and Internet Monitor. Amplify includes the resources available only through the SDK. A generated declaration establishes which values a stack accepts. Management coverage requires the stack to execute the resource lifecycle.
+Reduce the work an engineer must repeat to implement and test a whole AWS service. Use Application Auto Scaling to demonstrate the improvement. A generated declaration establishes which values a stack accepts. Management coverage requires the stack to execute the resource lifecycle.
 
 A Nomoss stack should be able to create an AWS resource, change the settings it owns, and remove the resource using its saved identity. This tracker covers the [native AWS policies](../providers/aws/management/resourcePolicies.ts). The [Route 53 tracker](dev-attempts_aws-route53-resource-management.md) covers existing zone adoption and DNS management. The [core lifecycle tracker](dev-attempts_resource-lifecycle-recovery.md) owns changes that affect more than one provider.
 
@@ -103,6 +103,15 @@ The policy changes are uncommitted on `feat/aws-remaining-sdk-clients` at `fc8e7
 The four services share the [registry lookup](../providers/aws/management/resourcePolicies.ts). Only RouteResponse in this sample uses `gatewayPolicy`. Subnet, Certificate and Function each have an existing policy that supplies their provider decisions. The comparison establishes which commands the registry enables. It leaves the cost of developing those policies as a separate question.
 
 ## Tasks
+
+### Whole-service development workflow
+
+Local review: `feat/aws-efs` in `.nomoss/worktrees/aws-adaptive-retry` starts at `e1888449` on `dev`. The catalog change in `8b7a3f91` supplies the declarations for the service policies. The local merge into `dev` records the reviewed branch tip as its second parent.
+
+- [x] The [generator](../tools/awsServiceResources/README.md) selected both Application Auto Scaling declarations from one namespace. Both files matched the full build byte for byte. The registry verified 206 management bindings across all services. Missing policy exports block registry generation. The generator guard, scoped lint, generated lint and project Effect check passed.
+- [x] The [shared lifecycle](../providers/aws/management/upsert.ts) accepts a generated SDK operation for services that use the same write to create and update. The scaling policy identifies its target by namespace, dimension and resource ID. The target supports SDK tags.
+- [x] The [live ECS case](../tests/integration/aws/applicationautoscaling/service.integration.test.ts) verified all three policy strategies, tag and schedule removal, suspension withdrawal, drift and protection of an external schedule. The fixture compares AWS values before and after the change and checks the next plan. Teardown left no saved stack. Other target services received model checks only.
+- [ ] Verify replacement when the target identity changes. Keep remaining limits in the [deployment reference](../docs/providers/aws-resource-coverage.md).
 
 ### AWS management policies for messaging, identity, monitoring and DNS
 

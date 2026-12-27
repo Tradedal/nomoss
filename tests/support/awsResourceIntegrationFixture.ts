@@ -1,4 +1,5 @@
 import { NodeServices } from "@effect/platform-node";
+import { assert } from "@effect/vitest";
 import { awsClientConfigurationLayerLive } from "@nomoss/aws-provider/client-configuration";
 import { AwsProfile, AwsRegion } from "@nomoss/aws-sdk-core/config";
 import { AwsAccountId, AwsRegionName } from "@nomoss/aws-sdk-core/model";
@@ -42,13 +43,22 @@ export const awsIntegrationConfigLayer = Layer.unwrap(
   }),
 );
 
+/**
+ * The makeAwsIntegrationStackLayer function gives stack operations and
+ * teardown access to the same state store. Tests can supply an in-memory
+ * store when resource outputs must stay out of local files.
+ *
+ * @see ../../refs/effect/packages/effect/src/Layer.ts (provideMerge)
+ * @see ../integration/aws/appsync/graphql.integration.test.ts (runtime)
+ */
 export const makeAwsIntegrationStackLayer = (
   configuration = awsIntegrationConfigLayer,
+  storage = resourceStateFileStorageLayer,
 ) =>
   resourceStackOperationsLayer.pipe(
     Layer.provideMerge(awsNativeStackLayer),
     Layer.provide([configuration, StateSecretServiceDefaultLayer]),
-    Layer.provideMerge(resourceStateFileStorageLayer),
+    Layer.provideMerge(storage),
     Layer.provideMerge([NodeServices.layer, SecureRandom.layerWebCrypto]),
   );
 
@@ -62,8 +72,9 @@ class AwsIntegrationAccountMismatch extends Data.TaggedError(
 }> {}
 
 /**
- * A test gets its own stack in the configured integration account. Keep the
- * saved state when teardown fails so the test resources can still be removed.
+ * The openAwsIntegrationStack function checks the AWS account before it
+ * allocates a stack name for the test. If teardown fails, the finalizer
+ * leaves the state in the configured store.
  *
  * @see ../../docs/development/testing.md (Test AWS workflows)
  * @see ../../refs/effect/packages/effect/src/Effect.ts (addFinalizer)
@@ -98,6 +109,58 @@ export const openAwsIntegrationStack = Effect.fn("openAwsIntegrationStack")(
         .pipe(Effect.andThen(storage.remove(`${name}.json`)), Effect.orDie),
     );
 
-    return { aws, name, stacks };
+    /**
+     * The deploy helper returns the applied outputs after reconciliation
+     * accounts for every resource and a fresh plan finds no changes.
+     *
+     * @see ../../src/core/stack/resourceStackOperations.ts (Stack, reconcile and planPrepared)
+     * @see ../../refs/effect/packages/effect/src/Effect.ts (fnUntraced)
+     */
+    const deploy = Effect.fnUntraced(function* <Output, E, R>(
+      declaration: Effect.Effect<() => Output, E, R>,
+    ) {
+      const prepare = stacks.Stack(name, declaration);
+      const result = yield* prepare.pipe(Effect.flatMap(stacks.apply));
+      const observed = yield* prepare.pipe(Effect.flatMap(stacks.reconcile));
+      assert.isEmpty(observed.missing);
+      assert.isEmpty(observed.undeclared);
+      assert.lengthOf(observed.resources, result.resources.length);
+
+      const { plan } = yield* prepare.pipe(Effect.flatMap(stacks.planPrepared));
+      assert.isEmpty(plan.createOrUpdate);
+      assert.isEmpty(plan.delete);
+      assert.isEmpty(plan.deleteAfterUpdate ?? []);
+
+      return result.outputs;
+    });
+
+    /**
+     * The deployChange helper checks the original AWS values before it
+     * applies a change. A test for removal would otherwise pass if the
+     * initial deployment skipped the setting.
+     *
+     * @see ../../refs/effect/packages/effect/src/Effect.ts (fnUntraced)
+     */
+    const deployChange = Effect.fnUntraced(function* <
+      Output,
+      E,
+      R,
+      State,
+      ReadError,
+      Services,
+    >(
+      declaration: Effect.Effect<() => Output, E, R>,
+      read: Effect.Effect<State, ReadError, Services>,
+      before: NoInfer<State>,
+      after: NoInfer<State>,
+    ) {
+      assert.deepStrictEqual(yield* read, before);
+      const outputs = yield* deploy(declaration);
+      assert.deepStrictEqual(yield* read, after);
+
+      return outputs;
+    });
+
+    return { aws, name, stacks, deploy, deployChange };
   },
 );
