@@ -2186,6 +2186,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-launchtemplate.json",
+      "management": {
+        "module": "ec2/launchTemplate",
+        "export": "LaunchTemplatePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "4ae12e1c047ff8fe8313691ca75f7fb4b413e522b07a554d4954a2d2c4d4dbb2"
     },

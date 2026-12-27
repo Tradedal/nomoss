@@ -1275,6 +1275,23 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:launchtemplate:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ec2",
+      resource: "launchtemplate",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ec2/launchTemplate.js");
+      const declaration = await import("./resources/ec2/launchtemplate.js");
+      return {
+        policy: policyModule.LaunchTemplatePolicy,
+        schema: declaration.AWSLaunchTemplateResourceSchema,
+        outputsSchema: declaration.AWSLaunchTemplateOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:natgateway:create": {
     resourceType: {
       provider: "aws",
