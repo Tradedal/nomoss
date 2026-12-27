@@ -1,5 +1,12 @@
+import { isIP } from "node:net";
+import { connect } from "node:tls";
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
-import { buildConnector, H2CClient, Pool } from "@effect/platform-node/Undici";
+import {
+  type buildConnector,
+  errors,
+  H2CClient,
+  Pool,
+} from "@effect/platform-node/Undici";
 import { awsClientLayer } from "@nomoss/aws-sdk-core";
 import { awsClientConfigLayerFromEnvironment } from "@nomoss/aws-sdk-core/config";
 import { AwsHttpVersion } from "@nomoss/aws-sdk-core/http-version";
@@ -8,14 +15,58 @@ import { HttpClient } from "effect/http";
 import { awsNodeHttpClientLayer } from "./awsClientNodeHttp.js";
 
 /**
- * The HTTP/2 connector rejects a TLS downgrade before sending the signed
- * request. The agent uses the cleartext HTTP/2 client for HTTP origins.
+ * Undici's preferH2 also offers HTTP/1.1, which a server can select even
+ * for a shard subscription. Only offer h2 and verify the negotiated protocol
+ * before the pool sends the signed request. Returning the socket lets the
+ * dispatcher cancel a connection while TLS negotiation is still in progress.
  *
- * @see ../../../../node_modules/undici/docs/docs/api/Connector.md (validating a connected socket)
- * @see ../../../../node_modules/undici/docs/docs/api/Agent.md (factory)
- * @see ../../../../refs/effect/packages/platform/node/src/NodeHttpClient.ts (layerDispatcherOptions)
+ * @see ../../../../refs/effect/packages/platform/node/src/Undici.ts (connector exports)
+ * @see ../../../../node_modules/undici/docs/docs/api/Connector.md (preferH2 and connector options)
+ * @see ../../../../node_modules/@types/node/tls.d.ts (connect and ALPNProtocols)
  */
-const connectHttp2 = buildConnector({ allowH2: true, preferH2: true });
+const connectHttp2: buildConnector.connector = (
+  { hostname, port, servername, localAddress, httpSocket },
+  callback,
+) => {
+  const options = {
+    host: hostname,
+    port: Number(port || 443),
+    servername:
+      servername ||
+      Option.getOrUndefined(
+        Option.liftPredicate(hostname, (host) => !isIP(host)),
+      ),
+    localAddress: localAddress ?? undefined,
+    socket: httpSocket,
+    ALPNProtocols: ["h2"],
+  };
+
+  const socket = connect(options);
+  const onError = (error: Error) => callback(error, null);
+  const onTimeout = () => socket.destroy(new errors.ConnectTimeoutError());
+
+  socket.setNoDelay(true).setKeepAlive(true, 60_000);
+  socket.setTimeout(10_000, onTimeout);
+  socket.once("error", onError);
+
+  socket.once("secureConnect", () => {
+    socket.setTimeout(0);
+    socket.off("timeout", onTimeout);
+
+    Match.value(socket.alpnProtocol).pipe(
+      Match.when("h2", () => {
+        socket.off("error", onError);
+        callback(null, socket);
+      }),
+      Match.orElse(() =>
+        socket.destroy(new Error("The AWS operation requires HTTP/2")),
+      ),
+    );
+  });
+
+  return socket;
+};
+
 const http2Dispatcher = NodeHttpClient.layerDispatcherOptions({
   factory: (origin, options) =>
     Match.value(new URL(origin).protocol).pipe(
@@ -25,29 +76,7 @@ const http2Dispatcher = NodeHttpClient.layerDispatcherOptions({
           new Pool(origin, {
             ...options,
             allowH2: true,
-            connect: (connection, callback) =>
-              connectHttp2(connection, (...result) =>
-                Match.value(result).pipe(
-                  Match.when([Match.defined, null], ([error]) =>
-                    callback(error, null),
-                  ),
-                  Match.when([null, Match.defined], ([, socket]) =>
-                    Match.value(
-                      "alpnProtocol" in socket && socket.alpnProtocol === "h2",
-                    ).pipe(
-                      Match.when(true, () => callback(null, socket)),
-                      Match.orElse(() => {
-                        socket.destroy();
-                        callback(
-                          new Error("The AWS operation requires HTTP/2"),
-                          null,
-                        );
-                      }),
-                    ),
-                  ),
-                  Match.exhaustive,
-                ),
-              ),
+            connect: connectHttp2,
           }),
       ),
     ),

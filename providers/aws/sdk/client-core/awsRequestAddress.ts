@@ -8,7 +8,11 @@ import * as Record from "effect/Record";
 import * as Schema from "effect/Schema";
 import * as Str from "effect/String";
 import * as Tuple from "effect/Tuple";
-import { AwsAccountId, AwsArnFromString } from "./awsArn.js";
+import {
+  AwsAccountId,
+  AwsArnFromString,
+  splitAwsArnResource,
+} from "./awsArn.js";
 import type { AwsClientConfiguration } from "./awsClientConfig.js";
 import {
   type AwsHttpOperation,
@@ -164,58 +168,75 @@ const resolveRoute = Effect.fn("AwsHttpTransport.resolveRoute")(function* (
         ),
       ),
     ),
-    Match.tag(
-      "ArnAccount",
-      ({ member, service: arnService, routes, customPrefix, prefixedCustom }) =>
-        Effect.gen(function* () {
-          const arn = yield* Schema.decodeUnknownEffect(AwsArnFromString)(
-            input[member],
-          );
-          const account = yield* Schema.decodeEffect(AwsAccountId)(arn.account);
+    Match.tag("ArnAccount", (selection) =>
+      Effect.gen(function* () {
+        const { member, service: arnService, routes } = selection;
 
-          // S3 Tables takes the account from the requested table. Regional
-          // calls require the ARN's region and partition to match the client.
-          // An override uses the configured region and may add the account to the host.
-          // See refs/aws-api-models/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json (endpointTests).
-          yield* Effect.fail(
-            new AwsRequestError({
-              message: `Invalid ARN for ${operation} in ${settings.Region}`,
-            }),
-          ).pipe(
-            Effect.when(
-              Effect.succeed(
-                arn.service !== arnService ||
-                  (settings.Endpoint === undefined &&
-                    (arn.region !== settings.Region ||
-                      !Option.exists(
-                        partitionFor(settings.Region),
-                        ({ id }) => id === arn.partition,
-                      ))),
+        const arn = yield* Schema.decodeUnknownEffect(AwsArnFromString)(
+          input[member],
+        );
+        const account = yield* Schema.decodeEffect(AwsAccountId)(arn.account);
+
+        // The ConsumerARN rule uses the client's region even when the stream
+        // is in another region of the same partition. S3 Tables requires an
+        // exact region match for a regional request.
+        // See refs/aws-api-models/models/kinesis/service/2013-12-02/kinesis-2013-12-02.json (RegionMismatch)
+        // and refs/aws-api-models/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json (endpointTests).
+        const validResource = Match.value(arnService).pipe(
+          Match.when(
+            "kinesis",
+            () =>
+              Schema.is(hostLabel)(arn.region) &&
+              splitAwsArnResource(arn.resource)[0] === "stream",
+          ),
+          Match.orElse(() => arn.region === settings.Region),
+        );
+
+        const samePartition = Option.exists(
+          partitionFor(settings.Region),
+          ({ id }) => id === arn.partition,
+        );
+
+        yield* Effect.fail(
+          new AwsRequestError({
+            message: `Invalid ARN for ${operation} in ${settings.Region}`,
+          }),
+        ).pipe(
+          Effect.when(
+            Effect.succeed(
+              arn.service !== arnService ||
+                (settings.Endpoint === undefined &&
+                  (!validResource || !samePartition)),
+            ),
+          ),
+        );
+
+        const selectedRoutes = Option.liftPredicate(
+          selection,
+          (route) => "customPrefix" in route,
+        ).pipe(
+          Option.filter(({ customPrefix }) =>
+            Option.fromUndefinedOr(settings.Endpoint).pipe(
+              Option.flatMap(Schema.decodeOption(Schema.URLFromString)),
+              Option.exists(({ hostname }) =>
+                Str.startsWith(customPrefix)(hostname),
               ),
             ),
-          );
+          ),
+          Option.map(({ prefixedCustom }) => prefixedCustom),
+          Option.getOrElse(() => routes),
+        );
 
-          const prefixed = Option.fromUndefinedOr(settings.Endpoint).pipe(
-            Option.flatMap(Schema.decodeOption(Schema.URLFromString)),
-            Option.exists(({ hostname }) =>
-              Str.startsWith(customPrefix)(hostname),
-            ),
-          );
-          const selectedRoutes = Match.value(prefixed).pipe(
-            Match.when(true, () => prefixedCustom),
-            Match.orElse(() => routes),
-          );
-
-          return {
-            routes: selectedRoutes,
-            member: "",
-            placement: "Resolved" as const,
-            region: settings.Region,
-            fields: { "{account}": account },
-            bucketInAddress: false,
-            accountInAddress: false,
-          };
-        }),
+        return {
+          routes: selectedRoutes,
+          member: "",
+          placement: "Resolved" as const,
+          region: settings.Region,
+          fields: { "{account}": account },
+          bucketInAddress: false,
+          accountInAddress: false,
+        };
+      }),
     ),
     // The OptionalHost route uses the regional rules when the member is
     // missing. A supplied SES global ID can contain multiple DNS labels.
