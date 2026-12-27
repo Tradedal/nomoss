@@ -35,6 +35,7 @@ import { makeAwsBootstrapAssetFixture } from "./awsBootstrapAssetFixture.js";
 import { makeAwsCloudFrontResponseFixture } from "./awsCloudFrontResponseFixture.js";
 import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
 import { makeAwsEcrResponseFixture } from "./awsEcrResponseFixture.js";
+import { makeAwsEfsResponseFixture } from "./awsEfsResponseFixture.js";
 import { makeAwsIamResponseFixture } from "./awsIamResponseFixture.js";
 import { makeAwsLambdaResponseFixture } from "./awsLambdaResponseFixture.js";
 import { makeAwsRdsResponseFixture } from "./awsRdsResponseFixture.js";
@@ -86,6 +87,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
       const rds = yield* makeAwsRdsResponseFixture(account, region);
       const sqs = yield* makeAwsSqsResponseFixture(sqsOrigin, account);
       const ecr = yield* makeAwsEcrResponseFixture(account, region);
+      const efs = yield* makeAwsEfsResponseFixture(account, region);
       const iam = yield* makeAwsIamResponseFixture;
       const route53Domains = yield* makeAwsRoute53DomainResponseFixture;
       const topics = yield* Ref.make(HashSet.empty<string>());
@@ -315,6 +317,10 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
             ({ body, target }) => ecr.respond(target, body.body),
           ),
           Match.when(
+            { origin: `https://elasticfilesystem.${region}.amazonaws.com` },
+            ({ method }) => efs.request(method, url),
+          ),
+          Match.when(
             {
               origin: `https://rds.${region}.amazonaws.com`,
               method: "POST",
@@ -377,6 +383,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
         http,
         bootstrapAssets: assets,
         route53Domains,
+        efs,
         rds,
         rejectNextModelRead: gateway.rejectNextModelRead,
         failNextVpcLink: gateway.failNextVpcLink,

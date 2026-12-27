@@ -3124,17 +3124,20 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-efs-filesystem.json",
+      "management": { "module": "efs/fileSystem", "export": "EfsFileSystemPolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "9a770af95ff660018ea3c3769ff1dd48742e37f1b85492a1c2e899e01bfaf78d"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-efs-mounttarget.json",
       "replacementStrategy": "delete_then_create",
+      "management": { "module": "efs/mountTarget", "export": "EfsMountTargetPolicy" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "a025464dcc8e8131937e6f8d40796178e9451ba56477af951d38bc28d212b571"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-efs-accesspoint.json",
+      "management": { "module": "efs/accessPoint", "export": "EfsAccessPointPolicy" },
       "corrections": [
         {
           "id": "select-access-point-creation-info-under-root-directory",
