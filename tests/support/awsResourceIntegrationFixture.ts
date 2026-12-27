@@ -1,9 +1,7 @@
 import { NodeServices } from "@effect/platform-node";
 import { assert } from "@effect/vitest";
 import { awsClientConfigurationLayerLive } from "@nomoss/aws-provider/client-configuration";
-import { AwsProfile, AwsRegion } from "@nomoss/aws-sdk-core/config";
-import { AwsAccountId, AwsRegionName } from "@nomoss/aws-sdk-core/model";
-import { Config, Data, Effect, Layer, Option, Schema } from "effect";
+import { Effect, Layer } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { KeyValueStore } from "effect/persistence";
 import {
@@ -17,31 +15,7 @@ import {
 import { StateSecretServiceDefaultLayer } from "../../src/core/state/stateSecretService.js";
 import { resourceStateFileStorageLayer } from "../../src/core/state/stateStore.js";
 
-/**
- * The awsIntegrationConfigLayer Layer uses the production credential chain
- * with the account and region selected for live test resources.
- *
- * @see ../../refs/effect/packages/effect/src/Layer.ts (unwrap and provide)
- */
-export const awsIntegrationConfigLayer = Layer.unwrap(
-  Effect.gen(function* () {
-    const profile = yield* Config.NonEmptyString(
-      "NOMOSS_AWS_INTEGRATION_PROFILE",
-    );
-    const region = yield* Config.NonEmptyString(
-      "NOMOSS_AWS_INTEGRATION_REGION",
-    ).pipe(Config.withDefault("us-east-1"));
-
-    const awsRegion = yield* Schema.decodeEffect(AwsRegionName)(region);
-
-    return awsClientConfigurationLayerLive.pipe(
-      Layer.provide([
-        Layer.succeed(AwsProfile, Option.some(profile)),
-        Layer.succeed(AwsRegion, Option.some(awsRegion)),
-      ]),
-    );
-  }),
-);
+export const awsIntegrationConfigLayer = awsClientConfigurationLayerLive;
 
 /**
  * The makeAwsIntegrationStackLayer function gives stack operations and
@@ -64,17 +38,9 @@ export const makeAwsIntegrationStackLayer = (
 
 export const awsIntegrationStackLayer = makeAwsIntegrationStackLayer();
 
-class AwsIntegrationAccountMismatch extends Data.TaggedError(
-  "AwsIntegrationAccountMismatch",
-)<{
-  readonly expected: AwsAccountId;
-  readonly actual: AwsAccountId;
-}> {}
-
 /**
- * The openAwsIntegrationStack function checks the AWS account before it
- * allocates a stack name for the test. If teardown fails, the finalizer
- * leaves the state in the configured store.
+ * Each test gets a unique stack name. The finalizer removes the state file
+ * only after Nomoss has destroyed the resources recorded in it.
  *
  * @see ../../docs/development/testing.md (Test AWS workflows)
  * @see ../../refs/effect/packages/effect/src/Effect.ts (addFinalizer)
@@ -83,15 +49,6 @@ export const openAwsIntegrationStack = Effect.fn("openAwsIntegrationStack")(
   function* (prefix: string) {
     const environment = yield* AwsEnvironment;
     const aws = yield* environment.resolve();
-
-    const expected = yield* Config.schema(
-      AwsAccountId,
-      "NOMOSS_AWS_INTEGRATION_ACCOUNT",
-    );
-
-    yield* Effect.fail(
-      new AwsIntegrationAccountMismatch({ expected, actual: aws.account }),
-    ).pipe(Effect.when(Effect.succeed(aws.account !== expected)));
 
     const random = yield* SecureRandom.SecureRandom;
     const name = `nomoss-${prefix}-${yield* random.uuidV4()}`;

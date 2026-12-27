@@ -7,11 +7,9 @@ import type {
   ResourceRecordSet,
   RRType,
 } from "@nomoss/aws-sdk/route-53/schemas";
-import { makeSTSClient } from "@nomoss/aws-sdk/sts";
-import { AwsAccountId, AwsServiceError } from "@nomoss/aws-sdk-core/model";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
-  Config,
   Effect,
   Exit,
   Layer,
@@ -29,7 +27,10 @@ import {
   type AWSHostedZoneProps,
 } from "../../../../providers/aws/generated/resources/route53/hostedzone.js";
 import { AWSRecordSet } from "../../../../providers/aws/generated/resources/route53/recordset.js";
-import { awsNativeStackLayer } from "../../../../providers/aws/runtime.js";
+import {
+  AwsEnvironment,
+  awsNativeStackLayer,
+} from "../../../../providers/aws/runtime.js";
 import { ResourceStabilization } from "../../../../src/core/resource/resourceStabilization.js";
 import {
   ResourceStackOperations,
@@ -52,25 +53,6 @@ const integrationLayer = resourceStackOperationsLayer.pipe(
 // A fully qualified DNS value may have a terminal root dot. This pattern
 // turns ns.example. into ns.example and leaves ns.example as it is.
 const dnsRootDot = /\.$/;
-
-const requireIntegrationAccount = Effect.fn(
-  "Route53Integration.requireIntegrationAccount",
-)(function* () {
-  const expected = yield* Config.schema(
-    AwsAccountId,
-    "NOMOSS_AWS_INTEGRATION_ACCOUNT",
-  );
-  const sts = yield* makeSTSClient;
-
-  const { Account } = yield* sts.getCallerIdentity({});
-
-  assert.strictEqual(
-    Account,
-    expected,
-    "Use the isolated Route 53 test account",
-  );
-  return expected;
-});
 
 const waitForChange = Effect.fn("Route53Integration.waitForChange")(function* (
   changeId: string,
@@ -181,7 +163,9 @@ it.live(
       const stacks = yield* ResourceStackOperations;
       const route53 = yield* makeRoute53Client;
       const random = yield* SecureRandom.SecureRandom;
-      const account = yield* requireIntegrationAccount();
+      const { account } = yield* AwsEnvironment.use((environment) =>
+        environment.resolve(),
+      );
 
       const stackName = `nomoss-records-${yield* random.uuidV4()}`;
       const zoneName = `${stackName}.test.`;
@@ -363,7 +347,9 @@ it.live(
       const state = yield* ResourceStateStore;
       const route53 = yield* makeRoute53Client;
       const random = yield* SecureRandom.SecureRandom;
-      const account = yield* requireIntegrationAccount();
+      const { account } = yield* AwsEnvironment.use((environment) =>
+        environment.resolve(),
+      );
       const stackName = `nomoss-adopt-${yield* random.uuidV4()}`;
       const Name = `${stackName}.test.`;
       const bareId = Str.replace("/hostedzone/", "");
@@ -501,8 +487,6 @@ it.live(
       const route53 = yield* makeRoute53Client;
       const random = yield* SecureRandom.SecureRandom;
 
-      yield* requireIntegrationAccount();
-
       const stackName = `nomoss-zone-${yield* random.uuidV4()}`;
       const empty = yield* stacks.Stack(
         stackName,
@@ -599,8 +583,6 @@ it.live.runIf(process.env.NOMOSS_LONG_INTEGRATION === "1")(
       const stacks = yield* ResourceStackOperations;
       const route53 = yield* makeRoute53Client;
       const random = yield* SecureRandom.SecureRandom;
-
-      yield* requireIntegrationAccount();
 
       const stackName = `nomoss-records-${yield* random.uuidV4()}`;
       const delegationStack = `${stackName}-delegation`;

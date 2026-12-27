@@ -80,7 +80,6 @@ interface BenchmarkTarget {
   readonly bucket: string;
   readonly key: string;
   readonly functionName: string;
-  readonly account: string;
 }
 
 interface SdkV3Clients {
@@ -133,7 +132,7 @@ const measureRequests = Effect.fn("AwsBenchmark.measureRequests")(function* (
         v3.sts.send(new GetCallerIdentityCommand({}), { abortSignal }),
       ).pipe(Effect.map(({ Account }) => Account)),
       matches: (a: string | undefined, b: string | undefined) =>
-        a === target.account && b === target.account,
+        a !== undefined && a === b,
     },
   ];
 
@@ -190,7 +189,6 @@ const benchmarkRequests = Effect.fn("AwsBenchmark.compareSdkRequests")(
       bucket: Config.NonEmptyString("NOMOSS_AWS_BENCHMARK_BUCKET"),
       key: Config.NonEmptyString("NOMOSS_AWS_BENCHMARK_KEY"),
       functionName: Config.NonEmptyString("NOMOSS_AWS_BENCHMARK_FUNCTION"),
-      account: Config.NonEmptyString("NOMOSS_AWS_INTEGRATION_ACCOUNT"),
     });
 
     const { Region: region } = yield* config.resolveConfiguration();

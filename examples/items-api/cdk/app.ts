@@ -37,7 +37,6 @@ import { routes, workload } from "../workload.js";
 
 export interface ItemsStackSettings {
   readonly account: string;
-  readonly zoneId: string;
   readonly zoneName: string;
   readonly domain: string;
   readonly name: string;
@@ -46,7 +45,7 @@ export interface ItemsStackSettings {
 }
 
 export function buildCdkApp(
-  { account, zoneId, zoneName, domain, name, region, path }: ItemsStackSettings,
+  { account, zoneName, domain, name, region, path }: ItemsStackSettings,
   synthesis: Pick<AppProps, "context" | "outdir">,
   asset: string,
 ) {
@@ -106,9 +105,9 @@ export function buildCdkApp(
     userPoolClients: [client],
   });
 
-  const zone = HostedZone.fromHostedZoneAttributes(stack, "IntegrationZone", {
-    hostedZoneId: zoneId,
-    zoneName,
+  const zone = HostedZone.fromLookup(stack, "IntegrationZone", {
+    domainName: zoneName,
+    privateZone: false,
   });
 
   const certificate = new Certificate(stack, "Certificate", {

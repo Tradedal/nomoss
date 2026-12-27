@@ -8,7 +8,7 @@ The [SQS example](../../examples/queue/application.ts) names its stack `native-q
 
 In the [example CLI](../../examples/commands.ts), `withStackCommands` attaches the standard operations to an Effect command. `Command.provide` supplies the provider and local state to the same runtime that prepares and applies changes.
 
-Use `stackCommands` to configure each operation separately. The [Items API](../../examples/items-api/index.ts) verifies the account and region for every deployment command, including deletion. Its `state` commands need only `ITEMS_STACK` and the local store. The [billing example](../../examples/commands.ts) supplies the Stripe provider to individual commands so `--help` works before you set a sandbox key.
+Use `stackCommands` to configure each operation separately. The [Items API](../../examples/items-api/index.ts) resolves the current AWS principal and region for deployment commands, including deletion. Its `state` commands need only `ITEMS_STACK` and the local store. The [billing example](../../examples/commands.ts) supplies the Stripe provider to individual commands so `--help` works before you set a sandbox key.
 
 For native AWS stacks, provide `AwsProviderLive` with credentials and HTTP transport. The queue pins its region to `us-east-1`. The workflow reads the region from its environment or profile.
 

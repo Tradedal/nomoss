@@ -6,7 +6,6 @@ import {
 } from "@nomoss/aws-sdk/route-53/schemas";
 import { AwsAccountId, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
-  Array as Arr,
   Context,
   Effect,
   Equal,
@@ -30,12 +29,12 @@ import {
 import { AwsEnvironment } from "../../awsEnvironment.js";
 import { AWSRecordSetRequestSchema } from "../../generated/resources/route53/recordset.js";
 import {
-  absoluteDnsName,
   bareRoute53Id,
   changeId,
   hostedZoneId,
   Route53Changes,
 } from "./changes.js";
+import { publicHostedZoneId } from "./publicHostedZone.js";
 import {
   InvalidRecordSetConfiguration,
   prepareRecordSet,
@@ -176,44 +175,6 @@ export class RecordSetPolicy extends Context.Service<RecordSetPolicy>()(
         "2 minutes",
       );
 
-      const findZone = Effect.fn("RecordSet.findZone")(function* (
-        requestedName: string | undefined,
-      ) {
-        const domain = yield* Schema.decodeUnknownEffect(Schema.NonEmptyString)(
-          requestedName,
-        );
-        const name = absoluteDnsName(domain);
-
-        const { HostedZones, NextDNSName } =
-          yield* route53.listHostedZonesByName({
-            DNSName: name,
-            MaxItems: 2,
-          });
-        const exact = Arr.filter(
-          HostedZones,
-          ({ Name }) => absoluteDnsName(Name) === name,
-        );
-        const matched = Arr.head(exact).pipe(
-          Option.filter(
-            ({ Config }) =>
-              exact.length === 1 &&
-              Config?.PrivateZone !== true &&
-              (NextDNSName === undefined ||
-                absoluteDnsName(NextDNSName) !== name),
-          ),
-        );
-
-        const found = yield* Effect.fromOption(
-          matched,
-          () =>
-            new InvalidRecordSetConfiguration({
-              message: `Select a public hosted zone by ID. The name ${name} must match exactly one public hosted zone.`,
-            }),
-        );
-
-        return yield* Schema.decodeEffect(hostedZoneId)(bareZone(found.Id));
-      });
-
       const prepare = Effect.fn("RecordSet.prepare")((node: ResourceNode) =>
         model
           .decodeProps(node, AWSRecordSetRequestSchema)
@@ -228,7 +189,7 @@ export class RecordSetPolicy extends Context.Service<RecordSetPolicy>()(
       }: Configuration["Host"]) =>
         Option.match(Option.fromUndefinedOr(HostedZoneId), {
           onSome: (id) => Schema.decodeEffect(hostedZoneId)(bareZone(id)),
-          onNone: () => findZone(HostedZoneName),
+          onNone: () => publicHostedZoneId(route53, HostedZoneName),
         });
 
       const changeRecords = Effect.fn("RecordSet.changeRecords")(function* (

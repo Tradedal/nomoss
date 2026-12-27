@@ -132,7 +132,7 @@ To check which identity signs a live AWS request, use the [verification stack](.
 
 ```sh
 export AWS_PROFILE=your-admin-profile
-export NOMOSS_AWS_TEST_TRUSTED_ROLE_ARN=arn:aws:iam::123456789012:role/teams/CredentialTester
+export NOMOSS_AWS_TEST_TRUSTED_ROLE_ARN='<full ARN of the source role>'
 yarn nomoss test-role diff --detailed
 yarn nomoss test-role create
 ```
@@ -143,7 +143,7 @@ Add a shared profile that uses the role ARN printed by `create`. Its `source_pro
 [profile nomoss-credential-test]
 region = us-east-1
 source_profile = your-source-profile
-role_arn = arn:aws:iam::123456789012:role/replace-with-arn-from-create
+role_arn = <role ARN printed by create>
 ```
 
 Run the identity check with the new profile. The account and role name in the returned STS assumed role ARN should match the IAM role you created. The session name follows the role name.
@@ -163,19 +163,21 @@ yarn nomoss test-role state list
 
 ## AWS workflow tests
 
-Set `NOMOSS_AWS_INTEGRATION_PROFILE` to your local AWS profile. Set `NOMOSS_AWS_INTEGRATION_REGION` to select a region; it defaults to `us-east-1`. To validate resources in AWS, supply live provider Layers and verify the resources through provider reads. Effect Vitest's it.live selects live test services, such as the clock. The Layers supplied to the test determine which provider it calls.
+Choose AWS credentials for the account where you want to run the tests. Nomoss uses the same AWS configuration as the examples. If you use a named profile, select it with `AWS_PROFILE`. Nomoss reads the region from that profile when you omit `AWS_REGION`. Run `yarn nomoss whoami` to see the principal, account and region before a test creates resources.
+
+When you write a live test, supply the AWS provider and verify the result with an AWS read. Effect Vitest's `it.live` selects services such as the live clock. The provider you supply determines where the test sends requests.
 
 ### Client verification
 
-To validate the generated clients before you use them in a stack, set `NOMOSS_AWS_INTEGRATION_ACCOUNT` and `NOMOSS_AWS_INTEGRATION_ARN` to the account and caller ARN you expect STS to return. Set `NOMOSS_AWS_INTEGRATION_ROLE_NAME` and `NOMOSS_AWS_INTEGRATION_ROLE_ARN` to an existing role the profile can read. The IAM check also looks up a fresh name to verify that AWS reports an absent role. Run the two read-only checks from the repository root:
+To check the generated clients without creating resources, run the two tests below. The STS test compares the account in the caller's ARN with the account returned by AWS. The IAM test needs permission to list roles and read a role in the account. It looks up a listed role by name and checks that IAM reports a different, randomly generated name as absent.
 
 ```sh
-yarn exec vitest run --config vitest.integration.config.ts tests/integration/sdk/aws/awsServiceResources.integration.test.ts -t 'Generated AWS client validation'
+yarn exec vitest run --config vitest.integration.config.ts tests/integration/sdk/aws/awsServiceResources.integration.test.ts -t 'STS returns|IAM finds'
 ```
 
-Omit the name filter to include the SQS SDK case. Use the [tracing procedure](../operations/tracing.md) to inspect the identity and role checks in Jaeger.
+Omit the name filter to include the tests that create S3 buckets and an SQS queue. The [tracing procedure](../operations/tracing.md) explains how to inspect the requests in Jaeger.
 
-To run the Route 53 SDK test, set `NOMOSS_AWS_INTEGRATION_PROFILE` and `NOMOSS_AWS_INTEGRATION_ACCOUNT` for the test account. The test checks the account in STS before it creates an undelegated `.test` hosted zone. It changes one TXT record and removes the zone when the test scope ends.
+The Route 53 SDK test creates a hosted zone under `.test` without delegating it. It changes a TXT record and removes the zone when the test ends.
 
 ```sh
 NOMOSS_LONG_INTEGRATION=1 yarn exec vitest run --config vitest.integration.config.ts tests/integration/aws/route53/sdk.integration.test.ts --tags-filter=long
@@ -183,7 +185,7 @@ NOMOSS_LONG_INTEGRATION=1 yarn exec vitest run --config vitest.integration.confi
 
 ### Stack deployment tests
 
-Set `NOMOSS_AWS_INTEGRATION_ACCOUNT` to the account ID for your test profile. The [stack fixture](../../tests/support/awsResourceIntegrationFixture.ts) compares it with the account that STS reports before it creates resources. If cleanup fails, keep the saved stack state so you can retry removal.
+The [stack fixture](../../tests/support/awsResourceIntegrationFixture.ts) asks STS which account signed the request. Tests use that account when they build resource names and ARNs. If cleanup fails, keep the saved stack state so you can retry removal.
 
 Give each AWS case a unique resource name where AWS requires one. Include the initial deployment and subsequent changes to that object in the same case. In a rejection phase, specify both the diagnostic and which provider values must survive.
 
@@ -194,7 +196,7 @@ Use `deployChange` with a provider read and the expected values before and after
 Run the following command from the repository root. Replace the directory with a service directory or suite path to narrow the run. Use `-t` with a case name to select one resource.
 
 ```sh
-NOMOSS_AWS_INTEGRATION_PROFILE=your-integration-profile yarn exec vitest run --config vitest.integration.config.ts tests/integration/aws/ --pool forks --reporter=verbose
+yarn exec vitest run --config vitest.integration.config.ts tests/integration/aws/ --pool forks --reporter=verbose
 ```
 
 The [Systems Manager maintenance test](../../tests/integration/aws/ssm/maintenanceWindow.integration.test.ts) requires the existing `AWSServiceRoleForAmazonSSM` role. The test checks the role with `iam:GetRole` before it registers the task. It schedules the window in the future and selects an empty fleet.
@@ -203,9 +205,9 @@ The [CloudWatch metric stream test](../../tests/integration/aws/cloudwatch/metri
 
 ### CloudFront fixture for S3 content
 
-Set `NOMOSS_AWS_INTEGRATION_PROFILE` and `NOMOSS_AWS_INTEGRATION_ACCOUNT` for the isolated integration account in `us-east-1`. Use a public hosted zone delegated to that account. Set `NOMOSS_AWS_INTEGRATION_DNS_NAME` to the delegated name and `NOMOSS_AWS_INTEGRATION_DNS_ZONE_ID` to its hosted zone ID.
+Run this test in `us-east-1` because CloudFront needs its ACM certificate there. Set `NOMOSS_AWS_INTEGRATION_DNS_NAME` to the name of a public Route 53 zone delegated to your account. Nomoss looks up the zone by name.
 
-To create the delegated zone, set `NOMOSS_AWS_INTEGRATION_DNS_PARENT_NAME`, `NOMOSS_AWS_INTEGRATION_DNS_PARENT_ZONE_ID`, `NOMOSS_AWS_INTEGRATION_DNS_PARENT_PROFILE`, and `NOMOSS_AWS_INTEGRATION_DNS_PARENT_ACCOUNT` for the parent zone. Run `node --import tsx tools/awsResources/integration/provisionAcmDnsIntegration.ts`. Nomoss creates the child zone in the integration account and writes its NS record in the parent account. The command prints the child zone name and ID for the test.
+If you need a delegated zone, set `NOMOSS_AWS_INTEGRATION_DNS_PARENT_NAME` to the name of your public parent zone. If another account owns it, select that account's profile with `NOMOSS_AWS_INTEGRATION_DNS_PARENT_PROFILE`. Run `node --import tsx tools/awsResources/integration/provisionAcmDnsIntegration.ts`. Nomoss creates the child zone with your active credentials and publishes its name servers in the parent zone. Use the name it prints for `NOMOSS_AWS_INTEGRATION_DNS_NAME`.
 
 Run `node --import tsx tools/awsResources/integration/provisionCloudFrontIntegration.ts` to create the distribution through Nomoss. To adopt a disabled distribution that matches the fixture declaration, set `NOMOSS_AWS_INTEGRATION_CLOUDFRONT_DISTRIBUTION_ID` to that ID for setup and later tests. Keep `.nomoss/state` between runs. Subsequent setup runs return the saved distribution ID.
 
@@ -223,7 +225,7 @@ The [published comparison](../benchmarks/aws-sdk.md#bundle-size-and-startup) rep
 
 Run `yarn exec vitest run tests/unit/aws/sdk/awsClientPerformance.test.ts --pool forks` from the repository root. It writes the minified size of one Node ESM build per SDK and operation to `.nomoss/aws-client-bundle-sizes.json`. A bundle includes the entry and files reachable through its imports, including credential code loaded on demand.
 
-For live request timings, set `NOMOSS_AWS_INTEGRATION_PROFILE`, `NOMOSS_AWS_INTEGRATION_ACCOUNT`, and `NOMOSS_AWS_INTEGRATION_REGION`. Set `NOMOSS_AWS_BENCHMARK_BUCKET` and `NOMOSS_AWS_BENCHMARK_KEY` to an existing S3 object and `NOMOSS_AWS_BENCHMARK_FUNCTION` to an existing Lambda function in that region. The benchmark uses the same credential session for both SDKs.
+For live request timings, choose an S3 object and a Lambda function in the [selected AWS region](#aws-workflow-tests). Set `NOMOSS_AWS_BENCHMARK_BUCKET` and `NOMOSS_AWS_BENCHMARK_KEY` to the bucket and object key. Set `NOMOSS_AWS_BENCHMARK_FUNCTION` to the function name. Both SDKs sign requests with the same credentials.
 
 ```sh
 yarn exec vitest run --config vitest.integration.config.ts tests/integration/sdk/aws/awsClientPerformance.integration.test.ts --pool forks
