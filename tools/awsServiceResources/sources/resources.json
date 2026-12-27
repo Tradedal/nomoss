@@ -2884,6 +2884,24 @@
       "sha256": "710444fd7b8bf47f89606809b0af4b2a9f7b6a87ff2a7bfc611b8f5b2c52794b"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbclusterparametergroup.json",
+      "management": {
+        "module": "rds/parameterGroup",
+        "export": "RdsDbClusterParameterGroupPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "ee90d577d54860c2f5e6af5fb31f899c488d5298a4c7c8bafe4ccd644f9239d9"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbparametergroup.json",
+      "management": {
+        "module": "rds/parameterGroup",
+        "export": "RdsDbParameterGroupPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "38a661c397d804e150eadb92b6d0eb64aa695078687598f9d4a92a86d0fa1a44"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbcluster.json",
       "management": { "module": "rds/dbCluster", "export": "RdsDbClusterPolicy" },
       "stateSecretInputKeys": ["MasterUserPassword"],

@@ -35,7 +35,7 @@ The tables list the resources an [AWS stack](../../providers/aws/README.md#first
 | Service | Stack support | Deployment limits and update behavior |
 | --- | --- | --- |
 | DynamoDB | Create regional tables or [global tables](#dynamodb-global-table-updates). | Global tables require on-demand capacity and eventual consistency. |
-| RDS | Deploy database instances and clusters into DB subnet groups. | Changing an instance's identifier or subnet group requires replacement. Manage parameter groups, proxies and global clusters separately. |
+| RDS | Deploy database instances and clusters into DB subnet groups. Set database parameters through [instance and cluster parameter groups](../../tests/integration/aws/rds/parameterGroup.integration.test.ts). | A new instance identifier or subnet group requires replacement. When you remove a parameter override, Nomoss restores the default. Manage global clusters separately. |
 | S3 | Create buckets and control access through bucket policies. | A new bucket name requires a new bucket. Configure access points and Storage Lens separately. |
 
 #### DynamoDB global table updates
