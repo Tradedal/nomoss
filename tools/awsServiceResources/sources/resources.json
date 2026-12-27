@@ -615,16 +615,28 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-maintenancewindow.json",
+      "management": {
+        "module": "ssm/maintenanceWindow",
+        "export": "SsmMaintenanceWindowPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "27872aa79730fda930101579dd95166ffff51e06f9e6de3d01fa64b436830b9f"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-maintenancewindowtarget.json",
+      "management": {
+        "module": "ssm/maintenanceWindowTarget",
+        "export": "SsmMaintenanceWindowTargetPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "2a8cc61a715333519d80469190184d665d26b16900b6ed09130b12c7b00abb40"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-maintenancewindowtask.json",
+      "management": {
+        "module": "ssm/maintenanceWindowTask",
+        "export": "SsmMaintenanceWindowTaskPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "43c446ed1b33292f383c111e2e0f8265fbe6a5e6412b5c26692ae8158c969741"
     },
@@ -2803,6 +2815,28 @@
     }
   ],
   "relationshipOverrides": {
+    "AWS::SSM::MaintenanceWindowTask": {
+      "relationships": {
+        "WindowId": [
+          {
+            "cloudformationType": "AWS::SSM::MaintenanceWindow",
+            "propertyPath": "/properties/WindowId"
+          }
+        ],
+        "Targets/Values": [
+          {
+            "cloudformationType": "AWS::SSM::MaintenanceWindowTarget",
+            "propertyPath": "/properties/WindowTargetId"
+          }
+        ],
+        "ServiceRoleArn": [
+          {
+            "cloudformationType": "AWS::IAM::Role",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
     "AWS::Logs::Delivery": {
       "relationships": {
         "DeliverySourceName": [
@@ -3135,16 +3169,6 @@
       }
     },
     "AWS::SSM::MaintenanceWindowTarget": {
-      "relationships": {
-        "WindowId": [
-          {
-            "cloudformationType": "AWS::SSM::MaintenanceWindow",
-            "propertyPath": "/properties/WindowId"
-          }
-        ]
-      }
-    },
-    "AWS::SSM::MaintenanceWindowTask": {
       "relationships": {
         "WindowId": [
           {
