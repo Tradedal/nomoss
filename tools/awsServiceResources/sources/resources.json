@@ -964,6 +964,49 @@
       "sha256": "7e777eee64b69542af94fc3e68d6dadc37fa30e03d07105e459441fb8eca435b"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kinesisfirehose-deliverystream.json",
+      "management": {
+        "module": "kinesisfirehose/deliveryStream",
+        "export": "DeliveryStreamPolicy"
+      },
+      "corrections": [
+        {
+          "id": "firehose-snowflake-vpce-unicode-pattern",
+          "reason": "ECMAScript Unicode expressions treat underscores and hyphens outside character classes as literals and reject these identity escapes.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "SnowflakeVpcConfiguration",
+            "properties",
+            "PrivateLinkVpceId",
+            "pattern"
+          ],
+          "expected": "([a-zA-Z0-9\\-\\_]+\\.){2,3}vpce\\.[a-zA-Z0-9\\-]*\\.vpce-svc\\-[a-zA-Z0-9\\-]{17}$",
+          "value": "([a-zA-Z0-9_-]+\\.){2,3}vpce\\.[a-zA-Z0-9-]*\\.vpce-svc-[a-zA-Z0-9-]{17}$"
+        },
+        {
+          "id": "firehose-vpc-service-unicode-pattern",
+          "reason": "ECMAScript Unicode expressions treat underscores and hyphens outside character classes as literals and reject these identity escapes.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "VpcEndpointServiceName",
+            "pattern"
+          ],
+          "expected": "([a-zA-Z0-9\\-\\_]+\\.){2,3}vpce\\.[a-zA-Z0-9\\-]*\\.vpce-svc\\-[a-zA-Z0-9\\-]{17}$",
+          "value": "([a-zA-Z0-9_-]+\\.){2,3}vpce\\.[a-zA-Z0-9-]*\\.vpce-svc-[a-zA-Z0-9-]{17}$"
+        }
+      ],
+      "stateSecretInputKeys": [
+        "HttpEndpointDestinationConfiguration",
+        "RedshiftDestinationConfiguration",
+        "SnowflakeDestinationConfiguration",
+        "SplunkDestinationConfiguration"
+      ],
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "0cbc7f5ee56ca249c98aa0628f2c9ea4b10245544f01b8285c9f383a7c84c07c"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kinesis-stream.json",
       "corrections": [
         {
@@ -2937,6 +2980,15 @@
       },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "74ef2c831d6c7d07146f16ead614ed8ecb261b649fa742151f06858f44714055"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudwatch-metricstream.json",
+      "management": {
+        "module": "cloudwatch/metricStream",
+        "export": "MetricStreamPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "f0769398b2bcdf289c167366d83c6b192343f27f8ae165fddd025148c388cd4b"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbcluster.json",
