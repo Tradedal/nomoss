@@ -2929,6 +2929,16 @@
       "sha256": "055d50ec2f35a1ee6df9e6b73e117e2716bd50019c1303c9ddda8bad32c2ea1a"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudwatch-anomalydetector.json",
+      "replacementStrategy": "delete_then_create",
+      "management": {
+        "module": "cloudwatch/anomalyDetector",
+        "export": "AnomalyDetectorPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "74ef2c831d6c7d07146f16ead614ed8ecb261b649fa742151f06858f44714055"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbcluster.json",
       "management": { "module": "rds/dbCluster", "export": "RdsDbClusterPolicy" },
       "stateSecretInputKeys": ["MasterUserPassword"],

@@ -990,6 +990,28 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudwatch:anomalydetector:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudwatch",
+        resource: "anomalydetector",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudwatch/anomalyDetector.js"
+        );
+        const declaration = await import(
+          "./resources/cloudwatch/anomalydetector.js"
+        );
+        return {
+          policy: policyModule.AnomalyDetectorPolicy,
+          schema: declaration.AWSAnomalyDetectorResourceSchema,
+          outputsSchema: declaration.AWSAnomalyDetectorOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:cloudwatch:compositealarm:create":
     {
       resourceType: {
