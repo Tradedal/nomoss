@@ -13,21 +13,29 @@ export const SourceCorrectionPath = Schema.NonEmptyArray(
 );
 
 /**
- * A correction applies only when the upstream value matches its expected
- * value. Copying a value also requires an unused destination so a new
- * upstream member cannot be overwritten by a correction.
+ * The SourceCorrection schema requires the pinned value for a removal,
+ * replacement or copy. An addition supplies a missing member. Both additions
+ * and copies fail if a later provider revision supplies the destination.
  */
 export const SourceCorrection = Schema.Union([
-  Schema.Struct({ op: Schema.Literal("replace"), value: Schema.Json }),
-  Schema.Struct({ op: Schema.Literal("remove") }),
-  Schema.Struct({ op: Schema.Literal("copy"), from: SourceCorrectionPath }),
+  Schema.Struct({ op: Schema.Literal("add"), value: Schema.Json }),
+  Schema.Struct({
+    op: Schema.Literal("replace"),
+    expected: Schema.Json,
+    value: Schema.Json,
+  }),
+  Schema.Struct({ op: Schema.Literal("remove"), expected: Schema.Json }),
+  Schema.Struct({
+    op: Schema.Literal("copy"),
+    from: SourceCorrectionPath,
+    expected: Schema.Json,
+  }),
 ]).mapMembers(
   Tuple.map(
     Schema.fieldsAssign({
       id: Schema.NonEmptyString,
       reason: Schema.NonEmptyString,
       path: SourceCorrectionPath,
-      expected: Schema.Json,
     }),
   ),
 );
