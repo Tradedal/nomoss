@@ -6,13 +6,11 @@ import {
 } from "@aws-cdk/toolkit-lib";
 import { NodeRuntime, NodeServices } from "@effect/platform-node";
 import { Config, Effect, FileSystem, Match } from "effect";
-import { bundleHandler, workload } from "../workload.js";
+import { bundleHandler } from "../workload.js";
 import { buildCdkApp } from "./app.js";
 
 Effect.gen(function* () {
   const settings = yield* Config.all({
-    account: Config.NonEmptyString("ITEMS_ACCOUNT"),
-    zoneId: Config.NonEmptyString("ITEMS_ZONE_ID"),
     zoneName: Config.NonEmptyString("ITEMS_ZONE_NAME"),
     domain: Config.NonEmptyString("ITEMS_DOMAIN"),
     name: Config.NonEmptyString("ITEMS_STACK"),
@@ -21,9 +19,6 @@ Effect.gen(function* () {
     ),
     path: Config.NonEmptyString("ITEMS_PATH").pipe(
       Config.withDefault("/items"),
-    ),
-    region: Config.NonEmptyString("AWS_REGION").pipe(
-      Config.withDefault(workload.region),
     ),
   });
 
@@ -43,12 +38,19 @@ Effect.gen(function* () {
 
   const assembly = yield* Effect.tryPromise(() =>
     toolkit.fromAssemblyBuilder(
-      async ({ outdir, context }) =>
-        buildCdkApp(settings, { outdir, context }, asset),
+      async ({ outdir, context, env }) =>
+        buildCdkApp(
+          {
+            ...settings,
+            account: env.CDK_DEFAULT_ACCOUNT,
+            region: env.CDK_DEFAULT_REGION,
+          },
+          { outdir, context },
+          asset,
+        ),
       {
         outdir: `.nomoss/review-tmp/items-api-cdk/${settings.name}`,
         clobberEnv: false,
-        resolveDefaultEnvironment: false,
       },
     ),
   );

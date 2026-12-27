@@ -1,15 +1,6 @@
 import { assert, it } from "@effect/vitest";
 import { makeLambdaClient } from "@nomoss/aws-sdk/lambda";
-import { AwsProfile } from "@nomoss/aws-sdk-core/config";
-import {
-  Array as Arr,
-  Config,
-  Effect,
-  FileSystem,
-  Layer,
-  Option,
-  Path,
-} from "effect";
+import { Array as Arr, Effect, FileSystem, Layer, Path } from "effect";
 import { TestConsole } from "effect/testing";
 import {
   AWSRole,
@@ -61,9 +52,6 @@ it.live(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const lambda = yield* makeLambdaClient;
-      const profile = yield* Config.NonEmptyString(
-        "NOMOSS_AWS_INTEGRATION_PROFILE",
-      );
 
       const execution = yield* openAwsIntegrationStack("execution");
       const worker = yield* openAwsIntegrationStack("worker");
@@ -106,7 +94,6 @@ it.live(
         awsStackLayer(workerStack, operation).pipe(
           Layer.provide(awsStackLayer(executionStack, operation)),
           Layer.build,
-          Effect.provideService(AwsProfile, Option.some(profile)),
           Effect.scoped,
         );
 
