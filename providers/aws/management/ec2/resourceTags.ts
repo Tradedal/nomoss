@@ -9,6 +9,7 @@ import {
   Array as Arr,
   Effect,
   Match,
+  Option,
   Record,
   Schema,
   String as Str,
@@ -23,8 +24,8 @@ const tagKey = Tag1.fields.Key.schema.check(
 const tagValue = Tag1.fields.Value.schema.check(Schema.isMaxCodePoints(256));
 
 /**
- * The declaredTag schema rejects the prefix reserved for EC2 tags. The
- * observedTag schema still accepts those tags in a resource snapshot.
+ * EC2 returns reserved tags in resource snapshots. A stack can observe these
+ * tags but cannot create or change them.
  *
  * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (Tag and DeleteTagsRequest.Tags)
  */
@@ -41,13 +42,15 @@ const observedTag = Schema.Struct({
   Value: tagValue.pipe(Schema.withDecodingDefaultKey(Effect.succeed(""))),
 });
 
+const observedTags = Schema.Array(observedTag);
+const decodeObserved = Schema.decodeUnknownOption(observedTags);
+
 type OwnedTags = Readonly<Record<string, typeof declaredTag.Type>>;
 type TagSnapshot = { readonly Tags?: ReadonlyArray<ObservedTag> };
 
 /**
- * The ec2ResourceTags operation supplies the tag specification for create
- * and accepts the existing resource from a lifecycle read for apply or
- * confirmation. A resource that exists and omits Tags has an empty tag set.
+ * A resource that omits Tags has an empty tag set. The same snapshot can
+ * confirm a write without an additional call to DescribeTags.
  *
  * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (TagSpecification, CreateTags, and DeleteTags)
  */
@@ -56,9 +59,10 @@ export const ec2ResourceTags = Effect.fn("ec2ResourceTags")(function* (
 ) {
   const ec2 = yield* makeEC2Client;
   const tagService = yield* AwsResourceTags;
+
   const tags = tagService.forResource({
     declared: Schema.Array(declaredTag),
-    observed: Schema.Array(observedTag),
+    observed: observedTags,
     key: ({ Key }) => Key,
   });
 
@@ -76,6 +80,14 @@ export const ec2ResourceTags = Effect.fn("ec2ResourceTags")(function* (
     const change = tags.reconcile(desired, previous);
 
     return {
+      /**
+       * A direct lifecycle can confirm a tag change from the resource it
+       * already read. A malformed tag must prevent confirmation.
+       *
+       * @see ../../../../refs/effect/packages/effect/src/Schema.ts (decodeUnknownOption)
+       */
+      matches: ({ Tags }: TagSnapshot) =>
+        Option.exists(decodeObserved(Tags ?? []), change.matches),
       apply: ({ Tags }: TagSnapshot) =>
         Effect.succeed(Tags ?? []).pipe(
           change.planWrites.incremental,

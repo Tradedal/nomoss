@@ -44,16 +44,18 @@ const identity = Schema.Struct({
 });
 const observation = identity.pipe(
   Schema.fieldsAssign({
-    GroupId: AWSSecurityGroupEgressRequestSchema.fields.GroupId,
-    rule: Schema.toType(SecurityGroupRule),
+    rule: Schema.optionalKey(Schema.toType(SecurityGroupRule)),
   }),
 );
 const decodeRule = (rule: SecurityGroupRule) =>
   Schema.decodeUnknownEffect(observation)({
     Id: rule.SecurityGroupRuleId,
-    GroupId: rule.GroupId,
     rule,
   });
+const groupId = ({ rule }: typeof observation.Type) =>
+  Schema.decodeUnknownEffect(
+    AWSSecurityGroupEgressRequestSchema.fields.GroupId,
+  )(rule?.GroupId);
 const ruleMissing = AwsServiceError.hasCode(
   "InvalidSecurityGroupRuleId.NotFound",
   "InvalidPermission.NotFound",
@@ -78,13 +80,16 @@ const ruleDescription = (Description: string | undefined) =>
  * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (IpPermission and AuthorizeSecurityGroupIngressResult)
  */
 const singlePermission = Effect.fnUntraced(function* (
-  fields: AWSSecurityGroupIngressRequest | AWSSecurityGroupEgressRequest,
+  fields:
+    | AWSSecurityGroupIngressRequest
+    | Omit<AWSSecurityGroupEgressRequest, "GroupId">,
   PrefixListId:
     | AWSSecurityGroupIngressRequest["SourcePrefixListId"]
     | AWSSecurityGroupEgressRequest["DestinationPrefixListId"],
   group: UserIdGroupPair1,
 ) {
   const description = ruleDescription(fields.Description);
+
   const peers = Arr.getSomes([
     Option.map(Option.fromUndefinedOr(fields.CidrIp), (CidrIp) => ({
       IpRanges: [{ CidrIp, ...description }],
@@ -111,13 +116,14 @@ const singlePermission = Effect.fnUntraced(function* (
       }),
     ),
   ]);
+
   const peer = yield* Arr.head(peers).pipe(
     Option.filter(() => peers.length === 1),
     Effect.fromOption(
       () =>
         new InvalidSecurityGroupRulePeer({
           message:
-            "Specify exactly one CIDR, prefix list, or security group for a standalone security group rule.",
+            "Specify exactly one CIDR, prefix list, or security group for a security group rule.",
         }),
     ),
   );
@@ -127,6 +133,44 @@ const singlePermission = Effect.fnUntraced(function* (
     peer,
   );
 });
+
+/**
+ * Inline rules and standalone rules can identify a source group by its
+ * ID or name. The owner ID disambiguates groups in other accounts.
+ *
+ * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (UserIdGroupPair)
+ */
+export const ingressPermission = (props: AWSSecurityGroupIngressRequest) =>
+  singlePermission(
+    props,
+    props.SourcePrefixListId,
+    Record.filter(
+      {
+        GroupId: props.SourceSecurityGroupId,
+        GroupName: props.SourceSecurityGroupName,
+        UserId: props.SourceSecurityGroupOwnerId,
+      },
+      Predicate.isNotUndefined,
+    ),
+  );
+
+/**
+ * An outbound rule can select a destination before EC2 assigns the ID
+ * of the group that will own the rule.
+ *
+ * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (IpPermission)
+ */
+export const egressPermission = (
+  props: Omit<AWSSecurityGroupEgressRequest, "GroupId">,
+) =>
+  singlePermission(
+    props,
+    props.DestinationPrefixListId,
+    Record.filter(
+      { GroupId: props.DestinationSecurityGroupId },
+      Predicate.isNotUndefined,
+    ),
+  );
 
 /**
  * EC2 assigns each rule an ID when it authorizes the permission. The stack
@@ -147,19 +191,10 @@ const makeRulePolicy = Effect.fnUntraced(function* (
       node,
       AWSSecurityGroupIngressRequestSchema,
     );
-    const permission = yield* singlePermission(
-      props,
-      props.SourcePrefixListId,
-      Record.filter(
-        {
-          GroupId: props.SourceSecurityGroupId,
-          GroupName: props.SourceSecurityGroupName,
-          UserId: props.SourceSecurityGroupOwnerId,
-        },
-        Predicate.isNotUndefined,
-      ),
-    );
-    const request = yield* Schema.decodeUnknownEffect(
+
+    const permission = yield* ingressPermission(props);
+
+    const request = yield* Schema.decodeEffect(
       Schema.toType(AuthorizeSecurityGroupIngressRequest),
     )(
       Struct.assign(Struct.pick(props, ["GroupId", "GroupName"]), {
@@ -178,17 +213,10 @@ const makeRulePolicy = Effect.fnUntraced(function* (
       node,
       AWSSecurityGroupEgressRequestSchema,
     );
-    const permission = yield* singlePermission(
-      props,
-      props.DestinationPrefixListId,
-      Record.filter(
-        {
-          GroupId: props.DestinationSecurityGroupId,
-        },
-        Predicate.isNotUndefined,
-      ),
-    );
-    const request = yield* Schema.decodeUnknownEffect(
+
+    const permission = yield* egressPermission(props);
+
+    const request = yield* Schema.decodeEffect(
       Schema.toType(AuthorizeSecurityGroupEgressRequest),
     )({
       GroupId: props.GroupId,
@@ -214,6 +242,7 @@ const makeRulePolicy = Effect.fnUntraced(function* (
     })),
     Match.exhaustive,
   );
+
   const lifecycle = resources.forResource(
     {
       identity,
@@ -231,7 +260,7 @@ const makeRulePolicy = Effect.fnUntraced(function* (
       ownership: {
         matches: (saved, seen) =>
           saved.Id === seen.Id &&
-          seen.rule.IsEgress === (direction === "egress"),
+          seen.rule?.IsEgress === (direction === "egress"),
         onMismatch: ({ Id }) =>
           new ResourceIdentityMismatch({
             property: "Id",
@@ -244,7 +273,7 @@ const makeRulePolicy = Effect.fnUntraced(function* (
   );
 
   return lifecycle.direct({
-    checkpoint: observation,
+    checkpoint: identity,
     prepare: operations.prepare,
     create: ({ submit }) =>
       submit.pipe(
@@ -254,21 +283,27 @@ const makeRulePolicy = Effect.fnUntraced(function* (
         Effect.flatMap(decodeRule),
       ),
     matches: ({ Description }, actual) =>
-      (Description ?? "") === (actual.rule.Description ?? ""),
-    update: ({ Description }, { Id, GroupId }) =>
-      operations.describe({
+      (Description ?? "") === (actual.rule?.Description ?? ""),
+    update: Effect.fnUntraced(function* ({ Description }, actual) {
+      const GroupId = yield* groupId(actual);
+
+      yield* operations.describe({
         GroupId,
         SecurityGroupRuleDescriptions: [
           Record.filter(
-            { SecurityGroupRuleId: Id, Description },
+            { SecurityGroupRuleId: actual.Id, Description },
             Predicate.isNotUndefined,
           ),
         ],
-      }),
-    destroy: ({ Id }, { GroupId }) =>
-      operations
+      });
+    }),
+    destroy: Effect.fnUntraced(function* ({ Id }, actual) {
+      const GroupId = yield* groupId(actual);
+
+      yield* operations
         .revoke({ GroupId, SecurityGroupRuleIds: [Id] })
-        .pipe(Effect.catchIf(ruleMissing, () => Effect.void)),
+        .pipe(Effect.catchIf(ruleMissing, () => Effect.void));
+    }),
   });
 });
 
