@@ -1666,6 +1666,57 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:efs:accesspoint:create": {
+    resourceType: {
+      provider: "aws",
+      service: "efs",
+      resource: "accesspoint",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/efs/accessPoint.js");
+      const declaration = await import("./resources/efs/accesspoint.js");
+      return {
+        policy: policyModule.EfsAccessPointPolicy,
+        schema: declaration.AWSAccessPointResourceSchema,
+        outputsSchema: declaration.AWSAccessPointOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:efs:filesystem:create": {
+    resourceType: {
+      provider: "aws",
+      service: "efs",
+      resource: "filesystem",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/efs/fileSystem.js");
+      const declaration = await import("./resources/efs/filesystem.js");
+      return {
+        policy: policyModule.EfsFileSystemPolicy,
+        schema: declaration.AWSFileSystemResourceSchema,
+        outputsSchema: declaration.AWSFileSystemOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:efs:mounttarget:create": {
+    resourceType: {
+      provider: "aws",
+      service: "efs",
+      resource: "mounttarget",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/efs/mountTarget.js");
+      const declaration = await import("./resources/efs/mounttarget.js");
+      return {
+        policy: policyModule.EfsMountTargetPolicy,
+        schema: declaration.AWSMountTargetResourceSchema,
+        outputsSchema: declaration.AWSMountTargetOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:elasticloadbalancingv2:listener:create":
     {
       resourceType: {
