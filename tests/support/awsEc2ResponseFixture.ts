@@ -411,35 +411,28 @@ const respond = (
         }),
       ),
     ),
-    Match.when({ valid: true, action: "DescribeNetworkAcls" }, ({ action }) => {
-      const association = findSubnet("Filter.1.Value.1").pipe(
+    Match.when({ valid: true, action: "DescribeNetworkAcls" }, ({ action }) =>
+      findVpc("Filter.1.Value.1").pipe(
         Option.filter(
           ({ active }) =>
             active &&
-            form.get("Filter.1.Name") === "association.subnet-id" &&
-            matchesFields(form, "Filter.1.Name", "Filter.1.Value.1"),
+            form.get("Filter.1.Name") === "vpc-id" &&
+            (matchesFields(form, "Filter.1.Name", "Filter.1.Value.1") ||
+              matchesDefaultFilter(form, "default", "true")),
         ),
-        Option.map(({ id, vpcId }) => {
+        Option.map(({ id: vpcId }) => {
           const aclId = vpcId.replace("vpc-", "acl-");
-          const associationId = id.replace("subnet-", "aclassoc-");
+          const associations = network.subnets
+            .filter((subnet) => subnet.active && subnet.vpcId === vpcId)
+            .map(({ id }) => {
+              const associationId = id.replace("subnet-", "aclassoc-");
 
-          return `<networkAclId>${aclId}</networkAclId><vpcId>${vpcId}</vpcId><default>true</default><associationSet><item><networkAclAssociationId>${associationId}</networkAclAssociationId><networkAclId>${aclId}</networkAclId><subnetId>${id}</subnetId></item></associationSet>`;
+              return `<item><networkAclAssociationId>${associationId}</networkAclAssociationId><networkAclId>${aclId}</networkAclId><subnetId>${id}</subnetId></item>`;
+            })
+            .join("");
+
+          return `<networkAclId>${aclId}</networkAclId><vpcId>${vpcId}</vpcId><default>true</default><associationSet>${associations}</associationSet>`;
         }),
-      );
-
-      return association.pipe(
-        Option.orElse(() =>
-          findVpc("Filter.1.Value.1").pipe(
-            Option.filter(
-              ({ active }) =>
-                active && matchesDefaultFilter(form, "default", "true"),
-            ),
-            Option.map(
-              ({ id }) =>
-                `<networkAclId>${id.replace("vpc-", "acl-")}</networkAclId><vpcId>${id}</vpcId><default>true</default>`,
-            ),
-          ),
-        ),
         Option.match({
           onNone: () => unexpected,
           onSome: (body) =>
@@ -451,8 +444,8 @@ const respond = (
               network,
             ] as const,
         }),
-      );
-    }),
+      ),
+    ),
     Match.when(
       { valid: true, action: "DescribeSecurityGroups" },
       ({ action }) =>

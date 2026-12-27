@@ -1370,6 +1370,43 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:networkacl:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ec2",
+      resource: "networkacl",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ec2/networkAcl.js");
+      const declaration = await import("./resources/ec2/networkacl.js");
+      return {
+        policy: policyModule.NetworkAclPolicy,
+        schema: declaration.AWSNetworkAclResourceSchema,
+        outputsSchema: declaration.AWSNetworkAclOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:networkaclentry:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "ec2",
+        resource: "networkaclentry",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/ec2/networkAclEntry.js"
+        );
+        const declaration = await import("./resources/ec2/networkaclentry.js");
+        return {
+          policy: policyModule.NetworkAclEntryPolicy,
+          schema: declaration.AWSNetworkAclEntryResourceSchema,
+          outputsSchema: declaration.AWSNetworkAclEntryOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:route:create": {
     resourceType: {
       provider: "aws",
@@ -1482,6 +1519,29 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:subnetnetworkaclassociation:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "ec2",
+        resource: "subnetnetworkaclassociation",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/ec2/subnetNetworkAclAssociation.js"
+        );
+        const declaration = await import(
+          "./resources/ec2/subnetnetworkaclassociation.js"
+        );
+        return {
+          policy: policyModule.SubnetNetworkAclAssociationPolicy,
+          schema: declaration.AWSSubnetNetworkAclAssociationResourceSchema,
+          outputsSchema:
+            declaration.AWSSubnetNetworkAclAssociationOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:subnetroutetableassociation:create":
     {
       resourceType: {

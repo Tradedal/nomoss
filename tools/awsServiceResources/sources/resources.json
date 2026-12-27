@@ -2504,11 +2504,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-networkacl.json",
+      "management": {
+        "module": "ec2/networkAcl",
+        "export": "NetworkAclPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "973c81f3d411490b57c13058850fb0431c113c4497bdb627e2accfa343cd6910"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-networkaclentry.json",
+      "management": {
+        "module": "ec2/networkAclEntry",
+        "export": "NetworkAclEntryPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "7b9f175bb2634ab70942385c164d32be13089dd16d15e2247b52eb38024ea7d3"
     },
@@ -2568,6 +2576,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-subnetnetworkaclassociation.json",
+      "management": {
+        "module": "ec2/subnetNetworkAclAssociation",
+        "export": "SubnetNetworkAclAssociationPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "ad6a85efe8d975e3636a697a3a0e9e7e2429b0c8ec84baee4c48b0c47c47ab39"
     },

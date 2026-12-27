@@ -156,38 +156,41 @@ export class SubnetPolicy extends Context.Service<SubnetPolicy>()(
         );
 
       /**
-       * The readAclAssociation helper locates the current assignment. The
-       * association can belong to a custom ACL and has an ID of its own.
+       * EC2 can return a subnet's previous association when filtered by
+       * subnet ID. Reconciliation must report the assignment on the VPC's
+       * current ACLs after a stack moves the subnet to another ACL.
        *
-       * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (DescribeNetworkAclsRequest and NetworkAclAssociation)
+       * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (DescribeNetworkAclsRequest.Filters and NetworkAclAssociation)
+       * @see ../../../../refs/effect/packages/effect/src/Stream.ts (flatMap and runHead)
        */
-      const readAclAssociation = ({ SubnetId }: typeof subnetIdentity.Type) =>
-        ec2
-          .describeNetworkAcls({
-            Filters: [{ Name: "association.subnet-id", Values: [SubnetId] }],
+      const readAclAssociation = Effect.fnUntraced(function* (subnet: Subnet) {
+        const vpc = yield* Effect.fromNullishOr(subnet.VpcId);
+
+        return yield* ec2
+          .describeNetworkAclsPages({
+            Filters: [{ Name: "vpc-id", Values: [vpc] }],
           })
           .pipe(
-            Effect.map(({ NetworkAcls }) =>
-              Arr.findFirst(
-                Arr.flatMap(
-                  NetworkAcls ?? [],
-                  ({ Associations }) => Associations ?? [],
-                ),
-                (association) => association.SubnetId === SubnetId,
-              ).pipe(
-                Option.flatMap(({ NetworkAclAssociationId }) =>
-                  Option.fromUndefinedOr(NetworkAclAssociationId),
-                ),
-              ),
+            Stream.flatMap(({ NetworkAcls }) =>
+              Stream.fromIterable(NetworkAcls ?? []),
             ),
+            Stream.flatMap(({ Associations }) =>
+              Stream.fromIterable(Associations ?? []),
+            ),
+            Stream.filter(({ SubnetId }) => SubnetId === subnet.SubnetId),
+            Stream.mapEffect(({ NetworkAclAssociationId }) =>
+              Effect.fromNullishOr(NetworkAclAssociationId),
+            ),
+            Stream.runHead,
           );
+      });
 
       /** The lookup helper preserves the ID even while EC2 prepares the subnet and its ACL association. */
       const lookup = (identity: typeof subnetIdentity.Type) =>
         readSubnet(identity).pipe(
           Effect.flatMap((found) =>
             Option.map(found, (subnet) =>
-              readAclAssociation(identity).pipe(
+              readAclAssociation(subnet).pipe(
                 Effect.when(Effect.succeed(subnet.State === "available")),
                 Effect.flatMap((associated) =>
                   Schema.decodeUnknownEffect(observation)(
