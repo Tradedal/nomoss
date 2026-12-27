@@ -1512,6 +1512,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-archive.json",
+      "management": {
+        "module": "events/archive",
+        "export": "EventBridgeArchivePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "ddf2bccad6bd1412351446d5453f90153a8a512f6a8085c5d51b963f88c327a1",
       "corrections": [
@@ -1574,11 +1578,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-eventbus.json",
+      "management": {
+        "module": "events/eventBus",
+        "export": "EventBridgeEventBusPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c32f19f1190f0df701cd9918c64bdf3b8b02cde2dac14efb7cc5ce1776aa73f7"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-eventbuspolicy.json",
+      "management": {
+        "module": "events/eventBusPolicy",
+        "export": "EventBridgePermissionPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "24c2fbc5f8b54e9f1dfdb5633406b21f9c46130c71369c5740ef9547786dcd67"
     },
@@ -2836,6 +2848,16 @@
     }
   ],
   "relationshipOverrides": {
+    "AWS::Events::EventBusPolicy": {
+      "relationships": {
+        "EventBusName": [
+          {
+            "cloudformationType": "AWS::Events::EventBus",
+            "propertyPath": "/properties/Name"
+          }
+        ]
+      }
+    },
     "AWS::SSM::MaintenanceWindowTask": {
       "relationships": {
         "WindowId": [
