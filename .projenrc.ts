@@ -116,7 +116,9 @@ const project = new javascript.NodeProject({
     "typescript-ast@npm:typescript@6.0.2",
 
     `@effect/vitest@${effectVersion}`,
+    `@effect/graphql-generator@${effectVersion}`,
     `@effect/openapi-generator@${effectVersion}`,
+    "graphql@^16.13.2",
     "msw@2.14.6",
     "vite@^8.0.7",
     "vitest@^5.0.5",
@@ -251,6 +253,7 @@ project.package.addField("scripts", {
     "tsx tools/compileAwsServiceResourceDeclarations.ts",
   "generate:aws-credential-clients": "tsx tools/compileAwsCredentialClients.ts",
   "generate:dxfeed-client": "node --import tsx tools/compileDxFeedClient.ts",
+  "generate:graphql": "node --import tsx tools/generateGraphQL.ts",
   "generate:clearstreet-client":
     "node --import tsx tools/compileClearStreetClient.ts",
   "generate:stripe-client": "tsx tools/compileStripeClient.ts",

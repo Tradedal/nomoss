@@ -1,0 +1,17 @@
+type Task {
+  id: ID!
+  title: String!
+  done: Boolean!
+}
+
+type Query {
+  getTask(id: ID!): Task
+}
+
+type Mutation {
+  saveTask(id: ID!, title: String!, done: Boolean! = false): Task!
+}
+
+type Subscription {
+  taskSaved: Task!
+}
