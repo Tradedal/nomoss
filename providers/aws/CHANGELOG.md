@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.0.17-dev](https://github.com/Tradedal/nomoss/compare/aws-provider-v0.0.15-dev...aws-provider-v0.0.17-dev) (2026-12-27)
+
+Stacks can deploy EC2 instances with persistent EBS volumes, publish launch templates and schedule Systems Manager maintenance. Changing a device name keeps the instance and volume intact. Security group updates preserve rules that other declarations own.
+
+EventBridge can archive events and schedule deliveries. Kinesis consumers keep their registrations when a stack changes stream retention. CloudWatch can detect anomalies and send selected metrics through Firehose to S3. Stacks can also save Logs Insights queries and set account policies.
+
+Stacks can set RDS parameters, configure proxy connection pools and register databases. They can also grant access to S3 buckets through access points.
+
+Dependent stacks can deploy local Lambda assets. Stacks can route CloudWatch Logs to an archive and configure Athena workgroups. CloudFront updates preserve cache behavior priority when the service returns aliases or origins in a different order.
+
 ## [0.0.15-dev](https://github.com/Tradedal/nomoss/compare/aws-provider-v0.0.14-dev...aws-provider-v0.0.15-dev) (2026-12-17)
 
 

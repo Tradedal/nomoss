@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.18-dev](https://github.com/Tradedal/nomoss/compare/nomoss-v0.0.15-dev...nomoss-v0.0.18-dev) (2026-12-27)
+
+The CLI can deploy dependent stacks in one command. It deploys each shared prerequisite once and reads its saved outputs before it plans the next stack. A preview distinguishes required replacements from changes that depend on unresolved inputs.
+
 ## 0.0.16 (unreleased)
 
 ### Breaking changes in the AWS SDK
