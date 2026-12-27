@@ -1,6 +1,6 @@
 {
   "name": "@nomoss/clearstreet-sdk",
-  "version": "1.0.0",
+  "version": "0.0.1-dev",
   "description": "Effect client for the Clear Street Trading API.",
   "keywords": [
     "clearstreet",
