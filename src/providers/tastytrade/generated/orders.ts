@@ -1209,7 +1209,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
             "Stop Limit",
           ]).annotate({
             description:
-              "The type of order in regards to the price. i.e.\n                                    `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
+              "The type of order in regards to the price. i.e. `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
           }),
           "stop-trigger": Schema.String.annotate({
             description:
@@ -1227,7 +1227,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
             "IOC",
           ]).annotate({
             description:
-              "The length in time before the order expires. i.e.\n                                       `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
+              "The length in time before the order expires. i.e. `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
           }),
           price: Schema.optionalKey(
             Schema.String.annotate({
@@ -1289,7 +1289,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                   "Sell to Open",
                 ]).annotate({
                   description:
-                    "The directional action of the leg. i.e.\n                                  `Allocate`, `Buy`, `Buy to Close`, `Buy to Open`, `Sell`, `Sell to Close` or `Sell to Open`.\n                                  Note: `Buy` and `Sell` are only applicable to Futures orders.",
+                    "The directional action of the leg. i.e. `Allocate`, `Buy`, `Buy to Close`, `Buy to Open`, `Sell`, `Sell to Close` or `Sell to Open`. Note: `Buy` and `Sell` are only applicable to Futures orders.",
                 }),
                 "instrument-type": Schema.Literals([
                   "Cryptocurrency",
@@ -1302,7 +1302,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                   "Liquidity Pool",
                 ]).annotate({
                   description:
-                    "The type of Instrument. i.e.\n                                           `Cryptocurrency`, `Equity`, `Equity Option`, `Event Contract`, `Fixed Income Security`, `Future`, `Future Option` or `Liquidity Pool`",
+                    "The type of Instrument. i.e. `Cryptocurrency`, `Equity`, `Equity Option`, `Event Contract`, `Fixed Income Security`, `Future`, `Future Option` or `Liquidity Pool`",
                 }),
                 quantity: Schema.optionalKey(
                   Schema.String.annotate({
@@ -1313,7 +1313,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                 ),
                 symbol: Schema.String.annotate({
                   description:
-                    "The Stock Ticker Symbol `AAPL`, OCC Option Symbol `AAPL  191004P00275000`, \\\n                                    TW Future Symbol `/ESZ9`, or TW Future Option Symbol `./ESZ9 EW4U9 190927P2975`",
+                    "The Stock Ticker Symbol `AAPL`, OCC Option Symbol `AAPL  191004P00275000`, TW Future Symbol `/ESZ9`, or TW Future Option Symbol `./ESZ9 EW4U9 190927P2975`",
                 }),
               }),
               [
@@ -1339,7 +1339,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                       Schema.Struct({
                         action: Schema.Literals(["cancel", "route"]).annotate({
                           description:
-                            "The action in which the trigger is enacted. i.e.\n                                    `cancel` and `route`",
+                            "The action in which the trigger is enacted. i.e. `cancel` and `route`",
                         }),
                         "instrument-type": Schema.optionalKey(
                           Schema.Literals([
@@ -1359,18 +1359,18 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                             "Warrant",
                           ]).annotate({
                             description:
-                              "The instrument's type in relation to the condition. e.g. \\\n                                              `Equity` or `Future`",
+                              "The instrument's type in relation to the condition. e.g. `Equity` or `Future`",
                           }),
                         ),
                         symbol: Schema.optionalKey(
                           Schema.String.annotate({
                             description:
-                              "The symbol to apply the condition to. \\\n                                      e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                              "The symbol to apply the condition to. e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                           }),
                         ),
                         comparator: Schema.Literals(["gte", "lte"]).annotate({
                           description:
-                            "How to compare against the threshold. \\\n                                        Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
+                            "How to compare against the threshold. Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
                         }),
                         indicator: Schema.Literals(["last", "nat"]).annotate({
                           description:
@@ -1418,7 +1418,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                                 }),
                                 symbol: Schema.String.annotate({
                                   description:
-                                    "The symbol to apply the condition to. \\\n                                      e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                                    "The symbol to apply the condition to. e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                                 }),
                               }),
                               [
@@ -1491,7 +1491,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
     ).annotate({ description: "Array of orders for OCO/BLAST orders" }),
     type: Schema.Literals(["BLAST", "OCO", "OTO", "OTOCO", "PAIRS"]).annotate({
       description:
-        "The type of stragegy for the complex order i.e.\n                              `BLAST`, `OCO`, `OTO`, `OTOCO` or `PAIRS`",
+        "The type of stragegy for the complex order i.e. `BLAST`, `OCO`, `OTO`, `OTOCO` or `PAIRS`",
       examples: ["OTOCO"],
     }),
     "trigger-order": Schema.optionalKey(
@@ -1513,7 +1513,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
             "Stop Limit",
           ]).annotate({
             description:
-              "The type of order in regards to the price. i.e.\n                                    `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
+              "The type of order in regards to the price. i.e. `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
           }),
           "stop-trigger": Schema.String.annotate({
             description:
@@ -1531,7 +1531,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
             "IOC",
           ]).annotate({
             description:
-              "The length in time before the order expires. i.e.\n                                       `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
+              "The length in time before the order expires. i.e. `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
           }),
           price: Schema.optionalKey(
             Schema.String.annotate({
@@ -1593,7 +1593,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                   "Sell to Open",
                 ]).annotate({
                   description:
-                    "The directional action of the leg. i.e.\n                                  `Allocate`, `Buy`, `Buy to Close`, `Buy to Open`, `Sell`, `Sell to Close` or `Sell to Open`.\n                                  Note: `Buy` and `Sell` are only applicable to Futures orders.",
+                    "The directional action of the leg. i.e. `Allocate`, `Buy`, `Buy to Close`, `Buy to Open`, `Sell`, `Sell to Close` or `Sell to Open`. Note: `Buy` and `Sell` are only applicable to Futures orders.",
                 }),
                 "instrument-type": Schema.Literals([
                   "Cryptocurrency",
@@ -1606,7 +1606,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                   "Liquidity Pool",
                 ]).annotate({
                   description:
-                    "The type of Instrument. i.e.\n                                           `Cryptocurrency`, `Equity`, `Equity Option`, `Event Contract`, `Fixed Income Security`, `Future`, `Future Option` or `Liquidity Pool`",
+                    "The type of Instrument. i.e. `Cryptocurrency`, `Equity`, `Equity Option`, `Event Contract`, `Fixed Income Security`, `Future`, `Future Option` or `Liquidity Pool`",
                 }),
                 quantity: Schema.optionalKey(
                   Schema.String.annotate({
@@ -1617,7 +1617,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                 ),
                 symbol: Schema.String.annotate({
                   description:
-                    "The Stock Ticker Symbol `AAPL`, OCC Option Symbol `AAPL  191004P00275000`, \\\n                                    TW Future Symbol `/ESZ9`, or TW Future Option Symbol `./ESZ9 EW4U9 190927P2975`",
+                    "The Stock Ticker Symbol `AAPL`, OCC Option Symbol `AAPL  191004P00275000`, TW Future Symbol `/ESZ9`, or TW Future Option Symbol `./ESZ9 EW4U9 190927P2975`",
                 }),
               }),
               [
@@ -1643,7 +1643,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                       Schema.Struct({
                         action: Schema.Literals(["cancel", "route"]).annotate({
                           description:
-                            "The action in which the trigger is enacted. i.e.\n                                    `cancel` and `route`",
+                            "The action in which the trigger is enacted. i.e. `cancel` and `route`",
                         }),
                         "instrument-type": Schema.optionalKey(
                           Schema.Literals([
@@ -1663,18 +1663,18 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                             "Warrant",
                           ]).annotate({
                             description:
-                              "The instrument's type in relation to the condition. e.g. \\\n                                              `Equity` or `Future`",
+                              "The instrument's type in relation to the condition. e.g. `Equity` or `Future`",
                           }),
                         ),
                         symbol: Schema.optionalKey(
                           Schema.String.annotate({
                             description:
-                              "The symbol to apply the condition to. \\\n                                      e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                              "The symbol to apply the condition to. e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                           }),
                         ),
                         comparator: Schema.Literals(["gte", "lte"]).annotate({
                           description:
-                            "How to compare against the threshold. \\\n                                        Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
+                            "How to compare against the threshold. Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
                         }),
                         indicator: Schema.Literals(["last", "nat"]).annotate({
                           description:
@@ -1722,7 +1722,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                                 }),
                                 symbol: Schema.String.annotate({
                                   description:
-                                    "The symbol to apply the condition to. \\\n                                      e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                                    "The symbol to apply the condition to. e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                                 }),
                               }),
                               [
@@ -1796,7 +1796,7 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
     "ratio-price-comparator": Schema.optionalKey(
       Schema.Literals(["gte", "lte"]).annotate({
         description:
-          "How to compare against the ratio price. \\\n                                            Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
+          "How to compare against the ratio price. Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
         examples: ["lte"],
       }),
     ),
@@ -3795,7 +3795,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
               "Stop Limit",
             ]).annotate({
               description:
-                "The type of order in regards to the price. i.e.\n                                    `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
+                "The type of order in regards to the price. i.e. `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
             }),
             "stop-trigger": Schema.String.annotate({
               description:
@@ -3813,7 +3813,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
               "IOC",
             ]).annotate({
               description:
-                "The length in time before the order expires. i.e.\n                                       `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
+                "The length in time before the order expires. i.e. `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
             }),
             price: Schema.optionalKey(
               Schema.String.annotate({
@@ -3875,7 +3875,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                     "Sell to Open",
                   ]).annotate({
                     description:
-                      "The directional action of the leg. i.e.\n                                  `Allocate`, `Buy`, `Buy to Close`, `Buy to Open`, `Sell`, `Sell to Close` or `Sell to Open`.\n                                  Note: `Buy` and `Sell` are only applicable to Futures orders.",
+                      "The directional action of the leg. i.e. `Allocate`, `Buy`, `Buy to Close`, `Buy to Open`, `Sell`, `Sell to Close` or `Sell to Open`. Note: `Buy` and `Sell` are only applicable to Futures orders.",
                   }),
                   "instrument-type": Schema.Literals([
                     "Cryptocurrency",
@@ -3888,7 +3888,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                     "Liquidity Pool",
                   ]).annotate({
                     description:
-                      "The type of Instrument. i.e.\n                                           `Cryptocurrency`, `Equity`, `Equity Option`, `Event Contract`, `Fixed Income Security`, `Future`, `Future Option` or `Liquidity Pool`",
+                      "The type of Instrument. i.e. `Cryptocurrency`, `Equity`, `Equity Option`, `Event Contract`, `Fixed Income Security`, `Future`, `Future Option` or `Liquidity Pool`",
                   }),
                   quantity: Schema.optionalKey(
                     Schema.String.annotate({
@@ -3899,7 +3899,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                   ),
                   symbol: Schema.String.annotate({
                     description:
-                      "The Stock Ticker Symbol `AAPL`, OCC Option Symbol `AAPL  191004P00275000`, \\\n                                    TW Future Symbol `/ESZ9`, or TW Future Option Symbol `./ESZ9 EW4U9 190927P2975`",
+                      "The Stock Ticker Symbol `AAPL`, OCC Option Symbol `AAPL  191004P00275000`, TW Future Symbol `/ESZ9`, or TW Future Option Symbol `./ESZ9 EW4U9 190927P2975`",
                   }),
                 }),
                 [
@@ -3926,7 +3926,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                           action: Schema.Literals(["cancel", "route"]).annotate(
                             {
                               description:
-                                "The action in which the trigger is enacted. i.e.\n                                    `cancel` and `route`",
+                                "The action in which the trigger is enacted. i.e. `cancel` and `route`",
                             },
                           ),
                           "instrument-type": Schema.optionalKey(
@@ -3947,18 +3947,18 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                               "Warrant",
                             ]).annotate({
                               description:
-                                "The instrument's type in relation to the condition. e.g. \\\n                                              `Equity` or `Future`",
+                                "The instrument's type in relation to the condition. e.g. `Equity` or `Future`",
                             }),
                           ),
                           symbol: Schema.optionalKey(
                             Schema.String.annotate({
                               description:
-                                "The symbol to apply the condition to. \\\n                                      e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                                "The symbol to apply the condition to. e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                             }),
                           ),
                           comparator: Schema.Literals(["gte", "lte"]).annotate({
                             description:
-                              "How to compare against the threshold. \\\n                                        Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
+                              "How to compare against the threshold. Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
                           }),
                           indicator: Schema.Literals(["last", "nat"]).annotate({
                             description:
@@ -4006,7 +4006,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                                   }),
                                   symbol: Schema.String.annotate({
                                     description:
-                                      "The symbol to apply the condition to. \\\n                                      e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                                      "The symbol to apply the condition to. e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                                   }),
                                 }),
                                 [
@@ -4080,7 +4080,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
       type: Schema.Literals(["BLAST", "OCO", "OTO", "OTOCO", "PAIRS"]).annotate(
         {
           description:
-            "The type of stragegy for the complex order i.e.\n                              `BLAST`, `OCO`, `OTO`, `OTOCO` or `PAIRS`",
+            "The type of stragegy for the complex order i.e. `BLAST`, `OCO`, `OTO`, `OTOCO` or `PAIRS`",
           examples: ["OCO"],
         },
       ),
@@ -4103,7 +4103,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
               "Stop Limit",
             ]).annotate({
               description:
-                "The type of order in regards to the price. i.e.\n                                    `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
+                "The type of order in regards to the price. i.e. `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
             }),
             "stop-trigger": Schema.String.annotate({
               description:
@@ -4121,7 +4121,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
               "IOC",
             ]).annotate({
               description:
-                "The length in time before the order expires. i.e.\n                                       `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
+                "The length in time before the order expires. i.e. `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
             }),
             price: Schema.optionalKey(
               Schema.String.annotate({
@@ -4183,7 +4183,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                     "Sell to Open",
                   ]).annotate({
                     description:
-                      "The directional action of the leg. i.e.\n                                  `Allocate`, `Buy`, `Buy to Close`, `Buy to Open`, `Sell`, `Sell to Close` or `Sell to Open`.\n                                  Note: `Buy` and `Sell` are only applicable to Futures orders.",
+                      "The directional action of the leg. i.e. `Allocate`, `Buy`, `Buy to Close`, `Buy to Open`, `Sell`, `Sell to Close` or `Sell to Open`. Note: `Buy` and `Sell` are only applicable to Futures orders.",
                   }),
                   "instrument-type": Schema.Literals([
                     "Cryptocurrency",
@@ -4196,7 +4196,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                     "Liquidity Pool",
                   ]).annotate({
                     description:
-                      "The type of Instrument. i.e.\n                                           `Cryptocurrency`, `Equity`, `Equity Option`, `Event Contract`, `Fixed Income Security`, `Future`, `Future Option` or `Liquidity Pool`",
+                      "The type of Instrument. i.e. `Cryptocurrency`, `Equity`, `Equity Option`, `Event Contract`, `Fixed Income Security`, `Future`, `Future Option` or `Liquidity Pool`",
                   }),
                   quantity: Schema.optionalKey(
                     Schema.String.annotate({
@@ -4207,7 +4207,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                   ),
                   symbol: Schema.String.annotate({
                     description:
-                      "The Stock Ticker Symbol `AAPL`, OCC Option Symbol `AAPL  191004P00275000`, \\\n                                    TW Future Symbol `/ESZ9`, or TW Future Option Symbol `./ESZ9 EW4U9 190927P2975`",
+                      "The Stock Ticker Symbol `AAPL`, OCC Option Symbol `AAPL  191004P00275000`, TW Future Symbol `/ESZ9`, or TW Future Option Symbol `./ESZ9 EW4U9 190927P2975`",
                   }),
                 }),
                 [
@@ -4234,7 +4234,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                           action: Schema.Literals(["cancel", "route"]).annotate(
                             {
                               description:
-                                "The action in which the trigger is enacted. i.e.\n                                    `cancel` and `route`",
+                                "The action in which the trigger is enacted. i.e. `cancel` and `route`",
                             },
                           ),
                           "instrument-type": Schema.optionalKey(
@@ -4255,18 +4255,18 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                               "Warrant",
                             ]).annotate({
                               description:
-                                "The instrument's type in relation to the condition. e.g. \\\n                                              `Equity` or `Future`",
+                                "The instrument's type in relation to the condition. e.g. `Equity` or `Future`",
                             }),
                           ),
                           symbol: Schema.optionalKey(
                             Schema.String.annotate({
                               description:
-                                "The symbol to apply the condition to. \\\n                                      e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                                "The symbol to apply the condition to. e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                             }),
                           ),
                           comparator: Schema.Literals(["gte", "lte"]).annotate({
                             description:
-                              "How to compare against the threshold. \\\n                                        Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
+                              "How to compare against the threshold. Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
                           }),
                           indicator: Schema.Literals(["last", "nat"]).annotate({
                             description:
@@ -4314,7 +4314,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                                   }),
                                   symbol: Schema.String.annotate({
                                     description:
-                                      "The symbol to apply the condition to. \\\n                                      e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                                      "The symbol to apply the condition to. e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                                   }),
                                 }),
                                 [
@@ -4388,7 +4388,7 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
       "ratio-price-comparator": Schema.optionalKey(
         Schema.Literals(["gte", "lte"]).annotate({
           description:
-            "How to compare against the ratio price. \\\n                                            Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
+            "How to compare against the ratio price. Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
           examples: ["gte"],
         }),
       ),
@@ -4433,7 +4433,7 @@ export const PatchAccountsAccountNumberComplexOrdersId = Schema.StructWithRest(
     "ratio-price-comparator": Schema.optionalKey(
       Schema.Literals(["gte", "lte"]).annotate({
         description:
-          "How to compare against the ratio price. \\\n                                                      Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
+          "How to compare against the ratio price. Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
         examples: ["lte"],
       }),
     ),
@@ -4469,7 +4469,7 @@ export const PostAccountsAccountNumberComplexOrdersIdDryRun =
       "ratio-price-comparator": Schema.optionalKey(
         Schema.Literals(["gte", "lte"]).annotate({
           description:
-            "How to compare against the ratio price. \\\n                                                      Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
+            "How to compare against the ratio price. Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
           examples: ["lte"],
         }),
       ),
@@ -4619,7 +4619,7 @@ export const PostAccountsAccountNumberOrders = Schema.StructWithRest(
       "Stop Limit",
     ]).annotate({
       description:
-        "The type of order in regards to the price. i.e.\n                                    `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
+        "The type of order in regards to the price. i.e. `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
       examples: ["Limit"],
     }),
     "stop-trigger": Schema.optionalKey(
@@ -4641,7 +4641,7 @@ export const PostAccountsAccountNumberOrders = Schema.StructWithRest(
       "IOC",
     ]).annotate({
       description:
-        "The length in time before the order expires. i.e.\n                                       `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
+        "The length in time before the order expires. i.e. `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
       examples: ["Day"],
     }),
     price: Schema.optionalKey(
@@ -4713,7 +4713,7 @@ export const PostAccountsAccountNumberOrders = Schema.StructWithRest(
             "Sell to Open",
           ]).annotate({
             description:
-              "The directional action of the leg. i.e.\n                                  `Allocate`, `Buy`, `Buy to Close`, `Buy to Open`, `Sell`, `Sell to Close` or `Sell to Open`.\n                                  Note: `Buy` and `Sell` are only applicable to Futures orders.",
+              "The directional action of the leg. i.e. `Allocate`, `Buy`, `Buy to Close`, `Buy to Open`, `Sell`, `Sell to Close` or `Sell to Open`. Note: `Buy` and `Sell` are only applicable to Futures orders.",
           }),
           "instrument-type": Schema.Literals([
             "Cryptocurrency",
@@ -4726,7 +4726,7 @@ export const PostAccountsAccountNumberOrders = Schema.StructWithRest(
             "Liquidity Pool",
           ]).annotate({
             description:
-              "The type of Instrument. i.e.\n                                           `Cryptocurrency`, `Equity`, `Equity Option`, `Event Contract`, `Fixed Income Security`, `Future`, `Future Option` or `Liquidity Pool`",
+              "The type of Instrument. i.e. `Cryptocurrency`, `Equity`, `Equity Option`, `Event Contract`, `Fixed Income Security`, `Future`, `Future Option` or `Liquidity Pool`",
           }),
           quantity: Schema.optionalKey(
             Schema.String.annotate({
@@ -4737,7 +4737,7 @@ export const PostAccountsAccountNumberOrders = Schema.StructWithRest(
           ),
           symbol: Schema.String.annotate({
             description:
-              "The Stock Ticker Symbol `AAPL`, OCC Option Symbol `AAPL  191004P00275000`, \\\n                                    TW Future Symbol `/ESZ9`, or TW Future Option Symbol `./ESZ9 EW4U9 190927P2975`",
+              "The Stock Ticker Symbol `AAPL`, OCC Option Symbol `AAPL  191004P00275000`, TW Future Symbol `/ESZ9`, or TW Future Option Symbol `./ESZ9 EW4U9 190927P2975`",
           }),
         }),
         [
@@ -4763,7 +4763,7 @@ export const PostAccountsAccountNumberOrders = Schema.StructWithRest(
                 Schema.Struct({
                   action: Schema.Literals(["cancel", "route"]).annotate({
                     description:
-                      "The action in which the trigger is enacted. i.e.\n                                    `cancel` and `route`",
+                      "The action in which the trigger is enacted. i.e. `cancel` and `route`",
                   }),
                   "instrument-type": Schema.optionalKey(
                     Schema.Literals([
@@ -4783,18 +4783,18 @@ export const PostAccountsAccountNumberOrders = Schema.StructWithRest(
                       "Warrant",
                     ]).annotate({
                       description:
-                        "The instrument's type in relation to the condition. e.g. \\\n                                              `Equity` or `Future`",
+                        "The instrument's type in relation to the condition. e.g. `Equity` or `Future`",
                     }),
                   ),
                   symbol: Schema.optionalKey(
                     Schema.String.annotate({
                       description:
-                        "The symbol to apply the condition to. \\\n                                      e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                        "The symbol to apply the condition to. e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                     }),
                   ),
                   comparator: Schema.Literals(["gte", "lte"]).annotate({
                     description:
-                      "How to compare against the threshold. \\\n                                        Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
+                      "How to compare against the threshold. Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
                   }),
                   indicator: Schema.Literals(["last", "nat"]).annotate({
                     description:
@@ -4842,7 +4842,7 @@ export const PostAccountsAccountNumberOrders = Schema.StructWithRest(
                           }),
                           symbol: Schema.String.annotate({
                             description:
-                              "The symbol to apply the condition to. \\\n                                      e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                              "The symbol to apply the condition to. e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                           }),
                         }),
                         [
@@ -5039,7 +5039,7 @@ export const PostAccountsAccountNumberOrdersDryRun = Schema.StructWithRest(
       "Stop Limit",
     ]).annotate({
       description:
-        "The type of order in regards to the price. i.e.\n                                    `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
+        "The type of order in regards to the price. i.e. `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
       examples: ["Limit"],
     }),
     "stop-trigger": Schema.optionalKey(
@@ -5060,7 +5060,7 @@ export const PostAccountsAccountNumberOrdersDryRun = Schema.StructWithRest(
       "IOC",
     ]).annotate({
       description:
-        "The length in time before the order expires. i.e.\n                                       `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
+        "The length in time before the order expires. i.e. `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
       examples: ["Day"],
     }),
     price: Schema.optionalKey(
@@ -5129,7 +5129,7 @@ export const PostAccountsAccountNumberOrdersDryRun = Schema.StructWithRest(
             "Sell to Open",
           ]).annotate({
             description:
-              "The directional action of the leg. i.e.\n                                  `Allocate`, `Buy`, `Buy to Close`, `Buy to Open`, `Sell`, `Sell to Close` or `Sell to Open`.\n                                  Note: `Buy` and `Sell` are only applicable to Futures orders.",
+              "The directional action of the leg. i.e. `Allocate`, `Buy`, `Buy to Close`, `Buy to Open`, `Sell`, `Sell to Close` or `Sell to Open`. Note: `Buy` and `Sell` are only applicable to Futures orders.",
           }),
           "instrument-type": Schema.Literals([
             "Cryptocurrency",
@@ -5142,7 +5142,7 @@ export const PostAccountsAccountNumberOrdersDryRun = Schema.StructWithRest(
             "Liquidity Pool",
           ]).annotate({
             description:
-              "The type of Instrument. i.e.\n                                           `Cryptocurrency`, `Equity`, `Equity Option`, `Event Contract`, `Fixed Income Security`, `Future`, `Future Option` or `Liquidity Pool`",
+              "The type of Instrument. i.e. `Cryptocurrency`, `Equity`, `Equity Option`, `Event Contract`, `Fixed Income Security`, `Future`, `Future Option` or `Liquidity Pool`",
           }),
           quantity: Schema.optionalKey(
             Schema.String.annotate({
@@ -5153,7 +5153,7 @@ export const PostAccountsAccountNumberOrdersDryRun = Schema.StructWithRest(
           ),
           symbol: Schema.String.annotate({
             description:
-              "The Stock Ticker Symbol `AAPL`, OCC Option Symbol `AAPL  191004P00275000`, \\\n                                    TW Future Symbol `/ESZ9`, or TW Future Option Symbol `./ESZ9 EW4U9 190927P2975`",
+              "The Stock Ticker Symbol `AAPL`, OCC Option Symbol `AAPL  191004P00275000`, TW Future Symbol `/ESZ9`, or TW Future Option Symbol `./ESZ9 EW4U9 190927P2975`",
           }),
         }),
         [
@@ -5179,7 +5179,7 @@ export const PostAccountsAccountNumberOrdersDryRun = Schema.StructWithRest(
                 Schema.Struct({
                   action: Schema.Literals(["cancel", "route"]).annotate({
                     description:
-                      "The action in which the trigger is enacted. i.e.\n                                    `cancel` and `route`",
+                      "The action in which the trigger is enacted. i.e. `cancel` and `route`",
                   }),
                   "instrument-type": Schema.optionalKey(
                     Schema.Literals([
@@ -5199,18 +5199,18 @@ export const PostAccountsAccountNumberOrdersDryRun = Schema.StructWithRest(
                       "Warrant",
                     ]).annotate({
                       description:
-                        "The instrument's type in relation to the condition. e.g. \\\n                                              `Equity` or `Future`",
+                        "The instrument's type in relation to the condition. e.g. `Equity` or `Future`",
                     }),
                   ),
                   symbol: Schema.optionalKey(
                     Schema.String.annotate({
                       description:
-                        "The symbol to apply the condition to. \\\n                                      e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                        "The symbol to apply the condition to. e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                     }),
                   ),
                   comparator: Schema.Literals(["gte", "lte"]).annotate({
                     description:
-                      "How to compare against the threshold. \\\n                                        Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
+                      "How to compare against the threshold. Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
                   }),
                   indicator: Schema.Literals(["last", "nat"]).annotate({
                     description:
@@ -5258,7 +5258,7 @@ export const PostAccountsAccountNumberOrdersDryRun = Schema.StructWithRest(
                           }),
                           symbol: Schema.String.annotate({
                             description:
-                              "The symbol to apply the condition to. \\\n                                      e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                              "The symbol to apply the condition to. e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                           }),
                         }),
                         [
@@ -5429,7 +5429,7 @@ export const PutAccountsAccountNumberOrdersId = Schema.StructWithRest(
       "Stop Limit",
     ]).annotate({
       description:
-        "The type of order in regards to the price. i.e.\n                                    `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
+        "The type of order in regards to the price. i.e. `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
       examples: ["Limit"],
     }),
     "stop-trigger": Schema.optionalKey(
@@ -5450,7 +5450,7 @@ export const PutAccountsAccountNumberOrdersId = Schema.StructWithRest(
       "IOC",
     ]).annotate({
       description:
-        "The length in time before the order expires. i.e.\n                                       `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
+        "The length in time before the order expires. i.e. `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
       examples: ["Day"],
     }),
     price: Schema.optionalKey(
@@ -5521,7 +5521,7 @@ export const PutAccountsAccountNumberOrdersId = Schema.StructWithRest(
                 Schema.Struct({
                   action: Schema.Literals(["cancel", "route"]).annotate({
                     description:
-                      "The action in which the trigger is enacted. i.e.\n                                    `cancel` and `route`",
+                      "The action in which the trigger is enacted. i.e. `cancel` and `route`",
                   }),
                   "instrument-type": Schema.optionalKey(
                     Schema.Literals([
@@ -5541,18 +5541,18 @@ export const PutAccountsAccountNumberOrdersId = Schema.StructWithRest(
                       "Warrant",
                     ]).annotate({
                       description:
-                        "The instrument's type in relation to the condition. e.g. \\\n                                              `Equity` or `Future`",
+                        "The instrument's type in relation to the condition. e.g. `Equity` or `Future`",
                     }),
                   ),
                   symbol: Schema.optionalKey(
                     Schema.String.annotate({
                       description:
-                        "The symbol to apply the condition to. \\\n                                      e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                        "The symbol to apply the condition to. e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                     }),
                   ),
                   comparator: Schema.Literals(["gte", "lte"]).annotate({
                     description:
-                      "How to compare against the threshold. \\\n                                        Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
+                      "How to compare against the threshold. Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
                   }),
                   indicator: Schema.Literals(["last", "nat"]).annotate({
                     description:
@@ -5600,7 +5600,7 @@ export const PutAccountsAccountNumberOrdersId = Schema.StructWithRest(
                           }),
                           symbol: Schema.String.annotate({
                             description:
-                              "The symbol to apply the condition to. \\\n                                      e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                              "The symbol to apply the condition to. e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                           }),
                         }),
                         [
@@ -5748,7 +5748,7 @@ export const PatchAccountsAccountNumberOrdersId = Schema.StructWithRest(
       "Stop Limit",
     ]).annotate({
       description:
-        "The type of order in regards to the price. i.e.\n                                    `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
+        "The type of order in regards to the price. i.e. `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
       examples: ["Limit"],
     }),
     "stop-trigger": Schema.optionalKey(
@@ -5769,7 +5769,7 @@ export const PatchAccountsAccountNumberOrdersId = Schema.StructWithRest(
       "IOC",
     ]).annotate({
       description:
-        "The length in time before the order expires. i.e.\n                                       `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
+        "The length in time before the order expires. i.e. `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
       examples: ["Day"],
     }),
     price: Schema.optionalKey(
@@ -5840,7 +5840,7 @@ export const PatchAccountsAccountNumberOrdersId = Schema.StructWithRest(
                 Schema.Struct({
                   action: Schema.Literals(["cancel", "route"]).annotate({
                     description:
-                      "The action in which the trigger is enacted. i.e.\n                                    `cancel` and `route`",
+                      "The action in which the trigger is enacted. i.e. `cancel` and `route`",
                   }),
                   "instrument-type": Schema.optionalKey(
                     Schema.Literals([
@@ -5860,18 +5860,18 @@ export const PatchAccountsAccountNumberOrdersId = Schema.StructWithRest(
                       "Warrant",
                     ]).annotate({
                       description:
-                        "The instrument's type in relation to the condition. e.g. \\\n                                              `Equity` or `Future`",
+                        "The instrument's type in relation to the condition. e.g. `Equity` or `Future`",
                     }),
                   ),
                   symbol: Schema.optionalKey(
                     Schema.String.annotate({
                       description:
-                        "The symbol to apply the condition to. \\\n                                      e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                        "The symbol to apply the condition to. e.g Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                     }),
                   ),
                   comparator: Schema.Literals(["gte", "lte"]).annotate({
                     description:
-                      "How to compare against the threshold. \\\n                                        Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
+                      "How to compare against the threshold. Currently Supports `gte` (Greater than or Equal To) or `lte` (Less than or Equal to)",
                   }),
                   indicator: Schema.Literals(["last", "nat"]).annotate({
                     description:
@@ -5919,7 +5919,7 @@ export const PatchAccountsAccountNumberOrdersId = Schema.StructWithRest(
                           }),
                           symbol: Schema.String.annotate({
                             description:
-                              "The symbol to apply the condition to. \\\n                                      e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
+                              "The symbol to apply the condition to. e.g. Stock Ticker Symbol `AAPL` or the TW Future Symbol `/ESZ9`",
                           }),
                         }),
                         [
@@ -6040,7 +6040,7 @@ export const PostAccountsAccountNumberOrdersIdDryRun = Schema.StructWithRest(
       "Stop Limit",
     ]).annotate({
       description:
-        "The type of order in regards to the price. i.e.\n                                    `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
+        "The type of order in regards to the price. i.e. `Limit`, `Market`, `Marketable Limit`, `Notional Market`, `Stop` or `Stop Limit`",
       examples: ["Limit"],
     }),
     "stop-trigger": Schema.optionalKey(
@@ -6061,7 +6061,7 @@ export const PostAccountsAccountNumberOrdersIdDryRun = Schema.StructWithRest(
       "IOC",
     ]).annotate({
       description:
-        "The length in time before the order expires. i.e.\n                                       `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
+        "The length in time before the order expires. i.e. `Day`, `Ext`, `Ext Overnight`, `GTC`, `GTC Ext`, `GTC Ext Overnight`, `GTD` or `IOC`",
       examples: ["Day"],
     }),
     price: Schema.optionalKey(
@@ -6149,7 +6149,7 @@ export const PostAccountsAccountNumberOrdersIdDryRun = Schema.StructWithRest(
             ),
             symbol: Schema.String.annotate({
               description:
-                'Symbol for stock, specific option symbol in the\n          OCC symbology or specific future symbol. e.g. "AAPL", "AAPL  150515C00120000", "/ESM5"',
+                'Symbol for stock, specific option symbol in the OCC symbology or specific future symbol. e.g. "AAPL", "AAPL  150515C00120000", "/ESM5"',
             }),
           }),
           [
