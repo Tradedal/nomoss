@@ -37,6 +37,7 @@ import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
 import { makeAwsEcrResponseFixture } from "./awsEcrResponseFixture.js";
 import { makeAwsIamResponseFixture } from "./awsIamResponseFixture.js";
 import { makeAwsLambdaResponseFixture } from "./awsLambdaResponseFixture.js";
+import { makeAwsRdsResponseFixture } from "./awsRdsResponseFixture.js";
 import { makeAwsRoute53DomainResponseFixture } from "./awsRoute53DomainResponseFixture.js";
 import { makeAwsSqsResponseFixture } from "./awsSqsResponseFixture.js";
 
@@ -82,6 +83,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
       const ec2 = yield* makeAwsEc2ResponseFixture;
       const assets = yield* makeAwsBootstrapAssetFixture(account, region);
       const lambda = yield* makeAwsLambdaResponseFixture(region, assets);
+      const rds = yield* makeAwsRdsResponseFixture(account, region);
       const sqs = yield* makeAwsSqsResponseFixture(sqsOrigin, account);
       const ecr = yield* makeAwsEcrResponseFixture(account, region);
       const iam = yield* makeAwsIamResponseFixture;
@@ -312,6 +314,18 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
             },
             ({ body, target }) => ecr.respond(target, body.body),
           ),
+          Match.when(
+            {
+              origin: `https://rds.${region}.amazonaws.com`,
+              method: "POST",
+              path: "/",
+              body: { _tag: "Uint8Array" },
+            },
+            ({ body }) =>
+              rds.request(
+                new URLSearchParams(new TextDecoder().decode(body.body)),
+              ),
+          ),
           Match.when({ origin: sqsOrigin, method: "POST" }, () =>
             sqs.respond(request),
           ),
@@ -363,6 +377,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
         http,
         bootstrapAssets: assets,
         route53Domains,
+        rds,
         rejectNextModelRead: gateway.rejectNextModelRead,
         failNextVpcLink: gateway.failNextVpcLink,
         rejectNextJobRead: amplify.rejectNextJobRead,

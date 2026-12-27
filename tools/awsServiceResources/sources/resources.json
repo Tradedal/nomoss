@@ -2902,6 +2902,33 @@
       "sha256": "38a661c397d804e150eadb92b6d0eb64aa695078687598f9d4a92a86d0fa1a44"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbproxy.json",
+      "management": {
+        "module": "rds/dbProxy",
+        "export": "RdsDbProxyPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "f2795e2640de9e297b3132f85c18f826a22dd63095afce796d53d10bd66470ab"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbproxyendpoint.json",
+      "management": {
+        "module": "rds/dbProxy",
+        "export": "RdsDbProxyEndpointPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "25fbf6816690f009d197c0830ae7d2384aa28f8d996a95fb79f63cc109bfd324"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbproxytargetgroup.json",
+      "management": {
+        "module": "rds/dbProxyTargetGroup",
+        "export": "RdsDbProxyTargetGroupPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "055d50ec2f35a1ee6df9e6b73e117e2716bd50019c1303c9ddda8bad32c2ea1a"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbcluster.json",
       "management": { "module": "rds/dbCluster", "export": "RdsDbClusterPolicy" },
       "stateSecretInputKeys": ["MasterUserPassword"],
@@ -2984,6 +3011,26 @@
           {
             "cloudformationType": "AWS::Kinesis::Stream",
             "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
+    "AWS::RDS::DBProxyTargetGroup": {
+      "relationships": {
+        "DBProxyName": [
+          {
+            "cloudformationType": "AWS::RDS::DBProxy",
+            "propertyPath": "/properties/DBProxyName"
+          }
+        ]
+      }
+    },
+    "AWS::RDS::DBProxyEndpoint": {
+      "relationships": {
+        "DBProxyName": [
+          {
+            "cloudformationType": "AWS::RDS::DBProxy",
+            "propertyPath": "/properties/DBProxyName"
           }
         ]
       }
