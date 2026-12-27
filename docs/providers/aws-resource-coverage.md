@@ -1,6 +1,6 @@
 # AWS resource coverage
 
-To decide what belongs in a stack, check which resources the [AWS provider](../../providers/aws/README.md#first-project) can create and which ones it expects to find in the account. For example, Nomoss can add or remove rules on an existing security group. The group itself requires separate setup.
+To decide what belongs in a stack, check which resources the [AWS provider](../../providers/aws/README.md#first-project) can create and which ones it expects to find in the account.
 
 For a specific stack, review the [deployment plan](../cli/stack-commands.md#review-and-apply-infrastructure-changes) to see which existing resources the change would replace.
 
@@ -14,7 +14,7 @@ For a specific stack, review the [deployment plan](../cli/stack-commands.md#revi
 
 | Service | Stack support | Deployment limits and update behavior |
 | --- | --- | --- |
-| EC2 and VPC | Create VPCs, subnets, route tables, internet and NAT gateways, Elastic IP addresses and private connections to AWS services. Manage inbound and outbound rules on existing security groups. | Nomoss cannot create security groups, instances, launch templates or volumes. |
+| VPC and security groups | Create VPCs, subnets, route tables, internet and NAT gateways, Elastic IP addresses and private connections to AWS services. Declare a security group with its rules or add rules separately. | If you remove a rule from the group declaration, Nomoss [keeps rules declared separately](../../tests/integration/aws/ec2/securityGroup.integration.test.ts). |
 | Elastic Container Registry (ECR) | Create or [adopt a private repository](../operations/aws-resource-adoption.md#aws-resource-adoption-by-arn). | Public repositories and registry replication require separate setup. |
 | Elastic Container Service (ECS) | Deploy a cluster, register task definitions and run a service. | Nomoss rejects a launch type change on an existing service. Deploy a replacement service for the new launch type. Configure capacity providers separately. |
 | Elastic Load Balancing V2 | Create a load balancer and route traffic to target groups through listeners with rules and certificates. | Trust stores require separate configuration. |

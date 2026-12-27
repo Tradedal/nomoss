@@ -1326,6 +1326,23 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:securitygroup:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ec2",
+      resource: "securitygroup",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ec2/securityGroup.js");
+      const declaration = await import("./resources/ec2/securitygroup.js");
+      return {
+        policy: policyModule.SecurityGroupPolicy,
+        schema: declaration.AWSSecurityGroupResourceSchema,
+        outputsSchema: declaration.AWSSecurityGroupOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:securitygroupegress:create":
     {
       resourceType: {
