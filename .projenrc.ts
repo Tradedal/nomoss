@@ -196,6 +196,7 @@ new JsonFile(project, "tsconfig.build.json", {
       stripeDirectory,
       tastytradeDirectory,
       workspacePackages["@nomoss/dxfeed-sdk"],
+      workspacePackages["@nomoss/clearstreet-sdk"],
     ],
   },
 });
@@ -250,6 +251,8 @@ project.package.addField("scripts", {
     "tsx tools/compileAwsServiceResourceDeclarations.ts",
   "generate:aws-credential-clients": "tsx tools/compileAwsCredentialClients.ts",
   "generate:dxfeed-client": "node --import tsx tools/compileDxFeedClient.ts",
+  "generate:clearstreet-client":
+    "node --import tsx tools/compileClearStreetClient.ts",
   "generate:stripe-client": "tsx tools/compileStripeClient.ts",
   "generate:tastytrade-client":
     "node --import tsx tools/compileTastytradeClient.ts",

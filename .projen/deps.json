@@ -91,6 +91,11 @@
       "type": "build"
     },
     {
+      "name": "@nomoss/clearstreet-sdk",
+      "version": "workspace:*",
+      "type": "build"
+    },
+    {
       "name": "@nomoss/dxfeed-sdk",
       "version": "workspace:*",
       "type": "build"

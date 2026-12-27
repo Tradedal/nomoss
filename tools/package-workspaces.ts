@@ -16,6 +16,7 @@ export const workspacePackages = {
   "@nomoss/stripe-provider": "src/providers/stripe",
   "@nomoss/tastytrade-sdk": "src/providers/tastytrade",
   "@nomoss/dxfeed-sdk": "src/providers/dxfeed",
+  "@nomoss/clearstreet-sdk": "src/providers/clearstreet",
 };
 
 /**
@@ -269,6 +270,13 @@ export const configureWorkspaces = (
       "effect",
     ],
     entries: { ".": "index", "./*": "generated/*" },
+    sources: ["*.ts", "generated/**/*.ts"],
+  });
+
+  addPackage("@nomoss/clearstreet-sdk", {
+    description: "Effect client for the Clear Street Trading API.",
+    keywords: ["clearstreet", "trading", "market-data", "effect"],
+    entries: { ".": "index", "./api": "generated/api" },
     sources: ["*.ts", "generated/**/*.ts"],
   });
 
