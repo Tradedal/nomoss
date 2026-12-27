@@ -1,0 +1,26 @@
+query GetTask($id: ID!) {
+  getTask(id: $id) {
+    id
+    title
+    done
+    __typename
+  }
+}
+
+mutation SaveTask($id: ID!, $title: String!, $done: Boolean! = false) {
+  saveTask(id: $id, title: $title, done: $done) {
+    id
+    title
+    done
+    __typename
+  }
+}
+
+subscription TaskSaved {
+  taskSaved {
+    id
+    title
+    done
+    __typename
+  }
+}

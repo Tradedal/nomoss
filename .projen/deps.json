@@ -51,6 +51,11 @@
       "type": "build"
     },
     {
+      "name": "@effect/graphql-generator",
+      "version": "4.2.1",
+      "type": "build"
+    },
+    {
       "name": "@effect/openapi-generator",
       "version": "4.2.1",
       "type": "build"
@@ -143,6 +148,11 @@
     {
       "name": "esbuild",
       "version": "^0.27.0",
+      "type": "build"
+    },
+    {
+      "name": "graphql",
+      "version": "^16.13.2",
       "type": "build"
     },
     {
