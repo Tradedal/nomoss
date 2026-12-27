@@ -509,6 +509,7 @@ export class AwsServiceError extends Schema.TaggedError<
   requestId: Schema.UndefinedOr(Schema.String),
   retryAfter: Schema.UndefinedOr(Schema.String),
   retryable: Schema.Boolean,
+  throttling: Schema.optional(Schema.Boolean),
   details: Schema.Json,
   eventPayload: Schema.optional(Schema.Uint8Array),
 }) {

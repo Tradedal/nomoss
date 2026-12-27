@@ -1,5 +1,5 @@
 import { Service } from "effect/Context";
-import type { Success } from "effect/Effect";
+import { cached, gen, type Success } from "effect/Effect";
 import {
   type Codec,
   type Decoder,
@@ -7,6 +7,7 @@ import {
   String as StringSchema,
   Unknown,
 } from "effect/Schema";
+import { makeAwsAdaptiveRateLimiter } from "./awsAdaptiveRateLimiter.js";
 import type { makeAwsClient } from "./awsClientLayer.js";
 import type {
   AwsJsonEventStreamOperation,
@@ -26,6 +27,26 @@ export class AwsClient extends Service<
   AwsClient,
   Success<typeof makeAwsClient>
 >()("@nomoss/aws-sdk-core/awsClientService/AwsClient") {}
+
+/**
+ * The bindAwsClient effect gives each generated client its own rate
+ * limit. All operations on that client share the first adaptive call's
+ * bucket even when other clients use the same transport Layer.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Effect.ts (cached)
+ */
+export const bindAwsClient = gen(function* () {
+  const { forOperation, prepareInput } = yield* AwsClient;
+  const limiter = yield* cached(makeAwsAdaptiveRateLimiter);
+
+  const client: AwsClient["Service"] = {
+    prepareInput,
+    forOperation: (service, operation, input) =>
+      forOperation(service, operation, input, limiter),
+  };
+
+  return client;
+});
 
 /**
  * The Operation type lets a generated binding infer its argument and return

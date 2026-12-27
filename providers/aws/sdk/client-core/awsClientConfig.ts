@@ -73,10 +73,28 @@ export const AwsClientConfiguration = Schema.Struct({
   UseDualStack: Schema.Boolean,
   UseArnRegion: Schema.optional(Schema.Boolean),
   Endpoint: Schema.UndefinedOr(Schema.String),
+  retryMode: Schema.optional(Schema.Literals(["standard", "adaptive"])),
   maxAttempts: Schema.Int.check(Schema.isGreaterThan(0)),
 });
 
 export type AwsClientConfiguration = typeof AwsClientConfiguration.Type;
+
+export type AwsRetryOptions = Partial<
+  Pick<AwsClientConfiguration, "retryMode" | "maxAttempts">
+>;
+
+/**
+ * The AwsRetryOptions reference lets an application override the attempt
+ * limit from its environment or profile. In adaptive mode each generated
+ * client slows its own requests after AWS reports a throttle.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Context.ts (Reference)
+ * @see ../../../../refs/smithy-typescript/packages/core/src/submodules/retry/util-retry/AdaptiveRetryStrategy.ts (acquireInitialRetryToken)
+ */
+export const AwsRetryOptions = Context.Reference<AwsRetryOptions>(
+  "@nomoss/aws/retryOptions",
+  { defaultValue: () => ({}) },
+);
 
 /**
  * The AwsCredentialProvider service can supply a renewed session on a retry.
@@ -139,7 +157,10 @@ const makeAwsClientConfig = Effect.fnUntraced(function* (
   requestProfile: Option.Option<RequestProfile>,
 ) {
   const region = yield* AwsRegion;
+  const retryOptions = yield* AwsRetryOptions;
+
   const { resolveCredentials } = yield* AwsCredentialProvider;
+
   const settings = yield* Effect.cached(loadAwsClientSettings());
 
   /**
@@ -154,7 +175,7 @@ const makeAwsClientConfig = Effect.fnUntraced(function* (
   const resolveConfiguration = () =>
     settings.pipe(
       Effect.flatMap(({ resolveAwsConfiguration }) =>
-        resolveAwsConfiguration(region, requestProfile),
+        resolveAwsConfiguration(region, requestProfile, retryOptions),
       ),
     );
 
