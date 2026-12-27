@@ -1,8 +1,6 @@
 # AWS resource coverage
 
-To decide what belongs in a stack, check which resources the [AWS provider](../../providers/aws/README.md#first-project) can create and which ones it expects to find in the account.
-
-For a specific stack, review the [deployment plan](../cli/stack-commands.md#review-and-apply-infrastructure-changes) to see which existing resources the change would replace.
+The tables list the resources an [AWS stack](../../providers/aws/README.md#first-project) can deploy and which changes require replacement. For example, changing an EBS device name replaces the attachment. The instance and volume keep their IDs. Check the [deployment plan](../cli/stack-commands.md#review-and-apply-infrastructure-changes) for the resources your change would replace.
 
 <a id="resource-types"></a>
 
@@ -15,7 +13,8 @@ For a specific stack, review the [deployment plan](../cli/stack-commands.md#revi
 | Service | Stack support | Deployment limits and update behavior |
 | --- | --- | --- |
 | VPC and security groups | Create VPCs, subnets, route tables, internet and NAT gateways, Elastic IP addresses and private connections to AWS services. Declare a security group with its rules or add rules separately. | If you remove a rule from the group declaration, Nomoss [keeps rules declared separately](../../tests/integration/aws/ec2/securityGroup.integration.test.ts). |
-| EC2 | Publish launch template versions. | A launch template update leaves the default version in place. |
+| EC2 | Launch instances and publish launch template versions. Update monitoring, CPU credits, shutdown behavior, metadata options, private DNS settings and Systems Manager associations in place. | Nomoss stops and restarts a running instance to change its user data. A new machine image replaces the instance. A launch template update leaves the default version in place. |
+| EBS | Create volumes and [attach them to instances](../../tests/integration/aws/ec2/volumeAttachment.integration.test.ts) in the same Availability Zone. | A device name change detaches the volume before Nomoss reattaches it. A different Availability Zone or encryption setting requires a new volume. |
 | Elastic Container Registry (ECR) | Create or [adopt a private repository](../operations/aws-resource-adoption.md#aws-resource-adoption-by-arn). | Public repositories and registry replication require separate setup. |
 | Elastic Container Service (ECS) | Deploy a cluster, register task definitions and run a service. | Nomoss rejects a launch type change on an existing service. Deploy a replacement service for the new launch type. Configure capacity providers separately. |
 | Elastic Load Balancing V2 | Create a load balancer and route traffic to target groups through listeners with rules and certificates. | Trust stores require separate configuration. |

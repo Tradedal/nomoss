@@ -1255,6 +1255,23 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:instance:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ec2",
+      resource: "instance",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ec2/instance.js");
+      const declaration = await import("./resources/ec2/instance.js");
+      return {
+        policy: policyModule.InstancePolicy,
+        schema: declaration.AWSInstanceResourceSchema,
+        outputsSchema: declaration.AWSInstanceOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:internetgateway:create":
     {
       resourceType: {
@@ -1441,6 +1458,43 @@ export const awsManagementCatalog = {
           schema: declaration.AWSSubnetRouteTableAssociationResourceSchema,
           outputsSchema:
             declaration.AWSSubnetRouteTableAssociationOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:volume:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ec2",
+      resource: "volume",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ec2/volume.js");
+      const declaration = await import("./resources/ec2/volume.js");
+      return {
+        policy: policyModule.VolumePolicy,
+        schema: declaration.AWSVolumeResourceSchema,
+        outputsSchema: declaration.AWSVolumeOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:volumeattachment:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "ec2",
+        resource: "volumeattachment",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/ec2/volumeAttachment.js"
+        );
+        const declaration = await import("./resources/ec2/volumeattachment.js");
+        return {
+          policy: policyModule.VolumeAttachmentPolicy,
+          schema: declaration.AWSVolumeAttachmentResourceSchema,
+          outputsSchema: declaration.AWSVolumeAttachmentOutputsSchema,
         };
       },
     },

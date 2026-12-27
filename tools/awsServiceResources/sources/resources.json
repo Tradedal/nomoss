@@ -2172,6 +2172,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-instance.json",
+      "management": {
+        "module": "ec2/instance",
+        "export": "InstancePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c10556b71e5fd2eab2a8a16112d55e89a57523d905aec49a04affaad35ca7e94"
     },
@@ -2267,11 +2271,20 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-volume.json",
+      "management": {
+        "module": "ec2/volume",
+        "export": "VolumePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "2ced7e2cbfd4838f3fd2a704a195c820be933d46fe78b458a2a6ea9fc2e0c387"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-volumeattachment.json",
+      "replacementStrategy": "delete_then_create",
+      "management": {
+        "module": "ec2/volumeAttachment",
+        "export": "VolumeAttachmentPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "4c691c6ee510a7a609fb472f242c205fbae7f5f7ed74887bfda28940a3001f9a"
     },

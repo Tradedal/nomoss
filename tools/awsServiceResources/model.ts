@@ -1,7 +1,7 @@
 import { Record, Schema, Tuple } from "effect";
 import {
   CloudFormationRelationshipsSchema,
-  type RegistryResourceSchema,
+  RegistryResourceSchema,
 } from "../awsResources/awsResourceDefinition.js";
 import type { AwsResourceMetadata } from "../awsResources/awsResourceMetadata.js";
 import { SourceCorrection } from "../codegen/correctionSchemas.js";
@@ -121,6 +121,8 @@ export const AwsResourceDeclarationsManifest = Schema.Struct({
       SpecificationFile.pipe(
         Schema.fieldsAssign({
           corrections: Schema.optionalKey(Schema.Array(SourceCorrection)),
+          replacementStrategy:
+            RegistryResourceSchema.fields.replacementStrategy,
         }),
       ),
       Schema.Struct({ sdk: AwsSdkResourceType }),
