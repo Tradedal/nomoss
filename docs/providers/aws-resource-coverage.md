@@ -46,7 +46,7 @@ Declare one replica per region, including the stack's region. All replicas must 
 
 | Service | Stack support | Deployment limits and update behavior |
 | --- | --- | --- |
-| EventBridge | Route events with rules, connect sources to targets through pipes and discover schemas in a registry. | Manage custom event buses, archives and EventBridge Scheduler outside the stack. |
+| EventBridge | Create custom event buses, manage [individual policy statements](../../tests/integration/aws/events/eventBusPolicy.integration.test.ts), route events with rules and [archive events from a bus](../../tests/integration/aws/events/archive.integration.test.ts). Connect sources to targets through pipes and discover schemas in a registry. | Nomoss preserves other statements and refuses to overwrite or remove a statement that changed outside the stack. A retention change keeps the archive on its original bus. |
 | SNS | Create or [adopt topics](../operations/aws-resource-adoption.md#aws-resource-adoption-by-arn), set access policies and subscribe consumers. | Nomoss preserves subscriptions outside the topic declaration when it updates the topic. |
 | SQS | Create or [adopt queues](../operations/aws-resource-adoption.md#aws-resource-adoption-by-arn) and set access policies. | The queue keeps its URL after a [visibility timeout change](../../examples/queue/README.md). Changing the queue name or switching between standard and FIFO queues requires replacement. |
 | Step Functions | Deploy a [state machine with its execution role](../../examples/state-machine/README.md), define activities and publish versions with aliases. | Supply one JSON definition per workflow. |

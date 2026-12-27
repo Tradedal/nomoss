@@ -1732,6 +1732,62 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:events:archive:create": {
+    resourceType: {
+      provider: "aws",
+      service: "events",
+      resource: "archive",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/events/archive.js");
+      const declaration = await import("./resources/events/archive.js");
+      return {
+        policy: policyModule.EventBridgeArchivePolicy,
+        schema: declaration.AWSArchiveResourceSchema,
+        outputsSchema: declaration.AWSArchiveOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:events:eventbus:create": {
+    resourceType: {
+      provider: "aws",
+      service: "events",
+      resource: "eventbus",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/events/eventBus.js");
+      const declaration = await import("./resources/events/eventbus.js");
+      return {
+        policy: policyModule.EventBridgeEventBusPolicy,
+        schema: declaration.AWSEventBusResourceSchema,
+        outputsSchema: declaration.AWSEventBusOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:events:eventbuspolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "events",
+        resource: "eventbuspolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/events/eventBusPolicy.js"
+        );
+        const declaration = await import(
+          "./resources/events/eventbuspolicy.js"
+        );
+        return {
+          policy: policyModule.EventBridgePermissionPolicy,
+          schema: declaration.AWSEventBusPolicyResourceSchema,
+          outputsSchema: declaration.AWSEventBusPolicyOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:events:rule:create": {
     resourceType: {
       provider: "aws",
