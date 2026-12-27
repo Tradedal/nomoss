@@ -5,8 +5,10 @@ import {
   Effect,
   FileSystem,
   Layer,
+  Match,
   Path,
   Schema,
+  String as Str,
   Stream,
 } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
@@ -39,6 +41,23 @@ import {
 
 const sourcesDirectory = "tools/tastytrade/specs";
 const outputDirectory = "src/providers/tastytrade/generated";
+
+// Tastytrade wraps order descriptions with indentation and sometimes a
+// continuation backslash. Join lines as the corrected specification is
+// encoded. Spaces within an OCC option symbol must survive the conversion.
+// See tools/tastytrade/specs/orders.json (order legs) and
+// refs/effect/packages/effect/src/Schema.ts (fromJsonString, replacer).
+const encodeSpecification = Schema.encodeEffect(
+  Schema.fromJsonString(Schema.JsonObject, {
+    replacer: (key, value: unknown) =>
+      Match.value({ key, value }).pipe(
+        Match.when({ key: "description", value: Match.string }, ({ value }) =>
+          Str.replace(/[ \t]*\\?\r?\n[ \t]*/g, " ")(value),
+        ),
+        Match.orElse(() => value),
+      ),
+  }),
+);
 
 const TastytradeSources = Schema.NonEmptyArray(
   SpecificationFile.mapFields((fields) => ({
@@ -163,9 +182,7 @@ Effect.gen(function* () {
           registry[input.specification] ?? [],
         ),
       ),
-      Effect.flatMap(
-        Schema.encodeEffect(Schema.fromJsonString(Schema.JsonObject)),
-      ),
+      Effect.flatMap(encodeSpecification),
       Effect.flatMap((contents) => fs.writeFileString(specification, contents)),
     );
 
