@@ -117,13 +117,33 @@ const LambdaConfig = Schema.Struct({ InvokeType: InvokeType }).annotate({
 });
 
 const Integration = Schema.Struct({
-  DataSourceName: Schema.String.annotate({
-    description: "Data source to invoke for this integration.",
-  }).check(
-    Schema.isMinLength(1),
-    Schema.isMaxCodePoints(512),
-    resourcePattern_4,
-  ),
+  DataSourceName: Schema.Union([
+    Schema.Union([
+      ResourceReferenceSchema(
+        Schema.Struct({
+          provider: Schema.Literal("aws"),
+          service: Schema.Literal("appsync"),
+          resource: Schema.Literal("datasource"),
+        }),
+        {
+          value: null,
+          outputs: [
+            {
+              source: ["Name"],
+              target: [],
+            },
+          ],
+        },
+      ).annotate({ expected: "ResourceEntity" }),
+    ]),
+    Schema.String.annotate({
+      description: "Data source to invoke for this integration.",
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(512),
+      resourcePattern_4,
+    ),
+  ]),
   LambdaConfig: Schema.optionalKey(LambdaConfig),
 }).annotate({ identifier: "Integration" });
 
@@ -132,15 +152,72 @@ const HandlerConfig = Schema.Struct({
   Integration: Integration,
 }).annotate({ identifier: "HandlerConfig" });
 
+const Integration_1 = Schema.Struct({
+  DataSourceName: Schema.Union([
+    Schema.Union([
+      ResourceReferenceSchema(
+        Schema.Struct({
+          provider: Schema.Literal("aws"),
+          service: Schema.Literal("appsync"),
+          resource: Schema.Literal("datasource"),
+        }),
+        {
+          value: null,
+          outputs: [
+            {
+              source: ["Name"],
+              target: [],
+            },
+          ],
+        },
+      ).annotate({ expected: "ResourceEntity" }),
+    ]),
+    Schema.String.annotate({
+      description: "Data source to invoke for this integration.",
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(512),
+      resourcePattern_4,
+    ),
+  ]),
+  LambdaConfig: Schema.optionalKey(LambdaConfig),
+}).annotate({ identifier: "Integration_1" });
+
+const HandlerConfig_1 = Schema.Struct({
+  Behavior: HandlerBehavior,
+  Integration: Integration_1,
+}).annotate({ identifier: "HandlerConfig_1" });
+
 const HandlerConfigs = Schema.Struct({
   OnPublish: Schema.optionalKey(HandlerConfig),
-  OnSubscribe: Schema.optionalKey(HandlerConfig),
+  OnSubscribe: Schema.optionalKey(HandlerConfig_1),
 }).annotate({ identifier: "HandlerConfigs" });
 
 const ChannelNamespaceArn = Schema.String.annotate({
   description: "The Amazon Resource Name (ARN) for the Channel Namespace.",
   identifier: "ChannelNamespaceArn",
 });
+
+const Integration_2 = Schema.Struct({
+  DataSourceName: Schema.String.annotate({
+    description: "Data source to invoke for this integration.",
+  }).check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(512),
+    resourcePattern_4,
+  ),
+  LambdaConfig: Schema.optionalKey(LambdaConfig),
+}).annotate({ identifier: "Integration_2" });
+
+const HandlerConfig_2 = Schema.Struct({
+  Behavior: HandlerBehavior,
+  Integration: Integration_2,
+}).annotate({ identifier: "HandlerConfig_2" });
+
+const HandlerConfigs_1 = Schema.Struct({
+  OnPublish: Schema.optionalKey(HandlerConfig_2),
+  OnSubscribe: Schema.optionalKey(HandlerConfig_2),
+}).annotate({ identifier: "HandlerConfigs_1" });
 
 export type AWSChannelNamespaceProps =
   typeof AWSChannelNamespacePropsSchema.Type;
@@ -223,7 +300,7 @@ export const AWSChannelNamespaceRequestSchema = Schema.Struct({
     }),
   ),
   Tags: Schema.optionalKey(Tags),
-  HandlerConfigs: Schema.optionalKey(HandlerConfigs),
+  HandlerConfigs: Schema.optionalKey(HandlerConfigs_1),
 });
 
 /**

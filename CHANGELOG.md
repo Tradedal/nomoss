@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.0.18 (unreleased)
+
+### AWS provider
+
+Nomoss now manages 206 AWS resource types, up from 155 in 0.0.17. The provider generates TypeScript declarations for all 1,623 resource types in the pinned CloudFormation catalog for `us-east-1`. Nomoss can deploy 192 of those types and 14 additional types defined through AWS SDK requests.
+
+- Stacks can deploy AppSync GraphQL APIs, merge source APIs and configure AppSync Events channels. Nomoss waits for schema compilation before it attaches resolvers. Applications can use Cognito identities and group membership to [control access to individual records](examples/appsync-notes/README.md).
+- Stacks can launch EC2 instances, publish launch template versions and attach persistent EBS volumes. Changing an attachment's device name preserves both the instance and the volume. Removing a subnet's custom network ACL association restores the default ACL.
+- Stacks can create EFS file systems with mount targets and access points. When replication ends, EFS retains the destination file system.
+- Application Auto Scaling now supports capacity limits, scheduled actions and scaling policies. Systems Manager can run maintenance tasks against registered targets.
+- Stacks can archive EventBridge events, schedule deliveries and register Kinesis stream consumers. CloudWatch can detect anomalies and deliver selected metrics to S3 through Firehose. Stacks can also save Logs Insights queries and manage account policies.
+- Stacks can configure RDS parameter groups and proxy connections, grant access through S3 access points and manage Athena queries. Changing the SQL replaces a saved query and updates a prepared statement in place.
+
+The Items API example now uses the account and region from your AWS configuration. Replace `ITEMS_ZONE_ID` with the public hosted zone name in `ITEMS_ZONE_NAME` and remove `ITEMS_ACCOUNT`.
+
+### GraphQL clients
+
+The new [GraphQL generator](examples/graphql/README.md) creates typed queries, mutations and subscriptions for Effect applications from a schema or an introspection result.
+
+### Deployment plans
+
+Nomoss now detects changes to fields that require replacement inside an array. For example, changing a Systems Manager Quick Setup definition's version replaces the configuration manager. Changing a parameter updates it in place.
+
+### AWS SDK
+
+Set `retryMode` to `"adaptive"` to slow down a client after AWS throttles its requests. Successful requests gradually restore that client's rate. Other clients keep their own rates. Standard retries remain the default.
+
+Kinesis shard subscriptions now use the account in the consumer ARN. The Node.js transport verifies HTTP/2 before it sends the signed request. The AppSync client now accepts empty tag maps on Event APIs, channel namespaces and custom domains.
+
+### Clear Street SDK
+
+The new `@nomoss/clearstreet-sdk` lets Effect applications submit orders and read market data through the Clear Street Trading API. Use `streamOptionQuotes` to compare prices across expirations with the multiplier for each contract.
+
+### Tastytrade SDK
+
+The SDK now joins wrapped lines in order descriptions while preserving the spaces in option symbols.
+
 ## [0.0.18-dev](https://github.com/Tradedal/nomoss/compare/nomoss-v0.0.15-dev...nomoss-v0.0.18-dev) (2026-12-27)
 
 The CLI can deploy dependent stacks in one command. It deploys each shared prerequisite once and reads its saved outputs before it plans the next stack. A preview distinguishes required replacements from changes that depend on unresolved inputs.

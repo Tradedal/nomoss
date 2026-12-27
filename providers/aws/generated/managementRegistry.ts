@@ -480,6 +480,318 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:applicationautoscaling:scalabletarget:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "applicationautoscaling",
+        resource: "scalabletarget",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/applicationautoscaling/scalableTarget.js"
+        );
+        const declaration = await import(
+          "./resources/applicationautoscaling/scalabletarget.js"
+        );
+        return {
+          policy: policyModule.ScalableTargetManagement,
+          schema: declaration.AWSScalableTargetResourceSchema,
+          outputsSchema: declaration.AWSScalableTargetOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:applicationautoscaling:scalingpolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "applicationautoscaling",
+        resource: "scalingpolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/applicationautoscaling/scalingPolicy.js"
+        );
+        const declaration = await import(
+          "./resources/applicationautoscaling/scalingpolicy.js"
+        );
+        return {
+          policy: policyModule.ScalingPolicyManagement,
+          schema: declaration.AWSScalingPolicyResourceSchema,
+          outputsSchema: declaration.AWSScalingPolicyOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:appsync:api:create": {
+    resourceType: {
+      provider: "aws",
+      service: "appsync",
+      resource: "api",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/appsync/api.js");
+      const declaration = await import("./resources/appsync/api.js");
+      return {
+        policy: policyModule.AppSyncApiPolicy,
+        schema: declaration.AWSApiResourceSchema,
+        outputsSchema: declaration.AWSApiOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:appsync:apicache:create": {
+    resourceType: {
+      provider: "aws",
+      service: "appsync",
+      resource: "apicache",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/appsync/apiCache.js");
+      const declaration = await import("./resources/appsync/apicache.js");
+      return {
+        policy: policyModule.AppSyncApiCachePolicy,
+        schema: declaration.AWSApiCacheResourceSchema,
+        outputsSchema: declaration.AWSApiCacheOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:appsync:apikey:create": {
+    resourceType: {
+      provider: "aws",
+      service: "appsync",
+      resource: "apikey",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/appsync/apiKey.js");
+      const declaration = await import("./resources/appsync/apikey.js");
+      return {
+        policy: policyModule.AppSyncApiKeyPolicy,
+        schema: declaration.AWSApiKeyResourceSchema,
+        outputsSchema: declaration.AWSApiKeyOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:appsync:channelnamespace:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "appsync",
+        resource: "channelnamespace",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/appsync/channelNamespace.js"
+        );
+        const declaration = await import(
+          "./resources/appsync/channelnamespace.js"
+        );
+        return {
+          policy: policyModule.AppSyncChannelNamespacePolicy,
+          schema: declaration.AWSChannelNamespaceResourceSchema,
+          outputsSchema: declaration.AWSChannelNamespaceOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:appsync:datasource:create": {
+    resourceType: {
+      provider: "aws",
+      service: "appsync",
+      resource: "datasource",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/appsync/dataSource.js");
+      const declaration = await import("./resources/appsync/datasource.js");
+      return {
+        policy: policyModule.AppSyncDataSourcePolicy,
+        schema: declaration.AWSDataSourceResourceSchema,
+        outputsSchema: declaration.AWSDataSourceOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:appsync:domainname:create": {
+    resourceType: {
+      provider: "aws",
+      service: "appsync",
+      resource: "domainname",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/appsync/domainName.js");
+      const declaration = await import("./resources/appsync/domainname.js");
+      return {
+        policy: policyModule.AppSyncDomainNamePolicy,
+        schema: declaration.AWSDomainNameResourceSchema,
+        outputsSchema: declaration.AWSDomainNameOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:appsync:domainnameapiassociation:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "appsync",
+        resource: "domainnameapiassociation",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/appsync/domainNameApiAssociation.js"
+        );
+        const declaration = await import(
+          "./resources/appsync/domainnameapiassociation.js"
+        );
+        return {
+          policy: policyModule.AppSyncDomainNameApiAssociationPolicy,
+          schema: declaration.AWSDomainNameApiAssociationResourceSchema,
+          outputsSchema: declaration.AWSDomainNameApiAssociationOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:appsync:functionconfiguration:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "appsync",
+        resource: "functionconfiguration",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/appsync/functionConfiguration.js"
+        );
+        const declaration = await import(
+          "./resources/appsync/functionconfiguration.js"
+        );
+        return {
+          policy: policyModule.AppSyncFunctionConfigurationPolicy,
+          schema: declaration.AWSFunctionConfigurationResourceSchema,
+          outputsSchema: declaration.AWSFunctionConfigurationOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:appsync:graphqlapi:create": {
+    resourceType: {
+      provider: "aws",
+      service: "appsync",
+      resource: "graphqlapi",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/appsync/graphQLApi.js");
+      const declaration = await import("./resources/appsync/graphqlapi.js");
+      return {
+        policy: policyModule.AppSyncGraphQLApiPolicy,
+        schema: declaration.AWSGraphQLApiResourceSchema,
+        outputsSchema: declaration.AWSGraphQLApiOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:appsync:graphqlschema:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "appsync",
+        resource: "graphqlschema",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/appsync/graphQLSchema.js"
+        );
+        const declaration = await import(
+          "./resources/appsync/graphqlschema.js"
+        );
+        return {
+          policy: policyModule.AppSyncGraphQLSchemaPolicy,
+          schema: declaration.AWSGraphQLSchemaResourceSchema,
+          outputsSchema: declaration.AWSGraphQLSchemaOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:appsync:resolver:create": {
+    resourceType: {
+      provider: "aws",
+      service: "appsync",
+      resource: "resolver",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/appsync/resolver.js");
+      const declaration = await import("./resources/appsync/resolver.js");
+      return {
+        policy: policyModule.AppSyncResolverPolicy,
+        schema: declaration.AWSResolverResourceSchema,
+        outputsSchema: declaration.AWSResolverOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:appsync:sourceapiassociation:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "appsync",
+        resource: "sourceapiassociation",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/appsync/sourceApiAssociation.js"
+        );
+        const declaration = await import(
+          "./resources/appsync/sourceapiassociation.js"
+        );
+        return {
+          policy: policyModule.AppSyncSourceApiAssociationPolicy,
+          schema: declaration.AWSSourceApiAssociationResourceSchema,
+          outputsSchema: declaration.AWSSourceApiAssociationOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:athena:namedquery:create": {
+    resourceType: {
+      provider: "aws",
+      service: "athena",
+      resource: "namedquery",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/athena/namedQuery.js");
+      const declaration = await import("./resources/athena/namedquery.js");
+      return {
+        policy: policyModule.AthenaNamedQueryPolicy,
+        schema: declaration.AWSNamedQueryResourceSchema,
+        outputsSchema: declaration.AWSNamedQueryOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:athena:preparedstatement:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "athena",
+        resource: "preparedstatement",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/athena/preparedStatement.js"
+        );
+        const declaration = await import(
+          "./resources/athena/preparedstatement.js"
+        );
+        return {
+          policy: policyModule.AthenaPreparedStatementPolicy,
+          schema: declaration.AWSPreparedStatementResourceSchema,
+          outputsSchema: declaration.AWSPreparedStatementOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:athena:workgroup:create": {
     resourceType: {
       provider: "aws",
@@ -1370,6 +1682,43 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:networkacl:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ec2",
+      resource: "networkacl",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ec2/networkAcl.js");
+      const declaration = await import("./resources/ec2/networkacl.js");
+      return {
+        policy: policyModule.NetworkAclPolicy,
+        schema: declaration.AWSNetworkAclResourceSchema,
+        outputsSchema: declaration.AWSNetworkAclOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:networkaclentry:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "ec2",
+        resource: "networkaclentry",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/ec2/networkAclEntry.js"
+        );
+        const declaration = await import("./resources/ec2/networkaclentry.js");
+        return {
+          policy: policyModule.NetworkAclEntryPolicy,
+          schema: declaration.AWSNetworkAclEntryResourceSchema,
+          outputsSchema: declaration.AWSNetworkAclEntryOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:route:create": {
     resourceType: {
       provider: "aws",
@@ -1482,6 +1831,29 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:subnetnetworkaclassociation:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "ec2",
+        resource: "subnetnetworkaclassociation",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/ec2/subnetNetworkAclAssociation.js"
+        );
+        const declaration = await import(
+          "./resources/ec2/subnetnetworkaclassociation.js"
+        );
+        return {
+          policy: policyModule.SubnetNetworkAclAssociationPolicy,
+          schema: declaration.AWSSubnetNetworkAclAssociationResourceSchema,
+          outputsSchema:
+            declaration.AWSSubnetNetworkAclAssociationOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:subnetroutetableassociation:create":
     {
       resourceType: {
@@ -1663,6 +2035,57 @@ export const awsManagementCatalog = {
         policy: policyModule.EcsTaskDefinitionPolicy,
         schema: declaration.AWSTaskDefinitionResourceSchema,
         outputsSchema: declaration.AWSTaskDefinitionOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:efs:accesspoint:create": {
+    resourceType: {
+      provider: "aws",
+      service: "efs",
+      resource: "accesspoint",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/efs/accessPoint.js");
+      const declaration = await import("./resources/efs/accesspoint.js");
+      return {
+        policy: policyModule.EfsAccessPointPolicy,
+        schema: declaration.AWSAccessPointResourceSchema,
+        outputsSchema: declaration.AWSAccessPointOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:efs:filesystem:create": {
+    resourceType: {
+      provider: "aws",
+      service: "efs",
+      resource: "filesystem",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/efs/fileSystem.js");
+      const declaration = await import("./resources/efs/filesystem.js");
+      return {
+        policy: policyModule.EfsFileSystemPolicy,
+        schema: declaration.AWSFileSystemResourceSchema,
+        outputsSchema: declaration.AWSFileSystemOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:efs:mounttarget:create": {
+    resourceType: {
+      provider: "aws",
+      service: "efs",
+      resource: "mounttarget",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/efs/mountTarget.js");
+      const declaration = await import("./resources/efs/mounttarget.js");
+      return {
+        policy: policyModule.EfsMountTargetPolicy,
+        schema: declaration.AWSMountTargetResourceSchema,
+        outputsSchema: declaration.AWSMountTargetOutputsSchema,
       };
     },
   },

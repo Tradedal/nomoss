@@ -305,10 +305,30 @@ const ResourceInputItems = Schema.Array(Tag)
 
 const UserPoolConfig = Schema.Struct({
   AppIdClientRegex: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "A regular expression for validating the incoming Amazon Cognito user pool app client ID.",
-    }),
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("cognito"),
+            resource: Schema.Literal("userpoolclient"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["ClientId"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({
+        description:
+          "A regular expression for validating the incoming Amazon Cognito user pool app client ID.",
+      }),
+    ]),
   ),
   UserPoolId: Schema.optionalKey(
     Schema.Union([
@@ -441,6 +461,11 @@ export const AWSGraphQLApiResourceSchema = ResourceSchemaAnnotationSchema.make({
   resource: "graphqlapi",
   operation: "create",
   stateSecretOutputKeys: [],
+  replacement: {
+    order: "createBeforeDestroy",
+    properties: [["Visibility"], ["ApiType"]],
+  },
+  stableOutputsOnUpdate: ["ApiId", "Arn"],
   primaryIdentifier: ["/properties/ApiId"],
 });
 
@@ -487,10 +512,30 @@ export const AWSGraphQLApiPropsSchema = annotateResourceSchema(
     LambdaAuthorizerConfig: Schema.optionalKey(LambdaAuthorizerConfig_1),
     LogConfig: Schema.optionalKey(LogConfig),
     MergedApiExecutionRoleArn: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The AWS Identity and Access Management service role ARN for a merged API. ",
-      }),
+      Schema.Union([
+        Schema.Union([
+          ResourceReferenceSchema(
+            Schema.Struct({
+              provider: Schema.Literal("aws"),
+              service: Schema.Literal("iam"),
+              resource: Schema.Literal("role"),
+            }),
+            {
+              value: null,
+              outputs: [
+                {
+                  source: ["Arn"],
+                  target: [],
+                },
+              ],
+            },
+          ).annotate({ expected: "ResourceEntity" }),
+        ]),
+        Schema.String.annotate({
+          description:
+            "The AWS Identity and Access Management service role ARN for a merged API. ",
+        }),
+      ]),
     ),
     Name: Schema.String.annotate({ description: "The API name" }),
     OpenIDConnectConfig: Schema.optionalKey(OpenIDConnectConfig),

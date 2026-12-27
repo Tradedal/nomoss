@@ -1,6 +1,8 @@
 # AWS resource coverage
 
-The tables list the resources an [AWS stack](../../providers/aws/README.md#first-project) can deploy and which changes require replacement. For example, changing an EBS device name replaces the attachment. The instance and volume keep their IDs. Check the [deployment plan](../cli/stack-commands.md#review-and-apply-infrastructure-changes) for the resources your change would replace.
+An [AWS stack](../../providers/aws/README.md#first-project) can deploy 206 resource types. The [management registry](../../providers/aws/generated/managementRegistry.ts) supplies deployment policies for 192 of the 1,623 resource types in the [pinned CloudFormation Registry for us-east-1](../../tools/awsServiceResources/sources/resources.json) and for all 14 types that Nomoss defines from [AWS SDK requests](../../tools/awsServiceResources/sources/sdkResources.ts).
+
+Check the [deployment plan](../cli/stack-commands.md#review-and-apply-infrastructure-changes) for the resources your change would replace. For example, changing an EBS device name replaces the attachment. The instance and volume keep their IDs.
 
 <a id="resource-types"></a>
 
@@ -13,28 +15,46 @@ The tables list the resources an [AWS stack](../../providers/aws/README.md#first
 | Service | Stack support | Deployment limits and update behavior |
 | --- | --- | --- |
 | VPC and security groups | Create VPCs, subnets, route tables, internet and NAT gateways, Elastic IP addresses and private connections to AWS services. Declare a security group with its rules or add rules separately. | If you remove a rule from the group declaration, Nomoss [keeps rules declared separately](../../tests/integration/aws/ec2/securityGroup.integration.test.ts). |
+| Network access control lists (ACLs) | Give a subnet a [custom ACL with numbered inbound and outbound rules](../../tests/integration/aws/ec2/networkAcl.integration.test.ts). | Each direction has its own rule numbers. A subnet must use the VPC default ACL before the stack can assign a custom one. Removing the assignment restores the default. |
 | EC2 | Launch instances and publish launch template versions. Update monitoring, CPU credits, shutdown behavior, metadata options, private DNS settings and Systems Manager associations in place. | Nomoss stops and restarts a running instance to change its user data. A new machine image replaces the instance. A launch template update leaves the default version in place. |
 | EBS | Create volumes and [attach them to instances](../../tests/integration/aws/ec2/volumeAttachment.integration.test.ts) in the same Availability Zone. | A device name change detaches the volume before Nomoss reattaches it. A different Availability Zone or encryption setting requires a new volume. |
 | Elastic Container Registry (ECR) | Create or [adopt a private repository](../operations/aws-resource-adoption.md#aws-resource-adoption-by-arn). | Public repositories and registry replication require separate setup. |
 | Elastic Container Service (ECS) | Deploy a cluster, register task definitions and run a service. | Nomoss rejects a launch type change on an existing service. Deploy a replacement service for the new launch type. Configure capacity providers separately. |
+| Application Auto Scaling | Register a scalable target, set capacity limits, suspend or resume scaling, manage tags and scheduled actions, and [change scaling policies](../../tests/integration/aws/applicationautoscaling/service.integration.test.ts). | AWS supports predictive scaling for ECS services. Other targets vary in their support for step scaling and target tracking. A policy name or type change replaces the policy. If you specified `RoleARN`, keep it or supply a replacement. AWS retains the role when an update omits it. Remove external policies and schedules before you deregister a target. Use the SDK to inspect scaling activity and retrieve forecasts. |
 | Elastic Load Balancing V2 | Create a load balancer and route traffic to target groups through listeners with rules and certificates. | Trust stores require separate configuration. |
 | <a id="lambda"></a>Lambda | Deploy functions with layers, versions, aliases, permissions, function URLs and event source mappings. | A change to the function name or package type requires replacement. Layer changes require a new version. [VPC teardown](../design/aws-resource-lifecycle-management.md#lambda-vpc-teardown) can delay deletion. |
+| Lambda web functions | Deploy a web function, publish revisions and route traffic between them. | You can change revision weights and authorization rules while keeping the same domain. |
+| Lambda MicroVMs | Create an image and launch a MicroVM from it. | When you remove the MicroVM, Nomoss terminates the instance and keeps the image if it remains in the stack. |
 
 ### Web applications and DNS
 
 | Service | Stack support | Deployment limits and update behavior |
 | --- | --- | --- |
-| Amplify | Deploy an app from a branch, run build jobs and connect a custom domain. | Change build settings in place. Switching apps or renaming the branch replaces it. |
-| API Gateway | Publish [HTTP APIs](../../examples/items-api/README.md) and WebSocket APIs with routes, integrations, authorizers, stages and custom domains. | Nomoss cannot deploy REST APIs. |
+| Amplify | Set up an app with branches, backend environments, webhooks and a custom domain. Run a build job or deploy a prepared upload or source URL. | Switching apps or renaming the branch replaces it. You can point a webhook at a different branch and keep its URL. |
+| API Gateway | Publish [HTTP APIs](../../examples/items-api/README.md) and WebSocket APIs with routes, integrations, authorizers, stages and custom domains. Create a [developer portal](../../tests/unit/aws/apigatewayv2/gatewayPortal.test.ts) with products, guides and reference pages. | A reference page can document an existing REST API. Nomoss cannot deploy the REST API itself. |
+| AppSync | Deploy a [GraphQL API backed by DynamoDB](../../tests/integration/aws/appsync/graphql.integration.test.ts) with a schema, data sources, functions and resolvers. [Merge source APIs](../../tests/integration/aws/appsync/merge.integration.test.ts) or [publish and subscribe to events](../../tests/integration/aws/appsync/events.integration.test.ts) through a channel namespace. | Removing a schema declaration leaves the compiled schema on the API. Changing cache encryption replaces the cache. A custom domain needs a certificate and a separate DNS record. |
 | Certificate Manager | Request a certificate and validate it through DNS. | [Validation records](../design/aws-resource-lifecycle-management.md#acm-validation-records) can outlive the certificate. |
-| CloudFront | Serve content through distributions with origin access controls, cache policies and CloudFront Functions. | Nomoss cannot manage legacy streaming distributions. |
+| CloudFront | Serve content through distributions with origin access controls, cache policies and CloudFront Functions. Attach [field-level encryption](../../tests/unit/aws/cloudfront/cloudFrontFieldLevelEncryption.test.ts) to a distribution. | You can add field patterns to an encryption profile while the distribution keeps its encryption configuration. Nomoss cannot manage legacy streaming distributions. |
 | Route 53 | Create hosted zones or [adopt a public zone](../operations/aws-resource-adoption.md#public-hosted-zone-adoption). Publish individual records or record groups and configure health checks. | Manage [DNSSEC signing](../sdk/aws-sdk-client-coverage.md#route-53-dnssec) and CIDR collections outside the stack. |
+
+#### AppSync deployment
+
+The [notes example](../../examples/appsync-notes/README.md) passes a Cognito user pool and its app client to the GraphQL API. Its resolvers restrict edits to the author and give reviewers read access.
+
+Pass the GraphQL schema declaration as the resolver’s `ApiId` or the source association’s `SourceApiIdentifier` to wait for compilation. AppSync removes the schema when it deletes the API.
+
+For a [versioned DynamoDB data source](../../tests/integration/aws/appsync/graphql.integration.test.ts), specify the retention periods in `DeltaSyncConfig` as strings that represent whole minutes. If you remove `Versioned` and `DeltaSyncConfig`, Nomoss turns off versioning on the existing data source.
+
+AppSync uses the API key as its ID. The key, ID and ARN all contain the credential. Configure [secret storage](../design/resource-lifecycle.md#secrets-across-runs) before deployment to protect those values in local state. Once you specify `Expires`, keep it or supply a new expiry. Nomoss rejects an update that drops it.
+
+The [custom domain and cache tests](../../tests/unit/aws/appsync/management.test.ts) use simulated AWS responses. They check that teardown preserves a domain reassigned to another API and that a cache retains its expiry after encryption changes.
 
 ### Databases and storage
 
 | Service | Stack support | Deployment limits and update behavior |
 | --- | --- | --- |
 | DynamoDB | Create regional tables or [global tables](#dynamodb-global-table-updates). | Global tables require on-demand capacity and eventual consistency. |
+| Elastic File System (EFS) | Create a file system with [mount targets and access points](../../tests/integration/aws/efs/sharedDirectory.integration.test.ts). Set storage transitions, backups, access policies and replication. | A security group change keeps the mount target. A new subnet or IP address requires Nomoss to remove the target before it creates another. A new root directory replaces the access point. EFS keeps the destination file system after replication ends. |
 | RDS | Deploy database instances and clusters into DB subnet groups. Set database parameters through [instance and cluster parameter groups](../../tests/integration/aws/rds/parameterGroup.integration.test.ts). | A new instance identifier or subnet group requires replacement. When you remove a parameter override, Nomoss restores the default. Manage global clusters separately. |
 | RDS Proxy | Create a proxy, add connection addresses and configure the connection pool and database registrations in its [default target group](../../tests/unit/aws/rds/dbProxyTargetGroup.test.ts). | RDS creates the default target group with the proxy. If you remove the target group declaration, Nomoss withdraws the registrations it owns and leaves the group in place. |
 | S3 | Create buckets and [access points](../../tests/integration/aws/s3/accessPoint.integration.test.ts) and manage their policies. | Policy and tag changes preserve the access point alias. Changing the public access block settings replaces the access point. A new bucket name requires a new bucket. Configure Storage Lens separately. |
@@ -72,4 +92,4 @@ Declare one replica per region, including the stack's region. All replicas must 
 | --- | --- | --- |
 | CloudWatch | Set alarms, combine them into composite alarms and display metrics on dashboards. Configure [anomaly detectors](../../tests/integration/aws/cloudwatch/anomalyDetector.integration.test.ts) for individual metrics or math expressions. Stream selected metrics to Firehose. | You can exclude a time range from training and keep the detector ID. The Firehose delivery stream and IAM role must belong to the same account as the metric stream. |
 | <a id="logs"></a>CloudWatch Logs | Collect logs in groups and streams, extract metrics, forward filtered events to subscribers and connect delivery sources to destinations. Save [Logs Insights queries](../../tests/integration/aws/cloudwatch/queryDefinition.integration.test.ts) and set account policies. | Supply the resource ARN and log type for each delivery source. A new source name or destination ARN replaces the delivery. Manage delivery tags and destination policies separately. |
-| Athena | Create workgroups and manage their state, description and query settings. | Declare settings in `WorkGroupConfiguration`. Athena can retain settings you omit from an update. Manage tags separately and empty the workgroup before deletion. |
+| Athena | Create a workgroup with [saved queries and prepared statements](../../tests/integration/aws/athena/savedQueries.integration.test.ts). Set query limits, result storage and tags. | A SQL change replaces a saved query and updates a prepared statement in place. Remove a scan limit from the declaration to clear it. If you remove `RequesterPaysEnabled`, Nomoss disables access to Requester Pays buckets. Set `RecursiveDeleteOption` to `true` to delete the workgroup even when it contains queries outside the stack. |

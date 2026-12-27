@@ -107,6 +107,10 @@ To let a stack claim an existing AWS object, declare its generated resource and 
 
 ### Catalog coverage
 
+For a whole AWS service, compare its pinned Registry types with the client operations that can change persistent settings. For example, Application Auto Scaling stores schedules on a target and changes them through separate SDK calls. A forecast query only reads data. Check which settings the stack must remove on an update and which AWS would delete along with the parent resource.
+
+Use [service registration](../../tools/awsServiceResources/README.md#management-policies-for-existing-declarations) to make registry generation require a policy for every type in the namespace. When the workflow needs a live test, use the [stack fixture](testing.md#stack-deployment-tests) to confirm each deployment and compare the same AWS values before and after a change.
+
 Show that a new resource can use an existing lifecycle through its definition and generator inputs. When you change how a stack loads management services, run a fixed stack against a catalog of hundreds of resource types and check which management services initialize. Record the catalog size, the types the stack uses, and the observed startup work. Use the stack to verify mutation results, recovery after a failure, and removal after a declaration disappears.
 
 ## Effect composition and typed failures

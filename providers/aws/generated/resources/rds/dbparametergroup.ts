@@ -60,7 +60,7 @@ export const AWSDBParameterGroupPropsSchema = annotateResourceSchema(
     DBParameterGroupName: Schema.optionalKey(
       Schema.String.annotate({
         description:
-          "The name of the DB parameter group.\n Constraints:\n  +  Must be 1 to 255 letters, numbers, or hyphens.\n  +  First character must be a letter\n  +  Can't end with a hyphen or contain two consecutive hyphens\n  \n If you don't specify a value for ``DBParameterGroupName`` property, a name is automatically created for the DB parameter group.\n  This value is stored as a lowercase string.",
+          "The name of the DB parameter group.\n Constraints:\n  +  Must be 1 to 255 letters, numbers, or hyphens.\n  +  First character must be a letter\n  +  Can't end with a hyphen or contain two consecutive hyphens\n\n If you don't specify a value for ``DBParameterGroupName`` property, a name is automatically created for the DB parameter group.\n  This value is stored as a lowercase string.",
       }).check(resourcePattern_1),
     ),
     Description: Schema.String.annotate({
@@ -69,7 +69,7 @@ export const AWSDBParameterGroupPropsSchema = annotateResourceSchema(
     }),
     Family: Schema.String.annotate({
       description:
-        'The DB parameter group family name. A DB parameter group can be associated with one and only one DB parameter group family, and can be applied only to a DB instance running a database engine and engine version compatible with that DB parameter group family.\n To list all of the available parameter group families for a DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine <engine>`` \n For example, to list all of the available parameter group families for the MySQL DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine mysql`` \n  The output contains duplicates.\n  The following are the valid DB engine values:\n  +   ``aurora-mysql`` \n  +   ``aurora-postgresql`` \n  +   ``db2-ae`` \n  +   ``db2-se`` \n  +   ``mysql`` \n  +   ``oracle-ee`` \n  +   ``oracle-ee-cdb`` \n  +   ``oracle-se2`` \n  +   ``oracle-se2-cdb`` \n  +   ``postgres`` \n  +   ``sqlserver-ee`` \n  +   ``sqlserver-se`` \n  +   ``sqlserver-ex`` \n  +   ``sqlserver-web``',
+        'The DB parameter group family name. A DB parameter group can be associated with one and only one DB parameter group family, and can be applied only to a DB instance running a database engine and engine version compatible with that DB parameter group family.\n To list all of the available parameter group families for a DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine <engine>``\n For example, to list all of the available parameter group families for the MySQL DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine mysql``\n  The output contains duplicates.\n  The following are the valid DB engine values:\n  +   ``aurora-mysql``\n  +   ``aurora-postgresql``\n  +   ``db2-ae``\n  +   ``db2-se``\n  +   ``mysql``\n  +   ``oracle-ee``\n  +   ``oracle-ee-cdb``\n  +   ``oracle-se2``\n  +   ``oracle-se2-cdb``\n  +   ``postgres``\n  +   ``sqlserver-ee``\n  +   ``sqlserver-se``\n  +   ``sqlserver-ex``\n  +   ``sqlserver-web``',
     }),
     Parameters: Schema.optionalKey(
       Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
@@ -89,7 +89,7 @@ export const AWSDBParameterGroupOutputsSchema = Schema.Struct({
   DBParameterGroupName: Schema.optionalKey(
     Schema.String.annotate({
       description:
-        "The name of the DB parameter group.\n Constraints:\n  +  Must be 1 to 255 letters, numbers, or hyphens.\n  +  First character must be a letter\n  +  Can't end with a hyphen or contain two consecutive hyphens\n  \n If you don't specify a value for ``DBParameterGroupName`` property, a name is automatically created for the DB parameter group.\n  This value is stored as a lowercase string.",
+        "The name of the DB parameter group.\n Constraints:\n  +  Must be 1 to 255 letters, numbers, or hyphens.\n  +  First character must be a letter\n  +  Can't end with a hyphen or contain two consecutive hyphens\n\n If you don't specify a value for ``DBParameterGroupName`` property, a name is automatically created for the DB parameter group.\n  This value is stored as a lowercase string.",
     }).check(resourcePattern_1),
   ),
 });
@@ -101,7 +101,7 @@ export const AWSDBParameterGroupRequestSchema = Schema.Struct({
   DBParameterGroupName: Schema.optionalKey(
     Schema.String.annotate({
       description:
-        "The name of the DB parameter group.\n Constraints:\n  +  Must be 1 to 255 letters, numbers, or hyphens.\n  +  First character must be a letter\n  +  Can't end with a hyphen or contain two consecutive hyphens\n  \n If you don't specify a value for ``DBParameterGroupName`` property, a name is automatically created for the DB parameter group.\n  This value is stored as a lowercase string.",
+        "The name of the DB parameter group.\n Constraints:\n  +  Must be 1 to 255 letters, numbers, or hyphens.\n  +  First character must be a letter\n  +  Can't end with a hyphen or contain two consecutive hyphens\n\n If you don't specify a value for ``DBParameterGroupName`` property, a name is automatically created for the DB parameter group.\n  This value is stored as a lowercase string.",
     }).check(resourcePattern_1),
   ),
   Description: Schema.String.annotate({
@@ -110,7 +110,7 @@ export const AWSDBParameterGroupRequestSchema = Schema.Struct({
   }),
   Family: Schema.String.annotate({
     description:
-      'The DB parameter group family name. A DB parameter group can be associated with one and only one DB parameter group family, and can be applied only to a DB instance running a database engine and engine version compatible with that DB parameter group family.\n To list all of the available parameter group families for a DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine <engine>`` \n For example, to list all of the available parameter group families for the MySQL DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine mysql`` \n  The output contains duplicates.\n  The following are the valid DB engine values:\n  +   ``aurora-mysql`` \n  +   ``aurora-postgresql`` \n  +   ``db2-ae`` \n  +   ``db2-se`` \n  +   ``mysql`` \n  +   ``oracle-ee`` \n  +   ``oracle-ee-cdb`` \n  +   ``oracle-se2`` \n  +   ``oracle-se2-cdb`` \n  +   ``postgres`` \n  +   ``sqlserver-ee`` \n  +   ``sqlserver-se`` \n  +   ``sqlserver-ex`` \n  +   ``sqlserver-web``',
+      'The DB parameter group family name. A DB parameter group can be associated with one and only one DB parameter group family, and can be applied only to a DB instance running a database engine and engine version compatible with that DB parameter group family.\n To list all of the available parameter group families for a DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine <engine>``\n For example, to list all of the available parameter group families for the MySQL DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine mysql``\n  The output contains duplicates.\n  The following are the valid DB engine values:\n  +   ``aurora-mysql``\n  +   ``aurora-postgresql``\n  +   ``db2-ae``\n  +   ``db2-se``\n  +   ``mysql``\n  +   ``oracle-ee``\n  +   ``oracle-ee-cdb``\n  +   ``oracle-se2``\n  +   ``oracle-se2-cdb``\n  +   ``postgres``\n  +   ``sqlserver-ee``\n  +   ``sqlserver-se``\n  +   ``sqlserver-ex``\n  +   ``sqlserver-web``',
   }),
   Parameters: Schema.optionalKey(
     Schema.Record(

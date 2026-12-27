@@ -39,6 +39,30 @@
         "value": "com.amazonaws.appsync#MapOfStringToString"
       },
       {
+        "id": "appsync-api-response-tags",
+        "reason": "CreateApi returns an empty tag map for an untagged Event API. Keep the nonempty map requirement on tagging requests.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.appsync#Api", "members", "tags", "target"],
+        "expected": "com.amazonaws.appsync#TagMap",
+        "value": "com.amazonaws.appsync#MapOfStringToString"
+      },
+      {
+        "id": "appsync-namespace-response-tags",
+        "reason": "An Event API namespace can also have no tags. Keep the nonempty map requirement on tagging requests.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.appsync#ChannelNamespace", "members", "tags", "target"],
+        "expected": "com.amazonaws.appsync#TagMap",
+        "value": "com.amazonaws.appsync#MapOfStringToString"
+      },
+      {
+        "id": "appsync-domain-response-tags",
+        "reason": "An AppSync custom domain can also have no tags. Keep the nonempty map requirement on tagging requests.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.appsync#DomainNameConfig", "members", "tags", "target"],
+        "expected": "com.amazonaws.appsync#TagMap",
+        "value": "com.amazonaws.appsync#MapOfStringToString"
+      },
+      {
         "id": "appsync-list-tags-response-map",
         "reason": "ListTagsForResource returned the same CloudFormation system tags as ListGraphqlApis. Decode those keys without changing the tagging request contract.",
         "op": "replace",

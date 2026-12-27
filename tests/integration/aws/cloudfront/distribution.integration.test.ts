@@ -1,8 +1,9 @@
 import { getSignedUrl } from "@aws-sdk/cloudfront-signer";
 import { assert, it } from "@effect/vitest";
 import { makeCloudFrontClient } from "@nomoss/aws-sdk/cloudfront";
+import { makeRoute53Client } from "@nomoss/aws-sdk/route-53";
 import { makeS3Client } from "@nomoss/aws-sdk/s3";
-import { AwsAccountId, AwsServiceError } from "@nomoss/aws-sdk-core/model";
+import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import { Clock, Config, Data, Duration, Effect, Layer } from "effect";
 import { Digest, KeyFormat, SecureRandom, Signature } from "effect/crypto";
 import { FetchHttpClient, HttpClient } from "effect/http";
@@ -15,7 +16,10 @@ import { AWSPublicKey } from "../../../../providers/aws/generated/resources/clou
 import { AWSRecordSet } from "../../../../providers/aws/generated/resources/route53/recordset.js";
 import { AWSBucket } from "../../../../providers/aws/generated/resources/s3/bucket.js";
 import { AWSBucketPolicy } from "../../../../providers/aws/generated/resources/s3/bucketpolicy.js";
-import { AwsEnvironment } from "../../../../providers/aws/runtime.js";
+import {
+  AwsEnvironment,
+  publicHostedZoneId,
+} from "../../../../providers/aws/runtime.js";
 import { ResourceStabilization } from "../../../../src/core/resource/resourceStabilization.js";
 import {
   awsIntegrationStackLayer,
@@ -172,24 +176,14 @@ it.live(
       const domain = yield* Config.NonEmptyString(
         "NOMOSS_AWS_INTEGRATION_DNS_NAME",
       );
-      const zone = yield* Config.NonEmptyString(
-        "NOMOSS_AWS_INTEGRATION_DNS_ZONE_ID",
-      );
-      const account = yield* Config.schema(
-        AwsAccountId,
-        "NOMOSS_AWS_INTEGRATION_ACCOUNT",
-      );
       const aws = yield* environment.resolve();
+      const zone = yield* publicHostedZoneId(yield* makeRoute53Client, domain);
 
       yield* Effect.fail(
         new CloudFrontSiteFixtureUnavailable({
-          message: "Use the isolated AWS integration account in us-east-1.",
+          message: "CloudFront requires the ACM certificate in us-east-1.",
         }),
-      ).pipe(
-        Effect.when(
-          Effect.succeed(aws.account !== account || aws.region !== "us-east-1"),
-        ),
-      );
+      ).pipe(Effect.when(Effect.succeed(aws.region !== "us-east-1")));
 
       const { Id: id } = yield* readCloudFrontDistributionFixture().pipe(
         Effect.flatMap((saved) =>
@@ -208,7 +202,7 @@ it.live(
         region: "",
         resource: `distribution/${id}`,
       });
-      const Bucket = `nomoss-cloudfront-integration-${account}`;
+      const Bucket = `nomoss-cloudfront-integration-${aws.account}`;
       const origin = yield* stacks.Stack(
         `${fixture}-origin`,
         originResources(domain, zone, Bucket, arn),

@@ -1,10 +1,161 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsHttpBlobBody } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as FxStruct from "effect/Struct";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { Empty, encodeToWithHeaders } from "effect/http-api/HttpApiSchema";
+import { assign, pick, renameKeys } from "effect/Struct";
+import {
+  AccessDeniedException,
+  ApiKeyLimitExceededException,
+  ApiKeyValidityOutOfBoundsException,
+  ApiLimitExceededException,
+  AssociateApiRequest,
+  AssociateApiResponseContent,
+  AssociateMergedGraphqlApiRequest,
+  AssociateMergedGraphqlApiResponseContent,
+  AssociateSourceGraphqlApiRequest,
+  AssociateSourceGraphqlApiResponseContent,
+  BadRequestException,
+  ConcurrentModificationException,
+  ConflictException,
+  CreateApiCacheRequest,
+  CreateApiCacheResponseContent,
+  CreateApiKeyRequest,
+  CreateApiKeyResponseContent,
+  CreateApiRequest,
+  CreateApiResponseContent,
+  CreateChannelNamespaceRequest,
+  CreateChannelNamespaceResponseContent,
+  CreateDataSourceRequest,
+  CreateDataSourceResponseContent,
+  CreateDomainNameRequest,
+  CreateDomainNameResponseContent,
+  CreateFunctionRequest,
+  CreateFunctionResponseContent,
+  CreateGraphqlApiRequest,
+  CreateGraphqlApiResponseContent,
+  CreateResolverRequest,
+  CreateResolverResponseContent,
+  CreateTypeRequest,
+  CreateTypeResponseContent,
+  DeleteApiCacheRequest,
+  DeleteApiKeyRequest,
+  DeleteApiRequest,
+  DeleteChannelNamespaceRequest,
+  DeleteDataSourceRequest,
+  DeleteDomainNameRequest,
+  DeleteFunctionRequest,
+  DeleteGraphqlApiRequest,
+  DeleteResolverRequest,
+  DeleteTypeRequest,
+  DisassociateApiRequest,
+  DisassociateMergedGraphqlApiRequest,
+  DisassociateMergedGraphqlApiResponseContent,
+  DisassociateSourceGraphqlApiRequest,
+  DisassociateSourceGraphqlApiResponseContent,
+  EvaluateCodeRequest,
+  EvaluateCodeResponseContent,
+  EvaluateMappingTemplateRequest,
+  EvaluateMappingTemplateResponseContent,
+  FlushApiCacheRequest,
+  GetApiAssociationRequest,
+  GetApiAssociationResponseContent,
+  GetApiCacheRequest,
+  GetApiCacheResponseContent,
+  GetApiRequest,
+  GetApiResponseContent,
+  GetChannelNamespaceRequest,
+  GetChannelNamespaceResponseContent,
+  GetDataSourceIntrospectionRequest,
+  GetDataSourceIntrospectionResponseContent,
+  GetDataSourceRequest,
+  GetDataSourceResponseContent,
+  GetDomainNameRequest,
+  GetDomainNameResponseContent,
+  GetFunctionRequest,
+  GetFunctionResponseContent,
+  GetGraphqlApiEnvironmentVariablesRequest,
+  GetGraphqlApiEnvironmentVariablesResponseContent,
+  GetGraphqlApiRequest,
+  GetGraphqlApiResponseContent,
+  GetIntrospectionSchemaRequest,
+  GetIntrospectionSchemaResponse,
+  GetResolverRequest,
+  GetResolverResponseContent,
+  GetSchemaCreationStatusRequest,
+  GetSchemaCreationStatusResponseContent,
+  GetSourceApiAssociationRequest,
+  GetSourceApiAssociationResponseContent,
+  GetTypeRequest,
+  GetTypeResponseContent,
+  GraphQLSchemaException,
+  InternalFailureException,
+  LimitExceededException,
+  ListApiKeysRequest,
+  ListApiKeysResponseContent,
+  ListApisRequest,
+  ListApisResponseContent,
+  ListChannelNamespacesRequest,
+  ListChannelNamespacesResponseContent,
+  ListDataSourcesRequest,
+  ListDataSourcesResponseContent,
+  ListDomainNamesRequest,
+  ListDomainNamesResponseContent,
+  ListFunctionsRequest,
+  ListFunctionsResponseContent,
+  ListGraphqlApisRequest,
+  ListGraphqlApisResponseContent,
+  ListResolversByFunctionRequest,
+  ListResolversByFunctionResponseContent,
+  ListResolversRequest,
+  ListResolversResponseContent,
+  ListSourceApiAssociationsRequest,
+  ListSourceApiAssociationsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListTypesByAssociationRequest,
+  ListTypesByAssociationResponseContent,
+  ListTypesRequest,
+  ListTypesResponseContent,
+  NotFoundException,
+  PutGraphqlApiEnvironmentVariablesRequest,
+  PutGraphqlApiEnvironmentVariablesResponseContent,
+  ServiceQuotaExceededException,
+  StartDataSourceIntrospectionRequest,
+  StartDataSourceIntrospectionResponseContent,
+  StartSchemaCreationRequest,
+  StartSchemaCreationResponseContent,
+  StartSchemaMergeRequest,
+  StartSchemaMergeResponseContent,
+  TagResourceRequest,
+  UnauthorizedException,
+  UntagResourceRequest,
+  UpdateApiCacheRequest,
+  UpdateApiCacheResponseContent,
+  UpdateApiKeyRequest,
+  UpdateApiKeyResponseContent,
+  UpdateApiRequest,
+  UpdateApiResponseContent,
+  UpdateChannelNamespaceRequest,
+  UpdateChannelNamespaceResponseContent,
+  UpdateDataSourceRequest,
+  UpdateDataSourceResponseContent,
+  UpdateDomainNameRequest,
+  UpdateDomainNameResponseContent,
+  UpdateFunctionRequest,
+  UpdateFunctionResponseContent,
+  UpdateGraphqlApiRequest,
+  UpdateGraphqlApiResponseContent,
+  UpdateResolverRequest,
+  UpdateResolverResponseContent,
+  UpdateSourceApiAssociationRequest,
+  UpdateSourceApiAssociationResponseContent,
+  UpdateTypeRequest,
+  UpdateTypeResponseContent,
+} from "./schemas.js";
 
 export const appSyncService: AwsServiceDefinition = {
   service: "com.amazonaws.appsync#AWSDeepdishControlPlaneService",
@@ -136,79 +287,79 @@ export const appSyncService: AwsServiceDefinition = {
 const appSyncErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas.AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const appSyncErrorBadRequestException = {
   name: "BadRequestException",
   retryable: null,
-  schema: Schemas.BadRequestException,
+  schema: BadRequestException,
 };
 
 const appSyncErrorInternalFailureException = {
   name: "InternalFailureException",
   retryable: null,
-  schema: Schemas.InternalFailureException,
+  schema: InternalFailureException,
 };
 
 const appSyncErrorNotFoundException = {
   name: "NotFoundException",
   retryable: null,
-  schema: Schemas.NotFoundException,
+  schema: NotFoundException,
 };
 
 const appSyncErrorConcurrentModificationException = {
   name: "ConcurrentModificationException",
   retryable: null,
-  schema: Schemas.ConcurrentModificationException,
+  schema: ConcurrentModificationException,
 };
 
 const appSyncErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas.LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const appSyncErrorUnauthorizedException = {
   name: "UnauthorizedException",
   retryable: null,
-  schema: Schemas.UnauthorizedException,
+  schema: UnauthorizedException,
 };
 
 const appSyncErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas.ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const appSyncErrorApiKeyLimitExceededException = {
   name: "ApiKeyLimitExceededException",
   retryable: null,
-  schema: Schemas.ApiKeyLimitExceededException,
+  schema: ApiKeyLimitExceededException,
 };
 
 const appSyncErrorApiKeyValidityOutOfBoundsException = {
   name: "ApiKeyValidityOutOfBoundsException",
   retryable: null,
-  schema: Schemas.ApiKeyValidityOutOfBoundsException,
+  schema: ApiKeyValidityOutOfBoundsException,
 };
 
 const appSyncErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const appSyncErrorApiLimitExceededException = {
   name: "ApiLimitExceededException",
   retryable: null,
-  schema: Schemas.ApiLimitExceededException,
+  schema: ApiLimitExceededException,
 };
 
 const appSyncErrorGraphQLSchemaException = {
   name: "GraphQLSchemaException",
   retryable: null,
-  schema: Schemas.GraphQLSchemaException,
+  schema: GraphQLSchemaException,
 };
 
 const associateApiOperation = () =>
@@ -220,13 +371,11 @@ const associateApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.AssociateApiRequest.mapFields(
-        FxStruct.pick(["domainName"]),
-      ),
-      payload: Schemas.AssociateApiRequest.mapFields(FxStruct.pick(["apiId"])),
+      params: AssociateApiRequest.mapFields(pick(["domainName"])),
+      payload: AssociateApiRequest.mapFields(pick(["apiId"])),
     },
-    input: Schemas.AssociateApiRequest,
-    output: Schemas.AssociateApiResponseContent,
+    input: AssociateApiRequest,
+    output: AssociateApiResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -244,19 +393,19 @@ const associateMergedGraphqlApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.AssociateMergedGraphqlApiRequest.mapFields(
-        FxStruct.pick(["sourceApiIdentifier"]),
+      params: AssociateMergedGraphqlApiRequest.mapFields(
+        pick(["sourceApiIdentifier"]),
       ),
-      payload: Schemas.AssociateMergedGraphqlApiRequest.mapFields(
-        FxStruct.pick([
+      payload: AssociateMergedGraphqlApiRequest.mapFields(
+        pick([
           "mergedApiIdentifier",
           "sourceApiAssociationConfig",
           "description",
         ]),
       ),
     },
-    input: Schemas.AssociateMergedGraphqlApiRequest,
-    output: Schemas.AssociateMergedGraphqlApiResponseContent,
+    input: AssociateMergedGraphqlApiRequest,
+    output: AssociateMergedGraphqlApiResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -276,19 +425,19 @@ const associateSourceGraphqlApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.AssociateSourceGraphqlApiRequest.mapFields(
-        FxStruct.pick(["mergedApiIdentifier"]),
+      params: AssociateSourceGraphqlApiRequest.mapFields(
+        pick(["mergedApiIdentifier"]),
       ),
-      payload: Schemas.AssociateSourceGraphqlApiRequest.mapFields(
-        FxStruct.pick([
+      payload: AssociateSourceGraphqlApiRequest.mapFields(
+        pick([
           "sourceApiAssociationConfig",
           "sourceApiIdentifier",
           "description",
         ]),
       ),
     },
-    input: Schemas.AssociateSourceGraphqlApiRequest,
-    output: Schemas.AssociateSourceGraphqlApiResponseContent,
+    input: AssociateSourceGraphqlApiRequest,
+    output: AssociateSourceGraphqlApiResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -308,12 +457,12 @@ const createApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreateApiRequest.mapFields(
-        FxStruct.pick(["eventConfig", "ownerContact", "name", "tags"]),
+      payload: CreateApiRequest.mapFields(
+        pick(["eventConfig", "ownerContact", "name", "tags"]),
       ),
     },
-    input: Schemas.CreateApiRequest,
-    output: Schemas.CreateApiResponseContent,
+    input: CreateApiRequest,
+    output: CreateApiResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -332,9 +481,9 @@ const createApiCacheOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateApiCacheRequest.mapFields(FxStruct.pick(["apiId"])),
-      payload: Schemas.CreateApiCacheRequest.mapFields(
-        FxStruct.pick([
+      params: CreateApiCacheRequest.mapFields(pick(["apiId"])),
+      payload: CreateApiCacheRequest.mapFields(
+        pick([
           "apiCachingBehavior",
           "atRestEncryptionEnabled",
           "healthMetricsConfig",
@@ -344,8 +493,8 @@ const createApiCacheOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateApiCacheRequest,
-    output: Schemas.CreateApiCacheResponseContent,
+    input: CreateApiCacheRequest,
+    output: CreateApiCacheResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -364,13 +513,11 @@ const createApiKeyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateApiKeyRequest.mapFields(FxStruct.pick(["apiId"])),
-      payload: Schemas.CreateApiKeyRequest.mapFields(
-        FxStruct.pick(["expires", "description"]),
-      ),
+      params: CreateApiKeyRequest.mapFields(pick(["apiId"])),
+      payload: CreateApiKeyRequest.mapFields(pick(["expires", "description"])),
     },
-    input: Schemas.CreateApiKeyRequest,
-    output: Schemas.CreateApiKeyResponseContent,
+    input: CreateApiKeyRequest,
+    output: CreateApiKeyResponseContent,
     errors: [
       appSyncErrorApiKeyLimitExceededException,
       appSyncErrorApiKeyValidityOutOfBoundsException,
@@ -391,11 +538,9 @@ const createChannelNamespaceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateChannelNamespaceRequest.mapFields(
-        FxStruct.pick(["apiId"]),
-      ),
-      payload: Schemas.CreateChannelNamespaceRequest.mapFields(
-        FxStruct.pick([
+      params: CreateChannelNamespaceRequest.mapFields(pick(["apiId"])),
+      payload: CreateChannelNamespaceRequest.mapFields(
+        pick([
           "codeHandlers",
           "publishAuthModes",
           "handlerConfigs",
@@ -405,8 +550,8 @@ const createChannelNamespaceOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateChannelNamespaceRequest,
-    output: Schemas.CreateChannelNamespaceResponseContent,
+    input: CreateChannelNamespaceRequest,
+    output: CreateChannelNamespaceResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -427,11 +572,9 @@ const createDataSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateDataSourceRequest.mapFields(
-        FxStruct.pick(["apiId"]),
-      ),
-      payload: Schemas.CreateDataSourceRequest.mapFields(
-        FxStruct.pick([
+      params: CreateDataSourceRequest.mapFields(pick(["apiId"])),
+      payload: CreateDataSourceRequest.mapFields(
+        pick([
           "description",
           "metricsConfig",
           "eventBridgeConfig",
@@ -447,8 +590,8 @@ const createDataSourceOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateDataSourceRequest,
-    output: Schemas.CreateDataSourceResponseContent,
+    input: CreateDataSourceRequest,
+    output: CreateDataSourceResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -467,12 +610,12 @@ const createDomainNameOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreateDomainNameRequest.mapFields(
-        FxStruct.pick(["certificateArn", "domainName", "description", "tags"]),
+      payload: CreateDomainNameRequest.mapFields(
+        pick(["certificateArn", "domainName", "description", "tags"]),
       ),
     },
-    input: Schemas.CreateDomainNameRequest,
-    output: Schemas.CreateDomainNameResponseContent,
+    input: CreateDomainNameRequest,
+    output: CreateDomainNameResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -489,9 +632,9 @@ const createFunctionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateFunctionRequest.mapFields(FxStruct.pick(["apiId"])),
-      payload: Schemas.CreateFunctionRequest.mapFields(
-        FxStruct.pick([
+      params: CreateFunctionRequest.mapFields(pick(["apiId"])),
+      payload: CreateFunctionRequest.mapFields(
+        pick([
           "responseMappingTemplate",
           "code",
           "functionVersion",
@@ -505,8 +648,8 @@ const createFunctionOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateFunctionRequest,
-    output: Schemas.CreateFunctionResponseContent,
+    input: CreateFunctionRequest,
+    output: CreateFunctionResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -525,8 +668,8 @@ const createGraphqlApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreateGraphqlApiRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateGraphqlApiRequest.mapFields(
+        pick([
           "additionalAuthenticationProviders",
           "logConfig",
           "xrayEnabled",
@@ -547,8 +690,8 @@ const createGraphqlApiOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateGraphqlApiRequest,
-    output: Schemas.CreateGraphqlApiResponseContent,
+    input: CreateGraphqlApiRequest,
+    output: CreateGraphqlApiResponseContent,
     errors: [
       appSyncErrorApiLimitExceededException,
       appSyncErrorBadRequestException,
@@ -568,11 +711,9 @@ const createResolverOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateResolverRequest.mapFields(
-        FxStruct.pick(["typeName", "apiId"]),
-      ),
-      payload: Schemas.CreateResolverRequest.mapFields(
-        FxStruct.pick([
+      params: CreateResolverRequest.mapFields(pick(["typeName", "apiId"])),
+      payload: CreateResolverRequest.mapFields(
+        pick([
           "fieldName",
           "code",
           "pipelineConfig",
@@ -588,8 +729,8 @@ const createResolverOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateResolverRequest,
-    output: Schemas.CreateResolverResponseContent,
+    input: CreateResolverRequest,
+    output: CreateResolverResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -608,13 +749,11 @@ const createTypeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateTypeRequest.mapFields(FxStruct.pick(["apiId"])),
-      payload: Schemas.CreateTypeRequest.mapFields(
-        FxStruct.pick(["format", "definition"]),
-      ),
+      params: CreateTypeRequest.mapFields(pick(["apiId"])),
+      payload: CreateTypeRequest.mapFields(pick(["format", "definition"])),
     },
-    input: Schemas.CreateTypeRequest,
-    output: Schemas.CreateTypeResponseContent,
+    input: CreateTypeRequest,
+    output: CreateTypeResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -633,10 +772,10 @@ const deleteApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteApiRequest.mapFields(FxStruct.pick(["apiId"])),
+      params: DeleteApiRequest.mapFields(pick(["apiId"])),
     },
-    input: Schemas.DeleteApiRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteApiRequest,
+    output: Empty(200),
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -656,10 +795,10 @@ const deleteApiCacheOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteApiCacheRequest.mapFields(FxStruct.pick(["apiId"])),
+      params: DeleteApiCacheRequest.mapFields(pick(["apiId"])),
     },
-    input: Schemas.DeleteApiCacheRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteApiCacheRequest,
+    output: Empty(200),
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -678,12 +817,10 @@ const deleteApiKeyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteApiKeyRequest.mapFields(
-        FxStruct.pick(["id", "apiId"]),
-      ),
+      params: DeleteApiKeyRequest.mapFields(pick(["id", "apiId"])),
     },
-    input: Schemas.DeleteApiKeyRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteApiKeyRequest,
+    output: Empty(200),
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorInternalFailureException,
@@ -701,12 +838,10 @@ const deleteChannelNamespaceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteChannelNamespaceRequest.mapFields(
-        FxStruct.pick(["name", "apiId"]),
-      ),
+      params: DeleteChannelNamespaceRequest.mapFields(pick(["name", "apiId"])),
     },
-    input: Schemas.DeleteChannelNamespaceRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteChannelNamespaceRequest,
+    output: Empty(200),
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -726,12 +861,10 @@ const deleteDataSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteDataSourceRequest.mapFields(
-        FxStruct.pick(["name", "apiId"]),
-      ),
+      params: DeleteDataSourceRequest.mapFields(pick(["name", "apiId"])),
     },
-    input: Schemas.DeleteDataSourceRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteDataSourceRequest,
+    output: Empty(200),
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -750,12 +883,10 @@ const deleteDomainNameOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteDomainNameRequest.mapFields(
-        FxStruct.pick(["domainName"]),
-      ),
+      params: DeleteDomainNameRequest.mapFields(pick(["domainName"])),
     },
-    input: Schemas.DeleteDomainNameRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteDomainNameRequest,
+    output: Empty(200),
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -774,12 +905,10 @@ const deleteFunctionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteFunctionRequest.mapFields(
-        FxStruct.pick(["functionId", "apiId"]),
-      ),
+      params: DeleteFunctionRequest.mapFields(pick(["functionId", "apiId"])),
     },
-    input: Schemas.DeleteFunctionRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteFunctionRequest,
+    output: Empty(200),
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -798,12 +927,10 @@ const deleteGraphqlApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteGraphqlApiRequest.mapFields(
-        FxStruct.pick(["apiId"]),
-      ),
+      params: DeleteGraphqlApiRequest.mapFields(pick(["apiId"])),
     },
-    input: Schemas.DeleteGraphqlApiRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteGraphqlApiRequest,
+    output: Empty(200),
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -823,12 +950,12 @@ const deleteResolverOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteResolverRequest.mapFields(
-        FxStruct.pick(["fieldName", "typeName", "apiId"]),
+      params: DeleteResolverRequest.mapFields(
+        pick(["fieldName", "typeName", "apiId"]),
       ),
     },
-    input: Schemas.DeleteResolverRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteResolverRequest,
+    output: Empty(200),
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -847,12 +974,10 @@ const deleteTypeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteTypeRequest.mapFields(
-        FxStruct.pick(["typeName", "apiId"]),
-      ),
+      params: DeleteTypeRequest.mapFields(pick(["typeName", "apiId"])),
     },
-    input: Schemas.DeleteTypeRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteTypeRequest,
+    output: Empty(200),
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -871,12 +996,10 @@ const disassociateApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DisassociateApiRequest.mapFields(
-        FxStruct.pick(["domainName"]),
-      ),
+      params: DisassociateApiRequest.mapFields(pick(["domainName"])),
     },
-    input: Schemas.DisassociateApiRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DisassociateApiRequest,
+    output: Empty(200),
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -895,12 +1018,12 @@ const disassociateMergedGraphqlApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DisassociateMergedGraphqlApiRequest.mapFields(
-        FxStruct.pick(["sourceApiIdentifier", "associationId"]),
+      params: DisassociateMergedGraphqlApiRequest.mapFields(
+        pick(["sourceApiIdentifier", "associationId"]),
       ),
     },
-    input: Schemas.DisassociateMergedGraphqlApiRequest,
-    output: Schemas.DisassociateMergedGraphqlApiResponseContent,
+    input: DisassociateMergedGraphqlApiRequest,
+    output: DisassociateMergedGraphqlApiResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -919,12 +1042,12 @@ const disassociateSourceGraphqlApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DisassociateSourceGraphqlApiRequest.mapFields(
-        FxStruct.pick(["mergedApiIdentifier", "associationId"]),
+      params: DisassociateSourceGraphqlApiRequest.mapFields(
+        pick(["mergedApiIdentifier", "associationId"]),
       ),
     },
-    input: Schemas.DisassociateSourceGraphqlApiRequest,
-    output: Schemas.DisassociateSourceGraphqlApiResponseContent,
+    input: DisassociateSourceGraphqlApiRequest,
+    output: DisassociateSourceGraphqlApiResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -943,12 +1066,12 @@ const evaluateCodeOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.EvaluateCodeRequest.mapFields(
-        FxStruct.pick(["code", "function", "context", "runtime"]),
+      payload: EvaluateCodeRequest.mapFields(
+        pick(["code", "function", "context", "runtime"]),
       ),
     },
-    input: Schemas.EvaluateCodeRequest,
-    output: Schemas.EvaluateCodeResponseContent,
+    input: EvaluateCodeRequest,
+    output: EvaluateCodeResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -965,12 +1088,12 @@ const evaluateMappingTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.EvaluateMappingTemplateRequest.mapFields(
-        FxStruct.pick(["template", "context"]),
+      payload: EvaluateMappingTemplateRequest.mapFields(
+        pick(["template", "context"]),
       ),
     },
-    input: Schemas.EvaluateMappingTemplateRequest,
-    output: Schemas.EvaluateMappingTemplateResponseContent,
+    input: EvaluateMappingTemplateRequest,
+    output: EvaluateMappingTemplateResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -987,10 +1110,10 @@ const flushApiCacheOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.FlushApiCacheRequest.mapFields(FxStruct.pick(["apiId"])),
+      params: FlushApiCacheRequest.mapFields(pick(["apiId"])),
     },
-    input: Schemas.FlushApiCacheRequest,
-    output: HttpApiSchema.Empty(200),
+    input: FlushApiCacheRequest,
+    output: Empty(200),
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -1009,10 +1132,10 @@ const getApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetApiRequest.mapFields(FxStruct.pick(["apiId"])),
+      params: GetApiRequest.mapFields(pick(["apiId"])),
     },
-    input: Schemas.GetApiRequest,
-    output: Schemas.GetApiResponseContent,
+    input: GetApiRequest,
+    output: GetApiResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -1031,12 +1154,10 @@ const getApiAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetApiAssociationRequest.mapFields(
-        FxStruct.pick(["domainName"]),
-      ),
+      params: GetApiAssociationRequest.mapFields(pick(["domainName"])),
     },
-    input: Schemas.GetApiAssociationRequest,
-    output: Schemas.GetApiAssociationResponseContent,
+    input: GetApiAssociationRequest,
+    output: GetApiAssociationResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -1054,10 +1175,10 @@ const getApiCacheOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetApiCacheRequest.mapFields(FxStruct.pick(["apiId"])),
+      params: GetApiCacheRequest.mapFields(pick(["apiId"])),
     },
-    input: Schemas.GetApiCacheRequest,
-    output: Schemas.GetApiCacheResponseContent,
+    input: GetApiCacheRequest,
+    output: GetApiCacheResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -1076,12 +1197,10 @@ const getChannelNamespaceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetChannelNamespaceRequest.mapFields(
-        FxStruct.pick(["name", "apiId"]),
-      ),
+      params: GetChannelNamespaceRequest.mapFields(pick(["name", "apiId"])),
     },
-    input: Schemas.GetChannelNamespaceRequest,
-    output: Schemas.GetChannelNamespaceResponseContent,
+    input: GetChannelNamespaceRequest,
+    output: GetChannelNamespaceResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -1100,12 +1219,10 @@ const getDataSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetDataSourceRequest.mapFields(
-        FxStruct.pick(["name", "apiId"]),
-      ),
+      params: GetDataSourceRequest.mapFields(pick(["name", "apiId"])),
     },
-    input: Schemas.GetDataSourceRequest,
-    output: Schemas.GetDataSourceResponseContent,
+    input: GetDataSourceRequest,
+    output: GetDataSourceResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -1124,15 +1241,15 @@ const getDataSourceIntrospectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetDataSourceIntrospectionRequest.mapFields(
-        FxStruct.pick(["introspectionId"]),
+      params: GetDataSourceIntrospectionRequest.mapFields(
+        pick(["introspectionId"]),
       ),
-      query: Schemas.GetDataSourceIntrospectionRequest.mapFields(
-        FxStruct.pick(["includeModelsSDL", "nextToken", "maxResults"]),
+      query: GetDataSourceIntrospectionRequest.mapFields(
+        pick(["includeModelsSDL", "nextToken", "maxResults"]),
       ),
     },
-    input: Schemas.GetDataSourceIntrospectionRequest,
-    output: Schemas.GetDataSourceIntrospectionResponseContent,
+    input: GetDataSourceIntrospectionRequest,
+    output: GetDataSourceIntrospectionResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorInternalFailureException,
@@ -1149,12 +1266,10 @@ const getDomainNameOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetDomainNameRequest.mapFields(
-        FxStruct.pick(["domainName"]),
-      ),
+      params: GetDomainNameRequest.mapFields(pick(["domainName"])),
     },
-    input: Schemas.GetDomainNameRequest,
-    output: Schemas.GetDomainNameResponseContent,
+    input: GetDomainNameRequest,
+    output: GetDomainNameResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -1172,12 +1287,10 @@ const getFunctionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetFunctionRequest.mapFields(
-        FxStruct.pick(["functionId", "apiId"]),
-      ),
+      params: GetFunctionRequest.mapFields(pick(["functionId", "apiId"])),
     },
-    input: Schemas.GetFunctionRequest,
-    output: Schemas.GetFunctionResponseContent,
+    input: GetFunctionRequest,
+    output: GetFunctionResponseContent,
     errors: [
       appSyncErrorConcurrentModificationException,
       appSyncErrorNotFoundException,
@@ -1194,10 +1307,10 @@ const getGraphqlApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetGraphqlApiRequest.mapFields(FxStruct.pick(["apiId"])),
+      params: GetGraphqlApiRequest.mapFields(pick(["apiId"])),
     },
-    input: Schemas.GetGraphqlApiRequest,
-    output: Schemas.GetGraphqlApiResponseContent,
+    input: GetGraphqlApiRequest,
+    output: GetGraphqlApiResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -1216,12 +1329,12 @@ const getGraphqlApiEnvironmentVariablesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetGraphqlApiEnvironmentVariablesRequest.mapFields(
-        FxStruct.pick(["apiId"]),
+      params: GetGraphqlApiEnvironmentVariablesRequest.mapFields(
+        pick(["apiId"]),
       ),
     },
-    input: Schemas.GetGraphqlApiEnvironmentVariablesRequest,
-    output: Schemas.GetGraphqlApiEnvironmentVariablesResponseContent,
+    input: GetGraphqlApiEnvironmentVariablesRequest,
+    output: GetGraphqlApiEnvironmentVariablesResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -1240,29 +1353,24 @@ const getIntrospectionSchemaOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetIntrospectionSchemaRequest.mapFields(
-        FxStruct.pick(["apiId"]),
-      ),
-      query: Schemas.GetIntrospectionSchemaRequest.mapFields(
-        FxStruct.pick(["includeDirectives", "format"]),
+      params: GetIntrospectionSchemaRequest.mapFields(pick(["apiId"])),
+      query: GetIntrospectionSchemaRequest.mapFields(
+        pick(["includeDirectives", "format"]),
       ),
     },
-    input: Schemas.GetIntrospectionSchemaRequest,
-    output: Schemas.GetIntrospectionSchemaResponse.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetIntrospectionSchemaRequest,
+    output: GetIntrospectionSchemaResponse.pipe(
+      encodeToWithHeaders(
         {
           body: awsHttpBlobBody("schema", "application/octet-stream"),
           headers: {},
         },
         {
           decode: (response) =>
-            FxStruct.assign(
-              response.body,
-              FxStruct.renameKeys(response.headers, {}),
-            ),
+            assign(response.body, renameKeys(response.headers, {})),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["schema"]),
-            headers: FxStruct.renameKeys(value, {}),
+            body: pick(value, ["schema"]),
+            headers: renameKeys(value, {}),
           }),
         },
       ),
@@ -1284,12 +1392,12 @@ const getResolverOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetResolverRequest.mapFields(
-        FxStruct.pick(["fieldName", "typeName", "apiId"]),
+      params: GetResolverRequest.mapFields(
+        pick(["fieldName", "typeName", "apiId"]),
       ),
     },
-    input: Schemas.GetResolverRequest,
-    output: Schemas.GetResolverResponseContent,
+    input: GetResolverRequest,
+    output: GetResolverResponseContent,
     errors: [
       appSyncErrorConcurrentModificationException,
       appSyncErrorNotFoundException,
@@ -1306,12 +1414,10 @@ const getSchemaCreationStatusOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetSchemaCreationStatusRequest.mapFields(
-        FxStruct.pick(["apiId"]),
-      ),
+      params: GetSchemaCreationStatusRequest.mapFields(pick(["apiId"])),
     },
-    input: Schemas.GetSchemaCreationStatusRequest,
-    output: Schemas.GetSchemaCreationStatusResponseContent,
+    input: GetSchemaCreationStatusRequest,
+    output: GetSchemaCreationStatusResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorInternalFailureException,
@@ -1329,12 +1435,12 @@ const getSourceApiAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetSourceApiAssociationRequest.mapFields(
-        FxStruct.pick(["mergedApiIdentifier", "associationId"]),
+      params: GetSourceApiAssociationRequest.mapFields(
+        pick(["mergedApiIdentifier", "associationId"]),
       ),
     },
-    input: Schemas.GetSourceApiAssociationRequest,
-    output: Schemas.GetSourceApiAssociationResponseContent,
+    input: GetSourceApiAssociationRequest,
+    output: GetSourceApiAssociationResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorInternalFailureException,
@@ -1352,13 +1458,11 @@ const getTypeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetTypeRequest.mapFields(
-        FxStruct.pick(["typeName", "apiId"]),
-      ),
-      query: Schemas.GetTypeRequest.mapFields(FxStruct.pick(["format"])),
+      params: GetTypeRequest.mapFields(pick(["typeName", "apiId"])),
+      query: GetTypeRequest.mapFields(pick(["format"])),
     },
-    input: Schemas.GetTypeRequest,
-    output: Schemas.GetTypeResponseContent,
+    input: GetTypeRequest,
+    output: GetTypeResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -1381,13 +1485,11 @@ const listApiKeysOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListApiKeysRequest.mapFields(FxStruct.pick(["apiId"])),
-      query: Schemas.ListApiKeysRequest.mapFields(
-        FxStruct.pick(["nextToken", "maxResults"]),
-      ),
+      params: ListApiKeysRequest.mapFields(pick(["apiId"])),
+      query: ListApiKeysRequest.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas.ListApiKeysRequest,
-    output: Schemas.ListApiKeysResponseContent,
+    input: ListApiKeysRequest,
+    output: ListApiKeysResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorInternalFailureException,
@@ -1409,12 +1511,10 @@ const listApisOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListApisRequest.mapFields(
-        FxStruct.pick(["nextToken", "maxResults"]),
-      ),
+      query: ListApisRequest.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas.ListApisRequest,
-    output: Schemas.ListApisResponseContent,
+    input: ListApisRequest,
+    output: ListApisResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorInternalFailureException,
@@ -1435,15 +1535,13 @@ const listChannelNamespacesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListChannelNamespacesRequest.mapFields(
-        FxStruct.pick(["apiId"]),
-      ),
-      query: Schemas.ListChannelNamespacesRequest.mapFields(
-        FxStruct.pick(["nextToken", "maxResults"]),
+      params: ListChannelNamespacesRequest.mapFields(pick(["apiId"])),
+      query: ListChannelNamespacesRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas.ListChannelNamespacesRequest,
-    output: Schemas.ListChannelNamespacesResponseContent,
+    input: ListChannelNamespacesRequest,
+    output: ListChannelNamespacesResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorInternalFailureException,
@@ -1465,15 +1563,13 @@ const listDataSourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListDataSourcesRequest.mapFields(
-        FxStruct.pick(["apiId"]),
-      ),
-      query: Schemas.ListDataSourcesRequest.mapFields(
-        FxStruct.pick(["nextToken", "maxResults"]),
+      params: ListDataSourcesRequest.mapFields(pick(["apiId"])),
+      query: ListDataSourcesRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas.ListDataSourcesRequest,
-    output: Schemas.ListDataSourcesResponseContent,
+    input: ListDataSourcesRequest,
+    output: ListDataSourcesResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorInternalFailureException,
@@ -1495,12 +1591,12 @@ const listDomainNamesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListDomainNamesRequest.mapFields(
-        FxStruct.pick(["nextToken", "maxResults"]),
+      query: ListDomainNamesRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas.ListDomainNamesRequest,
-    output: Schemas.ListDomainNamesResponseContent,
+    input: ListDomainNamesRequest,
+    output: ListDomainNamesResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -1521,13 +1617,11 @@ const listFunctionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListFunctionsRequest.mapFields(FxStruct.pick(["apiId"])),
-      query: Schemas.ListFunctionsRequest.mapFields(
-        FxStruct.pick(["nextToken", "maxResults"]),
-      ),
+      params: ListFunctionsRequest.mapFields(pick(["apiId"])),
+      query: ListFunctionsRequest.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas.ListFunctionsRequest,
-    output: Schemas.ListFunctionsResponseContent,
+    input: ListFunctionsRequest,
+    output: ListFunctionsResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorInternalFailureException,
@@ -1549,12 +1643,12 @@ const listGraphqlApisOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListGraphqlApisRequest.mapFields(
-        FxStruct.pick(["owner", "nextToken", "maxResults", "apiType"]),
+      query: ListGraphqlApisRequest.mapFields(
+        pick(["owner", "nextToken", "maxResults", "apiType"]),
       ),
     },
-    input: Schemas.ListGraphqlApisRequest,
-    output: Schemas.ListGraphqlApisResponseContent,
+    input: ListGraphqlApisRequest,
+    output: ListGraphqlApisResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorInternalFailureException,
@@ -1575,15 +1669,11 @@ const listResolversOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListResolversRequest.mapFields(
-        FxStruct.pick(["typeName", "apiId"]),
-      ),
-      query: Schemas.ListResolversRequest.mapFields(
-        FxStruct.pick(["nextToken", "maxResults"]),
-      ),
+      params: ListResolversRequest.mapFields(pick(["typeName", "apiId"])),
+      query: ListResolversRequest.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas.ListResolversRequest,
-    output: Schemas.ListResolversResponseContent,
+    input: ListResolversRequest,
+    output: ListResolversResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorInternalFailureException,
@@ -1605,15 +1695,15 @@ const listResolversByFunctionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListResolversByFunctionRequest.mapFields(
-        FxStruct.pick(["functionId", "apiId"]),
+      params: ListResolversByFunctionRequest.mapFields(
+        pick(["functionId", "apiId"]),
       ),
-      query: Schemas.ListResolversByFunctionRequest.mapFields(
-        FxStruct.pick(["nextToken", "maxResults"]),
+      query: ListResolversByFunctionRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas.ListResolversByFunctionRequest,
-    output: Schemas.ListResolversByFunctionResponseContent,
+    input: ListResolversByFunctionRequest,
+    output: ListResolversByFunctionResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorInternalFailureException,
@@ -1635,15 +1725,13 @@ const listSourceApiAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListSourceApiAssociationsRequest.mapFields(
-        FxStruct.pick(["apiId"]),
-      ),
-      query: Schemas.ListSourceApiAssociationsRequest.mapFields(
-        FxStruct.pick(["nextToken", "maxResults"]),
+      params: ListSourceApiAssociationsRequest.mapFields(pick(["apiId"])),
+      query: ListSourceApiAssociationsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas.ListSourceApiAssociationsRequest,
-    output: Schemas.ListSourceApiAssociationsResponseContent,
+    input: ListSourceApiAssociationsRequest,
+    output: ListSourceApiAssociationsResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorInternalFailureException,
@@ -1661,12 +1749,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListTagsForResourceRequest.mapFields(
-        FxStruct.pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas.ListTagsForResourceRequest,
-    output: Schemas.ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -1690,13 +1776,13 @@ const listTypesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListTypesRequest.mapFields(FxStruct.pick(["apiId"])),
-      query: Schemas.ListTypesRequest.mapFields(
-        FxStruct.pick(["nextToken", "maxResults", "format"]),
+      params: ListTypesRequest.mapFields(pick(["apiId"])),
+      query: ListTypesRequest.mapFields(
+        pick(["nextToken", "maxResults", "format"]),
       ),
     },
-    input: Schemas.ListTypesRequest,
-    output: Schemas.ListTypesResponseContent,
+    input: ListTypesRequest,
+    output: ListTypesResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -1719,15 +1805,15 @@ const listTypesByAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListTypesByAssociationRequest.mapFields(
-        FxStruct.pick(["mergedApiIdentifier", "associationId"]),
+      params: ListTypesByAssociationRequest.mapFields(
+        pick(["mergedApiIdentifier", "associationId"]),
       ),
-      query: Schemas.ListTypesByAssociationRequest.mapFields(
-        FxStruct.pick(["nextToken", "maxResults", "format"]),
+      query: ListTypesByAssociationRequest.mapFields(
+        pick(["nextToken", "maxResults", "format"]),
       ),
     },
-    input: Schemas.ListTypesByAssociationRequest,
-    output: Schemas.ListTypesByAssociationResponseContent,
+    input: ListTypesByAssociationRequest,
+    output: ListTypesByAssociationResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -1746,15 +1832,15 @@ const putGraphqlApiEnvironmentVariablesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.PutGraphqlApiEnvironmentVariablesRequest.mapFields(
-        FxStruct.pick(["apiId"]),
+      params: PutGraphqlApiEnvironmentVariablesRequest.mapFields(
+        pick(["apiId"]),
       ),
-      payload: Schemas.PutGraphqlApiEnvironmentVariablesRequest.mapFields(
-        FxStruct.pick(["environmentVariables"]),
+      payload: PutGraphqlApiEnvironmentVariablesRequest.mapFields(
+        pick(["environmentVariables"]),
       ),
     },
-    input: Schemas.PutGraphqlApiEnvironmentVariablesRequest,
-    output: Schemas.PutGraphqlApiEnvironmentVariablesResponseContent,
+    input: PutGraphqlApiEnvironmentVariablesRequest,
+    output: PutGraphqlApiEnvironmentVariablesResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -1774,12 +1860,12 @@ const startDataSourceIntrospectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.StartDataSourceIntrospectionRequest.mapFields(
-        FxStruct.pick(["rdsDataApiConfig"]),
+      payload: StartDataSourceIntrospectionRequest.mapFields(
+        pick(["rdsDataApiConfig"]),
       ),
     },
-    input: Schemas.StartDataSourceIntrospectionRequest,
-    output: Schemas.StartDataSourceIntrospectionResponseContent,
+    input: StartDataSourceIntrospectionRequest,
+    output: StartDataSourceIntrospectionResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorInternalFailureException,
@@ -1797,15 +1883,11 @@ const startSchemaCreationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.StartSchemaCreationRequest.mapFields(
-        FxStruct.pick(["apiId"]),
-      ),
-      payload: Schemas.StartSchemaCreationRequest.mapFields(
-        FxStruct.pick(["definition"]),
-      ),
+      params: StartSchemaCreationRequest.mapFields(pick(["apiId"])),
+      payload: StartSchemaCreationRequest.mapFields(pick(["definition"])),
     },
-    input: Schemas.StartSchemaCreationRequest,
-    output: Schemas.StartSchemaCreationResponseContent,
+    input: StartSchemaCreationRequest,
+    output: StartSchemaCreationResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -1824,12 +1906,12 @@ const startSchemaMergeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.StartSchemaMergeRequest.mapFields(
-        FxStruct.pick(["mergedApiIdentifier", "associationId"]),
+      params: StartSchemaMergeRequest.mapFields(
+        pick(["mergedApiIdentifier", "associationId"]),
       ),
     },
-    input: Schemas.StartSchemaMergeRequest,
-    output: Schemas.StartSchemaMergeResponseContent,
+    input: StartSchemaMergeRequest,
+    output: StartSchemaMergeResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -1848,13 +1930,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.TagResourceRequest.mapFields(
-        FxStruct.pick(["resourceArn"]),
-      ),
-      payload: Schemas.TagResourceRequest.mapFields(FxStruct.pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas.TagResourceRequest,
-    output: HttpApiSchema.Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -1874,13 +1954,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UntagResourceRequest.mapFields(
-        FxStruct.pick(["resourceArn"]),
-      ),
-      query: Schemas.UntagResourceRequest.mapFields(FxStruct.pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas.UntagResourceRequest,
-    output: HttpApiSchema.Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -1900,13 +1978,13 @@ const updateApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateApiRequest.mapFields(FxStruct.pick(["apiId"])),
-      payload: Schemas.UpdateApiRequest.mapFields(
-        FxStruct.pick(["eventConfig", "ownerContact", "name"]),
+      params: UpdateApiRequest.mapFields(pick(["apiId"])),
+      payload: UpdateApiRequest.mapFields(
+        pick(["eventConfig", "ownerContact", "name"]),
       ),
     },
-    input: Schemas.UpdateApiRequest,
-    output: Schemas.UpdateApiResponseContent,
+    input: UpdateApiRequest,
+    output: UpdateApiResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -1926,18 +2004,13 @@ const updateApiCacheOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateApiCacheRequest.mapFields(FxStruct.pick(["apiId"])),
-      payload: Schemas.UpdateApiCacheRequest.mapFields(
-        FxStruct.pick([
-          "apiCachingBehavior",
-          "healthMetricsConfig",
-          "type",
-          "ttl",
-        ]),
+      params: UpdateApiCacheRequest.mapFields(pick(["apiId"])),
+      payload: UpdateApiCacheRequest.mapFields(
+        pick(["apiCachingBehavior", "healthMetricsConfig", "type", "ttl"]),
       ),
     },
-    input: Schemas.UpdateApiCacheRequest,
-    output: Schemas.UpdateApiCacheResponseContent,
+    input: UpdateApiCacheRequest,
+    output: UpdateApiCacheResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -1956,15 +2029,11 @@ const updateApiKeyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateApiKeyRequest.mapFields(
-        FxStruct.pick(["id", "apiId"]),
-      ),
-      payload: Schemas.UpdateApiKeyRequest.mapFields(
-        FxStruct.pick(["expires", "description"]),
-      ),
+      params: UpdateApiKeyRequest.mapFields(pick(["id", "apiId"])),
+      payload: UpdateApiKeyRequest.mapFields(pick(["expires", "description"])),
     },
-    input: Schemas.UpdateApiKeyRequest,
-    output: Schemas.UpdateApiKeyResponseContent,
+    input: UpdateApiKeyRequest,
+    output: UpdateApiKeyResponseContent,
     errors: [
       appSyncErrorApiKeyValidityOutOfBoundsException,
       appSyncErrorBadRequestException,
@@ -1984,11 +2053,9 @@ const updateChannelNamespaceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateChannelNamespaceRequest.mapFields(
-        FxStruct.pick(["name", "apiId"]),
-      ),
-      payload: Schemas.UpdateChannelNamespaceRequest.mapFields(
-        FxStruct.pick([
+      params: UpdateChannelNamespaceRequest.mapFields(pick(["name", "apiId"])),
+      payload: UpdateChannelNamespaceRequest.mapFields(
+        pick([
           "codeHandlers",
           "publishAuthModes",
           "handlerConfigs",
@@ -1996,8 +2063,8 @@ const updateChannelNamespaceOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateChannelNamespaceRequest,
-    output: Schemas.UpdateChannelNamespaceResponseContent,
+    input: UpdateChannelNamespaceRequest,
+    output: UpdateChannelNamespaceResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -2017,11 +2084,9 @@ const updateDataSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateDataSourceRequest.mapFields(
-        FxStruct.pick(["name", "apiId"]),
-      ),
-      payload: Schemas.UpdateDataSourceRequest.mapFields(
-        FxStruct.pick([
+      params: UpdateDataSourceRequest.mapFields(pick(["name", "apiId"])),
+      payload: UpdateDataSourceRequest.mapFields(
+        pick([
           "description",
           "metricsConfig",
           "eventBridgeConfig",
@@ -2036,8 +2101,8 @@ const updateDataSourceOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateDataSourceRequest,
-    output: Schemas.UpdateDataSourceResponseContent,
+    input: UpdateDataSourceRequest,
+    output: UpdateDataSourceResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -2056,15 +2121,11 @@ const updateDomainNameOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateDomainNameRequest.mapFields(
-        FxStruct.pick(["domainName"]),
-      ),
-      payload: Schemas.UpdateDomainNameRequest.mapFields(
-        FxStruct.pick(["description"]),
-      ),
+      params: UpdateDomainNameRequest.mapFields(pick(["domainName"])),
+      payload: UpdateDomainNameRequest.mapFields(pick(["description"])),
     },
-    input: Schemas.UpdateDomainNameRequest,
-    output: Schemas.UpdateDomainNameResponseContent,
+    input: UpdateDomainNameRequest,
+    output: UpdateDomainNameResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -2083,11 +2144,9 @@ const updateFunctionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateFunctionRequest.mapFields(
-        FxStruct.pick(["functionId", "apiId"]),
-      ),
-      payload: Schemas.UpdateFunctionRequest.mapFields(
-        FxStruct.pick([
+      params: UpdateFunctionRequest.mapFields(pick(["functionId", "apiId"])),
+      payload: UpdateFunctionRequest.mapFields(
+        pick([
           "responseMappingTemplate",
           "code",
           "functionVersion",
@@ -2101,8 +2160,8 @@ const updateFunctionOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateFunctionRequest,
-    output: Schemas.UpdateFunctionResponseContent,
+    input: UpdateFunctionRequest,
+    output: UpdateFunctionResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -2121,11 +2180,9 @@ const updateGraphqlApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateGraphqlApiRequest.mapFields(
-        FxStruct.pick(["apiId"]),
-      ),
-      payload: Schemas.UpdateGraphqlApiRequest.mapFields(
-        FxStruct.pick([
+      params: UpdateGraphqlApiRequest.mapFields(pick(["apiId"])),
+      payload: UpdateGraphqlApiRequest.mapFields(
+        pick([
           "additionalAuthenticationProviders",
           "logConfig",
           "xrayEnabled",
@@ -2143,8 +2200,8 @@ const updateGraphqlApiOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateGraphqlApiRequest,
-    output: Schemas.UpdateGraphqlApiResponseContent,
+    input: UpdateGraphqlApiRequest,
+    output: UpdateGraphqlApiResponseContent,
     errors: [
       appSyncErrorAccessDeniedException,
       appSyncErrorBadRequestException,
@@ -2164,11 +2221,11 @@ const updateResolverOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateResolverRequest.mapFields(
-        FxStruct.pick(["fieldName", "typeName", "apiId"]),
+      params: UpdateResolverRequest.mapFields(
+        pick(["fieldName", "typeName", "apiId"]),
       ),
-      payload: Schemas.UpdateResolverRequest.mapFields(
-        FxStruct.pick([
+      payload: UpdateResolverRequest.mapFields(
+        pick([
           "code",
           "pipelineConfig",
           "maxBatchSize",
@@ -2183,8 +2240,8 @@ const updateResolverOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateResolverRequest,
-    output: Schemas.UpdateResolverResponseContent,
+    input: UpdateResolverRequest,
+    output: UpdateResolverResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -2203,15 +2260,15 @@ const updateSourceApiAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateSourceApiAssociationRequest.mapFields(
-        FxStruct.pick(["mergedApiIdentifier", "associationId"]),
+      params: UpdateSourceApiAssociationRequest.mapFields(
+        pick(["mergedApiIdentifier", "associationId"]),
       ),
-      payload: Schemas.UpdateSourceApiAssociationRequest.mapFields(
-        FxStruct.pick(["sourceApiAssociationConfig", "description"]),
+      payload: UpdateSourceApiAssociationRequest.mapFields(
+        pick(["sourceApiAssociationConfig", "description"]),
       ),
     },
-    input: Schemas.UpdateSourceApiAssociationRequest,
-    output: Schemas.UpdateSourceApiAssociationResponseContent,
+    input: UpdateSourceApiAssociationRequest,
+    output: UpdateSourceApiAssociationResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -2230,15 +2287,11 @@ const updateTypeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateTypeRequest.mapFields(
-        FxStruct.pick(["typeName", "apiId"]),
-      ),
-      payload: Schemas.UpdateTypeRequest.mapFields(
-        FxStruct.pick(["format", "definition"]),
-      ),
+      params: UpdateTypeRequest.mapFields(pick(["typeName", "apiId"])),
+      payload: UpdateTypeRequest.mapFields(pick(["format", "definition"])),
     },
-    input: Schemas.UpdateTypeRequest,
-    output: Schemas.UpdateTypeResponseContent,
+    input: UpdateTypeRequest,
+    output: UpdateTypeResponseContent,
     errors: [
       appSyncErrorBadRequestException,
       appSyncErrorConcurrentModificationException,
@@ -2250,235 +2303,235 @@ const updateTypeOperation = () =>
 
 /** Maps an endpoint to your custom domain. */
 export const makeAssociateApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(associateApiOperation()),
   );
 
 /** Creates an association between a Merged API and source API using the source API's identifier. */
 export const makeAssociateMergedGraphqlApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(associateMergedGraphqlApiOperation()),
   );
 
 /** Creates an association between a Merged API and source API using the Merged API's identifier. */
 export const makeAssociateSourceGraphqlApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(associateSourceGraphqlApiOperation()),
   );
 
 /** Creates an Api object. Use this operation to create an AppSync API with your preferred configuration, such as an Event API that provides real-time message publishing and message subscriptions over WebSockets. */
 export const makeCreateApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(createApiOperation()),
   );
 
 /** Creates a cache for the GraphQL API. */
 export const makeCreateApiCache = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(createApiCacheOperation()),
   );
 
 /** Creates a unique key that you can distribute to clients who invoke your API. */
 export const makeCreateApiKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(createApiKeyOperation()),
   );
 
 /** Creates a ChannelNamespace for an Api. */
 export const makeCreateChannelNamespace = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(createChannelNamespaceOperation()),
   );
 
 /** Creates a DataSource object. */
 export const makeCreateDataSource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(createDataSourceOperation()),
   );
 
 /** Creates a custom DomainName object. */
 export const makeCreateDomainName = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(createDomainNameOperation()),
   );
 
 /** Creates a Function object. */
 export const makeCreateFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(createFunctionOperation()),
   );
 
 /** Creates a GraphqlApi object. */
 export const makeCreateGraphqlApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(createGraphqlApiOperation()),
   );
 
 /** Creates a Resolver object. */
 export const makeCreateResolver = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(createResolverOperation()),
   );
 
 /** Creates a Type object. */
 export const makeCreateType = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(createTypeOperation()),
   );
 
 /** Deletes an Api object Success means AWS accepted the request. */
 export const makeDeleteApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(deleteApiOperation()),
   );
 
 /** Deletes an ApiCache object. Success means AWS accepted the request. */
 export const makeDeleteApiCache = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(deleteApiCacheOperation()),
   );
 
 /** Deletes an API key. Success means AWS accepted the request. */
 export const makeDeleteApiKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(deleteApiKeyOperation()),
   );
 
 /** Deletes a ChannelNamespace. Success means AWS accepted the request. */
 export const makeDeleteChannelNamespace = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(deleteChannelNamespaceOperation()),
   );
 
 /** Deletes a DataSource object. Success means AWS accepted the request. */
 export const makeDeleteDataSource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(deleteDataSourceOperation()),
   );
 
 /** Deletes a custom DomainName object. Success means AWS accepted the request. */
 export const makeDeleteDomainName = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(deleteDomainNameOperation()),
   );
 
 /** Deletes a Function. Success means AWS accepted the request. */
 export const makeDeleteFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(deleteFunctionOperation()),
   );
 
 /** Deletes a GraphqlApi object. Success means AWS accepted the request. */
 export const makeDeleteGraphqlApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(deleteGraphqlApiOperation()),
   );
 
 /** Deletes a Resolver object. Success means AWS accepted the request. */
 export const makeDeleteResolver = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(deleteResolverOperation()),
   );
 
 /** Deletes a Type object. Success means AWS accepted the request. */
 export const makeDeleteType = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(deleteTypeOperation()),
   );
 
 /** Removes an ApiAssociation object from a custom domain. Success means AWS accepted the request. */
 export const makeDisassociateApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(disassociateApiOperation()),
   );
 
 /** Deletes an association between a Merged API and source API using the source API's identifier and the association ID. */
 export const makeDisassociateMergedGraphqlApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(disassociateMergedGraphqlApiOperation()),
   );
 
 /** Deletes an association between a Merged API and source API using the Merged API's identifier and the association ID. */
 export const makeDisassociateSourceGraphqlApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(disassociateSourceGraphqlApiOperation()),
   );
 
 /** Evaluates the given code and returns the response. The code definition requirements depend on the specified runtime. For APPSYNC_JS runtimes, the code defines the request and response functions. The request function takes the incoming request after a GraphQL operation is parsed and converts it into a request configuration for the selected data source operation. The response function interprets responses from the data source and maps it to the shape of the GraphQL field output type. */
 export const makeEvaluateCode = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(evaluateCodeOperation()),
   );
 
 /** Evaluates a given template and returns the response. The mapping template can be a request or response template. */
 export const makeEvaluateMappingTemplate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(evaluateMappingTemplateOperation()),
   );
 
 /** Flushes an ApiCache object. Success means AWS accepted the request. */
 export const makeFlushApiCache = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(flushApiCacheOperation()),
   );
 
 /** Retrieves an Api object. */
 export const makeGetApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(getApiOperation()),
   );
 
 /** Retrieves an ApiAssociation object. */
 export const makeGetApiAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(getApiAssociationOperation()),
   );
 
 /** Retrieves an ApiCache object. */
 export const makeGetApiCache = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(getApiCacheOperation()),
   );
 
 /** Retrieves the channel namespace for a specified Api. */
 export const makeGetChannelNamespace = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(getChannelNamespaceOperation()),
   );
 
 /** Retrieves a DataSource object. */
 export const makeGetDataSource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(getDataSourceOperation()),
   );
 
 /** Retrieves the record of an existing introspection. If the retrieval is successful, the result of the instrospection will also be returned. If the retrieval fails the operation, an error message will be returned instead. */
 export const makeGetDataSourceIntrospection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(getDataSourceIntrospectionOperation()),
   );
 
 /** Retrieves a custom DomainName object. */
 export const makeGetDomainName = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(getDomainNameOperation()),
   );
 
 /** Get a Function. */
 export const makeGetFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(getFunctionOperation()),
   );
 
 /** Retrieves a GraphqlApi object. */
 export const makeGetGraphqlApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(getGraphqlApiOperation()),
   );
 
 /** Retrieves the list of environmental variable key-value pairs associated with an API by its ID value. */
 export const makeGetGraphqlApiEnvironmentVariables = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(
       getGraphqlApiEnvironmentVariablesOperation(),
     ),
@@ -2486,115 +2539,115 @@ export const makeGetGraphqlApiEnvironmentVariables = () =>
 
 /** Retrieves the introspection schema for a GraphQL API. */
 export const makeGetIntrospectionSchema = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(getIntrospectionSchemaOperation()),
   );
 
 /** Retrieves a Resolver object. */
 export const makeGetResolver = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(getResolverOperation()),
   );
 
 /** Retrieves the current status of a schema creation operation. */
 export const makeGetSchemaCreationStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(getSchemaCreationStatusOperation()),
   );
 
 /** Retrieves a SourceApiAssociation object. */
 export const makeGetSourceApiAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(getSourceApiAssociationOperation()),
   );
 
 /** Retrieves a Type object. */
 export const makeGetType = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(getTypeOperation()),
   );
 
 /** Lists the API keys for a given API. This call returns one page. Use listApiKeysPages to read subsequent pages. */
 export const makeListApiKeys = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(listApiKeysOperation()),
   );
 
 /** Lists the APIs in your AppSync account. This call returns one page. Use listApisPages to read subsequent pages. */
 export const makeListApis = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(listApisOperation()),
   );
 
 /** Lists the channel namespaces for a specified Api. This call returns one page. Use listChannelNamespacesPages to read subsequent pages. */
 export const makeListChannelNamespaces = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(listChannelNamespacesOperation()),
   );
 
 /** Lists the data sources for a given API. This call returns one page. Use listDataSourcesPages to read subsequent pages. */
 export const makeListDataSources = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(listDataSourcesOperation()),
   );
 
 /** Lists multiple custom domain names. This call returns one page. Use listDomainNamesPages to read subsequent pages. */
 export const makeListDomainNames = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(listDomainNamesOperation()),
   );
 
 /** List multiple functions. This call returns one page. Use listFunctionsPages to read subsequent pages. */
 export const makeListFunctions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(listFunctionsOperation()),
   );
 
 /** Lists your GraphQL APIs. This call returns one page. Use listGraphqlApisPages to read subsequent pages. */
 export const makeListGraphqlApis = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(listGraphqlApisOperation()),
   );
 
 /** Lists the resolvers for a given API and type. This call returns one page. Use listResolversPages to read subsequent pages. */
 export const makeListResolvers = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(listResolversOperation()),
   );
 
 /** List the resolvers that are associated with a specific function. This call returns one page. Use listResolversByFunctionPages to read subsequent pages. */
 export const makeListResolversByFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(listResolversByFunctionOperation()),
   );
 
 /** Lists the SourceApiAssociationSummary data. This call returns one page. Use listSourceApiAssociationsPages to read subsequent pages. */
 export const makeListSourceApiAssociations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(listSourceApiAssociationsOperation()),
   );
 
 /** Lists the tags for a resource. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(listTagsForResourceOperation()),
   );
 
 /** Lists the types for a given API. This call returns one page. Use listTypesPages to read subsequent pages. */
 export const makeListTypes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(listTypesOperation()),
   );
 
 /** Lists Type objects by the source API association ID. This call returns one page. Use listTypesByAssociationPages to read subsequent pages. */
 export const makeListTypesByAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(listTypesByAssociationOperation()),
   );
 
 /** Creates a list of environmental variables in an API by its ID value. */
 export const makePutGraphqlApiEnvironmentVariables = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(
       putGraphqlApiEnvironmentVariablesOperation(),
     ),
@@ -2602,341 +2655,332 @@ export const makePutGraphqlApiEnvironmentVariables = () =>
 
 /** Creates a new introspection. Returns the introspectionId of the new introspection after its creation. */
 export const makeStartDataSourceIntrospection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(startDataSourceIntrospectionOperation()),
   );
 
 /** Adds a new schema to your GraphQL API. */
 export const makeStartSchemaCreation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(startSchemaCreationOperation()),
   );
 
 /** Initiates a merge operation. Returns a status that shows the result of the merge operation. */
 export const makeStartSchemaMerge = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(startSchemaMergeOperation()),
   );
 
 /** Tags a resource with user-supplied tags. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(tagResourceOperation()),
   );
 
 /** Untags a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(untagResourceOperation()),
   );
 
 /** Updates an Api. */
 export const makeUpdateApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(updateApiOperation()),
   );
 
 /** Updates the cache for the GraphQL API. */
 export const makeUpdateApiCache = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(updateApiCacheOperation()),
   );
 
 /** Updates an API key. You can update the key as long as it's not deleted. */
 export const makeUpdateApiKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(updateApiKeyOperation()),
   );
 
 /** Updates a ChannelNamespace associated with an Api. */
 export const makeUpdateChannelNamespace = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(updateChannelNamespaceOperation()),
   );
 
 /** Updates a DataSource object. */
 export const makeUpdateDataSource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(updateDataSourceOperation()),
   );
 
 /** Updates a custom DomainName object. */
 export const makeUpdateDomainName = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(updateDomainNameOperation()),
   );
 
 /** Updates a Function object. */
 export const makeUpdateFunction = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(updateFunctionOperation()),
   );
 
 /** Updates a GraphqlApi object. */
 export const makeUpdateGraphqlApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(updateGraphqlApiOperation()),
   );
 
 /** Updates a Resolver object. */
 export const makeUpdateResolver = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(updateResolverOperation()),
   );
 
 /** Updates some of the configuration choices of a particular source API association. */
 export const makeUpdateSourceApiAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(updateSourceApiAssociationOperation()),
   );
 
 /** Updates a Type object. */
 export const makeUpdateType = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(appSyncService)(updateTypeOperation()),
   );
 
 /** The makeAppSyncClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeAppSyncClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(appSyncService);
-    const bindOperationPages = aws.bindOperationPages(appSyncService);
-    const listApiKeysOperationDefinition = listApiKeysOperation();
-    const listApisOperationDefinition = listApisOperation();
-    const listChannelNamespacesOperationDefinition =
-      listChannelNamespacesOperation();
-    const listDataSourcesOperationDefinition = listDataSourcesOperation();
-    const listDomainNamesOperationDefinition = listDomainNamesOperation();
-    const listFunctionsOperationDefinition = listFunctionsOperation();
-    const listGraphqlApisOperationDefinition = listGraphqlApisOperation();
-    const listResolversOperationDefinition = listResolversOperation();
-    const listResolversByFunctionOperationDefinition =
-      listResolversByFunctionOperation();
-    const listSourceApiAssociationsOperationDefinition =
-      listSourceApiAssociationsOperation();
-    const listTypesOperationDefinition = listTypesOperation();
-    const listTypesByAssociationOperationDefinition =
-      listTypesByAssociationOperation();
-    return {
-      /** Maps an endpoint to your custom domain. */
-      associateApi: bindOperation(associateApiOperation()),
-      /** Creates an association between a Merged API and source API using the source API's identifier. */
-      associateMergedGraphqlApi: bindOperation(
-        associateMergedGraphqlApiOperation(),
-      ),
-      /** Creates an association between a Merged API and source API using the Merged API's identifier. */
-      associateSourceGraphqlApi: bindOperation(
-        associateSourceGraphqlApiOperation(),
-      ),
-      /** Creates an Api object. Use this operation to create an AppSync API with your preferred configuration, such as an Event API that provides real-time message publishing and message subscriptions over WebSockets. */
-      createApi: bindOperation(createApiOperation()),
-      /** Creates a cache for the GraphQL API. */
-      createApiCache: bindOperation(createApiCacheOperation()),
-      /** Creates a unique key that you can distribute to clients who invoke your API. */
-      createApiKey: bindOperation(createApiKeyOperation()),
-      /** Creates a ChannelNamespace for an Api. */
-      createChannelNamespace: bindOperation(createChannelNamespaceOperation()),
-      /** Creates a DataSource object. */
-      createDataSource: bindOperation(createDataSourceOperation()),
-      /** Creates a custom DomainName object. */
-      createDomainName: bindOperation(createDomainNameOperation()),
-      /** Creates a Function object. */
-      createFunction: bindOperation(createFunctionOperation()),
-      /** Creates a GraphqlApi object. */
-      createGraphqlApi: bindOperation(createGraphqlApiOperation()),
-      /** Creates a Resolver object. */
-      createResolver: bindOperation(createResolverOperation()),
-      /** Creates a Type object. */
-      createType: bindOperation(createTypeOperation()),
-      /** Deletes an Api object Success means AWS accepted the request. */
-      deleteApi: bindOperation(deleteApiOperation()),
-      /** Deletes an ApiCache object. Success means AWS accepted the request. */
-      deleteApiCache: bindOperation(deleteApiCacheOperation()),
-      /** Deletes an API key. Success means AWS accepted the request. */
-      deleteApiKey: bindOperation(deleteApiKeyOperation()),
-      /** Deletes a ChannelNamespace. Success means AWS accepted the request. */
-      deleteChannelNamespace: bindOperation(deleteChannelNamespaceOperation()),
-      /** Deletes a DataSource object. Success means AWS accepted the request. */
-      deleteDataSource: bindOperation(deleteDataSourceOperation()),
-      /** Deletes a custom DomainName object. Success means AWS accepted the request. */
-      deleteDomainName: bindOperation(deleteDomainNameOperation()),
-      /** Deletes a Function. Success means AWS accepted the request. */
-      deleteFunction: bindOperation(deleteFunctionOperation()),
-      /** Deletes a GraphqlApi object. Success means AWS accepted the request. */
-      deleteGraphqlApi: bindOperation(deleteGraphqlApiOperation()),
-      /** Deletes a Resolver object. Success means AWS accepted the request. */
-      deleteResolver: bindOperation(deleteResolverOperation()),
-      /** Deletes a Type object. Success means AWS accepted the request. */
-      deleteType: bindOperation(deleteTypeOperation()),
-      /** Removes an ApiAssociation object from a custom domain. Success means AWS accepted the request. */
-      disassociateApi: bindOperation(disassociateApiOperation()),
-      /** Deletes an association between a Merged API and source API using the source API's identifier and the association ID. */
-      disassociateMergedGraphqlApi: bindOperation(
-        disassociateMergedGraphqlApiOperation(),
-      ),
-      /** Deletes an association between a Merged API and source API using the Merged API's identifier and the association ID. */
-      disassociateSourceGraphqlApi: bindOperation(
-        disassociateSourceGraphqlApiOperation(),
-      ),
-      /** Evaluates the given code and returns the response. The code definition requirements depend on the specified runtime. For APPSYNC_JS runtimes, the code defines the request and response functions. The request function takes the incoming request after a GraphQL operation is parsed and converts it into a request configuration for the selected data source operation. The response function interprets responses from the data source and maps it to the shape of the GraphQL field output type. */
-      evaluateCode: bindOperation(evaluateCodeOperation()),
-      /** Evaluates a given template and returns the response. The mapping template can be a request or response template. */
-      evaluateMappingTemplate: bindOperation(
-        evaluateMappingTemplateOperation(),
-      ),
-      /** Flushes an ApiCache object. Success means AWS accepted the request. */
-      flushApiCache: bindOperation(flushApiCacheOperation()),
-      /** Retrieves an Api object. */
-      getApi: bindOperation(getApiOperation()),
-      /** Retrieves an ApiAssociation object. */
-      getApiAssociation: bindOperation(getApiAssociationOperation()),
-      /** Retrieves an ApiCache object. */
-      getApiCache: bindOperation(getApiCacheOperation()),
-      /** Retrieves the channel namespace for a specified Api. */
-      getChannelNamespace: bindOperation(getChannelNamespaceOperation()),
-      /** Retrieves a DataSource object. */
-      getDataSource: bindOperation(getDataSourceOperation()),
-      /** Retrieves the record of an existing introspection. If the retrieval is successful, the result of the instrospection will also be returned. If the retrieval fails the operation, an error message will be returned instead. */
-      getDataSourceIntrospection: bindOperation(
-        getDataSourceIntrospectionOperation(),
-      ),
-      /** Retrieves a custom DomainName object. */
-      getDomainName: bindOperation(getDomainNameOperation()),
-      /** Get a Function. */
-      getFunction: bindOperation(getFunctionOperation()),
-      /** Retrieves a GraphqlApi object. */
-      getGraphqlApi: bindOperation(getGraphqlApiOperation()),
-      /** Retrieves the list of environmental variable key-value pairs associated with an API by its ID value. */
-      getGraphqlApiEnvironmentVariables: bindOperation(
-        getGraphqlApiEnvironmentVariablesOperation(),
-      ),
-      /** Retrieves the introspection schema for a GraphQL API. */
-      getIntrospectionSchema: bindOperation(getIntrospectionSchemaOperation()),
-      /** Retrieves a Resolver object. */
-      getResolver: bindOperation(getResolverOperation()),
-      /** Retrieves the current status of a schema creation operation. */
-      getSchemaCreationStatus: bindOperation(
-        getSchemaCreationStatusOperation(),
-      ),
-      /** Retrieves a SourceApiAssociation object. */
-      getSourceApiAssociation: bindOperation(
-        getSourceApiAssociationOperation(),
-      ),
-      /** Retrieves a Type object. */
-      getType: bindOperation(getTypeOperation()),
-      /** Lists the API keys for a given API. This call returns one page. Use listApiKeysPages to read subsequent pages. */
-      listApiKeys: bindOperation(listApiKeysOperationDefinition),
-      /** Lists the APIs in your AppSync account. This call returns one page. Use listApisPages to read subsequent pages. */
-      listApis: bindOperation(listApisOperationDefinition),
-      /** Lists the channel namespaces for a specified Api. This call returns one page. Use listChannelNamespacesPages to read subsequent pages. */
-      listChannelNamespaces: bindOperation(
-        listChannelNamespacesOperationDefinition,
-      ),
-      /** Lists the data sources for a given API. This call returns one page. Use listDataSourcesPages to read subsequent pages. */
-      listDataSources: bindOperation(listDataSourcesOperationDefinition),
-      /** Lists multiple custom domain names. This call returns one page. Use listDomainNamesPages to read subsequent pages. */
-      listDomainNames: bindOperation(listDomainNamesOperationDefinition),
-      /** List multiple functions. This call returns one page. Use listFunctionsPages to read subsequent pages. */
-      listFunctions: bindOperation(listFunctionsOperationDefinition),
-      /** Lists your GraphQL APIs. This call returns one page. Use listGraphqlApisPages to read subsequent pages. */
-      listGraphqlApis: bindOperation(listGraphqlApisOperationDefinition),
-      /** Lists the resolvers for a given API and type. This call returns one page. Use listResolversPages to read subsequent pages. */
-      listResolvers: bindOperation(listResolversOperationDefinition),
-      /** List the resolvers that are associated with a specific function. This call returns one page. Use listResolversByFunctionPages to read subsequent pages. */
-      listResolversByFunction: bindOperation(
-        listResolversByFunctionOperationDefinition,
-      ),
-      /** Lists the SourceApiAssociationSummary data. This call returns one page. Use listSourceApiAssociationsPages to read subsequent pages. */
-      listSourceApiAssociations: bindOperation(
-        listSourceApiAssociationsOperationDefinition,
-      ),
-      /** Lists the tags for a resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Lists the types for a given API. This call returns one page. Use listTypesPages to read subsequent pages. */
-      listTypes: bindOperation(listTypesOperationDefinition),
-      /** Lists Type objects by the source API association ID. This call returns one page. Use listTypesByAssociationPages to read subsequent pages. */
-      listTypesByAssociation: bindOperation(
-        listTypesByAssociationOperationDefinition,
-      ),
-      /** Creates a list of environmental variables in an API by its ID value. */
-      putGraphqlApiEnvironmentVariables: bindOperation(
-        putGraphqlApiEnvironmentVariablesOperation(),
-      ),
-      /** Creates a new introspection. Returns the introspectionId of the new introspection after its creation. */
-      startDataSourceIntrospection: bindOperation(
-        startDataSourceIntrospectionOperation(),
-      ),
-      /** Adds a new schema to your GraphQL API. */
-      startSchemaCreation: bindOperation(startSchemaCreationOperation()),
-      /** Initiates a merge operation. Returns a status that shows the result of the merge operation. */
-      startSchemaMerge: bindOperation(startSchemaMergeOperation()),
-      /** Tags a resource with user-supplied tags. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Untags a resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates an Api. */
-      updateApi: bindOperation(updateApiOperation()),
-      /** Updates the cache for the GraphQL API. */
-      updateApiCache: bindOperation(updateApiCacheOperation()),
-      /** Updates an API key. You can update the key as long as it's not deleted. */
-      updateApiKey: bindOperation(updateApiKeyOperation()),
-      /** Updates a ChannelNamespace associated with an Api. */
-      updateChannelNamespace: bindOperation(updateChannelNamespaceOperation()),
-      /** Updates a DataSource object. */
-      updateDataSource: bindOperation(updateDataSourceOperation()),
-      /** Updates a custom DomainName object. */
-      updateDomainName: bindOperation(updateDomainNameOperation()),
-      /** Updates a Function object. */
-      updateFunction: bindOperation(updateFunctionOperation()),
-      /** Updates a GraphqlApi object. */
-      updateGraphqlApi: bindOperation(updateGraphqlApiOperation()),
-      /** Updates a Resolver object. */
-      updateResolver: bindOperation(updateResolverOperation()),
-      /** Updates some of the configuration choices of a particular source API association. */
-      updateSourceApiAssociation: bindOperation(
-        updateSourceApiAssociationOperation(),
-      ),
-      /** Updates a Type object. */
-      updateType: bindOperation(updateTypeOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listApiKeysPages: bindOperationPages(listApiKeysOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listApisPages: bindOperationPages(listApisOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listChannelNamespacesPages: bindOperationPages(
-        listChannelNamespacesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDataSourcesPages: bindOperationPages(
-        listDataSourcesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDomainNamesPages: bindOperationPages(
-        listDomainNamesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFunctionsPages: bindOperationPages(listFunctionsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listGraphqlApisPages: bindOperationPages(
-        listGraphqlApisOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listResolversPages: bindOperationPages(listResolversOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listResolversByFunctionPages: bindOperationPages(
-        listResolversByFunctionOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSourceApiAssociationsPages: bindOperationPages(
-        listSourceApiAssociationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTypesPages: bindOperationPages(listTypesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTypesByAssociationPages: bindOperationPages(
-        listTypesByAssociationOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeAppSyncClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(appSyncService);
+  const bindOperationPages = aws.bindOperationPages(appSyncService);
+  const listApiKeysOperationDefinition = listApiKeysOperation();
+  const listApisOperationDefinition = listApisOperation();
+  const listChannelNamespacesOperationDefinition =
+    listChannelNamespacesOperation();
+  const listDataSourcesOperationDefinition = listDataSourcesOperation();
+  const listDomainNamesOperationDefinition = listDomainNamesOperation();
+  const listFunctionsOperationDefinition = listFunctionsOperation();
+  const listGraphqlApisOperationDefinition = listGraphqlApisOperation();
+  const listResolversOperationDefinition = listResolversOperation();
+  const listResolversByFunctionOperationDefinition =
+    listResolversByFunctionOperation();
+  const listSourceApiAssociationsOperationDefinition =
+    listSourceApiAssociationsOperation();
+  const listTypesOperationDefinition = listTypesOperation();
+  const listTypesByAssociationOperationDefinition =
+    listTypesByAssociationOperation();
+  return {
+    /** Maps an endpoint to your custom domain. */
+    associateApi: bindOperation(associateApiOperation()),
+    /** Creates an association between a Merged API and source API using the source API's identifier. */
+    associateMergedGraphqlApi: bindOperation(
+      associateMergedGraphqlApiOperation(),
+    ),
+    /** Creates an association between a Merged API and source API using the Merged API's identifier. */
+    associateSourceGraphqlApi: bindOperation(
+      associateSourceGraphqlApiOperation(),
+    ),
+    /** Creates an Api object. Use this operation to create an AppSync API with your preferred configuration, such as an Event API that provides real-time message publishing and message subscriptions over WebSockets. */
+    createApi: bindOperation(createApiOperation()),
+    /** Creates a cache for the GraphQL API. */
+    createApiCache: bindOperation(createApiCacheOperation()),
+    /** Creates a unique key that you can distribute to clients who invoke your API. */
+    createApiKey: bindOperation(createApiKeyOperation()),
+    /** Creates a ChannelNamespace for an Api. */
+    createChannelNamespace: bindOperation(createChannelNamespaceOperation()),
+    /** Creates a DataSource object. */
+    createDataSource: bindOperation(createDataSourceOperation()),
+    /** Creates a custom DomainName object. */
+    createDomainName: bindOperation(createDomainNameOperation()),
+    /** Creates a Function object. */
+    createFunction: bindOperation(createFunctionOperation()),
+    /** Creates a GraphqlApi object. */
+    createGraphqlApi: bindOperation(createGraphqlApiOperation()),
+    /** Creates a Resolver object. */
+    createResolver: bindOperation(createResolverOperation()),
+    /** Creates a Type object. */
+    createType: bindOperation(createTypeOperation()),
+    /** Deletes an Api object Success means AWS accepted the request. */
+    deleteApi: bindOperation(deleteApiOperation()),
+    /** Deletes an ApiCache object. Success means AWS accepted the request. */
+    deleteApiCache: bindOperation(deleteApiCacheOperation()),
+    /** Deletes an API key. Success means AWS accepted the request. */
+    deleteApiKey: bindOperation(deleteApiKeyOperation()),
+    /** Deletes a ChannelNamespace. Success means AWS accepted the request. */
+    deleteChannelNamespace: bindOperation(deleteChannelNamespaceOperation()),
+    /** Deletes a DataSource object. Success means AWS accepted the request. */
+    deleteDataSource: bindOperation(deleteDataSourceOperation()),
+    /** Deletes a custom DomainName object. Success means AWS accepted the request. */
+    deleteDomainName: bindOperation(deleteDomainNameOperation()),
+    /** Deletes a Function. Success means AWS accepted the request. */
+    deleteFunction: bindOperation(deleteFunctionOperation()),
+    /** Deletes a GraphqlApi object. Success means AWS accepted the request. */
+    deleteGraphqlApi: bindOperation(deleteGraphqlApiOperation()),
+    /** Deletes a Resolver object. Success means AWS accepted the request. */
+    deleteResolver: bindOperation(deleteResolverOperation()),
+    /** Deletes a Type object. Success means AWS accepted the request. */
+    deleteType: bindOperation(deleteTypeOperation()),
+    /** Removes an ApiAssociation object from a custom domain. Success means AWS accepted the request. */
+    disassociateApi: bindOperation(disassociateApiOperation()),
+    /** Deletes an association between a Merged API and source API using the source API's identifier and the association ID. */
+    disassociateMergedGraphqlApi: bindOperation(
+      disassociateMergedGraphqlApiOperation(),
+    ),
+    /** Deletes an association between a Merged API and source API using the Merged API's identifier and the association ID. */
+    disassociateSourceGraphqlApi: bindOperation(
+      disassociateSourceGraphqlApiOperation(),
+    ),
+    /** Evaluates the given code and returns the response. The code definition requirements depend on the specified runtime. For APPSYNC_JS runtimes, the code defines the request and response functions. The request function takes the incoming request after a GraphQL operation is parsed and converts it into a request configuration for the selected data source operation. The response function interprets responses from the data source and maps it to the shape of the GraphQL field output type. */
+    evaluateCode: bindOperation(evaluateCodeOperation()),
+    /** Evaluates a given template and returns the response. The mapping template can be a request or response template. */
+    evaluateMappingTemplate: bindOperation(evaluateMappingTemplateOperation()),
+    /** Flushes an ApiCache object. Success means AWS accepted the request. */
+    flushApiCache: bindOperation(flushApiCacheOperation()),
+    /** Retrieves an Api object. */
+    getApi: bindOperation(getApiOperation()),
+    /** Retrieves an ApiAssociation object. */
+    getApiAssociation: bindOperation(getApiAssociationOperation()),
+    /** Retrieves an ApiCache object. */
+    getApiCache: bindOperation(getApiCacheOperation()),
+    /** Retrieves the channel namespace for a specified Api. */
+    getChannelNamespace: bindOperation(getChannelNamespaceOperation()),
+    /** Retrieves a DataSource object. */
+    getDataSource: bindOperation(getDataSourceOperation()),
+    /** Retrieves the record of an existing introspection. If the retrieval is successful, the result of the instrospection will also be returned. If the retrieval fails the operation, an error message will be returned instead. */
+    getDataSourceIntrospection: bindOperation(
+      getDataSourceIntrospectionOperation(),
+    ),
+    /** Retrieves a custom DomainName object. */
+    getDomainName: bindOperation(getDomainNameOperation()),
+    /** Get a Function. */
+    getFunction: bindOperation(getFunctionOperation()),
+    /** Retrieves a GraphqlApi object. */
+    getGraphqlApi: bindOperation(getGraphqlApiOperation()),
+    /** Retrieves the list of environmental variable key-value pairs associated with an API by its ID value. */
+    getGraphqlApiEnvironmentVariables: bindOperation(
+      getGraphqlApiEnvironmentVariablesOperation(),
+    ),
+    /** Retrieves the introspection schema for a GraphQL API. */
+    getIntrospectionSchema: bindOperation(getIntrospectionSchemaOperation()),
+    /** Retrieves a Resolver object. */
+    getResolver: bindOperation(getResolverOperation()),
+    /** Retrieves the current status of a schema creation operation. */
+    getSchemaCreationStatus: bindOperation(getSchemaCreationStatusOperation()),
+    /** Retrieves a SourceApiAssociation object. */
+    getSourceApiAssociation: bindOperation(getSourceApiAssociationOperation()),
+    /** Retrieves a Type object. */
+    getType: bindOperation(getTypeOperation()),
+    /** Lists the API keys for a given API. This call returns one page. Use listApiKeysPages to read subsequent pages. */
+    listApiKeys: bindOperation(listApiKeysOperationDefinition),
+    /** Lists the APIs in your AppSync account. This call returns one page. Use listApisPages to read subsequent pages. */
+    listApis: bindOperation(listApisOperationDefinition),
+    /** Lists the channel namespaces for a specified Api. This call returns one page. Use listChannelNamespacesPages to read subsequent pages. */
+    listChannelNamespaces: bindOperation(
+      listChannelNamespacesOperationDefinition,
+    ),
+    /** Lists the data sources for a given API. This call returns one page. Use listDataSourcesPages to read subsequent pages. */
+    listDataSources: bindOperation(listDataSourcesOperationDefinition),
+    /** Lists multiple custom domain names. This call returns one page. Use listDomainNamesPages to read subsequent pages. */
+    listDomainNames: bindOperation(listDomainNamesOperationDefinition),
+    /** List multiple functions. This call returns one page. Use listFunctionsPages to read subsequent pages. */
+    listFunctions: bindOperation(listFunctionsOperationDefinition),
+    /** Lists your GraphQL APIs. This call returns one page. Use listGraphqlApisPages to read subsequent pages. */
+    listGraphqlApis: bindOperation(listGraphqlApisOperationDefinition),
+    /** Lists the resolvers for a given API and type. This call returns one page. Use listResolversPages to read subsequent pages. */
+    listResolvers: bindOperation(listResolversOperationDefinition),
+    /** List the resolvers that are associated with a specific function. This call returns one page. Use listResolversByFunctionPages to read subsequent pages. */
+    listResolversByFunction: bindOperation(
+      listResolversByFunctionOperationDefinition,
+    ),
+    /** Lists the SourceApiAssociationSummary data. This call returns one page. Use listSourceApiAssociationsPages to read subsequent pages. */
+    listSourceApiAssociations: bindOperation(
+      listSourceApiAssociationsOperationDefinition,
+    ),
+    /** Lists the tags for a resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Lists the types for a given API. This call returns one page. Use listTypesPages to read subsequent pages. */
+    listTypes: bindOperation(listTypesOperationDefinition),
+    /** Lists Type objects by the source API association ID. This call returns one page. Use listTypesByAssociationPages to read subsequent pages. */
+    listTypesByAssociation: bindOperation(
+      listTypesByAssociationOperationDefinition,
+    ),
+    /** Creates a list of environmental variables in an API by its ID value. */
+    putGraphqlApiEnvironmentVariables: bindOperation(
+      putGraphqlApiEnvironmentVariablesOperation(),
+    ),
+    /** Creates a new introspection. Returns the introspectionId of the new introspection after its creation. */
+    startDataSourceIntrospection: bindOperation(
+      startDataSourceIntrospectionOperation(),
+    ),
+    /** Adds a new schema to your GraphQL API. */
+    startSchemaCreation: bindOperation(startSchemaCreationOperation()),
+    /** Initiates a merge operation. Returns a status that shows the result of the merge operation. */
+    startSchemaMerge: bindOperation(startSchemaMergeOperation()),
+    /** Tags a resource with user-supplied tags. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Untags a resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates an Api. */
+    updateApi: bindOperation(updateApiOperation()),
+    /** Updates the cache for the GraphQL API. */
+    updateApiCache: bindOperation(updateApiCacheOperation()),
+    /** Updates an API key. You can update the key as long as it's not deleted. */
+    updateApiKey: bindOperation(updateApiKeyOperation()),
+    /** Updates a ChannelNamespace associated with an Api. */
+    updateChannelNamespace: bindOperation(updateChannelNamespaceOperation()),
+    /** Updates a DataSource object. */
+    updateDataSource: bindOperation(updateDataSourceOperation()),
+    /** Updates a custom DomainName object. */
+    updateDomainName: bindOperation(updateDomainNameOperation()),
+    /** Updates a Function object. */
+    updateFunction: bindOperation(updateFunctionOperation()),
+    /** Updates a GraphqlApi object. */
+    updateGraphqlApi: bindOperation(updateGraphqlApiOperation()),
+    /** Updates a Resolver object. */
+    updateResolver: bindOperation(updateResolverOperation()),
+    /** Updates some of the configuration choices of a particular source API association. */
+    updateSourceApiAssociation: bindOperation(
+      updateSourceApiAssociationOperation(),
+    ),
+    /** Updates a Type object. */
+    updateType: bindOperation(updateTypeOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listApiKeysPages: bindOperationPages(listApiKeysOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listApisPages: bindOperationPages(listApisOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listChannelNamespacesPages: bindOperationPages(
+      listChannelNamespacesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDataSourcesPages: bindOperationPages(
+      listDataSourcesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDomainNamesPages: bindOperationPages(
+      listDomainNamesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFunctionsPages: bindOperationPages(listFunctionsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGraphqlApisPages: bindOperationPages(
+      listGraphqlApisOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listResolversPages: bindOperationPages(listResolversOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listResolversByFunctionPages: bindOperationPages(
+      listResolversByFunctionOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSourceApiAssociationsPages: bindOperationPages(
+      listSourceApiAssociationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTypesPages: bindOperationPages(listTypesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTypesByAssociationPages: bindOperationPages(
+      listTypesByAssociationOperationDefinition,
+    ),
+  };
+});

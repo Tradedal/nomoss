@@ -1,11 +1,95 @@
 {
   "region": "us-east-1",
+  "registry": {
+    "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1",
+    "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+    "sha256": "8779dc917bb26932cab425504221d7cc937c0771e4d5e829a7295723c0101f01"
+  },
   "relationships": {
     "specification": "refs/aws-cdk-service-spec/sources/OobRelationships/relationships.json",
     "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
     "sha256": "6c650d20b4487e56cd5e8423376d8af0cfa2ff42e1b9dcb02eb7f2edd9935c0e"
   },
+  "managedServices": ["ApplicationAutoScaling"],
   "resources": [
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-applicationautoscaling-scalabletarget.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "b3b0f6b36e35506ea8632ca96dedc1c1315039863b4cfa0766724dc8dabe0fda",
+      "stableOutputsOnUpdate": ["Id", "ScalableTargetARN"],
+      "corrections": [
+        {
+          "id": "scalable-target-tags",
+          "reason": "RegisterScalableTarget accepts a map of tags on creation. TagResource and UntagResource update those tags by ARN.",
+          "op": "add",
+          "path": ["properties", "Tags"],
+          "value": { "type": "object", "additionalProperties": { "type": "string" } }
+        },
+        {
+          "id": "scalable-target-arn",
+          "reason": "RegisterScalableTarget and DescribeScalableTargets return the ARN that identifies a registration across tag updates.",
+          "op": "add",
+          "path": ["properties", "ScalableTargetARN"],
+          "value": { "type": "string" }
+        },
+        {
+          "id": "scalable-target-arn-output",
+          "reason": "AWS assigns the target ARN. The stack saves it to distinguish a new registration for the same resource and dimension.",
+          "op": "replace",
+          "path": ["readOnlyProperties"],
+          "expected": ["/properties/Id"],
+          "value": ["/properties/Id", "/properties/ScalableTargetARN"]
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-applicationautoscaling-scalingpolicy.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "e2a960cd02be4ce7dbb5ffd8be0f05fabf7a3bd23e956dadc290c52495a349f0",
+      "replacementStrategy": "delete_then_create",
+      "stableOutputsOnUpdate": ["Arn"],
+      "corrections": [
+        {
+          "id": "scaling-policy-type",
+          "reason": "A policy for another scaling strategy needs a new configuration. AWS permits only one target tracking policy per metric on a target.",
+          "op": "replace",
+          "path": ["createOnlyProperties"],
+          "expected": ["/properties/PolicyName", "/properties/ServiceNamespace", "/properties/ResourceId", "/properties/ScalableDimension", "/properties/ScalingTargetId"],
+          "value": ["/properties/PolicyName", "/properties/ServiceNamespace", "/properties/ResourceId", "/properties/ScalableDimension", "/properties/ScalingTargetId", "/properties/PolicyType"]
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-opensearchservice-application.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "74d3392e61355ab9de57500f83a8bf03de71e1b8ba16c490feb8d168f12646b1",
+      "corrections": [
+        {
+          "id": "opensearch-application-arn",
+          "reason": "Both input ARNs reference a read-only property. The input and output schemas share definitions.",
+          "op": "copy",
+          "from": ["properties", "Arn"],
+          "path": ["definitions", "Arn"],
+          "expected": { "type": "string", "description": "Amazon Resource Name (ARN) format." }
+        },
+        {
+          "id": "opensearch-application-source-arn",
+          "reason": "The data source uses the same ARN schema as the application.",
+          "op": "replace",
+          "path": ["definitions", "DataSource", "properties", "DataSourceArn", "$ref"],
+          "expected": "#/properties/Arn",
+          "value": "#/definitions/Arn"
+        },
+        {
+          "id": "opensearch-application-identity-center-arn",
+          "reason": "The Identity Center instance uses the same ARN schema as the application.",
+          "op": "replace",
+          "path": ["properties", "IamIdentityCenterOptions", "properties", "IamIdentityCenterInstanceArn", "$ref"],
+          "expected": "#/properties/Arn",
+          "value": "#/definitions/Arn"
+        }
+      ]
+    },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-amplify-app.json",
       "management": {
@@ -497,6 +581,14 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-api.json",
+      "management": {
+        "module": "appsync/api",
+        "export": "AppSyncApiPolicy"
+      },
+      "stableOutputsOnUpdate": [
+        "ApiId",
+        "ApiArn"
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "075daa285ea3ea2daf187bd47c319610266177c3d548007acb6b42f5c0d8520f",
       "corrections": [
@@ -657,59 +749,171 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-apicache.json",
+      "management": {
+        "module": "appsync/apiCache",
+        "export": "AppSyncApiCachePolicy"
+      },
+      "replacementStrategy": "delete_then_create",
+      "corrections": [
+        {
+          "id": "cache-encryption-on-create",
+          "reason": "UpdateApiCache has no encryption options. Each API can have only one cache.",
+          "op": "replace",
+          "path": [
+            "createOnlyProperties"
+          ],
+          "expected": [
+            "/properties/ApiId"
+          ],
+          "value": [
+            "/properties/ApiId",
+            "/properties/AtRestEncryptionEnabled",
+            "/properties/TransitEncryptionEnabled"
+          ]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "7cf3457d8dcb3929eb16695d1efb2055f47aa36e863af18278556235c58fa465"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-apikey.json",
+      "management": {
+        "module": "appsync/apiKey",
+        "export": "AppSyncApiKeyPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "5f740d7d981f6e7a979484e22445df25127e2c73ffebdba201f969e00d750fca",
       "stateSecretOutputKeys": [
-        "ApiKey"
+        "ApiKey",
+        "ApiKeyId",
+        "Arn"
       ]
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-channelnamespace.json",
+      "management": {
+        "module": "appsync/channelNamespace",
+        "export": "AppSyncChannelNamespacePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "020c2e73104a8a6461884c0851ba3395654901eecaf0f0196159105e2e80e1f9"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-datasource.json",
+      "management": {
+        "module": "appsync/dataSource",
+        "export": "AppSyncDataSourcePolicy"
+      },
+      "savedProperties": [
+        "Name"
+      ],
+      "stableOutputsOnUpdate": [
+        "Name",
+        "DataSourceArn"
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "de944995f015d7aec4f72ca00c21ea061ab40e2ace6889d5f15cb38ff008df5d"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-domainname.json",
+      "management": {
+        "module": "appsync/domainName",
+        "export": "AppSyncDomainNamePolicy"
+      },
+      "replacementStrategy": "delete_then_create",
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "d4c41d6f0f2c33cc1ee216e2ae0f8e5315c6ec70193ba9a66d872fc2f7f8fd60"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-domainnameapiassociation.json",
+      "management": {
+        "module": "appsync/domainNameApiAssociation",
+        "export": "AppSyncDomainNameApiAssociationPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "68b7b5efc01b5cab203493726aaf5dd06aa35a5eea0a72468e631b514ada17fe"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-functionconfiguration.json",
+      "management": {
+        "module": "appsync/functionConfiguration",
+        "export": "AppSyncFunctionConfigurationPolicy"
+      },
+      "stableOutputsOnUpdate": [
+        "FunctionId",
+        "FunctionArn"
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "995714845a909dfd0268414b5771d64885cb3a8a0dba9c2069efceb2e4577b21"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-graphqlapi.json",
+      "management": {
+        "module": "appsync/graphQLApi",
+        "export": "AppSyncGraphQLApiPolicy"
+      },
+      "stableOutputsOnUpdate": [
+        "ApiId",
+        "Arn"
+      ],
+      "corrections": [
+        {
+          "id": "graphql-api-creation-options",
+          "reason": "UpdateGraphqlApi cannot change the visibility or turn a standalone API into a merged API.",
+          "op": "add",
+          "path": [
+            "createOnlyProperties"
+          ],
+          "value": [
+            "/properties/Visibility",
+            "/properties/ApiType"
+          ]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c2bac0c45abfeb10771b7e37db2eecd46f871cf631b72a40d2f6be582224feff"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-graphqlschema.json",
+      "management": {
+        "module": "appsync/graphQLSchema",
+        "export": "AppSyncGraphQLSchemaPolicy"
+      },
+      "stableOutputsOnUpdate": [
+        "Id"
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "05b674d3d5b516a19df6c8bd625e82404940831e5c8b2d73a962fa92ae287b98"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-resolver.json",
+      "management": {
+        "module": "appsync/resolver",
+        "export": "AppSyncResolverPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "5a86889fe501bcece6b16486d9c1f428f9dc9fff6007cdbb41860ca914b1db34"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-sourceapiassociation.json",
+      "management": {
+        "module": "appsync/sourceApiAssociation",
+        "export": "AppSyncSourceApiAssociationPolicy"
+      },
+      "corrections": [
+        {
+          "id": "require-both-apis",
+          "reason": "AssociateSourceGraphqlApi needs both the source and merged API identifiers.",
+          "op": "add",
+          "path": [
+            "required"
+          ],
+          "value": [
+            "SourceApiIdentifier",
+            "MergedApiIdentifier"
+          ]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "afaae94ee54b360e661672fc11f488f1cfa4647b6496bbde8d562dd8e079c510"
     },
@@ -2094,6 +2298,25 @@
       ]
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-athena-namedquery.json",
+      "management": {
+        "module": "athena/namedQuery",
+        "export": "AthenaNamedQueryPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "3716fdf69fcbb2eebdb114a2e2f849382a1b06ff3fa25a513352daeb98d48ced"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-athena-preparedstatement.json",
+      "management": {
+        "module": "athena/preparedStatement",
+        "export": "AthenaPreparedStatementPolicy"
+      },
+      "stableOutputsOnUpdate": ["StatementName", "WorkGroup"],
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "f88d71b4cecf18410e12c36e79cee3bf8c333490dbcdc058810f96c6bfea7cd7"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-athena-workgroup.json",
       "management": {
         "module": "athena/workGroup",
@@ -2337,6 +2560,24 @@
       "sha256": "6c4bdaf68dc379e8ccdbc9d4f81616f6e3522a601322fe4b6b8337c2c7a08ca6"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-networkacl.json",
+      "management": {
+        "module": "ec2/networkAcl",
+        "export": "NetworkAclPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "973c81f3d411490b57c13058850fb0431c113c4497bdb627e2accfa343cd6910"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-networkaclentry.json",
+      "management": {
+        "module": "ec2/networkAclEntry",
+        "export": "NetworkAclEntryPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "7b9f175bb2634ab70942385c164d32be13089dd16d15e2247b52eb38024ea7d3"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-route.json",
       "management": {
         "module": "ec2/route",
@@ -2389,6 +2630,15 @@
       },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "0a098354c0e16766e1639575a6f574ffe7b706c13e2b759db2aca10a6fc5d7d7"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-subnetnetworkaclassociation.json",
+      "management": {
+        "module": "ec2/subnetNetworkAclAssociation",
+        "export": "SubnetNetworkAclAssociationPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "ad6a85efe8d975e3636a697a3a0e9e7e2429b0c8ec84baee4c48b0c47c47ab39"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-subnetroutetableassociation.json",
@@ -2942,6 +3192,54 @@
       "sha256": "710444fd7b8bf47f89606809b0af4b2a9f7b6a87ff2a7bfc611b8f5b2c52794b"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-efs-filesystem.json",
+      "management": { "module": "efs/fileSystem", "export": "EfsFileSystemPolicy" },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "9a770af95ff660018ea3c3769ff1dd48742e37f1b85492a1c2e899e01bfaf78d"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-efs-mounttarget.json",
+      "replacementStrategy": "delete_then_create",
+      "management": { "module": "efs/mountTarget", "export": "EfsMountTargetPolicy" },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "a025464dcc8e8131937e6f8d40796178e9451ba56477af951d38bc28d212b571"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-efs-accesspoint.json",
+      "management": { "module": "efs/accessPoint", "export": "EfsAccessPointPolicy" },
+      "corrections": [
+        {
+          "id": "select-access-point-creation-info-under-root-directory",
+          "reason": "The Registry declares CreationInfo only under RootDirectory. A change to any field in RootDirectory or PosixUser replaces the access point.",
+          "op": "replace",
+          "path": ["createOnlyProperties"],
+          "expected": [
+            "/properties/FileSystemId",
+            "/properties/ClientToken",
+            "/properties/CreationInfo",
+            "/properties/CreationInfo/OwnerUid",
+            "/properties/CreationInfo/OwnerGid",
+            "/properties/CreationInfo/Permissions",
+            "/properties/PosixUser",
+            "/properties/PosixUser/Uid",
+            "/properties/PosixUser/Gid",
+            "/properties/PosixUser/SecondaryGids",
+            "/properties/RootDirectory",
+            "/properties/RootDirectory/Path",
+            "/properties/RootDirectory/CreationInfo"
+          ],
+          "value": [
+            "/properties/FileSystemId",
+            "/properties/ClientToken",
+            "/properties/PosixUser",
+            "/properties/RootDirectory"
+          ]
+        }
+      ],
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "3b2f85274b3a7bdf20daeccb80e627207145cef3463220aa40d6f09b5dbe170c"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbclusterparametergroup.json",
       "management": {
         "module": "rds/parameterGroup",
@@ -3048,6 +3346,75 @@
     }
   ],
   "relationshipOverrides": {
+    "AWS::ApplicationAutoScaling::ScalingPolicy": {
+      "relationships": {
+        "ScalingTargetId": [
+          { "cloudformationType": "AWS::ApplicationAutoScaling::ScalableTarget", "propertyPath": "/properties/Id" }
+        ]
+      }
+    },
+    "AWS::AppSync::GraphQLApi": {
+      "relationships": {
+        "UserPoolConfig/AppIdClientRegex": [
+          { "cloudformationType": "AWS::Cognito::UserPoolClient", "propertyPath": "/properties/ClientId" }
+        ],
+        "MergedApiExecutionRoleArn": [
+          { "cloudformationType": "AWS::IAM::Role", "propertyPath": "/properties/Arn" }
+        ]
+      }
+    },
+    "AWS::AppSync::DomainName": {
+      "relationships": {
+        "CertificateArn": [
+          { "cloudformationType": "AWS::CertificateManager::Certificate", "propertyPath": "/properties/Id" }
+        ]
+      }
+    },
+    "AWS::AppSync::Resolver": {
+      "relationships": {
+        "ApiId": [
+          { "cloudformationType": "AWS::AppSync::GraphQLApi", "propertyPath": "/properties/ApiId" },
+          { "cloudformationType": "AWS::AppSync::GraphQLSchema", "propertyPath": "/properties/Id" }
+        ]
+      }
+    },
+    "AWS::AppSync::ApiCache": {
+      "relationships": {
+        "ApiId": [
+          {
+            "cloudformationType": "AWS::AppSync::GraphQLApi",
+            "propertyPath": "/properties/ApiId"
+          }
+        ]
+      }
+    },
+    "AWS::AppSync::SourceApiAssociation": {
+      "relationships": {
+        "SourceApiIdentifier": [
+          { "cloudformationType": "AWS::AppSync::GraphQLSchema", "propertyPath": "/properties/Id" },
+          {
+            "cloudformationType": "AWS::AppSync::GraphQLApi",
+            "propertyPath": "/properties/ApiId"
+          }
+        ],
+        "MergedApiIdentifier": [
+          {
+            "cloudformationType": "AWS::AppSync::GraphQLApi",
+            "propertyPath": "/properties/ApiId"
+          }
+        ]
+      }
+    },
+    "AWS::EC2::NetworkAclEntry": {
+      "relationships": {
+        "NetworkAclId": [
+          {
+            "cloudformationType": "AWS::EC2::NetworkAcl",
+            "propertyPath": "/properties/Id"
+          }
+        ]
+      }
+    },
     "AWS::Events::EventBusPolicy": {
       "relationships": {
         "EventBusName": [
@@ -3390,6 +3757,12 @@
     },
     "AWS::AppSync::ChannelNamespace": {
       "relationships": {
+        "HandlerConfigs/OnPublish/Integration/DataSourceName": [
+          { "cloudformationType": "AWS::AppSync::DataSource", "propertyPath": "/properties/Name" }
+        ],
+        "HandlerConfigs/OnSubscribe/Integration/DataSourceName": [
+          { "cloudformationType": "AWS::AppSync::DataSource", "propertyPath": "/properties/Name" }
+        ],
         "ApiId": [
           {
             "cloudformationType": "AWS::AppSync::Api",

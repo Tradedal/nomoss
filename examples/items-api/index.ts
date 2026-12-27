@@ -1,6 +1,7 @@
 import {
   AwsEnvironment,
   type AwsResolvedEnvironment,
+  publicHostedZoneId,
 } from "@nomoss/aws-provider";
 import { AWSApi } from "@nomoss/aws-provider/resources/apigatewayv2/api";
 import { AWSApiMapping } from "@nomoss/aws-provider/resources/apigatewayv2/apimapping";
@@ -22,16 +23,10 @@ import { AWSRole } from "@nomoss/aws-provider/resources/iam/role";
 import { AWSFunction } from "@nomoss/aws-provider/resources/lambda/function";
 import { AWSLogGroup } from "@nomoss/aws-provider/resources/logs/loggroup";
 import { AWSRecordSet } from "@nomoss/aws-provider/resources/route53/recordset";
-import { AwsAccountId } from "@nomoss/aws-sdk-core/model";
-import { Config, Console, Context, Data, Effect, Layer } from "effect";
+import { makeRoute53Client } from "@nomoss/aws-sdk/route-53";
+import { Config, Console, Context, Effect, Layer } from "effect";
 import { ResourceStackOperations } from "nomoss/core";
 import { bundleHandler, routes as itemRoutes, workload } from "./workload.js";
-
-class UnexpectedItemsAccount extends Data.TaggedError(
-  "UnexpectedItemsAccount",
-)<{
-  readonly message: string;
-}> {}
 
 const application = Effect.fn("Items.application")(function* (
   name: string,
@@ -351,8 +346,8 @@ const ItemsTarget = Context.Service<AwsResolvedEnvironment>(
 );
 
 /**
- * The Items API checks the deployment account before deletion as well as
- * creation. Deletion reads saved state and skips the resource declaration.
+ * Deletion reads saved state and skips the resource declaration. Resolve
+ * the active AWS principal here so deletion also uses the selected credentials.
  *
  * @see ../../refs/effect/packages/effect/src/Layer.ts (Layer.effect)
  */
@@ -360,22 +355,9 @@ export const itemsTarget = Layer.effect(
   ItemsTarget,
   Effect.gen(function* () {
     yield* Config.NonEmptyString("ITEMS_STACK");
-    const account = yield* Config.schema(AwsAccountId, "ITEMS_ACCOUNT");
-    const region = yield* Config.NonEmptyString("AWS_REGION").pipe(
-      Config.withDefault(workload.region),
-    );
     const environment = yield* AwsEnvironment;
-    const aws = yield* environment.resolve();
 
-    yield* new UnexpectedItemsAccount({
-      message: "Select the configured AWS account and region.",
-    }).pipe(
-      Effect.when(
-        Effect.succeed(account !== aws.account || aws.region !== region),
-      ),
-    );
-
-    return aws;
+    return yield* environment.resolve();
   }),
 );
 
@@ -383,7 +365,8 @@ export const itemsStack = {
   name: stackName,
   resources: Effect.gen(function* () {
     const domain = yield* Config.NonEmptyString("ITEMS_DOMAIN");
-    const zone = yield* Config.NonEmptyString("ITEMS_ZONE_ID");
+    const zoneName = yield* Config.NonEmptyString("ITEMS_ZONE_NAME");
+    const zone = yield* publicHostedZoneId(yield* makeRoute53Client, zoneName);
     const path = yield* Config.NonEmptyString("ITEMS_PATH").pipe(
       Config.withDefault("/items"),
     );

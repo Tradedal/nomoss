@@ -10,17 +10,16 @@ The [stack](index.ts) gives each of the [five routes](workload.ts) its own Lambd
 
 Complete the [repository setup](../../docs/cli/stack-commands.md#repository-setup) and install the AWS CLI, curl and jq. Choose a sandbox with a public Route 53 hosted zone. The deployment creates billable resources. Your profile needs permission to manage the resources in the plan and administer the example Cognito pool.
 
-Replace the sample values with the sandbox account, region, hosted zone ID and an unused hostname in that zone. Keep the same stack name and directory through deletion.
+Select the [AWS credentials and region](../../docs/development/testing.md#aws-workflow-tests) for your sandbox. Use the name of your public zone and an unused hostname in that zone. Keep the same credentials, region, stack name and working directory through deletion.
 
 ```sh
-export AWS_PROFILE=your-sandbox AWS_REGION=us-east-1
-export ITEMS_ACCOUNT=123456789012 ITEMS_ZONE_ID=ZEXAMPLE
+export ITEMS_ZONE_NAME=example.org
 export ITEMS_STACK=notebook-demo ITEMS_DOMAIN=notebook.example.org
 export ITEMS_PATH=/items
 yarn nomoss items-api diff
 ```
 
-When you run `diff`, Nomoss checks the AWS account and region and bundles the Lambda handler. Check that the plan lists the certificate and DNS record for the hostname you chose. If the account, region or hostname differs from your sandbox settings, correct the settings before you deploy.
+Nomoss looks up the public zone by name and bundles the Lambda handler before it shows the plan. Check that the certificate and DNS record use the hostname you chose.
 
 ## Deploy the API
 

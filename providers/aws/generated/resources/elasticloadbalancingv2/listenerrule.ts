@@ -170,7 +170,7 @@ const RedirectConfig = Schema.Struct({
   }),
 }).annotate({
   description:
-    'Information about a redirect action.\n A URI consists of the following components: protocol://hostname:port/path?query. You must modify at least one of the following components to avoid a redirect loop: protocol, hostname, port, or path. Any components that you do not modify retain their original values.\n You can reuse URI components using the following reserved keywords:\n  +  #{protocol}\n  +  #{host}\n  +  #{port}\n  +  #{path} (the leading "/" is removed)\n  +  #{query}\n  \n For example, you can change the path to "/new/#{path}", the hostname to "example.#{host}", or the query to "#{query}&value=xyz".',
+    'Information about a redirect action.\n A URI consists of the following components: protocol://hostname:port/path?query. You must modify at least one of the following components to avoid a redirect loop: protocol, hostname, port, or path. Any components that you do not modify retain their original values.\n You can reuse URI components using the following reserved keywords:\n  +  #{protocol}\n  +  #{host}\n  +  #{port}\n  +  #{path} (the leading "/" is removed)\n  +  #{query}\n\n For example, you can change the path to "/new/#{path}", the hostname to "example.#{host}", or the query to "#{query}&value=xyz".',
   identifier: "RedirectConfig",
 });
 
@@ -246,10 +246,6 @@ const ForwardConfig = Schema.Struct({
 
 const AuthenticateOidcConfig = Schema.Union([
   Schema.Struct({
-    ClientSecret: Schema.String.annotate({
-      description:
-        "The OAuth 2.0 client secret. This parameter is required if you are creating a rule. If you are modifying a rule, you can omit this parameter if you set ``UseExistingClientSecret`` to true.",
-    }),
     OnUnauthenticatedRequest: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -275,6 +271,10 @@ const AuthenticateOidcConfig = Schema.Union([
     Issuer: Schema.String.annotate({
       description:
         "The OIDC issuer identifier of the IdP. This must be a full URL, including the HTTPS protocol, the domain, and the path.",
+    }),
+    ClientSecret: Schema.String.annotate({
+      description:
+        "The OAuth 2.0 client secret. This parameter is required if you are creating a rule. If you are modifying a rule, you can omit this parameter if you set ``UseExistingClientSecret`` to true.",
     }),
     UserInfoEndpoint: Schema.String.annotate({
       description:
@@ -318,10 +318,6 @@ const AuthenticateOidcConfig = Schema.Union([
       "Specifies information required using an identity provide (IdP) that is compliant with OpenID Connect (OIDC) to authenticate users.",
   }),
   Schema.Struct({
-    UseExistingClientSecret: Schema.Boolean.annotate({
-      description:
-        "Indicates whether to use the existing client secret when modifying a rule. If you are creating a rule, you can omit this parameter or set it to false.",
-    }),
     OnUnauthenticatedRequest: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -371,6 +367,10 @@ const AuthenticateOidcConfig = Schema.Union([
           "The name of the cookie used to maintain session information. The default is AWSELBAuthSessionCookie.",
       }),
     ),
+    UseExistingClientSecret: Schema.Boolean.annotate({
+      description:
+        "Indicates whether to use the existing client secret when modifying a rule. If you are creating a rule, you can omit this parameter or set it to false.",
+    }),
     AuthenticationRequestExtraParams: Schema.optionalKey(
       Schema.Record(
         Schema.String.check(resourcePattern_1),
@@ -557,7 +557,7 @@ const RuleCondition = Schema.Struct({
   Field: Schema.optionalKey(
     Schema.String.annotate({
       description:
-        "The field in the HTTP request. The following are the possible values:\n  +   ``http-header`` \n  +   ``http-request-method`` \n  +   ``host-header`` \n  +   ``path-pattern`` \n  +   ``query-string`` \n  +   ``source-ip``",
+        "The field in the HTTP request. The following are the possible values:\n  +   ``http-header``\n  +   ``http-request-method``\n  +   ``host-header``\n  +   ``path-pattern``\n  +   ``query-string``\n  +   ``source-ip``",
     }),
   ),
   RegexValues: Schema.optionalKey(ListOfStrings),
@@ -609,14 +609,14 @@ const RewriteConfigObject = Schema.Struct({
 const Transform = Schema.Union(
   [
     Schema.Struct({
-      HostHeaderRewriteConfig: RewriteConfigObject,
       Type: Schema.String.annotate({ description: "" }),
+      HostHeaderRewriteConfig: RewriteConfigObject,
       UrlRewriteConfig: Schema.optionalKey(RewriteConfigObject),
     }).annotate({ description: "" }),
     Schema.Struct({
-      UrlRewriteConfig: RewriteConfigObject,
       Type: Schema.String.annotate({ description: "" }),
       HostHeaderRewriteConfig: Schema.optionalKey(RewriteConfigObject),
+      UrlRewriteConfig: RewriteConfigObject,
     }).annotate({ description: "" }),
   ],
   { mode: "oneOf" },
@@ -719,10 +719,6 @@ const ForwardConfig_1 = Schema.Struct({
 
 const AuthenticateOidcConfig_1 = Schema.Union([
   Schema.Struct({
-    ClientSecret: Schema.String.annotate({
-      description:
-        "The OAuth 2.0 client secret. This parameter is required if you are creating a rule. If you are modifying a rule, you can omit this parameter if you set ``UseExistingClientSecret`` to true.",
-    }),
     OnUnauthenticatedRequest: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -748,6 +744,10 @@ const AuthenticateOidcConfig_1 = Schema.Union([
     Issuer: Schema.String.annotate({
       description:
         "The OIDC issuer identifier of the IdP. This must be a full URL, including the HTTPS protocol, the domain, and the path.",
+    }),
+    ClientSecret: Schema.String.annotate({
+      description:
+        "The OAuth 2.0 client secret. This parameter is required if you are creating a rule. If you are modifying a rule, you can omit this parameter if you set ``UseExistingClientSecret`` to true.",
     }),
     UserInfoEndpoint: Schema.String.annotate({
       description:
@@ -786,10 +786,6 @@ const AuthenticateOidcConfig_1 = Schema.Union([
       "Specifies information required using an identity provide (IdP) that is compliant with OpenID Connect (OIDC) to authenticate users.",
   }),
   Schema.Struct({
-    UseExistingClientSecret: Schema.Boolean.annotate({
-      description:
-        "Indicates whether to use the existing client secret when modifying a rule. If you are creating a rule, you can omit this parameter or set it to false.",
-    }),
     OnUnauthenticatedRequest: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -839,6 +835,10 @@ const AuthenticateOidcConfig_1 = Schema.Union([
           "The name of the cookie used to maintain session information. The default is AWSELBAuthSessionCookie.",
       }),
     ),
+    UseExistingClientSecret: Schema.Boolean.annotate({
+      description:
+        "Indicates whether to use the existing client secret when modifying a rule. If you are creating a rule, you can omit this parameter or set it to false.",
+    }),
     AuthenticationRequestExtraParams: Schema.optionalKey(
       Schema.Record(
         Schema.String.check(resourcePattern_1),

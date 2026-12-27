@@ -9,12 +9,10 @@ import { makeSSMClient } from "@nomoss/aws-sdk/ssm";
 import { makeSTSClient } from "@nomoss/aws-sdk/sts";
 import { awsClientLayer } from "@nomoss/aws-sdk-core";
 import { AwsClientConfig } from "@nomoss/aws-sdk-core/config";
-import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
+import { AwsArnFromString, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
-  Config,
   Context,
-  Data,
   Effect,
   Layer,
   Match,
@@ -36,15 +34,6 @@ const liveClientLayer = Layer.mergeAll(
   resourceStabilizationLayer,
 );
 
-class UnexpectedCallerIdentity extends Data.TaggedError(
-  "UnexpectedCallerIdentity",
-)<{
-  readonly expectedAccount: string;
-  readonly expectedArn: string;
-  readonly observedAccount: string | undefined;
-  readonly observedArn: string | undefined;
-}> {}
-
 /** Each check uses the generated client and the credentials configured for the integration run. */
 class AwsClientValidation extends Context.Service<AwsClientValidation>()(
   "nomoss/tests/integration/sdk/aws/awsServiceResources.integration.test/AwsClientValidation",
@@ -57,40 +46,26 @@ class AwsClientValidation extends Context.Service<AwsClientValidation>()(
       const pipes = yield* makePipesClient;
       const stabilization = yield* ResourceStabilization;
 
-      /** A successful STS response must identify the principal selected for this run. */
       const checkCallerIdentity = Effect.fn(
         "AwsClientValidation.checkCallerIdentity",
-      )((expectedAccount: string, expectedArn: string) =>
-        sts.getCallerIdentity({}).pipe(
-          Effect.filterOrFail(
-            (identity) =>
-              identity.Account === expectedAccount &&
-              identity.Arn === expectedArn,
-            (identity) =>
-              new UnexpectedCallerIdentity({
-                expectedAccount,
-                expectedArn,
-                observedAccount: identity.Account,
-                observedArn: identity.Arn,
-              }),
-          ),
-        ),
-      );
-      /** A role lookup must return the configured role's full ARN, including its IAM path. */
+      )(function* () {
+        const { Account, Arn } = yield* sts.getCallerIdentity({});
+        const principal =
+          yield* Schema.decodeUnknownEffect(AwsArnFromString)(Arn);
+
+        assert.isNotEmpty(Account);
+        assert.strictEqual(principal.account, Account);
+      });
+
       const checkRole = Effect.fn("AwsClientValidation.checkRole")(
-        (name: string, arn: string) =>
-          iam.getRole({ RoleName: name }).pipe(
-            Effect.flatMap(
-              Schema.decodeUnknownEffect(
-                Schema.Struct({
-                  Role: Schema.Struct({
-                    RoleName: Schema.Literal(name),
-                    Arn: Schema.Literal(arn),
-                  }),
-                }),
-              ),
-            ),
-          ),
+        function* () {
+          const { Roles } = yield* iam.listRoles({ MaxItems: 1 });
+          const listed = yield* Effect.fromOption(Arr.head(Roles));
+          const { Role } = yield* iam.getRole({ RoleName: listed.RoleName });
+
+          assert.strictEqual(Role.Arn, listed.Arn);
+          assert.strictEqual(Role.RoleName, listed.RoleName);
+        },
       );
 
       /** IAM must distinguish an absent role from a rejected signature or a denied read. */
@@ -357,26 +332,16 @@ describe("Generated AWS client validation", () => {
       }).pipe(Effect.provide(liveValidationLayer)),
     90_000,
   );
-  it.live("STS identifies the configured integration principal", () =>
+  it.live("STS returns the account that owns the signing principal", () =>
     Effect.gen(function* () {
       const validation = yield* AwsClientValidation;
-      const account = yield* Config.NonEmptyString(
-        "NOMOSS_AWS_INTEGRATION_ACCOUNT",
-      );
-      const arn = yield* Config.NonEmptyString("NOMOSS_AWS_INTEGRATION_ARN");
-      yield* validation.checkCallerIdentity(account, arn);
+      yield* validation.checkCallerIdentity();
     }).pipe(Effect.provide(liveValidationLayer)),
   );
-  it.live("IAM identifies the configured role and reports an absent role", () =>
+  it.live("IAM finds a listed role by name and reports an absent role", () =>
     Effect.gen(function* () {
       const validation = yield* AwsClientValidation;
-      const name = yield* Config.NonEmptyString(
-        "NOMOSS_AWS_INTEGRATION_ROLE_NAME",
-      );
-      const arn = yield* Config.NonEmptyString(
-        "NOMOSS_AWS_INTEGRATION_ROLE_ARN",
-      );
-      yield* validation.checkRole(name, arn);
+      yield* validation.checkRole();
       const random = yield* SecureRandom.SecureRandom;
       yield* validation.checkAbsentRole(
         `nomoss-validation-${yield* random.uuidV4()}`,

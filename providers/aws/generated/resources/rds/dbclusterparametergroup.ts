@@ -68,7 +68,7 @@ export const AWSDBClusterParameterGroupPropsSchema = annotateResourceSchema(
     }),
     Family: Schema.String.annotate({
       description:
-        'The DB cluster parameter group family name. A DB cluster parameter group can be associated with one and only one DB cluster parameter group family, and can be applied only to a DB cluster running a database engine and engine version compatible with that DB cluster parameter group family.\n  *Aurora MySQL* \n Example: ``aurora-mysql5.7``, ``aurora-mysql8.0``\n  *Aurora PostgreSQL* \n Example: ``aurora-postgresql14``\n  *RDS for MySQL* \n Example: ``mysql8.0``\n  *RDS for PostgreSQL* \n Example: ``postgres13``\n To list all of the available parameter group families for a DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine <engine>`` \n For example, to list all of the available parameter group families for the Aurora PostgreSQL DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine aurora-postgresql`` \n  The output contains duplicates.\n  The following are the valid DB engine values:\n  +   ``aurora-mysql`` \n  +   ``aurora-postgresql`` \n  +   ``mysql`` \n  +   ``postgres``',
+        'The DB cluster parameter group family name. A DB cluster parameter group can be associated with one and only one DB cluster parameter group family, and can be applied only to a DB cluster running a database engine and engine version compatible with that DB cluster parameter group family.\n  *Aurora MySQL*\n Example: ``aurora-mysql5.7``, ``aurora-mysql8.0``\n  *Aurora PostgreSQL*\n Example: ``aurora-postgresql14``\n  *RDS for MySQL*\n Example: ``mysql8.0``\n  *RDS for PostgreSQL*\n Example: ``postgres13``\n To list all of the available parameter group families for a DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine <engine>``\n For example, to list all of the available parameter group families for the Aurora PostgreSQL DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine aurora-postgresql``\n  The output contains duplicates.\n  The following are the valid DB engine values:\n  +   ``aurora-mysql``\n  +   ``aurora-postgresql``\n  +   ``mysql``\n  +   ``postgres``',
     }),
     Parameters: Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
       description:
@@ -77,7 +77,7 @@ export const AWSDBClusterParameterGroupPropsSchema = annotateResourceSchema(
     DBClusterParameterGroupName: Schema.optionalKey(
       Schema.String.annotate({
         description:
-          "The name of the DB cluster parameter group.\n Constraints:\n  +  Must not match the name of an existing DB cluster parameter group.\n  \n  This value is stored as a lowercase string.",
+          "The name of the DB cluster parameter group.\n Constraints:\n  +  Must not match the name of an existing DB cluster parameter group.\n\n  This value is stored as a lowercase string.",
       }).check(resourcePattern_1),
     ),
     Tags: Schema.optionalKey(ResourceInputItems),
@@ -92,7 +92,7 @@ export const AWSDBClusterParameterGroupOutputsSchema = Schema.Struct({
   DBClusterParameterGroupName: Schema.optionalKey(
     Schema.String.annotate({
       description:
-        "The name of the DB cluster parameter group.\n Constraints:\n  +  Must not match the name of an existing DB cluster parameter group.\n  \n  This value is stored as a lowercase string.",
+        "The name of the DB cluster parameter group.\n Constraints:\n  +  Must not match the name of an existing DB cluster parameter group.\n\n  This value is stored as a lowercase string.",
     }).check(resourcePattern_1),
   ),
 });
@@ -106,7 +106,7 @@ export const AWSDBClusterParameterGroupRequestSchema = Schema.Struct({
   }),
   Family: Schema.String.annotate({
     description:
-      'The DB cluster parameter group family name. A DB cluster parameter group can be associated with one and only one DB cluster parameter group family, and can be applied only to a DB cluster running a database engine and engine version compatible with that DB cluster parameter group family.\n  *Aurora MySQL* \n Example: ``aurora-mysql5.7``, ``aurora-mysql8.0``\n  *Aurora PostgreSQL* \n Example: ``aurora-postgresql14``\n  *RDS for MySQL* \n Example: ``mysql8.0``\n  *RDS for PostgreSQL* \n Example: ``postgres13``\n To list all of the available parameter group families for a DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine <engine>`` \n For example, to list all of the available parameter group families for the Aurora PostgreSQL DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine aurora-postgresql`` \n  The output contains duplicates.\n  The following are the valid DB engine values:\n  +   ``aurora-mysql`` \n  +   ``aurora-postgresql`` \n  +   ``mysql`` \n  +   ``postgres``',
+      'The DB cluster parameter group family name. A DB cluster parameter group can be associated with one and only one DB cluster parameter group family, and can be applied only to a DB cluster running a database engine and engine version compatible with that DB cluster parameter group family.\n  *Aurora MySQL*\n Example: ``aurora-mysql5.7``, ``aurora-mysql8.0``\n  *Aurora PostgreSQL*\n Example: ``aurora-postgresql14``\n  *RDS for MySQL*\n Example: ``mysql8.0``\n  *RDS for PostgreSQL*\n Example: ``postgres13``\n To list all of the available parameter group families for a DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine <engine>``\n For example, to list all of the available parameter group families for the Aurora PostgreSQL DB engine, use the following command:\n  ``aws rds describe-db-engine-versions --query "DBEngineVersions[].DBParameterGroupFamily" --engine aurora-postgresql``\n  The output contains duplicates.\n  The following are the valid DB engine values:\n  +   ``aurora-mysql``\n  +   ``aurora-postgresql``\n  +   ``mysql``\n  +   ``postgres``',
   }),
   Parameters: Schema.Record(
     Schema.String,
@@ -118,7 +118,7 @@ export const AWSDBClusterParameterGroupRequestSchema = Schema.Struct({
   DBClusterParameterGroupName: Schema.optionalKey(
     Schema.String.annotate({
       description:
-        "The name of the DB cluster parameter group.\n Constraints:\n  +  Must not match the name of an existing DB cluster parameter group.\n  \n  This value is stored as a lowercase string.",
+        "The name of the DB cluster parameter group.\n Constraints:\n  +  Must not match the name of an existing DB cluster parameter group.\n\n  This value is stored as a lowercase string.",
     }).check(resourcePattern_1),
   ),
   Tags: Schema.optionalKey(ResourceInputItems),

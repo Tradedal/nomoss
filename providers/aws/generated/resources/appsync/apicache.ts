@@ -7,19 +7,10 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-const ResourceInputProperties = Schema.Struct({
-  Type: Schema.String,
-  TransitEncryptionEnabled: Schema.optionalKey(Schema.Boolean),
-  HealthMetricsConfig: Schema.optionalKey(Schema.String),
-  AtRestEncryptionEnabled: Schema.optionalKey(Schema.Boolean),
-  ApiId: Schema.String,
-  ApiCachingBehavior: Schema.String,
-  Ttl: Schema.Finite,
-});
 
 export type AWSApiCacheProps = typeof AWSApiCachePropsSchema.Type;
 
@@ -30,14 +21,46 @@ export const AWSApiCacheResourceSchema = ResourceSchemaAnnotationSchema.make({
   operation: "create",
   stateSecretOutputKeys: [],
   replacement: {
-    order: "createBeforeDestroy",
-    properties: [["ApiId"]],
+    order: "destroyBeforeCreate",
+    properties: [
+      ["ApiId"],
+      ["AtRestEncryptionEnabled"],
+      ["TransitEncryptionEnabled"],
+    ],
   },
   primaryIdentifier: ["/properties/Id"],
 });
 
 export const AWSApiCachePropsSchema = annotateResourceSchema(
-  ResourceInputProperties,
+  Schema.Struct({
+    Type: Schema.String,
+    TransitEncryptionEnabled: Schema.optionalKey(Schema.Boolean),
+    HealthMetricsConfig: Schema.optionalKey(Schema.String),
+    AtRestEncryptionEnabled: Schema.optionalKey(Schema.Boolean),
+    ApiId: Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("appsync"),
+            resource: Schema.Literal("graphqlapi"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["ApiId"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String,
+    ]),
+    ApiCachingBehavior: Schema.String,
+    Ttl: Schema.Finite,
+  }),
   AWSApiCacheResourceSchema,
 );
 
@@ -49,7 +72,15 @@ export const AWSApiCacheOutputsSchema = Schema.Struct({
 
 export type AWSApiCacheRequest = typeof AWSApiCacheRequestSchema.Type;
 
-export const AWSApiCacheRequestSchema = ResourceInputProperties;
+export const AWSApiCacheRequestSchema = Schema.Struct({
+  Type: Schema.String,
+  TransitEncryptionEnabled: Schema.optionalKey(Schema.Boolean),
+  HealthMetricsConfig: Schema.optionalKey(Schema.String),
+  AtRestEncryptionEnabled: Schema.optionalKey(Schema.Boolean),
+  ApiId: Schema.String,
+  ApiCachingBehavior: Schema.String,
+  Ttl: Schema.Finite,
+});
 
 /**
  * The AWSApiCacheResourceTypeSchema schema rejects a graph entry
