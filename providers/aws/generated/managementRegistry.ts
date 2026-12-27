@@ -480,6 +480,45 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:athena:namedquery:create": {
+    resourceType: {
+      provider: "aws",
+      service: "athena",
+      resource: "namedquery",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/athena/namedQuery.js");
+      const declaration = await import("./resources/athena/namedquery.js");
+      return {
+        policy: policyModule.AthenaNamedQueryPolicy,
+        schema: declaration.AWSNamedQueryResourceSchema,
+        outputsSchema: declaration.AWSNamedQueryOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:athena:preparedstatement:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "athena",
+        resource: "preparedstatement",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/athena/preparedStatement.js"
+        );
+        const declaration = await import(
+          "./resources/athena/preparedstatement.js"
+        );
+        return {
+          policy: policyModule.AthenaPreparedStatementPolicy,
+          schema: declaration.AWSPreparedStatementResourceSchema,
+          outputsSchema: declaration.AWSPreparedStatementOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:athena:workgroup:create": {
     resourceType: {
       provider: "aws",

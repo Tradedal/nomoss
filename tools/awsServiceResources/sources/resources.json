@@ -2250,11 +2250,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-athena-namedquery.json",
+      "management": {
+        "module": "athena/namedQuery",
+        "export": "AthenaNamedQueryPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "3716fdf69fcbb2eebdb114a2e2f849382a1b06ff3fa25a513352daeb98d48ced"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-athena-preparedstatement.json",
+      "management": {
+        "module": "athena/preparedStatement",
+        "export": "AthenaPreparedStatementPolicy"
+      },
       "stableOutputsOnUpdate": ["StatementName", "WorkGroup"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "f88d71b4cecf18410e12c36e79cee3bf8c333490dbcdc058810f96c6bfea7cd7"
