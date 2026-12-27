@@ -2950,6 +2950,40 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ssm:association:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ssm",
+      resource: "association",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ssm/association.js");
+      const declaration = await import("./resources/ssm/association.js");
+      return {
+        policy: policyModule.SsmAssociationPolicy,
+        schema: declaration.AWSAssociationResourceSchema,
+        outputsSchema: declaration.AWSAssociationOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ssm:document:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ssm",
+      resource: "document",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ssm/document.js");
+      const declaration = await import("./resources/ssm/document.js");
+      return {
+        policy: policyModule.SsmDocumentPolicy,
+        schema: declaration.AWSDocumentResourceSchema,
+        outputsSchema: declaration.AWSDocumentOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ssm:parameter:create": {
     resourceType: {
       provider: "aws",

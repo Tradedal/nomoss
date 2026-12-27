@@ -60,7 +60,7 @@ Declare one replica per region, including the stack's region. All replicas must 
 | <a id="kms"></a>Key Management Service | Create keys, assign aliases and replicate keys across regions. | Automatic rotation requires a symmetric key with AWS KMS key material. |
 | Resource Access Manager | Share resources with other principals. | Define custom permissions outside the stack. |
 | Secrets Manager | Store [secrets](../design/resource-operations.md#credentials-in-saved-resource-requests), grant access and schedule rotation. | Attach secrets to database targets outside the stack. |
-| Systems Manager | Store configuration in Parameter Store. | Nomoss cannot manage documents, associations or maintenance windows. |
+| Systems Manager | Store configuration in Parameter Store and associate documents with instances. | Set `UpdateMethod` to `NewVersion` to [publish new content under the same document name](../../tests/integration/aws/ssm/document.integration.test.ts). |
 
 ### Monitoring and logs
 

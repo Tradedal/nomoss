@@ -583,11 +583,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-association.json",
+      "management": {
+        "module": "ssm/association",
+        "export": "SsmAssociationPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "33c0ab09e5a4ff19ec6438a266808392be699906515287ec4025b85696ca5af1"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-document.json",
+      "management": {
+        "module": "ssm/document",
+        "export": "SsmDocumentPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "d2434557783ebacbfb2c19c73bec81b189b91256242b58ea1389b9069fcc90ba",
       "corrections": [
