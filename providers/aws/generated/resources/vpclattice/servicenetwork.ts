@@ -1,0 +1,237 @@
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
+import { Effect, Schema } from "effect";
+import {
+  annotateResourceSchema,
+  ResourceDeclaration,
+  type ResourceEntity,
+  ResourceGraphBuilder,
+  type ResourceKey,
+  ResourceSchemaAnnotationSchema,
+} from "nomoss/core";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(?!servicenetwork-)(?![-])(?!.*[-]$)(?!.*[-]{2})[a-z0-9-]+$",
+    "u",
+  ),
+);
+
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:servicenetwork\\/sn-[0-9a-z]{17}$",
+    "u",
+  ),
+);
+
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp("^sn-[0-9a-z]{17}$", "u"),
+);
+
+const Tag = Schema.Struct({
+  Key: Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
+  Value: Schema.String.check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(256),
+  ),
+}).annotate({ identifier: "Tag" });
+
+const SharingConfig = Schema.Struct({ enabled: Schema.Boolean }).annotate({
+  identifier: "SharingConfig",
+});
+
+const ResourceInputProperties = Schema.Struct({
+  Name: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(3),
+      Schema.isMaxCodePoints(63),
+      resourcePattern_1,
+    ),
+  ),
+  AuthType: Schema.optionalKey(Schema.Literals(["NONE", "AWS_IAM"])),
+  Tags: Schema.optionalKey(
+    Schema.Array(Tag).check(
+      Schema.isMinLength(0),
+      Schema.isMaxLength(50),
+      Schema.isUnique(),
+    ),
+  ),
+  SharingConfig: Schema.optionalKey(SharingConfig),
+});
+
+export type AWSServiceNetworkProps = typeof AWSServiceNetworkPropsSchema.Type;
+
+export const AWSServiceNetworkResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "vpclattice",
+    resource: "servicenetwork",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    replacement: {
+      order: "createBeforeDestroy",
+      properties: [["Name"]],
+    },
+    primaryIdentifier: ["/properties/Arn"],
+  });
+
+export const AWSServiceNetworkPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSServiceNetworkResourceSchema,
+);
+
+export type AWSServiceNetworkOutputs =
+  typeof AWSServiceNetworkOutputsSchema.Type;
+
+export const AWSServiceNetworkOutputsSchema = Schema.Struct({
+  Arn: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(20),
+      Schema.isMaxCodePoints(2048),
+      resourcePattern_2,
+    ),
+  ),
+  CreatedAt: Schema.optionalKey(Schema.String),
+  Id: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(20),
+      Schema.isMaxCodePoints(20),
+      resourcePattern_3,
+    ),
+  ),
+  LastUpdatedAt: Schema.optionalKey(Schema.String),
+});
+
+export type AWSServiceNetworkRequest =
+  typeof AWSServiceNetworkRequestSchema.Type;
+
+export const AWSServiceNetworkRequestSchema = ResourceInputProperties;
+
+/**
+ * The AWSServiceNetworkResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const AWSServiceNetworkResourceTypeSchema = Schema.Struct({
+  provider: Schema.tag("aws"),
+  service: Schema.tag("vpclattice"),
+  resource: Schema.tag("servicenetwork"),
+});
+
+/**
+ * The AWSServiceNetworkResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
+ */
+export class AWSServiceNetworkResource<
+  Props = AWSServiceNetworkProps,
+> extends ResourceDeclaration<
+  typeof AWSServiceNetworkResourceTypeSchema.Type,
+  Props
+> {
+  /**
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSServiceNetworkOutputsSchema.fields.Arn),
+    );
+  }
+  /**
+   * The CreatedAt getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get CreatedAt() {
+    return this.readOutput(
+      "CreatedAt",
+      Schema.requiredKey(AWSServiceNetworkOutputsSchema.fields.CreatedAt),
+    );
+  }
+  /**
+   * The Id getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get Id() {
+    return this.readOutput(
+      "Id",
+      Schema.requiredKey(AWSServiceNetworkOutputsSchema.fields.Id),
+    );
+  }
+  /**
+   * The LastUpdatedAt getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get LastUpdatedAt() {
+    return this.readOutput(
+      "LastUpdatedAt",
+      Schema.requiredKey(AWSServiceNetworkOutputsSchema.fields.LastUpdatedAt),
+    );
+  }
+  /**
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
+   */
+  output<Name extends keyof typeof AWSServiceNetworkOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return this.outputReference(AWSServiceNetworkOutputsSchema.fields, name);
+  }
+}
+
+/**
+ * The createAWSServiceNetworkDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
+ */
+export function createAWSServiceNetworkDeclaration<Props>(
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSServiceNetworkResourceTypeSchema.Type>,
+  props: Props,
+  binding?: ResourceOutputBinding,
+): AWSServiceNetworkResource<Props> {
+  const fields = ResourceDeclaration.fields(
+    () => AWSServiceNetworkResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSServiceNetworkResource(fields);
+}
+
+/**
+ * The AWSServiceNetwork function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
+export const AWSServiceNetwork = Effect.fn("AWSServiceNetwork")(
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSServiceNetworkProps;
+  }) {
+    const graph = yield* ResourceGraphBuilder;
+    const props = yield* Schema.decodeEffect(AWSServiceNetworkPropsSchema)(
+      input.props,
+    );
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSServiceNetworkResourceTypeSchema,
+      {
+        propsSchema: AWSServiceNetworkPropsSchema,
+        requestSchema: AWSServiceNetworkRequestSchema,
+        outputsSchema: AWSServiceNetworkOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
+    const resource: AWSServiceNetworkResource =
+      createAWSServiceNetworkDeclaration(entity, props, declaration.outputs);
+    return resource;
+  },
+);

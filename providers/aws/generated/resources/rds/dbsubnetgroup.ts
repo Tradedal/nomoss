@@ -57,7 +57,7 @@ export const AWSDBSubnetGroupPropsSchema = annotateResourceSchema(
     DBSubnetGroupName: Schema.optionalKey(
       Schema.String.annotate({
         description:
-          "The name for the DB subnet group. This value is stored as a lowercase string.\n Constraints:\n  +  Must contain no more than 255 letters, numbers, periods, underscores, spaces, or hyphens.\n  +  Must not be default.\n  +  First character must be a letter.\n  \n Example: ``mydbsubnetgroup``",
+          "The name for the DB subnet group. This value is stored as a lowercase string.\n Constraints:\n  +  Must contain no more than 255 letters, numbers, periods, underscores, spaces, or hyphens.\n  +  Must not be default.\n  +  First character must be a letter.\n\n Example: ``mydbsubnetgroup``",
       }),
     ),
     SubnetIds: Schema.Array(
@@ -94,7 +94,7 @@ export const AWSDBSubnetGroupOutputsSchema = Schema.Struct({
   DBSubnetGroupName: Schema.optionalKey(
     Schema.String.annotate({
       description:
-        "The name for the DB subnet group. This value is stored as a lowercase string.\n Constraints:\n  +  Must contain no more than 255 letters, numbers, periods, underscores, spaces, or hyphens.\n  +  Must not be default.\n  +  First character must be a letter.\n  \n Example: ``mydbsubnetgroup``",
+        "The name for the DB subnet group. This value is stored as a lowercase string.\n Constraints:\n  +  Must contain no more than 255 letters, numbers, periods, underscores, spaces, or hyphens.\n  +  Must not be default.\n  +  First character must be a letter.\n\n Example: ``mydbsubnetgroup``",
     }),
   ),
 });
@@ -108,7 +108,7 @@ export const AWSDBSubnetGroupRequestSchema = Schema.Struct({
   DBSubnetGroupName: Schema.optionalKey(
     Schema.String.annotate({
       description:
-        "The name for the DB subnet group. This value is stored as a lowercase string.\n Constraints:\n  +  Must contain no more than 255 letters, numbers, periods, underscores, spaces, or hyphens.\n  +  Must not be default.\n  +  First character must be a letter.\n  \n Example: ``mydbsubnetgroup``",
+        "The name for the DB subnet group. This value is stored as a lowercase string.\n Constraints:\n  +  Must contain no more than 255 letters, numbers, periods, underscores, spaces, or hyphens.\n  +  Must not be default.\n  +  First character must be a letter.\n\n Example: ``mydbsubnetgroup``",
     }),
   ),
   SubnetIds: Schema.Array(Schema.String).annotate({

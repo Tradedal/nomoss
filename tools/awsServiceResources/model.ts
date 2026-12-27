@@ -108,14 +108,15 @@ export const AwsSdkResourceType = Schema.Literals(Record.keys(sdkResources));
 export type AwsSdkResourceType = typeof AwsSdkResourceType.Type;
 
 /**
- * The AwsResourceDeclarationsManifest schema requires a source for each
- * resource type. The optional management entry names the policy that can
- * act on a saved resource after its declaration disappears.
+ * The registry checksum covers every AWS schema in one region. Entries in
+ * resources supply per-file corrections and management policies or add SDK
+ * declarations for types absent from the Registry.
  *
  * @see ../../refs/effect/packages/effect/src/Schema.ts (fieldsAssign on a union of structs)
  */
 export const AwsResourceDeclarationsManifest = Schema.Struct({
   region: Schema.NonEmptyString,
+  registry: SpecificationFile,
   resources: Schema.NonEmptyArray(
     Schema.Union([
       SpecificationFile.pipe(
@@ -129,6 +130,7 @@ export const AwsResourceDeclarationsManifest = Schema.Struct({
     ]).mapMembers(Tuple.map(Schema.fieldsAssign(declarationOptions))),
   ),
   relationships: SpecificationFile,
+  managedServices: Schema.optionalKey(Schema.NonEmptyArray(memberName)),
   operationServices: Schema.optionalKey(
     Schema.Record(
       Schema.String.check(Schema.isPattern(manifestIdentifierPattern)),

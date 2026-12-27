@@ -7,11 +7,15 @@ import {
   JsonSchema,
   Layer,
   Match,
+  MutableHashSet,
   Option,
+  Path,
   Record,
   Schema,
+  String as Str,
   Struct,
 } from "effect";
+import { Digest } from "effect/crypto";
 import {
   CloudFormationRelationshipsSchema,
   RegistryResourceSchema,
@@ -22,11 +26,13 @@ import {
 } from "../awsResources/awsResourceMetadata.js";
 import { ResourceCatalogs } from "../codegen/resourceCatalogs.js";
 import { ResourceSourceInvalid } from "../codegen/resourceErrors.js";
+import { registryPropertyPaths } from "../codegen/resourceInputSchemas.js";
 import type { ResourceSource } from "../codegen/resourceSchemas.js";
 import {
   SourceCorrections,
   sourceCorrectionsLayer,
 } from "../codegen/sourceCorrections.js";
+import { SpecificationSourceMismatch } from "../codegen/sourceSchemas.js";
 import {
   SpecificationSources,
   specificationSourcesLayer,
@@ -49,6 +55,8 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
   {
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const digest = yield* Digest.Digest;
       const sources = yield* SpecificationSources;
       const corrections = yield* SourceCorrections;
       const catalogs = yield* ResourceCatalogs;
@@ -214,6 +222,92 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
       });
 
       /**
+       * The checksum covers sorted shasum records, including their paths.
+       * A missing or renamed schema therefore fails verification even when
+       * the resource has no policy or corrections. SpecificationSources
+       * verifies the individual bytes again when it decodes each document.
+       *
+       * @see ../../refs/effect/packages/effect/src/FileSystem.ts (readDirectory)
+       * @see ../../refs/effect/packages/effect/src/crypto/Digest.ts (digestHex)
+       */
+      const declarations = Effect.fn("AwsServiceResourceSources.declarations")(
+        function* ({
+          registry,
+          resources,
+          region,
+        }: typeof AwsResourceDeclarationsManifest.Type) {
+          const names = yield* fs.readDirectory(registry.specification);
+          const files = yield* Effect.forEach(
+            Arr.sort(
+              Arr.filter(names, (name) => /^aws-.*\.json$/.test(name)),
+              Str.Order,
+            ),
+            Effect.fnUntraced(function* (name) {
+              const specification = path.join(registry.specification, name);
+              const bytes = yield* fs.readFile(specification);
+              const sha256 = yield* digest.digestHex(Digest.sha256, bytes);
+
+              return { specification, revision: registry.revision, sha256 };
+            }),
+          );
+          const checksums = Arr.join(
+            Arr.map(
+              files,
+              ({ specification, sha256 }) => `${sha256}  ${specification}\n`,
+            ),
+            "",
+          );
+
+          yield* digest
+            .digestHex(Digest.sha256, new TextEncoder().encode(checksums))
+            .pipe(
+              Effect.filterOrFail(
+                (actual) => actual === registry.sha256,
+                (actual) =>
+                  new SpecificationSourceMismatch({
+                    specification: registry.specification,
+                    expected: registry.sha256,
+                    actual,
+                  }),
+              ),
+            );
+
+          const configured = Arr.filter(
+            resources,
+            (resource) => "specification" in resource,
+          );
+          const overrides = Record.fromIterableBy(
+            configured,
+            (file) => file.specification,
+          );
+          const discovered = Arr.filter(
+            files,
+            (file) => !Record.has(overrides, file.specification),
+          );
+
+          yield* Effect.fail(
+            new ResourceSourceInvalid({
+              typeName: region,
+              message:
+                "Registry overrides must each match a distinct file in the pinned region.",
+            }),
+          ).pipe(
+            Effect.when(
+              Effect.succeed(
+                discovered.length + configured.length !== files.length ||
+                  Arr.some(
+                    configured,
+                    (file) => file.revision !== registry.revision,
+                  ),
+              ),
+            ),
+          );
+
+          return Arr.appendAll(resources, discovered);
+        },
+      );
+
+      /**
        * The prepareDeclarations service method lets a stack refer to a
        * Registry resource from a declaration derived from the SDK. Both
        * definitions must participate in the same import for the compiler
@@ -236,7 +330,8 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
             ),
           );
 
-        const documents = yield* Effect.forEach(source.resources, (resource) =>
+        const selection: typeof source.resources = yield* declarations(source);
+        const documents = yield* Effect.forEach(selection, (resource) =>
           Match.value(resource).pipe(
             Match.when({ sdk: Match.defined }, ({ sdk }) =>
               prepareSdkResource(sdk),
@@ -301,11 +396,32 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
         // Metadata import preserves input order. Associate each catalog with
         // its pinned source and original definition; relationships are shared
         // across the selection so declarations can refer to one another.
+        const managedServices = source.managedServices ?? [];
+        const unmatched = MutableHashSet.make(...managedServices);
         const resources = yield* Effect.forEach(
           metadata.resources,
           Effect.fnUntraced(function* (resource, index) {
             const definition = resource.definition;
-            const selected = source.resources[index];
+            const selected = selection[index];
+
+            // A whole service includes new types from the next Registry
+            // revision. The registry compiler checks each inferred export
+            // before publication, including types without a file override.
+            // See refs/effect/packages/effect/src/String.ts (uncapitalize)
+            // and tools/compileAwsServiceResourceDeclarations.ts (requireExports).
+            const [, service, name] = Str.split(definition.typeName, "::");
+            MutableHashSet.remove(unmatched, service);
+            const management =
+              selected.management ??
+              Option.liftPredicate(service, (value) =>
+                Arr.contains(managedServices, value),
+              ).pipe(
+                Option.map((value) => ({
+                  module: `${Str.toLowerCase(value)}/${Str.uncapitalize(name)}`,
+                  export: `${name}Management`,
+                })),
+                Option.getOrUndefined,
+              );
 
             const catalogSource = Match.value(selected).pipe(
               Match.when(
@@ -396,11 +512,27 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
               { discard: true },
             );
 
+            const nestedIdentities = Arr.map(
+              Arr.filter(
+                registryPropertyPaths(definition.primaryIdentifier),
+                (segments) => segments.length > 1,
+              ),
+              ([name]) => name,
+            );
+            const projected = Arr.dedupe(
+              Arr.appendAll(
+                selected.projectNestedProperties ?? [],
+                nestedIdentities,
+              ),
+            );
             const outputCatalog = yield* catalogs.buildCatalog(
               catalogSource,
               definition,
               outputPaths,
-              selected.projectNestedProperties,
+              Arr.match(projected, {
+                onEmpty: () => undefined,
+                onNonEmpty: (fields) => fields,
+              }),
             );
 
             return {
@@ -408,7 +540,7 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
               outputCatalog,
               metadata,
               assetProperties: selected.assetProperties ?? [],
-              management: selected.management,
+              management,
               stateSecretOutputKeys: selected.stateSecretOutputKeys ?? [],
               stateSecretInputKeys: Arr.match(stateSecretInputKeys, {
                 onEmpty: () => undefined,
@@ -420,6 +552,13 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
             };
           }),
         );
+
+        yield* Effect.fail(
+          new ResourceSourceInvalid({
+            typeName: Arr.join(Arr.fromIterable(unmatched), ", "),
+            message: "The managed service has no pinned resource definitions.",
+          }),
+        ).pipe(Effect.when(Effect.succeed(MutableHashSet.size(unmatched) > 0)));
 
         return { source, resources, metadata };
       });

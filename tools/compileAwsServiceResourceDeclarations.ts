@@ -13,18 +13,19 @@ import {
   Path,
   String as Str,
 } from "effect";
-import { FetchHttpClient } from "effect/http";
 import { Project, ts } from "ts-morph";
 import { NomossTracingLive } from "../src/core/runtime/tracing.js";
 import { providerCommandPolicyTag } from "../src/providers/resourceCommandPolicyLayer.js";
 import { AwsResourceTypeScript } from "./awsResources/awsResourceTypeScript.js";
-import { awsServiceResourceGenerationLayer } from "./awsServiceResources/generationLayer.js";
 import {
   AwsServiceResourceDeclarations,
   awsServiceResourceDeclarationsLayer,
   resourceDeclarationType,
 } from "./awsServiceResources/resourceDeclarations.js";
-import { AwsServiceResourceSources } from "./awsServiceResources/sourcePreparation.js";
+import {
+  AwsServiceResourceSources,
+  awsServiceResourceSourcesLayer,
+} from "./awsServiceResources/sourcePreparation.js";
 import { resourceCatalogServicesLayer } from "./codegen/resourceCatalogLayers.js";
 import { resourceDeclarationsLayer } from "./codegen/resourceDeclarations.js";
 import { jsonExpression } from "./codegen/typeScriptJson.js";
@@ -58,12 +59,12 @@ const declarationsLayer = awsServiceResourceDeclarationsLayer.pipe(
 );
 const generationLayer = Layer.mergeAll(
   declarationsLayer,
-  awsServiceResourceGenerationLayer,
+  awsServiceResourceSourcesLayer,
   typeScriptModulePublisherLayer,
 ).pipe(
   Layer.provide(resourceCatalogServicesLayer),
   Layer.provideMerge(NodeServices.layer),
-  Layer.provide([NodeCrypto.layerDigest, FetchHttpClient.layer]),
+  Layer.provide(NodeCrypto.layerDigest),
 );
 
 Effect.gen(function* () {
@@ -74,6 +75,9 @@ Effect.gen(function* () {
 
   const registryOnly = process.argv.includes("--registry-only");
   const declarationsOnly = process.argv.includes("--declarations-only");
+  const service = Option.fromUndefinedOr(process.argv[5]).pipe(
+    Option.filter(() => process.argv[4] === "--declarations-only"),
+  );
 
   yield* Effect.fail(
     new Cause.IllegalArgumentError(
@@ -137,10 +141,19 @@ Effect.gen(function* () {
   // See ../refs/effect/packages/effect/src/Iterable.ts (filter).
   const selected = Iterable.filter(
     prepared.resources,
-    (resource) => !registryOnly || resource.management !== undefined,
+    (resource) =>
+      (!registryOnly || resource.management !== undefined) &&
+      Option.match(service, {
+        onNone: () => true,
+        onSome: (name) =>
+          resource.definition.typeName.startsWith(`AWS::${name}::`),
+      }),
   );
 
-  const rendered = yield* Effect.forEach(selected, (resource) => {
+  // A Registry refresh can change several unrelated schemas. Collect all
+  // rejected types in one run before publishing any of the new declarations.
+  // See refs/effect/packages/effect/src/Effect.ts (validate and catchCause).
+  const rendered = yield* Effect.validate(selected, (resource) => {
     const { name, type } = resourceDeclarationType(
       resource.definition.typeName,
     );
@@ -238,8 +251,23 @@ Effect.gen(function* () {
             return { key, entry };
           }),
         })),
+        Effect.catchCause((cause) =>
+          Effect.fail(
+            `${resource.definition.typeName}: ${Cause.pretty(cause)}`,
+          ),
+        ),
       );
-  }).pipe(Effect.withSpan("codegen.typescript.emitDeclarations"));
+  }).pipe(
+    Effect.mapError(
+      (failures) =>
+        new TypeScriptModuleTypeError({ message: Arr.join(failures, "\n") }),
+    ),
+    Effect.withSpan("codegen.typescript.emitDeclarations"),
+  );
+
+  yield* Effect.fail(
+    new Cause.IllegalArgumentError("The selected service has no declarations."),
+  ).pipe(Effect.when(Effect.succeed(Arr.isReadonlyArrayEmpty(rendered))));
 
   // The awsManagementCatalog registry needs the same keys as the runtime
   // resolver. Sorting by those keys keeps the generated file stable when
@@ -304,7 +332,21 @@ Effect.gen(function* () {
   );
 
   yield* Effect.logInfo("Generated native AWS resource declarations", {
+    publishedDeclarations: resources.length,
+    publishedBindings: entries.length,
     resources: prepared.resources.length,
+    registry: Arr.filter(
+      prepared.resources,
+      (item) => item.outputCatalog.source.format === "CloudFormation",
+    ).length,
+    sdk: Arr.filter(
+      prepared.resources,
+      (item) => item.outputCatalog.source.format === "Effect",
+    ).length,
+    managed: Arr.filter(
+      prepared.resources,
+      (item) => item.management !== undefined,
+    ).length,
     diagnostics: prepared.metadata.diagnostics,
     reportDirectory: prepared.metadata.reportDirectory,
   });

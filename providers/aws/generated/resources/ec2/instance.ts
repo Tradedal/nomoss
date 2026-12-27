@@ -356,6 +356,18 @@ const LaunchTemplateSpecification = Schema.Union(
       ),
     }),
     Schema.Struct({
+      LaunchTemplateName: Schema.optionalKey(
+        Schema.String.annotate({
+          description:
+            "The name of the launch template. You must specify the LaunchTemplateName or the LaunchTemplateId, but not both.",
+        }),
+      ),
+      Version: Schema.Union([
+        ResourceInputAlternatives_1,
+        Schema.String.annotate({
+          description: "The version number of the launch template.",
+        }),
+      ]),
       LaunchTemplateId: Schema.Union([
         ResourceInputAlternatives_2,
         Schema.String.annotate({
@@ -363,18 +375,6 @@ const LaunchTemplateSpecification = Schema.Union(
             "The ID of the launch template. You must specify the LaunchTemplateName or the LaunchTemplateId, but not both.",
         }),
       ]),
-      Version: Schema.Union([
-        ResourceInputAlternatives_1,
-        Schema.String.annotate({
-          description: "The version number of the launch template.",
-        }),
-      ]),
-      LaunchTemplateName: Schema.optionalKey(
-        Schema.String.annotate({
-          description:
-            "The name of the launch template. You must specify the LaunchTemplateName or the LaunchTemplateId, but not both.",
-        }),
-      ),
     }),
   ],
   { mode: "oneOf" },
@@ -609,19 +609,19 @@ const LaunchTemplateSpecification_1 = Schema.Union(
       ),
     }),
     Schema.Struct({
-      LaunchTemplateId: Schema.String.annotate({
-        description:
-          "The ID of the launch template. You must specify the LaunchTemplateName or the LaunchTemplateId, but not both.",
-      }),
-      Version: Schema.String.annotate({
-        description: "The version number of the launch template.",
-      }),
       LaunchTemplateName: Schema.optionalKey(
         Schema.String.annotate({
           description:
             "The name of the launch template. You must specify the LaunchTemplateName or the LaunchTemplateId, but not both.",
         }),
       ),
+      Version: Schema.String.annotate({
+        description: "The version number of the launch template.",
+      }),
+      LaunchTemplateId: Schema.String.annotate({
+        description:
+          "The ID of the launch template. You must specify the LaunchTemplateName or the LaunchTemplateId, but not both.",
+      }),
     }),
   ],
   { mode: "oneOf" },

@@ -1,0 +1,998 @@
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
+import { Effect, Schema } from "effect";
+import {
+  annotateResourceSchema,
+  ResourceDeclaration,
+  type ResourceEntity,
+  ResourceGraphBuilder,
+  type ResourceKey,
+  ResourceSchemaAnnotationSchema,
+} from "nomoss/core";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^([\\+-]?\\d{4}(?!\\d{2}))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([tT]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24:?00)([\\.,]\\d+(?!:))?)?(\\17[0-5]\\d([\\.,]\\d+)?)?([zZ]|([\\+-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$",
+    "u",
+  ),
+);
+
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("arn:aws\\S*:securityhub:\\S*", "u"),
+);
+
+const StringFilterComparison = Schema.Literals([
+  "EQUALS",
+  "PREFIX",
+  "NOT_EQUALS",
+  "PREFIX_NOT_EQUALS",
+]).annotate({
+  description:
+    "The condition to apply to a string value when filtering Security Hub findings.",
+  identifier: "StringFilterComparison",
+});
+
+const NonEmptyString = Schema.String.annotate({
+  description: "Non-empty string definition.",
+}).check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+    identifier: "NonEmptyString",
+  }),
+);
+
+const StringFilter = Schema.Struct({
+  Comparison: StringFilterComparison,
+  Value: NonEmptyString,
+}).annotate({
+  description: "A string filter for filtering AWS Security Hub findings.",
+  identifier: "StringFilter",
+});
+
+const DateRange = Schema.Struct({
+  Unit: Schema.Literal("DAYS").annotate({
+    description: "A date range unit for the date filter.",
+  }),
+  Value: Schema.Number.annotate({
+    description: "A date range value for the date filter.",
+  }).check(Schema.isFinite()),
+}).annotate({
+  description: "A date range for the date filter.",
+  identifier: "DateRange",
+});
+
+const ISO8601DateString = Schema.String.annotate({
+  description: "The date and time, in UTC and ISO 8601 format.",
+}).check(
+  resourcePattern_1.annotate({
+    expected:
+      "a string matching the RegExp ^([\\+-]?\\d{4}(?!\\d{2}))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([tT]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24:?00)([\\.,]\\d+(?!:))?)?(\\17[0-5]\\d([\\.,]\\d+)?)?([zZ]|([\\+-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$",
+    identifier: "ISO8601DateString",
+  }),
+);
+
+const DateFilter = Schema.Struct({
+  DateRange: Schema.optionalKey(DateRange),
+  End: Schema.optionalKey(ISO8601DateString),
+  Start: Schema.optionalKey(ISO8601DateString),
+}).annotate({
+  description: "A date filter for querying findings.",
+  identifier: "DateFilter",
+});
+
+const NumberFilter = Schema.Struct({
+  Eq: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The equal-to condition to be applied to a single field when querying for findings.",
+    }).check(Schema.isFinite()),
+  ),
+  Gte: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The greater-than-equal condition to be applied to a single field when querying for findings.",
+    }).check(Schema.isFinite()),
+  ),
+  Lte: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The less-than-equal condition to be applied to a single field when querying for findings.",
+    }).check(Schema.isFinite()),
+  ),
+}).annotate({
+  description: "A number filter for querying findings.",
+  identifier: "NumberFilter",
+});
+
+const MapFilter = Schema.Struct({
+  Comparison: Schema.Literals(["EQUALS", "NOT_EQUALS"]).annotate({
+    description:
+      "The condition to apply to the key value when filtering Security Hub findings with a map filter.",
+  }),
+  Key: NonEmptyString,
+  Value: NonEmptyString,
+}).annotate({
+  description: "A map filter for filtering AWS Security Hub findings.",
+  identifier: "MapFilter",
+});
+
+const IpFilter = Schema.Struct({ Cidr: NonEmptyString }).annotate({
+  description: "The IP filter for querying findings.",
+  identifier: "IpFilter",
+});
+
+const BooleanFilter = Schema.Struct({
+  Value: Schema.Boolean.annotate({ description: "The value of the boolean." }),
+}).annotate({
+  description: "Boolean filter for querying findings.",
+  identifier: "BooleanFilter",
+});
+
+const KeywordFilter = Schema.Struct({ Value: NonEmptyString }).annotate({
+  description: "A keyword filter for querying findings.",
+  identifier: "KeywordFilter",
+});
+
+const AwsSecurityFindingFilters = Schema.Struct({
+  ProductArn: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The ARN generated by Security Hub that uniquely identifies a third-party company (security findings provider) after this provider's product (solution that generates findings) is registered with Security Hub.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  AwsAccountId: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The AWS account ID in which a finding is generated.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  AwsAccountName: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The name of the AWS account in which a finding is generated.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  Id: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The security findings provider-specific identifier for a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  GeneratorId: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The identifier for the solution-specific component (a discrete unit of logic) that generated a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  Type: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "A finding type in the format of namespace/category/classifier that classifies a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  Region: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The Region from which the finding was generated.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  FirstObservedAt: Schema.optionalKey(
+    Schema.Array(DateFilter)
+      .annotate({
+        description:
+          "An ISO8601-formatted timestamp that indicates when the security findings provider first observed the potential security issue that a finding captured.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  LastObservedAt: Schema.optionalKey(
+    Schema.Array(DateFilter)
+      .annotate({
+        description:
+          "An ISO8601-formatted timestamp that indicates when the security findings provider most recently observed the potential security issue that a finding captured.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  CreatedAt: Schema.optionalKey(
+    Schema.Array(DateFilter)
+      .annotate({
+        description:
+          "An ISO8601-formatted timestamp that indicates when the security findings provider captured the potential security issue that a finding captured.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  UpdatedAt: Schema.optionalKey(
+    Schema.Array(DateFilter)
+      .annotate({
+        description:
+          "An ISO8601-formatted timestamp that indicates when the security findings provider last updated the finding record.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  SeverityLabel: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The label of a finding's severity." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  Confidence: Schema.optionalKey(
+    Schema.Array(NumberFilter)
+      .annotate({ description: "A finding's confidence." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  Criticality: Schema.optionalKey(
+    Schema.Array(NumberFilter)
+      .annotate({
+        description:
+          "The level of importance assigned to the resources associated with the finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  Title: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "A finding's title." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  Description: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "A finding's description." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  RecommendationText: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The recommendation of what to do about the issue described in a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  SourceUrl: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "A URL that links to a page about the current finding in the security findings provider's solution.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ProductFields: Schema.optionalKey(
+    Schema.Array(MapFilter)
+      .annotate({
+        description:
+          "A data type where security findings providers can include additional solution-specific details that aren't part of the defined AwsSecurityFinding format.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ProductName: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The name of the solution (product) that generates findings.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  CompanyName: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The name of the findings provider (company) that owns the solution (product) that generates findings.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  UserDefinedFields: Schema.optionalKey(
+    Schema.Array(MapFilter)
+      .annotate({
+        description:
+          "A list of name/value string pairs associated with the finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  MalwareName: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The name of the malware that was observed." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  MalwareType: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The type of the malware that was observed." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  MalwarePath: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The filesystem path of the malware that was observed.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  MalwareState: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The state of the malware that was observed." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  NetworkDirection: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "Indicates the direction of network traffic associated with a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  NetworkProtocol: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The protocol of network-related information about a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  NetworkSourceIpV4: Schema.optionalKey(
+    Schema.Array(IpFilter)
+      .annotate({
+        description:
+          "The source IPv4 address of network-related information about a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  NetworkSourceIpV6: Schema.optionalKey(
+    Schema.Array(IpFilter)
+      .annotate({
+        description:
+          "The source IPv6 address of network-related information about a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  NetworkSourcePort: Schema.optionalKey(
+    Schema.Array(NumberFilter)
+      .annotate({
+        description:
+          "The source port of network-related information about a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  NetworkSourceDomain: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The source domain of network-related information about a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  NetworkSourceMac: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The source media access control (MAC) address of network-related information about a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  NetworkDestinationIpV4: Schema.optionalKey(
+    Schema.Array(IpFilter)
+      .annotate({
+        description:
+          "The destination IPv4 address of network-related information about a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  NetworkDestinationIpV6: Schema.optionalKey(
+    Schema.Array(IpFilter)
+      .annotate({
+        description:
+          "The destination IPv6 address of network-related information about a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  NetworkDestinationPort: Schema.optionalKey(
+    Schema.Array(NumberFilter)
+      .annotate({
+        description:
+          "The destination port of network-related information about a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  NetworkDestinationDomain: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The destination domain of network-related information about a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ProcessName: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The name of the process." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ProcessPath: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The path to the process executable." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ProcessPid: Schema.optionalKey(
+    Schema.Array(NumberFilter)
+      .annotate({ description: "The process ID." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ProcessParentPid: Schema.optionalKey(
+    Schema.Array(NumberFilter)
+      .annotate({ description: "The parent process ID." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ProcessLaunchedAt: Schema.optionalKey(
+    Schema.Array(DateFilter)
+      .annotate({
+        description:
+          "A timestamp that identifies when the process was launched.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ProcessTerminatedAt: Schema.optionalKey(
+    Schema.Array(DateFilter)
+      .annotate({
+        description:
+          "A timestamp that identifies when the process was terminated.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ThreatIntelIndicatorType: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The type of a threat intelligence indicator." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ThreatIntelIndicatorValue: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The value of a threat intelligence indicator.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ThreatIntelIndicatorCategory: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The category of a threat intelligence indicator.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ThreatIntelIndicatorLastObservedAt: Schema.optionalKey(
+    Schema.Array(DateFilter)
+      .annotate({
+        description:
+          "A timestamp that identifies the last observation of a threat intelligence indicator.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ThreatIntelIndicatorSource: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The source of the threat intelligence." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ThreatIntelIndicatorSourceUrl: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The URL for more details from the source of the threat intelligence.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceType: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "Specifies the type of the resource that details are provided for.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceId: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The canonical identifier for the given resource type.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourcePartition: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The canonical AWS partition name that the Region is assigned to.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceRegion: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The canonical AWS external Region name where this resource is located.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceTags: Schema.optionalKey(
+    Schema.Array(MapFilter)
+      .annotate({
+        description:
+          "A list of AWS tags associated with a resource at the time the finding was processed.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsEc2InstanceType: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The instance type of the instance." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsEc2InstanceImageId: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The Amazon Machine Image (AMI) ID of the instance.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsEc2InstanceIpV4Addresses: Schema.optionalKey(
+    Schema.Array(IpFilter)
+      .annotate({
+        description: "The IPv4 addresses associated with the instance.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsEc2InstanceIpV6Addresses: Schema.optionalKey(
+    Schema.Array(IpFilter)
+      .annotate({
+        description: "The IPv6 addresses associated with the instance.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsEc2InstanceKeyName: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The key name associated with the instance." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsEc2InstanceIamInstanceProfileArn: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The IAM profile ARN of the instance." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsEc2InstanceVpcId: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The identifier of the VPC that the instance was launched in.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsEc2InstanceSubnetId: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The identifier of the subnet that the instance was launched in.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsEc2InstanceLaunchedAt: Schema.optionalKey(
+    Schema.Array(DateFilter)
+      .annotate({ description: "The date and time the instance was launched." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsS3BucketOwnerId: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The canonical user ID of the owner of the S3 bucket.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsS3BucketOwnerName: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The display name of the owner of the S3 bucket.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsIamAccessKeyStatus: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The status of the IAM access key related to a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsIamAccessKeyCreatedAt: Schema.optionalKey(
+    Schema.Array(DateFilter)
+      .annotate({
+        description:
+          "The creation date/time of the IAM access key related to a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceContainerName: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The name of the container related to a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceContainerImageId: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The identifier of the image related to a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceContainerImageName: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The name of the image related to a finding." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceContainerLaunchedAt: Schema.optionalKey(
+    Schema.Array(DateFilter)
+      .annotate({
+        description:
+          "A timestamp that identifies when the container was started.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceDetailsOther: Schema.optionalKey(
+    Schema.Array(MapFilter)
+      .annotate({
+        description:
+          "The details of a resource that doesn't have a specific subfield for the resource type defined.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ComplianceStatus: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "Exclusive to findings that are generated as the result of a check run against a specific rule in a supported standard.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  VerificationState: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The veracity of a finding." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  WorkflowState: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The workflow state of a finding." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  WorkflowStatus: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The status of the investigation into a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  RecordState: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The updated record state for the finding." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  RelatedFindingsProductArn: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The ARN of the solution that generated a related finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  RelatedFindingsId: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The solution-generated identifier for a related finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceApplicationArn: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The ARN of the application that is related to a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceApplicationName: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The name of the application that is related to a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  NoteText: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The text of a note." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  NoteUpdatedAt: Schema.optionalKey(
+    Schema.Array(DateFilter)
+      .annotate({ description: "The timestamp of when the note was updated." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  NoteUpdatedBy: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The principal that created a note." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  Sample: Schema.optionalKey(
+    Schema.Array(BooleanFilter)
+      .annotate({
+        description:
+          "Indicates whether or not sample findings are included in the filter results.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ComplianceAssociatedStandardsId: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The unique identifier of a standard in which a control is enabled.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ComplianceSecurityControlId: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The unique identifier of a control across standards.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ComplianceSecurityControlParametersName: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The name of a security control parameter." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ComplianceSecurityControlParametersValue: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The current value of a security control parameter.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  FindingProviderFieldsConfidence: Schema.optionalKey(
+    Schema.Array(NumberFilter)
+      .annotate({
+        description: "The finding provider value for the finding confidence.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  FindingProviderFieldsCriticality: Schema.optionalKey(
+    Schema.Array(NumberFilter)
+      .annotate({
+        description:
+          "The finding provider value for the level of importance assigned to the resources associated with the findings.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  FindingProviderFieldsRelatedFindingsId: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The finding identifier of a related finding that is identified by the finding provider.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  FindingProviderFieldsRelatedFindingsProductArn: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The ARN of the solution that generated a related finding that is identified by the finding provider.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  FindingProviderFieldsSeverityLabel: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The finding provider value for the severity label.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  FindingProviderFieldsSeverityOriginal: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description: "The finding provider's original value for the severity.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  FindingProviderFieldsTypes: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "One or more finding types that the finding provider assigned to the finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsIamAccessKeyPrincipalName: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The name of the principal that is associated with an IAM access key.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsIamUserUserName: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({ description: "The name of an IAM user." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  VulnerabilitiesExploitAvailable: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "Indicates whether a software vulnerability in your environment has a known exploit.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  VulnerabilitiesFixAvailable: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "Indicates whether a vulnerability is fixed in a newer version of the affected software packages.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  Keyword: Schema.optionalKey(
+    Schema.Array(KeywordFilter)
+      .annotate({ description: "A keyword for a finding." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  ResourceAwsIamAccessKeyUserName: Schema.optionalKey(
+    Schema.Array(StringFilter)
+      .annotate({
+        description:
+          "The user associated with the IAM access key related to a finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  SeverityNormalized: Schema.optionalKey(
+    Schema.Array(NumberFilter)
+      .annotate({ description: "The normalized severity of a finding." })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+  SeverityProduct: Schema.optionalKey(
+    Schema.Array(NumberFilter)
+      .annotate({
+        description:
+          "The native severity as defined by the security findings provider's solution that generated the finding.",
+      })
+      .check(Schema.isMaxLength(20), Schema.isUnique()),
+  ),
+}).annotate({
+  description:
+    "A collection of filters that are applied to all active findings aggregated by AWS Security Hub.",
+  identifier: "AwsSecurityFindingFilters",
+});
+
+const ResourceInputProperties = Schema.Struct({
+  Name: Schema.String.annotate({
+    description: "The name of a Security Hub insight",
+  }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(128)),
+  Filters: AwsSecurityFindingFilters,
+  GroupByAttribute: NonEmptyString,
+});
+
+export type AWSInsightProps = typeof AWSInsightPropsSchema.Type;
+
+export const AWSInsightResourceSchema = ResourceSchemaAnnotationSchema.make({
+  provider: "aws",
+  service: "securityhub",
+  resource: "insight",
+  operation: "create",
+  stateSecretOutputKeys: [],
+  primaryIdentifier: ["/properties/InsightArn"],
+});
+
+export const AWSInsightPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSInsightResourceSchema,
+);
+
+export type AWSInsightOutputs = typeof AWSInsightOutputsSchema.Type;
+
+export const AWSInsightOutputsSchema = Schema.Struct({
+  InsightArn: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The ARN of a Security Hub insight",
+    }).check(resourcePattern_2),
+  ),
+});
+
+export type AWSInsightRequest = typeof AWSInsightRequestSchema.Type;
+
+export const AWSInsightRequestSchema = ResourceInputProperties;
+
+/**
+ * The AWSInsightResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const AWSInsightResourceTypeSchema = Schema.Struct({
+  provider: Schema.tag("aws"),
+  service: Schema.tag("securityhub"),
+  resource: Schema.tag("insight"),
+});
+
+/**
+ * The AWSInsightResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
+ */
+export class AWSInsightResource<
+  Props = AWSInsightProps,
+> extends ResourceDeclaration<typeof AWSInsightResourceTypeSchema.Type, Props> {
+  /**
+   * The InsightArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get InsightArn() {
+    return this.readOutput(
+      "InsightArn",
+      Schema.requiredKey(AWSInsightOutputsSchema.fields.InsightArn),
+    );
+  }
+  /**
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
+   */
+  output<Name extends keyof typeof AWSInsightOutputsSchema.fields>(name: Name) {
+    return this.outputReference(AWSInsightOutputsSchema.fields, name);
+  }
+}
+
+/**
+ * The createAWSInsightDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
+ */
+export function createAWSInsightDeclaration<Props>(
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSInsightResourceTypeSchema.Type>,
+  props: Props,
+  binding?: ResourceOutputBinding,
+): AWSInsightResource<Props> {
+  const fields = ResourceDeclaration.fields(
+    () => AWSInsightResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSInsightResource(fields);
+}
+
+/**
+ * The AWSInsight function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
+export const AWSInsight = Effect.fn("AWSInsight")(function* (input: {
+  logicalId: string;
+  retainOnDelete?: boolean;
+  props: AWSInsightProps;
+}) {
+  const graph = yield* ResourceGraphBuilder;
+  const props = yield* Schema.decodeEffect(AWSInsightPropsSchema)(input.props);
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSInsightResourceTypeSchema,
+    {
+      propsSchema: AWSInsightPropsSchema,
+      requestSchema: AWSInsightRequestSchema,
+      outputsSchema: AWSInsightOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
+  const resource: AWSInsightResource = createAWSInsightDeclaration(
+    entity,
+    props,
+    declaration.outputs,
+  );
+  return resource;
+});

@@ -1,0 +1,374 @@
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
+import { Effect, Schema } from "effect";
+import {
+  annotateResourceSchema,
+  ResourceDeclaration,
+  type ResourceEntity,
+  ResourceGraphBuilder,
+  type ResourceKey,
+  ResourceSchemaAnnotationSchema,
+} from "nomoss/core";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(resourceArn|internalId|[a-zA-Z0-9+\\-=._:/@]+)$",
+    "u",
+  ),
+);
+
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("^rtb-gw-[a-z0-9-]{1,25}$", "u"),
+);
+
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp("^(https|http):\\/\\/.+$", "u"),
+);
+
+const resourcePattern_4 = Schema.isPattern(
+  new globalThis.RegExp("^DEFAULT|4XX|5XX|\\d{3}$", "u"),
+);
+
+const resourcePattern_5 = Schema.isPattern(
+  new globalThis.RegExp("^link-[a-z0-9-]{1,25}$", "u"),
+);
+
+const resourcePattern_6 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:aws:rtbfabric:[a-zA-Z0-9_-]+:[0-9]{12}:gateway\\/[a-zA-Z0-9-]+\\/link\\/[a-zA-Z0-9-]+$",
+    "u",
+  ),
+);
+
+const Tag = Schema.Struct({
+  Key: Schema.String.annotate({
+    description:
+      "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
+  }).check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(128),
+    resourcePattern_1,
+  ),
+  Value: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
+    }).check(Schema.isMaxCodePoints(256)),
+  ),
+}).annotate({
+  description: "A key-value pair to associate with a resource.",
+  identifier: "Tag",
+});
+
+const Tags = Schema.Array(Tag)
+  .annotate({ description: "Tags to assign to the Link." })
+  .check(
+    Schema.isMinLength(0),
+    Schema.isMaxLength(50),
+    Schema.isUnique().annotate({
+      expected: "an array with unique items",
+      identifier: "Tags",
+    }),
+  );
+
+const GatewayId = Schema.String.check(
+  resourcePattern_2.annotate({
+    expected: "a string matching the RegExp ^rtb-gw-[a-z0-9-]{1,25}$",
+    identifier: "GatewayId",
+  }),
+);
+
+const PublicEndpoint = Schema.String.check(
+  Schema.isMaxCodePoints(255),
+  resourcePattern_3.annotate({
+    expected: "a string matching the RegExp ^(https|http):\\/\\/.+$",
+    identifier: "PublicEndpoint",
+  }),
+);
+
+const ResponderErrorMaskingLoggingType = Schema.Literals([
+  "NONE",
+  "METRIC",
+  "RESPONSE",
+]).annotate({ identifier: "ResponderErrorMaskingLoggingType" });
+
+const ResponderErrorMaskingForHttpCode = Schema.Struct({
+  HttpCode: Schema.String.check(
+    Schema.isMinCodePoints(3),
+    Schema.isMaxCodePoints(7),
+    resourcePattern_4,
+  ),
+  Action: Schema.Literals(["NO_BID", "PASSTHROUGH"]),
+  LoggingTypes: Schema.Array(ResponderErrorMaskingLoggingType).check(
+    Schema.isMinLength(1),
+    Schema.isMaxLength(2),
+    Schema.isUnique(),
+  ),
+  ResponseLoggingPercentage: Schema.optionalKey(
+    Schema.Finite.check(
+      Schema.isGreaterThanOrEqualTo(0),
+      Schema.isLessThanOrEqualTo(100),
+    ),
+  ),
+}).annotate({ identifier: "ResponderErrorMaskingForHttpCode" });
+
+const LinkAttributes = Schema.Struct({
+  ResponderErrorMasking: Schema.optionalKey(
+    Schema.Array(ResponderErrorMaskingForHttpCode).check(
+      Schema.isMinLength(1),
+      Schema.isMaxLength(200),
+    ),
+  ),
+  CustomerProvidedId: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "LinkAttributes" });
+
+const LinkLogSettings = Schema.Struct({
+  ApplicationLogs: Schema.Struct({
+    LinkApplicationLogSampling: Schema.Struct({
+      ErrorLog: Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(0),
+        Schema.isLessThanOrEqualTo(100),
+      ),
+      FilterLog: Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(0),
+        Schema.isLessThanOrEqualTo(100),
+      ),
+    }),
+  }),
+}).annotate({ identifier: "LinkLogSettings" });
+
+const ResourceInputProperties = Schema.Struct({
+  Tags: Schema.optionalKey(Tags),
+  GatewayId: GatewayId,
+  PublicEndpoint: PublicEndpoint,
+  LinkAttributes: Schema.optionalKey(LinkAttributes),
+  LinkLogSettings: LinkLogSettings,
+});
+
+const LinkId = Schema.String.check(
+  resourcePattern_5.annotate({
+    expected: "a string matching the RegExp ^link-[a-z0-9-]{1,25}$",
+    identifier: "LinkId",
+  }),
+);
+
+const Arn = Schema.String.check(
+  Schema.isMinCodePoints(20),
+  Schema.isMaxCodePoints(2048),
+  resourcePattern_6.annotate({
+    expected:
+      "a string matching the RegExp ^arn:aws:rtbfabric:[a-zA-Z0-9_-]+:[0-9]{12}:gateway\\/[a-zA-Z0-9-]+\\/link\\/[a-zA-Z0-9-]+$",
+    identifier: "Arn",
+  }),
+);
+
+const LinkStatus = Schema.Literals([
+  "PENDING_CREATION",
+  "PENDING_REQUEST",
+  "REQUESTED",
+  "ACCEPTED",
+  "ACTIVE",
+  "REJECTED",
+  "FAILED",
+  "PENDING_DELETION",
+  "DELETED",
+  "PENDING_UPDATE",
+  "PENDING_ISOLATION",
+  "ISOLATED",
+  "PENDING_RESTORATION",
+  "UNKNOWN_TO_SDK_VERSION",
+]).annotate({ identifier: "LinkStatus" });
+
+const CreatedTimestamp = Schema.String.annotate({
+  identifier: "CreatedTimestamp",
+});
+
+const UpdatedTimestamp = Schema.String.annotate({
+  identifier: "UpdatedTimestamp",
+});
+
+export type AWSOutboundExternalLinkProps =
+  typeof AWSOutboundExternalLinkPropsSchema.Type;
+
+export const AWSOutboundExternalLinkResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "rtbfabric",
+    resource: "outboundexternallink",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    primaryIdentifier: ["/properties/Arn"],
+  });
+
+export const AWSOutboundExternalLinkPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSOutboundExternalLinkResourceSchema,
+);
+
+export type AWSOutboundExternalLinkOutputs =
+  typeof AWSOutboundExternalLinkOutputsSchema.Type;
+
+export const AWSOutboundExternalLinkOutputsSchema = Schema.Struct({
+  LinkId: Schema.optionalKey(LinkId),
+  Arn: Schema.optionalKey(Arn),
+  LinkStatus: Schema.optionalKey(LinkStatus),
+  CreatedTimestamp: Schema.optionalKey(CreatedTimestamp),
+  UpdatedTimestamp: Schema.optionalKey(UpdatedTimestamp),
+});
+
+export type AWSOutboundExternalLinkRequest =
+  typeof AWSOutboundExternalLinkRequestSchema.Type;
+
+export const AWSOutboundExternalLinkRequestSchema = ResourceInputProperties;
+
+/**
+ * The AWSOutboundExternalLinkResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const AWSOutboundExternalLinkResourceTypeSchema = Schema.Struct({
+  provider: Schema.tag("aws"),
+  service: Schema.tag("rtbfabric"),
+  resource: Schema.tag("outboundexternallink"),
+});
+
+/**
+ * The AWSOutboundExternalLinkResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
+ */
+export class AWSOutboundExternalLinkResource<
+  Props = AWSOutboundExternalLinkProps,
+> extends ResourceDeclaration<
+  typeof AWSOutboundExternalLinkResourceTypeSchema.Type,
+  Props
+> {
+  /**
+   * The LinkId getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get LinkId() {
+    return this.readOutput(
+      "LinkId",
+      Schema.requiredKey(AWSOutboundExternalLinkOutputsSchema.fields.LinkId),
+    );
+  }
+  /**
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSOutboundExternalLinkOutputsSchema.fields.Arn),
+    );
+  }
+  /**
+   * The LinkStatus getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get LinkStatus() {
+    return this.readOutput(
+      "LinkStatus",
+      Schema.requiredKey(
+        AWSOutboundExternalLinkOutputsSchema.fields.LinkStatus,
+      ),
+    );
+  }
+  /**
+   * The CreatedTimestamp getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get CreatedTimestamp() {
+    return this.readOutput(
+      "CreatedTimestamp",
+      Schema.requiredKey(
+        AWSOutboundExternalLinkOutputsSchema.fields.CreatedTimestamp,
+      ),
+    );
+  }
+  /**
+   * The UpdatedTimestamp getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get UpdatedTimestamp() {
+    return this.readOutput(
+      "UpdatedTimestamp",
+      Schema.requiredKey(
+        AWSOutboundExternalLinkOutputsSchema.fields.UpdatedTimestamp,
+      ),
+    );
+  }
+  /**
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
+   */
+  output<Name extends keyof typeof AWSOutboundExternalLinkOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return this.outputReference(
+      AWSOutboundExternalLinkOutputsSchema.fields,
+      name,
+    );
+  }
+}
+
+/**
+ * The createAWSOutboundExternalLinkDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
+ */
+export function createAWSOutboundExternalLinkDeclaration<Props>(
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSOutboundExternalLinkResourceTypeSchema.Type>,
+  props: Props,
+  binding?: ResourceOutputBinding,
+): AWSOutboundExternalLinkResource<Props> {
+  const fields = ResourceDeclaration.fields(
+    () => AWSOutboundExternalLinkResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSOutboundExternalLinkResource(fields);
+}
+
+/**
+ * The AWSOutboundExternalLink function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
+export const AWSOutboundExternalLink = Effect.fn("AWSOutboundExternalLink")(
+  function* (input: {
+    logicalId: string;
+    retainOnDelete?: boolean;
+    props: AWSOutboundExternalLinkProps;
+  }) {
+    const graph = yield* ResourceGraphBuilder;
+    const props = yield* Schema.decodeEffect(
+      AWSOutboundExternalLinkPropsSchema,
+    )(input.props);
+    const declaration = yield* graph.resource({ logicalId: input.logicalId });
+    const entity = yield* declaration.registerEntity(
+      AWSOutboundExternalLinkResourceTypeSchema,
+      {
+        propsSchema: AWSOutboundExternalLinkPropsSchema,
+        requestSchema: AWSOutboundExternalLinkRequestSchema,
+        outputsSchema: AWSOutboundExternalLinkOutputsSchema,
+        props,
+        retainOnDelete: input.retainOnDelete,
+      },
+    );
+    const resource: AWSOutboundExternalLinkResource =
+      createAWSOutboundExternalLinkDeclaration(
+        entity,
+        props,
+        declaration.outputs,
+      );
+    return resource;
+  },
+);

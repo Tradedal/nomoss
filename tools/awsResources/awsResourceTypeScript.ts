@@ -10,7 +10,6 @@ import {
   Schema,
   SchemaRepresentation,
   String as Str,
-  Struct,
 } from "effect";
 import {
   Project,
@@ -25,6 +24,7 @@ import {
 } from "../codegen/resourceInputSchemas.js";
 import type { CompiledSchemas } from "../codegen/schemaCompilation.js";
 import type { CloudFormationResourceDefinition } from "./awsResourceDefinition.js";
+import { dependencyRule, indexRule, registrySchema } from "./registrySchema.js";
 
 const factory = ts.factory;
 const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
@@ -61,7 +61,7 @@ export class AwsResourceTypeScript extends Context.Service<AwsResourceTypeScript
               "annotateResourceSchema",
               "ResourceSchemaAnnotationSchema",
               "ResourceGraphBuilder",
-              "ResourceOutput",
+              { name: "ResourceOutput", isTypeOnly: true },
               "ResourceOutputSchema",
               "ResourceInputJsonSchema",
               { name: "ResourceKey", isTypeOnly: true },
@@ -154,19 +154,9 @@ export class AwsResourceTypeScript extends Context.Service<AwsResourceTypeScript
           },
           {
             patterns: "apply",
-            onEnter: (schema) => {
-              // Zero is already the minimum length of a string. The import
-              // hook can omit it without changing which values decode.
-              // See effect/SchemaRepresentation (FromJsonSchemaOptions.onEnter).
-              const withoutDefault = Struct.omit(schema, ["default"]);
-
-              return Match.value(withoutDefault).pipe(
-                Match.when({ minLength: 0 }, () =>
-                  Struct.omit(withoutDefault, ["minLength"]),
-                ),
-                Match.orElse(() => withoutDefault),
-              );
-            },
+            includeAnnotationKey: (key) =>
+              key === indexRule || key === dependencyRule,
+            onEnter: registrySchema,
           },
         );
 
@@ -185,7 +175,13 @@ export class AwsResourceTypeScript extends Context.Service<AwsResourceTypeScript
                     ),
                     (path) => path.length === 1,
                   ),
-                  nestedReadOnly,
+                  Arr.appendAll(
+                    nestedReadOnly,
+                    Arr.filter(
+                      registryPropertyPaths(registry.primaryIdentifier),
+                      (path) => path.length > 1,
+                    ),
+                  ),
                 );
                 const projected = projectResourceProperties(
                   imported[1].ast,

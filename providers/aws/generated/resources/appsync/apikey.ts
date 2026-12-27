@@ -19,7 +19,7 @@ export const AWSApiKeyResourceSchema = ResourceSchemaAnnotationSchema.make({
   service: "appsync",
   resource: "apikey",
   operation: "create",
-  stateSecretOutputKeys: ["ApiKey"],
+  stateSecretOutputKeys: ["ApiKey", "ApiKeyId", "Arn"],
   replacement: {
     order: "createBeforeDestroy",
     properties: [["ApiId"]],

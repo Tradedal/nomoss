@@ -162,6 +162,22 @@ export const AWSResolverPropsSchema = annotateResourceSchema(
             ],
           },
         ).annotate({ expected: "ResourceEntity" }),
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("appsync"),
+            resource: Schema.Literal("graphqlschema"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["Id"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
       ]),
       Schema.String.annotate({
         description:

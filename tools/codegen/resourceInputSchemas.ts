@@ -1,6 +1,7 @@
 import {
   Array as Arr,
   Boolean as Bool,
+  Function as Fn,
   JsonPointer,
   Match,
   Number as Num,
@@ -95,7 +96,7 @@ export const resourceInputReference: SchemaRepresentation.ReferencePolicy = ({
  * acceptValues enabled, relationship fields also accept their original
  * provider values under the original constraints.
  */
-const transformResourcePaths = (
+const projectInput = (
   ast: SchemaAST.AST,
   relationships: ReadonlyArray<{
     readonly propertyPath: ReadonlyArray<string>;
@@ -104,6 +105,39 @@ const transformResourcePaths = (
   acceptValues = false,
   mode: "relationships" | "select" | "omit" = "relationships",
   deferOutputs = false,
+): SchemaAST.AST => {
+  // Beyond the last named relationship, every descendant needs only the
+  // dictionary transformation. Reuse that schema when a suspended recursive
+  // definition resolves to an ancestor so Codegen can emit a reference.
+  // See refs/effect/packages/effect/src/Function.ts (memoize) and
+  // refs/effect/packages/effect/src/SchemaAST.ts (Suspend).
+  return Bool.match(
+    deferOutputs && mode === "relationships" && relationships.length === 0,
+    {
+      onTrue: () => dictionaryInputs(ast),
+      onFalse: () =>
+        transformResourcePaths(
+          ast,
+          relationships,
+          acceptValues,
+          mode,
+          deferOutputs,
+        ),
+    },
+  );
+};
+
+const dictionaryInputs = Fn.memoize(
+  (ast: SchemaAST.AST): SchemaAST.AST =>
+    transformResourcePaths(ast, [], true, "relationships", true),
+);
+
+const transformResourcePaths = (
+  ast: SchemaAST.AST,
+  relationships: Parameters<typeof projectInput>[1],
+  acceptValues: boolean,
+  mode: "relationships" | "select" | "omit",
+  deferOutputs: boolean,
 ): SchemaAST.AST => {
   // An exhausted relationship path selects this value. Keep its original
   // constraints as an alternative only when the caller permits provider values
@@ -138,13 +172,7 @@ const transformResourcePaths = (
             Match.value(acceptValues).pipe(
               Match.when(true, () => [
                 ...references,
-                transformResourcePaths(
-                  ast,
-                  [],
-                  acceptValues,
-                  mode,
-                  deferOutputs,
-                ),
+                projectInput(ast, [], acceptValues, mode, deferOutputs),
               ]),
               Match.orElse(() => references),
             ),
@@ -191,7 +219,7 @@ const transformResourcePaths = (
                     Result.succeed(
                       new SchemaAST.PropertySignature(
                         field.name,
-                        transformResourcePaths(
+                        projectInput(
                           field.type,
                           nested,
                           acceptValues,
@@ -346,22 +374,10 @@ const transformResourcePaths = (
                 }),
               );
               const elements = Arr.map(node.elements, (element) =>
-                transformResourcePaths(
-                  element,
-                  nested,
-                  acceptValues,
-                  mode,
-                  deferOutputs,
-                ),
+                projectInput(element, nested, acceptValues, mode, deferOutputs),
               );
               const rest = Arr.map(node.rest, (element) =>
-                transformResourcePaths(
-                  element,
-                  nested,
-                  acceptValues,
-                  mode,
-                  deferOutputs,
-                ),
+                projectInput(element, nested, acceptValues, mode, deferOutputs),
               );
 
               const unchanged =
@@ -395,7 +411,7 @@ const transformResourcePaths = (
             Match.tag("Union", (node) => {
               const originalMembers = node.types;
               const members = Arr.map(originalMembers, (member) =>
-                transformResourcePaths(
+                projectInput(
                   member,
                   relationships,
                   acceptValues,
@@ -427,7 +443,7 @@ const transformResourcePaths = (
             Match.tag("Suspend", (node) => {
               const result: SchemaAST.AST = new SchemaAST.Suspend(
                 () =>
-                  transformResourcePaths(
+                  projectInput(
                     node.thunk(),
                     relationships,
                     acceptValues,
@@ -462,7 +478,7 @@ export const applyResourceRelationships = (
     readonly deferDictionaryValues?: boolean;
   } = {},
 ) =>
-  transformResourcePaths(
+  projectInput(
     ast,
     relationships,
     options.acceptValues,
@@ -497,7 +513,7 @@ export const projectResourceProperties = (
   paths: ReadonlyArray<ReadonlyArray<string>>,
   mode: "select" | "omit",
 ) =>
-  transformResourcePaths(
+  projectInput(
     ast,
     Arr.map(paths, (propertyPath) => ({ propertyPath })),
     false,
