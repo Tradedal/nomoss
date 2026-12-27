@@ -2158,6 +2158,67 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:kinesis:resourcepolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "kinesis",
+        resource: "resourcepolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/kinesis/resourcePolicy.js"
+        );
+        const declaration = await import(
+          "./resources/kinesis/resourcepolicy.js"
+        );
+        return {
+          policy: policyModule.KinesisResourcePolicy,
+          schema: declaration.AWSResourcePolicyResourceSchema,
+          outputsSchema: declaration.AWSResourcePolicyOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:kinesis:stream:create": {
+    resourceType: {
+      provider: "aws",
+      service: "kinesis",
+      resource: "stream",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/kinesis/stream.js");
+      const declaration = await import("./resources/kinesis/stream.js");
+      return {
+        policy: policyModule.KinesisStreamPolicy,
+        schema: declaration.AWSStreamResourceSchema,
+        outputsSchema: declaration.AWSStreamOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:kinesis:streamconsumer:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "kinesis",
+        resource: "streamconsumer",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/kinesis/streamConsumer.js"
+        );
+        const declaration = await import(
+          "./resources/kinesis/streamconsumer.js"
+        );
+        return {
+          policy: policyModule.KinesisStreamConsumerPolicy,
+          schema: declaration.AWSStreamConsumerResourceSchema,
+          outputsSchema: declaration.AWSStreamConsumerOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:kms:alias:create": {
     resourceType: {
       provider: "aws",

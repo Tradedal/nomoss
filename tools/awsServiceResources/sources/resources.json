@@ -964,6 +964,48 @@
       "sha256": "7e777eee64b69542af94fc3e68d6dadc37fa30e03d07105e459441fb8eca435b"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kinesis-stream.json",
+      "corrections": [
+        {
+          "id": "kinesis-encryption-key-arn",
+          "reason": "StartStreamEncryption accepts the key ARN. Select that output for KMS key references while retaining literal key IDs and aliases.",
+          "op": "remove",
+          "path": ["definitions", "StreamEncryption", "properties", "KeyId", "anyOf", 1],
+          "expected": {
+            "relationshipRef": {
+              "typeName": "AWS::KMS::Key",
+              "propertyPath": "/properties/KeyId"
+            }
+          }
+        }
+      ],
+      "management": {
+        "module": "kinesis/stream",
+        "export": "KinesisStreamPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "98cefa33e7e7b22cd8f83e7385012a733d1fc794c4135e88d15c9629564bbebb"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kinesis-streamconsumer.json",
+      "management": {
+        "module": "kinesis/streamConsumer",
+        "export": "KinesisStreamConsumerPolicy"
+      },
+      "replacementStrategy": "delete_then_create",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "ef02ca914b1dd90b141fa8736fdcc10f09c6376f278faf6a2efe5d69900f0bfe"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kinesis-resourcepolicy.json",
+      "management": {
+        "module": "kinesis/resourcePolicy",
+        "export": "KinesisResourcePolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "103ea0136f2a85f37f4c2ebbbfea353d3921c572a9a55af0ec6cdceca27c07e4"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kms-key.json",
       "management": {
         "module": "kms/keys",
@@ -2904,6 +2946,26 @@
           {
             "cloudformationType": "AWS::Scheduler::ScheduleGroup",
             "propertyPath": "/properties/Name"
+          }
+        ]
+      }
+    },
+    "AWS::Kinesis::Stream": {
+      "relationships": {
+        "StreamEncryption/KeyId": [
+          {
+            "cloudformationType": "AWS::KMS::Key",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
+    "AWS::Kinesis::StreamConsumer": {
+      "relationships": {
+        "StreamARN": [
+          {
+            "cloudformationType": "AWS::Kinesis::Stream",
+            "propertyPath": "/properties/Arn"
           }
         ]
       }
