@@ -2,18 +2,6 @@
 
 Each change starts on a named branch. The user can review several branches together on local `dev` in the primary checkout. Changes to `dev` on GitHub require an implementation pull request (PR).
 
-## Review work on local dev
-
-When the user asks to see completed work on the primary checkout's `dev` branch, use local Git history. Skip the fetch and PR steps. Leave all remotes untouched.
-
-Run `git worktree list` to identify the primary checkout and each source branch. Check `git status -sb` in each checkout. Keep unfinished edits in their source worktrees. If the primary checkout has edits that a branch switch or merge would disturb, stop and report the affected files.
-
-In the primary checkout, run `git log --oneline dev..<commit>` for each proposed tip. [Review the commits](commit-message-spec.md#review-commits-before-integration) from all source worktrees together. Check whether separate branches contain parts of the same fix or duplicate a prerequisite. Resolve overlaps on the source branches before you advance `dev`.
-
-Name the source commits and local target. Run `git switch dev`. Use `git merge --ff-only <commit>` when the reviewed commits extend local `dev` in a straight line. For branches that diverge, use `git cherry-pick` to apply the reviewed commits in dependency order. Check status before and after each change to local history.
-
-Run the [relevant checks](testing.md#final-validation) on the combined result. Leave the primary checkout on `dev` and give the user the starting commit, final commit and test results. Keep each source branch available for feedback. If the user later requests a PR, submit the relevant source branch.
-
 ## Create a branch
 
 From the repository root, check which branch owns any local work. For local work, use the agreed base commit already in the checkout. The example below assumes the user authorized remote access and uses `dev` as the base for a change to the recovery guide.
@@ -28,6 +16,36 @@ git status -sb
 Confirm that the second status shows the new branch and that existing edits retain their staged or unstaged state. If the branch switch would overwrite work, stop and resolve ownership with the user. Use a separate worktree only with explicit approval. The branch identifies the work in either checkout.
 
 If a change depends on an open PR, branch from its reviewed commit and target that PR's branch for the initial review. Link the two PRs. Before you merge into `dev`, check that reviewers have seen the complete change and that the current diff contains only the intended work.
+
+## Complete the work in its worktree
+
+Give each branch a scope the user can review and accept as a whole. For example, develop the Clear Street SDK and AWS client improvements on separate branches. Group AWS resource coverage on one branch or split it by workflows that can ship independently.
+
+Check for changes to local `dev` regularly, especially after another branch merges and before final review. Run `git log --oneline HEAD..dev` in the source worktree. If the command prints nothing, the branch already includes `dev` and needs no update.
+
+When `dev` advances, bring its changes into the source worktree promptly. Rebase unpublished work onto `dev` or merge `dev` into the source branch to preserve shared commits. Check status before and after changing history. Resolve conflicts in the source worktree and repeat the checks affected by the integration.
+
+Finish the implementation, tests, documentation and review corrections in that worktree. [Organize the commits by result](commit-message-spec.md#decide-what-belongs-together) and [fold related corrections into the same commit](commit-message-spec.md#avoid-commit-churn) before handing off the branch.
+
+## Review work on local dev
+
+Integrate one completed branch at a time. Each branch must start at the current tip of local `dev`. The first-parent history shows one entry per completed scope. Leave all remotes untouched.
+
+Run `git worktree list` and check `git status -sb` in each checkout. If a branch switch or merge would disturb local edits, stop and report the affected files. In the primary checkout, record the starting commit with `git rev-parse dev`.
+
+Compare the proposed branches with `git log --oneline dev..<branch>` and choose the order their dependencies require. Resolve duplicate or unrelated changes on the source branches. Run `git switch dev` in the primary checkout.
+
+Repeat these steps for each branch in order:
+
+1. In the source worktree, run `git log --reverse --oneline --parents dev..HEAD`. If the log is empty, the work is already on `dev`. Otherwise, the first feature commit must have the current tip of `dev` as its only parent. If the branch starts at an older commit, run `git rebase dev` on the unpublished branch and check the parent again. Stop before you rewrite shared history without approval.
+2. [Review each commit and the combined diff](commit-message-spec.md#review-commits-before-integration) against the current `dev`. Repeat checks affected by the update. Record the reviewed tip with `git rev-parse HEAD` and count the commits with `git rev-list --count dev..HEAD`.
+3. Name the source branch, reviewed tip and local target. In the primary checkout, check `git status -sb` and confirm that `dev` still points to the parent you checked. If it moved, return to step 1.
+4. For one commit, run `git merge --ff-only <reviewed-tip>`. For several commits, write a [merge subject and body](commit-message-spec.md#write-the-merge-message) and run `git merge --no-ff -m "<subject>" -m "<body>" <reviewed-tip>`. Never cherry-pick individual commits onto `dev`.
+5. Check `git status -sb` and run `git log --graph --oneline --decorate <starting-commit>^..dev`. Each branch must rejoin `dev` before the next one starts. Read `git log --first-parent --format=full <starting-commit>..dev` to verify that each completed scope appears once with a descriptive subject and body.
+
+For example, merge the AWS resource branch to keep its individual workflows together. Rebase the single adaptive retry commit onto that merge and fast-forward `dev` to it. Rebase the Clear Street SDK commit onto the retry commit and fast-forward again.
+
+Run the [relevant checks](testing.md#final-validation) on the combined result. Leave the primary checkout on `dev` and give the user the starting commit, final commit and test results. Keep each source branch available for feedback and any later PR.
 
 ## Implementation pull request
 
