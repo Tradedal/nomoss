@@ -34,7 +34,7 @@ import { forbidden, forbiddenEncoding, transform } from "effect/SchemaGetter";
 import { startsWith, substring } from "effect/String";
 import { make as tuple } from "effect/Tuple";
 import type { AwsHttpOperation } from "./awsClientModel.js";
-import { AwsClient } from "./awsClientService.js";
+import { bindAwsClient } from "./awsClientService.js";
 import {
   AwsXmlDocument,
   awsXmlElement,
@@ -62,7 +62,7 @@ const awsQueryRequestRuntime = /* @__PURE__ */ promise(
  * @see ../../../../refs/effect/packages/effect/src/Effect.ts (promise and flatMap)
  */
 export const awsQueryOperationClient = /* @__PURE__ */ flatMap(
-  AwsClient,
+  bindAwsClient,
   (client) =>
     awsQueryRequestRuntime.pipe(
       map(({ makeAwsQueryOperationClient }) =>
@@ -79,7 +79,7 @@ export const awsQueryOperationClient = /* @__PURE__ */ flatMap(
  * @see ../../../../refs/smithy/docs/source-2.0/spec/behavior-traits.rst (paginated)
  * @see ../../../../refs/effect/packages/effect/src/Effect.ts (promise and flatMap)
  */
-export const awsQueryClient = /* @__PURE__ */ flatMap(AwsClient, (client) =>
+export const awsQueryClient = /* @__PURE__ */ flatMap(bindAwsClient, (client) =>
   // biome-ignore lint/plugin/prevent-dynamic-imports: Only full Query clients load the paginator.
   promise(() => import("./awsQueryPagination.js")).pipe(
     map(({ makeAwsQueryClient }) => makeAwsQueryClient(client)),
