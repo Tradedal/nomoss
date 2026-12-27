@@ -2901,6 +2901,45 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:scheduler:schedule:create": {
+    resourceType: {
+      provider: "aws",
+      service: "scheduler",
+      resource: "schedule",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/scheduler/schedule.js");
+      const declaration = await import("./resources/scheduler/schedule.js");
+      return {
+        policy: policyModule.SchedulerSchedulePolicy,
+        schema: declaration.AWSScheduleResourceSchema,
+        outputsSchema: declaration.AWSScheduleOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:scheduler:schedulegroup:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "scheduler",
+        resource: "schedulegroup",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/scheduler/scheduleGroup.js"
+        );
+        const declaration = await import(
+          "./resources/scheduler/schedulegroup.js"
+        );
+        return {
+          policy: policyModule.SchedulerScheduleGroupPolicy,
+          schema: declaration.AWSScheduleGroupResourceSchema,
+          outputsSchema: declaration.AWSScheduleGroupOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:secretsmanager:resourcepolicy:create":
     {
       resourceType: {

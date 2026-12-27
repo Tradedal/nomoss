@@ -1625,11 +1625,29 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-scheduler-schedule.json",
+      "management": {
+        "module": "scheduler/schedule",
+        "export": "SchedulerSchedulePolicy"
+      },
+      "corrections": [
+        {
+          "id": "schedule-group-requires-replacement",
+          "reason": "UpdateSchedule uses GroupName and Name to locate the existing schedule. Moving to another group requires a new schedule.",
+          "op": "replace",
+          "path": ["createOnlyProperties"],
+          "expected": ["/properties/Name"],
+          "value": ["/properties/Name", "/properties/GroupName"]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "02944a06747c2f03e8b26dc03add9abcc709e0b8312f4c97c7b7e0e9b9118413"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-scheduler-schedulegroup.json",
+      "management": {
+        "module": "scheduler/scheduleGroup",
+        "export": "SchedulerScheduleGroupPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "52a23a8d1a315607b1fd2768cb305951a98d2ef8e32d5b2b50329871382ebeb5"
     },
@@ -2876,6 +2894,16 @@
           {
             "cloudformationType": "AWS::IAM::Role",
             "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
+    "AWS::Scheduler::Schedule": {
+      "relationships": {
+        "GroupName": [
+          {
+            "cloudformationType": "AWS::Scheduler::ScheduleGroup",
+            "propertyPath": "/properties/Name"
           }
         ]
       }
