@@ -140,10 +140,12 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
         case "com.amazonaws.s3control" -> "AccountId";
         case "com.amazonaws.sesv2" -> "EndpointId";
         case "com.amazonaws.s3tables" -> "TableResourceArn";
+        case "com.amazonaws.kinesis" -> "ConsumerARN";
         default -> "";
       };
       var member = members.entrySet().stream()
           .filter(entry -> entry.getValue().getName().equals(parameter))
+          .filter(entry -> !parameter.equals("ConsumerARN") || entry.getKey().isRequired())
           .map(entry -> entry.getKey().getMemberName()).findFirst().orElse("");
       var context = new AddressBinding(parameters, usesInput, parameter, member);
       operationsByContext.computeIfAbsent(context, ignored -> ArrayNode.builder())
@@ -180,6 +182,14 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
             ruleSet, signingName, partitions, arguments, binding.member(),
             binding.parameter(), new ArnProbe("s3tables", List.of("bucket", "example-bucket", "table", "example-table")),
             "putrows.");
+        // SubscribeToShard requires the consumer ARN. DescribeStreamConsumer
+        // and DeregisterStreamConsumer also accept a stream ARN and consumer name.
+        // See refs/aws-api-models/models/kinesis/service/2013-12-02/kinesis-2013-12-02.json (SubscribeToShardInput and endpointTests).
+        case "ConsumerARN" -> compileArnAccount(
+            ruleSet, signingName, partitions, arguments, binding.member(),
+            binding.parameter(), new ArnProbe("kinesis",
+                List.of("stream", "testStream", "consumer", "test-consumer:1525898737")),
+            "");
         // The OptionalHost route lets SES use the regional rules for an
         // ordinary send and select SigV4a when the caller supplies a global ID.
         // See refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (contextParam).
@@ -253,18 +263,27 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       List<Partition> partitions, Map<Identifier, Value> arguments, String member,
       String parameter, ArnProbe arn, String customPrefix) {
     var regional = new RouteContext(arguments, parameter, arn, PROBE_URL);
+
+    var routes = Node.objectNodeBuilder()
+        .withMember("_tag", "ArnAccount")
+        .withMember("member", member)
+        .withMember("service", arn.service())
+        .withMember("routes", compileModes(rules, signingName, partitions, regional));
+
+    if (customPrefix.isEmpty()) {
+      return routes.build();
+    }
+
     var prefixed = new RouteContext(arguments, parameter, arn, "https://" + customPrefix + PROBE_HOST);
     var custom = ObjectNode.builder();
+
     for (var mode : RouteMode.values()) {
       if (mode.usesCustomUrl()) {
         custom.withMember(mode.key, routesForMode(rules, signingName, mode, partitions, prefixed));
       }
     }
-    return Node.objectNodeBuilder()
-        .withMember("_tag", "ArnAccount")
-        .withMember("member", member)
-        .withMember("service", arn.service())
-        .withMember("routes", compileModes(rules, signingName, partitions, regional))
+
+    return routes
         .withMember("customPrefix", customPrefix)
         .withMember("prefixedCustom", custom.build())
         .build();

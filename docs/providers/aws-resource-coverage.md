@@ -1,8 +1,6 @@
 # AWS resource coverage
 
-To decide what belongs in a stack, check which resources the [AWS provider](../../providers/aws/README.md#first-project) can create and which ones it expects to find in the account. For example, Nomoss can add or remove rules on an existing security group. The group itself requires separate setup.
-
-For a specific stack, review the [deployment plan](../cli/stack-commands.md#review-and-apply-infrastructure-changes) to see which existing resources the change would replace.
+The tables list the resources an [AWS stack](../../providers/aws/README.md#first-project) can deploy and which changes require replacement. For example, changing an EBS device name replaces the attachment. The instance and volume keep their IDs. Check the [deployment plan](../cli/stack-commands.md#review-and-apply-infrastructure-changes) for the resources your change would replace.
 
 <a id="resource-types"></a>
 
@@ -14,7 +12,9 @@ For a specific stack, review the [deployment plan](../cli/stack-commands.md#revi
 
 | Service | Stack support | Deployment limits and update behavior |
 | --- | --- | --- |
-| EC2 and VPC | Create VPCs, subnets, route tables, internet and NAT gateways, Elastic IP addresses and private connections to AWS services. Manage inbound and outbound rules on existing security groups. | Nomoss cannot create security groups, instances, launch templates or volumes. |
+| VPC and security groups | Create VPCs, subnets, route tables, internet and NAT gateways, Elastic IP addresses and private connections to AWS services. Declare a security group with its rules or add rules separately. | If you remove a rule from the group declaration, Nomoss [keeps rules declared separately](../../tests/integration/aws/ec2/securityGroup.integration.test.ts). |
+| EC2 | Launch instances and publish launch template versions. Update monitoring, CPU credits, shutdown behavior, metadata options, private DNS settings and Systems Manager associations in place. | Nomoss stops and restarts a running instance to change its user data. A new machine image replaces the instance. A launch template update leaves the default version in place. |
+| EBS | Create volumes and [attach them to instances](../../tests/integration/aws/ec2/volumeAttachment.integration.test.ts) in the same Availability Zone. | A device name change detaches the volume before Nomoss reattaches it. A different Availability Zone or encryption setting requires a new volume. |
 | Elastic Container Registry (ECR) | Create or [adopt a private repository](../operations/aws-resource-adoption.md#aws-resource-adoption-by-arn). | Public repositories and registry replication require separate setup. |
 | Elastic Container Service (ECS) | Deploy a cluster, register task definitions and run a service. | Nomoss rejects a launch type change on an existing service. Deploy a replacement service for the new launch type. Configure capacity providers separately. |
 | Elastic Load Balancing V2 | Create a load balancer and route traffic to target groups through listeners with rules and certificates. | Trust stores require separate configuration. |
@@ -35,8 +35,9 @@ For a specific stack, review the [deployment plan](../cli/stack-commands.md#revi
 | Service | Stack support | Deployment limits and update behavior |
 | --- | --- | --- |
 | DynamoDB | Create regional tables or [global tables](#dynamodb-global-table-updates). | Global tables require on-demand capacity and eventual consistency. |
-| RDS | Deploy database instances and clusters into DB subnet groups. | Changing an instance's identifier or subnet group requires replacement. Manage parameter groups, proxies and global clusters separately. |
-| S3 | Create buckets and control access through bucket policies. | A new bucket name requires a new bucket. Configure access points and Storage Lens separately. |
+| RDS | Deploy database instances and clusters into DB subnet groups. Set database parameters through [instance and cluster parameter groups](../../tests/integration/aws/rds/parameterGroup.integration.test.ts). | A new instance identifier or subnet group requires replacement. When you remove a parameter override, Nomoss restores the default. Manage global clusters separately. |
+| RDS Proxy | Create a proxy, add connection addresses and configure the connection pool and database registrations in its [default target group](../../tests/unit/aws/rds/dbProxyTargetGroup.test.ts). | RDS creates the default target group with the proxy. If you remove the target group declaration, Nomoss withdraws the registrations it owns and leaves the group in place. |
+| S3 | Create buckets and [access points](../../tests/integration/aws/s3/accessPoint.integration.test.ts) and manage their policies. | Policy and tag changes preserve the access point alias. Changing the public access block settings replaces the access point. A new bucket name requires a new bucket. Configure Storage Lens separately. |
 
 #### DynamoDB global table updates
 
@@ -46,7 +47,10 @@ Declare one replica per region, including the stack's region. All replicas must 
 
 | Service | Stack support | Deployment limits and update behavior |
 | --- | --- | --- |
-| EventBridge | Route events with rules, connect sources to targets through pipes and discover schemas in a registry. | Manage custom event buses, archives and EventBridge Scheduler outside the stack. |
+| EventBridge | Create custom event buses, manage [individual policy statements](../../tests/integration/aws/events/eventBusPolicy.integration.test.ts), route events with rules and [archive events from a bus](../../tests/integration/aws/events/archive.integration.test.ts). Connect sources to targets through pipes and discover schemas in a registry. | Nomoss preserves other statements and refuses to overwrite or remove a statement that changed outside the stack. A retention change keeps the archive on its original bus. |
+| EventBridge Scheduler | Create groups and [schedule deliveries to a target](../../tests/integration/aws/scheduler/schedule.integration.test.ts). | Moving a schedule to another group replaces it. Nomoss keeps the group if it still contains schedules after the stack removes its own. |
+| Amazon Data Firehose | Create a delivery stream and [send CloudWatch metrics to S3](../../tests/integration/aws/cloudwatch/metricStream.integration.test.ts). | You can switch S3 buckets without replacing either stream. Firehose retains omitted destination settings, so supply replacement values for settings you previously declared. |
+| Kinesis Data Streams | Create a [stream and register consumers](../../tests/integration/aws/kinesis/stream.integration.test.ts). Attach a resource policy to a stream or a consumer. | Specify a shard count for a provisioned stream. You can change retention in place. A new consumer name, stream or set of consumer tags requires a new registration. |
 | SNS | Create or [adopt topics](../operations/aws-resource-adoption.md#aws-resource-adoption-by-arn), set access policies and subscribe consumers. | Nomoss preserves subscriptions outside the topic declaration when it updates the topic. |
 | SQS | Create or [adopt queues](../operations/aws-resource-adoption.md#aws-resource-adoption-by-arn) and set access policies. | The queue keeps its URL after a [visibility timeout change](../../examples/queue/README.md). Changing the queue name or switching between standard and FIFO queues requires replacement. |
 | Step Functions | Deploy a [state machine with its execution role](../../examples/state-machine/README.md), define activities and publish versions with aliases. | Supply one JSON definition per workflow. |
@@ -60,12 +64,12 @@ Declare one replica per region, including the stack's region. All replicas must 
 | <a id="kms"></a>Key Management Service | Create keys, assign aliases and replicate keys across regions. | Automatic rotation requires a symmetric key with AWS KMS key material. |
 | Resource Access Manager | Share resources with other principals. | Define custom permissions outside the stack. |
 | Secrets Manager | Store [secrets](../design/resource-operations.md#credentials-in-saved-resource-requests), grant access and schedule rotation. | Attach secrets to database targets outside the stack. |
-| Systems Manager | Store configuration in Parameter Store. | Nomoss cannot manage documents, associations or maintenance windows. |
+| Systems Manager | Store configuration in Parameter Store, associate documents with instances and [register maintenance tasks and targets](../../tests/integration/aws/ssm/maintenanceWindow.integration.test.ts). | Set `UpdateMethod` to `NewVersion` to [publish new content under the same document name](../../tests/integration/aws/ssm/document.integration.test.ts). You can change task priority in place. A different target resource type requires a new registration. |
 
 ### Monitoring and logs
 
 | Service | Stack support | Deployment limits and update behavior |
 | --- | --- | --- |
-| CloudWatch | Set alarms, combine them into composite alarms and display metrics on dashboards. | Configure metric streams and anomaly detectors outside the stack. |
-| <a id="logs"></a>CloudWatch Logs | Collect logs in groups and streams, extract metrics, forward filtered events to subscribers and connect delivery sources to destinations. | Supply the resource ARN and log type for each delivery source. A new source name or destination ARN replaces the delivery. Manage delivery tags, destination policies, saved queries and account policies separately. |
+| CloudWatch | Set alarms, combine them into composite alarms and display metrics on dashboards. Configure [anomaly detectors](../../tests/integration/aws/cloudwatch/anomalyDetector.integration.test.ts) for individual metrics or math expressions. Stream selected metrics to Firehose. | You can exclude a time range from training and keep the detector ID. The Firehose delivery stream and IAM role must belong to the same account as the metric stream. |
+| <a id="logs"></a>CloudWatch Logs | Collect logs in groups and streams, extract metrics, forward filtered events to subscribers and connect delivery sources to destinations. Save [Logs Insights queries](../../tests/integration/aws/cloudwatch/queryDefinition.integration.test.ts) and set account policies. | Supply the resource ARN and log type for each delivery source. A new source name or destination ARN replaces the delivery. Manage delivery tags and destination policies separately. |
 | Athena | Create workgroups and manage their state, description and query settings. | Declare settings in `WorkGroupConfiguration`. Athena can retain settings you omit from an update. Manage tags separately and empty the workgroup before deletion. |

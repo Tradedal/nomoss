@@ -42,12 +42,17 @@ export const awsIntegrationConfigLayer = Layer.unwrap(
   }),
 );
 
-export const awsIntegrationStackLayer = resourceStackOperationsLayer.pipe(
-  Layer.provideMerge(awsNativeStackLayer),
-  Layer.provide([awsIntegrationConfigLayer, StateSecretServiceDefaultLayer]),
-  Layer.provideMerge(resourceStateFileStorageLayer),
-  Layer.provideMerge([NodeServices.layer, SecureRandom.layerWebCrypto]),
-);
+export const makeAwsIntegrationStackLayer = (
+  configuration = awsIntegrationConfigLayer,
+) =>
+  resourceStackOperationsLayer.pipe(
+    Layer.provideMerge(awsNativeStackLayer),
+    Layer.provide([configuration, StateSecretServiceDefaultLayer]),
+    Layer.provideMerge(resourceStateFileStorageLayer),
+    Layer.provideMerge([NodeServices.layer, SecureRandom.layerWebCrypto]),
+  );
+
+export const awsIntegrationStackLayer = makeAwsIntegrationStackLayer();
 
 class AwsIntegrationAccountMismatch extends Data.TaggedError(
   "AwsIntegrationAccountMismatch",

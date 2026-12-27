@@ -990,6 +990,28 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudwatch:anomalydetector:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudwatch",
+        resource: "anomalydetector",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudwatch/anomalyDetector.js"
+        );
+        const declaration = await import(
+          "./resources/cloudwatch/anomalydetector.js"
+        );
+        return {
+          policy: policyModule.AnomalyDetectorPolicy,
+          schema: declaration.AWSAnomalyDetectorResourceSchema,
+          outputsSchema: declaration.AWSAnomalyDetectorOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:cloudwatch:compositealarm:create":
     {
       resourceType: {
@@ -1029,6 +1051,28 @@ export const awsManagementCatalog = {
           policy: policyModule.CloudWatchDashboardPolicy,
           schema: declaration.AWSDashboardResourceSchema,
           outputsSchema: declaration.AWSDashboardOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudwatch:metricstream:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudwatch",
+        resource: "metricstream",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudwatch/metricStream.js"
+        );
+        const declaration = await import(
+          "./resources/cloudwatch/metricstream.js"
+        );
+        return {
+          policy: policyModule.MetricStreamPolicy,
+          schema: declaration.AWSMetricStreamResourceSchema,
+          outputsSchema: declaration.AWSMetricStreamOutputsSchema,
         };
       },
     },
@@ -1255,6 +1299,23 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:instance:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ec2",
+      resource: "instance",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ec2/instance.js");
+      const declaration = await import("./resources/ec2/instance.js");
+      return {
+        policy: policyModule.InstancePolicy,
+        schema: declaration.AWSInstanceResourceSchema,
+        outputsSchema: declaration.AWSInstanceOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:internetgateway:create":
     {
       resourceType: {
@@ -1275,6 +1336,23 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:launchtemplate:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ec2",
+      resource: "launchtemplate",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ec2/launchTemplate.js");
+      const declaration = await import("./resources/ec2/launchtemplate.js");
+      return {
+        policy: policyModule.LaunchTemplatePolicy,
+        schema: declaration.AWSLaunchTemplateResourceSchema,
+        outputsSchema: declaration.AWSLaunchTemplateOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:natgateway:create": {
     resourceType: {
       provider: "aws",
@@ -1323,6 +1401,23 @@ export const awsManagementCatalog = {
         policy: policyModule.RouteTablePolicy,
         schema: declaration.AWSRouteTableResourceSchema,
         outputsSchema: declaration.AWSRouteTableOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:securitygroup:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ec2",
+      resource: "securitygroup",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ec2/securityGroup.js");
+      const declaration = await import("./resources/ec2/securitygroup.js");
+      return {
+        policy: policyModule.SecurityGroupPolicy,
+        schema: declaration.AWSSecurityGroupResourceSchema,
+        outputsSchema: declaration.AWSSecurityGroupOutputsSchema,
       };
     },
   },
@@ -1407,6 +1502,43 @@ export const awsManagementCatalog = {
           schema: declaration.AWSSubnetRouteTableAssociationResourceSchema,
           outputsSchema:
             declaration.AWSSubnetRouteTableAssociationOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:volume:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ec2",
+      resource: "volume",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ec2/volume.js");
+      const declaration = await import("./resources/ec2/volume.js");
+      return {
+        policy: policyModule.VolumePolicy,
+        schema: declaration.AWSVolumeResourceSchema,
+        outputsSchema: declaration.AWSVolumeOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ec2:volumeattachment:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "ec2",
+        resource: "volumeattachment",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/ec2/volumeAttachment.js"
+        );
+        const declaration = await import("./resources/ec2/volumeattachment.js");
+        return {
+          policy: policyModule.VolumeAttachmentPolicy,
+          schema: declaration.AWSVolumeAttachmentResourceSchema,
+          outputsSchema: declaration.AWSVolumeAttachmentOutputsSchema,
         };
       },
     },
@@ -1641,6 +1773,62 @@ export const awsManagementCatalog = {
           policy: policyModule.TargetGroupPolicy,
           schema: declaration.AWSTargetGroupResourceSchema,
           outputsSchema: declaration.AWSTargetGroupOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:events:archive:create": {
+    resourceType: {
+      provider: "aws",
+      service: "events",
+      resource: "archive",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/events/archive.js");
+      const declaration = await import("./resources/events/archive.js");
+      return {
+        policy: policyModule.EventBridgeArchivePolicy,
+        schema: declaration.AWSArchiveResourceSchema,
+        outputsSchema: declaration.AWSArchiveOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:events:eventbus:create": {
+    resourceType: {
+      provider: "aws",
+      service: "events",
+      resource: "eventbus",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/events/eventBus.js");
+      const declaration = await import("./resources/events/eventbus.js");
+      return {
+        policy: policyModule.EventBridgeEventBusPolicy,
+        schema: declaration.AWSEventBusResourceSchema,
+        outputsSchema: declaration.AWSEventBusOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:events:eventbuspolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "events",
+        resource: "eventbuspolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/events/eventBusPolicy.js"
+        );
+        const declaration = await import(
+          "./resources/events/eventbuspolicy.js"
+        );
+        return {
+          policy: policyModule.EventBridgePermissionPolicy,
+          schema: declaration.AWSEventBusPolicyResourceSchema,
+          outputsSchema: declaration.AWSEventBusPolicyOutputsSchema,
         };
       },
     },
@@ -2011,6 +2199,89 @@ export const awsManagementCatalog = {
           policy: policyModule.UserToGroupAdditionPolicy,
           schema: declaration.AWSUserToGroupAdditionResourceSchema,
           outputsSchema: declaration.AWSUserToGroupAdditionOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:kinesis:resourcepolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "kinesis",
+        resource: "resourcepolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/kinesis/resourcePolicy.js"
+        );
+        const declaration = await import(
+          "./resources/kinesis/resourcepolicy.js"
+        );
+        return {
+          policy: policyModule.KinesisResourcePolicy,
+          schema: declaration.AWSResourcePolicyResourceSchema,
+          outputsSchema: declaration.AWSResourcePolicyOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:kinesis:stream:create": {
+    resourceType: {
+      provider: "aws",
+      service: "kinesis",
+      resource: "stream",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/kinesis/stream.js");
+      const declaration = await import("./resources/kinesis/stream.js");
+      return {
+        policy: policyModule.KinesisStreamPolicy,
+        schema: declaration.AWSStreamResourceSchema,
+        outputsSchema: declaration.AWSStreamOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:kinesis:streamconsumer:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "kinesis",
+        resource: "streamconsumer",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/kinesis/streamConsumer.js"
+        );
+        const declaration = await import(
+          "./resources/kinesis/streamconsumer.js"
+        );
+        return {
+          policy: policyModule.KinesisStreamConsumerPolicy,
+          schema: declaration.AWSStreamConsumerResourceSchema,
+          outputsSchema: declaration.AWSStreamConsumerOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:kinesisfirehose:deliverystream:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "kinesisfirehose",
+        resource: "deliverystream",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/kinesisfirehose/deliveryStream.js"
+        );
+        const declaration = await import(
+          "./resources/kinesisfirehose/deliverystream.js"
+        );
+        return {
+          policy: policyModule.DeliveryStreamPolicy,
+          schema: declaration.AWSDeliveryStreamResourceSchema,
+          outputsSchema: declaration.AWSDeliveryStreamOutputsSchema,
         };
       },
     },
@@ -2400,6 +2671,25 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:logs:accountpolicy:create": {
+    resourceType: {
+      provider: "aws",
+      service: "logs",
+      resource: "accountpolicy",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import(
+        "../management/cloudwatchLogs/accountPolicy.js"
+      );
+      const declaration = await import("./resources/logs/accountpolicy.js");
+      return {
+        policy: policyModule.AccountPolicy,
+        schema: declaration.AWSAccountPolicyResourceSchema,
+        outputsSchema: declaration.AWSAccountPolicyOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:logs:delivery:create": {
     resourceType: {
       provider: "aws",
@@ -2518,6 +2808,26 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:logs:querydefinition:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "logs",
+        resource: "querydefinition",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudwatchLogs/queryDefinition.js"
+        );
+        const declaration = await import("./resources/logs/querydefinition.js");
+        return {
+          policy: policyModule.QueryDefinitionPolicy,
+          schema: declaration.AWSQueryDefinitionResourceSchema,
+          outputsSchema: declaration.AWSQueryDefinitionOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:logs:resourcepolicy:create":
     {
       resourceType: {
@@ -2611,6 +2921,28 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbclusterparametergroup:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "rds",
+        resource: "dbclusterparametergroup",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/rds/parameterGroup.js"
+        );
+        const declaration = await import(
+          "./resources/rds/dbclusterparametergroup.js"
+        );
+        return {
+          policy: policyModule.RdsDbClusterParameterGroupPolicy,
+          schema: declaration.AWSDBClusterParameterGroupResourceSchema,
+          outputsSchema: declaration.AWSDBClusterParameterGroupOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbinstance:create": {
     resourceType: {
       provider: "aws",
@@ -2628,6 +2960,83 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbparametergroup:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "rds",
+        resource: "dbparametergroup",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/rds/parameterGroup.js"
+        );
+        const declaration = await import("./resources/rds/dbparametergroup.js");
+        return {
+          policy: policyModule.RdsDbParameterGroupPolicy,
+          schema: declaration.AWSDBParameterGroupResourceSchema,
+          outputsSchema: declaration.AWSDBParameterGroupOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbproxy:create": {
+    resourceType: {
+      provider: "aws",
+      service: "rds",
+      resource: "dbproxy",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/rds/dbProxy.js");
+      const declaration = await import("./resources/rds/dbproxy.js");
+      return {
+        policy: policyModule.RdsDbProxyPolicy,
+        schema: declaration.AWSDBProxyResourceSchema,
+        outputsSchema: declaration.AWSDBProxyOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbproxyendpoint:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "rds",
+        resource: "dbproxyendpoint",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import("../management/rds/dbProxy.js");
+        const declaration = await import("./resources/rds/dbproxyendpoint.js");
+        return {
+          policy: policyModule.RdsDbProxyEndpointPolicy,
+          schema: declaration.AWSDBProxyEndpointResourceSchema,
+          outputsSchema: declaration.AWSDBProxyEndpointOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbproxytargetgroup:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "rds",
+        resource: "dbproxytargetgroup",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/rds/dbProxyTargetGroup.js"
+        );
+        const declaration = await import(
+          "./resources/rds/dbproxytargetgroup.js"
+        );
+        return {
+          policy: policyModule.RdsDbProxyTargetGroupPolicy,
+          schema: declaration.AWSDBProxyTargetGroupResourceSchema,
+          outputsSchema: declaration.AWSDBProxyTargetGroupOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbsubnetgroup:create": {
     resourceType: {
       provider: "aws",
@@ -2721,6 +3130,23 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:s3:accesspoint:create": {
+    resourceType: {
+      provider: "aws",
+      service: "s3",
+      resource: "accesspoint",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/s3/accessPoint.js");
+      const declaration = await import("./resources/s3/accesspoint.js");
+      return {
+        policy: policyModule.AccessPointPolicy,
+        schema: declaration.AWSAccessPointResourceSchema,
+        outputsSchema: declaration.AWSAccessPointOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:s3:bucket:create": {
     resourceType: {
       provider: "aws",
@@ -2757,6 +3183,45 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:scheduler:schedule:create": {
+    resourceType: {
+      provider: "aws",
+      service: "scheduler",
+      resource: "schedule",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/scheduler/schedule.js");
+      const declaration = await import("./resources/scheduler/schedule.js");
+      return {
+        policy: policyModule.SchedulerSchedulePolicy,
+        schema: declaration.AWSScheduleResourceSchema,
+        outputsSchema: declaration.AWSScheduleOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:scheduler:schedulegroup:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "scheduler",
+        resource: "schedulegroup",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/scheduler/scheduleGroup.js"
+        );
+        const declaration = await import(
+          "./resources/scheduler/schedulegroup.js"
+        );
+        return {
+          policy: policyModule.SchedulerScheduleGroupPolicy,
+          schema: declaration.AWSScheduleGroupResourceSchema,
+          outputsSchema: declaration.AWSScheduleGroupOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:secretsmanager:resourcepolicy:create":
     {
       resourceType: {
@@ -2950,6 +3415,106 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ssm:association:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ssm",
+      resource: "association",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ssm/association.js");
+      const declaration = await import("./resources/ssm/association.js");
+      return {
+        policy: policyModule.SsmAssociationPolicy,
+        schema: declaration.AWSAssociationResourceSchema,
+        outputsSchema: declaration.AWSAssociationOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ssm:document:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ssm",
+      resource: "document",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ssm/document.js");
+      const declaration = await import("./resources/ssm/document.js");
+      return {
+        policy: policyModule.SsmDocumentPolicy,
+        schema: declaration.AWSDocumentResourceSchema,
+        outputsSchema: declaration.AWSDocumentOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ssm:maintenancewindow:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "ssm",
+        resource: "maintenancewindow",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/ssm/maintenanceWindow.js"
+        );
+        const declaration = await import(
+          "./resources/ssm/maintenancewindow.js"
+        );
+        return {
+          policy: policyModule.SsmMaintenanceWindowPolicy,
+          schema: declaration.AWSMaintenanceWindowResourceSchema,
+          outputsSchema: declaration.AWSMaintenanceWindowOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ssm:maintenancewindowtarget:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "ssm",
+        resource: "maintenancewindowtarget",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/ssm/maintenanceWindowTarget.js"
+        );
+        const declaration = await import(
+          "./resources/ssm/maintenancewindowtarget.js"
+        );
+        return {
+          policy: policyModule.SsmMaintenanceWindowTargetPolicy,
+          schema: declaration.AWSMaintenanceWindowTargetResourceSchema,
+          outputsSchema: declaration.AWSMaintenanceWindowTargetOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ssm:maintenancewindowtask:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "ssm",
+        resource: "maintenancewindowtask",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/ssm/maintenanceWindowTask.js"
+        );
+        const declaration = await import(
+          "./resources/ssm/maintenancewindowtask.js"
+        );
+        return {
+          policy: policyModule.SsmMaintenanceWindowTaskPolicy,
+          schema: declaration.AWSMaintenanceWindowTaskResourceSchema,
+          outputsSchema: declaration.AWSMaintenanceWindowTaskOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:ssm:parameter:create": {
     resourceType: {
       provider: "aws",

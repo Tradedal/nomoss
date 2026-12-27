@@ -1272,10 +1272,10 @@ export const EnhancedMonitoringOutput = /* @__PURE__ */ initializeSchema(() =>
   Struct({
     StreamName: optionalKey(StreamName),
     CurrentShardLevelMetrics: optionalKey(
-      Schema_Array(MetricsName).check(isMinLength(1), isMaxLength(7)),
+      Schema_Array(MetricsName).check(isMaxLength(7)),
     ),
     DesiredShardLevelMetrics: optionalKey(
-      Schema_Array(MetricsName).check(isMinLength(1), isMaxLength(7)),
+      Schema_Array(MetricsName).check(isMaxLength(7)),
     ),
     StreamARN: optionalKey(StreamARN),
   }),
@@ -1291,7 +1291,7 @@ export type EnableEnhancedMonitoringInput =
 export const EnhancedMetrics = /* @__PURE__ */ initializeSchema(() =>
   Struct({
     ShardLevelMetrics: optionalKey(
-      Schema_Array(MetricsName).check(isMinLength(1), isMaxLength(7)),
+      Schema_Array(MetricsName).check(isMaxLength(7)),
     ),
   }).annotate({ identifier: "EnhancedMetrics" }),
 );
@@ -2397,14 +2397,16 @@ export const StreamDescriptionSummary = /* @__PURE__ */ initializeSchema(() =>
     EnhancedMonitoring: Schema_Array(EnhancedMetrics),
     EncryptionType: optionalKey(EncryptionType),
     KeyId: optionalKey(KeyId),
-    OpenShardCount: Schema_Number.annotate({ format: "int32" }).check(
-      isInt(),
-      isGreaterThanOrEqualTo(0).annotate({
-        expected: "a value greater than or equal to 0",
-      }),
-      isLessThanOrEqualTo(1000000).annotate({
-        expected: "a value less than or equal to 1000000",
-      }),
+    OpenShardCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        isLessThanOrEqualTo(1000000).annotate({
+          expected: "a value less than or equal to 1000000",
+        }),
+      ),
     ),
     ConsumerCount: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(

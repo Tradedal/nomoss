@@ -7,6 +7,20 @@
     "serviceId": "com.amazonaws.cloudwatchlogs#Logs_20140328",
     "corrections": [
       {
+        "id": "cloudwatch-logs-account-policy-pages",
+        "reason": "DescribeAccountPoliciesResponse.nextToken supplies the next request's token. The SDK must retain the policy name and type on each page.",
+        "op": "add",
+        "path": ["shapes", "com.amazonaws.cloudwatchlogs#DescribeAccountPolicies", "traits", "smithy.api#paginated"],
+        "value": { "inputToken": "nextToken", "outputToken": "nextToken", "items": "accountPolicies" }
+      },
+      {
+        "id": "cloudwatch-logs-query-definition-pages",
+        "reason": "DescribeQueryDefinitions lists saved queries by page. A query with the saved ID can appear after the first page.",
+        "op": "add",
+        "path": ["shapes", "com.amazonaws.cloudwatchlogs#DescribeQueryDefinitions", "traits", "smithy.api#paginated"],
+        "value": { "inputToken": "nextToken", "outputToken": "nextToken", "items": "queryDefinitions", "pageSize": "maxResults" }
+      },
+      {
         "id": "cloudwatch-logs-resource-type-unicode-pattern",
         "reason": "The resource type permits a literal hyphen. Put it at the end of the character class to keep it separate from the word shorthand.",
         "op": "replace",

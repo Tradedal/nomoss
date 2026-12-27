@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -73,14 +74,34 @@ export const AWSEventBusPolicyResourceSchema =
 export const AWSEventBusPolicyPropsSchema = annotateResourceSchema(
   Schema.Struct({
     EventBusName: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The name of the event bus associated with the rule. If you omit this, the default event bus is used.",
-      }).check(
-        Schema.isMinLength(1),
-        Schema.isMaxCodePoints(256),
-        resourcePattern_1,
-      ),
+      Schema.Union([
+        Schema.Union([
+          ResourceReferenceSchema(
+            Schema.Struct({
+              provider: Schema.Literal("aws"),
+              service: Schema.Literal("events"),
+              resource: Schema.Literal("eventbus"),
+            }),
+            {
+              value: null,
+              outputs: [
+                {
+                  source: ["Name"],
+                  target: [],
+                },
+              ],
+            },
+          ).annotate({ expected: "ResourceEntity" }),
+        ]),
+        Schema.String.annotate({
+          description:
+            "The name of the event bus associated with the rule. If you omit this, the default event bus is used.",
+        }).check(
+          Schema.isMinLength(1),
+          Schema.isMaxCodePoints(256),
+          resourcePattern_1,
+        ),
+      ]),
     ),
     Condition: Schema.optionalKey(Condition),
     Action: Schema.optionalKey(

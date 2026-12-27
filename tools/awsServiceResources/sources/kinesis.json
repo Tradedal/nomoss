@@ -7,6 +7,36 @@
     "serviceId": "com.amazonaws.kinesis#Kinesis_20131202",
     "corrections": [
       {
+        "id": "kinesis-transitional-shard-count",
+        "reason": "DescribeStreamSummary can omit OpenShardCount while the stream is being created or deleted. Wait for an active stream before confirming the requested shard count.",
+        "op": "remove",
+        "path": ["shapes", "com.amazonaws.kinesis#StreamDescriptionSummary", "members", "OpenShardCount", "traits", "smithy.api#required"],
+        "expected": {}
+      },
+      {
+        "id": "kinesis-enable-metrics-length",
+        "reason": "EnableEnhancedMonitoring requires one to seven metrics even though reads can return an empty list.",
+        "op": "copy",
+        "from": ["shapes", "com.amazonaws.kinesis#MetricsNameList", "traits", "smithy.api#length"],
+        "path": ["shapes", "com.amazonaws.kinesis#EnableEnhancedMonitoringInput", "members", "ShardLevelMetrics", "traits", "smithy.api#length"],
+        "expected": { "min": 1, "max": 7 }
+      },
+      {
+        "id": "kinesis-disable-metrics-length",
+        "reason": "DisableEnhancedMonitoring also requires one to seven metrics.",
+        "op": "copy",
+        "from": ["shapes", "com.amazonaws.kinesis#MetricsNameList", "traits", "smithy.api#length"],
+        "path": ["shapes", "com.amazonaws.kinesis#DisableEnhancedMonitoringInput", "members", "ShardLevelMetrics", "traits", "smithy.api#length"],
+        "expected": { "min": 1, "max": 7 }
+      },
+      {
+        "id": "kinesis-empty-observed-metrics",
+        "reason": "DescribeStreamSummary returns an empty ShardLevelMetrics list when enhanced monitoring is disabled.",
+        "op": "remove",
+        "path": ["shapes", "com.amazonaws.kinesis#MetricsNameList", "traits", "smithy.api#length", "min"],
+        "expected": 1
+      },
+      {
         "id": "kinesis-partition-source-name-unicode-pattern",
         "reason": "The field name permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
         "op": "replace",

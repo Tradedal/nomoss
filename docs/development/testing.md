@@ -183,6 +183,8 @@ NOMOSS_LONG_INTEGRATION=1 yarn exec vitest run --config vitest.integration.confi
 
 ### Stack deployment tests
 
+Set `NOMOSS_AWS_INTEGRATION_ACCOUNT` to the account ID for your test profile. The [stack fixture](../../tests/support/awsResourceIntegrationFixture.ts) compares it with the account that STS reports before it creates resources. If cleanup fails, keep the saved stack state so you can retry removal.
+
 Give each AWS case a unique resource name where AWS requires one. Include the initial deployment and subsequent changes to that object in the same case. In a rejection phase, specify both the diagnostic and which provider values must survive.
 
 Run the following command from the repository root. Replace the directory with a service directory or suite path to narrow the run. Use `-t` with a case name to select one resource.
@@ -190,6 +192,10 @@ Run the following command from the repository root. Replace the directory with a
 ```sh
 NOMOSS_AWS_INTEGRATION_PROFILE=your-integration-profile yarn exec vitest run --config vitest.integration.config.ts tests/integration/aws/ --pool forks --reporter=verbose
 ```
+
+The [Systems Manager maintenance test](../../tests/integration/aws/ssm/maintenanceWindow.integration.test.ts) requires the existing `AWSServiceRoleForAmazonSSM` role. The test checks the role with `iam:GetRole` before it registers the task. It schedules the window in the future and selects an empty fleet.
+
+The [CloudWatch metric stream test](../../tests/integration/aws/cloudwatch/metricStream.integration.test.ts) creates its own Firehose delivery stream, two S3 buckets and two IAM roles. The test profile needs permission to create and pass those roles. Run this workflow with the [long tests](#provider-propagation-tests).
 
 ### CloudFront fixture for S3 content
 

@@ -771,6 +771,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         );
         const initializer = operationDeclarations.declaration(
           operation,
+          service,
           { input, response: response.expression, errors, readErrorDocument },
           requestFields,
         );

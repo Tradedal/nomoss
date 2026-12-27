@@ -242,16 +242,26 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
               prepareSdkResource(sdk),
             ),
             Match.orElse((file) =>
-              sources
-                .readJson(".", file)
-                .pipe(
-                  Effect.flatMap((document) =>
-                    corrections.applyCorrections(
-                      document,
-                      file.corrections ?? [],
-                    ),
+              sources.readJson(".", file).pipe(
+                Effect.flatMap((document) =>
+                  corrections.applyCorrections(
+                    document,
+                    file.corrections ?? [],
                   ),
                 ),
+                Effect.map((document) =>
+                  Option.match(
+                    Option.fromUndefinedOr(file.replacementStrategy),
+                    {
+                      onNone: () => document,
+                      onSome: (replacementStrategy) => ({
+                        replacementStrategy,
+                        ...document,
+                      }),
+                    },
+                  ),
+                ),
+              ),
             ),
           ),
         );
