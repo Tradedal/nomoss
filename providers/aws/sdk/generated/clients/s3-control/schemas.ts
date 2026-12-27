@@ -1386,16 +1386,13 @@ export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
       isMaxCodePoints(1011),
       schemaPattern_21,
     ),
-    TagKeys: awsXmlList(
-      Schema_Array(
-        Schema_String.check(
-          isMinLength(1),
-          isMaxCodePoints(128),
-          schemaPattern_22,
-        ),
-      ).check(isMinLength(0), isMaxLength(50)),
-      "member",
-    ),
+    TagKeys: Schema_Array(
+      Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(128),
+        schemaPattern_22,
+      ),
+    ).check(isMinLength(0), isMaxLength(50)),
   }),
 );
 
@@ -3827,7 +3824,7 @@ export const ListJobsRequest = /* @__PURE__ */ initializeSchema(() =>
       isMaxCodePoints(64),
       schemaPattern,
     ),
-    JobStatuses: optionalKey(awsXmlList(Schema_Array(JobStatus), "member")),
+    JobStatuses: optionalKey(Schema_Array(JobStatus)),
     NextToken: optionalKey(
       Schema_String.check(
         isMinLength(1),

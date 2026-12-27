@@ -3130,6 +3130,23 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:s3:accesspoint:create": {
+    resourceType: {
+      provider: "aws",
+      service: "s3",
+      resource: "accesspoint",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/s3/accessPoint.js");
+      const declaration = await import("./resources/s3/accesspoint.js");
+      return {
+        policy: policyModule.AccessPointPolicy,
+        schema: declaration.AWSAccessPointResourceSchema,
+        outputsSchema: declaration.AWSAccessPointOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:s3:bucket:create": {
     resourceType: {
       provider: "aws",

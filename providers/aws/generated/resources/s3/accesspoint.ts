@@ -172,12 +172,13 @@ export const AWSAccessPointResourceSchema = ResourceSchemaAnnotationSchema.make(
     operation: "create",
     stateSecretOutputKeys: [],
     replacement: {
-      order: "createBeforeDestroy",
+      order: "destroyBeforeCreate",
       properties: [
         ["Name"],
         ["Bucket"],
         ["BucketAccountId"],
         ["VpcConfiguration"],
+        ["PublicAccessBlockConfiguration"],
       ],
     },
     primaryIdentifier: ["/properties/Name"],
