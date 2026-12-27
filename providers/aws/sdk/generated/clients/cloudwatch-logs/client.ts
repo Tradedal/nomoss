@@ -1369,6 +1369,10 @@ const describeAccountPoliciesOperation = () =>
       "x-amz-target": "Logs_20140328.DescribeAccountPolicies",
       "content-type": "application/x-amz-json-1.1",
     },
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
     requestFields: {
       payload: DescribeAccountPoliciesRequest.pipe(
         asJson({
@@ -1811,6 +1815,10 @@ const describeQueryDefinitionsOperation = () =>
     headers: {
       "x-amz-target": "Logs_20140328.DescribeQueryDefinitions",
       "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
     },
     requestFields: {
       payload: DescribeQueryDefinitionsRequest.pipe(
@@ -3871,7 +3879,7 @@ export const makeDeleteTransformer = () =>
     aws.bindOperation(cloudWatchLogsService)(deleteTransformerOperation()),
   );
 
-/** Returns a list of all CloudWatch Logs account policies in the account. */
+/** Returns a list of all CloudWatch Logs account policies in the account. This call returns one page. Use describeAccountPoliciesPages to read subsequent pages. */
 export const makeDescribeAccountPolicies = () =>
   map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
@@ -3977,7 +3985,7 @@ export const makeDescribeQueries = () =>
     aws.bindOperation(cloudWatchLogsService)(describeQueriesOperation()),
   );
 
-/** This operation returns a paginated list of your saved CloudWatch Logs Insights query definitions. You can retrieve query definitions from the current account or from a source account that is linked to the current account. */
+/** This operation returns a paginated list of your saved CloudWatch Logs Insights query definitions. You can retrieve query definitions from the current account or from a source account that is linked to the current account. This call returns one page. Use describeQueryDefinitionsPages to read subsequent pages. */
 export const makeDescribeQueryDefinitions = () =>
   map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
@@ -4468,6 +4476,8 @@ export const makeCloudWatchLogsClient = /* @__PURE__ */ map(
       cloudWatchLogsService,
     );
     const bindOperationPages = aws.bindOperationPages(cloudWatchLogsService);
+    const describeAccountPoliciesOperationDefinition =
+      describeAccountPoliciesOperation();
     const describeConfigurationTemplatesOperationDefinition =
       describeConfigurationTemplatesOperation();
     const describeDeliveriesOperationDefinition = describeDeliveriesOperation();
@@ -4481,6 +4491,8 @@ export const makeCloudWatchLogsClient = /* @__PURE__ */ map(
     const describeLogStreamsOperationDefinition = describeLogStreamsOperation();
     const describeMetricFiltersOperationDefinition =
       describeMetricFiltersOperation();
+    const describeQueryDefinitionsOperationDefinition =
+      describeQueryDefinitionsOperation();
     const describeSubscriptionFiltersOperationDefinition =
       describeSubscriptionFiltersOperation();
     const filterLogEventsOperationDefinition = filterLogEventsOperation();
@@ -4581,9 +4593,9 @@ export const makeCloudWatchLogsClient = /* @__PURE__ */ map(
       ),
       /** Deletes the log transformer for the specified log group. As soon as you do this, the transformation of incoming log events according to that transformer stops. If this account has an account-level transformer that applies to this log group, the log group begins using that account-level transformer when this log-group level transformer is deleted. Success means AWS accepted the request. */
       deleteTransformer: bindOperation(deleteTransformerOperation()),
-      /** Returns a list of all CloudWatch Logs account policies in the account. */
+      /** Returns a list of all CloudWatch Logs account policies in the account. This call returns one page. Use describeAccountPoliciesPages to read subsequent pages. */
       describeAccountPolicies: bindOperation(
-        describeAccountPoliciesOperation(),
+        describeAccountPoliciesOperationDefinition,
       ),
       /** Use this operation to return the valid and default values that are used when creating delivery sources, delivery destinations, and deliveries. For more information about deliveries, see CreateDelivery. This call returns one page. Use describeConfigurationTemplatesPages to read subsequent pages. */
       describeConfigurationTemplates: bindOperation(
@@ -4627,9 +4639,9 @@ export const makeCloudWatchLogsClient = /* @__PURE__ */ map(
       ),
       /** Returns a list of CloudWatch Logs Insights queries that are scheduled, running, or have been run recently in this account. You can request all queries or limit it to queries of a specific log group or queries with a certain status. */
       describeQueries: bindOperation(describeQueriesOperation()),
-      /** This operation returns a paginated list of your saved CloudWatch Logs Insights query definitions. You can retrieve query definitions from the current account or from a source account that is linked to the current account. */
+      /** This operation returns a paginated list of your saved CloudWatch Logs Insights query definitions. You can retrieve query definitions from the current account or from a source account that is linked to the current account. This call returns one page. Use describeQueryDefinitionsPages to read subsequent pages. */
       describeQueryDefinitions: bindOperation(
-        describeQueryDefinitionsOperation(),
+        describeQueryDefinitionsOperationDefinition,
       ),
       /** Lists the resource policies in this account. */
       describeResourcePolicies: bindOperation(
@@ -4838,6 +4850,10 @@ export const makeCloudWatchLogsClient = /* @__PURE__ */ map(
       /** Updates an existing scheduled query with new configuration. This operation uses PUT semantics, allowing modification of query parameters, schedule, and destinations. */
       updateScheduledQuery: bindOperation(updateScheduledQueryOperation()),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      describeAccountPoliciesPages: bindOperationPages(
+        describeAccountPoliciesOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       describeConfigurationTemplatesPages: bindOperationPages(
         describeConfigurationTemplatesOperationDefinition,
       ),
@@ -4868,6 +4884,10 @@ export const makeCloudWatchLogsClient = /* @__PURE__ */ map(
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       describeMetricFiltersPages: bindOperationPages(
         describeMetricFiltersOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      describeQueryDefinitionsPages: bindOperationPages(
+        describeQueryDefinitionsOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       describeSubscriptionFiltersPages: bindOperationPages(

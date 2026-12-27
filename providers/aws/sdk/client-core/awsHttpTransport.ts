@@ -7,6 +7,7 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
 import * as Match from "effect/Match";
 import * as Option from "effect/Option";
+import { makeAwsAdaptiveRateLimiter } from "./awsAdaptiveRateLimiter.js";
 import {
   AwsBearerToken,
   AwsClientConfig,
@@ -75,6 +76,8 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
   const errors = yield* AwsResponseDecoder;
   const retry = yield* AwsRetryPolicy;
   const digest = yield* Digest.Digest;
+
+  const transportLimiter = yield* Effect.cached(makeAwsAdaptiveRateLimiter);
 
   /**
    * The prepareRequest function completes an operation's address, headers,
@@ -174,19 +177,28 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
     service: AwsServiceDefinition,
     operation: AwsTransportOperation,
     input: Readonly<Record<string, unknown>>,
+    clientLimiter?: typeof transportLimiter,
   ) {
     const settings = yield* configuration.resolveConfiguration();
     const singleAttempt = yield* AwsSingleAttempt;
+
+    const limiter = yield* Effect.when(
+      clientLimiter ?? transportLimiter,
+      Effect.succeed(settings.retryMode === "adaptive"),
+    );
+
     const address = yield* resolveAwsAddress(
       service,
       settings,
       operation,
       input,
     );
+
     const authorizeBearer = Effect.fnUntraced(function* (
       request: HttpClientRequest.HttpClientRequest,
     ) {
       const token = yield* AwsBearerToken;
+
       const required = yield* Effect.fromOption(
         token,
         () =>
@@ -194,8 +206,10 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
             message: `${service.service} requires AwsBearerToken`,
           }),
       );
+
       return HttpClientRequest.bearerToken(request, required);
     });
+
     const authorize = Match.value(service).pipe(
       Match.when({ authScheme: "httpBearerAuth" }, () => authorizeBearer),
       Match.orElse(
@@ -204,6 +218,7 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
             sign(signingName, address, request, operation.unsignedPayload),
       ),
     );
+
     const client = HttpClient.makeWith(
       Effect.flatMap((request: HttpClientRequest.HttpClientRequest) => {
         const attempts = Match.value(
@@ -233,9 +248,30 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
               ),
             (response) =>
               errors
-                .decodeError(service, operation, response)
+                .decodeError(
+                  service,
+                  operation,
+                  response,
+                  Option.isSome(limiter),
+                )
                 .pipe(Effect.flatMap(Effect.fail)),
           ),
+          // The AWS transport waits before signing so a delayed attempt can
+          // use renewed credentials. Effect.retry repeats the token check
+          // for each attempt, as acquireInitialRetryToken and refreshRetryTokenForRetry
+          // require in refs/smithy-typescript/packages/core/src/submodules/retry/util-retry/AdaptiveRetryStrategy.ts.
+          (send) =>
+            Option.match(limiter, {
+              onNone: () => send,
+              onSome: ({ getSendToken, updateClientSendingRate }) =>
+                getSendToken.pipe(
+                  Effect.andThen(send),
+                  Effect.tap(() => updateClientSendingRate(false)),
+                  Effect.tapErrorTag("AwsServiceError", (error) =>
+                    updateClientSendingRate(error.throttling === true),
+                  ),
+                ),
+            }),
           Effect.retry(retry.schedule(attempts)),
         );
       }),

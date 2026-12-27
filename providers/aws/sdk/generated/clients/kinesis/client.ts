@@ -313,7 +313,6 @@ export const kinesisService: AwsServiceDefinition = {
         "GetShardIterator",
         "PutRecord",
         "PutRecords",
-        "SubscribeToShard",
       ],
       routes: {
         standard: [
@@ -438,6 +437,134 @@ export const kinesisService: AwsServiceDefinition = {
             url: "{url}",
           },
         ],
+      },
+    },
+    {
+      operations: ["SubscribeToShard"],
+      routes: {
+        _tag: "ArnAccount",
+        member: "ConsumerARN",
+        service: "kinesis",
+        routes: {
+          standard: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://{account}.data-kinesis.{region}.amazonaws.com",
+            },
+            {
+              locations: ["aws-cn"],
+              url: "https://{account}.data-kinesis.{region}.amazonaws.com.cn",
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://kinesis.{region}.c2s.ic.gov",
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://kinesis.{region}.sc2s.sgov.gov",
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://{account}.data-kinesis.{region}.csp.hci.ic.gov",
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://{account}.data-kinesis.{region}.amazonaws.eu",
+            },
+          ],
+          fips: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://{account}.data-kinesis-fips.{region}.amazonaws.com",
+            },
+            {
+              locations: ["aws-cn"],
+              url: "https://{account}.data-kinesis-fips.{region}.amazonaws.com.cn",
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://kinesis-fips.{region}.c2s.ic.gov",
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://kinesis-fips.{region}.sc2s.sgov.gov",
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://{account}.data-kinesis-fips.{region}.csp.hci.ic.gov",
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://{account}.data-kinesis-fips.{region}.amazonaws.eu",
+            },
+          ],
+          dualStack: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://{account}.data-kinesis.{region}.api.aws",
+            },
+            {
+              locations: ["aws-cn"],
+              url: "https://{account}.data-kinesis.{region}.api.amazonwebservices.com.cn",
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://kinesis.{region}.api.aws.ic.gov",
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://kinesis.{region}.api.aws.scloud",
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://{account}.data-kinesis.{region}.api.aws.hci.ic.gov",
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://{account}.data-kinesis.{region}.api.amazonwebservices.eu",
+            },
+          ],
+          fipsDualStack: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://{account}.data-kinesis-fips.{region}.api.aws",
+            },
+            {
+              locations: ["aws-cn"],
+              url: "https://{account}.data-kinesis-fips.{region}.api.amazonwebservices.com.cn",
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://kinesis-fips.{region}.api.aws.ic.gov",
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://kinesis-fips.{region}.api.aws.scloud",
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://{account}.data-kinesis-fips.{region}.api.aws.hci.ic.gov",
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://{account}.data-kinesis-fips.{region}.api.amazonwebservices.eu",
+            },
+          ],
+          custom: [
+            {
+              locations: [
+                "aws",
+                "aws-us-gov",
+                "aws-cn",
+                "aws-iso",
+                "aws-iso-b",
+                "aws-iso-f",
+                "aws-eusc",
+              ],
+              url: "{url}",
+            },
+          ],
+        },
       },
     },
   ],

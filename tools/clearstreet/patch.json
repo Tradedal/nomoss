@@ -1,0 +1,73 @@
+[
+  {
+    "op": "remove",
+    "path": "/components/schemas/NewsItem/example"
+  },
+  {
+    "op": "remove",
+    "path": "/components/schemas/PrefillModifyOrderRequest/allOf/0/oneOf/0/example"
+  },
+  {
+    "op": "move",
+    "from": "/components/schemas/ApiError",
+    "path": "/components/schemas/ApiErrorDetail"
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/ApiError",
+    "value": {
+      "anyOf": [
+        { "$ref": "#/components/schemas/ApiErrorDetail" },
+        { "$ref": "#/components/schemas/ApiErrorResponse" }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ApiErrorResponse/properties/error/$ref",
+    "value": "#/components/schemas/ApiErrorDetail"
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/BaseResponse/properties/error/oneOf/0/oneOf/1/$ref",
+    "value": "#/components/schemas/ApiErrorDetail"
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/LocateRateResult/properties/error/oneOf/1/$ref",
+    "value": "#/components/schemas/ApiErrorDetail"
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/OrderPreviewOutcome/oneOf/1/properties/error/$ref",
+    "value": "#/components/schemas/ApiErrorDetail"
+  },
+  {
+    "op": "move",
+    "from": "/components/schemas/OrderPreviewEntry/allOf/1/properties/id",
+    "path": "/components/schemas/OrderPreviewId"
+  },
+  {
+    "op": "remove",
+    "path": "/components/schemas/OrderPreviewEntry/allOf"
+  },
+  {
+    "op": "move",
+    "from": "/components/schemas/OrderPreviewOutcome/oneOf",
+    "path": "/components/schemas/OrderPreviewEntry/oneOf"
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/OrderPreviewEntry/oneOf/0/properties/id",
+    "value": { "$ref": "#/components/schemas/OrderPreviewId" }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/OrderPreviewEntry/oneOf/1/properties/id",
+    "value": { "$ref": "#/components/schemas/OrderPreviewId" }
+  },
+  {
+    "op": "remove",
+    "path": "/components/schemas/OrderPreviewOutcome"
+  }
+]

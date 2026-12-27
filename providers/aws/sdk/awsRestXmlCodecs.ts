@@ -2,7 +2,10 @@ import { AwsEventPayloadText } from "@nomoss/aws-sdk-core/http-contract";
 import {
   AwsXmlDocument,
   awsXmlElement,
+  emptyXmlContent,
+  xmlFields,
   xmlLocalName,
+  xmlStructure,
 } from "@nomoss/aws-sdk-core/xml-document";
 import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
@@ -31,12 +34,6 @@ export {
   readRestXmlErrorDocument,
   readWrappedRestXmlErrorDocument,
 } from "@nomoss/aws-sdk-core/xml-document";
-
-// Whitespace inside a container with no child elements does not supply a
-// member value. Scalar codecs keep the text returned by the XML parser.
-// See ../../../refs/smithy/docs/source-2.0/aws/protocols/aws-xml-serialization.rst.template (XML shape serialization)
-// and ../../../node_modules/effect/src/Schema.ts (Trim).
-const emptyXmlContent = Schema.Trim.check(Schema.isMaxLength(0));
 
 const emptyXmlList = emptyXmlContent.pipe(
   Schema.decodeTo(
@@ -85,18 +82,6 @@ export const awsRestXmlEventPayload = <S extends Schema.Decoder<unknown>>(
     Schema.decodeTo(AwsXmlDocument),
     Schema.decodeTo(payload),
   );
-
-const xmlFields = Schema.Record(Schema.String, Schema.Unknown);
-
-const xmlStructure = Schema.Union([
-  emptyXmlContent.pipe(
-    Schema.decodeTo(xmlFields, {
-      decode: SchemaGetter.transform(() => ({})),
-      encode: SchemaGetter.forbiddenEncoding,
-    }),
-  ),
-  xmlFields,
-]);
 
 // The XML link retains optional keys for HTTP requests. The ISO link exposes
 // the same modeled fields to declaration generation without XML wrapper

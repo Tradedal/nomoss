@@ -16,6 +16,7 @@ import { makeCloudControlClient } from "@nomoss/aws-sdk/cloudcontrol";
 import { makeCloudFrontClient } from "@nomoss/aws-sdk/cloudfront";
 import { makeGetPackageVersionAsset } from "@nomoss/aws-sdk/codeartifact";
 import { makeVerifySession } from "@nomoss/aws-sdk/codecatalyst";
+import { makeCognitoIdentityClient } from "@nomoss/aws-sdk/cognito-identity";
 import { makeSendApiAsset } from "@nomoss/aws-sdk/dataexchange";
 import { makeIAMClient } from "@nomoss/aws-sdk/iam";
 import { makeS3Client } from "@nomoss/aws-sdk/s3";
@@ -24,10 +25,12 @@ import {
   AwsBearerToken,
   AwsCredentials,
   AwsRegion,
+  AwsRetryOptions,
   awsCredentialProviderLayer,
 } from "@nomoss/aws-sdk-core/config";
 import { AwsRegionName } from "@nomoss/aws-sdk-core/model";
 import {
+  Clock,
   ConfigProvider,
   DateTime,
   Deferred,
@@ -49,6 +52,7 @@ import {
   HttpClientRequest,
   HttpClientResponse,
 } from "effect/http";
+import { TestClock } from "effect/testing";
 
 const identifier = "https://sqs.us-west-2.amazonaws.com/123456789012/created";
 const role = "arn:aws:iam::123456789012:role/Deployment";
@@ -240,6 +244,180 @@ const previewConfiguration = Layer.provide(awsClientConfigLayerFromProvider, [
   ),
   Layer.succeed(AwsRegion, Option.some(AwsRegionName.make("us-west-2"))),
 ]);
+
+const adaptiveConfiguration = previewConfiguration.pipe(
+  Layer.provide(
+    Layer.succeed(AwsRetryOptions, {
+      retryMode: "adaptive",
+      maxAttempts: 8,
+    }),
+  ),
+);
+
+const pool = {
+  IdentityPoolId: "us-west-2:11111111-1111-1111-1111-111111111111",
+  MaxResults: 60,
+};
+
+// These calls run in sequence. The test clock advances by each requested
+// delay so the HTTP fixture observes the time of every signed attempt.
+// See refs/effect/packages/effect/src/testing/TestClock.ts (adjust).
+const retryClock = TestClock.testClockWith((clock) =>
+  Effect.succeed({
+    currentTimeMillis: clock.currentTimeMillis,
+    currentTimeMillisUnsafe: () => clock.currentTimeMillisUnsafe(),
+    currentTimeNanos: clock.currentTimeNanos,
+    currentTimeNanosUnsafe: () => clock.currentTimeNanosUnsafe(),
+    monotonicTimeNanos: clock.monotonicTimeNanos,
+    monotonicTimeNanosUnsafe: () => clock.monotonicTimeNanosUnsafe(),
+    sleep: clock.adjust.bind(clock),
+  }),
+);
+
+const cognitoFixture = Effect.fnUntraced(function* (
+  reply: (attempt: number) => Response,
+  firstResponseDelay = 0,
+) {
+  const sends = yield* Ref.make<ReadonlyArray<number>>([]);
+
+  const http = HttpClient.make((request) =>
+    Effect.gen(function* () {
+      const now = yield* Clock.currentTimeMillis;
+      const attempts = yield* Ref.updateAndGet(sends, (times) => [
+        ...times,
+        now,
+      ]);
+
+      yield* Effect.sleep(firstResponseDelay).pipe(
+        Effect.when(Effect.succeed(attempts.length === 1)),
+      );
+
+      const response = Match.value(request.headers["x-amz-target"]).pipe(
+        Match.when("AWSCognitoIdentityService.ListIdentities", () =>
+          reply(attempts.length),
+        ),
+        Match.when("AWSCognitoIdentityService.DeleteIdentities", () =>
+          Response.json({}),
+        ),
+        Match.orElse(() => new Response(null, { status: 404 })),
+      );
+
+      return HttpClientResponse.fromWeb(request, response);
+    }),
+  );
+
+  const runtime = Layer.provide(awsClientLayer, [
+    adaptiveConfiguration,
+    Layer.succeed(HttpClient.HttpClient, http),
+  ]);
+
+  return { runtime, sends };
+});
+
+it.effect(
+  "A Cognito throttle delays retries and deletes for one pool until successful calls restore its rate",
+  () =>
+    Effect.gen(function* () {
+      const { runtime, sends } = yield* cognitoFixture(
+        (attempt) =>
+          Match.value(attempt).pipe(
+            Match.when(1, () =>
+              Response.json(
+                { __type: "TooManyRequestsException" },
+                { status: 429 },
+              ),
+            ),
+            Match.when(2, () => Response.json({ NextToken: "page2" })),
+            Match.orElse(() => Response.json({})),
+          ),
+        2000,
+      );
+
+      const [client, other] = yield* Effect.all([
+        makeCognitoIdentityClient,
+        makeCognitoIdentityClient,
+      ]).pipe(Effect.provide(runtime));
+
+      const page = yield* client.listIdentities(pool);
+
+      expect(page.NextToken).toBe("page2");
+
+      yield* other.listIdentities({
+        ...pool,
+        IdentityPoolId: "us-west-2:22222222-2222-2222-2222-222222222222",
+      });
+
+      yield* client.deleteIdentities({
+        IdentityIdsToDelete: ["us-west-2:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"],
+      });
+
+      yield* client.listIdentities({ ...pool, NextToken: page.NextToken });
+
+      const [first, retry, independent, deletion, nextPage] =
+        yield* Ref.get(sends);
+
+      expect(first).toBe(0);
+      expect(retry).toBeGreaterThanOrEqual(4000);
+      expect(independent).toBe(retry);
+
+      expect(deletion).toBeGreaterThan(retry);
+      expect(nextPage - deletion).toBeLessThan(deletion - retry);
+    }).pipe(Effect.provideServiceEffect(Clock.Clock, retryClock)),
+);
+
+it.effect(
+  "Cognito honors Retry-After and returns the eighth throttle even when only the error name identifies it",
+  () =>
+    Effect.gen(function* () {
+      const { runtime, sends } = yield* cognitoFixture((attempt) =>
+        Response.json(
+          { __type: "TooManyRequestsException", message: "slow down" },
+          {
+            status: 400,
+            headers: {
+              "retry-after": "4",
+              "x-amzn-requestid": String(attempt),
+            },
+          },
+        ),
+      );
+
+      const client = yield* makeCognitoIdentityClient.pipe(
+        Effect.provide(runtime),
+      );
+
+      const error = yield* client.listIdentities(pool).pipe(Effect.flip);
+
+      expect(error).toMatchObject({
+        _tag: "AwsServiceError",
+        code: "TooManyRequestsException",
+        message: "slow down",
+        requestId: "8",
+      });
+
+      const attempts = yield* Ref.get(sends);
+
+      expect(attempts).toHaveLength(8);
+      expect(attempts[1]).toBeGreaterThanOrEqual(4000);
+    }).pipe(Effect.provideServiceEffect(Clock.Clock, retryClock)),
+);
+
+it.effect("Cognito returns a permanent rejection on the first attempt", () =>
+  Effect.gen(function* () {
+    const { runtime, sends } = yield* cognitoFixture(() =>
+      Response.json({ __type: "NotAuthorizedException" }, { status: 400 }),
+    );
+
+    const client = yield* makeCognitoIdentityClient.pipe(
+      Effect.provide(runtime),
+    );
+
+    const error = yield* client.listIdentities(pool).pipe(Effect.flip);
+
+    expect(error).toMatchObject({ code: "NotAuthorizedException" });
+    expect(yield* Ref.get(sends)).toEqual([0]);
+  }).pipe(Effect.provideServiceEffect(Clock.Clock, retryClock)),
+);
 
 it.effect("CodeCatalyst requires the token supplied for the call", () =>
   Effect.gen(function* () {
@@ -946,7 +1124,7 @@ layer(reportRetryLayer, { excludeTestServices: true })(
 );
 
 const rejectedUploadLayer = Layer.provide(awsClientLayer, [
-  previewConfiguration,
+  adaptiveConfiguration,
   Layer.effect(
     HttpClient.HttpClient,
     Effect.gen(function* () {

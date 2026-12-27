@@ -688,7 +688,7 @@ export const AWSScheduleResourceSchema = ResourceSchemaAnnotationSchema.make({
   stateSecretOutputKeys: [],
   replacement: {
     order: "createBeforeDestroy",
-    properties: [["Name"]],
+    properties: [["Name"], ["GroupName"]],
   },
   primaryIdentifier: ["/properties/Name"],
 });
@@ -709,14 +709,34 @@ export const AWSSchedulePropsSchema = annotateResourceSchema(
     ),
     FlexibleTimeWindow: FlexibleTimeWindow,
     GroupName: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The name of the schedule group to associate with this schedule. If you omit this, the default schedule group is used.",
-      }).check(
-        Schema.isMinLength(1),
-        Schema.isMaxCodePoints(64),
-        resourcePattern_6,
-      ),
+      Schema.Union([
+        Schema.Union([
+          ResourceReferenceSchema(
+            Schema.Struct({
+              provider: Schema.Literal("aws"),
+              service: Schema.Literal("scheduler"),
+              resource: Schema.Literal("schedulegroup"),
+            }),
+            {
+              value: null,
+              outputs: [
+                {
+                  source: ["Name"],
+                  target: [],
+                },
+              ],
+            },
+          ).annotate({ expected: "ResourceEntity" }),
+        ]),
+        Schema.String.annotate({
+          description:
+            "The name of the schedule group to associate with this schedule. If you omit this, the default schedule group is used.",
+        }).check(
+          Schema.isMinLength(1),
+          Schema.isMaxCodePoints(64),
+          resourcePattern_6,
+        ),
+      ]),
     ),
     KmsKeyArn: Schema.optionalKey(
       Schema.Union([

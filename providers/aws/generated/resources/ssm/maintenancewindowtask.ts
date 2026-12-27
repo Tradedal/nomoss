@@ -14,13 +14,31 @@ import {
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const Target = Schema.Struct({
-  Values: Schema.Array(Schema.String),
+  Values: Schema.Array(
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("ssm"),
+            resource: Schema.Literal("maintenancewindowtarget"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["WindowTargetId"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String,
+    ]),
+  ),
   Key: Schema.String,
 }).annotate({ identifier: "Target" });
-
-const ResourceInputItems = Schema.Array(Target).annotate({
-  description: "The targets (either instances or window target ids).",
-});
 
 const MaintenanceWindowStepFunctionsParameters = Schema.Struct({
   Input: Schema.optionalKey(Schema.String),
@@ -98,6 +116,11 @@ const LoggingInfo = Schema.Struct({
   S3Bucket: Schema.String,
 }).annotate({ identifier: "LoggingInfo" });
 
+const Target_1 = Schema.Struct({
+  Values: Schema.Array(Schema.String),
+  Key: Schema.String,
+}).annotate({ identifier: "Target_1" });
+
 const MaintenanceWindowRunCommandParameters_1 = Schema.Struct({
   TimeoutSeconds: Schema.optionalKey(Schema.Int),
   Comment: Schema.optionalKey(Schema.String),
@@ -171,10 +194,30 @@ export const AWSMaintenanceWindowTaskPropsSchema = annotateResourceSchema(
       Schema.String.annotate({ description: "A description of the task." }),
     ),
     ServiceRoleArn: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The Amazon Resource Name (ARN) of the IAM service role for AWS Systems Manager to assume when running a maintenance window task.",
-      }),
+      Schema.Union([
+        Schema.Union([
+          ResourceReferenceSchema(
+            Schema.Struct({
+              provider: Schema.Literal("aws"),
+              service: Schema.Literal("iam"),
+              resource: Schema.Literal("role"),
+            }),
+            {
+              value: null,
+              outputs: [
+                {
+                  source: ["Arn"],
+                  target: [],
+                },
+              ],
+            },
+          ).annotate({ expected: "ResourceEntity" }),
+        ]),
+        Schema.String.annotate({
+          description:
+            "The Amazon Resource Name (ARN) of the IAM service role for AWS Systems Manager to assume when running a maintenance window task.",
+        }),
+      ]),
     ),
     Priority: Schema.Number.annotate({
       description:
@@ -186,7 +229,11 @@ export const AWSMaintenanceWindowTaskPropsSchema = annotateResourceSchema(
           "The maximum number of targets this task can be run for, in parallel.",
       }),
     ),
-    Targets: Schema.optionalKey(ResourceInputItems),
+    Targets: Schema.optionalKey(
+      Schema.Array(Target).annotate({
+        description: "The targets (either instances or window target ids).",
+      }),
+    ),
     Name: Schema.optionalKey(
       Schema.String.annotate({ description: "The task name." }),
     ),
@@ -279,7 +326,11 @@ export const AWSMaintenanceWindowTaskRequestSchema = Schema.Struct({
         "The maximum number of targets this task can be run for, in parallel.",
     }),
   ),
-  Targets: Schema.optionalKey(ResourceInputItems),
+  Targets: Schema.optionalKey(
+    Schema.Array(Target_1).annotate({
+      description: "The targets (either instances or window target ids).",
+    }),
+  ),
   Name: Schema.optionalKey(
     Schema.String.annotate({ description: "The task name." }),
   ),

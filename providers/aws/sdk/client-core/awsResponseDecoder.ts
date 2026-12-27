@@ -17,6 +17,33 @@ import {
   AwsServiceError,
 } from "./awsClientModel.js";
 
+/**
+ * The isThrottlingCode predicate recognizes AWS rejections that use
+ * HTTP 400 and omit the Smithy retryable trait. The SDK has no runtime
+ * dependency on Smithy's JavaScript error classifier.
+ *
+ * @see ../../../../refs/smithy-typescript/packages/core/src/submodules/retry/service-error-classification/constants.ts (THROTTLING_ERROR_CODES)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (is and Literals)
+ */
+const isThrottlingCode = Schema.is(
+  Schema.Literals([
+    "BandwidthLimitExceeded",
+    "EC2ThrottledException",
+    "LimitExceededException",
+    "PriorRequestNotComplete",
+    "ProvisionedThroughputExceededException",
+    "RequestLimitExceeded",
+    "RequestThrottled",
+    "RequestThrottledException",
+    "SlowDown",
+    "ThrottledException",
+    "Throttling",
+    "ThrottlingException",
+    "TooManyRequestsException",
+    "TransactionInProgressException",
+  ]),
+);
+
 const readJsonError = Schema.decodeUnknownOption(
   Schema.fromJsonString(Schema.JsonObject),
 );
@@ -116,6 +143,7 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
           service: AwsServiceDefinition,
           operation: AwsHttpOperation,
           response: HttpClientResponse.HttpClientResponse,
+          adaptive = false,
         ) {
           // The RPC v2 error decoder reads a body only when the response
           // confirms the requested protocol. The absolute shape ID in __type
@@ -234,6 +262,17 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
             onNone: () => Effect.succeed(fields),
           });
 
+          const throttling =
+            adaptive &&
+            (response.status === 429 ||
+              isThrottlingCode(code) ||
+              Option.exists(
+                modeled,
+                (error) =>
+                  error.retryable?.throttling === true ||
+                  isThrottlingCode(error.name),
+              ));
+
           const rejection: AwsServiceError = new AwsServiceError({
             service: service.service,
             operation: operation.name,
@@ -259,7 +298,9 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
               ]),
             ),
             retryAfter: Option.getOrUndefined(header("retry-after")),
+            ...(throttling && { throttling }),
             retryable:
+              throttling ||
               response.status === 408 ||
               response.status === 429 ||
               response.status >= 500 ||

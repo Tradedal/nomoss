@@ -583,11 +583,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-association.json",
+      "management": {
+        "module": "ssm/association",
+        "export": "SsmAssociationPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "33c0ab09e5a4ff19ec6438a266808392be699906515287ec4025b85696ca5af1"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-document.json",
+      "management": {
+        "module": "ssm/document",
+        "export": "SsmDocumentPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "d2434557783ebacbfb2c19c73bec81b189b91256242b58ea1389b9069fcc90ba",
       "corrections": [
@@ -607,16 +615,28 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-maintenancewindow.json",
+      "management": {
+        "module": "ssm/maintenanceWindow",
+        "export": "SsmMaintenanceWindowPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "27872aa79730fda930101579dd95166ffff51e06f9e6de3d01fa64b436830b9f"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-maintenancewindowtarget.json",
+      "management": {
+        "module": "ssm/maintenanceWindowTarget",
+        "export": "SsmMaintenanceWindowTargetPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "2a8cc61a715333519d80469190184d665d26b16900b6ed09130b12c7b00abb40"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-maintenancewindowtask.json",
+      "management": {
+        "module": "ssm/maintenanceWindowTask",
+        "export": "SsmMaintenanceWindowTaskPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "43c446ed1b33292f383c111e2e0f8265fbe6a5e6412b5c26692ae8158c969741"
     },
@@ -942,6 +962,91 @@
       },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "7e777eee64b69542af94fc3e68d6dadc37fa30e03d07105e459441fb8eca435b"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kinesisfirehose-deliverystream.json",
+      "management": {
+        "module": "kinesisfirehose/deliveryStream",
+        "export": "DeliveryStreamPolicy"
+      },
+      "corrections": [
+        {
+          "id": "firehose-snowflake-vpce-unicode-pattern",
+          "reason": "ECMAScript Unicode expressions treat underscores and hyphens outside character classes as literals and reject these identity escapes.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "SnowflakeVpcConfiguration",
+            "properties",
+            "PrivateLinkVpceId",
+            "pattern"
+          ],
+          "expected": "([a-zA-Z0-9\\-\\_]+\\.){2,3}vpce\\.[a-zA-Z0-9\\-]*\\.vpce-svc\\-[a-zA-Z0-9\\-]{17}$",
+          "value": "([a-zA-Z0-9_-]+\\.){2,3}vpce\\.[a-zA-Z0-9-]*\\.vpce-svc-[a-zA-Z0-9-]{17}$"
+        },
+        {
+          "id": "firehose-vpc-service-unicode-pattern",
+          "reason": "ECMAScript Unicode expressions treat underscores and hyphens outside character classes as literals and reject these identity escapes.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "VpcEndpointServiceName",
+            "pattern"
+          ],
+          "expected": "([a-zA-Z0-9\\-\\_]+\\.){2,3}vpce\\.[a-zA-Z0-9\\-]*\\.vpce-svc\\-[a-zA-Z0-9\\-]{17}$",
+          "value": "([a-zA-Z0-9_-]+\\.){2,3}vpce\\.[a-zA-Z0-9-]*\\.vpce-svc-[a-zA-Z0-9-]{17}$"
+        }
+      ],
+      "stateSecretInputKeys": [
+        "HttpEndpointDestinationConfiguration",
+        "RedshiftDestinationConfiguration",
+        "SnowflakeDestinationConfiguration",
+        "SplunkDestinationConfiguration"
+      ],
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "0cbc7f5ee56ca249c98aa0628f2c9ea4b10245544f01b8285c9f383a7c84c07c"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kinesis-stream.json",
+      "corrections": [
+        {
+          "id": "kinesis-encryption-key-arn",
+          "reason": "StartStreamEncryption accepts the key ARN. Select that output for KMS key references while retaining literal key IDs and aliases.",
+          "op": "remove",
+          "path": ["definitions", "StreamEncryption", "properties", "KeyId", "anyOf", 1],
+          "expected": {
+            "relationshipRef": {
+              "typeName": "AWS::KMS::Key",
+              "propertyPath": "/properties/KeyId"
+            }
+          }
+        }
+      ],
+      "management": {
+        "module": "kinesis/stream",
+        "export": "KinesisStreamPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "98cefa33e7e7b22cd8f83e7385012a733d1fc794c4135e88d15c9629564bbebb"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kinesis-streamconsumer.json",
+      "management": {
+        "module": "kinesis/streamConsumer",
+        "export": "KinesisStreamConsumerPolicy"
+      },
+      "replacementStrategy": "delete_then_create",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "ef02ca914b1dd90b141fa8736fdcc10f09c6376f278faf6a2efe5d69900f0bfe"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kinesis-resourcepolicy.json",
+      "management": {
+        "module": "kinesis/resourcePolicy",
+        "export": "KinesisResourcePolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "103ea0136f2a85f37f4c2ebbbfea353d3921c572a9a55af0ec6cdceca27c07e4"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kms-key.json",
@@ -1390,6 +1495,21 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-s3-accesspoint.json",
+      "management": {
+        "module": "s3/accessPoint",
+        "export": "AccessPointPolicy"
+      },
+      "replacementStrategy": "delete_then_create",
+      "corrections": [
+        {
+          "id": "access-point-public-access-block-requires-replacement",
+          "reason": "CreateAccessPoint accepts PublicAccessBlockConfiguration. PutPublicAccessBlock applies to the account and cannot change a named access point.",
+          "op": "replace",
+          "path": ["createOnlyProperties"],
+          "expected": ["/properties/Name", "/properties/Bucket", "/properties/BucketAccountId", "/properties/VpcConfiguration"],
+          "value": ["/properties/Name", "/properties/Bucket", "/properties/BucketAccountId", "/properties/VpcConfiguration", "/properties/PublicAccessBlockConfiguration"]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "8537fc1991ee89ea64b993a52d553b636ee713dd3a8257e2ce60e6e97c97b814"
     },
@@ -1492,6 +1612,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-archive.json",
+      "management": {
+        "module": "events/archive",
+        "export": "EventBridgeArchivePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "ddf2bccad6bd1412351446d5453f90153a8a512f6a8085c5d51b963f88c327a1",
       "corrections": [
@@ -1554,11 +1678,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-eventbus.json",
+      "management": {
+        "module": "events/eventBus",
+        "export": "EventBridgeEventBusPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c32f19f1190f0df701cd9918c64bdf3b8b02cde2dac14efb7cc5ce1776aa73f7"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-eventbuspolicy.json",
+      "management": {
+        "module": "events/eventBusPolicy",
+        "export": "EventBridgePermissionPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "24c2fbc5f8b54e9f1dfdb5633406b21f9c46130c71369c5740ef9547786dcd67"
     },
@@ -1593,11 +1725,29 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-scheduler-schedule.json",
+      "management": {
+        "module": "scheduler/schedule",
+        "export": "SchedulerSchedulePolicy"
+      },
+      "corrections": [
+        {
+          "id": "schedule-group-requires-replacement",
+          "reason": "UpdateSchedule uses GroupName and Name to locate the existing schedule. Moving to another group requires a new schedule.",
+          "op": "replace",
+          "path": ["createOnlyProperties"],
+          "expected": ["/properties/Name"],
+          "value": ["/properties/Name", "/properties/GroupName"]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "02944a06747c2f03e8b26dc03add9abcc709e0b8312f4c97c7b7e0e9b9118413"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-scheduler-schedulegroup.json",
+      "management": {
+        "module": "scheduler/scheduleGroup",
+        "export": "SchedulerScheduleGroupPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "52a23a8d1a315607b1fd2768cb305951a98d2ef8e32d5b2b50329871382ebeb5"
     },
@@ -2152,6 +2302,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-instance.json",
+      "management": {
+        "module": "ec2/instance",
+        "export": "InstancePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c10556b71e5fd2eab2a8a16112d55e89a57523d905aec49a04affaad35ca7e94"
     },
@@ -2166,6 +2320,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-launchtemplate.json",
+      "management": {
+        "module": "ec2/launchTemplate",
+        "export": "LaunchTemplatePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "4ae12e1c047ff8fe8313691ca75f7fb4b413e522b07a554d4954a2d2c4d4dbb2"
     },
@@ -2198,6 +2356,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-securitygroup.json",
+      "management": {
+        "module": "ec2/securityGroup",
+        "export": "SecurityGroupPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c175ace3d86d75f6bb4517eaff2bb4126b96899ab558897a14cb1530e53afe14"
     },
@@ -2239,11 +2401,20 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-volume.json",
+      "management": {
+        "module": "ec2/volume",
+        "export": "VolumePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "2ced7e2cbfd4838f3fd2a704a195c820be933d46fe78b458a2a6ea9fc2e0c387"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-volumeattachment.json",
+      "replacementStrategy": "delete_then_create",
+      "management": {
+        "module": "ec2/volumeAttachment",
+        "export": "VolumeAttachmentPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "4c691c6ee510a7a609fb472f242c205fbae7f5f7ed74887bfda28940a3001f9a"
     },
@@ -2771,6 +2942,88 @@
       "sha256": "710444fd7b8bf47f89606809b0af4b2a9f7b6a87ff2a7bfc611b8f5b2c52794b"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbclusterparametergroup.json",
+      "management": {
+        "module": "rds/parameterGroup",
+        "export": "RdsDbClusterParameterGroupPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "ee90d577d54860c2f5e6af5fb31f899c488d5298a4c7c8bafe4ccd644f9239d9"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbparametergroup.json",
+      "management": {
+        "module": "rds/parameterGroup",
+        "export": "RdsDbParameterGroupPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "38a661c397d804e150eadb92b6d0eb64aa695078687598f9d4a92a86d0fa1a44"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbproxy.json",
+      "management": {
+        "module": "rds/dbProxy",
+        "export": "RdsDbProxyPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "f2795e2640de9e297b3132f85c18f826a22dd63095afce796d53d10bd66470ab"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbproxyendpoint.json",
+      "management": {
+        "module": "rds/dbProxy",
+        "export": "RdsDbProxyEndpointPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "25fbf6816690f009d197c0830ae7d2384aa28f8d996a95fb79f63cc109bfd324"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbproxytargetgroup.json",
+      "management": {
+        "module": "rds/dbProxyTargetGroup",
+        "export": "RdsDbProxyTargetGroupPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "055d50ec2f35a1ee6df9e6b73e117e2716bd50019c1303c9ddda8bad32c2ea1a"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudwatch-anomalydetector.json",
+      "replacementStrategy": "delete_then_create",
+      "management": {
+        "module": "cloudwatch/anomalyDetector",
+        "export": "AnomalyDetectorPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "74ef2c831d6c7d07146f16ead614ed8ecb261b649fa742151f06858f44714055"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudwatch-metricstream.json",
+      "management": {
+        "module": "cloudwatch/metricStream",
+        "export": "MetricStreamPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "f0769398b2bcdf289c167366d83c6b192343f27f8ae165fddd025148c388cd4b"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-accountpolicy.json",
+      "management": {
+        "module": "cloudwatchLogs/accountPolicy",
+        "export": "AccountPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "a9b431ee68e97e99cb759a81c729e4520521e0ad7a33ebef5a25df05e72b3729"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-querydefinition.json",
+      "management": {
+        "module": "cloudwatchLogs/queryDefinition",
+        "export": "QueryDefinitionPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "426ccf88bdab3f394bb0ca2030e6570bfd4dd3076295a79c9a368ea371d7aea3"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbcluster.json",
       "management": { "module": "rds/dbCluster", "export": "RdsDbClusterPolicy" },
       "stateSecretInputKeys": ["MasterUserPassword"],
@@ -2795,6 +3048,88 @@
     }
   ],
   "relationshipOverrides": {
+    "AWS::Events::EventBusPolicy": {
+      "relationships": {
+        "EventBusName": [
+          {
+            "cloudformationType": "AWS::Events::EventBus",
+            "propertyPath": "/properties/Name"
+          }
+        ]
+      }
+    },
+    "AWS::SSM::MaintenanceWindowTask": {
+      "relationships": {
+        "WindowId": [
+          {
+            "cloudformationType": "AWS::SSM::MaintenanceWindow",
+            "propertyPath": "/properties/WindowId"
+          }
+        ],
+        "Targets/Values": [
+          {
+            "cloudformationType": "AWS::SSM::MaintenanceWindowTarget",
+            "propertyPath": "/properties/WindowTargetId"
+          }
+        ],
+        "ServiceRoleArn": [
+          {
+            "cloudformationType": "AWS::IAM::Role",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
+    "AWS::Scheduler::Schedule": {
+      "relationships": {
+        "GroupName": [
+          {
+            "cloudformationType": "AWS::Scheduler::ScheduleGroup",
+            "propertyPath": "/properties/Name"
+          }
+        ]
+      }
+    },
+    "AWS::Kinesis::Stream": {
+      "relationships": {
+        "StreamEncryption/KeyId": [
+          {
+            "cloudformationType": "AWS::KMS::Key",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
+    "AWS::Kinesis::StreamConsumer": {
+      "relationships": {
+        "StreamARN": [
+          {
+            "cloudformationType": "AWS::Kinesis::Stream",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
+    "AWS::RDS::DBProxyTargetGroup": {
+      "relationships": {
+        "DBProxyName": [
+          {
+            "cloudformationType": "AWS::RDS::DBProxy",
+            "propertyPath": "/properties/DBProxyName"
+          }
+        ]
+      }
+    },
+    "AWS::RDS::DBProxyEndpoint": {
+      "relationships": {
+        "DBProxyName": [
+          {
+            "cloudformationType": "AWS::RDS::DBProxy",
+            "propertyPath": "/properties/DBProxyName"
+          }
+        ]
+      }
+    },
     "AWS::Logs::Delivery": {
       "relationships": {
         "DeliverySourceName": [
@@ -3127,16 +3462,6 @@
       }
     },
     "AWS::SSM::MaintenanceWindowTarget": {
-      "relationships": {
-        "WindowId": [
-          {
-            "cloudformationType": "AWS::SSM::MaintenanceWindow",
-            "propertyPath": "/properties/WindowId"
-          }
-        ]
-      }
-    },
-    "AWS::SSM::MaintenanceWindowTask": {
       "relationships": {
         "WindowId": [
           {
