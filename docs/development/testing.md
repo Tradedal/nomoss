@@ -187,6 +187,10 @@ Set `NOMOSS_AWS_INTEGRATION_ACCOUNT` to the account ID for your test profile. Th
 
 Give each AWS case a unique resource name where AWS requires one. Include the initial deployment and subsequent changes to that object in the same case. In a rejection phase, specify both the diagnostic and which provider values must survive.
 
+For a deployment that should leave the stack up to date, pass the declaration to `deploy` on the [stack fixture](../../tests/support/awsResourceIntegrationFixture.ts). It applies the stack, reconciles it with AWS and checks that the next plan has no changes. Compare the returned outputs across deployments and verify the application outcome separately.
+
+Use `deployChange` with a provider read and the expected values before and after an update. The [Application Auto Scaling case](../../tests/integration/aws/applicationautoscaling/service.integration.test.ts) first checks that AWS has the scheduled action. It then removes the schedule from the stack and checks that the action disappeared. Checking only the final state would miss a failure to create the schedule.
+
 Run the following command from the repository root. Replace the directory with a service directory or suite path to narrow the run. Use `-t` with a case name to select one resource.
 
 ```sh

@@ -1,39 +1,67 @@
 # AWS resource generation
 
-Nomoss generates [resource declarations](#resource-declaration-generation) for stack authors and [SDK clients](#aws-service-client-generation) for calls to AWS. Check the declaration when a stack needs a new property or output. Check the service’s Smithy model when an SDK method needs to accept a new input or decode a new response field.
+A stack author can import a generated AWS resource as soon as Nomoss knows its CloudFormation definition. To deploy it, Nomoss also needs a management policy. The policy tells Nomoss how to find the resource in AWS, which changes it can make in place and how to confirm that AWS applied them.
 
-Before a stack can deploy a resource, register a management policy that implements its lifecycle. Record which resources Nomoss can manage in the [AWS coverage reference](../../docs/providers/aws-resource-coverage.md).
+Start with the [AWS coverage reference](../../docs/providers/aws-resource-coverage.md). If the [declaration](#resource-declaration-generation) already describes the properties and outputs your stack needs, you can [add a policy](#management-policies-for-existing-declarations) without regenerating the declaration. If the AWS client lacks a request or response field, check the service's Smithy model and follow the [SDK generation instructions](#aws-service-client-generation).
 
 ## AWS source layout
 
-The [resource manifest](sources/resources.json) selects Registry schemas and SDK requests for the [generated declarations](../../providers/aws/generated/resources). The [management policies](../../providers/aws/management) implement the lifecycle for each supported resource. The [provider guide](../../providers/aws/README.md) shows how applications import those declarations.
+The [resource manifest](sources/resources.json) pins one regional CloudFormation Registry directory. Every AWS definition there produces a [declaration](../../providers/aws/generated/resources). Use `resources` for corrections, resource-specific options, management policies and types defined by an SDK request. The [provider guide](../../providers/aws/README.md) shows how applications import a declaration.
 
 ## Management policies for existing declarations
 
-Put the policy in `providers/aws/management/<service>/`. Start with the [API Gateway V2 model policy](../../providers/aws/management/apigatewayv2/model.ts) when updates keep the same resource ID and a read can confirm both creation and changes. The [shared lifecycle](../../src/core/resource/resourceLifecycle.ts) saves the ID after creation, resumes interrupted work and confirms removal.
+### Decide which resources the provider will manage
 
-Call `ResourceLifecycle.forResource` with the identity schema, the provider lookup and the outputs the stack saves. Pass the saved identity schema as the checkpoint to `lifecycle.direct`. A retry can start before the first successful read, so the checkpoint must decode the saved outputs alone.
+For a single resource, add `management.module` and `management.export` to its entry in the [resource manifest](sources/resources.json). These fields tell Nomoss where to import the policy. If the resource has no entry yet, include the path, revision and checksum for its Registry file.
 
-Use `prepare` to decode the declaration and supply defaults for settings that AWS keeps when an update omits them. The model policy sends an empty description when the declaration drops it. Its `matches` predicate compares the JSON schema as an object because API Gateway can change the formatting. Supply the generated client operations for creation, update and deletion. For workflows that need additional writes or a change of identity, compose the individual lifecycle operations described in the [resource management guide](../../docs/development/effect-native-development.md#resource-management-development).
+When you intend to support every resource in a service, add the CloudFormation namespace to `managedServices`. For example, `ApplicationAutoScaling` covers every type under `AWS::ApplicationAutoScaling::`. For `ScalableTarget`, the compiler looks for `ScalableTargetManagement` in [scalableTarget.ts](../../providers/aws/management/applicationautoscaling/scalableTarget.ts). Supply an explicit management entry if a policy uses a different name. If a later Registry update adds a type to that namespace, generation stops until you supply its policy.
 
-For a resource defined by the SDK, select its create request in [the SDK resource catalog](sources/sdkResources.ts). Use [a request codec](../../providers/aws/management/apigatewayv2/portalRequests.ts) to expose the SDK schema under the names the stack uses. The declaration generator reads the encoded form of that codec and the policy decodes the resolved properties through the same codec. Select response properties that callers can reference and use `savedProperties` for any parent ID the provider expects after creation. For example, the product page's read requires the product ID even though the response contains only the page ID. [The response mapping](../../providers/aws/management/resourceRequest.ts) joins the saved parent to the typed response and validates the observation before the shared lifecycle records the page.
+### Choose how Nomoss will apply a change
 
-Set `management.module` and `management.export` on the existing entry in the [resource manifest](sources/resources.json). Run the registry command below when the binding changes. When you edit only the policy body, follow the [resource management checks](../../docs/development/testing.md#resource-management-coverage). For routine changes, review the policy, lint the affected files and run the project type check. The [model test](../../tests/unit/aws/apigatewayv2/gatewayRouting.test.ts) exercises a failed confirmation read, an update and removal through the stack.
+AWS uses `PutScalingPolicy` both to create a scaling policy and to change one. A stack that sends this request for the first time could overwrite an existing policy. The [scaling policy implementation](../../providers/aws/management/applicationautoscaling/scalingPolicy.ts) gives [awsUpsert](../../providers/aws/management/upsert.ts) a lookup that checks the policy name and the target it controls. Two targets can have policies with the same name.
+
+For a similar operation, supply schemas for the write request, the lookup key and the identity Nomoss saves. The shared code checks for an existing resource before creation and rejects settings the SDK would discard. Define how to compare the requested settings with the AWS response. Nomoss uses that comparison to confirm a write and to detect later changes made outside the stack. If AWS needs separate calls to finish the update, put them in `configure`. The [scalable target policy](../../providers/aws/management/applicationautoscaling/scalableTarget.ts) uses those calls to update tags and schedules.
+
+When AWS has separate create and update operations that preserve the resource ID, follow the [API Gateway V2 model policy](../../providers/aws/management/apigatewayv2/model.ts). Pass the identity schema, the lookup and the outputs to `ResourceLifecycle.forResource`. AWS may create a model before Nomoss can read it back. Use the saved identity schema as the checkpoint for `lifecycle.direct` so a retry can resume from the ID alone.
+
+The model policy also shows how to handle an edit that removes a setting. API Gateway keeps the old description if the update omits it, so `prepare` sends an empty description. API Gateway can reformat the JSON schema, so `matches` compares the parsed objects. The [resource management guide](../../docs/development/effect-native-development.md#resource-management-development) covers changes that require a new identity.
+
+### Declare a resource that AWS describes through its SDK
+
+Choose the create request in the [SDK resource catalog](sources/sdkResources.ts). A [request codec](../../providers/aws/management/apigatewayv2/portalRequests.ts) maps the property names stack authors use to the SDK request. The generator reads the encoded form of the codec to produce the declaration. The policy uses the same codec to decode the resolved properties.
+
+Check what AWS needs to read the resource again. For example, API Gateway returns a page ID but also needs the parent product ID to read that page. Include the product ID in `savedProperties`. The [response mapping](../../providers/aws/management/resourceRequest.ts) combines it with the page AWS returns so Nomoss can find the page on the next deployment.
+
+### Verify the registration
+
+Run the [registry command](#resource-declaration-generation) below with `--registry-only` when only the policy registration changed. Check that the stack can recover after a failed read, update the resource and remove it. The [model test](../../tests/unit/aws/apigatewayv2/gatewayRouting.test.ts) exercises those operations. Record the supported operations in the [AWS coverage reference](../../docs/providers/aws-resource-coverage.md).
 
 <a id="generate-the-declaration"></a>
 
 ## Resource declaration generation
 
-Add the Registry file for the selected region to the resource manifest with its revision and SHA-256 checksum. From the repository root, run the declaration generator. It checks the pinned sources, then writes the declaration and its property, request, and output schemas to `providers/aws/generated/resources/<service>/<resource>.ts`.
+From the repository root, run the declaration generator. It verifies the names and checksums of all `aws-*.json` files together, then checks each source before it applies corrections. A file that disappears or changes stops generation. Each module in `providers/aws/generated/resources/<service>/<resource>.ts` exports a declaration and its property, request and output schemas.
 
 ```sh
 yarn generate:aws-resources
+```
+
+When you update the Registry snapshot, review the added, removed and changed schemas. Update the pinned revision and any affected per-file checksums. Compute `registry.sha256` over the sorted checksum records from the repository root:
+
+```sh
+LC_ALL=C shasum -a 256 refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-*.json | shasum -a 256
 ```
 
 When the declaration template changes and the management registrations stay the same, generate and check the declarations together in a temporary project.
 
 ```sh
 yarn generate:aws-resources tools/awsServiceResources/sources/resources.json providers/aws/generated/resources --declarations-only
+```
+
+Append the CloudFormation namespace to compile only the declarations for one service. The compiler still verifies the pinned catalog before it publishes any files.
+
+```sh
+yarn generate:aws-resources tools/awsServiceResources/sources/resources.json providers/aws/generated/resources --declarations-only ApplicationAutoScaling
 ```
 
 When a manifest change only registers management for declarations already on disk, regenerate only the management registry. The command verifies the pinned inputs and checks that each published module exports the policy or schemas the registry imports. Run the scoped type check for the changed policies separately.

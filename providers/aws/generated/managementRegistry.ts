@@ -480,6 +480,50 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:applicationautoscaling:scalabletarget:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "applicationautoscaling",
+        resource: "scalabletarget",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/applicationautoscaling/scalableTarget.js"
+        );
+        const declaration = await import(
+          "./resources/applicationautoscaling/scalabletarget.js"
+        );
+        return {
+          policy: policyModule.ScalableTargetManagement,
+          schema: declaration.AWSScalableTargetResourceSchema,
+          outputsSchema: declaration.AWSScalableTargetOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:applicationautoscaling:scalingpolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "applicationautoscaling",
+        resource: "scalingpolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/applicationautoscaling/scalingPolicy.js"
+        );
+        const declaration = await import(
+          "./resources/applicationautoscaling/scalingpolicy.js"
+        );
+        return {
+          policy: policyModule.ScalingPolicyManagement,
+          schema: declaration.AWSScalingPolicyResourceSchema,
+          outputsSchema: declaration.AWSScalingPolicyOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:athena:namedquery:create": {
     resourceType: {
       provider: "aws",
