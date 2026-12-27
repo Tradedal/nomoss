@@ -30,6 +30,7 @@ import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.Shape;
 import software.amazon.smithy.model.traits.EventPayloadTrait;
 import software.amazon.smithy.model.traits.HttpPayloadTrait;
+import software.amazon.smithy.model.traits.HttpQueryTrait;
 import software.amazon.smithy.model.traits.HttpTrait;
 import software.amazon.smithy.model.traits.RequiredTrait;
 import software.amazon.smithy.model.traits.StreamingTrait;
@@ -593,9 +594,14 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
         return Node.objectNodeBuilder().withOptionalMember("eventPayload", eventPayload).build();
       }
 
+      // Query lists repeat the parameter name for each value. An XML item
+      // name would wrap the values in an object before URL encoding.
+      // See refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpQuery trait).
       var itemName = target.asListShape()
           .map(list -> Node.from(collectionName(list.getMember())))
-          .or(() -> target.asSetShape().map(set -> Node.from(collectionName(set.getMember()))));
+          .or(() -> target.asSetShape().map(set -> Node.from(collectionName(set.getMember()))))
+          .filter(ignored -> !member.hasTrait(HttpQueryTrait.ID));
+
       var mapNames = target.asMapShape().map(XmlMetadata::mapMemberNames);
 
       var attribute = member.getTrait(XmlAttributeTrait.class).map(trait -> Node.from(true));

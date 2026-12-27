@@ -95,6 +95,7 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
       const restXmlExpression = (
         { bindings, response }: RestXmlOperation,
         { successStatus }: AwsOpenApiInvocation,
+        service: string,
       ) => {
         const successBody = Match.value(response).pipe(
           Match.tag("Document", () => "application/xml"),
@@ -105,11 +106,29 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
           Match.exhaustive,
         );
 
-        return jsonExpression({
-          query: bindings.query,
+        // S3 Control can return 204 for PutAccessPointPolicy and 200 for
+        // TagResource. Smithy's HttpBindingProtocol.deserializeResponse
+        // accepts both codes. Replies with headers or a body keep their
+        // modeled status so the client still requires the declared fields.
+        // See refs/smithy-typescript/packages/core/src/submodules/protocols/HttpBindingProtocol.ts
+        // and refs/aws-api-models/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json (smithy.api#http).
+        const status = Match.value({
+          service,
           successBody,
-          status: successStatus,
-        });
+          successStatus,
+        }).pipe(
+          Match.when(
+            {
+              service: "com.amazonaws.s3control#AWSS3ControlServiceV20180820",
+              successBody: "empty",
+              successStatus: Match.is(200, 204),
+            },
+            () => [200, 204],
+          ),
+          Match.orElse(() => successStatus),
+        );
+
+        return jsonExpression({ query: bindings.query, successBody, status });
       };
 
       /**
@@ -142,6 +161,7 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
        */
       const declaration = (
         operation: AwsClientModel["operations"][number],
+        service: string,
         references: {
           readonly input: ts.Expression;
           readonly response: ts.Expression;
@@ -180,7 +200,7 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
 
         const restXml = Option.map(
           Option.fromUndefinedOr(operation.xml),
-          (xml) => restXmlExpression(xml, operation),
+          (xml) => restXmlExpression(xml, operation, service),
         );
 
         const transport = transportProperties(operation);

@@ -294,7 +294,7 @@ const associateAccessGrantsIdentityCenterOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: AssociateAccessGrantsIdentityCenterRequest,
     output: Empty(200),
@@ -778,7 +778,7 @@ const createStorageLensGroupOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 204,
+      status: [200, 204],
     },
     input: CreateStorageLensGroupRequest,
     output: Empty(204),
@@ -804,7 +804,7 @@ const deleteAccessGrantOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteAccessGrantRequest,
     output: Empty(200),
@@ -831,7 +831,7 @@ const deleteAccessGrantsInstanceOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteAccessGrantsInstanceRequest,
     output: Empty(200),
@@ -858,7 +858,7 @@ const deleteAccessGrantsInstanceResourcePolicyOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteAccessGrantsInstanceResourcePolicyRequest,
     output: Empty(200),
@@ -888,7 +888,7 @@ const deleteAccessGrantsLocationOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteAccessGrantsLocationRequest,
     output: Empty(200),
@@ -913,7 +913,7 @@ const deleteAccessPointOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteAccessPointRequest,
     output: Empty(200),
@@ -940,7 +940,7 @@ const deleteAccessPointForObjectLambdaOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteAccessPointForObjectLambdaRequest,
     output: Empty(200),
@@ -967,7 +967,7 @@ const deleteAccessPointPolicyOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteAccessPointPolicyRequest,
     output: Empty(200),
@@ -996,7 +996,7 @@ const deleteAccessPointPolicyForObjectLambdaOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteAccessPointPolicyForObjectLambdaRequest,
     output: Empty(200),
@@ -1022,7 +1022,7 @@ const deleteAccessPointScopeOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteAccessPointScopeRequest,
     output: Empty(200),
@@ -1047,7 +1047,7 @@ const deleteBucketOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteBucketRequest,
     output: Empty(200),
@@ -1076,7 +1076,7 @@ const deleteBucketLifecycleConfigurationOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteBucketLifecycleConfigurationRequest,
     output: Empty(200),
@@ -1101,7 +1101,7 @@ const deleteBucketPolicyOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteBucketPolicyRequest,
     output: Empty(200),
@@ -1128,7 +1128,7 @@ const deleteBucketReplicationOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteBucketReplicationRequest,
     output: Empty(200),
@@ -1153,7 +1153,7 @@ const deleteBucketTaggingOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 204,
+      status: [200, 204],
     },
     input: DeleteBucketTaggingRequest,
     output: Empty(204),
@@ -1178,7 +1178,7 @@ const deleteJobTaggingOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteJobTaggingRequest,
     output: Empty(200),
@@ -1255,7 +1255,7 @@ const deletePublicAccessBlockOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeletePublicAccessBlockRequest,
     output: Empty(200),
@@ -1284,7 +1284,7 @@ const deleteStorageLensConfigurationOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteStorageLensConfigurationRequest,
     output: Empty(200),
@@ -1313,7 +1313,7 @@ const deleteStorageLensConfigurationTaggingOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DeleteStorageLensConfigurationTaggingRequest,
     output: Empty(200),
@@ -1340,7 +1340,7 @@ const deleteStorageLensGroupOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 204,
+      status: [200, 204],
     },
     input: DeleteStorageLensGroupRequest,
     output: Empty(204),
@@ -1431,7 +1431,7 @@ const dissociateAccessGrantsIdentityCenterOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: DissociateAccessGrantsIdentityCenterRequest,
     output: Empty(200),
@@ -2960,7 +2960,7 @@ const putAccessPointConfigurationForObjectLambdaOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: PutAccessPointConfigurationForObjectLambdaRequest,
     output: Empty(200),
@@ -2996,7 +2996,7 @@ const putAccessPointPolicyOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: PutAccessPointPolicyRequest,
     output: Empty(200),
@@ -3036,7 +3036,7 @@ const putAccessPointPolicyForObjectLambdaOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: PutAccessPointPolicyForObjectLambdaRequest,
     output: Empty(200),
@@ -3071,7 +3071,7 @@ const putAccessPointScopeOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: PutAccessPointScopeRequest,
     output: Empty(200),
@@ -3115,7 +3115,7 @@ const putBucketLifecycleConfigurationOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: PutBucketLifecycleConfigurationRequest,
     output: Empty(200),
@@ -3156,7 +3156,7 @@ const putBucketPolicyOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: PutBucketPolicyRequest,
     output: Empty(200),
@@ -3196,7 +3196,7 @@ const putBucketReplicationOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: PutBucketReplicationRequest,
     output: Empty(200),
@@ -3234,7 +3234,7 @@ const putBucketTaggingOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: PutBucketTaggingRequest,
     output: Empty(200),
@@ -3275,7 +3275,7 @@ const putBucketVersioningOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: PutBucketVersioningRequest,
     output: Empty(200),
@@ -3311,7 +3311,7 @@ const putJobTaggingOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: PutJobTaggingRequest,
     output: Empty(200),
@@ -3401,7 +3401,7 @@ const putPublicAccessBlockOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: PutPublicAccessBlockRequest,
     output: Empty(200),
@@ -3444,7 +3444,7 @@ const putStorageLensConfigurationOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: PutStorageLensConfigurationRequest,
     output: Empty(200),
@@ -3484,7 +3484,7 @@ const putStorageLensConfigurationTaggingOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: PutStorageLensConfigurationTaggingRequest,
     output: Empty(200),
@@ -3528,7 +3528,7 @@ const submitMultiRegionAccessPointRoutesOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 200,
+      status: [200, 204],
     },
     input: SubmitMultiRegionAccessPointRoutesRequest,
     output: Empty(200),
@@ -3565,7 +3565,7 @@ const tagResourceOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 204,
+      status: [200, 204],
     },
     input: TagResourceRequest,
     output: Empty(204),
@@ -3596,7 +3596,7 @@ const untagResourceOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 204,
+      status: [200, 204],
     },
     input: UntagResourceRequest,
     output: Empty(204),
@@ -3755,7 +3755,7 @@ const updateStorageLensGroupOperation = () =>
     restXml: {
       query: {},
       successBody: "empty",
-      status: 204,
+      status: [200, 204],
     },
     input: UpdateStorageLensGroupRequest,
     output: Empty(204),
