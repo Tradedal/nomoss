@@ -12,6 +12,7 @@ import {
   JsonPointer,
   Layer,
   Match,
+  MutableRef,
   Option,
   Path,
   Record,
@@ -102,7 +103,7 @@ export class AwsResourceMetadataImporter extends Context.Service<AwsResourceMeta
        * inputs and records them in that report. The original verified documents
        * remain the authority for generated validators. Schema validation uses
        * warning mode because newer Registry keywords can exceed the importer's
-       * bundled schema. Missing resources and unresolved recursive definitions
+       * bundled schema. Missing relationship owners and unresolved references
        * fail preparation. Temporary inputs are released when the operation
        * finishes.
        */
@@ -120,6 +121,25 @@ export class AwsResourceMetadataImporter extends Context.Service<AwsResourceMeta
               Schema.decodeUnknownEffect(RegistryResourceSchema)(document),
           );
 
+          // Both the import path and the published module use lowercase
+          // identifiers. An SDK entry must not shadow a new Registry type.
+          // See refs/effect/packages/effect/src/Array.ts (groupBy).
+          const byName = Arr.groupBy(definitions, ({ typeName }) =>
+            Str.toLowerCase(typeName),
+          );
+          yield* Effect.forEach(
+            Record.values(byName),
+            (group) =>
+              Effect.fail(
+                new ResourceSourceInvalid({
+                  typeName: group[0].typeName,
+                  message:
+                    "Multiple definitions would publish the same resource declaration.",
+                }),
+              ).pipe(Effect.when(Effect.succeed(group.length > 1))),
+            { discard: true },
+          );
+
           // The Registry importer reads files grouped by region. Temporary
           // copies receive corrections while the verified originals govern
           // validation and identity. See docs/design/generation-architecture.md,
@@ -132,28 +152,52 @@ export class AwsResourceMetadataImporter extends Context.Service<AwsResourceMeta
 
           yield* fs.makeDirectory(regionDirectory, { recursive: true });
 
-          yield* Effect.forEach(request.documents, (document, index) =>
-            encodeJson(document).pipe(
-              Effect.flatMap((json) =>
-                fs.writeFileString(
+          // CDK collects relationshipRef from a property's schema or attaches
+          // an out-of-band entry to its owner. Targets need no database record:
+          // CDK stores their type and output path verbatim. Recursive resources
+          // without relationships still compile from the verified definitions.
+          // See refs/aws-cdk-service-spec/packages/@aws-cdk/service-spec-importers/src/importers/
+          // import-cloudformation-registry.ts (collectPossibleRelationships) and
+          // import-oob-relationships.ts (importOobRelationships).
+          // See refs/effect/packages/effect/src/Schema.ts (fromJsonString, replacer).
+          const owners = yield* Effect.forEach(
+            request.documents,
+            Effect.fnUntraced(function* (document, index) {
+              const { typeName } = definitions[index];
+              const owner = MutableRef.make(
+                Record.has(request.relationships, typeName),
+              );
+              const json = yield* Schema.encodeEffect(
+                Schema.fromJsonString(Schema.Json, {
+                  replacer: (key, value) => {
+                    MutableRef.update(
+                      owner,
+                      (known) => known || key === "relationshipRef",
+                    );
+                    return value;
+                  },
+                }),
+              )(document);
+
+              yield* fs
+                .writeFileString(
                   path.join(
                     regionDirectory,
-                    `${Str.toLowerCase(definitions[index].typeName).replaceAll("::", "-")}.json`,
+                    `${Str.toLowerCase(typeName).replaceAll("::", "-")}.json`,
                   ),
                   json,
-                ),
-              ),
-            ),
+                )
+                .pipe(Effect.when(Effect.succeed(MutableRef.get(owner))));
+
+              return MutableRef.get(owner);
+            }),
           );
 
           // Relationship records belong to their owning resource type. Limit
           // owners to the selected definitions while retaining targets outside
           // that selection, which applications can declare separately.
           const selected = Record.filter(request.relationships, (_, typeName) =>
-            Arr.some(
-              definitions,
-              (definition) => definition.typeName === typeName,
-            ),
+            Record.has(byName, Str.toLowerCase(typeName)),
           );
           const relationshipsPath = path.join(directory, "relationships.json");
 
@@ -163,10 +207,6 @@ export class AwsResourceMetadataImporter extends Context.Service<AwsResourceMeta
             ),
           );
 
-          // Registry validation warnings remain in the import report because its
-          // bundled schema can lag published keywords. Nomoss compiles value
-          // validation from the originals and requires every selected resource
-          // to be present in the imported database below.
           const imported = yield* Effect.tryPromise({
             try: () =>
               new DatabaseBuilder(emptyDatabase(), { validate: false })
@@ -175,17 +215,11 @@ export class AwsResourceMetadataImporter extends Context.Service<AwsResourceMeta
                 .build(),
             catch: (cause) =>
               new ResourceSourceInvalid({
-                typeName: Arr.map(
-                  definitions,
-                  (definition) => definition.typeName,
-                ).join(", "),
-                message: `Registry definition import failed: ${String(cause)}`,
+                typeName: request.region,
+                message: `Registry relationship import failed: ${String(cause)}`,
               }),
           });
 
-          // Persist the import report before consuming interpreted metadata.
-          // A report-write failure stops generation because accepted corrections
-          // and warnings must remain available for review.
           yield* Effect.tryPromise({
             try: () => imported.report.write(request.reportDirectory),
             catch: (cause) =>
@@ -200,7 +234,10 @@ export class AwsResourceMetadataImporter extends Context.Service<AwsResourceMeta
           /**
            * The propertyTasks helper retains the definitions visited on each
            * property's path. Reusing a definition in another property is valid; a
-           * reference back into the same path cannot produce a finite mapping.
+           * reference back into the same path reaches properties already
+           * considered there. For example, a Connect evaluation form can nest
+           * sections at any depth, but its InstanceArn is at the root.
+           * See refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-connect-evaluationform.json.
            */
           const propertyTasks = (
             properties: ResourceProperties,
@@ -219,7 +256,14 @@ export class AwsResourceMetadataImporter extends Context.Service<AwsResourceMeta
             (definition, index) =>
               Effect.try({
                 try: () =>
-                  database.resourceByType(definition.typeName).properties,
+                  Match.value(owners[index]).pipe(
+                    Match.when(
+                      true,
+                      () =>
+                        database.resourceByType(definition.typeName).properties,
+                    ),
+                    Match.orElse(() => ({})),
+                  ),
                 catch: (cause) =>
                   new ResourceSourceInvalid({
                     typeName: definition.typeName,
@@ -280,23 +324,25 @@ export class AwsResourceMetadataImporter extends Context.Service<AwsResourceMeta
                                 Effect.fromOption(
                                   Option.fromUndefinedOr(
                                     database.tryFindDef(reference),
-                                  ).pipe(
-                                    Option.filter(
-                                      (definition) =>
-                                        !visited.has(definition.$id),
-                                    ),
                                   ),
                                   () =>
                                     new ResourceSourceInvalid({
-                                      typeName: reference.reference.$ref,
-                                      message: `Imported definition ${reference.reference.$ref} at ${propertyPath.join("/")} is missing or recursive; relationship generation requires a resolvable definition`,
+                                      typeName: definition.typeName,
+                                      message: `Imported definition ${reference.reference.$ref} at ${propertyPath.join("/")} is missing`,
                                     }),
                                 ).pipe(
                                   Effect.map((definition) =>
-                                    propertyTasks(
-                                      definition.properties,
-                                      propertyPath,
-                                      new Set([...visited, definition.$id]),
+                                    Match.value(
+                                      visited.has(definition.$id),
+                                    ).pipe(
+                                      Match.when(true, () => []),
+                                      Match.orElse(() =>
+                                        propertyTasks(
+                                          definition.properties,
+                                          propertyPath,
+                                          new Set([...visited, definition.$id]),
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),

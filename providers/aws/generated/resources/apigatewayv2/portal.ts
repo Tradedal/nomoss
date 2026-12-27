@@ -54,13 +54,9 @@ const ACMManaged = Schema.Struct({
   ),
 }).annotate({ identifier: "ACMManaged" });
 
-const None_1 = Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
-  identifier: "None_1",
-});
-
 const EndpointConfigurationRequest = Schema.Struct({
   acmManaged: Schema.optionalKey(ACMManaged),
-  none: Schema.optionalKey(None_1),
+  none: Schema.optionalKey(None),
 }).annotate({ identifier: "EndpointConfigurationRequest" });
 
 const CustomColors = Schema.Struct({
@@ -123,19 +119,19 @@ const Tags = Schema.Record(
   }),
 );
 
-const None_2 = Schema.Record(
+const None_1 = Schema.Record(
   Schema.String,
   Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({ identifier: "None_2" });
+).annotate({ identifier: "None_1" });
 
 const Authorization_1 = Schema.Struct({
   cognitoConfig: Schema.optionalKey(CognitoConfig),
-  none: Schema.optionalKey(None_2),
+  none: Schema.optionalKey(None_1),
 }).annotate({ identifier: "Authorization_1" });
 
 const EndpointConfigurationRequest_1 = Schema.Struct({
   acmManaged: Schema.optionalKey(ACMManaged),
-  none: Schema.optionalKey(None_2),
+  none: Schema.optionalKey(None_1),
 }).annotate({ identifier: "EndpointConfigurationRequest_1" });
 
 const Tags_1 = Schema.Record(Schema.String, Schema.String).check(

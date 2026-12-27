@@ -1060,30 +1060,10 @@ const ResourceInputItems_2 = Schema.Array(
   Schema.String.check(resourcePattern_1),
 );
 
-const HeaderParametersMap_1 = Schema.Record(
-  Schema.String.check(resourcePattern_2),
-  Schema.Union([
-    Schema.String.check(Schema.isMaxCodePoints(512), resourcePattern_3),
-    ResourceOutputSchema(
-      Schema.String.check(Schema.isMaxCodePoints(512), resourcePattern_3),
-    ).annotate({ expected: "ResourceOutput" }),
-  ]),
-).annotate({ identifier: "HeaderParametersMap_1" });
-
-const QueryStringParametersMap_1 = Schema.Record(
-  Schema.String.check(resourcePattern_4),
-  Schema.Union([
-    Schema.String.check(Schema.isMaxCodePoints(512), resourcePattern_5),
-    ResourceOutputSchema(
-      Schema.String.check(Schema.isMaxCodePoints(512), resourcePattern_5),
-    ).annotate({ expected: "ResourceOutput" }),
-  ]),
-).annotate({ identifier: "QueryStringParametersMap_1" });
-
 const PipeTargetHttpParameters = Schema.Struct({
   PathParameterValues: Schema.optionalKey(ResourceInputItems_2),
-  HeaderParameters: Schema.optionalKey(HeaderParametersMap_1),
-  QueryStringParameters: Schema.optionalKey(QueryStringParametersMap_1),
+  HeaderParameters: Schema.optionalKey(HeaderParametersMap),
+  QueryStringParameters: Schema.optionalKey(QueryStringParametersMap),
 }).annotate({ identifier: "PipeTargetHttpParameters" });
 
 const PipeTargetRedshiftDataParameters = Schema.Struct({
@@ -1340,20 +1320,20 @@ const PipeState = Schema.Literals([
   "UPDATE_ROLLBACK_FAILED",
 ]).annotate({ identifier: "PipeState" });
 
-const HeaderParametersMap_2 = Schema.Record(
+const HeaderParametersMap_1 = Schema.Record(
   Schema.String.check(resourcePattern_2),
   Schema.String.check(Schema.isMaxCodePoints(512), resourcePattern_3),
-).annotate({ identifier: "HeaderParametersMap_2" });
+).annotate({ identifier: "HeaderParametersMap_1" });
 
-const QueryStringParametersMap_2 = Schema.Record(
+const QueryStringParametersMap_1 = Schema.Record(
   Schema.String.check(resourcePattern_4),
   Schema.String.check(Schema.isMaxCodePoints(512), resourcePattern_5),
-).annotate({ identifier: "QueryStringParametersMap_2" });
+).annotate({ identifier: "QueryStringParametersMap_1" });
 
 const PipeEnrichmentHttpParameters_1 = Schema.Struct({
   PathParameterValues: Schema.optionalKey(ResourceInputItems),
-  HeaderParameters: Schema.optionalKey(HeaderParametersMap_2),
-  QueryStringParameters: Schema.optionalKey(QueryStringParametersMap_2),
+  HeaderParameters: Schema.optionalKey(HeaderParametersMap_1),
+  QueryStringParameters: Schema.optionalKey(QueryStringParametersMap_1),
 }).annotate({ identifier: "PipeEnrichmentHttpParameters_1" });
 
 const PipeEnrichmentParameters_1 = Schema.Struct({
@@ -1503,8 +1483,8 @@ const PipeTargetBatchJobParameters_1 = Schema.Struct({
 
 const PipeTargetHttpParameters_1 = Schema.Struct({
   PathParameterValues: Schema.optionalKey(ResourceInputItems_2),
-  HeaderParameters: Schema.optionalKey(HeaderParametersMap_2),
-  QueryStringParameters: Schema.optionalKey(QueryStringParametersMap_2),
+  HeaderParameters: Schema.optionalKey(HeaderParametersMap_1),
+  QueryStringParameters: Schema.optionalKey(QueryStringParametersMap_1),
 }).annotate({ identifier: "PipeTargetHttpParameters_1" });
 
 const PipeTargetParameters_1 = Schema.Struct({

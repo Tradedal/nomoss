@@ -1,0 +1,786 @@
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
+import { Effect, Schema } from "effect";
+import {
+  annotateResourceSchema,
+  ResourceDeclaration,
+  type ResourceEntity,
+  ResourceGraphBuilder,
+  ResourceInputJsonSchema,
+  type ResourceKey,
+  ResourceOutputSchema,
+  ResourceReferenceSchema,
+  ResourceSchemaAnnotationSchema,
+} from "nomoss/core";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^[a-zA-Z0-9](-*[a-zA-Z0-9])*$", "u"),
+);
+
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("^(https|s3):\\/\\/([^/]+)\\/?(.*)$", "u"),
+);
+
+const resourcePattern_3 = Schema.isPattern(new globalThis.RegExp(".*", "u"));
+
+const resourcePattern_4 = Schema.isPattern(
+  new globalThis.RegExp("[a-zA-Z_][a-zA-Z0-9_]*", "u"),
+);
+
+const resourcePattern_5 = Schema.isPattern(
+  new globalThis.RegExp("^[a-zA-Z0-9](-*[a-zA-Z0-9])*", "u"),
+);
+
+const resourcePattern_6 = Schema.isPattern(
+  new globalThis.RegExp("[-0-9a-zA-Z]+", "u"),
+);
+
+const resourcePattern_7 = Schema.isPattern(
+  new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
+);
+
+const resourcePattern_8 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:aws[a-z\\-]*:iam::\\d{12}:role\\/?[a-zA-Z_0-9+=,.@\\-_/]+$",
+    "u",
+  ),
+);
+
+const JobDefinitionName = Schema.String.annotate({
+  description: "The name of the job definition.",
+}).check(
+  Schema.isMaxCodePoints(63),
+  resourcePattern_1.annotate({
+    expected: "a string matching the RegExp ^[a-zA-Z0-9](-*[a-zA-Z0-9])*$",
+    identifier: "JobDefinitionName",
+  }),
+);
+
+const ProcessingJobName = Schema.String.annotate({
+  description: "The name of a processing job",
+}).check(
+  Schema.isMinLength(1),
+  Schema.isMaxCodePoints(63),
+  resourcePattern_1.annotate({
+    expected: "a string matching the RegExp ^[a-zA-Z0-9](-*[a-zA-Z0-9])*$",
+    identifier: "ProcessingJobName",
+  }),
+);
+
+const S3Uri = Schema.String.annotate({
+  description: "The Amazon S3 URI.",
+}).check(
+  Schema.isMaxCodePoints(1024),
+  resourcePattern_2.annotate({
+    expected: "a string matching the RegExp ^(https|s3):\\/\\/([^/]+)\\/?(.*)$",
+    identifier: "S3Uri",
+  }),
+);
+
+const ConstraintsResource = Schema.Struct({
+  S3Uri: Schema.optionalKey(S3Uri),
+}).annotate({
+  description: "The baseline constraints resource for a monitoring job.",
+  identifier: "ConstraintsResource",
+});
+
+const StatisticsResource = Schema.Struct({
+  S3Uri: Schema.optionalKey(S3Uri),
+}).annotate({
+  description: "The baseline statistics resource for a monitoring job.",
+  identifier: "StatisticsResource",
+});
+
+const DataQualityBaselineConfig = Schema.Struct({
+  BaseliningJobName: Schema.optionalKey(ProcessingJobName),
+  ConstraintsResource: Schema.optionalKey(ConstraintsResource),
+  StatisticsResource: Schema.optionalKey(StatisticsResource),
+}).annotate({
+  description:
+    "Baseline configuration used to validate that the data conforms to the specified constraints and statistics.",
+  identifier: "DataQualityBaselineConfig",
+});
+
+const ResourceInputItems = Schema.Array(
+  Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(256)),
+)
+  .annotate({
+    description:
+      "An array of arguments for the container used to run the monitoring job.",
+  })
+  .check(Schema.isMaxLength(50));
+
+const ResourceInputItems_1 = Schema.Array(
+  Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(256)),
+)
+  .annotate({
+    description:
+      "Specifies the entrypoint for a container used to run the monitoring job.",
+  })
+  .check(Schema.isMaxLength(100));
+
+const DataQualityAppSpecification = Schema.Struct({
+  ContainerArguments: Schema.optionalKey(ResourceInputItems),
+  ContainerEntrypoint: Schema.optionalKey(ResourceInputItems_1),
+  ImageUri: Schema.String.annotate({
+    description: "The container image to be run by the monitoring job.",
+  }).check(Schema.isMaxCodePoints(255), resourcePattern_3),
+  PostAnalyticsProcessorSourceUri: Schema.optionalKey(S3Uri),
+  RecordPreprocessorSourceUri: Schema.optionalKey(S3Uri),
+  Environment: Schema.optionalKey(
+    Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(
+        Schema.String.check(
+          Schema.isPattern(new globalThis.RegExp("[\\S\\s]*", "u")),
+        ),
+        Schema.String.check(Schema.isMaxLength(256)),
+      ),
+      Schema.Record(
+        Schema.String.check(resourcePattern_4),
+        Schema.Union([
+          Schema.String.check(
+            Schema.isMinLength(1),
+            Schema.isMaxCodePoints(256),
+          ),
+          ResourceOutputSchema(
+            Schema.String.check(
+              Schema.isMinLength(1),
+              Schema.isMaxCodePoints(256),
+            ),
+          ).annotate({ expected: "ResourceOutput" }),
+        ]),
+      ),
+    ]).annotate({
+      description: "Sets the environment variables in the Docker container",
+    }),
+  ),
+}).annotate({
+  description: "Container image configuration object for the monitoring job.",
+  identifier: "DataQualityAppSpecification",
+});
+
+const EndpointName = Schema.String.annotate({
+  description: "The name of the endpoint used to run the monitoring job.",
+}).check(
+  Schema.isMaxCodePoints(63),
+  resourcePattern_5.annotate({
+    expected: "a string matching the RegExp ^[a-zA-Z0-9](-*[a-zA-Z0-9])*",
+    identifier: "EndpointName",
+  }),
+);
+
+const EndpointInput = Schema.Struct({
+  EndpointName: EndpointName,
+  LocalPath: Schema.String.annotate({
+    description:
+      "Path to the filesystem where the endpoint data is available to the container.",
+  }).check(Schema.isMaxCodePoints(256), resourcePattern_3),
+  S3DataDistributionType: Schema.optionalKey(
+    Schema.Literals(["FullyReplicated", "ShardedByS3Key"]).annotate({
+      description:
+        "Whether input data distributed in Amazon S3 is fully replicated or sharded by an S3 key. Defauts to FullyReplicated",
+    }),
+  ),
+  S3InputMode: Schema.optionalKey(
+    Schema.Literals(["Pipe", "File"]).annotate({
+      description:
+        "Whether the Pipe or File is used as the input mode for transfering data for the monitoring job. Pipe mode is recommended for large datasets. File mode is useful for small files that fit in memory. Defaults to File.",
+    }),
+  ),
+  ExcludeFeaturesAttribute: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Indexes or names of the features to be excluded from analysis",
+    }).check(Schema.isMaxCodePoints(100)),
+  ),
+}).annotate({
+  description: "The endpoint for a monitoring job.",
+  identifier: "EndpointInput",
+});
+
+const Csv = Schema.StructWithRest(
+  Schema.Struct({
+    Header: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description: "A boolean flag indicating if given CSV has header",
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, ResourceInputJsonSchema)],
+).annotate({ description: "The CSV format", identifier: "Csv" });
+
+const Json = Schema.StructWithRest(
+  Schema.Struct({
+    Line: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description: "A boolean flag indicating if it is JSON line format",
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, ResourceInputJsonSchema)],
+).annotate({ description: "The Json format", identifier: "Json" });
+
+const Parquet = Schema.Boolean.annotate({
+  description: "A flag indicate if the dataset format is Parquet",
+  identifier: "Parquet",
+});
+
+const DatasetFormat = Schema.StructWithRest(
+  Schema.Struct({
+    Csv: Schema.optionalKey(Csv),
+    Json: Schema.optionalKey(Json),
+    Parquet: Schema.optionalKey(Parquet),
+  }),
+  [Schema.Record(Schema.String, ResourceInputJsonSchema)],
+).annotate({
+  description: "The dataset format of the data to monitor",
+  identifier: "DatasetFormat",
+});
+
+const ResourceInputAlternatives = Schema.Literals([
+  "FullyReplicated",
+  "ShardedByS3Key",
+]).annotate({
+  description:
+    "Whether input data distributed in Amazon S3 is fully replicated or sharded by an S3 key. Defauts to FullyReplicated",
+});
+
+const ResourceInputAlternatives_1 = Schema.Literals(["Pipe", "File"]).annotate({
+  description:
+    "Whether the Pipe or File is used as the input mode for transfering data for the monitoring job. Pipe mode is recommended for large datasets. File mode is useful for small files that fit in memory. Defaults to File.",
+});
+
+const BatchTransformInput = Schema.Struct({
+  DataCapturedDestinationS3Uri: Schema.String.annotate({
+    description:
+      "A URI that identifies the Amazon S3 storage location where Batch Transform Job captures data.",
+  }).check(Schema.isMaxCodePoints(512), resourcePattern_2),
+  DatasetFormat: DatasetFormat,
+  LocalPath: Schema.String.annotate({
+    description:
+      "Path to the filesystem where the endpoint data is available to the container.",
+  }).check(Schema.isMaxCodePoints(256), resourcePattern_3),
+  S3DataDistributionType: Schema.optionalKey(ResourceInputAlternatives),
+  S3InputMode: Schema.optionalKey(ResourceInputAlternatives_1),
+  ExcludeFeaturesAttribute: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Indexes or names of the features to be excluded from analysis",
+    }).check(Schema.isMaxCodePoints(100)),
+  ),
+}).annotate({
+  description: "The batch transform input for a monitoring job.",
+  identifier: "BatchTransformInput",
+});
+
+const DataQualityJobInput = Schema.Struct({
+  EndpointInput: Schema.optionalKey(EndpointInput),
+  BatchTransformInput: Schema.optionalKey(BatchTransformInput),
+}).annotate({
+  description: "The inputs for a monitoring job.",
+  identifier: "DataQualityJobInput",
+});
+
+const S3Output = Schema.Struct({
+  LocalPath: Schema.String.annotate({
+    description:
+      "The local path to the Amazon S3 storage location where Amazon SageMaker saves the results of a monitoring job. LocalPath is an absolute path for the output data.",
+  }).check(Schema.isMaxCodePoints(256), resourcePattern_3),
+  S3UploadMode: Schema.optionalKey(
+    Schema.Literals(["Continuous", "EndOfJob"]).annotate({
+      description:
+        "Whether to upload the results of the monitoring job continuously or after the job completes.",
+    }),
+  ),
+  S3Uri: Schema.String.annotate({
+    description:
+      "A URI that identifies the Amazon S3 storage location where Amazon SageMaker saves the results of a monitoring job.",
+  }).check(Schema.isMaxCodePoints(512), resourcePattern_2),
+}).annotate({
+  description:
+    "Information about where and how to store the results of a monitoring job.",
+  identifier: "S3Output",
+});
+
+const MonitoringOutput = Schema.Struct({ S3Output: S3Output }).annotate({
+  description: "The output object for a monitoring job.",
+  identifier: "MonitoringOutput",
+});
+
+const MonitoringOutputConfig = Schema.Struct({
+  KmsKeyId: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The AWS Key Management Service (AWS KMS) key that Amazon SageMaker uses to encrypt the model artifacts at rest using Amazon S3 server-side encryption.",
+    }).check(Schema.isMaxCodePoints(2048), resourcePattern_3),
+  ),
+  MonitoringOutputs: Schema.Array(MonitoringOutput).annotate({
+    description:
+      "Monitoring outputs for monitoring jobs. This is where the output of the periodic monitoring jobs is uploaded.",
+  }),
+}).annotate({
+  description: "The output configuration for monitoring jobs.",
+  identifier: "MonitoringOutputConfig",
+});
+
+const ClusterConfig = Schema.Struct({
+  InstanceCount: Schema.Number.annotate({
+    description:
+      "The number of ML compute instances to use in the model monitoring job. For distributed processing jobs, specify a value greater than 1. The default value is 1.",
+  }).check(
+    Schema.isInt(),
+    Schema.isGreaterThanOrEqualTo(1),
+    Schema.isLessThanOrEqualTo(100),
+  ),
+  InstanceType: Schema.String.annotate({
+    description: "The ML compute instance type for the processing job.",
+  }),
+  VolumeKmsKeyId: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The AWS Key Management Service (AWS KMS) key that Amazon SageMaker uses to encrypt data on the storage volume attached to the ML compute instance(s) that run the model monitoring job.",
+    }),
+  ),
+  VolumeSizeInGB: Schema.Number.annotate({
+    description:
+      "The size of the ML storage volume, in gigabytes, that you want to provision. You must specify sufficient ML storage for your scenario.",
+  }).check(
+    Schema.isInt(),
+    Schema.isGreaterThanOrEqualTo(1),
+    Schema.isLessThanOrEqualTo(16384),
+  ),
+}).annotate({
+  description:
+    "Configuration for the cluster used to run model monitoring jobs.",
+  identifier: "ClusterConfig",
+});
+
+const MonitoringResources = Schema.Struct({
+  ClusterConfig: ClusterConfig,
+}).annotate({
+  description: "Identifies the resources to deploy for a monitoring job.",
+  identifier: "MonitoringResources",
+});
+
+const VpcConfig = Schema.Struct({
+  SecurityGroupIds: Schema.Array(
+    Schema.String.check(Schema.isMaxCodePoints(32), resourcePattern_6),
+  )
+    .annotate({
+      description:
+        "The VPC security group IDs, in the form sg-xxxxxxxx. Specify the security groups for the VPC that is specified in the Subnets field.",
+    })
+    .check(Schema.isMinLength(1), Schema.isMaxLength(5)),
+  Subnets: Schema.Array(
+    Schema.String.check(Schema.isMaxCodePoints(32), resourcePattern_6),
+  )
+    .annotate({
+      description:
+        "The ID of the subnets in the VPC to which you want to connect to your monitoring jobs.",
+    })
+    .check(Schema.isMinLength(1), Schema.isMaxLength(16)),
+}).annotate({
+  description:
+    "Specifies a VPC that your training jobs and hosted models have access to. Control access to and from your training and model containers by configuring the VPC.",
+  identifier: "VpcConfig",
+});
+
+const NetworkConfig = Schema.Struct({
+  EnableInterContainerTrafficEncryption: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Whether to encrypt all communications between distributed processing jobs. Choose True to encrypt communications. Encryption provides greater security for distributed processing jobs, but the processing might take longer.",
+    }),
+  ),
+  EnableNetworkIsolation: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Whether to allow inbound and outbound network calls to and from the containers used for the processing job.",
+    }),
+  ),
+  VpcConfig: Schema.optionalKey(VpcConfig),
+}).annotate({
+  description:
+    "Networking options for a job, such as network traffic encryption between containers, whether to allow inbound and outbound network calls to and from containers, and the VPC subnets and security groups to use for VPC-enabled jobs.",
+  identifier: "NetworkConfig",
+});
+
+const StoppingCondition = Schema.Struct({
+  MaxRuntimeInSeconds: Schema.Number.annotate({
+    description: "The maximum runtime allowed in seconds.",
+  }).check(
+    Schema.isInt(),
+    Schema.isGreaterThanOrEqualTo(1),
+    Schema.isLessThanOrEqualTo(86400),
+  ),
+}).annotate({
+  description:
+    "Specifies a time limit for how long the monitoring job is allowed to run.",
+  identifier: "StoppingCondition",
+});
+
+const Tag = Schema.Struct({
+  Key: Schema.String.annotate({
+    description:
+      "The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
+  }).check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(128),
+    resourcePattern_7,
+  ),
+  Value: Schema.String.annotate({
+    description:
+      "The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
+  }).check(Schema.isMaxCodePoints(256), resourcePattern_7),
+}).annotate({
+  description: "A key-value pair to associate with a resource.",
+  identifier: "Tag",
+});
+
+const ResourceInputItems_2 = Schema.Array(Tag)
+  .annotate({
+    description: "An array of key-value pairs to apply to this resource.",
+  })
+  .check(Schema.isMaxLength(50));
+
+const DataQualityAppSpecification_1 = Schema.Struct({
+  ContainerArguments: Schema.optionalKey(ResourceInputItems),
+  ContainerEntrypoint: Schema.optionalKey(ResourceInputItems_1),
+  ImageUri: Schema.String.annotate({
+    description: "The container image to be run by the monitoring job.",
+  }).check(Schema.isMaxCodePoints(255), resourcePattern_3),
+  PostAnalyticsProcessorSourceUri: Schema.optionalKey(S3Uri),
+  RecordPreprocessorSourceUri: Schema.optionalKey(S3Uri),
+  Environment: Schema.optionalKey(
+    Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(
+        Schema.String.check(
+          Schema.isPattern(new globalThis.RegExp("[\\S\\s]*", "u")),
+        ),
+        Schema.String.check(Schema.isMaxLength(256)),
+      ),
+      Schema.Record(
+        Schema.String.check(resourcePattern_4),
+        Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(256)),
+      ),
+    ]).annotate({
+      description: "Sets the environment variables in the Docker container",
+    }),
+  ),
+}).annotate({
+  description: "Container image configuration object for the monitoring job.",
+  identifier: "DataQualityAppSpecification_1",
+});
+
+const Csv_1 = Schema.StructWithRest(
+  Schema.Struct({
+    Header: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description: "A boolean flag indicating if given CSV has header",
+      }),
+    ),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ description: "The CSV format", identifier: "Csv_1" });
+
+const Json_1 = Schema.StructWithRest(
+  Schema.Struct({
+    Line: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description: "A boolean flag indicating if it is JSON line format",
+      }),
+    ),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ description: "The Json format", identifier: "Json_1" });
+
+const DatasetFormat_1 = Schema.StructWithRest(
+  Schema.Struct({
+    Csv: Schema.optionalKey(Csv_1),
+    Json: Schema.optionalKey(Json_1),
+    Parquet: Schema.optionalKey(Parquet),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({
+  description: "The dataset format of the data to monitor",
+  identifier: "DatasetFormat_1",
+});
+
+const BatchTransformInput_1 = Schema.Struct({
+  DataCapturedDestinationS3Uri: Schema.String.annotate({
+    description:
+      "A URI that identifies the Amazon S3 storage location where Batch Transform Job captures data.",
+  }).check(Schema.isMaxCodePoints(512), resourcePattern_2),
+  DatasetFormat: DatasetFormat_1,
+  LocalPath: Schema.String.annotate({
+    description:
+      "Path to the filesystem where the endpoint data is available to the container.",
+  }).check(Schema.isMaxCodePoints(256), resourcePattern_3),
+  S3DataDistributionType: Schema.optionalKey(ResourceInputAlternatives),
+  S3InputMode: Schema.optionalKey(ResourceInputAlternatives_1),
+  ExcludeFeaturesAttribute: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Indexes or names of the features to be excluded from analysis",
+    }).check(Schema.isMaxCodePoints(100)),
+  ),
+}).annotate({
+  description: "The batch transform input for a monitoring job.",
+  identifier: "BatchTransformInput_1",
+});
+
+const DataQualityJobInput_1 = Schema.Struct({
+  EndpointInput: Schema.optionalKey(EndpointInput),
+  BatchTransformInput: Schema.optionalKey(BatchTransformInput_1),
+}).annotate({
+  description: "The inputs for a monitoring job.",
+  identifier: "DataQualityJobInput_1",
+});
+
+export type AWSDataQualityJobDefinitionProps =
+  typeof AWSDataQualityJobDefinitionPropsSchema.Type;
+
+export const AWSDataQualityJobDefinitionResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "sagemaker",
+    resource: "dataqualityjobdefinition",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    replacement: {
+      order: "createBeforeDestroy",
+      properties: [
+        ["JobDefinitionName"],
+        ["DataQualityAppSpecification"],
+        ["DataQualityBaselineConfig"],
+        ["DataQualityJobInput"],
+        ["DataQualityJobOutputConfig"],
+        ["JobResources"],
+        ["NetworkConfig"],
+        ["RoleArn"],
+        ["StoppingCondition"],
+        ["Tags"],
+        ["EndpointName"],
+      ],
+    },
+    primaryIdentifier: ["/properties/JobDefinitionArn"],
+  });
+
+export const AWSDataQualityJobDefinitionPropsSchema = annotateResourceSchema(
+  Schema.Struct({
+    JobDefinitionName: Schema.optionalKey(JobDefinitionName),
+    DataQualityBaselineConfig: Schema.optionalKey(DataQualityBaselineConfig),
+    DataQualityAppSpecification: DataQualityAppSpecification,
+    DataQualityJobInput: DataQualityJobInput,
+    DataQualityJobOutputConfig: MonitoringOutputConfig,
+    JobResources: MonitoringResources,
+    NetworkConfig: Schema.optionalKey(NetworkConfig),
+    EndpointName: Schema.optionalKey(EndpointName),
+    RoleArn: Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("iam"),
+            resource: Schema.Literal("role"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["Arn"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({
+        description:
+          "The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker can assume to perform tasks on your behalf.",
+      }).check(
+        Schema.isMinCodePoints(20),
+        Schema.isMaxCodePoints(2048),
+        resourcePattern_8,
+      ),
+    ]),
+    StoppingCondition: Schema.optionalKey(StoppingCondition),
+    Tags: Schema.optionalKey(ResourceInputItems_2),
+  }),
+  AWSDataQualityJobDefinitionResourceSchema,
+);
+
+export type AWSDataQualityJobDefinitionOutputs =
+  typeof AWSDataQualityJobDefinitionOutputsSchema.Type;
+
+export const AWSDataQualityJobDefinitionOutputsSchema = Schema.Struct({
+  CreationTime: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The time at which the job definition was created.",
+    }),
+  ),
+  JobDefinitionArn: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The Amazon Resource Name (ARN) of job definition.",
+    }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(256)),
+  ),
+});
+
+export type AWSDataQualityJobDefinitionRequest =
+  typeof AWSDataQualityJobDefinitionRequestSchema.Type;
+
+export const AWSDataQualityJobDefinitionRequestSchema = Schema.Struct({
+  JobDefinitionName: Schema.optionalKey(JobDefinitionName),
+  DataQualityBaselineConfig: Schema.optionalKey(DataQualityBaselineConfig),
+  DataQualityAppSpecification: DataQualityAppSpecification_1,
+  DataQualityJobInput: DataQualityJobInput_1,
+  DataQualityJobOutputConfig: MonitoringOutputConfig,
+  JobResources: MonitoringResources,
+  NetworkConfig: Schema.optionalKey(NetworkConfig),
+  EndpointName: Schema.optionalKey(EndpointName),
+  RoleArn: Schema.String.annotate({
+    description:
+      "The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker can assume to perform tasks on your behalf.",
+  }).check(
+    Schema.isMinCodePoints(20),
+    Schema.isMaxCodePoints(2048),
+    resourcePattern_8,
+  ),
+  StoppingCondition: Schema.optionalKey(StoppingCondition),
+  Tags: Schema.optionalKey(ResourceInputItems_2),
+});
+
+/**
+ * The AWSDataQualityJobDefinitionResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const AWSDataQualityJobDefinitionResourceTypeSchema = Schema.Struct({
+  provider: Schema.tag("aws"),
+  service: Schema.tag("sagemaker"),
+  resource: Schema.tag("dataqualityjobdefinition"),
+});
+
+/**
+ * The AWSDataQualityJobDefinitionResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
+ */
+export class AWSDataQualityJobDefinitionResource<
+  Props = AWSDataQualityJobDefinitionProps,
+> extends ResourceDeclaration<
+  typeof AWSDataQualityJobDefinitionResourceTypeSchema.Type,
+  Props
+> {
+  /**
+   * The CreationTime getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get CreationTime() {
+    return this.readOutput(
+      "CreationTime",
+      Schema.requiredKey(
+        AWSDataQualityJobDefinitionOutputsSchema.fields.CreationTime,
+      ),
+    );
+  }
+  /**
+   * The JobDefinitionArn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get JobDefinitionArn() {
+    return this.readOutput(
+      "JobDefinitionArn",
+      Schema.requiredKey(
+        AWSDataQualityJobDefinitionOutputsSchema.fields.JobDefinitionArn,
+      ),
+    );
+  }
+  /**
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
+   */
+  output<
+    Name extends keyof typeof AWSDataQualityJobDefinitionOutputsSchema.fields,
+  >(name: Name) {
+    return this.outputReference(
+      AWSDataQualityJobDefinitionOutputsSchema.fields,
+      name,
+    );
+  }
+}
+
+/**
+ * The createAWSDataQualityJobDefinitionDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
+ */
+export function createAWSDataQualityJobDefinitionDeclaration<Props>(
+  source:
+    | ResourceKey
+    | ResourceEntity<typeof AWSDataQualityJobDefinitionResourceTypeSchema.Type>,
+  props: Props,
+  binding?: ResourceOutputBinding,
+): AWSDataQualityJobDefinitionResource<Props> {
+  const fields = ResourceDeclaration.fields(
+    () => AWSDataQualityJobDefinitionResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSDataQualityJobDefinitionResource(fields);
+}
+
+/**
+ * The AWSDataQualityJobDefinition function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
+export const AWSDataQualityJobDefinition = Effect.fn(
+  "AWSDataQualityJobDefinition",
+)(function* (input: {
+  logicalId: string;
+  retainOnDelete?: boolean;
+  props: AWSDataQualityJobDefinitionProps;
+}) {
+  const graph = yield* ResourceGraphBuilder;
+  const props = yield* Schema.decodeEffect(
+    AWSDataQualityJobDefinitionPropsSchema,
+  )(input.props);
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(
+    AWSDataQualityJobDefinitionResourceTypeSchema,
+    {
+      propsSchema: AWSDataQualityJobDefinitionPropsSchema,
+      requestSchema: AWSDataQualityJobDefinitionRequestSchema,
+      outputsSchema: AWSDataQualityJobDefinitionOutputsSchema,
+      props,
+      retainOnDelete: input.retainOnDelete,
+    },
+  );
+  const resource: AWSDataQualityJobDefinitionResource =
+    createAWSDataQualityJobDefinitionDeclaration(
+      entity,
+      props,
+      declaration.outputs,
+    );
+  return resource;
+});

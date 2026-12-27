@@ -200,14 +200,21 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
       });
 
     /**
-     * The overlaps helper counts a change to a containing object as a possible
-     * change to an immutable member. A change to a child also counts when the
-     * containing object is immutable.
+     * The overlaps predicate treats a change to a parent as a possible change
+     * to each immutable field it contains. Registry rules such
+     * as TypeVersion in ConfigurationDefinitions apply to every array element.
+     * JsonPatch.get reports the actual index, including for adds and removals.
+     *
+     * @see ../../../refs/effect/packages/effect/src/JsonPatch.ts (get)
+     * @see ../../../refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssmquicksetup-configurationmanager.json (createOnlyProperties)
      */
-    const overlaps = (left: string, right: string) =>
-      left === right ||
-      Str.startsWith(`${left}/`)(right) ||
-      Str.startsWith(`${right}/`)(left);
+    const overlaps = (path: ResourcePropertyPath, change: string) =>
+      Arr.every(
+        Arr.zip(path, Arr.drop(Str.split(change, "/"), 1)),
+        ([segment, actual]) =>
+          JsonPointer.escapeToken(segment) === actual ||
+          (segment === "*" && /^(0|[1-9]\d*)$/.test(actual)),
+      );
 
     const hasSavedOutputs = Schema.is(Schema.JsonObject);
 
@@ -273,9 +280,7 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
           onNone: () => true,
           onSome: (properties) =>
             Arr.some(JsonPatch.get(current.props, node.props), (change) =>
-              Arr.some(properties, (path) =>
-                overlaps(pointer(path), change.path),
-              ),
+              Arr.some(properties, (path) => overlaps(path, change.path)),
             ),
         }),
       );
@@ -457,7 +462,7 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
                       node.schema.replacement?.properties ?? [],
                       (path) =>
                         Arr.some(refreshed, (property) =>
-                          overlaps(pointer(path), property),
+                          overlaps(path, property),
                         ),
                     );
                     const action = Match.value({ replace, conditional }).pipe(

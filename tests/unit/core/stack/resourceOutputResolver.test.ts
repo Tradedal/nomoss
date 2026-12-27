@@ -10,6 +10,11 @@ import {
   AWSBucketRequestSchema as BucketRequestSchema,
 } from "@nomoss/aws-provider/resources/s3/bucket";
 import {
+  AWSStorageLensOutputsSchema,
+  AWSStorageLensPropsSchema,
+  AWSStorageLensRequestSchema,
+} from "@nomoss/aws-provider/resources/s3/storagelens";
+import {
   AWSQueueOutputsSchema as QueueOutputsSchema,
   AWSQueuePropsSchema as QueuePropsSchema,
 } from "@nomoss/aws-provider/resources/sqs/queue";
@@ -189,6 +194,45 @@ layer(Layer.mergeAll(resourceGraphBuilderLayer, resourceOutputResolverLayer), {
             },
           },
         ]);
+      }),
+  );
+
+  it.effect(
+    "A Storage Lens read can add its ARN but cannot change its configuration ID",
+    () =>
+      Effect.gen(function* () {
+        const model = yield* ResourceModel;
+        const Id = "inventory";
+        const saved = yield* model.nodeFromResource({
+          key: { logicalId: "Inventory" },
+          propsSchema: AWSStorageLensPropsSchema,
+          requestSchema: AWSStorageLensRequestSchema,
+          outputsSchema: AWSStorageLensOutputsSchema,
+          props: {
+            StorageLensConfiguration: {
+              Id,
+              AccountLevel: { BucketLevel: {} },
+              IsEnabled: true,
+            },
+          },
+          outputs: { StorageLensConfiguration: { Id } },
+        });
+
+        const StorageLensArn =
+          "arn:aws:s3:us-east-1:000000000000:storage-lens/inventory";
+        const observed = yield* model.withObservedOutputs(saved, {
+          StorageLensConfiguration: { Id, StorageLensArn },
+        });
+        const mismatch = yield* model
+          .withObservedOutputs(observed, {
+            StorageLensConfiguration: { Id: "another" },
+          })
+          .pipe(Effect.flip);
+
+        assert.deepStrictEqual(observed.outputs, {
+          StorageLensConfiguration: { Id, StorageLensArn },
+        });
+        assert.strictEqual(mismatch._tag, "ResourceIdentityMismatch");
       }),
   );
 

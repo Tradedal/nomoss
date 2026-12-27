@@ -19,15 +19,17 @@ The tables list the resources an [AWS stack](../../providers/aws/README.md#first
 | Elastic Container Service (ECS) | Deploy a cluster, register task definitions and run a service. | Nomoss rejects a launch type change on an existing service. Deploy a replacement service for the new launch type. Configure capacity providers separately. |
 | Elastic Load Balancing V2 | Create a load balancer and route traffic to target groups through listeners with rules and certificates. | Trust stores require separate configuration. |
 | <a id="lambda"></a>Lambda | Deploy functions with layers, versions, aliases, permissions, function URLs and event source mappings. | A change to the function name or package type requires replacement. Layer changes require a new version. [VPC teardown](../design/aws-resource-lifecycle-management.md#lambda-vpc-teardown) can delay deletion. |
+| Lambda web functions | Deploy a web function, publish revisions and route traffic between them. | You can change revision weights and authorization rules while keeping the same domain. |
+| Lambda MicroVMs | Create an image and launch a MicroVM from it. | When you remove the MicroVM, Nomoss terminates the instance and keeps the image if it remains in the stack. |
 
 ### Web applications and DNS
 
 | Service | Stack support | Deployment limits and update behavior |
 | --- | --- | --- |
-| Amplify | Deploy an app from a branch, run build jobs and connect a custom domain. | Change build settings in place. Switching apps or renaming the branch replaces it. |
-| API Gateway | Publish [HTTP APIs](../../examples/items-api/README.md) and WebSocket APIs with routes, integrations, authorizers, stages and custom domains. | Nomoss cannot deploy REST APIs. |
+| Amplify | Set up an app with branches, backend environments, webhooks and a custom domain. Run a build job or deploy a prepared upload or source URL. | Switching apps or renaming the branch replaces it. You can point a webhook at a different branch and keep its URL. |
+| API Gateway | Publish [HTTP APIs](../../examples/items-api/README.md) and WebSocket APIs with routes, integrations, authorizers, stages and custom domains. Create a [developer portal](../../tests/unit/aws/apigatewayv2/gatewayPortal.test.ts) with products, guides and reference pages. | A reference page can document an existing REST API. Nomoss cannot deploy the REST API itself. |
 | Certificate Manager | Request a certificate and validate it through DNS. | [Validation records](../design/aws-resource-lifecycle-management.md#acm-validation-records) can outlive the certificate. |
-| CloudFront | Serve content through distributions with origin access controls, cache policies and CloudFront Functions. | Nomoss cannot manage legacy streaming distributions. |
+| CloudFront | Serve content through distributions with origin access controls, cache policies and CloudFront Functions. Attach [field-level encryption](../../tests/unit/aws/cloudfront/cloudFrontFieldLevelEncryption.test.ts) to a distribution. | You can add field patterns to an encryption profile while the distribution keeps its encryption configuration. Nomoss cannot manage legacy streaming distributions. |
 | Route 53 | Create hosted zones or [adopt a public zone](../operations/aws-resource-adoption.md#public-hosted-zone-adoption). Publish individual records or record groups and configure health checks. | Manage [DNSSEC signing](../sdk/aws-sdk-client-coverage.md#route-53-dnssec) and CIDR collections outside the stack. |
 
 ### Databases and storage

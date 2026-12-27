@@ -1,0 +1,246 @@
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Registry patterns can contain control characters that Biome rejects in regex literals.
+
+import { Effect, Schema } from "effect";
+import {
+  annotateResourceSchema,
+  ResourceDeclaration,
+  type ResourceEntity,
+  ResourceGraphBuilder,
+  type ResourceKey,
+  ResourceSchemaAnnotationSchema,
+} from "nomoss/core";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^\\/.*$", "u"),
+);
+
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("^(|\\/.*)$", "u"),
+);
+
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp("^arn:.*role\\/\\S+$", "u"),
+);
+
+const resourcePattern_4 = Schema.isPattern(
+  new globalThis.RegExp("^s-([0-9a-f]{17})$", "u"),
+);
+
+const resourcePattern_5 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^\\s*(ssh|ecdsa)-[a-z0-9-]+[ \\t]+(([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{1,3})?(={0,3})?)(\\s*|[ \\t]+[\\S \\t]*\\s*)$",
+    "u",
+  ),
+);
+
+const resourcePattern_6 = Schema.isPattern(
+  new globalThis.RegExp("^[\\w][\\w@.-]{2,99}$", "u"),
+);
+
+const resourcePattern_7 = Schema.isPattern(
+  new globalThis.RegExp("^arn:\\S+$", "u"),
+);
+
+const MapType = Schema.Literals(["FILE", "DIRECTORY"]).annotate({
+  identifier: "MapType",
+});
+
+const HomeDirectoryMapEntry = Schema.Struct({
+  Entry: Schema.String.check(Schema.isMaxCodePoints(1024), resourcePattern_1),
+  Target: Schema.String.check(Schema.isMaxCodePoints(1024), resourcePattern_1),
+  Type: Schema.optionalKey(MapType),
+}).annotate({ identifier: "HomeDirectoryMapEntry" });
+
+const HomeDirectoryType = Schema.Literals(["PATH", "LOGICAL"]).annotate({
+  identifier: "HomeDirectoryType",
+});
+
+const PosixProfile = Schema.Struct({
+  Uid: Schema.Finite.check(
+    Schema.isGreaterThanOrEqualTo(0),
+    Schema.isLessThanOrEqualTo(4294967295),
+  ),
+  Gid: Schema.Finite.check(
+    Schema.isGreaterThanOrEqualTo(0),
+    Schema.isLessThanOrEqualTo(4294967295),
+  ),
+  SecondaryGids: Schema.optionalKey(
+    Schema.Array(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(0),
+        Schema.isLessThanOrEqualTo(4294967295),
+      ),
+    ).check(Schema.isMinLength(0), Schema.isMaxLength(16)),
+  ),
+}).annotate({ identifier: "PosixProfile" });
+
+const Tag = Schema.Struct({
+  Key: Schema.String.check(Schema.isMaxCodePoints(128)),
+  Value: Schema.String.check(Schema.isMaxCodePoints(256)),
+}).annotate({ identifier: "Tag" });
+
+const ResourceInputProperties = Schema.Struct({
+  HomeDirectory: Schema.optionalKey(
+    Schema.String.check(Schema.isMaxCodePoints(1024), resourcePattern_2),
+  ),
+  HomeDirectoryMappings: Schema.optionalKey(
+    Schema.Array(HomeDirectoryMapEntry).check(
+      Schema.isMinLength(1),
+      Schema.isMaxLength(50000),
+    ),
+  ),
+  HomeDirectoryType: Schema.optionalKey(HomeDirectoryType),
+  Policy: Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(2048))),
+  PosixProfile: Schema.optionalKey(PosixProfile),
+  Role: Schema.String.check(
+    Schema.isMinCodePoints(20),
+    Schema.isMaxCodePoints(2048),
+    resourcePattern_3,
+  ),
+  ServerId: Schema.String.check(
+    Schema.isMinCodePoints(19),
+    Schema.isMaxCodePoints(19),
+    resourcePattern_4,
+  ),
+  SshPublicKeys: Schema.optionalKey(
+    Schema.Array(
+      Schema.String.check(Schema.isMaxCodePoints(2048), resourcePattern_5),
+    ).annotate({
+      description:
+        "This represents the SSH User Public Keys for CloudFormation resource",
+    }),
+  ),
+  Tags: Schema.optionalKey(
+    Schema.Array(Tag).check(Schema.isMinLength(1), Schema.isMaxLength(50)),
+  ),
+  UserName: Schema.String.check(
+    Schema.isMinCodePoints(3),
+    Schema.isMaxCodePoints(100),
+    resourcePattern_6,
+  ),
+});
+
+export type AWSUserProps = typeof AWSUserPropsSchema.Type;
+
+export const AWSUserResourceSchema = ResourceSchemaAnnotationSchema.make({
+  provider: "aws",
+  service: "transfer",
+  resource: "user",
+  operation: "create",
+  stateSecretOutputKeys: [],
+  replacement: {
+    order: "createBeforeDestroy",
+    properties: [["ServerId"], ["UserName"]],
+  },
+  primaryIdentifier: ["/properties/Arn"],
+});
+
+export const AWSUserPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSUserResourceSchema,
+);
+
+export type AWSUserOutputs = typeof AWSUserOutputsSchema.Type;
+
+export const AWSUserOutputsSchema = Schema.Struct({
+  Arn: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(20),
+      Schema.isMaxCodePoints(1600),
+      resourcePattern_7,
+    ),
+  ),
+});
+
+export type AWSUserRequest = typeof AWSUserRequestSchema.Type;
+
+export const AWSUserRequestSchema = ResourceInputProperties;
+
+/**
+ * The AWSUserResourceTypeSchema schema rejects a graph entry
+ * for a different resource type. Its defaults supply the same type
+ * when a caller creates a declaration from a key.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (tag)
+ */
+export const AWSUserResourceTypeSchema = Schema.Struct({
+  provider: Schema.tag("aws"),
+  service: Schema.tag("transfer"),
+  resource: Schema.tag("user"),
+});
+
+/**
+ * The AWSUserResource class lets dependent declarations
+ * refer to this resource before the provider assigns an ID.
+ */
+export class AWSUserResource<Props = AWSUserProps> extends ResourceDeclaration<
+  typeof AWSUserResourceTypeSchema.Type,
+  Props
+> {
+  /**
+   * The Arn getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get Arn() {
+    return this.readOutput(
+      "Arn",
+      Schema.requiredKey(AWSUserOutputsSchema.fields.Arn),
+    );
+  }
+  /**
+   * The output method lets a dependent request select a field
+   * before apply can read its value from the current resource.
+   */
+  output<Name extends keyof typeof AWSUserOutputsSchema.fields>(name: Name) {
+    return this.outputReference(AWSUserOutputsSchema.fields, name);
+  }
+}
+
+/**
+ * The createAWSUserDeclaration function takes validated props.
+ * Reading saved outputs requires the owning stack's binding.
+ */
+export function createAWSUserDeclaration<Props>(
+  source: ResourceKey | ResourceEntity<typeof AWSUserResourceTypeSchema.Type>,
+  props: Props,
+  binding?: ResourceOutputBinding,
+): AWSUserResource<Props> {
+  const fields = ResourceDeclaration.fields(
+    () => AWSUserResourceTypeSchema.make({}),
+    source,
+    props,
+    binding,
+  );
+  return new AWSUserResource(fields);
+}
+
+/**
+ * The AWSUser function returns an entity that other resources
+ * in this stack can reference. Invalid props fail before registration.
+ *
+ * @see refs/effect/packages/effect/src/Schema.ts (decodeEffect)
+ */
+export const AWSUser = Effect.fn("AWSUser")(function* (input: {
+  logicalId: string;
+  retainOnDelete?: boolean;
+  props: AWSUserProps;
+}) {
+  const graph = yield* ResourceGraphBuilder;
+  const props = yield* Schema.decodeEffect(AWSUserPropsSchema)(input.props);
+  const declaration = yield* graph.resource({ logicalId: input.logicalId });
+  const entity = yield* declaration.registerEntity(AWSUserResourceTypeSchema, {
+    propsSchema: AWSUserPropsSchema,
+    requestSchema: AWSUserRequestSchema,
+    outputsSchema: AWSUserOutputsSchema,
+    props,
+    retainOnDelete: input.retainOnDelete,
+  });
+  const resource: AWSUserResource = createAWSUserDeclaration(
+    entity,
+    props,
+    declaration.outputs,
+  );
+  return resource;
+});

@@ -8,8 +8,6 @@ import {
   Layer,
   Match,
   Option,
-  Predicate,
-  Record as Rec,
   Schema,
 } from "effect";
 
@@ -23,13 +21,11 @@ import {
   type ResourcePropertyPath,
   type ResourceReferenceRecord,
   resourceModelLayer,
+  selectResourceOutput,
 } from "./model.js";
 import type { ResourceDependency } from "./resourceGraphStore.js";
 
 const sameDependencyEdge = Schema.toEquivalence(DependencyEdgeSchema);
-
-/** Array indices accept `0` and `12`; `01` can only be an object key. */
-const arrayIndex = /^(?:0|[1-9]\d*)$/;
 
 /**
  * ResourceOutputPropertyPathInvalid identifies a dependency whose target input
@@ -119,44 +115,15 @@ export class ResourceOutputResolver extends Context.Service<ResourceOutputResolv
           source.outputs,
         );
 
-        // ResourceModel has checked the output schema. Check only the
-        // current container while following the selected path.
-        // See refs/effect/packages/effect/src/Array.ts (isArray) and
-        // refs/effect/packages/effect/src/Predicate.ts (isObject).
         const value: Schema.Json = yield* Effect.reduce(
           reference.mapping.outputs,
           () => reference.mapping.value,
           (current, mapping) =>
             Effect.gen(function* () {
-              const output = yield* Effect.reduce(
+              const output = yield* selectResourceOutput(
+                source.key.logicalId,
+                outputs,
                 mapping.source,
-                () => outputs,
-                (current, segment) =>
-                  Match.value(current).pipe(
-                    Match.when(Arr.isArray<Schema.Json>, (values) =>
-                      Option.liftPredicate(segment, (key) =>
-                        arrayIndex.test(key),
-                      ).pipe(
-                        Option.flatMap(() => Arr.get(values, Number(segment))),
-                      ),
-                    ),
-                    Match.when(
-                      (value): value is Schema.JsonObject =>
-                        Predicate.isObject(value),
-                      (values) => Rec.get<string, Schema.Json>(values, segment),
-                    ),
-                    Match.orElse(() => Option.none<Schema.Json>()),
-                    Effect.fromOption,
-                    Effect.mapError(
-                      () =>
-                        new ResourceOutputResolutionMissing({
-                          sourceLogicalId: source.key.logicalId,
-                          property: JsonPointer.formatUriFragment(
-                            mapping.source,
-                          ),
-                        }),
-                    ),
-                  ),
               );
 
               const mapped: Schema.Json = yield* replaceProperty(

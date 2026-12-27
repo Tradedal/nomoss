@@ -17,7 +17,6 @@ import { AwsServiceClientGeneration } from "./clientGeneration.js";
 import { AwsCredentialClientGeneration } from "./credentialClientGeneration.js";
 import { AwsServiceOperationGeneration } from "./operationGeneration.js";
 import { AwsPartitionGeneration } from "./partitionGeneration.js";
-import { awsServiceResourceSourcesLayer } from "./sourcePreparation.js";
 
 const clientModelReaderLayer = Layer.effect(
   AwsClientModelReader,
@@ -67,18 +66,6 @@ const serviceOperationsLayer = Layer.effect(
   AwsServiceOperationGeneration.make,
 ).pipe(
   Layer.provide([operationConversionLayer, typeScriptModulePublisherLayer]),
-);
-
-/**
- * Native generation shares source verification, catalogs, schema compilation,
- * and AWS conversion in one graph. The command supplies filesystem, digest,
- * HTTP, and process services so the same operations can run during integration.
- */
-export const awsServiceResourceGenerationLayer = Layer.merge(
-  awsServiceResourceSourcesLayer.pipe(
-    Layer.provide(resourceCatalogServicesLayer),
-  ),
-  serviceOperationsLayer,
 );
 
 /**

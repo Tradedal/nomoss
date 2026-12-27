@@ -71,6 +71,7 @@ export const AWSFunctionConfigurationResourceSchema =
       order: "createBeforeDestroy",
       properties: [["ApiId"]],
     },
+    stableOutputsOnUpdate: ["FunctionId", "FunctionArn"],
     primaryIdentifier: ["/properties/FunctionArn"],
   });
 
