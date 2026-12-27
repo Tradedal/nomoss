@@ -2991,6 +2991,24 @@
       "sha256": "f0769398b2bcdf289c167366d83c6b192343f27f8ae165fddd025148c388cd4b"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-accountpolicy.json",
+      "management": {
+        "module": "cloudwatchLogs/accountPolicy",
+        "export": "AccountPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "a9b431ee68e97e99cb759a81c729e4520521e0ad7a33ebef5a25df05e72b3729"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-querydefinition.json",
+      "management": {
+        "module": "cloudwatchLogs/queryDefinition",
+        "export": "QueryDefinitionPolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "426ccf88bdab3f394bb0ca2030e6570bfd4dd3076295a79c9a368ea371d7aea3"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbcluster.json",
       "management": { "module": "rds/dbCluster", "export": "RdsDbClusterPolicy" },
       "stateSecretInputKeys": ["MasterUserPassword"],

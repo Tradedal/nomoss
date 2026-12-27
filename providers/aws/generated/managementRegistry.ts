@@ -2671,6 +2671,25 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:logs:accountpolicy:create": {
+    resourceType: {
+      provider: "aws",
+      service: "logs",
+      resource: "accountpolicy",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import(
+        "../management/cloudwatchLogs/accountPolicy.js"
+      );
+      const declaration = await import("./resources/logs/accountpolicy.js");
+      return {
+        policy: policyModule.AccountPolicy,
+        schema: declaration.AWSAccountPolicyResourceSchema,
+        outputsSchema: declaration.AWSAccountPolicyOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:logs:delivery:create": {
     resourceType: {
       provider: "aws",
@@ -2789,6 +2808,26 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:logs:querydefinition:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "logs",
+        resource: "querydefinition",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudwatchLogs/queryDefinition.js"
+        );
+        const declaration = await import("./resources/logs/querydefinition.js");
+        return {
+          policy: policyModule.QueryDefinitionPolicy,
+          schema: declaration.AWSQueryDefinitionResourceSchema,
+          outputsSchema: declaration.AWSQueryDefinitionOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:logs:resourcepolicy:create":
     {
       resourceType: {
