@@ -1054,6 +1054,28 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:cloudwatch:metricstream:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "cloudwatch",
+        resource: "metricstream",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/cloudwatch/metricStream.js"
+        );
+        const declaration = await import(
+          "./resources/cloudwatch/metricstream.js"
+        );
+        return {
+          policy: policyModule.MetricStreamPolicy,
+          schema: declaration.AWSMetricStreamResourceSchema,
+          outputsSchema: declaration.AWSMetricStreamOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:cognito:identitypool:create":
     {
       resourceType: {
@@ -2238,6 +2260,28 @@ export const awsManagementCatalog = {
           policy: policyModule.KinesisStreamConsumerPolicy,
           schema: declaration.AWSStreamConsumerResourceSchema,
           outputsSchema: declaration.AWSStreamConsumerOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:kinesisfirehose:deliverystream:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "kinesisfirehose",
+        resource: "deliverystream",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/kinesisfirehose/deliveryStream.js"
+        );
+        const declaration = await import(
+          "./resources/kinesisfirehose/deliverystream.js"
+        );
+        return {
+          policy: policyModule.DeliveryStreamPolicy,
+          schema: declaration.AWSDeliveryStreamResourceSchema,
+          outputsSchema: declaration.AWSDeliveryStreamOutputsSchema,
         };
       },
     },

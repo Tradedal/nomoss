@@ -195,6 +195,8 @@ NOMOSS_AWS_INTEGRATION_PROFILE=your-integration-profile yarn exec vitest run --c
 
 The [Systems Manager maintenance test](../../tests/integration/aws/ssm/maintenanceWindow.integration.test.ts) requires the existing `AWSServiceRoleForAmazonSSM` role. The test checks the role with `iam:GetRole` before it registers the task. It schedules the window in the future and selects an empty fleet.
 
+The [CloudWatch metric stream test](../../tests/integration/aws/cloudwatch/metricStream.integration.test.ts) creates its own Firehose delivery stream, two S3 buckets and two IAM roles. The test profile needs permission to create and pass those roles. Run this workflow with the [long tests](#provider-propagation-tests).
+
 ### CloudFront fixture for S3 content
 
 Set `NOMOSS_AWS_INTEGRATION_PROFILE` and `NOMOSS_AWS_INTEGRATION_ACCOUNT` for the isolated integration account in `us-east-1`. Use a public hosted zone delegated to that account. Set `NOMOSS_AWS_INTEGRATION_DNS_NAME` to the delegated name and `NOMOSS_AWS_INTEGRATION_DNS_ZONE_ID` to its hosted zone ID.
