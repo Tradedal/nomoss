@@ -2816,6 +2816,28 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbclusterparametergroup:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "rds",
+        resource: "dbclusterparametergroup",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/rds/parameterGroup.js"
+        );
+        const declaration = await import(
+          "./resources/rds/dbclusterparametergroup.js"
+        );
+        return {
+          policy: policyModule.RdsDbClusterParameterGroupPolicy,
+          schema: declaration.AWSDBClusterParameterGroupResourceSchema,
+          outputsSchema: declaration.AWSDBClusterParameterGroupOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbinstance:create": {
     resourceType: {
       provider: "aws",
@@ -2833,6 +2855,26 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbparametergroup:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "rds",
+        resource: "dbparametergroup",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/rds/parameterGroup.js"
+        );
+        const declaration = await import("./resources/rds/dbparametergroup.js");
+        return {
+          policy: policyModule.RdsDbParameterGroupPolicy,
+          schema: declaration.AWSDBParameterGroupResourceSchema,
+          outputsSchema: declaration.AWSDBParameterGroupOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbsubnetgroup:create": {
     resourceType: {
       provider: "aws",
