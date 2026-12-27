@@ -31,6 +31,7 @@ import { StateSecretServiceDefaultLayer } from "../../src/core/state/stateSecret
 import { makeAwsAcmResponseFixture } from "./awsAcmResponseFixture.js";
 import { makeAwsAmplifyResponseFixture } from "./awsAmplifyResponseFixture.js";
 import { makeAwsApiGatewayResponseFixture } from "./awsApiGatewayResponseFixture.js";
+import { makeAwsAppSyncResponseFixture } from "./awsAppSyncResponseFixture.js";
 import { makeAwsBootstrapAssetFixture } from "./awsBootstrapAssetFixture.js";
 import { makeAwsCloudFrontResponseFixture } from "./awsCloudFrontResponseFixture.js";
 import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
@@ -79,6 +80,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
     make: Effect.gen(function* () {
       const acm = yield* makeAwsAcmResponseFixture;
       const amplify = yield* makeAwsAmplifyResponseFixture;
+      const appSync = yield* makeAwsAppSyncResponseFixture(account, region);
       const gateway = yield* makeAwsApiGatewayResponseFixture;
       const cloudFront = yield* makeAwsCloudFrontResponseFixture(account);
       const ec2 = yield* makeAwsEc2ResponseFixture;
@@ -355,6 +357,10 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
           ),
           Match.when({ origin: amplifyOrigin }, () =>
             amplify.respond(request, url),
+          ),
+          Match.when(
+            { origin: `https://appsync.${region}.amazonaws.com` },
+            () => appSync(request, url),
           ),
           Match.when({ origin: acmOrigin, path: "/" }, () =>
             acm.respond(request),

@@ -581,6 +581,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-api.json",
+      "management": {
+        "module": "appsync/api",
+        "export": "AppSyncApiPolicy"
+      },
       "stableOutputsOnUpdate": [
         "ApiId",
         "ApiArn"
@@ -745,6 +749,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-apicache.json",
+      "management": {
+        "module": "appsync/apiCache",
+        "export": "AppSyncApiCachePolicy"
+      },
       "replacementStrategy": "delete_then_create",
       "corrections": [
         {
@@ -769,6 +777,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-apikey.json",
+      "management": {
+        "module": "appsync/apiKey",
+        "export": "AppSyncApiKeyPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "5f740d7d981f6e7a979484e22445df25127e2c73ffebdba201f969e00d750fca",
       "stateSecretOutputKeys": [
@@ -779,11 +791,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-channelnamespace.json",
+      "management": {
+        "module": "appsync/channelNamespace",
+        "export": "AppSyncChannelNamespacePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "020c2e73104a8a6461884c0851ba3395654901eecaf0f0196159105e2e80e1f9"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-datasource.json",
+      "management": {
+        "module": "appsync/dataSource",
+        "export": "AppSyncDataSourcePolicy"
+      },
       "savedProperties": [
         "Name"
       ],
@@ -796,17 +816,29 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-domainname.json",
+      "management": {
+        "module": "appsync/domainName",
+        "export": "AppSyncDomainNamePolicy"
+      },
       "replacementStrategy": "delete_then_create",
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "d4c41d6f0f2c33cc1ee216e2ae0f8e5315c6ec70193ba9a66d872fc2f7f8fd60"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-domainnameapiassociation.json",
+      "management": {
+        "module": "appsync/domainNameApiAssociation",
+        "export": "AppSyncDomainNameApiAssociationPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "68b7b5efc01b5cab203493726aaf5dd06aa35a5eea0a72468e631b514ada17fe"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-functionconfiguration.json",
+      "management": {
+        "module": "appsync/functionConfiguration",
+        "export": "AppSyncFunctionConfigurationPolicy"
+      },
       "stableOutputsOnUpdate": [
         "FunctionId",
         "FunctionArn"
@@ -816,6 +848,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-graphqlapi.json",
+      "management": {
+        "module": "appsync/graphQLApi",
+        "export": "AppSyncGraphQLApiPolicy"
+      },
       "stableOutputsOnUpdate": [
         "ApiId",
         "Arn"
@@ -839,6 +875,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-graphqlschema.json",
+      "management": {
+        "module": "appsync/graphQLSchema",
+        "export": "AppSyncGraphQLSchemaPolicy"
+      },
       "stableOutputsOnUpdate": [
         "Id"
       ],
@@ -847,11 +887,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-resolver.json",
+      "management": {
+        "module": "appsync/resolver",
+        "export": "AppSyncResolverPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "5a86889fe501bcece6b16486d9c1f428f9dc9fff6007cdbb41860ca914b1db34"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-sourceapiassociation.json",
+      "management": {
+        "module": "appsync/sourceApiAssociation",
+        "export": "AppSyncSourceApiAssociationPolicy"
+      },
       "corrections": [
         {
           "id": "require-both-apis",

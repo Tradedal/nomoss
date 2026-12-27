@@ -1,6 +1,8 @@
 # AWS resource coverage
 
-The tables list the resources an [AWS stack](../../providers/aws/README.md#first-project) can deploy and which changes require replacement. For example, changing an EBS device name replaces the attachment. The instance and volume keep their IDs. Check the [deployment plan](../cli/stack-commands.md#review-and-apply-infrastructure-changes) for the resources your change would replace.
+An [AWS stack](../../providers/aws/README.md#first-project) can deploy 206 resource types. The [management registry](../../providers/aws/generated/managementRegistry.ts) supplies deployment policies for 192 of the 1,623 resource types in the [pinned CloudFormation Registry for us-east-1](../../tools/awsServiceResources/sources/resources.json) and for all 14 types that Nomoss defines from [AWS SDK requests](../../tools/awsServiceResources/sources/sdkResources.ts).
+
+Check the [deployment plan](../cli/stack-commands.md#review-and-apply-infrastructure-changes) for the resources your change would replace. For example, changing an EBS device name replaces the attachment. The instance and volume keep their IDs.
 
 <a id="resource-types"></a>
 
@@ -30,9 +32,22 @@ The tables list the resources an [AWS stack](../../providers/aws/README.md#first
 | --- | --- | --- |
 | Amplify | Set up an app with branches, backend environments, webhooks and a custom domain. Run a build job or deploy a prepared upload or source URL. | Switching apps or renaming the branch replaces it. You can point a webhook at a different branch and keep its URL. |
 | API Gateway | Publish [HTTP APIs](../../examples/items-api/README.md) and WebSocket APIs with routes, integrations, authorizers, stages and custom domains. Create a [developer portal](../../tests/unit/aws/apigatewayv2/gatewayPortal.test.ts) with products, guides and reference pages. | A reference page can document an existing REST API. Nomoss cannot deploy the REST API itself. |
+| AppSync | Deploy a [GraphQL API backed by DynamoDB](../../tests/integration/aws/appsync/graphql.integration.test.ts) with a schema, data sources, functions and resolvers. [Merge source APIs](../../tests/integration/aws/appsync/merge.integration.test.ts) or [publish and subscribe to events](../../tests/integration/aws/appsync/events.integration.test.ts) through a channel namespace. | Removing a schema declaration leaves the compiled schema on the API. Changing cache encryption replaces the cache. A custom domain needs a certificate and a separate DNS record. |
 | Certificate Manager | Request a certificate and validate it through DNS. | [Validation records](../design/aws-resource-lifecycle-management.md#acm-validation-records) can outlive the certificate. |
 | CloudFront | Serve content through distributions with origin access controls, cache policies and CloudFront Functions. Attach [field-level encryption](../../tests/unit/aws/cloudfront/cloudFrontFieldLevelEncryption.test.ts) to a distribution. | You can add field patterns to an encryption profile while the distribution keeps its encryption configuration. Nomoss cannot manage legacy streaming distributions. |
 | Route 53 | Create hosted zones or [adopt a public zone](../operations/aws-resource-adoption.md#public-hosted-zone-adoption). Publish individual records or record groups and configure health checks. | Manage [DNSSEC signing](../sdk/aws-sdk-client-coverage.md#route-53-dnssec) and CIDR collections outside the stack. |
+
+#### AppSync deployment
+
+The [notes example](../../examples/appsync-notes/README.md) passes a Cognito user pool and its app client to the GraphQL API. Its resolvers restrict edits to the author and give reviewers read access.
+
+Pass the GraphQL schema declaration as the resolver’s `ApiId` or the source association’s `SourceApiIdentifier` to wait for compilation. AppSync removes the schema when it deletes the API.
+
+For a [versioned DynamoDB data source](../../tests/integration/aws/appsync/graphql.integration.test.ts), specify the retention periods in `DeltaSyncConfig` as strings that represent whole minutes. If you remove `Versioned` and `DeltaSyncConfig`, Nomoss turns off versioning on the existing data source.
+
+AppSync uses the API key as its ID. The key, ID and ARN all contain the credential. Configure [secret storage](../design/resource-lifecycle.md#secrets-across-runs) before deployment to protect those values in local state. Once you specify `Expires`, keep it or supply a new expiry. Nomoss rejects an update that drops it.
+
+The [custom domain and cache tests](../../tests/unit/aws/appsync/management.test.ts) use simulated AWS responses. They check that teardown preserves a domain reassigned to another API and that a cache retains its expiry after encryption changes.
 
 ### Databases and storage
 

@@ -1,0 +1,12 @@
+type Note {
+  id: ID!
+  body: String!
+}
+
+type Query {
+  getNote(id: ID!): Note
+}
+
+type Mutation {
+  saveNote(id: ID!, body: String!): Note!
+}
