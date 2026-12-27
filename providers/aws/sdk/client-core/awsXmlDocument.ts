@@ -11,6 +11,44 @@ import { readAwsXml } from "./awsXmlReader.js";
 export { xmlLocalName } from "./awsXmlReader.js";
 
 /**
+ * The emptyXmlContent schema treats whitespace between the tags of a
+ * collection or structure as an absence of members. A scalar string keeps
+ * its original text.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-xml-serialization.rst.template (XML shape serialization)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (Trim)
+ */
+export const emptyXmlContent = Schema.Trim.check(Schema.isMaxLength(0));
+
+/**
+ * The xmlFields schema leaves each child value for the modeled member to
+ * interpret. For example, a single child can represent a list of one item.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (Record)
+ */
+export const xmlFields = Schema.Record(Schema.String, Schema.Unknown);
+
+/**
+ * The xmlStructure schema lets a present but empty XML element represent
+ * a structure with no members. The operation's output schema still checks
+ * required fields. AWS Query uses this form to acknowledge writes such as
+ * DeregisterDBProxyTargets.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Response serialization)
+ * @see ../../../../refs/aws-api-models/models/rds/service/2014-10-31/rds-2014-10-31.json (DeregisterDBProxyTargetsResponse)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (Union and decodeTo)
+ */
+export const xmlStructure = Schema.Union([
+  emptyXmlContent.pipe(
+    Schema.decodeTo(xmlFields, {
+      decode: SchemaGetter.transform(() => ({})),
+      encode: SchemaGetter.forbiddenEncoding,
+    }),
+  ),
+  xmlFields,
+]);
+
+/**
  * Query and REST XML codecs need the original text to distinguish a string
  * such as "001" from an integer. Malformed XML fails before either protocol
  * selects elements from the response. Element lookups use local names so

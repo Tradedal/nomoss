@@ -40,6 +40,7 @@ import {
   awsXmlElement,
   readEc2QueryErrorDocument,
   readWrappedRestXmlErrorDocument,
+  xmlStructure,
 } from "./awsXmlDocument.js";
 
 /**
@@ -190,9 +191,9 @@ const form = <S extends Codec<unknown, unknown>>(
 
 /**
  * The response helper reads modeled XML fields directly from the EC2
- * response element. AWS Query puts those fields in a nested result
- * element. An operation with a void output still requires its response
- * element before the caller can treat the request as successful.
+ * response element. AWS Query requires a nested result element for a
+ * modeled output, even when that structure has no members. An operation
+ * with a void output needs only the response element.
  *
  * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Response serialization)
  * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Response serialization)
@@ -216,12 +217,13 @@ const response = <S extends Decoder<unknown>>(
       matchValue(protocol).pipe(
         when("ec2Query", () => UnknownSchema),
         orElse(() =>
-          awsXmlElement(`${name}Result`, UnknownSchema, UnknownSchema),
+          awsXmlElement(`${name}Result`, xmlStructure, UnknownSchema),
         ),
       ),
     ),
     exhaustive,
   );
+
   const envelope = awsXmlElement(`${name}Response`, body, UnknownSchema);
 
   return AwsXmlDocument.pipe(

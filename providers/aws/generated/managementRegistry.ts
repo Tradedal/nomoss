@@ -2875,6 +2875,63 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbproxy:create": {
+    resourceType: {
+      provider: "aws",
+      service: "rds",
+      resource: "dbproxy",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/rds/dbProxy.js");
+      const declaration = await import("./resources/rds/dbproxy.js");
+      return {
+        policy: policyModule.RdsDbProxyPolicy,
+        schema: declaration.AWSDBProxyResourceSchema,
+        outputsSchema: declaration.AWSDBProxyOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbproxyendpoint:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "rds",
+        resource: "dbproxyendpoint",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import("../management/rds/dbProxy.js");
+        const declaration = await import("./resources/rds/dbproxyendpoint.js");
+        return {
+          policy: policyModule.RdsDbProxyEndpointPolicy,
+          schema: declaration.AWSDBProxyEndpointResourceSchema,
+          outputsSchema: declaration.AWSDBProxyEndpointOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbproxytargetgroup:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "rds",
+        resource: "dbproxytargetgroup",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/rds/dbProxyTargetGroup.js"
+        );
+        const declaration = await import(
+          "./resources/rds/dbproxytargetgroup.js"
+        );
+        return {
+          policy: policyModule.RdsDbProxyTargetGroupPolicy,
+          schema: declaration.AWSDBProxyTargetGroupResourceSchema,
+          outputsSchema: declaration.AWSDBProxyTargetGroupOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:rds:dbsubnetgroup:create": {
     resourceType: {
       provider: "aws",
