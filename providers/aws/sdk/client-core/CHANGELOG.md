@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.0.17](https://github.com/Tradedal/nomoss/compare/aws-sdk-core-v0.0.16...aws-sdk-core-v0.0.17) (2026-12-28)
+
+Set `retryMode` to `"adaptive"` to slow down a client after AWS throttles its requests. Successful requests gradually restore that client's rate. Other clients keep their own rates. Standard retries remain the default.
+
+AWS Query now accepts an empty result element when RDS acknowledges a request to deregister proxy targets.
+
 ## [0.0.16](https://github.com/Tradedal/nomoss/compare/aws-sdk-core-v0.0.15...aws-sdk-core-v0.0.16) (2026-12-26)
 
 Fixed a decoding error when AWS returns `{}` for a successful operation that declares no response content.

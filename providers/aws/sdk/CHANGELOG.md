@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.0.18](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.17...aws-sdk-v0.0.18) (2026-12-28)
+
+The AppSync client now accepts empty tag maps on Event APIs, channel namespaces and custom domains. Kinesis shard subscriptions use the account in the consumer ARN. S3 Control now accepts empty success responses for access point policies and tags.
+
+Use `describeAccountPoliciesPages` and `describeQueryDefinitionsPages` to read all pages of CloudWatch Logs account policies and saved queries.
+
 ## [0.0.17](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.16...aws-sdk-v0.0.17) (2026-12-26)
 
 Fixed a decoding error when CloudFront returns an empty `ContentSecurityPolicy` element in a response headers policy.

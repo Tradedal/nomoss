@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.0.18 (unreleased)
+## [0.0.18](https://github.com/Tradedal/nomoss/compare/v0.0.17...v0.0.18) (2026-12-28)
 
 ### AppSync and GraphQL
 
