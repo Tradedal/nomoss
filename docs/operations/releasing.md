@@ -26,7 +26,9 @@ If the files match, `cmp` exits with status 0 and prints nothing. If they differ
 
 ## Dev releases
 
-When an implementation PR merges into `dev`, the release workflow runs automatically. Review the Release Please PR against the changes since each package's last preview. Only affected packages should advance. Each version must end in `-dev` or `-dev.N` and exceed that package's npm `latest`. If stable has caught up, use a `Release-As:` footer on the relevant package's commit to start the next patch preview.
+When an implementation PR merges into `dev`, the release workflow runs automatically. Review the Release Please PR against the changes since each package's last preview. Only affected packages should advance. For every changed package, the build checks its previous preview in the target branch and its stable version in the `main` manifest. If stable has caught up, the next preview starts the next patch with `-dev`. Otherwise the preview advances its prerelease number. For example, when Nomoss is stable at `0.0.18` and the AWS provider at `0.0.17`, their next previews are respectively `0.0.19-dev` and `0.0.18-dev`.
+
+Release Please applies a [`Release-As:` footer](https://github.com/googleapis/release-please#how-do-i-change-the-version-number) to every affected package in that commit. Never place this footer on a commit that changes multiple packages. Keep the implementation together and resolve version differences for each package during release PR preparation. Use the [component-specific release command](https://github.com/googleapis/release-please/blob/main/docs/cli.md#with-a-manifest-config) if a package needs an explicit version override. The release PR must pass its package version check before merging. The staging job also verifies each proposed preview against npm's published stable version.
 
 Once reviewers approve the change, checks pass and the user authorizes the merge, merge the Release Please PR into `dev`. GitHub automatically creates the preview and stages its packages. If only docs or media changed and no release PR opens, verify the public files and report the push.
 
