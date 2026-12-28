@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.0.19-dev](https://github.com/Tradedal/nomoss/compare/aws-provider-v0.0.17-dev...aws-provider-v0.0.19-dev) (2026-12-28)
+
+
+### Features
+
+* **aws:** adopt and manage AWS Organizations accounts, units and policies ([cce03cb](https://github.com/Tradedal/nomoss/commit/cce03cb6d8bd91b92e0dd1b37695378f49f39751))
+* **aws:** assign network ACLs and numbered rules to subnets ([4242874](https://github.com/Tradedal/nomoss/commit/424287439805ff2a8b9a70fff31c65f564de4a74))
+* **aws:** deploy AppSync APIs and manage Cognito access to notes ([b379daf](https://github.com/Tradedal/nomoss/commit/b379daffdc7db7b60b9d18bf1a0a0792187636c7))
+* **aws:** deploy EFS file systems, mount targets and access points ([3b9414d](https://github.com/Tradedal/nomoss/commit/3b9414d13f1d0cc2d690bd81ca2a17b721080622))
+* **aws:** generate declarations for the full regional resource catalog ([7aa4c21](https://github.com/Tradedal/nomoss/commit/7aa4c2106f5ef98ddcbc6c57944580f792d2c3a4))
+* **aws:** manage Athena saved queries and prepared statements ([2589d28](https://github.com/Tradedal/nomoss/commit/2589d28ed0724ed56dc97aae59f40063194f4a1b))
+* **aws:** manage scalable targets, schedules and scaling policies ([6e96f05](https://github.com/Tradedal/nomoss/commit/6e96f054a7e7a7a51d5722f1b7ac3f3410aab23f))
+* generate regional AWS declarations and deploy AppSync, EFS and scaling workflows ([309b5a6](https://github.com/Tradedal/nomoss/commit/309b5a623a10d8d62883cf5c09d32b69819a44e0))
+
+
+### Bug Fixes
+
+* **aws:** use active credentials and resolve public zones by name ([a5aaf8d](https://github.com/Tradedal/nomoss/commit/a5aaf8df40e1cf3d09f585997eea7d71352f6259))
+
 ## [0.0.17-dev](https://github.com/Tradedal/nomoss/compare/aws-provider-v0.0.15-dev...aws-provider-v0.0.17-dev) (2026-12-27)
 
 Stacks can deploy EC2 instances with persistent EBS volumes, publish launch templates and schedule Systems Manager maintenance. Changing a device name keeps the instance and volume intact. Security group updates preserve rules that other declarations own.

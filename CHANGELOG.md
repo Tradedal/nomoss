@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.0.19-dev](https://github.com/Tradedal/nomoss/compare/nomoss-v0.0.18-dev...nomoss-v0.0.19-dev) (2026-12-28)
+
+
+### Features
+
+* **aws:** adopt and manage AWS Organizations accounts, units and policies ([cce03cb](https://github.com/Tradedal/nomoss/commit/cce03cb6d8bd91b92e0dd1b37695378f49f39751))
+* **aws:** generate declarations for the full regional resource catalog ([7aa4c21](https://github.com/Tradedal/nomoss/commit/7aa4c2106f5ef98ddcbc6c57944580f792d2c3a4))
+* **aws:** manage scalable targets, schedules and scaling policies ([6e96f05](https://github.com/Tradedal/nomoss/commit/6e96f054a7e7a7a51d5722f1b7ac3f3410aab23f))
+* **cms:** validate collections and build the Nomoss documentation website ([b111b19](https://github.com/Tradedal/nomoss/commit/b111b1962f45979b805979d23d4cc59b9c0ac918))
+* **cms:** validate content collections and references before publication ([c9dc0c0](https://github.com/Tradedal/nomoss/commit/c9dc0c0c6e28ae6798e2f49d3e2d685ef6f698b0))
+* generate regional AWS declarations and deploy AppSync, EFS and scaling workflows ([309b5a6](https://github.com/Tradedal/nomoss/commit/309b5a623a10d8d62883cf5c09d32b69819a44e0))
+* **graphql:** generate typed Effect clients from schemas and introspection results ([d58d2d6](https://github.com/Tradedal/nomoss/commit/d58d2d6bfe0bfc96534630a6ec59824d73e45afe))
+* **website:** build a static documentation site from repository content ([0be19f4](https://github.com/Tradedal/nomoss/commit/0be19f4e81bb0767eedbd425d6280f15b47c8341))
+
+
+### Bug Fixes
+
+* **dxfeed:** allow the first SDK preview to reach npm staging ([73ef4f0](https://github.com/Tradedal/nomoss/commit/73ef4f0250bef9dcb2887aee1ca19c8103198198))
+* **release:** allow AWS account IDs in public resource examples ([5008a3d](https://github.com/Tradedal/nomoss/commit/5008a3d5ae4837010f66b64b307288969473b2a0))
+* **release:** allow AWS account IDs in public resource examples ([32a25da](https://github.com/Tradedal/nomoss/commit/32a25da0cf1d7bb9c58db2f8d272d99897422d7c))
+
 ## 0.0.18 (unreleased)
 
 ### AppSync and GraphQL

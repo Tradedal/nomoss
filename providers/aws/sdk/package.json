@@ -1,6 +1,6 @@
 {
   "name": "@nomoss/aws-sdk",
-  "version": "0.0.18-dev",
+  "version": "0.0.19-dev",
   "description": "TypeScript clients for AWS service APIs. Make signed requests with Effect on Node.js or in a browser.",
   "keywords": [
     "aws",

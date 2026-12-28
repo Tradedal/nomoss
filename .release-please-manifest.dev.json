@@ -1,14 +1,14 @@
 {
-  ".": "0.0.18-dev",
+  ".": "0.0.19-dev",
   "providers/aws/sdk/client-core": "0.0.17-dev",
-  "providers/aws/sdk": "0.0.18-dev",
+  "providers/aws/sdk": "0.0.19-dev",
   "providers/aws/sdk/credentials": "0.0.15-dev",
   "providers/aws/sdk/http-node": "0.0.15-dev",
-  "providers/aws": "0.0.17-dev",
+  "providers/aws": "0.0.19-dev",
   "src/providers/stripe/client": "0.0.16-dev",
   "src/providers/stripe": "0.0.17-dev",
-  "src/providers/tastytrade": "0.0.16-dev",
-  "src/providers/dxfeed": "0.0.2-dev",
+  "src/providers/tastytrade": "0.0.16-dev.1",
+  "src/providers/dxfeed": "0.0.2-dev.1",
   "src/providers/clearstreet": "0.0.1-dev",
-  "packages/cms": "0.0.0"
+  "packages/cms": "0.0.1-dev"
 }
