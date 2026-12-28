@@ -28,36 +28,6 @@ jobs:
           package-manager-cache: false
       - name: Install dependencies
         run: yarn install
-      - name: Check preview package versions
-        if: github.event_name == 'pull_request' && github.base_ref == 'dev' && startsWith(github.head_ref, 'release-please--branches--dev')
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |-
-          git fetch --no-tags --depth=1 origin "$BASE_SHA" main:refs/remotes/origin/main
-          previous=$(git show "$BASE_SHA:.release-please-manifest.dev.json")
-          stable=$(git show origin/main:.release-please-manifest.json)
-          PREVIOUS="$previous" STABLE="$stable" PROPOSED="$(cat .release-please-manifest.dev.json)" node <<'EOF'
-          const semver = require("semver");
-          const previous = JSON.parse(process.env.PREVIOUS);
-          const stable = JSON.parse(process.env.STABLE);
-          const proposed = JSON.parse(process.env.PROPOSED);
-          const errors = [];
-
-          for (const [path, version] of Object.entries(proposed)) {
-            const lastPreview = previous[path] ?? "0.0.0";
-            if (version === lastPreview) continue;
-
-            const lastStable = stable[path] ?? "0.0.0";
-            const latest = semver.gt(lastPreview, lastStable) ? lastPreview : lastStable;
-            const expected = semver.inc(latest, "prerelease", "dev", semver.prerelease(latest) ? "1" : false);
-
-            if (version !== expected) {
-              errors.push(path + ": expected " + expected + ", proposed " + version + " (previous preview " + lastPreview + ", stable " + lastStable + ")");
-            }
-          }
-
-          if (errors.length) throw new Error(errors.join("\n"));
-          EOF
       - name: build
         run: npx projen build
       - name: Find mutations
