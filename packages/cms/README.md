@@ -6,11 +6,11 @@ Check a collection of documents before you publish it. Your application supplies
 
 ## Check an article
 
-Use Node.js 24 or later. In a new directory, install the package and its Effect peer.
+Use Node.js 24 or later. In a new directory, install the preview package and its Effect peer. For a stable release, use `@nomoss/cms` without a tag.
 
 ```sh
 npm init -y
-npm install @nomoss/cms effect@4.2.1
+npm install @nomoss/cms@dev effect@4.2.1
 ```
 
 Save this example as `article.mts`. It supplies the source in memory, so you can run it without a content directory.
