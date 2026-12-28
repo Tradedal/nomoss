@@ -1,0 +1,25 @@
+{
+  "name": "Nomoss",
+  "title": "Documentation",
+  "description": "Find deployment guides, TypeScript SDK references and working examples for Nomoss.",
+  "imageAlt": "Nomoss",
+  "navigation": [
+    { "title": "Core concepts", "paths": ["/docs/guides"] },
+    { "title": "Command line", "paths": ["/docs/cli"] },
+    { "title": "Providers", "paths": ["/docs/providers"] },
+    { "title": "SDK reference", "paths": ["/docs/sdk"] },
+    { "title": "Examples", "paths": ["/docs/examples"] },
+    { "title": "Operations", "paths": ["/docs/operations"] },
+    { "title": "Benchmarks", "paths": ["/docs/benchmarks"] },
+    { "title": "Content management", "paths": ["/docs/packages/cms", "/docs/cms"] },
+    { "title": "Packages", "paths": ["/docs/packages"] },
+    { "title": "Architecture", "paths": ["/docs/design"] },
+    { "title": "Development", "paths": ["/docs/development"] },
+    { "title": "Generators", "paths": ["/docs/tools"] },
+    { "title": "Guides", "paths": ["/docs"] }
+  ],
+  "pages": {
+    "/docs/guides/overview": { "title": "Nomoss overview" },
+    "/docs/development/documentation-template": { "title": "Documentation template" }
+  }
+}

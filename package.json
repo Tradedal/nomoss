@@ -6,10 +6,12 @@
     "url": "https://github.com/Tradedal/nomoss.git"
   },
   "scripts": {
-    "check": "yarn check:aws-client-generator && yarn format && effect-tsgo tsc --build . --checkers 1 && vitest run --pool forks --passWithNoTests",
+    "check": "yarn check:aws-client-generator && yarn format && effect-tsgo tsc --build . --checkers 1 && yarn check:website && vitest run --pool forks --passWithNoTests",
     "check:aws-client-generator": "tsx tools/checkAwsClientGenerator.ts",
     "check:aws-sdk": "tsc --build providers/aws/sdk/tsconfig.sdk-types.json --noEmit --builders 1 --checkers 1",
-    "check:ci": "yarn check:aws-client-generator && biome ci && effect-tsgo tsc --build . --checkers 1 && vitest run --pool forks --passWithNoTests",
+    "check:ci": "yarn check:aws-client-generator && biome ci && effect-tsgo tsc --build . --checkers 1 && yarn check:website && vitest run --pool forks --passWithNoTests",
+    "check:cms": "effect-tsgo tsc --project packages/cms/tsconfig.build.json --noEmit --checkers 1",
+    "check:website": "yarn check:cms && yarn workspace @nomoss/website build",
     "format": "biome check --write",
     "format:staged": "biome check --write --staged --no-errors-on-unmatched",
     "generate:aws-resources": "tsx tools/compileAwsServiceResourceDeclarations.ts",
@@ -51,6 +53,7 @@
     "@nomoss/aws-sdk": "workspace:*",
     "@nomoss/aws-sdk-core": "workspace:*",
     "@nomoss/clearstreet-sdk": "workspace:*",
+    "@nomoss/cms": "workspace:*",
     "@nomoss/dxfeed-sdk": "workspace:*",
     "@nomoss/stripe-provider": "workspace:*",
     "@nomoss/stripe-sdk": "workspace:*",
@@ -195,7 +198,9 @@
     "src/providers/stripe",
     "src/providers/tastytrade",
     "src/providers/dxfeed",
-    "src/providers/clearstreet"
+    "src/providers/clearstreet",
+    "packages/cms",
+    "website"
   ],
   "files": [
     "/README.md",

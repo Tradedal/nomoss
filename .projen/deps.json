@@ -101,6 +101,11 @@
       "type": "build"
     },
     {
+      "name": "@nomoss/cms",
+      "version": "workspace:*",
+      "type": "build"
+    },
+    {
       "name": "@nomoss/dxfeed-sdk",
       "version": "workspace:*",
       "type": "build"
