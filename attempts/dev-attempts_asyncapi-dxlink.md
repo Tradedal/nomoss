@@ -6,7 +6,7 @@ Record each requested change or reported defect with the result the application 
 
 ## Scope statement
 
-The [dxFeed SDK](../src/providers/dxfeed/README.md) lets TypeScript applications consume market data through Effect streams and request snapshots over a shared dxLink connection. The current checkout on `feat/dxfeed-streaming` contains the recovery changes on top of `023c4a8a` for review against `dev`.
+The [dxFeed SDK](../src/providers/dxfeed/README.md) lets TypeScript applications consume market data through Effect streams and request snapshots over a shared dxLink connection.
 
 ## Direction
 
@@ -27,8 +27,11 @@ The application supplies the WebSocket constructor. This lets the [Node.js and b
 - [x] All four [public demo workflows](../tests/integration/dxfeed/quotes.integration.test.ts) passed with `DXFEED_OPTION_SYMBOL=.AAPL270115C250 yarn exec vitest run --config vitest.integration.config.ts tests/integration/dxfeed --pool forks`.
 - [x] Safari displayed AAPL and MSFT on page load in the [browser watchlist](../examples/dxfeed/README.md#browser-watchlist). The page displayed "Quotes received" when the user clicked **Refresh quotes**.
 
+- [x] The [preview workflow](../.github/workflows/release.yml) on `release/aws-dxfeed-preview` for `dev` handles the missing npm package that stopped the [first dxFeed preview](https://github.com/Tradedal/nomoss/actions/runs/52137373411). When npm reports `E404` for the first version, the workflow can proceed to staging. For an existing stable version, it still requires a newer preview. The [installation examples](../src/providers/dxfeed/README.md#browser-and-nodejs-support) select the preview with `@dev`.
+
 ## Tasks
 
 - [ ] Review the [credential callback contract](dev-attempts_dxfeed-error-channels.md#tasks) before you change how the session renews a token.
 
-- [ ] Once the [Nomoss preview](../docs/operations/releasing.md) is available, verify the published SDK from a clean installation.
+- [ ] Restore npm publication for `@nomoss/dxfeed-sdk`. The [0.0.1 release run](https://github.com/Tradedal/nomoss/actions/runs/51899460241) prepared the archive, then npm rejected the staging request with `ENEEDAUTH`. The public registry returned HTTP 404 for the package on December 28, 2026. Resolve the authentication failure and follow [release verification](../docs/operations/releasing.md#release-verification) through npm approval. Confirm that `latest` selects the approved stable version and `dev` selects the approved preview.
+- [ ] Install the exact published version in a clean project using only the npm registry. Run the [Node.js example](../src/providers/dxfeed/README.md#share-a-session) and the [browser watchlist](../examples/dxfeed/README.md#browser-watchlist). Confirm that TypeScript resolves the public types and that the installed client receives quotes and restores active subscriptions after a reconnect.
