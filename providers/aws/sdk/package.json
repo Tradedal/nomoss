@@ -28,6 +28,7 @@
   "exports": {
     ".": "./index.ts",
     "./rest-xml-codecs": "./awsRestXmlCodecs.ts",
+    "./dynamodb/utils": "./awsDynamoDbDocument.ts",
     "./abuse-signal": "./generated/clients/abuse-signal/client.ts",
     "./abuse-signal/schemas": "./generated/clients/abuse-signal/schemas.ts",
     "./accessanalyzer": "./generated/clients/accessanalyzer/client.ts",
@@ -967,6 +968,10 @@
       "./rest-xml-codecs": {
         "types": "./awsRestXmlCodecs.ts",
         "default": "./dist/awsRestXmlCodecs.js"
+      },
+      "./dynamodb/utils": {
+        "types": "./awsDynamoDbDocument.ts",
+        "default": "./dist/awsDynamoDbDocument.js"
       },
       "./abuse-signal": {
         "types": "./generated/clients/abuse-signal/client.ts",
