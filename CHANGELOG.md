@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.0.18](https://github.com/Tradedal/nomoss/compare/v0.0.17...v0.0.18) (2026-12-28)
+
+
+### Features
+
+* **aws:** generate declarations for the full regional resource catalog ([810c7df](https://github.com/Tradedal/nomoss/commit/810c7dfd6714a3bc3c2ef6900006ac1e8ee7cc4b))
+* **aws:** manage scalable targets, schedules and scaling policies ([295e464](https://github.com/Tradedal/nomoss/commit/295e464426184da1c0c142e8e3efc27f07c91b47))
+* **clearstreet:** call the Trading API and stream option quotes with Effect ([2b62e9e](https://github.com/Tradedal/nomoss/commit/2b62e9ef95e3ad54785400c589f4c8ee9336af54))
+* **graphql:** generate typed Effect clients from schemas and introspection results ([0f4427f](https://github.com/Tradedal/nomoss/commit/0f4427fb8b09b000e5817a7739d442b2fde991d6))
+* release Nomoss 0.0.18 with AppSync, GraphQL and Clear Street ([6584d5f](https://github.com/Tradedal/nomoss/commit/6584d5f4dbdd1879ec7677072ca27f41af62ca54))
+* release Nomoss 0.0.18 with AppSync, GraphQL and Clear Street ([6584d5f](https://github.com/Tradedal/nomoss/commit/6584d5f4dbdd1879ec7677072ca27f41af62ca54))
+
+
+### Bug Fixes
+
+* **release:** allow AWS account IDs in public resource examples ([0081747](https://github.com/Tradedal/nomoss/commit/0081747dab8b6d37afd2dd8248ae2877ca0405c2))
+
 ## 0.0.18 (unreleased)
 
 ### AppSync and GraphQL
