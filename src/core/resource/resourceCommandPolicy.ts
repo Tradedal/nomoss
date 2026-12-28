@@ -39,6 +39,11 @@ export const ResourceCommandCreation = Context.Reference<
     ) => ReturnType<
       ResourceStateStore["Service"]["recordResourceCreateAttempt"]
     >;
+    readonly recordReceipt: (
+      receipt: Schema.JsonObject,
+    ) => ReturnType<
+      ResourceStateStore["Service"]["recordResourceCreateReceipt"]
+    >;
     readonly record: (
       node: ResourceNode,
     ) => ReturnType<ResourceStateStore["Service"]["recordResourceCreation"]>;

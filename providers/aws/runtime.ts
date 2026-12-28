@@ -31,6 +31,11 @@ export {
   publishAwsLambdaAsset,
   publishLambdaDirectory,
 } from "./management/lambda/publishDirectory.js";
+export { OrganizationHierarchy } from "./management/organizations/hierarchy.js";
+export {
+  OrganizationSettingsSchema,
+  organizationSettings,
+} from "./management/organizations/settings.js";
 export { DomainAcquisition } from "./management/route53/domainAcquisition.js";
 export { DomainRegistrations } from "./management/route53/domains.js";
 export { publicHostedZoneId } from "./management/route53/publicHostedZone.js";

@@ -656,6 +656,56 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
       }, changes.withPermits(1));
 
       /**
+       * The recordResourceCreateReceipt service method saves an asynchronous
+       * provider request ID before the provider assigns a resource ID. A retry
+       * can poll that request while the stack still considers creation unfinished.
+       *
+       * @see ../../../refs/effect/packages/effect/src/Semaphore.ts (withPermits)
+       */
+      const recordResourceCreateReceipt = Effect.fn(
+        "ResourceStateStore.recordResourceCreateReceipt",
+      )(function* (
+        stack: string,
+        node: ResourceNode,
+        receipt: Schema.JsonObject,
+      ) {
+        const states = yield* restoreResourceStates(stack);
+        const matches = matchesResourceInstance(node);
+        const pending = Match.type<ResourceState>().pipe(
+          Match.when(
+            { _tag: "Creating", attempt: Match.defined },
+            (state) => state,
+          ),
+          Match.option,
+        );
+
+        const active = yield* Arr.findFirst(states, (state) =>
+          pending(state).pipe(
+            Option.filter(matches),
+            Option.filter(({ submitted }) => Predicate.isUndefined(submitted)),
+            Option.filter(({ attempt }) =>
+              Predicate.isUndefined(attempt.receipt),
+            ),
+          ),
+        ).pipe(Effect.fromOption);
+
+        const recorded = ResourceStateSchema.make({
+          ...active,
+          attempt: { ...active.attempt, receipt },
+        });
+
+        yield* persistResourceStates(
+          stack,
+          Arr.map(states, (state) =>
+            Match.value(state === active).pipe(
+              Match.when(true, () => recorded),
+              Match.orElse(() => state),
+            ),
+          ),
+        );
+      }, changes.withPermits(1));
+
+      /**
        * Once a create returns, teardown can use the saved provider ID for
        * this generation. Dependent resources wait for confirmation before
        * they can use the returned outputs.
@@ -912,6 +962,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         recordResourceCreation,
         recordResourceRemoval,
         recordResourceCreateAttempt,
+        recordResourceCreateReceipt,
         rejectResourceCreation,
         rejectResourceUpdate,
         markResourceApplied,
