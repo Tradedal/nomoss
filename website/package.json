@@ -1,0 +1,33 @@
+{
+  "name": "@nomoss/website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "theme:check": "tz check",
+    "theme:format": "yarn run -T biome format --vcs-use-ignore-file=false --write src/theme/generated/theme.css.ts",
+    "theme:build": "tz build && yarn theme:format",
+    "theme:watch": "tz build --watch",
+    "dev": "yarn theme:build && concurrently --kill-others \"yarn theme:watch\" \"vite --configLoader runner --host 127.0.0.1\"",
+    "build": "yarn theme:build && yarn run -T effect-tsgo tsc --noEmit --checkers 1 && vite build --configLoader runner",
+    "preview": "vite preview --configLoader runner --host 127.0.0.1"
+  },
+  "dependencies": {
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "@effect/platform-node": "4.2.1",
+    "@nomoss/cms": "workspace:*",
+    "@terrazzo/cli": "2.5.0",
+    "@terrazzo/parser": "^2.5.0",
+    "@terrazzo/plugin-css": "2.5.0",
+    "@terrazzo/plugin-vanilla-extract": "2.5.0",
+    "@types/node": "^24.0.0",
+    "@vanilla-extract/css": "1.21.2",
+    "@vanilla-extract/vite-plugin": "5.2.6",
+    "concurrently": "9.2.1",
+    "redis": "^6.3.1",
+    "typescript": "7.0.2",
+    "typescript-ast": "npm:typescript@6.0.2",
+    "vite": "^8.0.7"
+  }
+}

@@ -12,6 +12,8 @@
       "tools/**/*.ts",
       "vitest.config.ts",
       "vitest.integration.config.ts",
+      "website/*.ts",
+      "website/src/**/*.ts",
       "packages/cms/src/**/*.ts",
       "packages/cms/examples/**/*.mts",
       "!!providers/**/generated",

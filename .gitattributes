@@ -59,4 +59,6 @@
 /src/providers/tastytrade/tsconfig.build.json linguist-generated
 /tsconfig.build.json linguist-generated
 /tsconfig.json linguist-generated
+/website/package.json linguist-generated
+/website/tsconfig.json linguist-generated
 /yarn.lock linguist-generated

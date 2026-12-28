@@ -27,7 +27,8 @@
         "src/providers/tastytrade",
         "src/providers/dxfeed",
         "src/providers/clearstreet",
-        "packages/cms"
+        "packages/cms",
+        "website"
       ]
     },
     "providers/aws/sdk/client-core": {

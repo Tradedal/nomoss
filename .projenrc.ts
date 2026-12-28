@@ -49,9 +49,13 @@ const currentVersionSchema = Schema.fromJsonString(
 );
 const effectVersion = "4.2.1";
 const typescriptVersion = "7.0.2";
+const typescriptAst = "npm:typescript@6.0.2";
 const stripeDirectory = workspacePackages["@nomoss/stripe-provider"];
 const tastytradeDirectory = workspacePackages["@nomoss/tastytrade-sdk"];
-const workspaceDirectories = Record.values(workspacePackages);
+
+// The website needs local workspace resolution. Only packages in
+// workspacePackages receive a Release Please version and archive.
+const workspaceDirectories = [...Record.values(workspacePackages), "website"];
 
 const project = new javascript.NodeProject({
   defaultReleaseBranch: "main",
@@ -113,7 +117,7 @@ const project = new javascript.NodeProject({
     // The generators use the TypeScript 6 AST API alongside the TypeScript 7 project compiler.
     "ts-morph@27.0.2",
     "tsx@^4.20.6",
-    "typescript-ast@npm:typescript@6.0.2",
+    `typescript-ast@${typescriptAst}`,
 
     `@effect/vitest@${effectVersion}`,
     `@effect/graphql-generator@${effectVersion}`,
@@ -179,6 +183,66 @@ const enginePaths = Record.mapEntries(engineEntries, (path, entry) => [
 project.package.addField("exports", nomossPackageExports);
 project.package.addField("workspaces", workspaceDirectories);
 
+new JsonFile(project, "website/package.json", {
+  marker: false,
+  readonly: false,
+  obj: {
+    name: "@nomoss/website",
+    private: true,
+    type: "module",
+    scripts: {
+      "theme:check": "tz check",
+      "theme:format":
+        "yarn run -T biome format --vcs-use-ignore-file=false --write src/theme/generated/theme.css.ts",
+      "theme:build": "tz build && yarn theme:format",
+      "theme:watch": "tz build --watch",
+      dev: 'yarn theme:build && concurrently --kill-others "yarn theme:watch" "vite --configLoader runner --host 127.0.0.1"',
+      build:
+        "yarn theme:build && yarn run -T effect-tsgo tsc --noEmit --checkers 1 && vite build --configLoader runner",
+      preview: "vite preview --configLoader runner --host 127.0.0.1",
+    },
+    dependencies: {
+      effect: effectVersion,
+    },
+    devDependencies: {
+      "@types/node": "^24.0.0",
+      redis: "^6.3.1",
+      typescript: typescriptVersion,
+      "typescript-ast": typescriptAst,
+      "@nomoss/cms": "workspace:*",
+      "@effect/platform-node": effectVersion,
+      "@terrazzo/cli": "2.5.0",
+      "@terrazzo/parser": "^2.5.0",
+      "@terrazzo/plugin-css": "2.5.0",
+      "@terrazzo/plugin-vanilla-extract": "2.5.0",
+      concurrently: "9.2.1",
+      "@vanilla-extract/css": "1.21.2",
+      "@vanilla-extract/vite-plugin": "5.2.6",
+      vite: "^8.0.7",
+    },
+  },
+});
+
+new JsonFile(project, "website/tsconfig.json", {
+  obj: {
+    compilerOptions: {
+      module: "ESNext",
+      moduleResolution: "Bundler",
+      strict: true,
+      noEmit: true,
+      skipLibCheck: true,
+      target: "ES2024",
+      types: ["node", "vite/client", "effect/ui/html/HtmlServerViteDocument"],
+    },
+    include: ["*.ts", "src/**/*.ts"],
+  },
+});
+
+project.gitignore.addPatterns(
+  "/website/dist/",
+  "/website/src/theme/generated/",
+);
+
 new JsonFile(project, "tsconfig.build.json", {
   obj: {
     compilerOptions: {
@@ -239,7 +303,7 @@ const compileProject = "effect-tsgo tsc --build . --checkers 1";
 // The checkProject script builder pairs local formatting and read-only release
 // validation with the same generator guard, compiler, and unit suite.
 const checkProject = (biome: string) =>
-  `yarn check:aws-client-generator && ${biome} && ${compileProject} && yarn check:cms && vitest run --pool forks --passWithNoTests`;
+  `yarn check:aws-client-generator && ${biome} && ${compileProject} && yarn check:website && vitest run --pool forks --passWithNoTests`;
 
 project.package.addField("scripts", {
   check: checkProject("yarn format"),
@@ -249,6 +313,7 @@ project.package.addField("scripts", {
   "check:ci": checkProject("biome ci"),
   "check:cms":
     "effect-tsgo tsc --project packages/cms/tsconfig.build.json --noEmit --checkers 1",
+  "check:website": "yarn check:cms && yarn workspace @nomoss/website build",
   format: "biome check --write",
   "format:staged": "biome check --write --staged --no-errors-on-unmatched",
   "generate:aws-resources":
@@ -452,6 +517,8 @@ const biomeConfig = {
       "tools/**/*.ts",
       "vitest.config.ts",
       "vitest.integration.config.ts",
+      "website/*.ts",
+      "website/src/**/*.ts",
       "packages/cms/src/**/*.ts",
       "packages/cms/examples/**/*.mts",
       "!!providers/**/generated",
