@@ -634,6 +634,12 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
                 resolvedAction.node,
                 attempt,
               ),
+            recordReceipt: (receipt: Schema.JsonObject) =>
+              stateStore.recordResourceCreateReceipt(
+                stackName,
+                resolvedAction.node,
+                receipt,
+              ),
             record: (node: ResourceNode) =>
               stateStore.recordResourceCreation(stackName, node),
             reject: () =>

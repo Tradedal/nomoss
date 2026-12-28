@@ -14,10 +14,12 @@ A dashboard can keep a quote monitor active while it requests a watchlist snapsh
 
 ## Browser and Node.js support
 
-The same `DxLink` service works in a browser and on a Node.js server. The application supplies the WebSocket constructor. In a browser project, install the SDK and Effect:
+The same `DxLink` service works in a browser and on a Node.js server. The application supplies the WebSocket constructor. The commands below install the preview from npm's `dev` tag. For a stable release, omit `@dev`.
+
+In a browser project, install the SDK and Effect:
 
 ```sh
-npm install @nomoss/dxfeed-sdk effect@4.2.1
+npm install @nomoss/dxfeed-sdk@dev effect@4.2.1
 ```
 
 The [browser watchlist](https://github.com/Tradedal/nomoss/tree/dev/examples/dxfeed#browser-watchlist) uses `Socket.layerWebSocketConstructorGlobal` from `effect/socket` to open the browser's native WebSocket. It runs a snapshot with `Effect.runPromise` when the user requests a refresh. The scope closes the connection when the request ends.
@@ -29,7 +31,7 @@ For a direct connection, your dxLink server must accept the page's origin. If th
 This server example uses Node.js 24 or later. Install the SDK, Effect and the Node.js WebSocket support in a new project directory. The public demo requires no token. For a protected feed, use your [provider credentials](#credentials).
 
 ```sh
-npm install @nomoss/dxfeed-sdk effect@4.2.1 @effect/platform-node@4.2.1
+npm install @nomoss/dxfeed-sdk@dev effect@4.2.1 @effect/platform-node@4.2.1
 ```
 
 Save this program as `dashboard.mts` and run `node dashboard.mts`. Each operation obtains the session independently through `yield* DxLink`.

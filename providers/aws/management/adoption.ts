@@ -240,3 +240,5 @@ export const adoptRegisteredDomainHostedZone = Effect.fn(
 
   return zone;
 });
+
+export { adoptOrganizationsResource } from "./organizations/adoption.js";

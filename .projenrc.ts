@@ -868,9 +868,13 @@ ${stagedVersionEnvironment}
         run: |
           while IFS=$'\\t' read -r archive name version; do
             if test "$RELEASE_CHANNEL" = dev; then
-              latest_version=$(npm view "$name" dist-tags.latest)
-              if test -n "$latest_version"; then
-                semver "$version" --range ">$latest_version" --include-prerelease
+              if latest_json=$(npm view "$name" dist-tags.latest --json); then
+                latest_version=$(jq -r '. // empty' <<< "$latest_json")
+                if test -n "$latest_version"; then
+                  semver "$version" --range ">$latest_version" --include-prerelease
+                fi
+              elif ! jq -e '.error.code == "E404"' <<< "$latest_json" >/dev/null; then
+                exit 1
               fi
               if npm view "$name@$version" version >/dev/null 2>&1; then
                 echo "$name@$version is already published"
