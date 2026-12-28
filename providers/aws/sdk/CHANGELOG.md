@@ -2,17 +2,9 @@
 
 ## [0.0.18](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.17...aws-sdk-v0.0.18) (2026-12-28)
 
+The AppSync client now accepts empty tag maps on Event APIs, channel namespaces and custom domains. Kinesis shard subscriptions use the account in the consumer ARN. S3 Control now accepts empty success responses for access point policies and tags.
 
-### Features
-
-* **aws:** deploy AppSync APIs and manage Cognito access to notes ([e45ed05](https://github.com/Tradedal/nomoss/commit/e45ed05f41d6171dfd364a7f0c0be559948a08d1))
-* **aws:** let each client slow requests after throttling ([8193f2f](https://github.com/Tradedal/nomoss/commit/8193f2f65bca318383debc06df5067ad02ca7d42))
-* **aws:** manage Kinesis streams and subscribe registered consumers ([43dbaf5](https://github.com/Tradedal/nomoss/commit/43dbaf512d2b5aea49c4ed4c174a0eedd522a056))
-* **aws:** manage Logs Insights queries and CloudWatch Logs account policies ([e39ca1e](https://github.com/Tradedal/nomoss/commit/e39ca1e6b9d67a9d891de3ad5db6a5b76f932e15))
-* **aws:** manage RDS proxies, connection pools and database registrations ([e3733b5](https://github.com/Tradedal/nomoss/commit/e3733b5c2476cf76f0212cc841ea7e2b8c75d1f9))
-* **aws:** manage S3 access points and their policies ([ffbe615](https://github.com/Tradedal/nomoss/commit/ffbe615efd5a18a5bab23d0ad6eb205e66c33182))
-* release Nomoss 0.0.18 with AppSync, GraphQL and Clear Street ([6584d5f](https://github.com/Tradedal/nomoss/commit/6584d5f4dbdd1879ec7677072ca27f41af62ca54))
-* release Nomoss 0.0.18 with AppSync, GraphQL and Clear Street ([6584d5f](https://github.com/Tradedal/nomoss/commit/6584d5f4dbdd1879ec7677072ca27f41af62ca54))
+Use `describeAccountPoliciesPages` and `describeQueryDefinitionsPages` to read all pages of CloudWatch Logs account policies and saved queries.
 
 ## [0.0.17](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.16...aws-sdk-v0.0.17) (2026-12-26)
 
