@@ -10,8 +10,14 @@
     "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
     "sha256": "6c650d20b4487e56cd5e8423376d8af0cfa2ff42e1b9dcb02eb7f2edd9935c0e"
   },
-  "managedServices": ["ApplicationAutoScaling"],
+  "managedServices": ["ApplicationAutoScaling", "Organizations"],
   "resources": [
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-organizations-organization.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "8084a96b6d0ecc91a926270540ee6ff1f3b7d9fef705ec6b2b4e8b396c6bf7fc",
+      "stateSecretOutputKeys": ["ManagementAccountEmail"]
+    },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-applicationautoscaling-scalabletarget.json",
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",

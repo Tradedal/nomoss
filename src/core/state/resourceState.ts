@@ -23,6 +23,7 @@ export const ResourceCreateAttemptSchema = Schema.Struct({
   token: Schema.NonEmptyString,
   fingerprint: Schema.NonEmptyString,
   startedAt: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
+  receipt: Schema.optionalKey(Schema.JsonObject),
 });
 
 export type ResourceCreateAttempt = typeof ResourceCreateAttemptSchema.Type;
