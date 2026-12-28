@@ -174,6 +174,39 @@ jobs:
           config-file: ${{ github.ref_name == 'dev' && 'release-please-config.dev.json' || 'release-please-config.json' }}
           manifest-file: ${{ github.ref_name == 'dev' && '.release-please-manifest.dev.json' || '.release-please-manifest.json' }}
           target-branch: ${{ github.ref_name }}
+          skip-github-pull-request: ${{ github.ref_name == 'dev' }}
+      - name: Setup Node.js for preview generation
+        if: github.ref_name == 'dev'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24.11.1
+          package-manager-cache: false
+      - name: Create preview release PR
+        if: github.ref_name == 'dev'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/nomoss-preview"
+          cd "$RUNNER_TEMP/nomoss-preview"
+          npm install --no-save --no-package-lock --ignore-scripts release-please@17.13.1 semver@7.7.3
+          node --input-type=module <<'EOF'
+          import { GitHub, Manifest } from "release-please";
+          import semver from "semver";
+
+          const [owner, repo] = process.env.GITHUB_REPOSITORY.split("/");
+          const github = await GitHub.create({ owner, repo, token: process.env.GITHUB_TOKEN, defaultBranch: "dev" });
+          const manifest = await Manifest.fromManifest(github, "dev", "release-please-config.dev.json", ".release-please-manifest.dev.json");
+          const stable = await github.getFileJson(".release-please-manifest.json", "main");
+
+          for (const [path, config] of Object.entries(manifest.repositoryConfig)) {
+            const lastPreview = manifest.releasedVersions[path]?.toString() ?? "0.0.0";
+            const lastStable = stable[path] ?? "0.0.0";
+            const latest = semver.gt(lastPreview, lastStable) ? lastPreview : lastStable;
+            config.releaseAs = semver.inc(latest, "prerelease", "dev", semver.prerelease(latest) ? "1" : false);
+          }
+
+          await manifest.createPullRequests();
+          EOF
   stage_npm:
     needs: [prepare_archives, release_please]
     if: needs.release_please.outputs.releases_created == 'true' && (github.ref_name == 'dev' || (github.ref_name == 'main' && github.event_name == 'workflow_dispatch' && inputs.stable_release))

@@ -360,38 +360,6 @@ Option.fromUndefinedOr(project.github).pipe(
     onSome: (buildWorkflow) => {
       buildWorkflow.file?.patch(
         JsonPatch.add("/jobs/build/steps/2/with/package-manager-cache", false),
-        JsonPatch.add("/jobs/build/steps/4", {
-          name: "Check preview package versions",
-          if: "github.event_name == 'pull_request' && github.base_ref == 'dev' && startsWith(github.head_ref, 'release-please--branches--dev')",
-          env: {
-            BASE_SHA: `\${{ github.event.pull_request.base.sha }}`,
-          },
-          run: `git fetch --no-tags --depth=1 origin "$BASE_SHA" main:refs/remotes/origin/main
-previous=$(git show "$BASE_SHA:.release-please-manifest.dev.json")
-stable=$(git show origin/main:.release-please-manifest.json)
-PREVIOUS="$previous" STABLE="$stable" PROPOSED="$(cat .release-please-manifest.dev.json)" node <<'EOF'
-const semver = require("semver");
-const previous = JSON.parse(process.env.PREVIOUS);
-const stable = JSON.parse(process.env.STABLE);
-const proposed = JSON.parse(process.env.PROPOSED);
-const errors = [];
-
-for (const [path, version] of Object.entries(proposed)) {
-  const lastPreview = previous[path] ?? "0.0.0";
-  if (version === lastPreview) continue;
-
-  const lastStable = stable[path] ?? "0.0.0";
-  const latest = semver.gt(lastPreview, lastStable) ? lastPreview : lastStable;
-  const expected = semver.inc(latest, "prerelease", "dev", semver.prerelease(latest) ? "1" : false);
-
-  if (version !== expected) {
-    errors.push(path + ": expected " + expected + ", proposed " + version + " (previous preview " + lastPreview + ", stable " + lastStable + ")");
-  }
-}
-
-if (errors.length) throw new Error(errors.join("\\n"));
-EOF`,
-        }),
       );
     },
   }),
@@ -841,6 +809,39 @@ ${releaseVersionOutputs}
           config-file: \${{ github.ref_name == 'dev' && 'release-please-config.dev.json' || 'release-please-config.json' }}
           manifest-file: \${{ github.ref_name == 'dev' && '${devManifestPath}' || '${stableManifestPath}' }}
           target-branch: \${{ github.ref_name }}
+          skip-github-pull-request: \${{ github.ref_name == 'dev' }}
+      - name: Setup Node.js for preview generation
+        if: github.ref_name == 'dev'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24.11.1
+          package-manager-cache: false
+      - name: Create preview release PR
+        if: github.ref_name == 'dev'
+        env:
+          GITHUB_TOKEN: \${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/nomoss-preview"
+          cd "$RUNNER_TEMP/nomoss-preview"
+          npm install --no-save --no-package-lock --ignore-scripts release-please@17.13.1 semver@7.7.3
+          node --input-type=module <<'EOF'
+          import { GitHub, Manifest } from "release-please";
+          import semver from "semver";
+
+          const [owner, repo] = process.env.GITHUB_REPOSITORY.split("/");
+          const github = await GitHub.create({ owner, repo, token: process.env.GITHUB_TOKEN, defaultBranch: "dev" });
+          const manifest = await Manifest.fromManifest(github, "dev", "release-please-config.dev.json", "${devManifestPath}");
+          const stable = await github.getFileJson("${stableManifestPath}", "main");
+
+          for (const [path, config] of Object.entries(manifest.repositoryConfig)) {
+            const lastPreview = manifest.releasedVersions[path]?.toString() ?? "0.0.0";
+            const lastStable = stable[path] ?? "0.0.0";
+            const latest = semver.gt(lastPreview, lastStable) ? lastPreview : lastStable;
+            config.releaseAs = semver.inc(latest, "prerelease", "dev", semver.prerelease(latest) ? "1" : false);
+          }
+
+          await manifest.createPullRequests();
+          EOF
   stage_npm:
     needs: [prepare_archives, release_please]
     if: needs.release_please.outputs.releases_created == 'true' && (github.ref_name == 'dev' || (github.ref_name == 'main' && github.event_name == 'workflow_dispatch' && inputs.stable_release))
