@@ -24,6 +24,8 @@
 /biome.jsonc linguist-generated linguist-language=JSON-with-Comments
 /LICENSE linguist-generated
 /package.json linguist-generated
+/packages/cms/package.json linguist-generated
+/packages/cms/tsconfig.build.json linguist-generated
 /providers/aws/package.json linguist-generated
 /providers/aws/sdk/client-core/package.json linguist-generated
 /providers/aws/sdk/client-core/tsconfig.build.json linguist-generated

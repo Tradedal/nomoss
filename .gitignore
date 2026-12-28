@@ -86,6 +86,9 @@ refs/
 !/src/providers/dxfeed/package.json
 !/src/providers/dxfeed/tsconfig.build.json
 /src/providers/dxfeed/dist/
+!/packages/cms/package.json
+!/packages/cms/tsconfig.build.json
+/packages/cms/dist/
 !/providers/aws/sdk/tsconfig.sdk-types.0.json
 !/providers/aws/sdk/tsconfig.sdk-types.1.json
 !/providers/aws/sdk/tsconfig.sdk-types.2.json

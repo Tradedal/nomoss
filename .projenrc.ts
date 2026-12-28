@@ -239,7 +239,7 @@ const compileProject = "effect-tsgo tsc --build . --checkers 1";
 // The checkProject script builder pairs local formatting and read-only release
 // validation with the same generator guard, compiler, and unit suite.
 const checkProject = (biome: string) =>
-  `yarn check:aws-client-generator && ${biome} && ${compileProject} && vitest run --pool forks --passWithNoTests`;
+  `yarn check:aws-client-generator && ${biome} && ${compileProject} && yarn check:cms && vitest run --pool forks --passWithNoTests`;
 
 project.package.addField("scripts", {
   check: checkProject("yarn format"),
@@ -247,6 +247,8 @@ project.package.addField("scripts", {
   "check:aws-sdk":
     "tsc --build providers/aws/sdk/tsconfig.sdk-types.json --noEmit --builders 1 --checkers 1",
   "check:ci": checkProject("biome ci"),
+  "check:cms":
+    "effect-tsgo tsc --project packages/cms/tsconfig.build.json --noEmit --checkers 1",
   format: "biome check --write",
   "format:staged": "biome check --write --staged --no-errors-on-unmatched",
   "generate:aws-resources":
@@ -450,6 +452,8 @@ const biomeConfig = {
       "tools/**/*.ts",
       "vitest.config.ts",
       "vitest.integration.config.ts",
+      "packages/cms/src/**/*.ts",
+      "packages/cms/examples/**/*.mts",
       "!!providers/**/generated",
       "!!src/**/generated",
     ],

@@ -1960,6 +1960,19 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@nomoss/cms@workspace:*, @nomoss/cms@workspace:packages/cms":
+  version: 0.0.0-use.local
+  resolution: "@nomoss/cms@workspace:packages/cms"
+  dependencies:
+    "@effect/platform-node-shared": "npm:4.2.1"
+    "@types/node": "npm:^24.0.0"
+    effect: "npm:4.2.1"
+    typescript: "npm:7.0.2"
+  peerDependencies:
+    effect: 4.2.1
+  languageName: unknown
+  linkType: soft
+
 "@nomoss/dxfeed-sdk@workspace:*, @nomoss/dxfeed-sdk@workspace:src/providers/dxfeed":
   version: 0.0.0-use.local
   resolution: "@nomoss/dxfeed-sdk@workspace:src/providers/dxfeed"
@@ -6145,6 +6158,7 @@ __metadata:
     "@nomoss/aws-sdk": "workspace:*"
     "@nomoss/aws-sdk-core": "workspace:*"
     "@nomoss/clearstreet-sdk": "workspace:*"
+    "@nomoss/cms": "workspace:*"
     "@nomoss/dxfeed-sdk": "workspace:*"
     "@nomoss/stripe-provider": "workspace:*"
     "@nomoss/stripe-sdk": "workspace:*"

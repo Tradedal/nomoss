@@ -26,7 +26,8 @@
         "src/providers/stripe",
         "src/providers/tastytrade",
         "src/providers/dxfeed",
-        "src/providers/clearstreet"
+        "src/providers/clearstreet",
+        "packages/cms"
       ]
     },
     "providers/aws/sdk/client-core": {
@@ -176,6 +177,21 @@
       "changelog-path": "CHANGELOG.md",
       "include-component-in-tag": true,
       "package-name": "@nomoss/clearstreet-sdk",
+      "exclude-paths": [
+        ".github",
+        ".projen",
+        "attempts",
+        "docs",
+        "examples",
+        "media",
+        "tests",
+        "tools"
+      ]
+    },
+    "packages/cms": {
+      "changelog-path": "CHANGELOG.md",
+      "include-component-in-tag": true,
+      "package-name": "@nomoss/cms",
       "exclude-paths": [
         ".github",
         ".projen",
