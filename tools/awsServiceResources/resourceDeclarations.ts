@@ -3,13 +3,16 @@ import {
   Context,
   Data,
   Effect,
+  Filter,
   JsonPointer,
   Layer,
   Match,
   MutableHashMap,
+  MutableRef,
   Option,
   Record,
   Schema,
+  SchemaAST,
   SchemaGetter,
   String as Str,
   Struct,
@@ -28,6 +31,7 @@ import {
 } from "../../src/core/resource/model.js";
 import type { CloudFormationResourceDefinition } from "../awsResources/awsResourceDefinition.js";
 import { AwsResourceTypeScript } from "../awsResources/awsResourceTypeScript.js";
+import { dependencyRule, indexRule } from "../awsResources/registrySchema.js";
 import { ResourceDeclarations } from "../codegen/resourceDeclarations.js";
 import { ResourceSourceInvalid } from "../codegen/resourceErrors.js";
 import {
@@ -144,6 +148,158 @@ const methodReceiver = (call: ts.CallExpression, name: string) =>
   Option.liftPredicate(call.expression, ts.isPropertyAccessExpression).pipe(
     Option.filter((member) => member.name.text === name),
     Option.map((member) => member.expression),
+  );
+
+/**
+ * Every matching index signature validates a dictionary entry. An open
+ * dictionary also preserves values whose keys match no pattern. Dependent
+ * fields must be checked together after Effect has decoded the object.
+ *
+ * @see ../../refs/effect/packages/effect/src/Schema.ts (StructWithRest and makeFilter)
+ * @see ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (includeAnnotationKey)
+ */
+const dependentCheck = (entry: ts.Expression) =>
+  Option.liftPredicate(entry, ts.isArrayLiteralExpression).pipe(
+    Option.map(({ elements: [key, target, required] }) => {
+      const present = (name: ts.Expression) =>
+        call(access("Object", "hasOwn"), [identifier("input"), name]);
+      const targetCheck = Match.value(required.kind).pipe(
+        Match.when(ts.SyntaxKind.TrueKeyword, () => present(target)),
+        Match.orElse(() => factory.createLogicalNot(present(target))),
+      );
+      const predicate = factory.createArrowFunction(
+        undefined,
+        undefined,
+        [
+          factory.createParameterDeclaration(
+            undefined,
+            undefined,
+            "input",
+            undefined,
+            factory.createKeywordTypeNode(ts.SyntaxKind.ObjectKeyword),
+          ),
+        ],
+        undefined,
+        undefined,
+        factory.createLogicalOr(
+          factory.createLogicalNot(present(key)),
+          targetCheck,
+        ),
+      );
+      return call(access("Schema", "makeFilter"), [predicate]);
+    }),
+    Option.getOrThrow,
+  );
+
+const applyRegistryRules = (expression: ts.CallExpression) =>
+  methodReceiver(expression, "annotate").pipe(
+    Option.flatMap((base) =>
+      Arr.head(expression.arguments).pipe(
+        Option.filter(ts.isObjectLiteralExpression),
+        Option.flatMap(({ properties }) => {
+          const [rules, remaining] = Arr.partition(
+            properties,
+            Filter.fromPredicate(
+              (member: ts.ObjectLiteralElementLike) =>
+                ts.isPropertyAssignment(member) &&
+                ts.isStringLiteral(member.name) &&
+                (member.name.text === indexRule ||
+                  member.name.text === dependencyRule),
+            ),
+          );
+          return Option.liftPredicate(rules, Arr.isReadonlyArrayNonEmpty).pipe(
+            Option.map((members) => {
+              const result = Arr.reduce(
+                members,
+                base,
+                (value: ts.Expression, member) => {
+                  const rule = Option.getOrThrow(
+                    Option.liftPredicate(member, ts.isPropertyAssignment),
+                  );
+                  const input = rule.initializer;
+                  const key = Option.getOrThrow(
+                    Option.liftPredicate(rule.name, ts.isStringLiteral),
+                  );
+
+                  return Match.value(key.text).pipe(
+                    Match.when(indexRule, () => {
+                      const string = access("Schema", "String");
+                      const fallback = Match.value(input).pipe(
+                        Match.when(
+                          ts.isArrayLiteralExpression,
+                          ({ elements: [pattern, min, max] }) => {
+                            const key = call(access(string, "check"), [
+                              call(access("Schema", "isPattern"), [
+                                factory.createNewExpression(
+                                  access("globalThis", "RegExp"),
+                                  undefined,
+                                  [pattern, literal("u")],
+                                ),
+                              ]),
+                            ]);
+                            const limits = Option.liftPredicate(
+                              min,
+                              ts.isNumericLiteral,
+                            ).pipe(
+                              Option.filter((length) => length.text !== "0"),
+                              Option.map((length) =>
+                                call(access("Schema", "isMinLength"), [length]),
+                              ),
+                              Option.toArray,
+                            );
+                            return call(access("Schema", "Record"), [
+                              key,
+                              call(access(string, "check"), [
+                                ...limits,
+                                call(access("Schema", "isMaxLength"), [max]),
+                              ]),
+                            ]);
+                          },
+                        ),
+                        Match.orElse(() =>
+                          call(access("Schema", "Record"), [
+                            string,
+                            access("Schema", "Json"),
+                          ]),
+                        ),
+                      );
+
+                      return call(access("Schema", "StructWithRest"), [
+                        call(access("Schema", "Struct"), [
+                          factory.createObjectLiteralExpression(),
+                        ]),
+                        factory.createArrayLiteralExpression([fallback, value]),
+                      ]);
+                    }),
+                    Match.orElse(() => {
+                      const deps = Option.getOrThrow(
+                        Option.liftPredicate(
+                          input,
+                          ts.isArrayLiteralExpression,
+                        ),
+                      );
+
+                      return call(
+                        access(value, "check"),
+                        Arr.map(deps.elements, dependentCheck),
+                      );
+                    }),
+                  );
+                },
+              );
+
+              return Arr.match(remaining, {
+                onEmpty: () => result,
+                onNonEmpty: (fields) =>
+                  call(access(result, "annotate"), [
+                    factory.createObjectLiteralExpression(fields),
+                  ]),
+              });
+            }),
+          );
+        }),
+      ),
+    ),
   );
 
 type CheckDiagnostic = Pick<
@@ -294,7 +450,8 @@ const printResourceModule = (
         // The schema's validation order stays the same when consecutive
         // checks share an argument list because Effect appends filters in order.
         // See ../../refs/effect/packages/effect/src/Schema.ts (check).
-        return defaultAnnotation.pipe(
+        return applyRegistryRules(check).pipe(
+          Option.orElse(() => defaultAnnotation),
           Option.orElse(() =>
             methodReceiver(check, "check").pipe(
               Option.filter(ts.isCallExpression),
@@ -602,16 +759,12 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
                     segments[1],
                   );
 
-                  return (
-                    selectsProperty &&
-                    propertyExists &&
-                    !Arr.contains(segments, "*")
-                  );
+                  return selectsProperty && propertyExists;
                 },
                 () =>
                   new ResourceSourceInvalid({
                     typeName,
-                    message: `Create-only path ${path} must select a declared property without a wildcard`,
+                    message: `Create-only path ${path} must select a declared property`,
                   }),
               ),
               Effect.map(Arr.drop(1)),
@@ -788,6 +941,7 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           Effect.when(Effect.succeed(Arr.isReadonlyArrayNonEmpty(assetFields))),
         );
 
+        const suspended = MutableRef.make(false);
         const code = yield* compilation.compileSchemas(
           [
             Schema.make(
@@ -802,7 +956,15 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
               }),
             ),
           ],
-          { referencePolicy: resourceInputReference },
+          {
+            referencePolicy: (candidate) => {
+              MutableRef.update(
+                suspended,
+                (found) => found || SchemaAST.isSuspend(candidate.ast),
+              );
+              return resourceInputReference(candidate);
+            },
+          },
         );
 
         schemas.emitSchemas(module, definition, code, name);
@@ -1042,6 +1204,29 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
         );
 
         yield* emitRegistration(module, name);
+
+        // Schema.suspend needs the named decoded types that Codegen emits
+        // alongside its values. Removing an unused alias can leave another
+        // alias unreferenced. Keep their imports until this set stabilizes.
+        // See refs/effect/packages/effect/src/Schema.ts (suspend),
+        // node_modules/effect/src/Codegen.ts (Module.addSchemas) and
+        // node_modules/ts-morph/lib/ts-morph.d.ts (fixUnusedIdentifiers).
+        yield* Effect.gen(function* () {
+          module.addTypeAliases(
+            Arr.map(Record.toEntries(code.references), ([name, schema]) => ({
+              name,
+              type: schema.Type,
+            })),
+          );
+          module.getProject().compilerOptions.set({ noUnusedLocals: true });
+
+          yield* Effect.sync(() => {
+            const before = module.getTypeAliases().length;
+            return (
+              module.fixUnusedIdentifiers().getTypeAliases().length === before
+            );
+          }).pipe(Effect.repeat({ until: (done) => done }));
+        }).pipe(Effect.when(Effect.succeed(MutableRef.get(suspended))));
 
         return {
           source: printResourceModule(module, catalog.source),

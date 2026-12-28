@@ -69,15 +69,15 @@ const resourcePattern_9 = Schema.isPattern(
   ),
 );
 
-const BasicAuthParameters = Schema.Struct({
-  Username: Schema.String.check(resourcePattern_1),
-  Password: Schema.String.check(resourcePattern_1),
-}).annotate({ identifier: "BasicAuthParameters" });
-
 const ApiKeyAuthParameters = Schema.Struct({
   ApiKeyName: Schema.String.check(resourcePattern_1),
   ApiKeyValue: Schema.String.check(resourcePattern_1),
 }).annotate({ identifier: "ApiKeyAuthParameters" });
+
+const BasicAuthParameters = Schema.Struct({
+  Username: Schema.String.check(resourcePattern_1),
+  Password: Schema.String.check(resourcePattern_1),
+}).annotate({ identifier: "BasicAuthParameters" });
 
 const ClientParameters = Schema.Struct({
   ClientID: Schema.String.check(resourcePattern_1),
@@ -128,16 +128,16 @@ const ConnectivityParameters = Schema.Struct({
 const AuthParameters = Schema.Union(
   [
     Schema.Struct({
-      BasicAuthParameters: BasicAuthParameters,
       ApiKeyAuthParameters: Schema.optionalKey(ApiKeyAuthParameters),
+      BasicAuthParameters: BasicAuthParameters,
       OAuthParameters: Schema.optionalKey(OAuthParameters),
       InvocationHttpParameters: Schema.optionalKey(ConnectionHttpParameters),
       ConnectivityParameters: Schema.optionalKey(ConnectivityParameters),
     }).check(Schema.isMinProperties(1), Schema.isMaxProperties(2)),
     Schema.Struct({
-      OAuthParameters: OAuthParameters,
       ApiKeyAuthParameters: Schema.optionalKey(ApiKeyAuthParameters),
       BasicAuthParameters: Schema.optionalKey(BasicAuthParameters),
+      OAuthParameters: OAuthParameters,
       InvocationHttpParameters: Schema.optionalKey(ConnectionHttpParameters),
       ConnectivityParameters: Schema.optionalKey(ConnectivityParameters),
     }).check(Schema.isMinProperties(1), Schema.isMaxProperties(2)),

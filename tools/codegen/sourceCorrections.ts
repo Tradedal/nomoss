@@ -41,9 +41,9 @@ const readAt = (source: Schema.JsonObject, path: SourceCorrection["path"]) =>
   );
 
 /**
- * The SourceCorrectionError class identifies the rejected correction and its
- * path and expected value when a target is missing, its value has changed, or
- * a JSON patch fails. It includes the actual value when the target was resolved.
+ * The SourceCorrectionError class reports which part of the pinned model
+ * conflicted with a correction. An undefined expected value means the
+ * member had to be absent. A JSON null is an existing value.
  */
 export class SourceCorrectionError extends Data.TaggedError(
   "SourceCorrectionError",
@@ -55,7 +55,7 @@ export class SourceCorrectionError extends Data.TaggedError(
     | "UnexpectedValue"
     | "OccupiedDestination"
     | "InvalidPatch";
-  readonly expected: Schema.Json;
+  readonly expected: Schema.Json | undefined;
   readonly actual: Option.Option<Schema.Json>;
   readonly cause?: unknown;
 }> {}
@@ -72,9 +72,9 @@ export class SourceCorrections extends Context.Service<SourceCorrections>()(
   {
     make: Effect.sync(() => {
       /**
-       * A source mismatch or occupied copy destination rejects the correction
-       * before model conversion. The same pinned document can then be used
-       * for generation with a corrected manifest.
+       * The applyCorrection method rejects an occupied destination for an
+       * addition or copy. JSON Patch permits an add to overwrite an existing
+       * object member, which would hide a change to the provider model.
        *
        * @see ../../refs/effect/packages/effect/src/JsonPatch.ts (add and apply)
        */
@@ -89,49 +89,51 @@ export class SourceCorrections extends Context.Service<SourceCorrections>()(
             Match.when({ op: "copy" }, ({ from }) => from),
             Match.orElse(({ path }) => path),
           );
-          const actual = yield* Effect.fromOption(readAt(source, origin)).pipe(
-            Effect.mapError(
-              (cause) =>
-                new SourceCorrectionError({
-                  correctionId: correction.id,
-                  path: origin,
-                  reason: "MissingTarget",
-                  expected: correction.expected,
-                  actual: Option.none(),
-                  cause,
-                }),
-            ),
+          const actual = readAt(source, origin);
+          const expected = Match.value(correction).pipe(
+            Match.when({ op: "add" }, () => undefined),
+            Match.orElse(({ expected }) => expected),
           );
 
-          yield* Effect.succeed(actual).pipe(
-            Effect.filterOrFail(
-              (value) => equivalentJson(value, correction.expected),
-              (value) =>
-                new SourceCorrectionError({
-                  correctionId: correction.id,
-                  path: origin,
-                  reason: "UnexpectedValue",
-                  expected: correction.expected,
-                  actual: Option.some(value),
-                }),
-            ),
-          );
+          const reject = (
+            reason: SourceCorrectionError["reason"],
+            path: SourceCorrection["path"],
+            found: Option.Option<Schema.Json>,
+            cause?: unknown,
+          ) =>
+            new SourceCorrectionError({
+              correctionId: correction.id,
+              path,
+              reason,
+              expected,
+              actual: found,
+              cause,
+            });
 
-          yield* Effect.suspend(() =>
-            Option.match(readAt(source, correction.path), {
-              onNone: () => Effect.void,
-              onSome: (value) =>
-                Effect.fail(
-                  new SourceCorrectionError({
-                    correctionId: correction.id,
-                    path: correction.path,
-                    reason: "OccupiedDestination",
-                    expected: correction.expected,
-                    actual: Option.some(value),
-                  }),
+          const value = yield* Match.value(correction).pipe(
+            Match.when({ op: "add" }, ({ value }) => Effect.succeed(value)),
+            Match.orElse(({ expected }) =>
+              Effect.fromOption(actual).pipe(
+                Effect.mapError((cause) =>
+                  reject("MissingTarget", origin, actual, cause),
                 ),
-            }),
-          ).pipe(Effect.when(Effect.succeed(correction.op === "copy")));
+                Effect.filterOrFail(
+                  (value) => equivalentJson(value, expected),
+                  () => reject("UnexpectedValue", origin, actual),
+                ),
+              ),
+            ),
+          );
+
+          const destination = Match.value(correction).pipe(
+            Match.when({ op: "add" }, () => actual),
+            Match.when({ op: "copy" }, ({ path }) => readAt(source, path)),
+            Match.orElse(() => Option.none()),
+          );
+
+          yield* Effect.failSync(() =>
+            reject("OccupiedDestination", correction.path, destination),
+          ).pipe(Effect.when(Effect.succeed(Option.isSome(destination))));
 
           const pointer = Arr.join(
             Arr.map(correction.path, (segment) =>
@@ -139,49 +141,23 @@ export class SourceCorrections extends Context.Service<SourceCorrections>()(
             ),
             "/",
           );
+          const path = `/${pointer}`;
           const patch: JsonPatch.JsonPatchOperation = Match.value(
             correction,
           ).pipe(
-            Match.when({ op: "replace" }, ({ value }) => {
-              const replacement: JsonPatch.JsonPatchOperation = {
-                op: "replace",
-                path: `/${pointer}`,
-                value,
-              };
-
-              return replacement;
-            }),
-            Match.when({ op: "remove" }, () => {
-              const removal: JsonPatch.JsonPatchOperation = {
-                op: "remove",
-                path: `/${pointer}`,
-              };
-
-              return removal;
-            }),
-            Match.when({ op: "copy" }, () => {
-              const copied: JsonPatch.JsonPatchOperation = {
-                op: "add",
-                path: `/${pointer}`,
-                value: actual,
-              };
-
-              return copied;
-            }),
-            Match.exhaustive,
+            Match.when({ op: "remove" }, ({ op }) => ({ op, path })),
+            Match.when({ op: "copy" }, () => ({
+              op: "add" as const,
+              path,
+              value,
+            })),
+            Match.orElse(({ op, value }) => ({ op, path, value })),
           );
 
           const patched = yield* Effect.try({
             try: () => JsonPatch.apply([patch], source),
             catch: (cause) =>
-              new SourceCorrectionError({
-                correctionId: correction.id,
-                path: correction.path,
-                reason: "InvalidPatch",
-                expected: correction.expected,
-                actual: Option.some(actual),
-                cause,
-              }),
+              reject("InvalidPatch", correction.path, actual, cause),
           });
 
           const correctedDocument: Schema.JsonObject =

@@ -31,12 +31,15 @@ import { StateSecretServiceDefaultLayer } from "../../src/core/state/stateSecret
 import { makeAwsAcmResponseFixture } from "./awsAcmResponseFixture.js";
 import { makeAwsAmplifyResponseFixture } from "./awsAmplifyResponseFixture.js";
 import { makeAwsApiGatewayResponseFixture } from "./awsApiGatewayResponseFixture.js";
+import { makeAwsAppSyncResponseFixture } from "./awsAppSyncResponseFixture.js";
 import { makeAwsBootstrapAssetFixture } from "./awsBootstrapAssetFixture.js";
 import { makeAwsCloudFrontResponseFixture } from "./awsCloudFrontResponseFixture.js";
 import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
 import { makeAwsEcrResponseFixture } from "./awsEcrResponseFixture.js";
+import { makeAwsEfsResponseFixture } from "./awsEfsResponseFixture.js";
 import { makeAwsIamResponseFixture } from "./awsIamResponseFixture.js";
 import { makeAwsLambdaResponseFixture } from "./awsLambdaResponseFixture.js";
+import { makeAwsRdsResponseFixture } from "./awsRdsResponseFixture.js";
 import { makeAwsRoute53DomainResponseFixture } from "./awsRoute53DomainResponseFixture.js";
 import { makeAwsSqsResponseFixture } from "./awsSqsResponseFixture.js";
 
@@ -77,13 +80,16 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
     make: Effect.gen(function* () {
       const acm = yield* makeAwsAcmResponseFixture;
       const amplify = yield* makeAwsAmplifyResponseFixture;
+      const appSync = yield* makeAwsAppSyncResponseFixture(account, region);
       const gateway = yield* makeAwsApiGatewayResponseFixture;
       const cloudFront = yield* makeAwsCloudFrontResponseFixture(account);
       const ec2 = yield* makeAwsEc2ResponseFixture;
       const assets = yield* makeAwsBootstrapAssetFixture(account, region);
       const lambda = yield* makeAwsLambdaResponseFixture(region, assets);
+      const rds = yield* makeAwsRdsResponseFixture(account, region);
       const sqs = yield* makeAwsSqsResponseFixture(sqsOrigin, account);
       const ecr = yield* makeAwsEcrResponseFixture(account, region);
+      const efs = yield* makeAwsEfsResponseFixture(account, region);
       const iam = yield* makeAwsIamResponseFixture;
       const route53Domains = yield* makeAwsRoute53DomainResponseFixture;
       const topics = yield* Ref.make(HashSet.empty<string>());
@@ -312,6 +318,22 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
             },
             ({ body, target }) => ecr.respond(target, body.body),
           ),
+          Match.when(
+            { origin: `https://elasticfilesystem.${region}.amazonaws.com` },
+            ({ method }) => efs.request(method, url),
+          ),
+          Match.when(
+            {
+              origin: `https://rds.${region}.amazonaws.com`,
+              method: "POST",
+              path: "/",
+              body: { _tag: "Uint8Array" },
+            },
+            ({ body }) =>
+              rds.request(
+                new URLSearchParams(new TextDecoder().decode(body.body)),
+              ),
+          ),
           Match.when({ origin: sqsOrigin, method: "POST" }, () =>
             sqs.respond(request),
           ),
@@ -335,6 +357,10 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
           ),
           Match.when({ origin: amplifyOrigin }, () =>
             amplify.respond(request, url),
+          ),
+          Match.when(
+            { origin: `https://appsync.${region}.amazonaws.com` },
+            () => appSync(request, url),
           ),
           Match.when({ origin: acmOrigin, path: "/" }, () =>
             acm.respond(request),
@@ -363,6 +389,8 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
         http,
         bootstrapAssets: assets,
         route53Domains,
+        efs,
+        rds,
         rejectNextModelRead: gateway.rejectNextModelRead,
         failNextVpcLink: gateway.failNextVpcLink,
         rejectNextJobRead: amplify.rejectNextJobRead,

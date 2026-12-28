@@ -1,0 +1,15 @@
+query GetNote($id: ID!) {
+  getNote(id: $id) {
+    id
+    body
+    __typename
+  }
+}
+
+mutation SaveNote($id: ID!, $body: String!) {
+  saveNote(id: $id, body: $body) {
+    id
+    body
+    __typename
+  }
+}

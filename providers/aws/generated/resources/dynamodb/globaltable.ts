@@ -32,10 +32,10 @@ const WarmThroughput = Schema.Union([
     ),
   }),
   Schema.Struct({
-    WriteUnitsPerSecond: Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)),
     ReadUnitsPerSecond: Schema.optionalKey(
       Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)),
     ),
+    WriteUnitsPerSecond: Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)),
   }),
 ]).annotate({ identifier: "WarmThroughput" });
 
@@ -106,8 +106,13 @@ const PointInTimeRecoverySpecification = Schema.Union([
   }),
 ]).annotate({ identifier: "PointInTimeRecoverySpecification" });
 
+const ResourceInputProperties = Schema.Record(
+  Schema.String,
+  ResourceInputJsonSchema,
+);
+
 const ResourcePolicy = Schema.Struct({
-  PolicyDocument: Schema.Record(Schema.String, ResourceInputJsonSchema),
+  PolicyDocument: ResourceInputProperties,
 }).annotate({ identifier: "ResourcePolicy" });
 
 const ReplicaStreamSpecification = Schema.Struct({
@@ -173,7 +178,7 @@ const ResourceInputItems = Schema.Array(
 ).check(Schema.isUnique());
 
 const ResourcePolicy_1 = Schema.Struct({
-  PolicyDocument: Schema.Record(Schema.String, ResourceInputJsonSchema),
+  PolicyDocument: ResourceInputProperties,
 }).annotate({ identifier: "ResourcePolicy_1" });
 
 const Tag = Schema.Struct({

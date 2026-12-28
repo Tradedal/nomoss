@@ -48,7 +48,7 @@ export const AWSVolumeAttachmentResourceSchema =
     operation: "create",
     stateSecretOutputKeys: [],
     replacement: {
-      order: "createBeforeDestroy",
+      order: "destroyBeforeCreate",
       properties: [["Device"], ["InstanceId"], ["VolumeId"], ["EbsCardIndex"]],
     },
     primaryIdentifier: ["/properties/VolumeId", "/properties/InstanceId"],

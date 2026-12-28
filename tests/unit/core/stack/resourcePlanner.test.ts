@@ -27,6 +27,10 @@ import {
   AWSRecordSetResourceSchema,
 } from "../../../../providers/aws/generated/resources/route53/recordset.js";
 import {
+  AWSConfigurationManagerRequestSchema,
+  AWSConfigurationManagerResourceSchema,
+} from "../../../../providers/aws/generated/resources/ssmquicksetup/configurationmanager.js";
+import {
   type DependencyEdge,
   PlanAction,
   type ResourceNode,
@@ -237,6 +241,56 @@ it.effect(
 
       assert.deepStrictEqual(
         Arr.flatten(changedTtl.createOrUpdate).map(({ _tag }) => _tag),
+        ["Update"],
+      );
+    }).pipe(Effect.provide(resourcePlannerLayer)),
+);
+
+it.effect(
+  "A Quick Setup definition version replaces its manager while a parameter change updates it",
+  () =>
+    Effect.gen(function* () {
+      const planner = yield* ResourcePlanner;
+      const configuration = (TypeVersion: string, region: string) =>
+        ResourceNodeSchema.make({
+          key: { logicalId: "Inventory" },
+          schema: AWSConfigurationManagerResourceSchema,
+          props: AWSConfigurationManagerRequestSchema.make({
+            ConfigurationDefinitions: [
+              {
+                Type: "AWSQuickSetupType-SSMHostMgmt",
+                TypeVersion,
+                Parameters: { TargetRegions: region },
+              },
+            ],
+          }),
+          outputs: {},
+        });
+
+      const applied = configuration("1", "us-east-1");
+      const plan = (desired: ResourceNode) => {
+        const graph = Graph.directed<ResourceNode, DependencyEdge>((graph) => {
+          Graph.addNode(graph, desired);
+        });
+
+        return planner.planFromGraph(
+          "inventory",
+          graph,
+          [applied],
+          [applied],
+          [],
+        );
+      };
+
+      const version = yield* plan(configuration("2", "us-east-1"));
+      const target = yield* plan(configuration("1", "us-east-2"));
+
+      assert.deepStrictEqual(
+        Arr.flatten(version.createOrUpdate).map(({ _tag }) => _tag),
+        ["Replace"],
+      );
+      assert.deepStrictEqual(
+        Arr.flatten(target.createOrUpdate).map(({ _tag }) => _tag),
         ["Update"],
       );
     }).pipe(Effect.provide(resourcePlannerLayer)),

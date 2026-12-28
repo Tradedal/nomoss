@@ -25,6 +25,7 @@ export const AWSGraphQLSchemaResourceSchema =
       order: "createBeforeDestroy",
       properties: [["ApiId"]],
     },
+    stableOutputsOnUpdate: ["Id"],
     primaryIdentifier: ["/properties/Id"],
   });
 

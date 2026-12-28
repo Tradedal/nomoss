@@ -34,6 +34,42 @@ The client validates the request against the operation schema. For each attempt,
 
 ![AWS transport dependencies. The client configuration obtains credentials from its provider.](https://raw.githubusercontent.com/Tradedal/nomoss/dev/media/aws-sdk-request-flow.png)
 
+### Adaptive retries
+
+By default, the SDK allows three attempts per request and applies backoff to retries. To slow new requests after AWS throttles a client, install [`@nomoss/aws-sdk-core`](client-core/README.md) and provide `AwsRetryOptions` to the configuration Layer. The explicit attempt limit overrides `AWS_MAX_ATTEMPTS` and the profile's `max_attempts`. Eight attempts allow the initial request and up to seven retries. The client sends a streamed request body only once.
+
+For Cognito Identity, create one client per identity pool. Reuse it for every page of `listIdentities` and each batch of up to 60 IDs in `deleteIdentities`. If Cognito throttles a page request, the same client can delay the next batch. Successful requests let the rate recover. A second client has its own rate limit even when both use the same credentials and HTTP transport.
+
+```ts
+import { awsClientFetchLayerFromEnvironment } from "@nomoss/aws-sdk";
+import { makeCognitoIdentityClient } from "@nomoss/aws-sdk/cognito-identity";
+import { AwsRetryOptions } from "@nomoss/aws-sdk-core/config";
+import { Effect, Layer } from "effect";
+
+const runtime = awsClientFetchLayerFromEnvironment.pipe(
+  Layer.provide(
+    Layer.succeed(AwsRetryOptions, { retryMode: "adaptive", maxAttempts: 8 }),
+  ),
+);
+
+export const makePoolClient = (identityPoolId: string) =>
+  Effect.gen(function* () {
+    const client = yield* makeCognitoIdentityClient;
+
+    return {
+      listPage: (nextToken?: string) =>
+        client.listIdentities({
+          IdentityPoolId: identityPoolId,
+          MaxResults: 60,
+          ...nextToken && { NextToken: nextToken },
+        }),
+      deleteBatch: client.deleteIdentities,
+    };
+  }).pipe(Effect.provide(runtime));
+```
+
+Call `const pool = yield* makePoolClient(identityPoolId)` once for each pool. Start with `yield* pool.listPage()`. Pass the returned `NextToken` to `pool.listPage` for the next page. Supply the eligible IDs from that pool to `pool.deleteBatch({ IdentityIdsToDelete: ids })`.
+
 ## Credential and region selection in Node.js
 
 The following rules apply to the [default credential chain](credentials/README.md). `awsClientFetchLayerFromEnvironment` reads environment keys directly and skips profile discovery.

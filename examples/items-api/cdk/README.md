@@ -6,7 +6,7 @@ The [CDK app](app.ts) adapts the [AWS CRUD sample](https://github.com/aws-sample
 
 ## Configure a separate stack and hostname
 
-Open a fresh shell in the repository root. Set `AWS_PROFILE`, `AWS_REGION`, `ITEMS_ACCOUNT` and `ITEMS_ZONE_ID` as in [sandbox configuration](../README.md#sandbox-configuration). Keep the default `/items` path for the request examples. Choose a separate stack name and hostname before you run any deployment commands. Supply the zone name and the existing CDK bootstrap stack for this region.
+Use the same [sandbox](../README.md#sandbox-configuration) and public zone as the Nomoss example. The CDK Toolkit resolves the account and region from your AWS configuration. CDK looks up the zone by name. Choose a separate stack name and hostname so both deployments can serve requests at the same time. Keep the default `/items` path for the requests below.
 
 ```sh
 export ITEMS_STACK=notebook-cdk ITEMS_DOMAIN=notebook-cdk.example.org

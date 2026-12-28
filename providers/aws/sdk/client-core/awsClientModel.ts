@@ -96,6 +96,11 @@ const AwsAddressRoutes = Schema.Union([
     customPrefix: Schema.NonEmptyString,
     prefixedCustom: AwsRouteTable,
   }),
+  Schema.TaggedStruct("ArnAccount", {
+    member: Schema.NonEmptyString,
+    service: Schema.Literal("kinesis"),
+    routes: AwsRouteTable,
+  }),
   Schema.TaggedStruct("OptionalHost", {
     member: Schema.NonEmptyString,
     absent: AwsRouteTable,
@@ -504,6 +509,7 @@ export class AwsServiceError extends Schema.TaggedError<
   requestId: Schema.UndefinedOr(Schema.String),
   retryAfter: Schema.UndefinedOr(Schema.String),
   retryable: Schema.Boolean,
+  throttling: Schema.optional(Schema.Boolean),
   details: Schema.Json,
   eventPayload: Schema.optional(Schema.Uint8Array),
 }) {

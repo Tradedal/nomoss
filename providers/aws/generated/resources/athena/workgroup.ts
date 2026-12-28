@@ -423,88 +423,6 @@ const RemoveCustomerContentEncryptionConfiguration = Schema.Boolean.annotate({
   identifier: "RemoveCustomerContentEncryptionConfiguration",
 });
 
-const Classification_1 = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The name of the configuration classification.",
-    }),
-  ),
-  Properties: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(resourcePattern_1),
-      Schema.Union([
-        Schema.String,
-        ResourceOutputSchema(Schema.String).annotate({
-          expected: "ResourceOutput",
-        }),
-      ]),
-    ).annotate({
-      description:
-        "A set of properties specified within a configuration classification.",
-    }),
-  ),
-}).annotate({
-  description: "A classification refers to a set of specific configurations.",
-  identifier: "Classification_1",
-});
-
-const EngineConfiguration_1 = Schema.Struct({
-  CoordinatorDpuSize: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The number of DPUs to use for the coordinator. A coordinator is a special executor that orchestrates processing work and manages other executors in a notebook session. The default is 1.",
-    }).check(Schema.isInt()),
-  ),
-  MaxConcurrentDpus: Schema.optionalKey(
-    Schema.Number.annotate({
-      description: "The maximum number of DPUs that can run concurrently.",
-    }).check(Schema.isInt()),
-  ),
-  DefaultExecutorDpuSize: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The default number of DPUs to use for executors. An executor is the smallest unit of compute that a notebook session can request from Athena. The default is 1.",
-    }).check(Schema.isInt()),
-  ),
-  AdditionalConfigs: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(resourcePattern_1),
-      Schema.Union([
-        Schema.String,
-        ResourceOutputSchema(Schema.String).annotate({
-          expected: "ResourceOutput",
-        }),
-      ]),
-    ).annotate({
-      description:
-        "Contains additional notebook engine MAP<string, string> parameter mappings in the form of key-value pairs. To specify an Athena notebook that the Jupyter server will download and serve, specify a value for the StartSessionRequest$NotebookVersion field, and then add a key named NotebookId to AdditionalConfigs that has the value of the Athena notebook ID.",
-    }),
-  ),
-  SparkProperties: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(resourcePattern_1),
-      Schema.Union([
-        Schema.String,
-        ResourceOutputSchema(Schema.String).annotate({
-          expected: "ResourceOutput",
-        }),
-      ]),
-    ).annotate({
-      description:
-        "Specifies custom jar files and Spark properties for use cases like cluster encryption, table formats, and general Spark tuning.",
-    }),
-  ),
-  Classifications: Schema.optionalKey(
-    Schema.Array(Classification_1).annotate({
-      description:
-        "The configuration classifications that can be specified for the engine.",
-    }),
-  ),
-}).annotate({
-  description: "The engine configuration for running queries.",
-  identifier: "EngineConfiguration_1",
-});
-
 const WorkGroupConfigurationUpdates = Schema.Struct({
   BytesScannedCutoffPerQuery: Schema.optionalKey(BytesScannedCutoffPerQuery),
   EnforceWorkGroupConfiguration: Schema.optionalKey(
@@ -552,7 +470,7 @@ const WorkGroupConfigurationUpdates = Schema.Struct({
   ManagedQueryResultsConfiguration: Schema.optionalKey(
     ManagedQueryResultsConfiguration,
   ),
-  EngineConfiguration: Schema.optionalKey(EngineConfiguration_1),
+  EngineConfiguration: Schema.optionalKey(EngineConfiguration),
   MonitoringConfiguration: Schema.optionalKey(MonitoringConfiguration),
 }).annotate({
   description:
@@ -567,7 +485,7 @@ const ResourceInputAlternatives = Schema.Literals([
   description: "The state of the workgroup: ENABLED or DISABLED.",
 });
 
-const Classification_2 = Schema.Struct({
+const Classification_1 = Schema.Struct({
   Name: Schema.optionalKey(
     Schema.String.annotate({
       description: "The name of the configuration classification.",
@@ -584,10 +502,10 @@ const Classification_2 = Schema.Struct({
   ),
 }).annotate({
   description: "A classification refers to a set of specific configurations.",
-  identifier: "Classification_2",
+  identifier: "Classification_1",
 });
 
-const EngineConfiguration_2 = Schema.Struct({
+const EngineConfiguration_1 = Schema.Struct({
   CoordinatorDpuSize: Schema.optionalKey(
     Schema.Number.annotate({
       description:
@@ -624,14 +542,14 @@ const EngineConfiguration_2 = Schema.Struct({
     }),
   ),
   Classifications: Schema.optionalKey(
-    Schema.Array(Classification_2).annotate({
+    Schema.Array(Classification_1).annotate({
       description:
         "The configuration classifications that can be specified for the engine.",
     }),
   ),
 }).annotate({
   description: "The engine configuration for running queries.",
-  identifier: "EngineConfiguration_2",
+  identifier: "EngineConfiguration_1",
 });
 
 const WorkGroupConfiguration_1 = Schema.Struct({
@@ -653,7 +571,7 @@ const WorkGroupConfiguration_1 = Schema.Struct({
   ManagedQueryResultsConfiguration: Schema.optionalKey(
     ManagedQueryResultsConfiguration,
   ),
-  EngineConfiguration: Schema.optionalKey(EngineConfiguration_2),
+  EngineConfiguration: Schema.optionalKey(EngineConfiguration_1),
   MonitoringConfiguration: Schema.optionalKey(MonitoringConfiguration),
 }).annotate({ identifier: "WorkGroupConfiguration_1" });
 
@@ -682,7 +600,7 @@ const WorkGroupConfigurationUpdates_1 = Schema.Struct({
   ManagedQueryResultsConfiguration: Schema.optionalKey(
     ManagedQueryResultsConfiguration,
   ),
-  EngineConfiguration: Schema.optionalKey(EngineConfiguration_2),
+  EngineConfiguration: Schema.optionalKey(EngineConfiguration_1),
   MonitoringConfiguration: Schema.optionalKey(MonitoringConfiguration),
 }).annotate({
   description:

@@ -1,5 +1,5 @@
 import { flatMap, map, promise } from "effect/Effect";
-import { AwsClient } from "./awsClientService.js";
+import { bindAwsClient } from "./awsClientService.js";
 import { makeS3ExpressSessions } from "./awsS3ExpressSession.js";
 
 export { awsPrefixHeaders } from "./awsHeaderCodec.js";
@@ -12,7 +12,7 @@ export { compileAwsHttpApi, compileAwsResponse } from "./awsHttpCodec.js";
  * @see ../../../../refs/effect/packages/effect/src/Effect.ts (promise and flatMap)
  */
 export const awsHttpOperationClient = /* @__PURE__ */ flatMap(
-  AwsClient,
+  bindAwsClient,
   (client) =>
     // biome-ignore lint/plugin/prevent-dynamic-imports: Clients load the buffered HTTP codec when they bind a buffered call.
     promise(() => import("./awsBufferedHttpClient.js")).pipe(
@@ -27,9 +27,11 @@ export const awsSessionOperationClient = /* @__PURE__ */ map(
   (client) => ({ ...client, makeS3ExpressSessions }),
 );
 
-export const awsHttpApiClient = /* @__PURE__ */ flatMap(AwsClient, (client) =>
-  // biome-ignore lint/plugin/prevent-dynamic-imports: Only paginated and streaming REST clients need this module.
-  promise(() => import("./awsRestClient.js")).pipe(
-    map(({ makeAwsRestClient }) => makeAwsRestClient(client)),
-  ),
+export const awsHttpApiClient = /* @__PURE__ */ flatMap(
+  bindAwsClient,
+  (client) =>
+    // biome-ignore lint/plugin/prevent-dynamic-imports: Only paginated and streaming REST clients need this module.
+    promise(() => import("./awsRestClient.js")).pipe(
+      map(({ makeAwsRestClient }) => makeAwsRestClient(client)),
+    ),
 );

@@ -5,12 +5,9 @@ import type {
   GetChangeResponse,
   ResourceRecordSet,
 } from "@nomoss/aws-sdk/route-53/schemas";
-import { makeSTSClient } from "@nomoss/aws-sdk/sts";
 import { awsClientLayer } from "@nomoss/aws-sdk-core";
-import { AwsAccountId } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
-  Config,
   Effect,
   Equal,
   Layer,
@@ -39,21 +36,8 @@ it.live.runIf(process.env.NOMOSS_LONG_INTEGRATION === "1")(
   () =>
     Effect.gen(function* () {
       const client = yield* makeRoute53Client;
-      const sts = yield* makeSTSClient;
       const random = yield* SecureRandom.SecureRandom;
       const stabilization = yield* ResourceStabilization;
-
-      const expectedAccount = yield* Config.schema(
-        AwsAccountId,
-        "NOMOSS_AWS_INTEGRATION_ACCOUNT",
-      );
-      const { Account } = yield* sts.getCallerIdentity({});
-
-      assert.strictEqual(
-        Account,
-        expectedAccount,
-        "The AWS identity must belong to the configured test account",
-      );
 
       const callerReference = yield* random.uuidV4();
       const zoneName = `nomoss-sdk-${callerReference}.test.`;

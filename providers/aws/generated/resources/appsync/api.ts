@@ -204,6 +204,7 @@ export const AWSApiResourceSchema = ResourceSchemaAnnotationSchema.make({
   resource: "api",
   operation: "create",
   stateSecretOutputKeys: [],
+  stableOutputsOnUpdate: ["ApiId", "ApiArn"],
   primaryIdentifier: ["/properties/ApiArn"],
 });
 

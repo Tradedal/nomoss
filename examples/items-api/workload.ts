@@ -2,7 +2,6 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
 export const workload = {
-  region: "us-east-1",
   vpcCidr: "10.84.0.0/16",
   subnetCidr: "10.84.0.0/24",
   retention: 7,

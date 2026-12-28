@@ -80,6 +80,9 @@ refs/
 !/src/providers/tastytrade/package.json
 !/src/providers/tastytrade/tsconfig.build.json
 /src/providers/tastytrade/dist/
+!/src/providers/clearstreet/package.json
+!/src/providers/clearstreet/tsconfig.build.json
+/src/providers/clearstreet/dist/
 !/src/providers/dxfeed/package.json
 !/src/providers/dxfeed/tsconfig.build.json
 /src/providers/dxfeed/dist/

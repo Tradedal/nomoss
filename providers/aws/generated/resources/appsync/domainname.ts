@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -62,23 +63,6 @@ const Tags = Schema.Array(Tag)
     }),
   );
 
-const ResourceInputProperties = Schema.Struct({
-  DomainName: Schema.String.check(
-    Schema.isMinLength(1),
-    Schema.isMaxCodePoints(253),
-    resourcePattern_3,
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.check(Schema.isMaxCodePoints(255)),
-  ),
-  CertificateArn: Schema.String.check(
-    Schema.isMinCodePoints(3),
-    Schema.isMaxCodePoints(2048),
-    resourcePattern_4,
-  ),
-  Tags: Schema.optionalKey(Tags),
-});
-
 export type AWSDomainNameProps = typeof AWSDomainNamePropsSchema.Type;
 
 export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -88,14 +72,49 @@ export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
   operation: "create",
   stateSecretOutputKeys: [],
   replacement: {
-    order: "createBeforeDestroy",
+    order: "destroyBeforeCreate",
     properties: [["DomainName"], ["CertificateArn"]],
   },
   primaryIdentifier: ["/properties/DomainName"],
 });
 
 export const AWSDomainNamePropsSchema = annotateResourceSchema(
-  ResourceInputProperties,
+  Schema.Struct({
+    DomainName: Schema.String.check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(253),
+      resourcePattern_3,
+    ),
+    Description: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(255)),
+    ),
+    CertificateArn: Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("certificatemanager"),
+            resource: Schema.Literal("certificate"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["Id"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.check(
+        Schema.isMinCodePoints(3),
+        Schema.isMaxCodePoints(2048),
+        resourcePattern_4,
+      ),
+    ]),
+    Tags: Schema.optionalKey(Tags),
+  }),
   AWSDomainNameResourceSchema,
 );
 
@@ -118,7 +137,22 @@ export const AWSDomainNameOutputsSchema = Schema.Struct({
 
 export type AWSDomainNameRequest = typeof AWSDomainNameRequestSchema.Type;
 
-export const AWSDomainNameRequestSchema = ResourceInputProperties;
+export const AWSDomainNameRequestSchema = Schema.Struct({
+  DomainName: Schema.String.check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(253),
+    resourcePattern_3,
+  ),
+  Description: Schema.optionalKey(
+    Schema.String.check(Schema.isMaxCodePoints(255)),
+  ),
+  CertificateArn: Schema.String.check(
+    Schema.isMinCodePoints(3),
+    Schema.isMaxCodePoints(2048),
+    resourcePattern_4,
+  ),
+  Tags: Schema.optionalKey(Tags),
+});
 
 /**
  * The AWSDomainNameResourceTypeSchema schema rejects a graph entry

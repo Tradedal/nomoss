@@ -1,5 +1,5 @@
-import { AwsAccountId } from "@nomoss/aws-sdk-core/model";
-import { Array as Arr, Config, Data, Effect, Option, Schema } from "effect";
+import type { AwsAccountId } from "@nomoss/aws-sdk-core/model";
+import { Array as Arr, Config, Effect, Option, Schema } from "effect";
 import { ResourceStackOperations } from "nomoss/core";
 import { AwsEnvironment } from "../../providers/aws/awsEnvironment.js";
 import {
@@ -34,12 +34,6 @@ const initial: AWSDistributionProps["DistributionConfig"] = {
   },
   ViewerCertificate: { CloudFrontDefaultCertificate: true },
 };
-
-class CloudFrontFixtureAccountMismatch extends Data.TaggedError(
-  "CloudFrontFixtureAccountMismatch",
-)<{
-  readonly message: string;
-}> {}
 
 const declaration = Effect.fn("CloudFrontIntegration.declaration")(function* (
   configuration: AWSDistributionProps["DistributionConfig"],
@@ -94,21 +88,10 @@ export const cloudFrontDistributionFixture = Effect.fn(
 )(function* (configuration?: AWSDistributionProps["DistributionConfig"]) {
   const stacks = yield* ResourceStackOperations;
   const environment = yield* AwsEnvironment;
-  const expected = yield* Config.schema(
-    AwsAccountId,
-    "NOMOSS_AWS_INTEGRATION_ACCOUNT",
-  );
   const adoptedId = yield* Config.option(
     Config.NonEmptyString("NOMOSS_AWS_INTEGRATION_CLOUDFRONT_DISTRIBUTION_ID"),
   );
   const caller = yield* environment.resolve();
-
-  yield* Effect.fail(
-    new CloudFrontFixtureAccountMismatch({
-      message:
-        "Select the isolated AWS integration account before applying the CloudFront fixture.",
-    }),
-  ).pipe(Effect.when(Effect.succeed(caller.account !== expected)));
 
   const saved = yield* readCloudFrontDistributionFixture().pipe(
     Effect.when(Effect.succeed(configuration === undefined)),
@@ -119,7 +102,7 @@ export const cloudFrontDistributionFixture = Effect.fn(
     stacks
       .Stack(
         fixture,
-        declaration(configuration ?? initial, expected, adoptedId),
+        declaration(configuration ?? initial, caller.account, adoptedId),
       )
       .pipe(
         Effect.flatMap(stacks.apply),

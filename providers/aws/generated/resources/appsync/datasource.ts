@@ -329,6 +329,7 @@ export const AWSDataSourceResourceSchema = ResourceSchemaAnnotationSchema.make({
     order: "createBeforeDestroy",
     properties: [["ApiId"], ["Name"]],
   },
+  stableOutputsOnUpdate: ["Name", "DataSourceArn"],
   primaryIdentifier: ["/properties/DataSourceArn"],
 });
 
@@ -433,6 +434,10 @@ export const AWSDataSourceOutputsSchema = Schema.Struct({
         "The Amazon Resource Name (ARN) of the API key, such as arn:aws:appsync:us-east-1:123456789012:apis/graphqlapiid/datasources/datasourcename.",
     }),
   ),
+  Name: Schema.String.annotate({
+    description:
+      "Friendly name for you to identify your AppSync data source after creation.",
+  }),
 });
 
 export type AWSDataSourceRequest = typeof AWSDataSourceRequestSchema.Type;
@@ -500,6 +505,13 @@ export class AWSDataSourceResource<
       "DataSourceArn",
       Schema.requiredKey(AWSDataSourceOutputsSchema.fields.DataSourceArn),
     );
+  }
+  /**
+   * The Name getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get Name() {
+    return this.readOutput("Name", AWSDataSourceOutputsSchema.fields.Name);
   }
   /**
    * The output method lets a dependent request select a field

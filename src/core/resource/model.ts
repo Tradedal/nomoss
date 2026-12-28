@@ -447,7 +447,9 @@ export const ResourceSchemaAnnotationSchema = Schema.Struct({
   ),
   primaryIdentifier: Schema.optionalKey(
     Schema.Array(
-      Schema.String.check(Schema.isPattern(/^\/properties\/(?:[^/~]|~[01])+$/)),
+      Schema.String.check(
+        Schema.isPattern(/^\/properties(?:\/(?:[^/~]|~[01])+)+$/),
+      ),
     ),
   ),
   cloudControl: Schema.optionalKey(
@@ -537,6 +539,44 @@ export const ResourceNodeSchema = Schema.Struct({
 });
 
 export type ResourceNode = Schema.Schema.Type<typeof ResourceNodeSchema>;
+
+/**
+ * The selectResourceOutput function follows a path in validated outputs. A missing
+ * identity or relationship value must fail before the next provider request.
+ *
+ * @see ../../../refs/effect/packages/effect/src/Array.ts (get)
+ * @see ../../../refs/effect/packages/effect/src/JsonPointer.ts (formatUriFragment)
+ */
+export const selectResourceOutput = (
+  sourceLogicalId: string,
+  outputs: Schema.Json,
+  path: ResourcePropertyPath,
+) =>
+  Effect.reduce(
+    path,
+    () => outputs,
+    (current, segment) =>
+      Match.value(current).pipe(
+        Match.when(Arr.isArray<Schema.Json>, (values) =>
+          Option.liftPredicate(segment, (key) =>
+            /^(?:0|[1-9]\d*)$/.test(key),
+          ).pipe(Option.flatMap(() => Arr.get(values, Number(segment)))),
+        ),
+        Match.when(
+          (value): value is Schema.JsonObject => Predicate.isObject(value),
+          (values) => Record.get<string, Schema.Json>(values, segment),
+        ),
+        Match.orElse(() => Option.none<Schema.Json>()),
+        Effect.fromOption,
+        Effect.mapError(
+          () =>
+            new ResourceOutputResolutionMissing({
+              sourceLogicalId,
+              property: JsonPointer.formatUriFragment(path),
+            }),
+        ),
+      ),
+  );
 
 /**
  * The isSensitivePath helper matches provider property paths, including
@@ -1193,14 +1233,29 @@ export class ResourceModel extends Context.Service<ResourceModel>()(
         );
 
         const observed = yield* withOutputs(node, outputs);
+        const identifiers = contract.schema.primaryIdentifier ?? [];
 
-        yield* Effect.forEach(contract.schema.primaryIdentifier ?? [], (path) =>
+        yield* validateResourceOutputs(node.schema, node.outputs).pipe(
+          Effect.when(Effect.succeed(identifiers.length > 0)),
+        );
+
+        yield* Effect.forEach(identifiers, (path) =>
           Effect.gen(function* () {
-            const property = JsonPointer.unescapeToken(
-              Str.substring("/properties/".length)(path),
+            const segments = Arr.map(
+              Arr.drop(Str.split(path, "/"), 2),
+              JsonPointer.unescapeToken,
             );
-            const expected = yield* decodeOutput(node, property, Schema.Json);
-            const actual = yield* decodeOutput(observed, property, Schema.Json);
+            const property = Arr.join(segments, "/");
+            const expected = yield* selectResourceOutput(
+              node.key.logicalId,
+              node.outputs,
+              segments,
+            );
+            const actual = yield* selectResourceOutput(
+              node.key.logicalId,
+              observed.outputs,
+              segments,
+            );
 
             yield* Effect.fail(
               new ResourceIdentityMismatch({

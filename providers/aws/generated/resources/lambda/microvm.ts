@@ -40,6 +40,13 @@ const resourcePattern_5 = Schema.isPattern(
   ),
 );
 
+const resourcePattern_6 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(arn:aws[a-z-]*:kms:[a-z0-9-]+:[0-9]{12}:(key|alias)\\/[a-zA-Z0-9:/_-]+|alias\\/[a-zA-Z0-9:/_-]+|[a-zA-Z0-9-]+)$",
+    "u",
+  ),
+);
+
 const ResourceInputItems = Schema.Array(
   Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(2048)),
 ).check(Schema.isMaxLength(10));
@@ -117,6 +124,7 @@ export const AWSMicrovmResourceSchema = ResourceSchemaAnnotationSchema.make({
       ["ExecutionRoleArn"],
       ["IdlePolicy"],
       ["Logging"],
+      ["KmsKeyIdentifier"],
       ["RunHookPayload"],
       ["MaximumDurationInSeconds"],
     ],
@@ -257,6 +265,13 @@ export const AWSMicrovmOutputsSchema = Schema.Struct({
       resourcePattern_3,
     ),
   ),
+  KmsKeyIdentifier: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(2048),
+      resourcePattern_6,
+    ),
+  ),
 });
 
 export type AWSMicrovmRequest = typeof AWSMicrovmRequestSchema.Type;
@@ -380,6 +395,16 @@ export class AWSMicrovmResource<
     return this.readOutput(
       "StateReason",
       Schema.requiredKey(AWSMicrovmOutputsSchema.fields.StateReason),
+    );
+  }
+  /**
+   * The KmsKeyIdentifier getter reads the current applied value.
+   * An absent value throws ResourceOutputResolutionMissing.
+   */
+  get KmsKeyIdentifier() {
+    return this.readOutput(
+      "KmsKeyIdentifier",
+      Schema.requiredKey(AWSMicrovmOutputsSchema.fields.KmsKeyIdentifier),
     );
   }
   /**

@@ -1,5 +1,6 @@
 import {
   Context,
+  Data,
   type Duration,
   Effect,
   Filter,
@@ -63,6 +64,14 @@ export type ResourceUpdate = Extract<PlanDecision, { _tag: "Update" }> & {
 type LifecycleCommand =
   | Extract<ResourceCommand, { _tag: "Read" | "Create" | "Destroy" }>
   | ResourceUpdate;
+
+class ResourceDrift extends Data.TaggedError("ResourceDrift")<{
+  readonly logicalId: string;
+}> {
+  override get message() {
+    return `The provider settings for "${this.logicalId}" differ from the last confirmed declaration.`;
+  }
+}
 
 const makeResourceLifecycle = Effect.gen(function* () {
   const model = yield* ResourceModel;
@@ -335,10 +344,22 @@ const makeResourceLifecycle = Effect.gen(function* () {
        */
       const observe = Effect.fn("ResourceLifecycle.observe")(function* ({
         node,
+        matches = Fn.constTrue,
       }: {
         readonly node: ResourceNode;
+        readonly matches?: (outputs: Outputs) => boolean;
       }) {
         const observed = yield* observeResource(node);
+
+        yield* Effect.fail(
+          new ResourceDrift({ logicalId: node.key.logicalId }),
+        ).pipe(
+          Effect.when(
+            Effect.succeed(
+              Option.exists(observed, ({ outputs }) => !matches(outputs)),
+            ),
+          ),
+        );
 
         const observation = Option.match(observed, {
           onNone: () => ResourceObservation.Missing({ node }),
@@ -373,11 +394,16 @@ const makeResourceLifecycle = Effect.gen(function* () {
        * Mark a rejection as definitive only when the provider could not
        * have accepted the create request.
        *
+       * Enable verifyRead when the same settings must still match during
+       * reconciliation. A mismatch preserves the last confirmed declaration
+       * for repair. Updates and removal still use the live identity check.
+       *
        * @see ../../../docs/design/resource-operations.md (Create a resource and Update a resource)
        * @see ../../../refs/effect/packages/effect/src/Stream.ts (filter)
        * @see ../../../refs/effect/packages/effect/src/Effect.ts (fromOption)
        */
       const direct = <Desired>(definition: {
+        readonly verifyRead?: boolean;
         readonly definitiveRejection?: (
           failure: ResourceCommandFailure,
         ) => boolean;
@@ -480,7 +506,20 @@ const makeResourceLifecycle = Effect.gen(function* () {
           Effect.flatMap(
             ResourceLifecycle.commands({
               Create: createResource,
-              Read: observe,
+              Read: Effect.fnUntraced(function* ({ node }) {
+                const expected = yield* Effect.suspend(() =>
+                  definition.prepare(node, Option.none()),
+                ).pipe(
+                  Effect.when(Effect.succeed(definition.verifyRead === true)),
+                );
+
+                return yield* observe({
+                  node,
+                  matches: (outputs) =>
+                    Option.isNone(expected) ||
+                    definition.matches(expected.value, outputs),
+                });
+              }),
               Update: updateResource,
               Destroy: remove(({ identity, observed, node }) =>
                 model.withObservedOutputs(node, persisted(observed)).pipe(

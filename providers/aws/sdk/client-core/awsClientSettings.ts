@@ -4,7 +4,11 @@ import * as Option from "effect/Option";
 import * as Record from "effect/Record";
 import * as Schema from "effect/Schema";
 import type { AwsRegionName } from "./awsArn.js";
-import { AwsClientConfiguration, AwsCredentials } from "./awsClientConfig.js";
+import {
+  AwsClientConfiguration,
+  AwsCredentials,
+  type AwsRetryOptions,
+} from "./awsClientConfig.js";
 import { AwsClientConfigurationError } from "./awsClientConfigurationError.js";
 import type { AwsSharedProfiles } from "./awsSharedProfiles.js";
 
@@ -30,7 +34,8 @@ const AwsRequestSettings = Schema.Struct({
   UseDualStack: AwsAddressFlag,
   UseArnRegion: Schema.optional(AwsAddressFlag),
   Endpoint: Schema.UndefinedOr(Schema.NonEmptyString),
-  maxAttempts: Schema.FiniteFromString.pipe(
+  retryMode: AwsClientConfiguration.fields.retryMode,
+  maxAttempts: Schema.Union([Schema.Finite, Schema.FiniteFromString]).pipe(
     Schema.decodeTo(AwsClientConfiguration.fields.maxAttempts),
   ),
 });
@@ -65,6 +70,7 @@ export const resolveAwsConfiguration = Effect.fn(
   function* (
     configuredRegion: Option.Option<AwsRegionName>,
     requestProfile: Option.Option<RequestProfile>,
+    retryOptions: AwsRetryOptions,
   ) {
     const env = yield* Config.all({
       region: readSetting("AWS_REGION"),
@@ -115,10 +121,10 @@ export const resolveAwsConfiguration = Effect.fn(
           () => profile.s3_use_arn_region,
         ),
         Endpoint: Option.getOrElse(env.endpoint, () => profile.endpoint_url),
-        maxAttempts: Option.getOrElse(
-          env.maxAttempts,
-          () => profile.max_attempts ?? "3",
-        ),
+        retryMode: retryOptions.retryMode,
+        maxAttempts:
+          retryOptions.maxAttempts ??
+          Option.getOrElse(env.maxAttempts, () => profile.max_attempts ?? "3"),
       });
 
     return settings;

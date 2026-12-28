@@ -11,6 +11,7 @@ import {
   withStackCommands,
 } from "nomoss/cli";
 import { localState } from "nomoss/core";
+import { notesStack } from "./appsync-notes/stack.js";
 import { bootstrapCommand } from "./aws/bootstrapCommand.js";
 import { identityCommand } from "./aws/cli.js";
 import { roleVerificationStack } from "./aws/roleVerificationStack.js";
@@ -62,6 +63,13 @@ export const exampleCommands = Command.make("nomoss").pipe(
     Command.make("state-machine").pipe(
       Command.withDescription("Deploy a workflow with its own IAM role"),
       withStackCommands(stateMachineStack),
+      Command.provide(awsRuntime),
+    ),
+    Command.make("appsync-notes").pipe(
+      Command.withDescription(
+        "Deploy a notes API with Cognito author and reviewer access",
+      ),
+      withStackCommands(notesStack),
       Command.provide(awsRuntime),
     ),
     Command.make("items-api").pipe(

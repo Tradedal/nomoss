@@ -18,7 +18,7 @@ The Queue batch covers settings, saved identity, tags, propagation, and confirme
 
 CloudFormation supplies property and identity rules. Smithy supplies operation contracts and execution traits. Record the source for each mapping. Use existing metadata APIs and reviewed configuration for choices the sources cannot express.
 
-Generate declarations for commonly used AWS resources in batches. Add native management in the order applications need it. Establish a basic lifecycle with a real stack workflow before claiming deployment coverage, then expand the recorded coverage as the stack supports more properties, relationships, and recovery cases.
+Generate every AWS declaration in the pinned regional catalog and retain the declarations based on SDK requests. Verify deployment support separately through stack workflows.
 
 Reuse the Effect Layer graph, native schema compilation, and AST emission. Verify source checksums and expected values before corrections. Reject invalid schemas and unresolved lifecycle mappings before publishing affected operations. Preserve import diagnostics beside their definitions.
 
@@ -44,7 +44,7 @@ Reuse the Effect Layer graph, native schema compilation, and AST emission. Verif
 
 - [x] API Gateway Route and Model use one definition pattern for native create, read, update, and removal. The route case verifies that a target change keeps the saved route ID and that teardown leaves the sibling route active. The model case covers a workflow the route case cannot prove: it changes a WebSocket validation document, reads the revised object at the original model ID, and removes the model from AWS and saved state. [Direct lifecycle](../providers/aws/management/directResourceLifecycle.ts) · [Live cases](../tests/aws/native/apigatewayv2/)
 
-- [x] The declaration generator exposes 168 AWS resource types across 28 services, including the full pinned AppSync, Systems Manager, and EventBridge catalogs. It retains nested replacement rules such as the starting position of a DynamoDB stream in an EventBridge Pipe. The management registry continues to list the resources with native lifecycles. [Declaration manifest](../tools/awsServiceResources/sources/resources.json) · [Coverage reference](../docs/providers/aws-resource-coverage.md)
+- [x] On `feat/aws-efs`, the [generator](../tools/awsServiceResources/README.md) compiled 1,623 CloudFormation declarations and 14 SDK declarations. A second build produced identical files. The generator guard, 11 planner and output resolver tests and the project type check passed. The [management tracker](dev-attempts_aws-resource-management-repair.md#whole-service-development-workflow) records the service policies and local integration into `dev`.
 
 ## Tasks
 

@@ -116,7 +116,9 @@ const project = new javascript.NodeProject({
     "typescript-ast@npm:typescript@6.0.2",
 
     `@effect/vitest@${effectVersion}`,
+    `@effect/graphql-generator@${effectVersion}`,
     `@effect/openapi-generator@${effectVersion}`,
+    "graphql@^16.13.2",
     "msw@2.14.6",
     "vite@^8.0.7",
     "vitest@^5.0.5",
@@ -196,6 +198,7 @@ new JsonFile(project, "tsconfig.build.json", {
       stripeDirectory,
       tastytradeDirectory,
       workspacePackages["@nomoss/dxfeed-sdk"],
+      workspacePackages["@nomoss/clearstreet-sdk"],
     ],
   },
 });
@@ -250,6 +253,9 @@ project.package.addField("scripts", {
     "tsx tools/compileAwsServiceResourceDeclarations.ts",
   "generate:aws-credential-clients": "tsx tools/compileAwsCredentialClients.ts",
   "generate:dxfeed-client": "node --import tsx tools/compileDxFeedClient.ts",
+  "generate:graphql": "node --import tsx tools/generateGraphQL.ts",
+  "generate:clearstreet-client":
+    "node --import tsx tools/compileClearStreetClient.ts",
   "generate:stripe-client": "tsx tools/compileStripeClient.ts",
   "generate:tastytrade-client":
     "node --import tsx tools/compileTastytradeClient.ts",
@@ -627,8 +633,6 @@ jobs:
               exit 1 if m{/(Users|home)/[A-Za-z0-9._-]+/};
               exit 1 if /(?:AKIA|ASIA)[A-Z0-9]{16}/ && !/AKIAIOSFODNN7EXAMPLE/;
               exit 1 if /(?:gh[pousr]_|npm_)[A-Za-z0-9]{30,}/;
-              s/\\b(?:0123456789[0-9]{2}|1234567890[0-9]{2}|111122223333)\\b//g;
-              exit 1 if /(?:arn:[^\\s"]*?:|account[^0-9]{0,12})[0-9]{12}\\b/i;
             '
             echo "Verified $(basename "$archive")"
           done

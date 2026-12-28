@@ -2,8 +2,14 @@ import { assert, it } from "@effect/vitest";
 import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
 import { Effect } from "effect";
 import { AWSSubnet } from "../../../../providers/aws/generated/resources/ec2/subnet.js";
+import {
+  AWSVolumeAttachment,
+  AWSVolumeAttachmentResourceSchema,
+} from "../../../../providers/aws/generated/resources/ec2/volumeattachment.js";
 import { AWSVPC } from "../../../../providers/aws/generated/resources/ec2/vpc.js";
+import { ResourceNodeSchema } from "../../../../src/core/resource/model.js";
 import { ResourceStackOperations } from "../../../../src/core/stack/resourceStackOperations.js";
+import { ResourceStateStore } from "../../../../src/core/state/stateStore.js";
 import {
   AwsResponseFixture,
   awsResourceTestLayer,
@@ -12,6 +18,47 @@ import {
 const initialVpc = "10.78.0.0/16";
 const initialSubnet = "10.78.1.0/24";
 const overlappingSubnet = "10.78.1.0/25";
+
+it.effect(
+  "Changing the device on the same instance plans to detach the volume before reattaching it",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const state = yield* ResourceStateStore;
+      const name = "change-volume-device";
+      const logicalId = "DataDisk";
+      const identity = {
+        VolumeId: "vol-0123456789abcdef0",
+        InstanceId: "i-0123456789abcdef0",
+      };
+      const attached = ResourceNodeSchema.make({
+        key: { logicalId },
+        schema: AWSVolumeAttachmentResourceSchema,
+        props: { ...identity, Device: "/dev/sdf" },
+        outputs: identity,
+      });
+
+      yield* state.saveResources(name, [attached]);
+
+      const revised = yield* stacks.Stack(
+        name,
+        AWSVolumeAttachment({
+          logicalId,
+          props: { ...identity, Device: "/dev/sdg" },
+        }).pipe(Effect.map((attachment) => () => attachment.VolumeId)),
+      );
+      const { plan } = yield* stacks.planPrepared(revised);
+
+      const replacement = yield* Effect.fromNullishOr(
+        plan.createOrUpdate.flat().find((action) => action._tag === "Replace"),
+      );
+
+      assert.deepStrictEqual(
+        replacement.operations.map(({ _tag }) => _tag),
+        ["Destroy", "Create"],
+      );
+    }).pipe(Effect.provide(awsResourceTestLayer)),
+);
 
 /** The network declaration passes the VPC resource to the subnet so the stack resolves the provider ID. */
 const declareNetwork = Effect.fn("Ec2Replacement.declareNetwork")(function* (
