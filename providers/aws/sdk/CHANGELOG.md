@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.0.19-dev](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.18-dev...aws-sdk-v0.0.19-dev) (2026-12-28)
+
+
+### Features
+
+* **aws-sdk:** convert DynamoDB items and stream images to TypeScript documents ([eafe963](https://github.com/Tradedal/nomoss/commit/eafe963f47f589c3efd248f23d3d4e722327aebc))
+* **aws:** deploy AppSync APIs and manage Cognito access to notes ([b379daf](https://github.com/Tradedal/nomoss/commit/b379daffdc7db7b60b9d18bf1a0a0792187636c7))
+* generate regional AWS declarations and deploy AppSync, EFS and scaling workflows ([309b5a6](https://github.com/Tradedal/nomoss/commit/309b5a623a10d8d62883cf5c09d32b69819a44e0))
+
 ## [0.0.18-dev](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.15-dev...aws-sdk-v0.0.18-dev) (2026-12-27)
 
 Kinesis shard subscriptions use the account in the consumer ARN. S3 Control accepts both empty success responses for access point policies and tags. CloudWatch Logs clients can follow pages when they list account policies and saved queries.
