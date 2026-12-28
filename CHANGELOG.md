@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.0.18 (unreleased)
+
+### AppSync and GraphQL
+
+Nomoss now deploys AppSync GraphQL APIs with their schemas, data sources and resolvers. Applications can use the same schema to generate a typed Effect client and pass the deployed API URL directly to that client.
+
+Resolvers can use the caller's Cognito identity to control access to individual records. For example, a reviewer can read another author's note while only the author can edit it.
+
+Stacks can also combine several GraphQL APIs into a merged API and publish events to subscribers through AppSync Events.
+
+### Stack deployments
+
+Nomoss now checks whether a change inside an array requires resource replacement. For example, changing the version of a Systems Manager Quick Setup definition replaces the configuration manager. Changing a parameter updates it in place.
+
+### AWS provider
+
+- Stacks can launch EC2 instances with persistent EBS volumes. Changing the device name replaces the attachment and keeps the instance and volume intact.
+- Stacks can assign a custom network ACL to a subnet and manage inbound and outbound rules separately. Removing the association restores the subnet's default ACL.
+- Stacks can configure EFS replication. The destination file system remains available after replication ends.
+- Application Auto Scaling can adjust capacity on a schedule or in response to demand. Nomoss reports a conflict if a schedule or policy outside the stack still depends on a target you want to remove.
+- Stacks can archive events from a custom EventBridge bus and schedule deliveries to a target. Kinesis consumers keep their registrations when you change stream retention.
+- CloudWatch can send selected metrics through Firehose to S3. Stacks can also configure anomaly detection and save Logs Insights queries.
+- Stacks can configure RDS proxy connection pools and register databases. Removing the registrations preserves the proxy's default target group.
+- Athena workgroups now support saved queries and prepared statements. Changing the SQL replaces a saved query and updates a prepared statement in place.
+
+### AWS SDK
+
+Set `retryMode` to `"adaptive"` to slow requests from a client when AWS throttles it. Other clients continue at their own rates. Standard retries remain the default.
+
+- Kinesis shard subscriptions now use the account in the consumer ARN. The Node.js transport verifies HTTP/2 before it sends the signed request.
+- Fixed a decoding error when AppSync returns an empty tag map for an Event API, channel namespace or custom domain.
+- The CloudWatch Logs client can now retrieve subsequent pages of account policies and saved query definitions.
+
+### Clear Street SDK
+
+The new `@nomoss/clearstreet-sdk` lets Effect applications submit orders and stream option quotes through the Clear Street Trading API. Applications can compare contracts across expiration dates using the bid, ask and multiplier for each contract.
+
 ## [0.0.17](https://github.com/Tradedal/nomoss/compare/v0.0.16...v0.0.17) (2026-12-26)
 
 ### dxFeed SDK
