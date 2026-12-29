@@ -1,13 +1,14 @@
 # Changelog
 
-## [0.0.19-dev](https://github.com/Tradedal/nomoss/compare/v0.0.18...v0.0.19-dev) (2026-12-29)
+## [0.0.19](https://github.com/Tradedal/nomoss/compare/v0.0.18...v0.0.19) (2026-12-29)
 
+### Adopt existing resources
 
-### Features
+When you adopt a resource that refers to another resource in the stack, Nomoss resolves the reference before it compares the declaration with the live resource.
 
-* **aws:** adopt and manage AWS Organizations accounts, units and policies ([307f90a](https://github.com/Tradedal/nomoss/commit/307f90ad3f19bfde35dc86f93b266e7c014b83d8))
-* **aws:** manage organization access and account budgets ([ddb9c9d](https://github.com/Tradedal/nomoss/commit/ddb9c9da22615cad3e66ad02b8cf7653e57e058b))
-* **aws:** promote Organizations, account access, budgets and DynamoDB support ([b224b19](https://github.com/Tradedal/nomoss/commit/b224b195c87a03199eb645dc0a5d6a837f2dbbea))
+### Resume interrupted AWS deployments
+
+AWS can accept a request to create an account or change an IAM Identity Center assignment before the deployment finishes. Nomoss saves the request ID in stack state. If the deployment stops after that point, run apply again. Nomoss checks the original request before it decides what work remains.
 
 ## [0.0.18](https://github.com/Tradedal/nomoss/compare/v0.0.17...v0.0.18) (2026-12-28)
 

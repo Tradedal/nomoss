@@ -1,13 +1,14 @@
 # Changelog
 
-## [0.0.19-dev](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.18...aws-sdk-v0.0.19-dev) (2026-12-29)
+## [0.0.19](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.18...aws-sdk-v0.0.19) (2026-12-29)
 
+### DynamoDB documents
 
-### Features
+Use `dynamoDbDocument()` from `@nomoss/aws-sdk/dynamodb/utils` to convert a TypeScript document to a DynamoDB item with `Schema.encodeEffect`. Use `Schema.decodeEffect` with the same codec to read an item or either image from a DynamoDB Streams record. If a value is unsupported, the schema error identifies the field.
 
-* **aws-sdk:** convert DynamoDB items and stream images to TypeScript documents ([84a7e9f](https://github.com/Tradedal/nomoss/commit/84a7e9ff96d9703457dd017e4adf2533ea1b9727))
-* **aws:** manage organization access and account budgets ([ddb9c9d](https://github.com/Tradedal/nomoss/commit/ddb9c9da22615cad3e66ad02b8cf7653e57e058b))
-* **aws:** promote Organizations, account access, budgets and DynamoDB support ([b224b19](https://github.com/Tradedal/nomoss/commit/b224b195c87a03199eb645dc0a5d6a837f2dbbea))
+### AWS response handling
+
+The Organizations client now reads policy ARNs correctly. The IAM Identity Center client accepts an empty inline policy when a permission set has none.
 
 ## [0.0.18](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.17...aws-sdk-v0.0.18) (2026-12-28)
 

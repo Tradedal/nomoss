@@ -1,13 +1,20 @@
 # Changelog
 
-## [0.0.19-dev](https://github.com/Tradedal/nomoss/compare/aws-provider-v0.0.17...aws-provider-v0.0.19-dev) (2026-12-29)
+## [0.0.18](https://github.com/Tradedal/nomoss/compare/aws-provider-v0.0.17...aws-provider-v0.0.18) (2026-12-29)
 
+### AWS Organizations
 
-### Features
+You can now manage an organization, its organizational units and accounts, and the policies attached to them. Before you move an account, call `previewMove(accountId, destinationId)` to compare the policies it inherits in each location. Stack teardown leaves the organization and its accounts intact.
 
-* **aws:** adopt and manage AWS Organizations accounts, units and policies ([307f90a](https://github.com/Tradedal/nomoss/commit/307f90ad3f19bfde35dc86f93b266e7c014b83d8))
-* **aws:** manage organization access and account budgets ([ddb9c9d](https://github.com/Tradedal/nomoss/commit/ddb9c9da22615cad3e66ad02b8cf7653e57e058b))
-* **aws:** promote Organizations, account access, budgets and DynamoDB support ([b224b19](https://github.com/Tradedal/nomoss/commit/b224b195c87a03199eb645dc0a5d6a837f2dbbea))
+### IAM Identity Center
+
+Declare a permission set once and reference it in each account assignment. When you change its policies, Nomoss provisions the updated permission set in the accounts that use it.
+
+If a deployment stops after Nomoss saves an account creation or assignment request ID, the next apply resumes the status check for that request.
+
+### AWS Budgets
+
+Set a monthly cost limit and send alerts to an SNS topic. You can change the limit on the existing budget. To change the notifications or subscribers, give the replacement budget a new name.
 
 ## [0.0.17](https://github.com/Tradedal/nomoss/compare/aws-provider-v0.0.16...aws-provider-v0.0.17) (2026-12-28)
 
