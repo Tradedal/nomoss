@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.0.19-dev](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.18...aws-sdk-v0.0.19-dev) (2026-12-29)
+
+
+### Features
+
+* **aws-sdk:** convert DynamoDB items and stream images to TypeScript documents ([84a7e9f](https://github.com/Tradedal/nomoss/commit/84a7e9ff96d9703457dd017e4adf2533ea1b9727))
+* **aws:** manage organization access and account budgets ([ddb9c9d](https://github.com/Tradedal/nomoss/commit/ddb9c9da22615cad3e66ad02b8cf7653e57e058b))
+* **aws:** promote Organizations, account access, budgets and DynamoDB support ([b224b19](https://github.com/Tradedal/nomoss/commit/b224b195c87a03199eb645dc0a5d6a837f2dbbea))
+
 ## [0.0.18](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.17...aws-sdk-v0.0.18) (2026-12-28)
 
 The AppSync client now accepts empty tag maps on Event APIs, channel namespaces and custom domains. Kinesis shard subscriptions use the account in the consumer ARN. S3 Control now accepts empty success responses for access point policies and tags.

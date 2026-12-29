@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.0.19-dev](https://github.com/Tradedal/nomoss/compare/v0.0.18...v0.0.19-dev) (2026-12-29)
+
+
+### Features
+
+* **aws:** adopt and manage AWS Organizations accounts, units and policies ([307f90a](https://github.com/Tradedal/nomoss/commit/307f90ad3f19bfde35dc86f93b266e7c014b83d8))
+* **aws:** manage organization access and account budgets ([ddb9c9d](https://github.com/Tradedal/nomoss/commit/ddb9c9da22615cad3e66ad02b8cf7653e57e058b))
+* **aws:** promote Organizations, account access, budgets and DynamoDB support ([b224b19](https://github.com/Tradedal/nomoss/commit/b224b195c87a03199eb645dc0a5d6a837f2dbbea))
+
 ## [0.0.18](https://github.com/Tradedal/nomoss/compare/v0.0.17...v0.0.18) (2026-12-28)
 
 ### AppSync and GraphQL
