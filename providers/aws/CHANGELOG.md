@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.0.18](https://github.com/Tradedal/nomoss/compare/aws-provider-v0.0.17...aws-provider-v0.0.18) (2026-12-29)
+
+### AWS Organizations
+
+You can now manage an organization, its organizational units and accounts, and the policies attached to them. Before you move an account, call `previewMove(accountId, destinationId)` to compare the policies it inherits in each location. Stack teardown leaves the organization and its accounts intact.
+
+### IAM Identity Center
+
+Declare a permission set once and reference it in each account assignment. When you change its policies, Nomoss provisions the updated permission set in the accounts that use it.
+
+If a deployment stops after Nomoss saves an account creation or assignment request ID, the next apply resumes the status check for that request.
+
+### AWS Budgets
+
+Set a monthly cost limit and send alerts to an SNS topic. You can change the limit on the existing budget. To change the notifications or subscribers, give the replacement budget a new name.
+
 ## [0.0.17](https://github.com/Tradedal/nomoss/compare/aws-provider-v0.0.16...aws-provider-v0.0.17) (2026-12-28)
 
 Nomoss now deploys AppSync GraphQL APIs with their schemas, data sources and resolvers. Nomoss waits for AppSync to compile the schema before it attaches the field resolvers.

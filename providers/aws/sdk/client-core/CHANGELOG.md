@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.18](https://github.com/Tradedal/nomoss/compare/aws-sdk-core-v0.0.17...aws-sdk-core-v0.0.18) (2026-12-29)
+
+AWS sometimes returns HTTP 400 when it throttles a request. In both standard and adaptive retry modes, the SDK now recognizes throttling by the AWS error name and retries the request within the configured attempt limit.
+
 ## [0.0.17](https://github.com/Tradedal/nomoss/compare/aws-sdk-core-v0.0.16...aws-sdk-core-v0.0.17) (2026-12-28)
 
 Set `retryMode` to `"adaptive"` to slow down a client after AWS throttles its requests. Successful requests gradually restore that client's rate. Other clients keep their own rates. Standard retries remain the default.

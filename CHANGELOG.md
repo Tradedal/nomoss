@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.0.19](https://github.com/Tradedal/nomoss/compare/v0.0.18...v0.0.19) (2026-12-29)
+
+### Adopt existing resources
+
+When you adopt a resource that refers to another resource in the stack, Nomoss resolves the reference before it compares the declaration with the live resource.
+
+### Resume interrupted AWS deployments
+
+AWS can accept a request to create an account or change an IAM Identity Center assignment before the deployment finishes. Nomoss saves the request ID in stack state. If the deployment stops after that point, run apply again. Nomoss checks the original request before it decides what work remains.
+
 ## [0.0.18](https://github.com/Tradedal/nomoss/compare/v0.0.17...v0.0.18) (2026-12-28)
 
 ### AppSync and GraphQL

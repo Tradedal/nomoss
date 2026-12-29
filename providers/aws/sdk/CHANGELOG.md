@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.0.19](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.18...aws-sdk-v0.0.19) (2026-12-29)
+
+### DynamoDB documents
+
+Use `dynamoDbDocument()` from `@nomoss/aws-sdk/dynamodb/utils` to convert a TypeScript document to a DynamoDB item with `Schema.encodeEffect`. Use `Schema.decodeEffect` with the same codec to read an item or either image from a DynamoDB Streams record. If a value is unsupported, the schema error identifies the field.
+
+### AWS response handling
+
+The Organizations client now reads policy ARNs correctly. The IAM Identity Center client accepts an empty inline policy when a permission set has none.
+
 ## [0.0.18](https://github.com/Tradedal/nomoss/compare/aws-sdk-v0.0.17...aws-sdk-v0.0.18) (2026-12-28)
 
 The AppSync client now accepts empty tag maps on Event APIs, channel namespaces and custom domains. Kinesis shard subscriptions use the account in the consumer ARN. S3 Control now accepts empty success responses for access point policies and tags.
