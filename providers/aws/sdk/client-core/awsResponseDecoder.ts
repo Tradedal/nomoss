@@ -130,12 +130,15 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
        * The decodeError method reads the response once. A recognized code
        * selects the generated error schema; invalid modeled members fail
        * validation. The returned AWS rejection carries the status and retry
-       * hint for the caller's retry policy.
+       * hint for the caller's retry policy. AWS may return a named throttle
+       * with HTTP 400 and no retryable trait. Standard and adaptive retry
+       * policies both need to recognize that rejection.
        *
        * REST JSON treats a null optional member as absent in an error body
        * just as it does in a successful response.
        *
        * @see Effect HttpIncomingMessage.text and Schema.decodeEffect.
+       * @see ../../../../refs/smithy-typescript/packages/core/src/submodules/retry/service-error-classification/service-error-classification.ts (isThrottlingError)
        * @see ../../../../refs/smithy/smithy-aws-protocol-tests/model/restJson1/json-structs.smithy (RestJsonDoesntDeserializeNullStructureValues)
        */
       const decodeError = Effect.fn("AwsResponseDecoder.decodeError")(
@@ -143,7 +146,6 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
           service: AwsServiceDefinition,
           operation: AwsHttpOperation,
           response: HttpClientResponse.HttpClientResponse,
-          adaptive = false,
         ) {
           // The RPC v2 error decoder reads a body only when the response
           // confirms the requested protocol. The absolute shape ID in __type
@@ -263,15 +265,14 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
           });
 
           const throttling =
-            adaptive &&
-            (response.status === 429 ||
-              isThrottlingCode(code) ||
-              Option.exists(
-                modeled,
-                (error) =>
-                  error.retryable?.throttling === true ||
-                  isThrottlingCode(error.name),
-              ));
+            response.status === 429 ||
+            isThrottlingCode(code) ||
+            Option.exists(
+              modeled,
+              (error) =>
+                error.retryable?.throttling === true ||
+                isThrottlingCode(error.name),
+            );
 
           const rejection: AwsServiceError = new AwsServiceError({
             service: service.service,
@@ -302,7 +303,6 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
             retryable:
               throttling ||
               response.status === 408 ||
-              response.status === 429 ||
               response.status >= 500 ||
               Option.exists(modeled, (error) => error.retryable !== null),
           });

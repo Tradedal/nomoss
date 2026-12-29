@@ -17,8 +17,10 @@ import {
   Semaphore,
 } from "effect";
 import type { ResourceKey } from "../resource/model.js";
-import type { ResourceCommandFailure } from "../resource/resourceCommandPolicy.js";
-import { ResourceGraphStore } from "../resource/resourceGraphStore.js";
+import {
+  type AdoptionReader,
+  ResourceGraphStore,
+} from "../resource/resourceGraphStore.js";
 import { ResourceStateStore } from "../state/stateStore.js";
 import { ResourceStackName } from "./resourceStackDefinition.js";
 import {
@@ -139,17 +141,19 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
         graph.addDependency(source, target, { kind: "prerequisite", reason });
 
       /**
-       * The requireAdoption method lets a stack take over an existing resource. A supplied
-       * reader must return the identifying output fields and any other outputs
-       * needed for subsequent management. Without a reader the resource policy
-       * handles the claim, including any provider-specific ownership checks.
+       * Call requireAdoption to claim an existing resource by its identifying
+       * outputs. A reader must return those fields and the outputs that other
+       * resources need. Pass a function when the provider checks properties
+       * that depend on another resource. It receives the resolved request with
+       * the selected identity on adoption and the saved record on reconciliation.
+       * The resource policy handles the claim when the caller omits the reader.
        *
        * @see ../resource/resourceGraphStore.ts (requireAdoption)
        */
       const requireAdoption = (
         key: ResourceKey,
         identity: Schema.JsonObject,
-        read?: Effect.Effect<Schema.JsonObject, ResourceCommandFailure>,
+        read?: AdoptionReader,
       ) => graph.requireAdoption(key, identity, read);
 
       const records = yield* Ref.make<

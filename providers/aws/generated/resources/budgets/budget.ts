@@ -9,6 +9,7 @@ import {
   type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -114,7 +115,27 @@ const BudgetData = Schema.Struct({
 }).annotate({ identifier: "BudgetData" });
 
 const Subscriber = Schema.Struct({
-  Address: Schema.String,
+  Address: Schema.Union([
+    Schema.Union([
+      ResourceReferenceSchema(
+        Schema.Struct({
+          provider: Schema.Literal("aws"),
+          service: Schema.Literal("sns"),
+          resource: Schema.Literal("topic"),
+        }),
+        {
+          value: null,
+          outputs: [
+            {
+              source: ["TopicArn"],
+              target: [],
+            },
+          ],
+        },
+      ).annotate({ expected: "ResourceEntity" }),
+    ]),
+    Schema.String,
+  ]),
   SubscriptionType: Schema.String,
 }).annotate({ identifier: "Subscriber" });
 
@@ -130,14 +151,12 @@ const NotificationWithSubscribers = Schema.Struct({
   Notification: Notification,
 }).annotate({ identifier: "NotificationWithSubscribers" });
 
-const ResourceInputItems_3 = Schema.Array(NotificationWithSubscribers);
-
 const ResourceTag = Schema.Struct({
   Value: Schema.optionalKey(Schema.String),
   Key: Schema.String,
 }).annotate({ identifier: "ResourceTag" });
 
-const ResourceInputItems_4 = Schema.Array(ResourceTag);
+const ResourceInputItems_3 = Schema.Array(ResourceTag);
 
 const Expression_2 = Schema.Struct({
   Not: Schema.optionalKey(
@@ -183,6 +202,16 @@ const BudgetData_1 = Schema.Struct({
   BudgetName: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "BudgetData_1" });
 
+const Subscriber_1 = Schema.Struct({
+  Address: Schema.String,
+  SubscriptionType: Schema.String,
+}).annotate({ identifier: "Subscriber_1" });
+
+const NotificationWithSubscribers_1 = Schema.Struct({
+  Subscribers: Schema.Array(Subscriber_1),
+  Notification: Notification,
+}).annotate({ identifier: "NotificationWithSubscribers_1" });
+
 export type AWSBudgetProps = typeof AWSBudgetPropsSchema.Type;
 
 export const AWSBudgetResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -201,8 +230,10 @@ export const AWSBudgetResourceSchema = ResourceSchemaAnnotationSchema.make({
 export const AWSBudgetPropsSchema = annotateResourceSchema(
   Schema.Struct({
     Budget: BudgetData,
-    NotificationsWithSubscribers: Schema.optionalKey(ResourceInputItems_3),
-    ResourceTags: Schema.optionalKey(ResourceInputItems_4),
+    NotificationsWithSubscribers: Schema.optionalKey(
+      Schema.Array(NotificationWithSubscribers),
+    ),
+    ResourceTags: Schema.optionalKey(ResourceInputItems_3),
   }),
   AWSBudgetResourceSchema,
 );
@@ -217,8 +248,10 @@ export type AWSBudgetRequest = typeof AWSBudgetRequestSchema.Type;
 
 export const AWSBudgetRequestSchema = Schema.Struct({
   Budget: BudgetData_1,
-  NotificationsWithSubscribers: Schema.optionalKey(ResourceInputItems_3),
-  ResourceTags: Schema.optionalKey(ResourceInputItems_4),
+  NotificationsWithSubscribers: Schema.optionalKey(
+    Schema.Array(NotificationWithSubscribers_1),
+  ),
+  ResourceTags: Schema.optionalKey(ResourceInputItems_3),
 });
 
 /**
@@ -407,7 +440,13 @@ type BudgetData = {
 };
 
 type Subscriber = {
-  readonly Address: string;
+  readonly Address:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "sns";
+        readonly resource: "topic";
+      }>
+    | string;
   readonly SubscriptionType: string;
 };
 
@@ -423,15 +462,12 @@ type NotificationWithSubscribers = {
   readonly Notification: Notification;
 };
 
-type ResourceInputItems_3 =
-  globalThis.ReadonlyArray<NotificationWithSubscribers>;
-
 type ResourceTag = {
   readonly Value?: string;
   readonly Key: string;
 };
 
-type ResourceInputItems_4 = globalThis.ReadonlyArray<ResourceTag>;
+type ResourceInputItems_3 = globalThis.ReadonlyArray<ResourceTag>;
 
 type Expression_2 = {
   readonly Not?: Expression_2;
@@ -459,4 +495,14 @@ type BudgetData_1 = {
   readonly TimeUnit: string;
   readonly FilterExpression?: Expression_2;
   readonly BudgetName?: string;
+};
+
+type Subscriber_1 = {
+  readonly Address: string;
+  readonly SubscriptionType: string;
+};
+
+type NotificationWithSubscribers_1 = {
+  readonly Subscribers: globalThis.ReadonlyArray<Subscriber_1>;
+  readonly Notification: Notification;
 };
