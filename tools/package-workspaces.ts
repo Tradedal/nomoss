@@ -165,6 +165,7 @@ export const configureWorkspaces = (
     entries: {
       ".": "index",
       "./rest-xml-codecs": "awsRestXmlCodecs",
+      "./dynamodb/utils": "awsDynamoDbDocument",
       ...awsEntries,
     },
     sources: ["*.ts", "generated/clients/**/*.ts"],

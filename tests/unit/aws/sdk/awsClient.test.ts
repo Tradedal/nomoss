@@ -19,6 +19,7 @@ import { makeVerifySession } from "@nomoss/aws-sdk/codecatalyst";
 import { makeCognitoIdentityClient } from "@nomoss/aws-sdk/cognito-identity";
 import { makeSendApiAsset } from "@nomoss/aws-sdk/dataexchange";
 import { makeIAMClient } from "@nomoss/aws-sdk/iam";
+import { makeOrganizationsClient } from "@nomoss/aws-sdk/organizations";
 import { makeS3Client } from "@nomoss/aws-sdk/s3";
 import { awsClientLayer } from "@nomoss/aws-sdk-core";
 import {
@@ -399,6 +400,52 @@ it.effect(
 
       expect(attempts).toHaveLength(8);
       expect(attempts[1]).toBeGreaterThanOrEqual(4000);
+    }).pipe(Effect.provideServiceEffect(Clock.Clock, retryClock)),
+);
+
+it.effect(
+  "Organization policy inventory recovers from an AWS HTTP 400 throttle",
+  () =>
+    Effect.gen(function* () {
+      const requests = yield* Ref.make(0);
+      const policy = {
+        Id: "p-abcdefgh",
+        Arn: "arn:aws:organizations::123456789012:policy/o-exampleorgid/service_control_policy/p-abcdefgh",
+        Name: "AccountRestrictions",
+        Type: "SERVICE_CONTROL_POLICY",
+        AwsManaged: false,
+      };
+      const http = HttpClient.make((request) =>
+        Ref.updateAndGet(requests, (count) => count + 1).pipe(
+          Effect.map((count) =>
+            Match.value(count).pipe(
+              Match.when(1, () =>
+                Response.json(
+                  { __type: "TooManyRequestsException", message: "slow down" },
+                  { status: 400 },
+                ),
+              ),
+              Match.orElse(() => Response.json({ Policies: [policy] })),
+            ),
+          ),
+          Effect.map((response) =>
+            HttpClientResponse.fromWeb(request, response),
+          ),
+        ),
+      );
+      const runtime = awsClientLayer.pipe(
+        Layer.provide(previewConfiguration),
+        Layer.provide(Layer.succeed(HttpClient.HttpClient, http)),
+      );
+      const client = yield* makeOrganizationsClient.pipe(
+        Effect.provide(runtime),
+      );
+
+      const result = yield* client.listPolicies({
+        Filter: "SERVICE_CONTROL_POLICY",
+      });
+
+      expect(result.Policies).toEqual([policy]);
     }).pipe(Effect.provideServiceEffect(Clock.Clock, retryClock)),
 );
 

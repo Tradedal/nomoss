@@ -9,19 +9,20 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("[\\s\\S]*", "u"),
+);
+
+const resourcePattern_2 = Schema.isPattern(
   new globalThis.RegExp(
     "^(r-[0-9a-z]{4,32})|(\\d{12})|(ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$",
     "u",
   ),
-);
-
-const resourcePattern_2 = Schema.isPattern(
-  new globalThis.RegExp("[\\s\\S]*", "u"),
 );
 
 const resourcePattern_3 = Schema.isPattern(
@@ -54,32 +55,25 @@ const ResourceInputAlternatives = Schema.Literals([
     "The type of policy to create. You can specify one of the following values: AISERVICES_OPT_OUT_POLICY, BACKUP_POLICY, BEDROCK_POLICY, CHATBOT_POLICY, DECLARATIVE_POLICY_EC2, INSPECTOR_POLICY, NETWORK_SECURITY_DIRECTOR_POLICY, RESOURCE_CONTROL_POLICY, S3_POLICY, SECURITYHUB_POLICY, SERVICE_CONTROL_POLICY, TAG_POLICY, UPGRADE_ROLLOUT_POLICY",
 });
 
-const ResourceInputItems = Schema.Array(Schema.String.check(resourcePattern_1))
-  .annotate({
-    description:
-      "List of unique identifiers (IDs) of the root, OU, or account that you want to attach the policy to",
-  })
-  .check(Schema.isUnique());
-
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description: "The key identifier, or name, of the tag.",
   }).check(
     Schema.isMinLength(1),
     Schema.isMaxCodePoints(128),
-    resourcePattern_2,
+    resourcePattern_1,
   ),
   Value: Schema.String.annotate({
     description:
       "The string value that's associated with the key of the tag. You can set the value of a tag to an empty string, but you can't set the value of a tag to null.",
-  }).check(Schema.isMaxCodePoints(256), resourcePattern_2),
+  }).check(Schema.isMaxCodePoints(256), resourcePattern_1),
 }).annotate({
   description:
     "A custom key-value pair associated with a resource within your organization.",
   identifier: "Tag",
 });
 
-const ResourceInputItems_1 = Schema.Array(Tag)
+const ResourceInputItems = Schema.Array(Tag)
   .annotate({
     description:
       "A list of tags that you want to attach to the newly created policy. For each tag in the list, you must specify both a tag key and a value. You can set the value to an empty string, but you can't set it to null.",
@@ -106,7 +100,7 @@ export const AWSPolicyPropsSchema = annotateResourceSchema(
     Name: Schema.String.annotate({ description: "Name of the Policy" }).check(
       Schema.isMinLength(1),
       Schema.isMaxCodePoints(128),
-      resourcePattern_2,
+      resourcePattern_1,
     ),
     Type: ResourceInputAlternatives,
     Content: Schema.Union([
@@ -114,7 +108,7 @@ export const AWSPolicyPropsSchema = annotateResourceSchema(
       Schema.String.check(
         Schema.isMinLength(1),
         Schema.isMaxCodePoints(1000000),
-        resourcePattern_2,
+        resourcePattern_1,
       ),
     ]).annotate({
       description:
@@ -123,10 +117,71 @@ export const AWSPolicyPropsSchema = annotateResourceSchema(
     Description: Schema.optionalKey(
       Schema.String.annotate({
         description: "Human readable description of the policy",
-      }).check(Schema.isMaxCodePoints(512), resourcePattern_2),
+      }).check(Schema.isMaxCodePoints(512), resourcePattern_1),
     ),
-    TargetIds: Schema.optionalKey(ResourceInputItems),
-    Tags: Schema.optionalKey(ResourceInputItems_1),
+    TargetIds: Schema.optionalKey(
+      Schema.Array(
+        Schema.Union([
+          Schema.Union([
+            ResourceReferenceSchema(
+              Schema.Struct({
+                provider: Schema.Literal("aws"),
+                service: Schema.Literal("organizations"),
+                resource: Schema.Literal("organization"),
+              }),
+              {
+                value: null,
+                outputs: [
+                  {
+                    source: ["RootId"],
+                    target: [],
+                  },
+                ],
+              },
+            ).annotate({ expected: "ResourceEntity" }),
+            ResourceReferenceSchema(
+              Schema.Struct({
+                provider: Schema.Literal("aws"),
+                service: Schema.Literal("organizations"),
+                resource: Schema.Literal("organizationalunit"),
+              }),
+              {
+                value: null,
+                outputs: [
+                  {
+                    source: ["Id"],
+                    target: [],
+                  },
+                ],
+              },
+            ).annotate({ expected: "ResourceEntity" }),
+            ResourceReferenceSchema(
+              Schema.Struct({
+                provider: Schema.Literal("aws"),
+                service: Schema.Literal("organizations"),
+                resource: Schema.Literal("account"),
+              }),
+              {
+                value: null,
+                outputs: [
+                  {
+                    source: ["AccountId"],
+                    target: [],
+                  },
+                ],
+              },
+            ).annotate({ expected: "ResourceEntity" }),
+          ]),
+          Schema.String.check(resourcePattern_2),
+        ]),
+      )
+        .annotate({
+          description:
+            "List of unique identifiers (IDs) of the root, OU, or account that you want to attach the policy to",
+        })
+        .check(Schema.isUnique()),
+    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSPolicyResourceSchema,
 );
@@ -159,7 +214,7 @@ export const AWSPolicyRequestSchema = Schema.Struct({
   Name: Schema.String.annotate({ description: "Name of the Policy" }).check(
     Schema.isMinLength(1),
     Schema.isMaxCodePoints(128),
-    resourcePattern_2,
+    resourcePattern_1,
   ),
   Type: ResourceInputAlternatives,
   Content: Schema.Union([
@@ -170,7 +225,7 @@ export const AWSPolicyRequestSchema = Schema.Struct({
     Schema.String.check(
       Schema.isMinLength(1),
       Schema.isMaxCodePoints(1000000),
-      resourcePattern_2,
+      resourcePattern_1,
     ),
   ]).annotate({
     description:
@@ -179,10 +234,17 @@ export const AWSPolicyRequestSchema = Schema.Struct({
   Description: Schema.optionalKey(
     Schema.String.annotate({
       description: "Human readable description of the policy",
-    }).check(Schema.isMaxCodePoints(512), resourcePattern_2),
+    }).check(Schema.isMaxCodePoints(512), resourcePattern_1),
   ),
-  TargetIds: Schema.optionalKey(ResourceInputItems),
-  Tags: Schema.optionalKey(ResourceInputItems_1),
+  TargetIds: Schema.optionalKey(
+    Schema.Array(Schema.String.check(resourcePattern_2))
+      .annotate({
+        description:
+          "List of unique identifiers (IDs) of the root, OU, or account that you want to attach the policy to",
+      })
+      .check(Schema.isUnique()),
+  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
 });
 
 /**

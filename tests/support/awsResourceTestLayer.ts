@@ -39,9 +39,11 @@ import { makeAwsEcrResponseFixture } from "./awsEcrResponseFixture.js";
 import { makeAwsEfsResponseFixture } from "./awsEfsResponseFixture.js";
 import { makeAwsIamResponseFixture } from "./awsIamResponseFixture.js";
 import { makeAwsLambdaResponseFixture } from "./awsLambdaResponseFixture.js";
+import { makeAwsOrganizationsResponseFixture } from "./awsOrganizationsResponseFixture.js";
 import { makeAwsRdsResponseFixture } from "./awsRdsResponseFixture.js";
 import { makeAwsRoute53DomainResponseFixture } from "./awsRoute53DomainResponseFixture.js";
 import { makeAwsSqsResponseFixture } from "./awsSqsResponseFixture.js";
+import { makeIdentityCenterFixture } from "./identityCenterFixture.js";
 
 const account = "123456789012";
 
@@ -86,6 +88,8 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
       const ec2 = yield* makeAwsEc2ResponseFixture;
       const assets = yield* makeAwsBootstrapAssetFixture(account, region);
       const lambda = yield* makeAwsLambdaResponseFixture(region, assets);
+      const organizations = yield* makeAwsOrganizationsResponseFixture;
+      const identityCenter = yield* makeIdentityCenterFixture;
       const rds = yield* makeAwsRdsResponseFixture(account, region);
       const sqs = yield* makeAwsSqsResponseFixture(sqsOrigin, account);
       const ecr = yield* makeAwsEcrResponseFixture(account, region);
@@ -270,7 +274,10 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
                       const xml = new TextDecoder().decode(body.body);
                       return [
                         reply(xml, "second", 200),
-                        HashMap.set(entries, key, { xml, revision: "second" }),
+                        HashMap.set(entries, key, {
+                          xml,
+                          revision: "second",
+                        }),
                       ] as const;
                     },
                   ),
@@ -317,6 +324,24 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
               body: { _tag: "Uint8Array" },
             },
             ({ body, target }) => ecr.respond(target, body.body),
+          ),
+          Match.when(
+            {
+              origin: Match.is(
+                "https://sso.us-east-1.amazonaws.com",
+                "https://organizations.us-east-1.amazonaws.com",
+              ),
+              method: "POST",
+              path: "/",
+              body: { _tag: "Uint8Array" },
+            },
+            ({ origin, body, target }) =>
+              Match.value(origin).pipe(
+                Match.when("https://sso.us-east-1.amazonaws.com", () =>
+                  identityCenter.respond(target, body.body),
+                ),
+                Match.orElse(() => organizations(target, body.body)),
+              ),
           ),
           Match.when(
             { origin: `https://elasticfilesystem.${region}.amazonaws.com` },
@@ -389,6 +414,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
         http,
         bootstrapAssets: assets,
         route53Domains,
+        identityCenter,
         efs,
         rds,
         rejectNextModelRead: gateway.rejectNextModelRead,

@@ -283,6 +283,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
        * reconciliation. A replacement has its own provider identity.
        *
        * @see ../state/stateStore.ts (findResourceOwner)
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (isEffect)
        * @see ../../../refs/effect/packages/effect/src/Record.ts (isSubrecordBy)
        */
       const readSelection = Effect.fn("ResourceStackLifecycle.readSelection")(
@@ -291,6 +292,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
         ) {
           const { node } = command;
           const { logicalId } = node.key;
+
           const readers = yield* adoptionReaders;
           const selection = Option.all({
             reader: HashMap.get(readers, logicalId),
@@ -306,7 +308,20 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             onNone: () => policy.execute(command),
             onSome: ({ reader, identity }) =>
               Effect.gen(function* () {
-                const outputs = yield* reader;
+                const outputs = yield* Match.value(reader).pipe(
+                  Match.when(Effect.isEffect, (read) => read),
+                  Match.orElse((read) =>
+                    Match.value(command).pipe(
+                      Match.tag("Adopt", () =>
+                        model.withOutputs(node, identity),
+                      ),
+                      Match.tag("Read", () => Effect.succeed(node)),
+                      Match.exhaustive,
+                      Effect.flatMap(read),
+                    ),
+                  ),
+                );
+
                 yield* Effect.fail(
                   reject("The provider returned a different identity."),
                 ).pipe(
@@ -323,6 +338,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
                     node,
                     outputs,
                   );
+
                   return ResourceCommandResult.Observed({
                     observation: ResourceObservation.Present({
                       node: observed,
@@ -333,6 +349,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
 
                 const claim = Effect.fnUntraced(function* () {
                   const adopted = yield* model.withOutputs(node, outputs);
+
                   const creation = yield* ResourceCommandCreation.pipe(
                     Effect.flatMap(Effect.fromOption),
                   );
@@ -633,6 +650,12 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
                 stackName,
                 resolvedAction.node,
                 attempt,
+              ),
+            recordReceipt: (receipt: Schema.JsonObject) =>
+              stateStore.recordResourceCreateReceipt(
+                stackName,
+                resolvedAction.node,
+                receipt,
               ),
             record: (node: ResourceNode) =>
               stateStore.recordResourceCreation(stackName, node),

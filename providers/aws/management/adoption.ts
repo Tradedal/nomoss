@@ -1,4 +1,8 @@
 import {
+  AWSBudget,
+  type AWSBudgetProps,
+} from "@nomoss/aws-provider/resources/budgets/budget";
+import {
   AWSRepository,
   type AWSRepositoryProps,
 } from "@nomoss/aws-provider/resources/ecr/repository";
@@ -6,28 +10,51 @@ import {
   AWSHostedZone,
   type AWSHostedZoneProps,
 } from "@nomoss/aws-provider/resources/route53/hostedzone";
-import { AWSTopic } from "@nomoss/aws-provider/resources/sns/topic";
+import {
+  AWSSubscription,
+  type AWSSubscriptionProps,
+  AWSSubscriptionRequestSchema,
+} from "@nomoss/aws-provider/resources/sns/subscription";
+import {
+  AWSTopic,
+  type AWSTopicProps,
+  AWSTopicRequestSchema,
+} from "@nomoss/aws-provider/resources/sns/topic";
+import {
+  AWSTopicInlinePolicy,
+  type AWSTopicInlinePolicyProps,
+  AWSTopicInlinePolicyRequestSchema,
+} from "@nomoss/aws-provider/resources/sns/topicinlinepolicy";
 import {
   AWSQueue,
   type AWSQueueProps,
 } from "@nomoss/aws-provider/resources/sqs/queue";
+import { BudgetName } from "@nomoss/aws-sdk/budgets/schemas";
 import { makeDescribeRepositories } from "@nomoss/aws-sdk/ecr";
 import { OperationId } from "@nomoss/aws-sdk/route-53-domains/schemas";
-import { makeGetTopicAttributes } from "@nomoss/aws-sdk/sns";
+import {
+  makeGetSubscriptionAttributes,
+  makeGetTopicAttributes,
+} from "@nomoss/aws-sdk/sns";
 import { makeGetQueueAttributes, makeGetQueueUrl } from "@nomoss/aws-sdk/sqs";
 import { AwsArn, AwsArnFromString } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Data,
   Effect,
+  Match,
   Predicate,
   Record,
   Schema,
   Struct,
 } from "effect";
 import { ResourceStackOperations } from "nomoss/core";
+import { ResourceCommand } from "nomoss/core/resource/lifecycle";
+import { ResourceModel, type ResourceNode } from "nomoss/core/resource/model";
+import { ResourceCommandPolicy } from "nomoss/core/resource/resourceCommandPolicy";
 import { AwsEnvironment } from "../awsEnvironment.js";
 import { repositoryOutputs } from "./ecr/repositoryIdentity.js";
+import { policyDocument, policyEqual } from "./iam/policyDocument.js";
 import { domainSelection } from "./route53/domains.js";
 
 const registrarZoneSelection = domainSelection.pipe(
@@ -70,7 +97,7 @@ const target = Effect.fnUntraced(function* (service: string, selected: string) {
         address.partition === active.partition,
       () =>
         new AdoptionTargetMismatch({
-          message: `Expected a ${service} ARN in the active account, region and partition: ${arn}`,
+          message: `Expected a ${service} ARN in the active account, region and partition.`,
         }),
     ),
   );
@@ -84,32 +111,226 @@ const target = Effect.fnUntraced(function* (service: string, selected: string) {
  *
  * @see ../../../refs/aws-api-models/models/sns/service/2010-03-31/sns-2010-03-31.json (GetTopicAttributes)
  */
-export const adoptTopic = Effect.fn("adoptTopic")(function* (input: Selection) {
+export const adoptTopic = Effect.fn("adoptTopic")(function* (
+  input: Selection & {
+    readonly props?: Pick<AWSTopicProps, "TopicName" | "DisplayName">;
+  },
+) {
   const { arn } = input;
   const stacks = yield* ResourceStackOperations;
-  const { verify } = yield* target("sns", arn);
+  const model = yield* ResourceModel;
+  const { verify, address } = yield* target("sns", arn);
   const get = yield* makeGetTopicAttributes();
 
   const topic = yield* AWSTopic(
     Struct.assign(Struct.pick(input, ["logicalId", "retainOnDelete"]), {
-      props: {},
+      props: input.props ?? {},
     }),
   );
 
   yield* stacks.requireAdoption(
     topic.key,
     { TopicArn: arn },
-    verify.pipe(
-      Effect.andThen(() => get({ TopicArn: arn })),
-      Effect.flatMap(({ Attributes }) =>
-        Schema.decodeUnknownEffect(Schema.Struct({ TopicArn: AwsArn }))(
-          Attributes,
+    Effect.fnUntraced(function* (node: ResourceNode) {
+      yield* verify;
+
+      const props = yield* model.decodeProps(node, AWSTopicRequestSchema);
+      const { Attributes } = yield* get({ TopicArn: arn });
+
+      yield* Effect.fail(
+        new AdoptionTargetMismatch({
+          message: `The selected SNS topic differs from ${node.key.logicalId}.`,
+        }),
+      ).pipe(
+        Effect.when(
+          Effect.succeed(
+            (props.TopicName !== undefined &&
+              props.TopicName !== address.resource) ||
+              (props.DisplayName !== undefined &&
+                props.DisplayName !== Attributes?.DisplayName),
+          ),
+        ),
+      );
+
+      return yield* Schema.decodeUnknownEffect(
+        Schema.Struct({ TopicArn: AwsArn }),
+      )(Attributes);
+    }),
+  );
+
+  return topic;
+});
+
+/**
+ * Claim a confirmed subscription only when SNS reports the declared topic,
+ * protocol and destination. Reusing the ARN preserves the recipient's consent.
+ *
+ * @see ../../../refs/aws-api-models/models/sns/service/2010-03-31/sns-2010-03-31.json (GetSubscriptionAttributes)
+ */
+export const adoptSubscription = Effect.fn("adoptSubscription")(function* (
+  input: Selection & {
+    readonly props: Pick<
+      AWSSubscriptionProps,
+      "TopicArn" | "Protocol" | "Endpoint"
+    >;
+  },
+) {
+  const stacks = yield* ResourceStackOperations;
+  const model = yield* ResourceModel;
+  const { verify } = yield* target("sns", input.arn);
+  const get = yield* makeGetSubscriptionAttributes();
+
+  const subscription = yield* AWSSubscription(Struct.omit(input, ["arn"]));
+
+  yield* stacks.requireAdoption(
+    subscription.key,
+    { Arn: input.arn },
+    Effect.fnUntraced(function* (node: ResourceNode) {
+      yield* verify;
+
+      const props = yield* model.decodeProps(
+        node,
+        AWSSubscriptionRequestSchema,
+      );
+      const { Attributes } = yield* get({ SubscriptionArn: input.arn });
+
+      const confirmed = yield* Schema.decodeUnknownEffect(
+        Schema.Struct({
+          SubscriptionArn: AwsArn,
+          PendingConfirmation: Schema.Literal("false"),
+          TopicArn: Schema.Literal(props.TopicArn),
+          Protocol: Schema.Literal(props.Protocol),
+          Endpoint: Schema.NonEmptyString,
+        }),
+      )(Attributes);
+
+      yield* Effect.fail(
+        new AdoptionTargetMismatch({
+          message: `The confirmed recipient differs from ${node.key.logicalId}.`,
+        }),
+      ).pipe(
+        Effect.when(Effect.succeed(confirmed.Endpoint !== props.Endpoint)),
+      );
+
+      return { Arn: confirmed.SubscriptionArn };
+    }),
+  );
+
+  return subscription;
+});
+
+/**
+ * The topic already has a policy, so the first claim records its permissions
+ * for restoration. Later reads compare the live policy with the saved
+ * declaration and keep that original document.
+ *
+ * @see ../../../refs/aws-api-models/models/sns/service/2010-03-31/sns-2010-03-31.json (GetTopicAttributes)
+ * @see ./attributePolicy.ts (attributePolicy)
+ */
+export const adoptTopicInlinePolicy = Effect.fn("adoptTopicInlinePolicy")(
+  function* (input: Selection & { readonly props: AWSTopicInlinePolicyProps }) {
+    const stacks = yield* ResourceStackOperations;
+    const model = yield* ResourceModel;
+    const { verify } = yield* target("sns", input.arn);
+    const get = yield* makeGetTopicAttributes();
+
+    const policy = yield* AWSTopicInlinePolicy(Struct.omit(input, ["arn"]));
+
+    yield* stacks.requireAdoption(
+      policy.key,
+      { TopicArn: input.arn },
+      Effect.fnUntraced(function* (node: ResourceNode) {
+        yield* verify;
+
+        const props = yield* model.decodeProps(
+          node,
+          AWSTopicInlinePolicyRequestSchema,
+        );
+        const { Attributes } = yield* get({ TopicArn: input.arn });
+        const value = yield* Schema.decodeUnknownEffect(Schema.NonEmptyString)(
+          Attributes?.Policy,
+        );
+        const live = yield* Schema.decodeEffect(policyDocument)(value);
+
+        yield* Effect.fail(
+          new AdoptionTargetMismatch({
+            message: `The SNS policy differs from ${node.key.logicalId}.`,
+          }),
+        ).pipe(
+          Effect.when(
+            Effect.succeed(
+              props.TopicArn !== input.arn ||
+                !policyEqual(live, props.PolicyDocument),
+            ),
+          ),
+        );
+
+        const saved = yield* model.decodeOutputs(
+          node,
+          Schema.Struct({
+            original: Schema.optionalKey(
+              Schema.Record(Schema.String, Schema.String),
+            ),
+          }),
+        );
+
+        return {
+          TopicArn: input.arn,
+          Id: input.arn,
+          original: saved.original ?? { [input.arn]: value },
+        };
+      }),
+    );
+
+    return policy;
+  },
+);
+
+/**
+ * The budget name identifies a budget within the selected AWS account.
+ * Its normal read policy checks the limit and every notification before
+ * the stack can record an existing budget.
+ *
+ * @see ../../../refs/aws-api-models/models/budgets/service/2016-10-20/budgets-2016-10-20.json (DescribeBudget)
+ * @see ../../../docs/development/effect-native-development.md (Add adoption support)
+ */
+export const adoptBudget = Effect.fn("adoptBudget")(function* (input: {
+  readonly logicalId: string;
+  readonly retainOnDelete?: boolean;
+  readonly props: AWSBudgetProps;
+}) {
+  const stacks = yield* ResourceStackOperations;
+  const policy = yield* ResourceCommandPolicy;
+  const Id = yield* Schema.decodeUnknownEffect(BudgetName)(
+    input.props.Budget.BudgetName,
+  );
+
+  const budget = yield* AWSBudget(input);
+
+  yield* stacks.requireAdoption(budget.key, { Id }, (node) =>
+    policy.execute(ResourceCommand.Read({ node })).pipe(
+      Effect.flatMap((result) =>
+        Match.value(result).pipe(
+          Match.when(
+            { _tag: "Observed", observation: { _tag: "Present" } },
+            ({ observation }) =>
+              Schema.decodeUnknownEffect(Schema.JsonObject)(
+                observation.node.outputs,
+              ),
+          ),
+          Match.orElse(() =>
+            Effect.fail(
+              new AdoptionTargetMismatch({
+                message: `AWS did not confirm the budget for ${node.key.logicalId}.`,
+              }),
+            ),
+          ),
         ),
       ),
     ),
   );
 
-  return topic;
+  return budget;
 });
 
 /**
@@ -240,3 +461,6 @@ export const adoptRegisteredDomainHostedZone = Effect.fn(
 
   return zone;
 });
+
+export { adoptOrganizationsResource } from "./organizations/adoption.js";
+export { adoptAccountAssignment, adoptPermissionSet } from "./sso/adoption.js";

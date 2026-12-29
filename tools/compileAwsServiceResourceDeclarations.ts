@@ -4,15 +4,21 @@ import {
   Boolean as Bool,
   Cause,
   Effect,
+  FileSystem,
   Filter,
   Iterable,
   Layer,
   Match,
+  MutableHashSet,
   Option,
   Order,
   Path,
+  Ref,
+  Schema,
   String as Str,
 } from "effect";
+import { Digest } from "effect/crypto";
+import { KeyValueStore } from "effect/persistence";
 import { Project, ts } from "ts-morph";
 import { NomossTracingLive } from "../src/core/runtime/tracing.js";
 import { providerCommandPolicyTag } from "../src/providers/resourceCommandPolicyLayer.js";
@@ -61,10 +67,11 @@ const generationLayer = Layer.mergeAll(
   declarationsLayer,
   awsServiceResourceSourcesLayer,
   typeScriptModulePublisherLayer,
+  KeyValueStore.layerFileSystem(".cache/aws-registry-exports"),
 ).pipe(
   Layer.provide(resourceCatalogServicesLayer),
   Layer.provideMerge(NodeServices.layer),
-  Layer.provide(NodeCrypto.layerDigest),
+  Layer.provideMerge(NodeCrypto.layerDigest),
 );
 
 Effect.gen(function* () {
@@ -90,6 +97,7 @@ Effect.gen(function* () {
   const prepared = yield* sources
     .prepareDeclarations(
       process.argv[2] ?? "tools/awsServiceResources/sources/resources.json",
+      { registryOnly },
     )
     .pipe(Effect.withSpan("codegen.sources.prepareDeclarations"));
   yield* Effect.annotateCurrentSpan({
@@ -100,19 +108,40 @@ Effect.gen(function* () {
     process.argv[3] ?? "providers/aws/generated/resources";
   const outputRoot = path.dirname(outputDirectory);
 
-  // The registry-only operation needs the exported values in the published
-  // modules. TypeScript can resolve those names from the direct imports
-  // without loading the SDK dependency graph of every registered policy.
-  // See node_modules/ts-morph/lib/ts-morph.d.ts (SourceFile.getExportSymbols).
-  const published = new Project({
-    compilerOptions: { noResolve: true, noLib: true, types: [] },
-  });
+  const fs = yield* FileSystem.FileSystem;
+  const digest = yield* Digest.Digest;
+  const verified = yield* KeyValueStore.KeyValueStore;
+  const checked = yield* Ref.make(0);
+  const fingerprints = Schema.fromJsonString(Schema.Array(Schema.String));
+  const previous = yield* verified.get("exports").pipe(
+    Effect.flatMap((value) => Schema.decodeEffect(fingerprints)(value ?? "[]")),
+    Effect.map(MutableHashSet.fromIterable),
+  );
+  const current = MutableHashSet.empty<string>();
 
-  const requireExports = (module: string, names: readonly string[]) =>
-    Effect.try(() => {
-      const file = published.addSourceFileAtPath(
-        path.resolve(outputRoot, module),
-      );
+  // The manifest owns the registrations. Only a successful export check
+  // can be reused, and only for the same source, names and compiler version.
+  // See refs/effect/packages/effect/src/persistence/KeyValueStore.ts (layerFileSystem)
+  // and node_modules/ts-morph/lib/ts-morph.d.ts (Project.createSourceFile and SourceFile.getExportSymbols).
+  const requireExports = Effect.fn("requireExports")(function* (
+    module: string,
+    names: readonly string[],
+  ) {
+    const location = path.resolve(outputRoot, module);
+    const source = yield* fs.readFileString(location);
+    const fingerprint = yield* digest.digestHex(
+      Digest.sha256,
+      new TextEncoder().encode(
+        Arr.join([ts.version, module, ...names, source], "\0"),
+      ),
+    );
+
+    yield* Effect.try(() => {
+      const published = new Project({
+        useInMemoryFileSystem: true,
+        compilerOptions: { noResolve: true, noLib: true, types: [] },
+      });
+      const file = published.createSourceFile(location, source);
       const symbols = file.getExportSymbols();
 
       return Arr.filter(
@@ -133,7 +162,16 @@ Effect.gen(function* () {
             message: `${module} must export ${Arr.join(absent, ", ")}`,
           }),
       ),
+      Effect.andThen(Ref.update(checked, (count) => count + 1)),
+      Effect.when(
+        Effect.succeed(
+          !MutableHashSet.has(previous, fingerprint) &&
+            !MutableHashSet.has(current, fingerprint),
+        ),
+      ),
     );
+    MutableHashSet.add(current, fingerprint);
+  });
 
   // The registry-only command depends on previously published declarations.
   // A missing schema export must stop publication before a stack can load
@@ -331,9 +369,15 @@ Effect.gen(function* () {
     Match.orElse(publishWithRegistry),
   );
 
+  yield* Schema.encodeEffect(fingerprints)(Arr.fromIterable(current)).pipe(
+    Effect.flatMap((value) => verified.set("exports", value)),
+    Effect.when(Effect.succeed(registryOnly)),
+  );
+
   yield* Effect.logInfo("Generated native AWS resource declarations", {
     publishedDeclarations: resources.length,
     publishedBindings: entries.length,
+    checkedModules: yield* Ref.get(checked),
     resources: prepared.resources.length,
     registry: Arr.filter(
       prepared.resources,

@@ -187,7 +187,7 @@ const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
 
 const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
   isPattern(
-    new globalThis.RegExp("^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$", "u"),
+    new globalThis.RegExp("^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$", "u"),
   ),
 );
 
@@ -205,22 +205,28 @@ const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_25 = /* @__PURE__ */ initializeSchema(() =>
-  isPattern(new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u")),
+  isPattern(
+    new globalThis.RegExp("^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$", "u"),
+  ),
 );
 
 const schemaPattern_26 = /* @__PURE__ */ initializeSchema(() =>
-  isPattern(new globalThis.RegExp("^((\\/[A-Za-z0-9\\.,\\+@=_-]+)*)\\/$", "u")),
+  isPattern(new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u")),
 );
 
 const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
-  isPattern(new globalThis.RegExp("^(http|https):\\/\\/.*$", "u")),
+  isPattern(new globalThis.RegExp("^((\\/[A-Za-z0-9\\.,\\+@=_-]+)*)\\/$", "u")),
 );
 
 const schemaPattern_28 = /* @__PURE__ */ initializeSchema(() =>
-  isPattern(new globalThis.RegExp("^[^:=\\-\\.\\s][0-9a-zA-Z_:\\-\\.]+$", "u")),
+  isPattern(new globalThis.RegExp("^(http|https):\\/\\/.*$", "u")),
 );
 
 const schemaPattern_29 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[^:=\\-\\.\\s][0-9a-zA-Z_:\\-\\.]+$", "u")),
+);
+
+const schemaPattern_30 = /* @__PURE__ */ initializeSchema(() =>
   isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[a-z]{1,5}){0,3}:kms:([a-z]{2,}(-[a-z0-9]+)+){1}:[0-9]{12}:key\\/(mrk-[a-f0-9]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
@@ -229,7 +235,7 @@ const schemaPattern_29 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_30 = /* @__PURE__ */ initializeSchema(() =>
+const schemaPattern_31 = /* @__PURE__ */ initializeSchema(() =>
   isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[a-z]{1,5}){0,3}:ec2:[a-z0-9-]+:[0-9]{12}:vpc\\/vpc-([0-9a-f]){8}(([0-9a-f]){9})?$",
@@ -238,7 +244,7 @@ const schemaPattern_30 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_31 = /* @__PURE__ */ initializeSchema(() =>
+const schemaPattern_32 = /* @__PURE__ */ initializeSchema(() =>
   isPattern(
     new globalThis.RegExp(
       "^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])(\\/(3[0-2]|[1-2][0-9]|[0-9]))?|(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:(:[0-9a-fA-F]{1,4}){1,6}|:((:[0-9a-fA-F]{1,4}){1,7}|:))(\\/(12[0-8]|1[0-1][0-9]|[1-9][0-9]|[0-9]))?)$",
@@ -247,7 +253,7 @@ const schemaPattern_31 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_32 = /* @__PURE__ */ initializeSchema(() =>
+const schemaPattern_33 = /* @__PURE__ */ initializeSchema(() =>
   isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[a-z]{1,5}){0,3}:[a-z0-9-]+:[a-z0-9-*]*:[0-9]{12}:[-a-zA-Z0-9./:_*]+$",
@@ -256,7 +262,7 @@ const schemaPattern_32 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_33 = /* @__PURE__ */ initializeSchema(() =>
+const schemaPattern_34 = /* @__PURE__ */ initializeSchema(() =>
   isPattern(
     new globalThis.RegExp(
       "^http(s)?:\\/\\/[-a-zA-Z0-9+&@#\\/%?=~_|!:,.;]*[-a-zA-Z0-9+&bb@#\\/%?=~_|]$",
@@ -265,11 +271,11 @@ const schemaPattern_33 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_34 = /* @__PURE__ */ initializeSchema(() =>
+const schemaPattern_35 = /* @__PURE__ */ initializeSchema(() =>
   isPattern(new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:\\/=+\\-@]+$", "u")),
 );
 
-const schemaPattern_35 = /* @__PURE__ */ initializeSchema(() =>
+const schemaPattern_36 = /* @__PURE__ */ initializeSchema(() =>
   isPattern(
     new globalThis.RegExp(
       "^https?:\\/\\/[-a-zA-Z0-9+&@\\/%=~_|!:,.;]*[-a-zA-Z0-9+&@\\/%=~_|]$",
@@ -278,15 +284,15 @@ const schemaPattern_35 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_36 = /* @__PURE__ */ initializeSchema(() =>
+const schemaPattern_37 = /* @__PURE__ */ initializeSchema(() =>
   isPattern(new globalThis.RegExp("^\\p{L}+(?:(\\.|_)\\p{L}+){0,2}$", "u")),
 );
 
-const schemaPattern_37 = /* @__PURE__ */ initializeSchema(() =>
+const schemaPattern_38 = /* @__PURE__ */ initializeSchema(() =>
   isPattern(new globalThis.RegExp("^\\p{L}+(?:\\.\\p{L}+){0,2}$", "u")),
 );
 
-const schemaPattern_38 = /* @__PURE__ */ initializeSchema(() =>
+const schemaPattern_39 = /* @__PURE__ */ initializeSchema(() =>
   isPattern(
     new globalThis.RegExp(
       '^[\\p{L}\\p{Z}\\p{N}_.:\\/=+\\-@\\[\\]\\{\\}\\$\\\\"]*$',
@@ -714,16 +720,18 @@ export const UserBackgroundSessionApplicationStatus =
 
 export type UserBackgroundSessionApplicationStatus = "ENABLED" | "DISABLED";
 
-export const PermissionSetPolicyDocument = /* @__PURE__ */ initializeSchema(
-  () =>
+export const ReturnedPermissionSetPolicyDocument =
+  /* @__PURE__ */ initializeSchema(() =>
     Schema_String.check(
-      isMinLength(1),
+      isMinCodePoints(0),
       isMaxCodePoints(32768),
-      schemaPattern_22.annotate({ identifier: "PermissionSetPolicyDocument" }),
+      schemaPattern_22.annotate({
+        identifier: "ReturnedPermissionSetPolicyDocument",
+      }),
     ),
-);
+  );
 
-export type PermissionSetPolicyDocument = typeof Schema_String.Type;
+export type ReturnedPermissionSetPolicyDocument = typeof Schema_String.Type;
 
 export const Token = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
@@ -772,11 +780,22 @@ export const ProvisionTargetType = /* @__PURE__ */ initializeSchema(() =>
 
 export type ProvisionTargetType = "AWS_ACCOUNT" | "ALL_PROVISIONED_ACCOUNTS";
 
+export const PermissionSetPolicyDocument = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(32768),
+      schemaPattern_25.annotate({ identifier: "PermissionSetPolicyDocument" }),
+    ),
+);
+
+export type PermissionSetPolicyDocument = typeof Schema_String.Type;
+
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
     isMinLength(1),
     isMaxCodePoints(128),
-    schemaPattern_25.annotate({ identifier: "TagKey" }),
+    schemaPattern_26.annotate({ identifier: "TagKey" }),
   ),
 );
 
@@ -796,7 +815,7 @@ export const ManagedPolicyPath = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
     isMinLength(1),
     isMaxCodePoints(512),
-    schemaPattern_26.annotate({ identifier: "ManagedPolicyPath" }),
+    schemaPattern_27.annotate({ identifier: "ManagedPolicyPath" }),
   ),
 );
 
@@ -826,7 +845,7 @@ export const TagValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
     isMinCodePoints(0),
     isMaxCodePoints(256),
-    schemaPattern_25.annotate({ identifier: "TagValue" }),
+    schemaPattern_26.annotate({ identifier: "TagValue" }),
   ),
 );
 
@@ -845,7 +864,7 @@ export const IconUrl = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
     isMinLength(1),
     isMaxCodePoints(768),
-    schemaPattern_27.annotate({ identifier: "IconUrl" }),
+    schemaPattern_28.annotate({ identifier: "IconUrl" }),
   ),
 );
 
@@ -864,7 +883,7 @@ export const KmsKeyArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
     isMinCodePoints(20),
     isMaxCodePoints(2048),
-    schemaPattern_29.annotate({ identifier: "KmsKeyArn" }),
+    schemaPattern_30.annotate({ identifier: "KmsKeyArn" }),
   ),
 );
 
@@ -884,7 +903,7 @@ export const VpcArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
     isMinCodePoints(43),
     isMaxCodePoints(128),
-    schemaPattern_30.annotate({ identifier: "VpcArn" }),
+    schemaPattern_31.annotate({ identifier: "VpcArn" }),
   ),
 );
 
@@ -894,7 +913,7 @@ export const IpCidrType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
     isMinCodePoints(2),
     isMaxCodePoints(43),
-    schemaPattern_31.annotate({ identifier: "IpCidrType" }),
+    schemaPattern_32.annotate({ identifier: "IpCidrType" }),
   ),
 );
 
@@ -905,7 +924,7 @@ export const FirstOrThirdPartyApplicationArnType =
     Schema_String.check(
       isMinCodePoints(10),
       isMaxCodePoints(1224),
-      schemaPattern_32.annotate({
+      schemaPattern_33.annotate({
         identifier: "FirstOrThirdPartyApplicationArnType",
       }),
     ),
@@ -969,7 +988,7 @@ export const ApplicationUrl = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
     isMinLength(1),
     isMaxCodePoints(512),
-    schemaPattern_33.annotate({ identifier: "ApplicationUrl" }),
+    schemaPattern_34.annotate({ identifier: "ApplicationUrl" }),
   ),
 );
 
@@ -979,7 +998,7 @@ export const AccessControlAttributeKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
     isMinLength(1),
     isMaxCodePoints(128),
-    schemaPattern_34.annotate({ identifier: "AccessControlAttributeKey" }),
+    schemaPattern_35.annotate({ identifier: "AccessControlAttributeKey" }),
   ),
 );
 
@@ -989,7 +1008,7 @@ export const TrustedTokenIssuerUrl = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
     isMinLength(1),
     isMaxCodePoints(512),
-    schemaPattern_35.annotate({ identifier: "TrustedTokenIssuerUrl" }),
+    schemaPattern_36.annotate({ identifier: "TrustedTokenIssuerUrl" }),
   ),
 );
 
@@ -999,7 +1018,7 @@ export const ClaimAttributePath = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
     isMinLength(1),
     isMaxCodePoints(255),
-    schemaPattern_36.annotate({ identifier: "ClaimAttributePath" }),
+    schemaPattern_37.annotate({ identifier: "ClaimAttributePath" }),
   ),
 );
 
@@ -1009,7 +1028,7 @@ export const JMESPath = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
     isMinLength(1),
     isMaxCodePoints(255),
-    schemaPattern_37.annotate({ identifier: "JMESPath" }),
+    schemaPattern_38.annotate({ identifier: "JMESPath" }),
   ),
 );
 
@@ -1026,7 +1045,7 @@ export const AccessControlAttributeValueSource =
     Schema_String.check(
       isMinCodePoints(0),
       isMaxCodePoints(256),
-      schemaPattern_38.annotate({
+      schemaPattern_39.annotate({
         identifier: "AccessControlAttributeValueSource",
       }),
     ),
@@ -1803,27 +1822,12 @@ export type PutApplicationSessionConfigurationRequest = {
 export const GetInlinePolicyForPermissionSetResponse =
   /* @__PURE__ */ initializeSchema(() =>
     Struct({
-      InlinePolicy: optionalKey(PermissionSetPolicyDocument),
+      InlinePolicy: optionalKey(ReturnedPermissionSetPolicyDocument),
     }),
   );
 
 export type GetInlinePolicyForPermissionSetResponse = {
-  readonly InlinePolicy?: PermissionSetPolicyDocument;
-};
-
-export const PutInlinePolicyToPermissionSetRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Struct({
-      InstanceArn: InstanceArn,
-      PermissionSetArn: PermissionSetArn,
-      InlinePolicy: PermissionSetPolicyDocument,
-    }),
-  );
-
-export type PutInlinePolicyToPermissionSetRequest = {
-  readonly InstanceArn: InstanceArn;
-  readonly PermissionSetArn: PermissionSetArn;
-  readonly InlinePolicy: PermissionSetPolicyDocument;
+  readonly InlinePolicy?: ReturnedPermissionSetPolicyDocument;
 };
 
 export const ListAccountAssignmentsRequest = /* @__PURE__ */ initializeSchema(
@@ -2193,6 +2197,21 @@ export type ProvisionPermissionSetRequest = {
   readonly TargetType: ProvisionTargetType;
 };
 
+export const PutInlinePolicyToPermissionSetRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      InstanceArn: InstanceArn,
+      PermissionSetArn: PermissionSetArn,
+      InlinePolicy: PermissionSetPolicyDocument,
+    }),
+  );
+
+export type PutInlinePolicyToPermissionSetRequest = {
+  readonly InstanceArn: InstanceArn;
+  readonly PermissionSetArn: PermissionSetArn;
+  readonly InlinePolicy: PermissionSetPolicyDocument;
+};
+
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
   Struct({
     InstanceArn: optionalKey(InstanceArn),
@@ -2543,7 +2562,7 @@ export const ResourceServerScopes = /* @__PURE__ */ initializeSchema(() =>
       Schema_String.check(
         isMinLength(1),
         isMaxCodePoints(80),
-        schemaPattern_28,
+        schemaPattern_29,
       ),
     ).annotate({
       identifier: "ResourceServerScopes",

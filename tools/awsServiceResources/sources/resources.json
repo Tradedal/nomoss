@@ -10,8 +10,14 @@
     "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
     "sha256": "6c650d20b4487e56cd5e8423376d8af0cfa2ff42e1b9dcb02eb7f2edd9935c0e"
   },
-  "managedServices": ["ApplicationAutoScaling"],
+  "managedServices": ["ApplicationAutoScaling", "Organizations"],
   "resources": [
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-organizations-organization.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "8084a96b6d0ecc91a926270540ee6ff1f3b7d9fef705ec6b2b4e8b396c6bf7fc",
+      "stateSecretOutputKeys": ["ManagementAccountEmail"]
+    },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-applicationautoscaling-scalabletarget.json",
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
@@ -1157,6 +1163,24 @@
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-s3tables-tablebucket.json",
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "eb240ee0d6b27e668899f8e4395590905cc98b46b865ae7b4fc45b93a1b533fa"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sso-assignment.json",
+      "management": { "module": "sso/assignment", "export": "AssignmentPolicy" },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "1ebaafae70da9ebce6cb167f7a9a1d09722edda642619fe865612fb36aa53cfc"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sso-permissionset.json",
+      "management": { "module": "sso/permissionSet", "export": "PermissionSetPolicy" },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "e1bc71ce861f36b39c0b0247fcd7464739a29cc1dd0068e6003fe8ed759d3984"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-budgets-budget.json",
+      "management": { "module": "budgets/budget", "export": "BudgetPolicy" },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "c37276d7c74427ad0f790e2825c711992d7e3b7986fd95f86d247424e722300c"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sns-topic.json",
@@ -3346,6 +3370,52 @@
     }
   ],
   "relationshipOverrides": {
+    "AWS::SSO::Assignment": {
+      "relationships": {
+        "PermissionSetArn": [
+          { "cloudformationType": "AWS::SSO::PermissionSet", "propertyPath": "/properties/PermissionSetArn" }
+        ]
+      }
+    },
+    "AWS::Budgets::Budget": {
+      "relationships": {
+        "NotificationsWithSubscribers/Subscribers/Address": [
+          { "cloudformationType": "AWS::SNS::Topic", "propertyPath": "/properties/TopicArn" }
+        ]
+      }
+    },
+    "AWS::SNS::TopicInlinePolicy": {
+      "relationships": {
+        "TopicArn": [
+          { "cloudformationType": "AWS::SNS::Topic", "propertyPath": "/properties/TopicArn" }
+        ]
+      }
+    },
+    "AWS::Organizations::OrganizationalUnit": {
+      "relationships": {
+        "ParentId": [
+          { "cloudformationType": "AWS::Organizations::Organization", "propertyPath": "/properties/RootId" },
+          { "cloudformationType": "AWS::Organizations::OrganizationalUnit", "propertyPath": "/properties/Id" }
+        ]
+      }
+    },
+    "AWS::Organizations::Account": {
+      "relationships": {
+        "ParentIds": [
+          { "cloudformationType": "AWS::Organizations::Organization", "propertyPath": "/properties/RootId" },
+          { "cloudformationType": "AWS::Organizations::OrganizationalUnit", "propertyPath": "/properties/Id" }
+        ]
+      }
+    },
+    "AWS::Organizations::Policy": {
+      "relationships": {
+        "TargetIds": [
+          { "cloudformationType": "AWS::Organizations::Organization", "propertyPath": "/properties/RootId" },
+          { "cloudformationType": "AWS::Organizations::OrganizationalUnit", "propertyPath": "/properties/Id" },
+          { "cloudformationType": "AWS::Organizations::Account", "propertyPath": "/properties/AccountId" }
+        ]
+      }
+    },
     "AWS::ApplicationAutoScaling::ScalingPolicy": {
       "relationships": {
         "ScalingTargetId": [

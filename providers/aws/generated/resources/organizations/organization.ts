@@ -59,7 +59,7 @@ export const AWSOrganizationResourceSchema =
     service: "organizations",
     resource: "organization",
     operation: "create",
-    stateSecretOutputKeys: [],
+    stateSecretOutputKeys: ["ManagementAccountEmail"],
     primaryIdentifier: ["/properties/Id"],
   });
 

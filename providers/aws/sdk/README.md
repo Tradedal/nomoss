@@ -18,6 +18,47 @@ Each service has its own import path. For S3, import `makeHeadObject` from `@nom
 
 The [bundle comparison](../../../docs/benchmarks/aws-sdk.md#bundle-size-and-startup) shows how much code each workload loads at startup and how much ships with the application.
 
+## DynamoDB documents
+
+Use `dynamoDbDocument()` from `@nomoss/aws-sdk/dynamodb/utils` to convert between a TypeScript document and the attribute maps that DynamoDB and DynamoDB Streams use. `Schema.encodeEffect` prepares an item for a write. `Schema.decodeEffect` reads an item or a stream image into native values. The codec reports a schema error with the field path when it encounters an unsupported value. Use your own Effect schema to validate the application's fields after decoding.
+
+The codec accepts plain objects, arrays, strings, booleans, null, numbers, bigint, Effect BigDecimal, Uint8Array, and nonempty sets of strings, numbers or binary values. Omit an absent property and use `null` for an explicitly saved null. A property with `undefined` fails conversion. Binary values return as Uint8Array, and sets return as JavaScript Set instances.
+
+Numbers decode as JavaScript numbers when their decimal text preserves the value and integers are in the safe integer range. All other stored numbers decode as Effect BigDecimal values. Pass `"number"` to `dynamoDbDocument` if the application needs JavaScript numbers and wants conversion to fail when a stored value cannot be represented without loss. Write exact numeric values as bigint or BigDecimal; an unsafe integer or non-finite JavaScript number fails conversion.
+
+Save this example as `document.mts` in a project that has the SDK and Effect installed. It prepares a write and decodes the same item from a sample read response and a sample stream image. Run `node document.mts` to see the reconstructed documents without making an AWS request.
+
+```ts
+import { dynamoDbDocument } from "@nomoss/aws-sdk/dynamodb/utils";
+import type { GetItemOutput, PutItemInput } from "@nomoss/aws-sdk/dynamodb/schemas";
+import type { StreamRecord } from "@nomoss/aws-sdk/dynamodb-streams/schemas";
+import { Console, Effect, Schema } from "effect";
+
+const codec = dynamoDbDocument();
+
+await Effect.runPromise(Effect.gen(function* () {
+  const Item = yield* Schema.encodeEffect(codec)({
+    name: "oak",
+    details: {
+      count: 3,
+      tags: new Set(["tree", "native"]),
+      note: null,
+    },
+  });
+
+  const write = { TableName: "Trees", Item } satisfies PutItemInput;
+  const read = { Item: write.Item } satisfies GetItemOutput;
+  const change = { NewImage: write.Item } satisfies StreamRecord;
+
+  const saved = yield* Schema.decodeEffect(codec)(read.Item);
+  const image = yield* Schema.decodeEffect(codec)(change.NewImage);
+
+  yield* Console.log(saved, image);
+}));
+```
+
+Inside an Effect program with the configured [DynamoDB client](../../../docs/sdk/aws-sdk-client-coverage.md), send `yield* client.putItem(write)`. When `client.getItem` returns an `Item`, pass it to the same decoder. DynamoDB Streams records may contain `OldImage`, `NewImage` or both, depending on the stream configuration. Decode any image the record contains.
+
 ## Configuration
 
 Provide `awsClientFetchLayerFromEnvironment` from `@nomoss/aws-sdk` once to share configuration across service clients in an Effect program. It reads `AWS_REGION`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` from the environment. Temporary credentials also require `AWS_SESSION_TOKEN`.
@@ -36,7 +77,7 @@ The client validates the request against the operation schema. For each attempt,
 
 ### Adaptive retries
 
-By default, the SDK allows three attempts per request and applies backoff to retries. To slow new requests after AWS throttles a client, install [`@nomoss/aws-sdk-core`](client-core/README.md) and provide `AwsRetryOptions` to the configuration Layer. The explicit attempt limit overrides `AWS_MAX_ATTEMPTS` and the profile's `max_attempts`. Eight attempts allow the initial request and up to seven retries. The client sends a streamed request body only once.
+By default, the SDK allows three attempts per request and applies backoff to retries. It recognizes AWS throttling errors even when the service returns HTTP 400 instead of HTTP 429. To slow new requests after AWS throttles a client, install [`@nomoss/aws-sdk-core`](client-core/README.md) and provide `AwsRetryOptions` to the configuration Layer. The explicit attempt limit overrides `AWS_MAX_ATTEMPTS` and the profile's `max_attempts`. Eight attempts allow the initial request and up to seven retries. The client sends a streamed request body only once.
 
 For Cognito Identity, create one client per identity pool. Reuse it for every page of `listIdentities` and each batch of up to 60 IDs in `deleteIdentities`. If Cognito throttles a page request, the same client can delay the next batch. Successful requests let the rate recover. A second client has its own rate limit even when both use the same credentials and HTTP transport.
 

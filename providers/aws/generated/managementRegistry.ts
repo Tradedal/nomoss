@@ -809,6 +809,23 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:budgets:budget:create": {
+    resourceType: {
+      provider: "aws",
+      service: "budgets",
+      resource: "budget",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/budgets/budget.js");
+      const declaration = await import("./resources/budgets/budget.js");
+      return {
+        policy: policyModule.BudgetPolicy,
+        schema: declaration.AWSBudgetResourceSchema,
+        outputsSchema: declaration.AWSBudgetOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:certificatemanager:certificate:create":
     {
       resourceType: {
@@ -3293,6 +3310,114 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:organizations:account:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "organizations",
+        resource: "account",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/organizations/account.js"
+        );
+        const declaration = await import(
+          "./resources/organizations/account.js"
+        );
+        return {
+          policy: policyModule.AccountManagement,
+          schema: declaration.AWSAccountResourceSchema,
+          outputsSchema: declaration.AWSAccountOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:organizations:organization:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "organizations",
+        resource: "organization",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/organizations/organization.js"
+        );
+        const declaration = await import(
+          "./resources/organizations/organization.js"
+        );
+        return {
+          policy: policyModule.OrganizationManagement,
+          schema: declaration.AWSOrganizationResourceSchema,
+          outputsSchema: declaration.AWSOrganizationOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:organizations:organizationalunit:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "organizations",
+        resource: "organizationalunit",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/organizations/organizationalUnit.js"
+        );
+        const declaration = await import(
+          "./resources/organizations/organizationalunit.js"
+        );
+        return {
+          policy: policyModule.OrganizationalUnitManagement,
+          schema: declaration.AWSOrganizationalUnitResourceSchema,
+          outputsSchema: declaration.AWSOrganizationalUnitOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:organizations:policy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "organizations",
+        resource: "policy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/organizations/policy.js"
+        );
+        const declaration = await import("./resources/organizations/policy.js");
+        return {
+          policy: policyModule.PolicyManagement,
+          schema: declaration.AWSPolicyResourceSchema,
+          outputsSchema: declaration.AWSPolicyOutputsSchema,
+        };
+      },
+    },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:organizations:resourcepolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "organizations",
+        resource: "resourcepolicy",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/organizations/resourcePolicy.js"
+        );
+        const declaration = await import(
+          "./resources/organizations/resourcepolicy.js"
+        );
+        return {
+          policy: policyModule.ResourcePolicyManagement,
+          schema: declaration.AWSResourcePolicyResourceSchema,
+          outputsSchema: declaration.AWSResourcePolicyOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:pipes:pipe:create": {
     resourceType: {
       provider: "aws",
@@ -3952,6 +4077,40 @@ export const awsManagementCatalog = {
         policy: policyModule.SsmParameterPolicy,
         schema: declaration.AWSParameterResourceSchema,
         outputsSchema: declaration.AWSParameterOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:sso:assignment:create": {
+    resourceType: {
+      provider: "aws",
+      service: "sso",
+      resource: "assignment",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/sso/assignment.js");
+      const declaration = await import("./resources/sso/assignment.js");
+      return {
+        policy: policyModule.AssignmentPolicy,
+        schema: declaration.AWSAssignmentResourceSchema,
+        outputsSchema: declaration.AWSAssignmentOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:sso:permissionset:create": {
+    resourceType: {
+      provider: "aws",
+      service: "sso",
+      resource: "permissionset",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/sso/permissionSet.js");
+      const declaration = await import("./resources/sso/permissionset.js");
+      return {
+        policy: policyModule.PermissionSetPolicy,
+        schema: declaration.AWSPermissionSetResourceSchema,
+        outputsSchema: declaration.AWSPermissionSetOutputsSchema,
       };
     },
   },
