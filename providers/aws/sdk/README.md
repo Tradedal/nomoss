@@ -77,7 +77,7 @@ The client validates the request against the operation schema. For each attempt,
 
 ### Adaptive retries
 
-By default, the SDK allows three attempts per request and applies backoff to retries. To slow new requests after AWS throttles a client, install [`@nomoss/aws-sdk-core`](client-core/README.md) and provide `AwsRetryOptions` to the configuration Layer. The explicit attempt limit overrides `AWS_MAX_ATTEMPTS` and the profile's `max_attempts`. Eight attempts allow the initial request and up to seven retries. The client sends a streamed request body only once.
+By default, the SDK allows three attempts per request and applies backoff to retries. It recognizes AWS throttling errors even when the service returns HTTP 400 instead of HTTP 429. To slow new requests after AWS throttles a client, install [`@nomoss/aws-sdk-core`](client-core/README.md) and provide `AwsRetryOptions` to the configuration Layer. The explicit attempt limit overrides `AWS_MAX_ATTEMPTS` and the profile's `max_attempts`. Eight attempts allow the initial request and up to seven retries. The client sends a streamed request body only once.
 
 For Cognito Identity, create one client per identity pool. Reuse it for every page of `listIdentities` and each batch of up to 60 IDs in `deleteIdentities`. If Cognito throttles a page request, the same client can delay the next batch. Successful requests let the rate recover. A second client has its own rate limit even when both use the same credentials and HTTP transport.
 

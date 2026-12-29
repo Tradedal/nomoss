@@ -317,7 +317,10 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
        */
       const prepareDeclarations = Effect.fn(
         "AwsServiceResourceSources.prepareDeclarations",
-      )(function* (manifestPath: string) {
+      )(function* (
+        manifestPath: string,
+        { registryOnly } = { registryOnly: false },
+      ) {
         // The declaration manifest selects a region and a complete resource
         // set. Verify its documents before importing relationships among them.
         const source = yield* fs
@@ -330,36 +333,73 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
             ),
           );
 
-        const selection: typeof source.resources = yield* declarations(source);
-        const documents = yield* Effect.forEach(selection, (resource) =>
-          Match.value(resource).pipe(
-            Match.when({ sdk: Match.defined }, ({ sdk }) =>
-              prepareSdkResource(sdk),
-            ),
-            Match.orElse((file) =>
-              sources.readJson(".", file).pipe(
-                Effect.flatMap((document) =>
-                  corrections.applyCorrections(
-                    document,
-                    file.corrections ?? [],
+        const files: typeof source.resources = yield* declarations(source);
+        const managedServices = source.managedServices ?? [];
+        const unmatched = MutableHashSet.make(...managedServices);
+        const [selection, documents] = yield* Effect.forEach(
+          files,
+          (resource) =>
+            Match.value(resource).pipe(
+              Match.when({ sdk: Match.defined }, ({ sdk }) =>
+                prepareSdkResource(sdk),
+              ),
+              Match.orElse((file) =>
+                sources.readJson(".", file).pipe(
+                  Effect.flatMap((document) =>
+                    corrections.applyCorrections(
+                      document,
+                      file.corrections ?? [],
+                    ),
                   ),
-                ),
-                Effect.map((document) =>
-                  Option.match(
-                    Option.fromUndefinedOr(file.replacementStrategy),
-                    {
-                      onNone: () => document,
-                      onSome: (replacementStrategy) => ({
-                        replacementStrategy,
-                        ...document,
-                      }),
-                    },
+                  Effect.map((document) =>
+                    Option.match(
+                      Option.fromUndefinedOr(file.replacementStrategy),
+                      {
+                        onNone: () => document,
+                        onSome: (replacementStrategy) => ({
+                          replacementStrategy,
+                          ...document,
+                        }),
+                      },
+                    ),
                   ),
                 ),
               ),
+              Effect.flatMap(
+                Effect.fnUntraced(function* (document: Schema.JsonObject) {
+                  const typeName = yield* Schema.decodeUnknownEffect(
+                    RegistryResourceSchema.fields.typeName,
+                  )(document.typeName);
+                  const [, service, name] = Str.split(typeName, "::");
+                  MutableHashSet.remove(unmatched, service);
+                  const management =
+                    resource.management ??
+                    Option.liftPredicate(service, (value) =>
+                      Arr.contains(managedServices, value),
+                    ).pipe(
+                      Option.map((value) => ({
+                        module: `${Str.toLowerCase(value)}/${Str.uncapitalize(name)}`,
+                        export: `${name}Management`,
+                      })),
+                      Option.getOrUndefined,
+                    );
+
+                  // Declaration generation needs every relationship target. The
+                  // registry imports only managed types, including those selected
+                  // by service. Preserve each source alongside its verified schema.
+                  // See refs/effect/packages/effect/src/Array.ts (getSomes and unzip).
+                  return Option.some([
+                    { selected: resource, management },
+                    document,
+                  ] as const).pipe(
+                    Option.filter(
+                      () => !registryOnly || management !== undefined,
+                    ),
+                  );
+                }),
+              ),
             ),
-          ),
-        );
+        ).pipe(Effect.map(Arr.getSomes), Effect.map(Arr.unzip));
 
         const relationshipsDocument = yield* sources.readJson(
           ".",
@@ -396,32 +436,11 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
         // Metadata import preserves input order. Associate each catalog with
         // its pinned source and original definition; relationships are shared
         // across the selection so declarations can refer to one another.
-        const managedServices = source.managedServices ?? [];
-        const unmatched = MutableHashSet.make(...managedServices);
         const resources = yield* Effect.forEach(
           metadata.resources,
           Effect.fnUntraced(function* (resource, index) {
             const definition = resource.definition;
-            const selected = selection[index];
-
-            // A whole service includes new types from the next Registry
-            // revision. The registry compiler checks each inferred export
-            // before publication, including types without a file override.
-            // See refs/effect/packages/effect/src/String.ts (uncapitalize)
-            // and tools/compileAwsServiceResourceDeclarations.ts (requireExports).
-            const [, service, name] = Str.split(definition.typeName, "::");
-            MutableHashSet.remove(unmatched, service);
-            const management =
-              selected.management ??
-              Option.liftPredicate(service, (value) =>
-                Arr.contains(managedServices, value),
-              ).pipe(
-                Option.map((value) => ({
-                  module: `${Str.toLowerCase(value)}/${Str.uncapitalize(name)}`,
-                  export: `${name}Management`,
-                })),
-                Option.getOrUndefined,
-              );
+            const { selected, management } = selection[index];
 
             const catalogSource = Match.value(selected).pipe(
               Match.when(

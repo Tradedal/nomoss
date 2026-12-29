@@ -30,11 +30,23 @@ import { ResourceOutputBinding } from "./resourceOutputBinding.js";
  */
 export type AdoptionReaders = ResourceGraphState["readers"];
 
+/**
+ * A provider that checks dependent inputs needs the resolved request for
+ * the claim and the saved request for later reads. Providers that only
+ * need the selected identity can supply an Effect directly.
+ */
+interface AdoptionProvider {
+  read(
+    node: ResourceNode,
+  ): Effect.Effect<Schema.JsonObject, ResourceCommandFailure>;
+}
+
+export type AdoptionReader =
+  | AdoptionProvider["read"]
+  | ReturnType<AdoptionProvider["read"]>;
+
 interface ResourceGraphState {
-  readonly readers: HashMap.HashMap<
-    string,
-    Effect.Effect<Schema.JsonObject, ResourceCommandFailure>
-  >;
+  readonly readers: HashMap.HashMap<string, AdoptionReader>;
   readonly outputs: ResourceOutputBinding;
   readonly graph: Graph.DirectedGraph<ResourceNode, DependencyEdge>;
   readonly indexByKey: ReadonlyMap<string, Graph.NodeIndex>;
@@ -281,12 +293,13 @@ export class ResourceGraphStore extends Context.Service<ResourceGraphStore>()(
         function* (
           key: ResourceKey,
           identity: Schema.JsonObject,
-          reader?: Effect.Effect<Schema.JsonObject, ResourceCommandFailure>,
+          reader?: AdoptionReader,
         ) {
           const current = yield* Ref.get(state);
           const index = yield* Effect.fromOption(
             Option.fromUndefinedOr(current.indexByKey.get(key.logicalId)),
           ).pipe(Effect.mapError(() => new ResourceNotFound({ key })));
+
           const adoption = yield* Schema.decodeEffect(Schema.JsonObject)(
             identity,
           );
@@ -372,6 +385,29 @@ export class ResourceGraphStore extends Context.Service<ResourceGraphStore>()(
         }),
       );
 
+      const declaration = Effect.fn("ResourceGraphStore.declaration")(
+        function* (key: ResourceKey) {
+          const current = yield* Ref.get(state);
+
+          const index = yield* Effect.fromOption(
+            Option.fromUndefinedOr(current.indexByKey.get(key.logicalId)),
+          ).pipe(Effect.mapError(() => new ResourceNotFound({ key })));
+
+          return yield* Graph.getNode(current.graph, index).pipe(
+            Effect.fromOption,
+            Effect.mapError(() => new ResourceNotFound({ key })),
+          );
+        },
+      );
+
+      /**
+       * A dependent resource can use its parent's selected identity before
+       * apply. The selection describes the caller's intent. The provider
+       * still verifies the parent and its outputs during adoption.
+       */
+      const adoption = (key: ResourceKey) =>
+        declaration(key).pipe(Effect.map((node) => node.adoption));
+
       /**
        * outputValue returns an initial declaration output validated against
        * its registered schema and the caller's schema. Results produced by
@@ -383,16 +419,7 @@ export class ResourceGraphStore extends Context.Service<ResourceGraphStore>()(
           property: string,
           schema: S,
         ) {
-          const current = yield* Ref.get(state);
-
-          const index = yield* Effect.fromOption(
-            Option.fromUndefinedOr(current.indexByKey.get(key.logicalId)),
-          ).pipe(Effect.mapError(() => new ResourceNotFound({ key })));
-
-          const node = yield* Graph.getNode(current.graph, index).pipe(
-            Effect.fromOption,
-            Effect.mapError(() => new ResourceNotFound({ key })),
-          );
+          const node = yield* declaration(key);
 
           const value: S["Type"] = yield* model.decodeOutput(
             node,
@@ -411,6 +438,7 @@ export class ResourceGraphStore extends Context.Service<ResourceGraphStore>()(
         addResource,
         addDependency,
         requireAdoption,
+        adoption,
         dependencyEdgesOf,
         snapshot,
         topologicalLogicalIds,

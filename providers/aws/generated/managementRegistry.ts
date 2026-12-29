@@ -809,6 +809,23 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:budgets:budget:create": {
+    resourceType: {
+      provider: "aws",
+      service: "budgets",
+      resource: "budget",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/budgets/budget.js");
+      const declaration = await import("./resources/budgets/budget.js");
+      return {
+        policy: policyModule.BudgetPolicy,
+        schema: declaration.AWSBudgetResourceSchema,
+        outputsSchema: declaration.AWSBudgetOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:certificatemanager:certificate:create":
     {
       resourceType: {
@@ -4060,6 +4077,40 @@ export const awsManagementCatalog = {
         policy: policyModule.SsmParameterPolicy,
         schema: declaration.AWSParameterResourceSchema,
         outputsSchema: declaration.AWSParameterOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:sso:assignment:create": {
+    resourceType: {
+      provider: "aws",
+      service: "sso",
+      resource: "assignment",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/sso/assignment.js");
+      const declaration = await import("./resources/sso/assignment.js");
+      return {
+        policy: policyModule.AssignmentPolicy,
+        schema: declaration.AWSAssignmentResourceSchema,
+        outputsSchema: declaration.AWSAssignmentOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:sso:permissionset:create": {
+    resourceType: {
+      provider: "aws",
+      service: "sso",
+      resource: "permissionset",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/sso/permissionSet.js");
+      const declaration = await import("./resources/sso/permissionset.js");
+      return {
+        policy: policyModule.PermissionSetPolicy,
+        schema: declaration.AWSPermissionSetResourceSchema,
+        outputsSchema: declaration.AWSPermissionSetOutputsSchema,
       };
     },
   },

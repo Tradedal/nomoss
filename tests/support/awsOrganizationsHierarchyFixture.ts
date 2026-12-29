@@ -1,6 +1,7 @@
 import {
   AttachPolicyRequest,
   CreatePolicyRequest,
+  DescribeOrganizationalUnitRequest,
   DescribePolicyRequest,
   ListAccountsForParentRequest,
   ListOrganizationalUnitsForParentRequest,
@@ -9,7 +10,15 @@ import {
   ListTargetsForPolicyRequest,
   MoveAccountRequest,
 } from "@nomoss/aws-sdk/organizations/schemas";
-import { Boolean as Bool, Effect, Match, Option, Ref, Schema } from "effect";
+import {
+  Array as Arr,
+  Boolean as Bool,
+  Effect,
+  Match,
+  Option,
+  Ref,
+  Schema,
+} from "effect";
 
 const root = "r-abcd";
 const parent = "ou-abcd-11111111";
@@ -30,10 +39,12 @@ export const makeOrganizationsHierarchyFixture = Effect.gen(function* () {
   const policy = yield* Ref.make<typeof CreatePolicyRequest.Type | undefined>(
     undefined,
   );
+
   const units = [
     { Id: parent, Name: "Engineering", ParentId: root },
     { Id: nested, Name: "Reports", ParentId: parent },
   ];
+
   const summary = () =>
     Ref.get(policy).pipe(
       Effect.flatMap((value) =>
@@ -42,6 +53,7 @@ export const makeOrganizationsHierarchyFixture = Effect.gen(function* () {
       Effect.map((props) => ({ ...props, Id: id, AwsManaged: false })),
       Effect.orDie,
     );
+
   return Effect.fnUntraced(function* (operation: string, body: Uint8Array) {
     const decode = <
       S extends Schema.Top & { readonly DecodingServices: never },
@@ -51,17 +63,36 @@ export const makeOrganizationsHierarchyFixture = Effect.gen(function* () {
       Schema.decodeUnknownEffect(Schema.fromJsonString(schema))(
         new TextDecoder().decode(body),
       ).pipe(Effect.orDie);
+
     const scoped = (valid: boolean) =>
       Effect.die(
         new Error("Unexpected Organizations request: " + operation),
       ).pipe(Effect.when(Effect.succeed(!valid)));
 
+    const unit = (id: string) =>
+      Effect.fromOption(Arr.findFirst(units, ({ Id }) => Id === id)).pipe(
+        Effect.orDie,
+      );
+
+    const DescribeOrganizationalUnit = () =>
+      decode(DescribeOrganizationalUnitRequest).pipe(
+        Effect.flatMap(({ OrganizationalUnitId }) =>
+          unit(OrganizationalUnitId),
+        ),
+        Effect.map(({ Id, Name }) => ({ OrganizationalUnit: { Id, Name } })),
+      );
+
     const ListParents = () =>
       decode(ListParentsRequest).pipe(
-        Effect.flatMap(({ ChildId }) => scoped(ChildId === account)),
-        Effect.andThen(Ref.get(placement)),
+        Effect.flatMap(({ ChildId }) =>
+          Bool.match(ChildId === account, {
+            onTrue: () => Ref.get(placement),
+            onFalse: () => unit(ChildId).pipe(Effect.map((ou) => ou.ParentId)),
+          }),
+        ),
         Effect.map((Id) => ({ Parents: [{ Id }] })),
       );
+
     const MoveAccount = () =>
       decode(MoveAccountRequest).pipe(
         Effect.flatMap(({ AccountId, SourceParentId, DestinationParentId }) =>
@@ -78,6 +109,7 @@ export const makeOrganizationsHierarchyFixture = Effect.gen(function* () {
         ),
         Effect.map(() => ({})),
       );
+
     const ListOrganizationalUnitsForParent = () =>
       decode(ListOrganizationalUnitsForParentRequest).pipe(
         Effect.map(({ ParentId, NextToken }) =>
@@ -91,6 +123,7 @@ export const makeOrganizationsHierarchyFixture = Effect.gen(function* () {
           }),
         ),
       );
+
     const ListAccountsForParent = () =>
       decode(ListAccountsForParentRequest).pipe(
         Effect.flatMap(({ ParentId }) =>
@@ -104,12 +137,14 @@ export const makeOrganizationsHierarchyFixture = Effect.gen(function* () {
           ),
         ),
       );
+
     const CreatePolicy = () =>
       decode(CreatePolicyRequest).pipe(
         Effect.tap((request) => Ref.set(policy, request)),
         Effect.andThen(summary()),
         Effect.map((PolicySummary) => ({ Policy: { PolicySummary } })),
       );
+
     const DescribePolicy = () =>
       decode(DescribePolicyRequest).pipe(
         Effect.flatMap(({ PolicyId }) => scoped(PolicyId === id)),
@@ -118,6 +153,7 @@ export const makeOrganizationsHierarchyFixture = Effect.gen(function* () {
           Policy: { PolicySummary, Content: PolicySummary.Content },
         })),
       );
+
     const ListTargetsForPolicy = () =>
       decode(ListTargetsForPolicyRequest).pipe(
         Effect.flatMap(({ PolicyId }) => scoped(PolicyId === id)),
@@ -126,6 +162,7 @@ export const makeOrganizationsHierarchyFixture = Effect.gen(function* () {
           Targets: items.map((TargetId) => ({ TargetId })),
         })),
       );
+
     const ListPoliciesForTarget = () =>
       decode(ListPoliciesForTargetRequest).pipe(
         Effect.flatMap(({ TargetId, Filter }) =>
@@ -142,6 +179,7 @@ export const makeOrganizationsHierarchyFixture = Effect.gen(function* () {
           ),
         ),
       );
+
     const AttachPolicy = () =>
       decode(AttachPolicyRequest).pipe(
         Effect.flatMap(({ PolicyId, TargetId }) =>
@@ -158,10 +196,22 @@ export const makeOrganizationsHierarchyFixture = Effect.gen(function* () {
         ),
         Effect.map(() => ({})),
       );
+
     const result = yield* Match.value(operation).pipe(
       Match.when("DescribeOrganization", () =>
-        Effect.succeed({ Organization: { Id: "o-1234567890" } }),
+        Effect.succeed({
+          Organization: {
+            Id: "o-1234567890",
+            Arn: "arn:aws:organizations::111100002222:organization/o-1234567890",
+            MasterAccountArn:
+              "arn:aws:organizations::111100002222:account/o-1234567890/111100002222",
+            MasterAccountId: "111100002222",
+            MasterAccountEmail: "management@example.com",
+            FeatureSet: "ALL",
+          },
+        }),
       ),
+      Match.when("DescribeOrganizationalUnit", DescribeOrganizationalUnit),
       Match.when("ListRoots", () =>
         Effect.succeed({
           Roots: [
@@ -193,6 +243,7 @@ export const makeOrganizationsHierarchyFixture = Effect.gen(function* () {
         ),
       ),
     );
+
     return Response.json(result);
   });
 });

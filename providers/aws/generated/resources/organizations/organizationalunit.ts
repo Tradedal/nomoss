@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -55,27 +56,12 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-const ResourceInputProperties = Schema.Struct({
-  Name: Schema.String.annotate({
-    description: "The friendly name of this OU.",
-  }).check(
-    Schema.isMinLength(1),
-    Schema.isMaxCodePoints(128),
-    resourcePattern_1,
-  ),
-  ParentId: Schema.String.annotate({
+const ResourceInputItems = Schema.Array(Tag)
+  .annotate({
     description:
-      "The unique identifier (ID) of the parent root or OU that you want to create the new OU in.",
-  }).check(Schema.isMaxCodePoints(100), resourcePattern_2),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .annotate({
-        description:
-          "A list of tags that you want to attach to the newly created OU.",
-      })
-      .check(Schema.isUnique()),
-  ),
-});
+      "A list of tags that you want to attach to the newly created OU.",
+  })
+  .check(Schema.isUnique());
 
 export type AWSOrganizationalUnitProps =
   typeof AWSOrganizationalUnitPropsSchema.Type;
@@ -95,7 +81,56 @@ export const AWSOrganizationalUnitResourceSchema =
   });
 
 export const AWSOrganizationalUnitPropsSchema = annotateResourceSchema(
-  ResourceInputProperties,
+  Schema.Struct({
+    Name: Schema.String.annotate({
+      description: "The friendly name of this OU.",
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(128),
+      resourcePattern_1,
+    ),
+    ParentId: Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("organizations"),
+            resource: Schema.Literal("organization"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["RootId"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("organizations"),
+            resource: Schema.Literal("organizationalunit"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["Id"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({
+        description:
+          "The unique identifier (ID) of the parent root or OU that you want to create the new OU in.",
+      }).check(Schema.isMaxCodePoints(100), resourcePattern_2),
+    ]),
+    Tags: Schema.optionalKey(ResourceInputItems),
+  }),
   AWSOrganizationalUnitResourceSchema,
 );
 
@@ -123,7 +158,20 @@ export const AWSOrganizationalUnitOutputsSchema = Schema.Struct({
 export type AWSOrganizationalUnitRequest =
   typeof AWSOrganizationalUnitRequestSchema.Type;
 
-export const AWSOrganizationalUnitRequestSchema = ResourceInputProperties;
+export const AWSOrganizationalUnitRequestSchema = Schema.Struct({
+  Name: Schema.String.annotate({
+    description: "The friendly name of this OU.",
+  }).check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(128),
+    resourcePattern_1,
+  ),
+  ParentId: Schema.String.annotate({
+    description:
+      "The unique identifier (ID) of the parent root or OU that you want to create the new OU in.",
+  }).check(Schema.isMaxCodePoints(100), resourcePattern_2),
+  Tags: Schema.optionalKey(ResourceInputItems),
+});
 
 /**
  * The AWSOrganizationalUnitResourceTypeSchema schema rejects a graph entry

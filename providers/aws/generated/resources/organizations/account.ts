@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -71,49 +72,12 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-const ResourceInputProperties = Schema.Struct({
-  AccountName: Schema.String.annotate({
-    description: "The friendly name of the member account.",
-  }).check(
-    Schema.isMinLength(1),
-    Schema.isMaxCodePoints(50),
-    resourcePattern_2,
-  ),
-  Email: Schema.String.annotate({
+const ResourceInputItems = Schema.Array(Tag)
+  .annotate({
     description:
-      "The email address of the owner to assign to the new member account.",
-  }).check(
-    Schema.isMinCodePoints(6),
-    Schema.isMaxCodePoints(64),
-    resourcePattern_3,
-  ),
-  RoleName: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The name of an IAM role that AWS Organizations automatically preconfigures in the new member account. Default name is OrganizationAccountAccessRole if not specified.",
-    }).check(
-      Schema.isMinLength(1),
-      Schema.isMaxCodePoints(64),
-      resourcePattern_4,
-    ),
-  ),
-  ParentIds: Schema.optionalKey(
-    Schema.Array(Schema.String.check(resourcePattern_5))
-      .annotate({
-        description:
-          "List of parent nodes for the member account. Currently only one parent at a time is supported. Default is root.",
-      })
-      .check(Schema.isUnique()),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .annotate({
-        description:
-          "A list of tags that you want to attach to the newly created account. For each tag in the list, you must specify both a tag key and a value.",
-      })
-      .check(Schema.isUnique()),
-  ),
-});
+      "A list of tags that you want to attach to the newly created account. For each tag in the list, you must specify both a tag key and a value.",
+  })
+  .check(Schema.isUnique());
 
 export type AWSAccountProps = typeof AWSAccountPropsSchema.Type;
 
@@ -127,7 +91,80 @@ export const AWSAccountResourceSchema = ResourceSchemaAnnotationSchema.make({
 });
 
 export const AWSAccountPropsSchema = annotateResourceSchema(
-  ResourceInputProperties,
+  Schema.Struct({
+    AccountName: Schema.String.annotate({
+      description: "The friendly name of the member account.",
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(50),
+      resourcePattern_2,
+    ),
+    Email: Schema.String.annotate({
+      description:
+        "The email address of the owner to assign to the new member account.",
+    }).check(
+      Schema.isMinCodePoints(6),
+      Schema.isMaxCodePoints(64),
+      resourcePattern_3,
+    ),
+    RoleName: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The name of an IAM role that AWS Organizations automatically preconfigures in the new member account. Default name is OrganizationAccountAccessRole if not specified.",
+      }).check(
+        Schema.isMinLength(1),
+        Schema.isMaxCodePoints(64),
+        resourcePattern_4,
+      ),
+    ),
+    ParentIds: Schema.optionalKey(
+      Schema.Array(
+        Schema.Union([
+          Schema.Union([
+            ResourceReferenceSchema(
+              Schema.Struct({
+                provider: Schema.Literal("aws"),
+                service: Schema.Literal("organizations"),
+                resource: Schema.Literal("organization"),
+              }),
+              {
+                value: null,
+                outputs: [
+                  {
+                    source: ["RootId"],
+                    target: [],
+                  },
+                ],
+              },
+            ).annotate({ expected: "ResourceEntity" }),
+            ResourceReferenceSchema(
+              Schema.Struct({
+                provider: Schema.Literal("aws"),
+                service: Schema.Literal("organizations"),
+                resource: Schema.Literal("organizationalunit"),
+              }),
+              {
+                value: null,
+                outputs: [
+                  {
+                    source: ["Id"],
+                    target: [],
+                  },
+                ],
+              },
+            ).annotate({ expected: "ResourceEntity" }),
+          ]),
+          Schema.String.check(resourcePattern_5),
+        ]),
+      )
+        .annotate({
+          description:
+            "List of parent nodes for the member account. Currently only one parent at a time is supported. Default is root.",
+        })
+        .check(Schema.isUnique()),
+    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
+  }),
   AWSAccountResourceSchema,
 );
 
@@ -180,7 +217,42 @@ export const AWSAccountOutputsSchema = Schema.Struct({
 
 export type AWSAccountRequest = typeof AWSAccountRequestSchema.Type;
 
-export const AWSAccountRequestSchema = ResourceInputProperties;
+export const AWSAccountRequestSchema = Schema.Struct({
+  AccountName: Schema.String.annotate({
+    description: "The friendly name of the member account.",
+  }).check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(50),
+    resourcePattern_2,
+  ),
+  Email: Schema.String.annotate({
+    description:
+      "The email address of the owner to assign to the new member account.",
+  }).check(
+    Schema.isMinCodePoints(6),
+    Schema.isMaxCodePoints(64),
+    resourcePattern_3,
+  ),
+  RoleName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The name of an IAM role that AWS Organizations automatically preconfigures in the new member account. Default name is OrganizationAccountAccessRole if not specified.",
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(64),
+      resourcePattern_4,
+    ),
+  ),
+  ParentIds: Schema.optionalKey(
+    Schema.Array(Schema.String.check(resourcePattern_5))
+      .annotate({
+        description:
+          "List of parent nodes for the member account. Currently only one parent at a time is supported. Default is root.",
+      })
+      .check(Schema.isUnique()),
+  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
+});
 
 /**
  * The AWSAccountResourceTypeSchema schema rejects a graph entry

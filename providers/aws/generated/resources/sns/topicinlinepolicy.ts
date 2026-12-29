@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -38,10 +39,30 @@ export const AWSTopicInlinePolicyPropsSchema = annotateResourceSchema(
       description:
         "A policy document that contains permissions to add to the specified SNS topics.",
     }),
-    TopicArn: Schema.String.annotate({
-      description:
-        "The Amazon Resource Name (ARN) of the topic to which you want to add the policy.",
-    }),
+    TopicArn: Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("sns"),
+            resource: Schema.Literal("topic"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["TopicArn"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({
+        description:
+          "The Amazon Resource Name (ARN) of the topic to which you want to add the policy.",
+      }),
+    ]),
   }),
   AWSTopicInlinePolicyResourceSchema,
 );

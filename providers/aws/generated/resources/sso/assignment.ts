@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -37,38 +38,8 @@ const resourcePattern_4 = Schema.isPattern(
   ),
 );
 
-const ResourceInputProperties = Schema.Struct({
-  InstanceArn: Schema.String.annotate({
-    description: "The sso instance that the permission set is owned.",
-  }).check(
-    Schema.isMinCodePoints(10),
-    Schema.isMaxCodePoints(1224),
-    resourcePattern_1,
-  ),
-  TargetId: Schema.String.annotate({
-    description: "The account id to be provisioned.",
-  }).check(resourcePattern_2),
-  TargetType: Schema.Literal("AWS_ACCOUNT").annotate({
-    description:
-      "The type of resource to be provisioned to, only aws account now",
-  }),
-  PermissionSetArn: Schema.String.annotate({
-    description: "The permission set that the assignment will be assigned",
-  }).check(
-    Schema.isMinCodePoints(10),
-    Schema.isMaxCodePoints(1224),
-    resourcePattern_3,
-  ),
-  PrincipalType: Schema.Literals(["USER", "GROUP"]).annotate({
-    description: "The assignee's type, user/group",
-  }),
-  PrincipalId: Schema.String.annotate({
-    description: "The assignee's identifier, user id/group id",
-  }).check(
-    Schema.isMinLength(1),
-    Schema.isMaxCodePoints(47),
-    resourcePattern_4,
-  ),
+const ResourceInputAlternatives = Schema.Literals(["USER", "GROUP"]).annotate({
+  description: "The assignee's type, user/group",
 });
 
 export type AWSAssignmentProps = typeof AWSAssignmentPropsSchema.Type;
@@ -101,7 +72,57 @@ export const AWSAssignmentResourceSchema = ResourceSchemaAnnotationSchema.make({
 });
 
 export const AWSAssignmentPropsSchema = annotateResourceSchema(
-  ResourceInputProperties,
+  Schema.Struct({
+    InstanceArn: Schema.String.annotate({
+      description: "The sso instance that the permission set is owned.",
+    }).check(
+      Schema.isMinCodePoints(10),
+      Schema.isMaxCodePoints(1224),
+      resourcePattern_1,
+    ),
+    TargetId: Schema.String.annotate({
+      description: "The account id to be provisioned.",
+    }).check(resourcePattern_2),
+    TargetType: Schema.Literal("AWS_ACCOUNT").annotate({
+      description:
+        "The type of resource to be provisioned to, only aws account now",
+    }),
+    PermissionSetArn: Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("sso"),
+            resource: Schema.Literal("permissionset"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["PermissionSetArn"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({
+        description: "The permission set that the assignment will be assigned",
+      }).check(
+        Schema.isMinCodePoints(10),
+        Schema.isMaxCodePoints(1224),
+        resourcePattern_3,
+      ),
+    ]),
+    PrincipalType: ResourceInputAlternatives,
+    PrincipalId: Schema.String.annotate({
+      description: "The assignee's identifier, user id/group id",
+    }).check(
+      Schema.isMinLength(1),
+      Schema.isMaxCodePoints(47),
+      resourcePattern_4,
+    ),
+  }),
   AWSAssignmentResourceSchema,
 );
 
@@ -143,7 +164,37 @@ export const AWSAssignmentOutputsSchema = Schema.Struct({
 
 export type AWSAssignmentRequest = typeof AWSAssignmentRequestSchema.Type;
 
-export const AWSAssignmentRequestSchema = ResourceInputProperties;
+export const AWSAssignmentRequestSchema = Schema.Struct({
+  InstanceArn: Schema.String.annotate({
+    description: "The sso instance that the permission set is owned.",
+  }).check(
+    Schema.isMinCodePoints(10),
+    Schema.isMaxCodePoints(1224),
+    resourcePattern_1,
+  ),
+  TargetId: Schema.String.annotate({
+    description: "The account id to be provisioned.",
+  }).check(resourcePattern_2),
+  TargetType: Schema.Literal("AWS_ACCOUNT").annotate({
+    description:
+      "The type of resource to be provisioned to, only aws account now",
+  }),
+  PermissionSetArn: Schema.String.annotate({
+    description: "The permission set that the assignment will be assigned",
+  }).check(
+    Schema.isMinCodePoints(10),
+    Schema.isMaxCodePoints(1224),
+    resourcePattern_3,
+  ),
+  PrincipalType: ResourceInputAlternatives,
+  PrincipalId: Schema.String.annotate({
+    description: "The assignee's identifier, user id/group id",
+  }).check(
+    Schema.isMinLength(1),
+    Schema.isMaxCodePoints(47),
+    resourcePattern_4,
+  ),
+});
 
 /**
  * The AWSAssignmentResourceTypeSchema schema rejects a graph entry
