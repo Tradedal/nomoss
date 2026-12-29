@@ -197,7 +197,7 @@ const schemaPattern_28 = /* @__PURE__ */ initializeSchema(() =>
 const schemaPattern_29 = /* @__PURE__ */ initializeSchema(() =>
   isPattern(
     new globalThis.RegExp(
-      "^(arn:aws:organizations::\\d{12}:policy\\/o-[a-z0-9]{10,32}\\/[0-9a-z_]+\\/p-[0-9a-z]{10,32})|(arn:aws:organizations::aws:policy\\/[0-9a-z_]+\\/p-[0-9a-zA-Z_]{10,128})$",
+      "^(arn:aws:organizations::\\d{12}:policy\\/o-[a-z0-9]{10,32}\\/[0-9a-z_]+\\/p-[0-9a-zA-Z_]{8,128}|arn:aws:organizations::aws:policy\\/[0-9a-z_]+\\/p-[0-9a-zA-Z_]{8,128})$",
       "u",
     ),
   ),

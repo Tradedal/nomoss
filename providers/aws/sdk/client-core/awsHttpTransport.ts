@@ -248,12 +248,7 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
               ),
             (response) =>
               errors
-                .decodeError(
-                  service,
-                  operation,
-                  response,
-                  Option.isSome(limiter),
-                )
+                .decodeError(service, operation, response)
                 .pipe(Effect.flatMap(Effect.fail)),
           ),
           // The AWS transport waits before signing so a delayed attempt can

@@ -7,6 +7,27 @@
     "serviceId": "com.amazonaws.ssoadmin#SWBExternalService",
     "corrections": [
       {
+        "id": "sso-admin-inline-policy-response",
+        "reason": "GetInlinePolicyForPermissionSet documents an empty string when the permission set has no inline policy. PutInlinePolicyToPermissionSet still requires a nonempty document.",
+        "op": "add",
+        "path": ["shapes", "com.amazonaws.ssoadmin#ReturnedPermissionSetPolicyDocument"],
+        "value": {
+          "type": "string",
+          "traits": {
+            "smithy.api#length": { "min": 0, "max": 32768 },
+            "smithy.api#pattern": "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$"
+          }
+        }
+      },
+      {
+        "id": "sso-admin-inline-policy-result-member",
+        "reason": "Only the GetInlinePolicyForPermissionSet response permits an empty document.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ssoadmin#GetInlinePolicyForPermissionSetResponse", "members", "InlinePolicy", "target"],
+        "expected": "com.amazonaws.ssoadmin#PermissionSetPolicyDocument",
+        "value": "com.amazonaws.ssoadmin#ReturnedPermissionSetPolicyDocument"
+      },
+      {
         "id": "sso-admin-claim-attribute-path-unicode-pattern",
         "reason": "The pattern permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
         "op": "replace",

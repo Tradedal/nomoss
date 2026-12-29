@@ -10,9 +10,27 @@
         "id": "organizations-path-unicode-pattern",
         "reason": "The path uses a literal hyphen after ou. ECMAScript Unicode mode rejects the backslash before it.",
         "op": "replace",
-        "path": ["shapes", "com.amazonaws.organizations#Path", "traits", "smithy.api#pattern"],
+        "path": [
+          "shapes",
+          "com.amazonaws.organizations#Path",
+          "traits",
+          "smithy.api#pattern"
+        ],
         "expected": "^(o-[a-z0-9]{10,32}\\/r-[0-9a-z]{4,32}(\\/ou\\-[0-9a-z]{4,32}-[a-z0-9]{8,32})*(\\/\\d{12})*)\\/$",
         "value": "^(o-[a-z0-9]{10,32}\\/r-[0-9a-z]{4,32}(\\/ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})*(\\/\\d{12})*)\\/$"
+      },
+      {
+        "id": "organizations-policy-arn-policy-id",
+        "reason": "ListPolicies returns customer-managed policy ARNs with eight-character policy IDs. The PolicyId shape permits 8 to 128 letters, digits or underscores after p-. Use the same identifier constraint in both ARN alternatives so valid returned policies can be decoded.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.organizations#PolicyArn",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(arn:aws:organizations::\\d{12}:policy\\/o-[a-z0-9]{10,32}\\/[0-9a-z_]+\\/p-[0-9a-z]{10,32})|(arn:aws:organizations::aws:policy\\/[0-9a-z_]+\\/p-[0-9a-zA-Z_]{10,128})$",
+        "value": "^(arn:aws:organizations::\\d{12}:policy\\/o-[a-z0-9]{10,32}\\/[0-9a-z_]+\\/p-[0-9a-zA-Z_]{8,128}|arn:aws:organizations::aws:policy\\/[0-9a-z_]+\\/p-[0-9a-zA-Z_]{8,128})$"
       }
     ]
   }
