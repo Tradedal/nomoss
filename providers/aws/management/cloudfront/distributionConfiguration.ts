@@ -285,9 +285,9 @@ export const distributionConfiguration = Effect.fn(
       CustomErrorResponses: items(
         Option.fromUndefinedOr(CustomErrorResponses).pipe(
           Option.map(
-            Arr.map((response) => ({
+            Arr.map(({ ResponseCode, ...response }) => ({
               ResponsePagePath: "",
-              ResponseCode: "",
+              ResponseCode: String(ResponseCode ?? ""),
               ...response,
             })),
           ),
