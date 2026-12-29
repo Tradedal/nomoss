@@ -1,6 +1,6 @@
 {
   "name": "@nomoss/cms",
-  "version": "0.0.0",
+  "version": "0.0.1-dev",
   "description": "Validate file-based content, resolve links between collections and read image metadata with Effect on Node.js.",
   "keywords": [
     "cms",
