@@ -1,6 +1,6 @@
 # Stack commands
 
-Nomoss compares the resources in a stack with its last deployment. Run `diff` before you deploy to see which resources Nomoss would create, update, replace or delete. The commands below run against the [example stacks](../../examples/commands.ts) in the Nomoss repository.
+Nomoss compares the resources in a stack with its last deployment. Run `diff` before you deploy to see which resources Nomoss would create, update, replace or delete.
 
 ## Repository setup
 
@@ -11,14 +11,23 @@ yarn install --immutable
 yarn nomoss --help
 ```
 
-Run subsequent commands from the same directory. Nomoss keeps the deployment records in `.nomoss/state` relative to that directory.
+## Choose a stack
+
+Run `yarn nomoss diff` in the directory that contains your [stack definition](stack-command-configuration.md). Nomoss reads the default export of `nomoss.run.ts`. To work from the repository root, pass a file path after the operation or use `--config`. These commands show the same plan:
+
+```sh
+yarn nomoss diff path/to/nomoss.run.ts
+yarn nomoss diff --config path/to/nomoss.run.ts
+```
+
+Run `yarn examples --help` to list the repository examples.
 
 ## Review and apply infrastructure changes
 
 For example, before you increase an SQS queue's visibility timeout, check whether Nomoss plans to update the existing queue or replace it:
 
 ```sh
-yarn nomoss queue diff
+yarn examples queue diff
 ```
 
 Here `queue` selects the [SQS example](../../examples/queue/README.md). Nomoss compares the declaration with the saved deployment for the stack named `native-queue`.
@@ -35,7 +44,7 @@ Independent creations and updates run in parallel. Set `NOMOSS_MAX_CONCURRENT_AC
 
 ## Stack state and dependencies
 
-When a deployment stops partway through, use `state list` to see which resources succeeded and which operation was in progress. For details about one resource, pass its logical ID to `state read`. For example, `yarn nomoss queue state read Queue` shows the queue's provider identifier, properties and outputs. Nomoss redacts protected values. If the ID is unknown, the command reports an error and points you to `state list`.
+When a deployment stops partway through, use `state list` to see which resources succeeded and which operation was in progress. For details about one resource, pass its logical ID to `state read`. For example, `yarn examples queue state read Queue` shows the queue's provider identifier, properties and outputs. Nomoss redacts protected values. If the ID is unknown, the command reports an error and points you to `state list`.
 
 Both commands read the saved record. To compare that record with what the provider currently reports, use `reconcile`.
 

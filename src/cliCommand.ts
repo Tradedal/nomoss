@@ -13,7 +13,7 @@ import {
   resourceStackOperationsLayer,
 } from "./core/stack/resourceStackOperations.js";
 
-const propertyDiffFlags = {
+export const propertyDiffFlags = {
   detailed: Flag.Boolean("detailed").pipe(
     Flag.withDescription("Show saved and desired property values"),
     Flag.withDefault(false),
@@ -162,21 +162,13 @@ export const stackStateCommand = () =>
     Command.withSubcommands([stateList, stateRead]),
   );
 
-/**
- * The stackCommands function lets applications provide services to individual
- * stack commands before attaching them to a command tree. State inspection and
- * deletion can run when the declaration is incomplete because they use the
- * stack name and its saved records.
- *
- * @see ../refs/effect/packages/effect/src/cli/Command.ts (Command.withSubcommands, Command.provideEffect and Command.withHandler)
- */
-export const stackCommands = <
+export interface StackDeclaration<
   Output,
   Error,
   Requirements,
   OutputError = never,
   OutputServices = never,
->(stack: {
+> {
   readonly name: string;
   readonly resources: Effect.Effect<() => Output, Error, Requirements>;
   /**
@@ -191,7 +183,94 @@ export const stackCommands = <
    * so the operator can retry a failed write.
    */
   readonly renderOutputs?: OutputWriter<Output, OutputError, OutputServices>;
-}) => {
+}
+
+export const defineStack = <
+  Output,
+  Error,
+  Requirements,
+  OutputError = never,
+  OutputServices = never,
+  RuntimeError = never,
+>(
+  stack: StackDeclaration<
+    Output,
+    Error,
+    Requirements,
+    OutputError,
+    OutputServices
+  > & {
+    readonly runtime:
+      | Layer.Layer<
+          ResourceStackOperations | NoInfer<Requirements | OutputServices>,
+          RuntimeError,
+          Command.Environment
+        >
+      | ((
+          target: string | undefined,
+        ) => Layer.Layer<
+          ResourceStackOperations | NoInfer<Requirements | OutputServices>,
+          RuntimeError,
+          Command.Environment
+        >);
+  },
+) => stack;
+
+/**
+ * The stackCommands function lets applications provide services to individual
+ * stack commands before attaching them to a command tree. State inspection and
+ * deletion can run when the declaration is incomplete because they use the
+ * stack name and its saved records.
+ *
+ * @see ../refs/effect/packages/effect/src/cli/Command.ts (Command.withHandler and Command.provideSync)
+ */
+export const stackCommands = <
+  Output,
+  Error,
+  Requirements,
+  OutputError = never,
+  OutputServices = never,
+>(
+  stack: StackDeclaration<
+    Output,
+    Error,
+    Requirements,
+    OutputError,
+    OutputServices
+  >,
+) => {
+  const handlers = stackHandlers(stack);
+
+  return {
+    diff: Command.withHandler(diff, handlers.diff),
+    dependencies: Command.withHandler(dependencies, handlers.dependencies),
+    create: Command.withHandler(create, handlers.create),
+    update: Command.withHandler(update, handlers.update),
+    reconcile: Command.withHandler(reconcile, handlers.reconcile),
+    delete: Command.withHandler(deleteStack, handlers.delete),
+    state: Command.provideSync(
+      stackStateCommand(),
+      ResourceStackName,
+      stack.name,
+    ),
+  };
+};
+
+export const stackHandlers = <
+  Output,
+  Error,
+  Requirements,
+  OutputError = never,
+  OutputServices = never,
+>(
+  stack: StackDeclaration<
+    Output,
+    Error,
+    Requirements,
+    OutputError,
+    OutputServices
+  >,
+) => {
   const prepare = ResourceStackOperations.use((operations) =>
     operations
       .Stack(stack.name, stack.resources)
@@ -206,16 +285,18 @@ export const stackCommands = <
   );
 
   return {
-    diff: Command.provideEffect(diff, ResourceStackDefinition, prepare),
-    dependencies: Command.provideEffect(
-      dependencies,
-      ResourceStackDefinition,
-      prepare,
-    ),
-    create: Command.withHandler(create, () =>
+    diff: (input: PropertyDiffFlags) =>
+      renderDiff(input).pipe(
+        Effect.provideServiceEffect(ResourceStackDefinition, prepare),
+      ),
+    dependencies: () =>
+      renderDependencies().pipe(
+        Effect.provideServiceEffect(ResourceStackDefinition, prepare),
+      ),
+    create: () =>
       prepare.pipe(
-        Effect.flatMap((prepared) =>
-          renderCreate(prepared, (outputs) =>
+        Effect.flatMap((declaration) =>
+          renderCreate(declaration, (outputs) =>
             Effect.andThen(
               stack.renderCreateOutputs?.(outputs) ?? Effect.void,
               () => stack.renderOutputs?.(outputs) ?? Effect.void,
@@ -223,29 +304,28 @@ export const stackCommands = <
           ),
         ),
       ),
-    ),
-    update: Command.withHandler(update, ({ detailed }) =>
+    update: ({ detailed }: PropertyDiffFlags) =>
       prepare.pipe(
-        Effect.flatMap((prepared) =>
-          renderUpdate(prepared, detailed, stack.renderOutputs),
+        Effect.flatMap((declaration) =>
+          renderUpdate(declaration, detailed, stack.renderOutputs),
         ),
       ),
-    ),
-    reconcile: Command.provideEffect(
-      reconcile,
-      ResourceStackDefinition,
-      prepare,
-    ),
-    delete: Command.provideEffect(
-      deleteStack,
-      ResourceStackDefinition,
-      prepareRemoval,
-    ),
-    state: Command.provideSync(
-      stackStateCommand(),
-      ResourceStackName,
-      stack.name,
-    ),
+    reconcile: () =>
+      renderReconcile().pipe(
+        Effect.provideServiceEffect(ResourceStackDefinition, prepare),
+      ),
+    delete: () =>
+      renderDelete().pipe(
+        Effect.provideServiceEffect(ResourceStackDefinition, prepareRemoval),
+      ),
+    list: () =>
+      renderSavedResources().pipe(
+        Effect.provideService(ResourceStackName, stack.name),
+      ),
+    read: (input: { readonly logicalId: string }) =>
+      renderSavedResource(input).pipe(
+        Effect.provideService(ResourceStackName, stack.name),
+      ),
   };
 };
 

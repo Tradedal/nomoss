@@ -16,7 +16,7 @@ Select the [AWS credentials and region](../../docs/development/testing.md#aws-wo
 export ITEMS_ZONE_NAME=example.org
 export ITEMS_STACK=notebook-demo ITEMS_DOMAIN=notebook.example.org
 export ITEMS_PATH=/items
-yarn nomoss items-api diff
+yarn examples items-api diff
 ```
 
 Nomoss looks up the public zone by name and bundles the Lambda handler before it shows the plan. Check that the certificate and DNS record use the hostname you chose.
@@ -26,7 +26,7 @@ Nomoss looks up the public zone by name and bundles the Lambda handler before it
 Deploy from the same shell. Confirm that `url` ends in `/items` on the hostname you selected. Save `userPoolId` and `clientId` for sign-in.
 
 ```sh
-yarn nomoss items-api create
+yarn examples items-api create
 ```
 
 <a id="cognito-authentication"></a>
@@ -63,13 +63,13 @@ The API currently serves all five routes under `/items`. Change the common path 
 
 ```sh
 export ITEMS_PATH=/inventory
-yarn nomoss items-api diff --detailed
+yarn examples items-api diff --detailed
 ```
 
 Expect changes to the five routes. If the plan would delete or replace the DynamoDB table, stop and check that only `ITEMS_PATH` changed. Once the plan keeps the existing table, deploy the routes and look up the item at its new URL:
 
 ```sh
-yarn nomoss items-api update
+yarn examples items-api update
 curl --fail-with-body "https://${ITEMS_DOMAIN}/inventory/$ITEM_ID" -H "Authorization: Bearer $TOKEN"
 ```
 
@@ -77,6 +77,6 @@ The response should contain the same `itemId` and `Notebook`. That read checks t
 
 ## Delete the stack
 
-Run `yarn nomoss items-api delete` from the original checkout. This removes the stack’s resources, including the table and user pool. Use `yarn nomoss items-api state list` to confirm the stack is empty. Run `unset ITEMS_PATH ITEMS_PASSWORD TOKEN` to clear the route override and sign-in values from this shell.
+Run `yarn examples items-api delete` from the original checkout. This removes the stack’s resources, including the table and user pool. Use `yarn examples items-api state list` to confirm the stack is empty. Run `unset ITEMS_PATH ITEMS_PASSWORD TOKEN` to clear the route override and sign-in values from this shell.
 
 The [CDK comparison](cdk/README.md) deploys the same workload under a separate name.

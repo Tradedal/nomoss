@@ -133,8 +133,8 @@ To check which identity signs a live AWS request, use the [verification stack](.
 ```sh
 export AWS_PROFILE=your-admin-profile
 export NOMOSS_AWS_TEST_TRUSTED_ROLE_ARN='<full ARN of the source role>'
-yarn nomoss test-role diff --detailed
-yarn nomoss test-role create
+yarn examples test-role diff --detailed
+yarn examples test-role create
 ```
 
 Add a shared profile that uses the role ARN printed by `create`. Its `source_profile` must resolve to the IAM role you put in the trust policy, and that principal must be allowed to call `sts:AssumeRole` on the test role.
@@ -155,8 +155,8 @@ AWS_PROFILE=nomoss-credential-test yarn nomoss whoami
 Use the original provisioning profile and state store to remove the role, even if verification failed. Check that the stack is empty and remove the temporary profile from your AWS configuration.
 
 ```sh
-AWS_PROFILE=your-admin-profile yarn nomoss test-role delete
-yarn nomoss test-role state list
+AWS_PROFILE=your-admin-profile yarn examples test-role delete
+yarn examples test-role state list
 ```
 
 <a id="test-aws-workflows"></a>
