@@ -5,9 +5,6 @@ on:
     paths:
       - "providers/aws/sdk/**"
       - "tools/package-workspaces.ts"
-      - "website/**"
-      - "packages/cms/**"
-      - "media/**"
   push:
     branches:
       - main
@@ -27,7 +24,5 @@ jobs:
       - run: yarn install --immutable
       - if: github.event_name == 'pull_request'
         run: yarn check:aws-sdk
-      - if: github.event_name == 'pull_request'
-        run: yarn check:website
       - if: github.event_name == 'push'
         run: yarn check:ci

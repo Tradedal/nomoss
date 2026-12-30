@@ -9,6 +9,5 @@
   "src/providers/stripe": "0.0.17-dev",
   "src/providers/tastytrade": "0.0.16-dev",
   "src/providers/dxfeed": "0.0.2-dev.1",
-  "src/providers/clearstreet": "0.0.1-dev",
-  "packages/cms": "0.0.0"
+  "src/providers/clearstreet": "0.0.1-dev"
 }

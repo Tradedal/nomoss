@@ -68,7 +68,7 @@ jobs:
           node <<'EOF' > "$RUNNER_TEMP/nomoss-archive-versions.tsv"
           const { readFileSync } = require("node:fs");
           const manifest = JSON.parse(readFileSync(process.env.RELEASE_MANIFEST, "utf8"));
-          for (const [name, directory] of [["nomoss","."],["@nomoss/aws-sdk-core","providers/aws/sdk/client-core"],["@nomoss/aws-sdk","providers/aws/sdk"],["@nomoss/aws-credentials","providers/aws/sdk/credentials"],["@nomoss/aws-http-node","providers/aws/sdk/http-node"],["@nomoss/aws-provider","providers/aws"],["@nomoss/stripe-sdk","src/providers/stripe/client"],["@nomoss/stripe-provider","src/providers/stripe"],["@nomoss/tastytrade-sdk","src/providers/tastytrade"],["@nomoss/dxfeed-sdk","src/providers/dxfeed"],["@nomoss/clearstreet-sdk","src/providers/clearstreet"],["@nomoss/cms","packages/cms"]]) {
+          for (const [name, directory] of [["nomoss","."],["@nomoss/aws-sdk-core","providers/aws/sdk/client-core"],["@nomoss/aws-sdk","providers/aws/sdk"],["@nomoss/aws-credentials","providers/aws/sdk/credentials"],["@nomoss/aws-http-node","providers/aws/sdk/http-node"],["@nomoss/aws-provider","providers/aws"],["@nomoss/stripe-sdk","src/providers/stripe/client"],["@nomoss/stripe-provider","src/providers/stripe"],["@nomoss/tastytrade-sdk","src/providers/tastytrade"],["@nomoss/dxfeed-sdk","src/providers/dxfeed"],["@nomoss/clearstreet-sdk","src/providers/clearstreet"]]) {
             if (!manifest[directory]) throw new Error("Missing version for " + directory);
             console.log([name.replace("/", "-") + ".tgz", name, manifest[directory]].join("\t"));
           }
@@ -166,7 +166,6 @@ jobs:
       release_8: ${{ format('{0}@{1}', steps.release.outputs['src/providers/tastytrade--version'], steps.release.outputs['src/providers/tastytrade--sha']) }}
       release_9: ${{ format('{0}@{1}', steps.release.outputs['src/providers/dxfeed--version'], steps.release.outputs['src/providers/dxfeed--sha']) }}
       release_10: ${{ format('{0}@{1}', steps.release.outputs['src/providers/clearstreet--version'], steps.release.outputs['src/providers/clearstreet--sha']) }}
-      release_11: ${{ format('{0}@{1}', steps.release.outputs['packages/cms--version'], steps.release.outputs['packages/cms--sha']) }}
     steps:
       - id: release
         uses: googleapis/release-please-action@v5
@@ -229,7 +228,6 @@ jobs:
       RELEASE_8: ${{ needs.release_please.outputs.release_8 }}
       RELEASE_9: ${{ needs.release_please.outputs.release_9 }}
       RELEASE_10: ${{ needs.release_please.outputs.release_10 }}
-      RELEASE_11: ${{ needs.release_please.outputs.release_11 }}
     steps:
       - name: Setup Node.js
         uses: actions/setup-node@v5
@@ -248,7 +246,7 @@ jobs:
         run: |
           sha256sum -c SHA256SUMS
           node <<'EOF' > release-packages.tsv
-          const packages = [["nomoss","."],["@nomoss/aws-sdk-core","providers/aws/sdk/client-core"],["@nomoss/aws-sdk","providers/aws/sdk"],["@nomoss/aws-credentials","providers/aws/sdk/credentials"],["@nomoss/aws-http-node","providers/aws/sdk/http-node"],["@nomoss/aws-provider","providers/aws"],["@nomoss/stripe-sdk","src/providers/stripe/client"],["@nomoss/stripe-provider","src/providers/stripe"],["@nomoss/tastytrade-sdk","src/providers/tastytrade"],["@nomoss/dxfeed-sdk","src/providers/dxfeed"],["@nomoss/clearstreet-sdk","src/providers/clearstreet"],["@nomoss/cms","packages/cms"]];
+          const packages = [["nomoss","."],["@nomoss/aws-sdk-core","providers/aws/sdk/client-core"],["@nomoss/aws-sdk","providers/aws/sdk"],["@nomoss/aws-credentials","providers/aws/sdk/credentials"],["@nomoss/aws-http-node","providers/aws/sdk/http-node"],["@nomoss/aws-provider","providers/aws"],["@nomoss/stripe-sdk","src/providers/stripe/client"],["@nomoss/stripe-provider","src/providers/stripe"],["@nomoss/tastytrade-sdk","src/providers/tastytrade"],["@nomoss/dxfeed-sdk","src/providers/dxfeed"],["@nomoss/clearstreet-sdk","src/providers/clearstreet"]];
           const paths = JSON.parse(process.env.RELEASE_PATHS);
           if (!Array.isArray(paths) || paths.length === 0 || new Set(paths).size !== paths.length) {
             throw new Error("Expected distinct Release Please paths");
