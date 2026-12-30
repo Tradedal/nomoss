@@ -1,4 +1,5 @@
 import * as Lambda from "@nomoss/aws-sdk/lambda/schemas";
+import type { CodeConfig } from "@nomoss/aws-sdk/lambda-web/schemas";
 import { AwsClient } from "@nomoss/aws-sdk-core";
 import {
   Context,
@@ -186,25 +187,28 @@ export class LambdaFunctionCode extends Context.Service<LambdaFunctionCode>()(
       });
 
       /**
-       * The prepareLocalAsset method obtains the bucket in the function's
+       * The publish method obtains the bucket in the function's
        * region from bootstrap. S3 receives the retained ZIP from the same
        * Assets instance that prepared the plan.
        *
        * @see ../../../../src/core/asset.ts (Assets.bytes)
        */
-      const prepareLocalAsset = Effect.fn(
-        "LambdaFunctionCode.prepareLocalAsset",
-      )((asset: Asset) =>
-        environment.resolve().pipe(
-          Effect.flatMap((target) =>
-            publishAwsLambdaAsset(asset, { ...target, qualifier }),
+      const publish = Effect.fn("LambdaFunctionCode.publish")(
+        (asset: Asset, web = false) =>
+          environment.resolve().pipe(
+            Effect.flatMap((target) =>
+              publishAwsLambdaAsset(asset, { ...target, qualifier }, web),
+            ),
+            Effect.provideService(Assets, assets),
+            Effect.provideService(AwsClient, client),
           ),
-          Effect.provideService(Assets, assets),
-          Effect.provideService(AwsClient, client),
+      );
+
+      const prepareLocalAsset = (asset: Asset) =>
+        publish(asset).pipe(
           Effect.flatMap(decode),
           Effect.map((code) => ({ code, hash: asset.digest })),
-        ),
-      );
+        );
 
       /**
        * The prepare service method uses the retained bytes from the plan when
@@ -242,7 +246,31 @@ export class LambdaFunctionCode extends Context.Service<LambdaFunctionCode>()(
         );
       });
 
-      return { prepare };
+      const upload = (asset: Asset) =>
+        publish(asset, true).pipe(
+          Effect.map((object) =>
+            Match.value(object).pipe(
+              Match.when({ S3ObjectVersion: Match.string }, (version) => ({
+                s3Object: {
+                  bucket: version.S3Bucket,
+                  key: version.S3Key,
+                  versionId: version.S3ObjectVersion,
+                },
+              })),
+              Match.orElse(({ S3Bucket, S3Key }) => ({
+                s3Object: { bucket: S3Bucket, key: S3Key },
+              })),
+            ),
+          ),
+        );
+
+      const webCode = (config: CodeConfig | Asset) =>
+        Match.value(config).pipe(
+          Match.when({ _tag: "Asset" }, upload),
+          Match.orElse((location) => Effect.succeed(location)),
+        );
+
+      return { prepare, webCode };
     }),
   },
 ) {

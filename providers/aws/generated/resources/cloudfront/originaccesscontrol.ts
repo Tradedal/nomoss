@@ -18,7 +18,7 @@ const resourcePattern_1 = Schema.isPattern(
 );
 
 const resourcePattern_2 = Schema.isPattern(
-  new globalThis.RegExp("^(never|no-override|always)$", "u"),
+  new globalThis.RegExp("^(never|no-override|always|always-amz-auth)$", "u"),
 );
 
 const resourcePattern_3 = Schema.isPattern(

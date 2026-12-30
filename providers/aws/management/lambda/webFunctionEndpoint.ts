@@ -72,9 +72,9 @@ const matches = (
   request: typeof updateRequest.Type,
   seen: typeof observation.Type,
 ) =>
-  seen.State === "ACTIVE" &&
-  seen.UpdateStatus !== "IN_PROGRESS" &&
-  seen.UpdateStatus !== "FAILED" &&
+  seen.State === "Active" &&
+  seen.UpdateStatus !== "InProgress" &&
+  seen.UpdateStatus !== "Failed" &&
   (request.authType === undefined ||
     request.authType === seen.Settings?.authType) &&
   (request.description === undefined ||
@@ -133,7 +133,7 @@ export class LambdaWebFunctionEndpointPolicy extends Context.Service<LambdaWebFu
             Option.liftPredicate(
               seen,
               ({ State, UpdateStatus }) =>
-                State === "FAILED" || UpdateStatus === "FAILED",
+                State === "Failed" || UpdateStatus === "Failed",
             ).pipe(
               Option.map(
                 ({ StateReason, UpdateStatusReason, EndpointArn }) =>

@@ -3274,6 +3274,29 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:webfunctionresourcepolicy:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "lambda",
+        resource: "webfunctionresourcepolicy",
+        operation: "create",
+      },
+      deletePermissions: [],
+      load: async () => {
+        const policyModule = await import(
+          "../management/lambda/webFunctionResourcePolicy.js"
+        );
+        const declaration = await import(
+          "./resources/lambda/webfunctionresourcepolicy.js"
+        );
+        return {
+          policy: policyModule.LambdaWebFunctionResourcePolicy,
+          schema: declaration.AWSWebFunctionResourcePolicyResourceSchema,
+          outputsSchema: declaration.AWSWebFunctionResourcePolicyOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:lambda:webfunctionrevision:create":
     {
       resourceType: {

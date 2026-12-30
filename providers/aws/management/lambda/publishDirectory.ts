@@ -1,7 +1,7 @@
 import type { FunctionCode } from "@nomoss/aws-sdk/lambda/schemas";
 import { makeS3Client } from "@nomoss/aws-sdk/s3";
 import { AwsServiceError } from "@nomoss/aws-sdk-core/model";
-import { Data, Effect, Option, Schema } from "effect";
+import { Data, Effect, Match, Option, Schema } from "effect";
 import { Asset, AssetError, Assets } from "nomoss/core";
 import {
   AwsTarget,
@@ -23,7 +23,7 @@ class AwsAssetChecksumMismatch extends Data.TaggedError(
  * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (PutObject.IfNoneMatch and HeadObject.ChecksumMode)
  */
 export const publishAwsLambdaAsset = Effect.fn("publishAwsLambdaAsset")(
-  function* (asset: Asset, input: typeof AwsTarget.Encoded) {
+  function* (asset: Asset, input: typeof AwsTarget.Encoded, web = false) {
     const target = yield* Schema.decodeEffect(AwsTarget)(input);
     const bootstrap = awsBootstrap(target);
     const assets = yield* Assets;
@@ -39,7 +39,11 @@ export const publishAwsLambdaAsset = Effect.fn("publishAwsLambdaAsset")(
     );
     const bytes = yield* assets.bytes(asset);
     const bucket = yield* resolveAwsAssetBucket(bootstrap);
-    const key = `${bootstrap.assetKeyPrefix}${encodeURIComponent(digest)}.zip`;
+    const prefix = Match.value(web).pipe(
+      Match.when(true, () => bootstrap.webAssetKeyPrefix),
+      Match.orElse(() => bootstrap.assetKeyPrefix),
+    );
+    const key = `${prefix}${encodeURIComponent(digest)}.zip`;
     const object = {
       Bucket: bucket,
       Key: key,

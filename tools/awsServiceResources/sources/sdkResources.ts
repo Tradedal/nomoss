@@ -10,13 +10,16 @@ import {
 } from "@nomoss/aws-sdk/cloudfront/schemas";
 import { GetMicrovmResponseContent } from "@nomoss/aws-sdk/lambda-microvms/schemas";
 import {
+  BuildConfig,
+  GetResourcePolicyResponseContent,
   GetWebFunctionEndpointResponseContent,
   GetWebFunctionResponseContent,
   GetWebFunctionRevisionResponseContent,
+  RevisionConfig,
 } from "@nomoss/aws-sdk/lambda-web/schemas";
 import { OperationId } from "@nomoss/aws-sdk/route-53-domains/schemas";
 import { AwsAccountId } from "@nomoss/aws-sdk-core/model";
-import { Struct } from "effect";
+import { Schema, Struct } from "effect";
 import {
   amplifyRequests,
   backendEnvironmentOutputs,
@@ -29,6 +32,20 @@ import { microvmRunRequest } from "../../../providers/aws/management/lambda/micr
 import { webFunctionRequests } from "../../../providers/aws/management/lambda/webFunctionRequests.js";
 import { resourceRequest } from "../../../providers/aws/management/resourceRequest.js";
 import { registeredDomain } from "../../../providers/aws/management/route53/registrationRequest.js";
+import { AssetSchema } from "../../../src/core/asset.js";
+
+/**
+ * The buildConfig schema lets a stack supply a local asset wherever Lambda
+ * expects a code location. LambdaFunctionCode uploads the asset before the
+ * provider validates the request against the SDK schema.
+ *
+ * @see ../../../refs/aws-api-models/models/lambda-web/service/2025-03-07/lambda-web-2025-03-07.json (BuildConfig.codeConfig)
+ * @see ../../../refs/effect/packages/effect/src/Schema.ts (mapFields and Union)
+ */
+const buildConfig = BuildConfig.mapFields((build) => ({
+  ...build,
+  codeConfig: Schema.Union([build.codeConfig, AssetSchema]),
+}));
 
 const amplify = {
   primaryIdentifier: ["/properties/Arn"],
@@ -177,7 +194,12 @@ export const sdkResources = {
     registry: { primaryIdentifier: ["/properties/MicrovmId"], taggable: false },
   },
   "AWS::Lambda::WebFunction": {
-    input: webFunctionRequests.function.from,
+    input: webFunctionRequests.function.from.mapFields((fields) => ({
+      ...fields,
+      RevisionConfig: Schema.optionalKey(
+        RevisionConfig.mapFields((revision) => ({ ...revision, buildConfig })),
+      ),
+    })),
     outputs: Struct.omit(
       resourceRequest(GetWebFunctionResponseContent).from.fields,
       ["FunctionName"],
@@ -188,8 +210,23 @@ export const sdkResources = {
       taggable: true,
     },
   },
+  "AWS::Lambda::WebFunctionResourcePolicy": {
+    input: webFunctionRequests.policy.from,
+    outputs: Struct.pick(
+      resourceRequest(GetResourcePolicyResponseContent).from.fields,
+      ["RevisionId"],
+    ),
+    createOnly: ["ResourceArn"],
+    registry: {
+      primaryIdentifier: ["/properties/ResourceArn"],
+      taggable: false,
+    },
+  },
   "AWS::Lambda::WebFunctionRevision": {
-    input: webFunctionRequests.revision.from,
+    input: webFunctionRequests.revision.from.mapFields((fields) => ({
+      ...fields,
+      BuildConfig: buildConfig,
+    })),
     outputs: Struct.omit(
       resourceRequest(GetWebFunctionRevisionResponseContent).from.fields,
       ["Description", "KmsKeyArn", "BuildConfig", "ServiceConfig"],
