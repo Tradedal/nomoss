@@ -40,6 +40,8 @@ A failed removal stays in the plan until a later apply or teardown completes it.
 
 ## Resource replacement
 
+If the plan creates the replacement first, you can set `retainOnDelete: true` in the same change to keep the original resource. Look for `create then release` in the plan. After dependent resources switch to the replacement, Nomoss stops managing the original and leaves it in your account. The stack still manages the replacement. If the plan must remove the original first, the saved retention setting applies.
+
 The policy determines which changes require replacement and whether the old and new objects can coexist. A Stripe price must release its lookup key before the replacement can reuse it. Webhook rotation can create the successor first. In that case dependent requests must switch to the new identity before the stack removes the old instance. A failed dependent request leaves the predecessor under management.
 
 When a reference supplies an immutable input, a plan may show a possible replacement. Apply compares the resolved value with the saved one. If the value is unchanged, the provider can update mutable properties on the existing instance. See [replacement and teardown](resource-lifecycle.md#replacement-and-teardown) for how retries distinguish instances.

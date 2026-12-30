@@ -201,6 +201,35 @@ it.effect(
 );
 
 it.effect(
+  "Enabling retention during VPC replacement keeps the original network available",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const ec2 = yield* makeEC2Client;
+      const network = (CidrBlock: string, retainOnDelete: boolean) =>
+        stacks.Stack(
+          "network",
+          AWSVPC({
+            logicalId: "Network",
+            retainOnDelete,
+            props: { CidrBlock },
+          }).pipe(Effect.map((vpc) => () => vpc.VpcId)),
+        );
+
+      const original = yield* stacks.apply(
+        yield* network("10.84.0.0/16", false),
+      );
+      const replacement = yield* stacks.apply(
+        yield* network("10.85.0.0/16", true),
+      );
+
+      assert.notStrictEqual(replacement.outputs, original.outputs);
+      const retained = yield* ec2.describeVpcs({ VpcIds: [original.outputs] });
+      assert.strictEqual(retained.Vpcs?.[0]?.CidrBlock, "10.84.0.0/16");
+    }).pipe(Effect.provide(awsResourceTestLayer)),
+);
+
+it.effect(
   "A stack can enable retention after creating a VPC and release it on removal",
   () =>
     Effect.gen(function* () {

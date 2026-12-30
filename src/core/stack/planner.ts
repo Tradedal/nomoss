@@ -319,10 +319,19 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
       });
       const target: ResourceNode = { ...node, schema, generation };
       const create = PlanAction.Create({ node: target });
-      const remove = PlanAction.Destroy({ node: current });
       const order = Option.map(rule, ({ order }) => order).pipe(
         Option.getOrUndefined,
       );
+      const predecessor = Match.value({
+        order,
+        retain: node.retainOnDelete,
+      }).pipe(
+        Match.when({ order: "createBeforeDestroy", retain: true }, () =>
+          Struct.assign(current, { retainOnDelete: true }),
+        ),
+        Match.orElse(() => current),
+      );
+      const remove = PlanAction.Destroy({ node: predecessor });
       const ordered = Match.value(order).pipe(
         Match.when("createBeforeDestroy", () => [create, remove]),
         Match.orElse(() => [remove, create]),

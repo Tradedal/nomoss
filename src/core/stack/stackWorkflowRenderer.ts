@@ -114,7 +114,13 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
           Match.orElse(() => "replace"),
         );
         const order = Arr.map(operations, (operation) =>
-          Str.toLowerCase(operation._tag),
+          Match.value(operation).pipe(
+            Match.when(
+              { _tag: "Destroy", node: { retainOnDelete: true } },
+              () => "release",
+            ),
+            Match.orElse(({ _tag }) => Str.toLowerCase(_tag)),
+          ),
         );
 
         return `${label} (${Arr.join(order, " then ")})`;
