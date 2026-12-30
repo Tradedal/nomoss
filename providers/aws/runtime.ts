@@ -39,6 +39,7 @@ export {
 export { DomainAcquisition } from "./management/route53/domainAcquisition.js";
 export { DomainRegistrations } from "./management/route53/domains.js";
 export { publicHostedZoneId } from "./management/route53/publicHostedZone.js";
+export { readSecretString, SecretStringUnavailable } from "./secretsManager.js";
 
 const awsResourceCommandLayer = awsResourcePoliciesLayer.pipe(
   Layer.provideMerge(awsResourceLifecycleLayer),

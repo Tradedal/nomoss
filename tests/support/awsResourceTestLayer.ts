@@ -1,5 +1,6 @@
 import { NodeServices } from "@effect/platform-node";
 import { awsClientConfigLayerFromProvider } from "@nomoss/aws-credentials";
+import { GetSecretValueRequest } from "@nomoss/aws-sdk/secrets-manager/schemas";
 import {
   AwsCredentials,
   AwsRegion,
@@ -97,6 +98,24 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
       const efs = yield* makeAwsEfsResponseFixture(account, region);
       const iam = yield* makeAwsIamResponseFixture;
       const route53Domains = yield* makeAwsRoute53DomainResponseFixture;
+      const secrets = yield* Ref.make(HashMap.empty<string, string>());
+      const getSecret = Effect.fnUntraced(function* (bytes: Uint8Array) {
+        const { SecretId } = yield* Schema.decodeEffect(
+          Schema.fromJsonString(GetSecretValueRequest),
+        )(new TextDecoder().decode(bytes)).pipe(Effect.orDie);
+        const values = yield* Ref.get(secrets);
+
+        return Option.match(HashMap.get(values, SecretId), {
+          onNone: () =>
+            Response.json(
+              { __type: "ResourceNotFoundException" },
+              { status: 400 },
+            ),
+          onSome: (SecretString) =>
+            Response.json({ ARN: SecretId, SecretString }),
+        });
+      });
+
       const topics = yield* Ref.make(HashSet.empty<string>());
       const policies = yield* Ref.make(
         HashMap.empty<string, { xml: string; revision: string }>(),
@@ -329,6 +348,7 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
           Match.when(
             {
               origin: Match.is(
+                `https://secretsmanager.${region}.amazonaws.com`,
                 "https://sso.us-east-1.amazonaws.com",
                 "https://organizations.us-east-1.amazonaws.com",
               ),
@@ -337,11 +357,25 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
               body: { _tag: "Uint8Array" },
             },
             ({ origin, body, target }) =>
-              Match.value(origin).pipe(
-                Match.when("https://sso.us-east-1.amazonaws.com", () =>
-                  identityCenter.respond(target, body.body),
+              Match.value({ origin, target }).pipe(
+                Match.when(
+                  {
+                    origin: `https://secretsmanager.${region}.amazonaws.com`,
+                    target: "secretsmanager.GetSecretValue",
+                  },
+                  () => getSecret(body.body),
                 ),
-                Match.orElse(() => organizations(target, body.body)),
+                Match.when(
+                  { origin: "https://sso.us-east-1.amazonaws.com" },
+                  () => identityCenter.respond(target, body.body),
+                ),
+                Match.when(
+                  { origin: "https://organizations.us-east-1.amazonaws.com" },
+                  () => organizations(target, body.body),
+                ),
+                Match.orElse(() =>
+                  Effect.die(new Error("Unexpected Secrets Manager request")),
+                ),
               ),
           ),
           Match.when(
@@ -413,6 +447,8 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
 
       return {
         http,
+        putSecret: (arn: string, value: string) =>
+          Ref.update(secrets, HashMap.set(arn, value)),
         bootstrapAssets: assets,
         route53Domains,
         identityCenter,

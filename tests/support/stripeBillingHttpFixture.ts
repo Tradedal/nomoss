@@ -204,6 +204,7 @@ const createWebhook = (
 export const makeStripeBillingHttpClient = (
   webhookUrl: string,
   webhookEvent: string,
+  requiredKey?: string,
 ) =>
   Effect.sync(() => {
     const objects = new Map<string, BillingObject>();
@@ -271,7 +272,16 @@ export const makeStripeBillingHttpClient = (
 
           return Effect.succeed(response);
         }),
-        Match.when("POST", () => create()),
+        Match.when("POST", () =>
+          Match.value(requiredKey).pipe(
+            Match.when(undefined, () => create()),
+            Match.when(
+              (key) => request.headers.authorization === `Bearer ${key}`,
+              () => create(),
+            ),
+            Match.orElse(() => Effect.succeed(reject("Invalid API key", 401))),
+          ),
+        ),
         Match.orElse(() =>
           Effect.succeed(
             reject(

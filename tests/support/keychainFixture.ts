@@ -43,25 +43,62 @@ const keychainHandle = (value: Option.Option<string>) => {
  *
  * @see ../../refs/effect/packages/effect/src/process/ChildProcessSpawner.ts (make and makeHandle)
  */
-export const keychainFixture = Effect.fnUntraced(function* () {
-  const secretStore = yield* Ref.make<Record<string, string>>({});
+export const keychainFixture = Effect.fnUntraced(function* (
+  initial: Readonly<Record<string, string>> = {},
+  grantAccess = true,
+) {
+  const secretStore = yield* Ref.make({
+    items: initial,
+    unlocked: Option.none<string>(),
+  });
   const keychain = ChildProcessSpawner.make((command) =>
     Match.value(command).pipe(
       Match.tag("StandardCommand", ({ args }) => {
-        const key = String(args[args.indexOf("-a") + 1]);
-        return Match.value(args[0]).pipe(
-          Match.when("add-generic-password", () =>
-            Ref.update(
-              secretStore,
-              Record.set(key, String(args[args.indexOf("-w") + 1])),
+        const file = args.at(-1);
+        const item = `${args[args.indexOf("-s") + 1]}/${args[args.indexOf("-a") + 1]}`;
+        return Ref.modify(secretStore, (state) =>
+          Match.value({ operation: args[0], file, grantAccess }).pipe(
+            Match.when(
+              {
+                operation: "unlock-keychain",
+                file: Match.string,
+                grantAccess: true,
+              },
+              ({ file }) =>
+                [
+                  keychainHandle(Option.some("")),
+                  { ...state, unlocked: Option.some(file) },
+                ] as const,
             ),
+            Match.when(
+              { operation: "add-generic-password" },
+              () =>
+                [
+                  keychainHandle(Option.some("")),
+                  {
+                    ...state,
+                    items: Record.set(
+                      state.items,
+                      `login/${item}`,
+                      String(args[args.indexOf("-w") + 1]),
+                    ),
+                  },
+                ] as const,
+            ),
+            Match.when({ operation: "find-generic-password" }, () => {
+              const store = Match.value(
+                Option.exists(state.unlocked, (name) => name === file),
+              ).pipe(
+                Match.when(true, () => "nomoss"),
+                Match.orElse(() => "login"),
+              );
+              return [
+                keychainHandle(Record.get(state.items, `${store}/${item}`)),
+                state,
+              ] as const;
+            }),
+            Match.orElse(() => [keychainHandle(Option.none()), state] as const),
           ),
-          Match.when("find-generic-password", () => Effect.void),
-          Match.orElse(() =>
-            Effect.die(new Error("Unexpected Keychain operation")),
-          ),
-          Effect.andThen(Ref.get(secretStore)),
-          Effect.map((secrets) => keychainHandle(Record.get(secrets, key))),
         );
       }),
       Match.orElse(() => Effect.die(new Error("Expected a Keychain command"))),
@@ -69,7 +106,7 @@ export const keychainFixture = Effect.fnUntraced(function* () {
   );
 
   return MacOSKeychainStateSecretServiceLayer.pipe(
-    Layer.provide(
+    Layer.provideMerge(
       Layer.succeed(ChildProcessSpawner.ChildProcessSpawner, keychain),
     ),
   );
