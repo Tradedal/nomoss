@@ -85,6 +85,11 @@ Effect.gen(function* () {
   const service = Option.fromUndefinedOr(process.argv[5]).pipe(
     Option.filter(() => process.argv[4] === "--declarations-only"),
   );
+  const selectedType = (typeName: string) =>
+    Option.match(service, {
+      onNone: () => true,
+      onSome: (name) => typeName.startsWith(`AWS::${name}::`),
+    });
 
   yield* Effect.fail(
     new Cause.IllegalArgumentError(
@@ -97,7 +102,7 @@ Effect.gen(function* () {
   const prepared = yield* sources
     .prepareDeclarations(
       process.argv[2] ?? "tools/awsServiceResources/sources/resources.json",
-      { registryOnly },
+      { registryOnly, selectedType },
     )
     .pipe(Effect.withSpan("codegen.sources.prepareDeclarations"));
   yield* Effect.annotateCurrentSpan({
@@ -181,11 +186,7 @@ Effect.gen(function* () {
     prepared.resources,
     (resource) =>
       (!registryOnly || resource.management !== undefined) &&
-      Option.match(service, {
-        onNone: () => true,
-        onSome: (name) =>
-          resource.definition.typeName.startsWith(`AWS::${name}::`),
-      }),
+      selectedType(resource.definition.typeName),
   );
 
   // A Registry refresh can change several unrelated schemas. Collect all
